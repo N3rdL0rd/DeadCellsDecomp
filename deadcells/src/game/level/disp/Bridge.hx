@@ -195,21 +195,21 @@ class Bridge extends BiomeDisp {
             var realX2: Float = levelViewport2.realX;
             var wid3: Int = levelViewport2.wid;
             var wid4: Float = levelViewport2.wid;
-            var value3: Float = Math.random() * (realX2 + wid4 * 0.5 + 100.0 - value2);
-            var x: Float = value2 + value3;
+            var rand: Float = Math.random() * (realX2 + wid4 * 0.5 + 100.0 - value2);
+            var x: Float = value2 + rand;
             var y2: Float = e.y;
             var y3: Float = e.y;
             var levelFx: libs.heaps.HParticle.Emitter = e;
             var hei2: Float = levelFx.hei;
             var tickS: Float = y3 + levelFx.hei;
-            var value4: Float = Math.random() * (tickS - 1.0 - y2);
-            var y: Float = y2 + value4;
+            var rand2: Float = Math.random() * (tickS - 1.0 - y2);
+            var y: Float = y2 + rand2;
             var emitter: libs.heaps.HParticle.Emitter = e;
             var y4: Float = emitter.y;
-            var value5: Float = y - emitter.y;
+            var dy: Float = y - emitter.y;
             var emitter2: libs.heaps.HParticle.Emitter = e;
             var hei3: Float = emitter2.hei;
-            var z: Float = value5 / emitter2.hei;
+            var z: Float = dy / emitter2.hei;
             var hei: level.disp.Bridge = this;
             var level4: pr.Level = hei.level;
             hei.level.fx.waterWave(this.sbWaterFx, x, y, z);
@@ -509,9 +509,9 @@ class Bridge extends BiomeDisp {
     public override function postUpdate(): Void {
         super.postUpdate();
         for (b in this.boats) {
-            var value: Float;
-            value = Math.cos(this.ftime * b.r + b.s);
-            b.e.scaleX = 1.0 + 0.12 * value;
+            var cosVal: Float;
+            cosVal = Math.cos(this.ftime * b.r + b.s);
+            b.e.scaleX = 1.0 + 0.12 * cosVal;
         }
         var vp: Viewport = this.level.viewport;
         var min: Int = this.level.map.viewportRect.xMin * 24 + 100;
@@ -803,8 +803,8 @@ class Bridge extends BiomeDisp {
             var reflected: Reflected = new Reflected(this.horizonY + y * 24);
             var bmpAddShader: hxsl.Shader = bmp.addShader(reflected);
             (cast bmpAddShader : Reflected);
-            var value2: Float = p.x - bmp.tile.width * 0.5;
-            this.addWaterShore(value2, p.y, bmp.tile.width, p.scrollX);
+            var x: Float = p.x - bmp.tile.width * 0.5;
+            this.addWaterShore(x, p.y, bmp.tile.width, p.scrollX);
         }
         var y: Float = this.horizonY + 72.0;
         p = super.createParallax(Const.DP_FOREGROUND, 1.24, cast 1);

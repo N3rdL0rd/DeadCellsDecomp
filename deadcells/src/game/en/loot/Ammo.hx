@@ -161,7 +161,7 @@ class Ammo extends en.Loot {
     }
 
     public function stickToEntity(b: en.Bullet, e: Entity): Void {
-        var value: Float = Math.atan2(b.dy + b.bdy, b.dx + b.bdx);
+        var ang: Float = Math.atan2(b.dy + b.bdy, b.dx + b.bdx);
         var value2: Float = 0.0;
         while (value2 < -3.141592653589793) {
             value2 += 6.283185307179586;
@@ -169,14 +169,14 @@ class Ammo extends en.Loot {
         while (value2 > 3.141592653589793) {
             value2 -= 6.283185307179586;
         }
-        var value3: Float = value;
-        while (value3 < -3.141592653589793) {
-            value3 += 6.283185307179586;
+        var ang2: Float = ang;
+        while (ang2 < -3.141592653589793) {
+            ang2 += 6.283185307179586;
         }
-        while (value3 > 3.141592653589793) {
-            value3 -= 6.283185307179586;
+        while (ang2 > 3.141592653589793) {
+            ang2 -= 6.283185307179586;
         }
-        var value4: Float = value2 - value3;
+        var value4: Float = value2 - ang2;
         while (value4 < -3.141592653589793) {
             value4 += 6.283185307179586;
         }
@@ -191,9 +191,9 @@ class Ammo extends en.Loot {
         if (Std.is(e, en.Mob)) {
             super.setPosPixel((e.cx + e.xr) * 24.0 - bDir * e.radius * (Math.random() * 0.2), (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.radius * (0.2 + Math.random() * 0.3) * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5 ? 1 : -1) + yOffSet);
         } else {
-            var value5: Float = e.cx + e.xr;
+            var eCellX: Float = e.cx + e.xr;
             var value6: Float = Math.random() * 7.0;
-            super.setPosPixel(value5 * 24.0 - bDir * (8.0 + value6), (this.cy + this.yr) * 24.0);
+            super.setPosPixel(eCellX * 24.0 - bDir * (8.0 + value6), (this.cy + this.yr) * 24.0);
         }
         var spr: HSprite = this.spr;
         var centerFactorX: Float = 0.7 + Math.random() * 0.15000000000000002;
@@ -246,38 +246,38 @@ class Ammo extends en.Loot {
 
     public function retrieve(h: en.Hero): Void {
         var flag: Bool;
-        var flag2: Bool;
+        var hasAmmo: Bool;
         var maxAmmo2: Int;
         var maxAmmo3: Int;
         if (this.item == null) {
             return;
         }
         var item: tool.InventItem = this.item;
-        var n: Int = item.ammo + 1;
+        var nextAmmo: Int = item.ammo + 1;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             flag = false;
         } else {
             flag = item.getKindId() != null;
         }
         if (flag) {
-            flag2 = item.getItemData().commonProps.ammo != null;
+            hasAmmo = item.getItemData().commonProps.ammo != null;
         } else {
-            flag2 = false;
+            hasAmmo = false;
         }
-        if (flag2) {
+        if (hasAmmo) {
             var maxAmmo: Int = item.getMaxAmmo();
-            if (n < 0) {
+            if (nextAmmo < 0) {
                 maxAmmo2 = 0;
             } else {
-                if (maxAmmo < n) {
+                if (maxAmmo < nextAmmo) {
                     maxAmmo2 = maxAmmo;
                 } else {
-                    maxAmmo2 = n;
+                    maxAmmo2 = nextAmmo;
                 }
             }
             maxAmmo3 = maxAmmo2;
         } else {
-            maxAmmo3 = n;
+            maxAmmo3 = nextAmmo;
         }
         @:bypassAccessor item.ammo = maxAmmo3;
         HUD.ME.updateAmmo(this.item);
@@ -500,15 +500,15 @@ class Ammo extends en.Loot {
         var snappedEnt3: Entity;
         var flag2: Bool;
         var flag3: Bool;
-        var value: Float;
-        var value2: Float;
-        var value3: Float;
-        var value4: Float;
+        var dist: Float;
+        var distSq: Float;
+        var dx: Float;
+        var centerY: Float;
         var homunculusEnt: en.Homunculus;
         var value5: Float;
-        var value6: Float;
-        var value7: Float;
-        var value8: Float;
+        var distSq2: Float;
+        var dx2: Float;
+        var centerY2: Float;
         var flag4: Bool;
         super.fixedUpdate();
         if (this.destroyed) {
@@ -540,31 +540,31 @@ class Ammo extends en.Loot {
         if (flag3 && !this.magneting) {
             var gameHero: en.Hero = this._level.game.hero;
             if (gameHero == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
                 if (gameHero == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    value3 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            if (!(3.5 >= value)) {
+            if (!(3.5 >= dist)) {
                 if (homunculusEnts.length > 0) {
                     homunculusEnt = homunculusEnts[0];
                     if (homunculusEnt == null) {
                         value5 = 99999.0;
                     } else {
                         if (homunculusEnt == null) {
-                            value6 = 99999.0;
+                            distSq2 = 99999.0;
                         } else {
-                            value7 = this.cx + this.xr - (homunculusEnt.cx + homunculusEnt.xr);
-                            value8 = this.cy + this.yr - 0.020833333333333332 * this.hei - (homunculusEnt.cy + homunculusEnt.yr - 0.020833333333333332 * homunculusEnt.hei);
-                            value6 = value7 * value7 + value8 * value8;
+                            dx2 = this.cx + this.xr - (homunculusEnt.cx + homunculusEnt.xr);
+                            centerY2 = this.cy + this.yr - 0.020833333333333332 * this.hei - (homunculusEnt.cy + homunculusEnt.yr - 0.020833333333333332 * homunculusEnt.hei);
+                            distSq2 = dx2 * dx2 + centerY2 * centerY2;
                         }
-                        value5 = Math.sqrt(value6);
+                        value5 = Math.sqrt(distSq2);
                     }
                     flag4 = value5 <= 3.5;
                 } else {

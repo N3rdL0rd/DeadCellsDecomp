@@ -220,37 +220,37 @@ class SecretLever extends en.Interactive {
             var max: Int = 9;
             this.int = 0.0;
             for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
-                var value4: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value4 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value5: Float;
-                    value5 = this.cx + this.xr - (e.cx + e.xr);
-                    var value6: Float;
-                    value6 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    value4 = value5 * value5 + value6 * value6;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                if (max * max >= value4) {
+                if (max * max >= distSq) {
                     var int2: Float;
                     int2 = this.int;
-                    var value7: Float;
+                    var dist: Float;
                     if (e == null) {
-                        value7 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value8: Float;
+                        var distSq: Float;
                         if (e == null) {
-                            value8 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var value9: Float;
-                            value9 = this.cx + this.xr - (e.cx + e.xr);
-                            var value10: Float;
-                            value10 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                            value8 = value9 * value9 + value10 * value10;
+                            var dx: Float;
+                            dx = this.cx + this.xr - (e.cx + e.xr);
+                            var centerY: Float;
+                            centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value7 = Math.sqrt(value8);
+                        dist = Math.sqrt(distSq);
                     }
                     var value11: Float;
-                    value11 = 1.0 - value7 / max;
+                    value11 = 1.0 - dist / max;
                     var int: Float = (value11 < int2 ? int2 : value11);
                     this.int = int;
                 }
@@ -258,23 +258,23 @@ class SecretLever extends en.Interactive {
             var value12: Float = 0.6 * this.int + this.int * 0.1 * Math.cos(pr.Game.ME.ftime * 0.12 * this.int) + (this.runeScale - 1.0);
             this.rune.alpha = (value12 < 0.0 ? 0.0 : (value12 > 1.0 ? 1.0 : value12));
             var int3: Float = this.int;
-            var value13: Float = 16711680 >>> 16;
-            var value14: Float = value13 + ((3458418 >>> 16) - value13) * int3;
-            var value15: Float = 16711680 >>> 8 & 255;
-            var value16: Float = value15 + ((3458418 >>> 8 & 255) - value15) * int3;
+            var red: Float = 16711680 >>> 16;
+            var mixedRed: Float = red + ((3458418 >>> 16) - red) * int3;
+            var green: Float = 16711680 >>> 8 & 255;
+            var mixedGreen: Float = green + ((3458418 >>> 8 & 255) - green) * int3;
             var value17: Float = 16711680 & 255;
             var value18: Float = value17 + ((3458418 & 255) - value17) * int3;
-            var n: Int = Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) << 16 | Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0))) << 8 | Std.int((value18 > 0.0 ? value18 + 0.5 : (value18 < 0.0 ? value18 - 0.5 : 0.0)));
+            var color: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value18 > 0.0 ? value18 + 0.5 : (value18 < 0.0 ? value18 - 0.5 : 0.0)));
             var runeColor: h3d.Vector = this.rune.color;
             var value19: Null<Float> = 1.0;
             if (value19 == null) {
                 value19 = 1.0;
             }
-            var n2: Int = Std.int(cast(value19, Float) * 255.0) << 24 | n;
-            runeColor.x = (n2 >> 16 & 255) / 255.0;
-            runeColor.y = (n2 >> 8 & 255) / 255.0;
-            runeColor.z = (n2 & 255) / 255.0;
-            runeColor.w = (n2 >>> 24) / 255.0;
+            var color2: Int = Std.int(cast(value19, Float) * 255.0) << 24 | color;
+            runeColor.x = (color2 >> 16 & 255) / 255.0;
+            runeColor.y = (color2 >> 8 & 255) / 255.0;
+            runeColor.z = (color2 & 255) / 255.0;
+            runeColor.w = (color2 >>> 24) / 255.0;
             var flag: Bool;
             if (this._level.game.hero != null) {
                 var gameHero: en.Hero;
@@ -297,23 +297,23 @@ class SecretLever extends en.Interactive {
         }
         if (!this.isUsed && this._level.game.hero.inventory.hasEquipedAffix("SecretHint")) {
             var gameHero2: en.Hero = this._level.game.hero;
-            var value20: Float;
+            var dist: Float;
             if (gameHero2 == null) {
-                value20 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value21: Float;
+                var distSq: Float;
                 if (gameHero2 == null) {
-                    value21 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value22: Float;
-                    value22 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                    var value23: Float;
-                    value23 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
-                    value21 = value22 * value22 + value23 * value23;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value20 = Math.sqrt(value21);
+                dist = Math.sqrt(distSq);
             }
-            if (value20 <= 4.0 && !this.cd.hasSetS("shineTip", 2.0, false)) {
+            if (dist <= 4.0 && !this.cd.hasSetS("shineTip", 2.0, false)) {
                 this._level.fx.secretHint(this.rune.x, this.rune.y, 33023, 1.0);
             }
         }

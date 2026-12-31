@@ -130,10 +130,10 @@ class GiantEscape extends GameCinematic {
         if (!flag) {
             var wid: Int = 120;
             var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
-            var value2: Float = this.head.x - wid * 0.5;
-            var value3: Float = this.diveZone.yMax + 8.0;
+            var x: Float = this.head.x - wid * 0.5;
+            var y: Float = this.diveZone.yMax + 8.0;
             var wid2: Float = wid;
-            curLevelFx.lavaDive(value2, value3, wid2, cast((this.hero._level.map != null && this.hero._level.map.biome != null && this.hero._level.map.biome.lavaBg != null ? this.hero._level.map.biome.lavaSurface : 16567075), Int), cast((this.hero._level.map != null && this.hero._level.map.biome != null && this.hero._level.map.biome.lavaBg != null ? this.hero._level.map.biome.lavaBg : 9115141), Int));
+            curLevelFx.lavaDive(x, y, wid2, cast((this.hero._level.map != null && this.hero._level.map.biome != null && this.hero._level.map.biome.lavaBg != null ? this.hero._level.map.biome.lavaSurface : 16567075), Int), cast((this.hero._level.map != null && this.hero._level.map.biome != null && this.hero._level.map.biome.lavaBg != null ? this.hero._level.map.biome.lavaBg : 9115141), Int));
         }
     }
 

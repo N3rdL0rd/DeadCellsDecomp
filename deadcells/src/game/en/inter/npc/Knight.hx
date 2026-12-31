@@ -86,8 +86,8 @@ class Knight extends en.inter.Npc {
                     if (h2.lastSay != null) {
                         var cd2: tool.Cooldown = h2.cd;
                         var cd3: tool.Cooldown = h2.cd;
-                        var get4: tool.Cooldown.ToolCdInst = h2.cd.fastCheck.get(h2.cd.key("keepSaying"));
-                        cd2.setF("keepSaying", (get4 == null ? 0.0 : get4.frames) / h2.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var toolCdInst: tool.Cooldown.ToolCdInst = h2.cd.fastCheck.get(h2.cd.key("keepSaying"));
+                        cd2.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / h2.cd.baseFps * 0.7 * cd3.baseFps, false);
                         h2.lastSay.hideBg();
                         h2.lastSay.tf.set_textColor(16777215);
                     }
@@ -99,8 +99,8 @@ class Knight extends en.inter.Npc {
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown = this.cd;
                         var cd3: tool.Cooldown = this.cd;
-                        var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        cd2.setF("keepSaying", (get6 == null ? 0.0 : get6.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        cd2.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -284,7 +284,7 @@ class Knight extends en.inter.Npc {
             });
             gc3.cm.__add(function() {
                 var value: Float;
-                var get3: tool.Cooldown.ToolCdInst;
+                var toolCdInst: tool.Cooldown.ToolCdInst;
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
                 var text: String = Lang.t.get("Elle est MORTE.",null);
@@ -293,8 +293,8 @@ class Knight extends en.inter.Npc {
                     if (arg0H.lastSay != null) {
                         var cd2: tool.Cooldown = arg0H.cd;
                         var cd3: tool.Cooldown = arg0H.cd;
-                        var get2: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
-                        cd2.setF("keepSaying", (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var toolCdInst: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
+                        cd2.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                         arg0H.lastSay.hideBg();
                         arg0H.lastSay.tf.set_textColor(16777215);
                     }
@@ -315,7 +315,7 @@ class Knight extends en.inter.Npc {
             gc3.cm.__add(function() {}, 500, null);
             gc3.cm.__add(function() {
                 var value: Float;
-                var get3: tool.Cooldown.ToolCdInst;
+                var toolCdInst: tool.Cooldown.ToolCdInst;
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
                 var text: String = Lang.t.get("Et c'est récent...",null);
@@ -324,8 +324,8 @@ class Knight extends en.inter.Npc {
                     if (arg0H.lastSay != null) {
                         var cd2: tool.Cooldown = arg0H.cd;
                         var cd3: tool.Cooldown = arg0H.cd;
-                        var get2: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
-                        cd2.setF("keepSaying", (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var toolCdInst: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
+                        cd2.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                         arg0H.lastSay.hideBg();
                         arg0H.lastSay.tf.set_textColor(16777215);
                     }
@@ -368,7 +368,7 @@ class Knight extends en.inter.Npc {
             gc3.cm.__add(function() {}, 800, null);
             gc3.cm.__add(function() {
                 var value: Float;
-                var get3: tool.Cooldown.ToolCdInst;
+                var toolCdInst: tool.Cooldown.ToolCdInst;
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
                 var text: String = Lang.t.get("Oh... Intéressant !",null);
@@ -377,8 +377,8 @@ class Knight extends en.inter.Npc {
                     if (arg0H.lastSay != null) {
                         var cd2: tool.Cooldown = arg0H.cd;
                         var cd3: tool.Cooldown = arg0H.cd;
-                        var get2: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
-                        cd2.setF("keepSaying", (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var toolCdInst: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
+                        cd2.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                         arg0H.lastSay.hideBg();
                         arg0H.lastSay.tf.set_textColor(16777215);
                     }
@@ -406,7 +406,7 @@ class Knight extends en.inter.Npc {
             });
             gc4.cm.__add(function() {
                 var value: Float;
-                var get3: tool.Cooldown.ToolCdInst;
+                var toolCdInst: tool.Cooldown.ToolCdInst;
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
                 var text: String = Lang.t.get("Morte depuis un moment.",null);
@@ -415,8 +415,8 @@ class Knight extends en.inter.Npc {
                     if (arg0H.lastSay != null) {
                         var cd2: tool.Cooldown = arg0H.cd;
                         var cd3: tool.Cooldown = arg0H.cd;
-                        var get2: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
-                        cd2.setF("keepSaying", (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
+                        var toolCdInst: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
+                        cd2.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                         arg0H.lastSay.hideBg();
                         arg0H.lastSay.tf.set_textColor(16777215);
                     }
@@ -475,7 +475,7 @@ class Knight extends en.inter.Npc {
     }
 
     public override function fixedUpdate(): Void {
-        var flag: Bool;
+        var inRange: Bool;
         var flag2: Bool;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
@@ -490,26 +490,26 @@ class Knight extends en.inter.Npc {
         super.fixedUpdate();
         var h: en.Hero = this._level.game.hero;
         if (!this.gotKilled()) {
-            var value: Float;
-            var value3: Float;
+            var dist: Float;
+            var distSq: Float;
             if (h == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
                 if (h == null) {
-                    value3 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value2: Float = this.cx + this.xr - (h.cx + h.xr);
-                    var value4: Float = this.cy + this.yr - roundtripScale * this.hei - (h.cy + h.yr - roundtripScale * h.hei);
-                    value3 = value2 * value2 + value4 * value4;
+                    var dx: Float = this.cx + this.xr - (h.cx + h.xr);
+                    var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (h.cy + h.yr - roundtripScale * h.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value3);
+                dist = Math.sqrt(distSq);
             }
-            flag = value <= 6.0;
+            inRange = dist <= 6.0;
         } else {
-            flag = false;
+            inRange = false;
         }
-        if (flag) {
+        if (inRange) {
             var rtFlag:Bool = false;
             var rtLimit:Null<Int> = null;
             var rtOwner:Entity = this;
@@ -525,33 +525,33 @@ class Knight extends en.inter.Npc {
             if (hasColl) {
                 flag2 = super.sightCheckCase(h.cx - 1, h.cy, (null : Null<Int>)) || super.sightCheckCase(h.cx + 1, h.cy, (null : Null<Int>));
             } else {
-                var n4: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var n5: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var n6: Int = Std.int((h.cx + h.xr) * 24.0 / 24.0);
-                var n7: Int = Std.int(((h.cy + h.yr) * 24.0 - h.hei * 0.5) / 24.0);
+                var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var hCx: Int = Std.int((h.cx + h.xr) * 24.0 / 24.0);
+                var hCenterCy: Int = Std.int(((h.cy + h.yr) * 24.0 - h.hei * 0.5) / 24.0);
                 if (rtLimit != null) {
-                    var n8: Int = n4;
-                    var n9: Int = n5;
-                    var n: Int = n6;
-                    var n10: Int = n7;
+                    var n8: Int = cx;
+                    var n9: Int = centerCy;
+                    var n: Int = hCx;
+                    var n10: Int = hCenterCy;
                     if ((this : Entity)._level == null) {
                         levelMap = null;
                     } else {
                         levelMap = (this : Entity)._level.map;
                     }
                     var flag5: Bool;
-                    if (!(n4 >= 0 && n4 < levelMap.wid && n5 >= 0 && n5 < levelMap.hei) || levelMap.hasColl(n4, n5) && levelMap.collisions[n4 + n5 * levelMap.wid] & 4 == 0) {
+                    if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                         if (rtFlag) {
                             if ((this : Entity)._level == null) {
                                 levelMap2 = null;
                             } else {
                                 levelMap2 = (this : Entity)._level.map;
                             }
-                            if (n4 >= 0 && n4 < levelMap2.wid && n5 >= 0 && n5 < levelMap2.hei) {
-                                if (levelMap2.collisions[n4 + n5 * levelMap2.wid] & 8 != 0) {
-                                    if (levelMap2.hasColl(n4, n5 + 1)) {
-                                        var rtIndex = n5 - 1;
-                                        flag5 = n4 >= 0 && n4 < levelMap2.wid && rtIndex >= 0 && rtIndex < levelMap2.hei && levelMap2.collisions[n4 + (rtIndex) * levelMap2.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) {
+                                if (levelMap2.collisions[cx + centerCy * levelMap2.wid] & 8 != 0) {
+                                    if (levelMap2.hasColl(cx, centerCy + 1)) {
+                                        var rtIndex = centerCy - 1;
+                                        flag5 = cx >= 0 && cx < levelMap2.wid && rtIndex >= 0 && rtIndex < levelMap2.hei && levelMap2.collisions[cx + (rtIndex) * levelMap2.wid] & 512 != 0;
                                     } else {
                                         flag5 = true;
                                     }
@@ -575,11 +575,11 @@ class Knight extends en.inter.Npc {
                             levelMap3 = (this : Entity)._level.map;
                         }
                         var rtLimit2: Int = cast(rtLimit, Int);
-                        var n11: Int = n4 + n5 * levelMap3.wid;
-                        if (n11 >= levelMap3.fastSpots.length) {
+                        var cellIdx: Int = cx + centerCy * levelMap3.wid;
+                        if (cellIdx >= levelMap3.fastSpots.length) {
                             flag6 = false;
                         } else {
-                            var fastSpot: SpotFlags = levelMap3.fastSpots[n11];
+                            var fastSpot: SpotFlags = levelMap3.fastSpots[cellIdx];
                             if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag6 = true; } else { flag6 = false; }
                         }
                     } else {
@@ -593,18 +593,18 @@ class Knight extends en.inter.Npc {
                             levelMap4 = (this : Entity)._level.map;
                         }
                         var flag8: Bool;
-                        if (!(n6 >= 0 && n6 < levelMap4.wid && n7 >= 0 && n7 < levelMap4.hei) || levelMap4.hasColl(n6, n7) && levelMap4.collisions[n6 + n7 * levelMap4.wid] & 4 == 0) {
+                        if (!(hCx >= 0 && hCx < levelMap4.wid && hCenterCy >= 0 && hCenterCy < levelMap4.hei) || levelMap4.hasColl(hCx, hCenterCy) && levelMap4.collisions[hCx + hCenterCy * levelMap4.wid] & 4 == 0) {
                             if (rtFlag) {
                                 if ((this : Entity)._level == null) {
                                     levelMap5 = null;
                                 } else {
                                     levelMap5 = (this : Entity)._level.map;
                                 }
-                                if (n6 >= 0 && n6 < levelMap5.wid && n7 >= 0 && n7 < levelMap5.hei) {
-                                    if (levelMap5.collisions[n6 + n7 * levelMap5.wid] & 8 != 0) {
-                                        if (levelMap5.hasColl(n6, n7 + 1)) {
-                                            var rtIndex = n7 - 1;
-                                            flag8 = n6 >= 0 && n6 < levelMap5.wid && rtIndex >= 0 && rtIndex < levelMap5.hei && levelMap5.collisions[n6 + (rtIndex) * levelMap5.wid] & 512 != 0;
+                                if (hCx >= 0 && hCx < levelMap5.wid && hCenterCy >= 0 && hCenterCy < levelMap5.hei) {
+                                    if (levelMap5.collisions[hCx + hCenterCy * levelMap5.wid] & 8 != 0) {
+                                        if (levelMap5.hasColl(hCx, hCenterCy + 1)) {
+                                            var rtIndex = hCenterCy - 1;
+                                            flag8 = hCx >= 0 && hCx < levelMap5.wid && rtIndex >= 0 && rtIndex < levelMap5.hei && levelMap5.collisions[hCx + (rtIndex) * levelMap5.wid] & 512 != 0;
                                         } else {
                                             flag8 = true;
                                         }
@@ -628,11 +628,11 @@ class Knight extends en.inter.Npc {
                                 levelMap6 = (this : Entity)._level.map;
                             }
                             var rtLimit3: Int = cast(rtLimit, Int);
-                            var n12: Int = n6 + n7 * levelMap6.wid;
-                            if (n12 >= levelMap6.fastSpots.length) {
+                            var cellIdx: Int = hCx + hCenterCy * levelMap6.wid;
+                            if (cellIdx >= levelMap6.fastSpots.length) {
                                 flag9 = false;
                             } else {
-                                var fastSpot2: SpotFlags = levelMap6.fastSpots[n12];
+                                var fastSpot2: SpotFlags = levelMap6.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag9 = true; } else { flag9 = false; }
                             }
                         } else {
@@ -645,16 +645,16 @@ class Knight extends en.inter.Npc {
                     if (flag7) {
                         flag2 = false;
                     } else {
-                        var n13: Int = n7 - n5;
-                        var n14: Int = n6 - n4;
-                        var n15: Int = (n13 < 0 ? -n13 : n13);
-                        var n16: Int = (n14 < 0 ? -n14 : n14);
-                        var flag10: Bool = n15 > n16;
+                        var diff: Int = hCenterCy - centerCy;
+                        var diff2: Int = hCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag10: Bool = absDiff > absDiff2;
                         if (flag10) {
-                            n8 = n5;
-                            n9 = n4;
-                            n = n7;
-                            n10 = n6;
+                            n8 = centerCy;
+                            n9 = cx;
+                            n = hCenterCy;
+                            n10 = hCx;
                         }
                         if (n < n8) {
                             var n17: Int = n8;
@@ -664,11 +664,11 @@ class Knight extends en.inter.Npc {
                             n9 = n10;
                             n10 = n18;
                         }
-                        var n19: Int = n - n8;
-                        var n2: Int = n10 - n9;
-                        var n20: Int = (n2 < 0 ? -n2 : n2);
-                        var n21: Int = Math.floor(n20);
-                        var n22: Int = Math.floor(n19 / 2.0);
+                        var diff3: Int = n - n8;
+                        var diff4: Int = n10 - n9;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var n22: Int = Math.floor(diff3 / 2.0);
                         var n23: Int = n9;
                         var n24: Int = (n9 < n10 ? 1 : -1);
                         var flag11: Bool = true;
@@ -703,11 +703,11 @@ class Knight extends en.inter.Npc {
                                 if (!flag12) {
                                     var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
                                     var rtLimit4: Int = cast(rtLimit, Int);
-                                    var n25: Int = n23 + i * levelMap10.wid;
-                                    if (n25 >= levelMap10.fastSpots.length) {
+                                    var cellIdx: Int = n23 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag3 = false;
                                     } else {
-                                        var fastSpot3: SpotFlags = levelMap10.fastSpots[n25];
+                                        var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
                                         if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag3 = true; } else { flag3 = false; }
                                     }
                                 } else {
@@ -717,10 +717,10 @@ class Knight extends en.inter.Npc {
                                     flag11 = false;
                                     break;
                                 }
-                                n22 -= n21;
+                                n22 -= absDiff4;
                                 if (n22 < 0) {
                                     n23 += n24;
-                                    n22 += n19;
+                                    n22 += diff3;
                                 }
                             }
                         } else {
@@ -754,11 +754,11 @@ class Knight extends en.inter.Npc {
                                 if (!flag13) {
                                     var levelMap13: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
                                     var rtLimit5: Int = cast(rtLimit, Int);
-                                    var n26: Int = i2 + n23 * levelMap13.wid;
-                                    if (n26 >= levelMap13.fastSpots.length) {
+                                    var cellIdx: Int = i2 + n23 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag14 = false;
                                     } else {
-                                        var fastSpot4: SpotFlags = levelMap13.fastSpots[n26];
+                                        var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
                                         if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag14 = true; } else { flag14 = false; }
                                     }
                                 } else {
@@ -768,34 +768,34 @@ class Knight extends en.inter.Npc {
                                     flag11 = false;
                                     break;
                                 }
-                                n22 -= n21;
+                                n22 -= absDiff4;
                                 if (n22 < 0) {
                                     n23 += n24;
-                                    n22 += n19;
+                                    n22 += diff3;
                                 }
                             }
                         }
                         flag2 = flag11;
                     }
                 } else {
-                    var n27: Int = n4;
-                    var n28: Int = n5;
-                    var n29: Int = n6;
-                    var n30: Int = n7;
+                    var n27: Int = cx;
+                    var n28: Int = centerCy;
+                    var n29: Int = hCx;
+                    var n30: Int = hCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (!(isPositionEmptyWithoutOneWay(n4, n5) && isPositionEmptyWithoutOneWay(n6, n7))) {
+                    if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(hCx, hCenterCy))) {
                         flag2 = false;
                     } else {
-                        var n31: Int = n7 - n5;
-                        var n32: Int = n6 - n4;
-                        var n33: Int = (n31 < 0 ? -n31 : n31);
-                        var n34: Int = (n32 < 0 ? -n32 : n32);
-                        var flag15: Bool = n33 > n34;
+                        var diff: Int = hCenterCy - centerCy;
+                        var diff2: Int = hCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag15: Bool = absDiff > absDiff2;
                         if (flag15) {
-                            n27 = n5;
-                            n28 = n4;
-                            n29 = n7;
-                            n30 = n6;
+                            n27 = centerCy;
+                            n28 = cx;
+                            n29 = hCenterCy;
+                            n30 = hCx;
                         }
                         if (n29 < n27) {
                             var n35: Int = n27;
@@ -805,11 +805,11 @@ class Knight extends en.inter.Npc {
                             n28 = n30;
                             n30 = n36;
                         }
-                        var n37: Int = n29 - n27;
-                        var n3: Int = n30 - n28;
-                        var n38: Int = (n3 < 0 ? -n3 : n3);
-                        var n39: Int = Math.floor(n38);
-                        var n40: Int = Math.floor(n37 / 2.0);
+                        var diff3: Int = n29 - n27;
+                        var diff4: Int = n30 - n28;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var n40: Int = Math.floor(diff3 / 2.0);
                         var n41: Int = n28;
                         var n42: Int = (n28 < n30 ? 1 : -1);
                         var flag16: Bool = true;
@@ -819,10 +819,10 @@ class Knight extends en.inter.Npc {
                                     flag16 = false;
                                     break;
                                 }
-                                n40 -= n39;
+                                n40 -= absDiff4;
                                 if (n40 < 0) {
                                     n41 += n42;
-                                    n40 += n37;
+                                    n40 += diff3;
                                 }
                             }
                         } else {
@@ -831,10 +831,10 @@ class Knight extends en.inter.Npc {
                                     flag16 = false;
                                     break;
                                 }
-                                n40 -= n39;
+                                n40 -= absDiff4;
                                 if (n40 < 0) {
                                     n41 += n42;
-                                    n40 += n37;
+                                    n40 += diff3;
                                 }
                             }
                         }
@@ -878,14 +878,14 @@ class Knight extends en.inter.Npc {
             } else {
                 dir = ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
             }
-            var flag17: Bool;
+            var tooFar: Bool;
             if (dir != this.dir) {
-                var value5: Float = this._level.game.hero.cx - this.cx;
-                flag17 = (value5 < 0.0 ? -value5 : value5) >= 2.0;
+                var dx: Float = this._level.game.hero.cx - this.cx;
+                tooFar = (dx < 0.0 ? -dx : dx) >= 2.0;
             } else {
-                flag17 = false;
+                tooFar = false;
             }
-            this.setHeadFlip(flag17);
+            this.setHeadFlip(tooFar);
         }
     }
 

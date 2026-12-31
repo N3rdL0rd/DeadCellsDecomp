@@ -96,13 +96,13 @@ class Skill extends h2d.Layers {
         this.activeTiers = ([] : Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }>);
         if (this.ii != null) {
             var tierAll: Array<{ var color: Int; var icon: Rows.ItemRowIcon; var id: String; }> = (cast (Data.tier.all));
-            var n: Int = 0;
-            while (n < tierAll.length) {
-                var n2: Int;
-                n2 = n;
-                n++;
+            var i: Int = 0;
+            while (i < tierAll.length) {
+                var idx: Int;
+                idx = i;
+                i++;
                 var tierAll2: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
-                tierAll2 = tierAll[n2];
+                tierAll2 = tierAll[idx];
                 var ii3: tool.InventItem;
                 ii3 = this.ii;
                 var id2: String;
@@ -219,32 +219,32 @@ class Skill extends h2d.Layers {
                         dataItem3 = Data.item;
                         kind4 = ii2.kind;
                         switch (kind4) {
-                            case Weapon(enumParam227):
-                                enumParam = enumParam227;
-                            case Active(enumParam228):
-                                enumParam = enumParam228;
-                            case Talisman(enumParam229):
-                                enumParam = enumParam229;
-                            case BagItem(enumParam230):
-                                enumParam = enumParam230;
+                            case Weapon(id):
+                                enumParam = id;
+                            case Active(id):
+                                enumParam = id;
+                            case Talisman(id):
+                                enumParam = id;
+                            case BagItem(id):
+                                enumParam = id;
                             case __D_Passive:
                                 enumParam = null;
-                            case Consumable(enumParam231):
-                                enumParam = enumParam231;
-                            case PreciousLoot(enumParam232):
-                                enumParam = enumParam232;
-                            case Meta(enumParam233):
-                                enumParam = enumParam233;
-                            case Perk(enumParam234):
-                                enumParam = enumParam234;
-                            case Skin(enumParam235):
-                                enumParam = enumParam235;
-                            case Head(enumParam236):
-                                enumParam = enumParam236;
-                            case Aspect(enumParam237):
-                                enumParam = enumParam237;
-                            case BossRushStatueUnlock(enumParam238):
-                                enumParam = enumParam238;
+                            case Consumable(id):
+                                enumParam = id;
+                            case PreciousLoot(id):
+                                enumParam = id;
+                            case Meta(id):
+                                enumParam = id;
+                            case Perk(id):
+                                enumParam = id;
+                            case Skin(id):
+                                enumParam = id;
+                            case Head(id):
+                                enumParam = id;
+                            case Aspect(id):
+                                enumParam = id;
+                            case BossRushStatueUnlock(id):
+                                enumParam = id;
                         }
                         ii2._itemData = dataItem3.byId.get(enumParam);
                     }
@@ -255,32 +255,32 @@ class Skill extends h2d.Layers {
                             dataItem4 = Data.item;
                             kind5 = ii2.kind;
                             switch (kind5) {
-                                case Weapon(enumParam239):
-                                    enumParam = enumParam239;
-                                case Active(enumParam240):
-                                    enumParam = enumParam240;
-                                case Talisman(enumParam241):
-                                    enumParam = enumParam241;
-                                case BagItem(enumParam242):
-                                    enumParam = enumParam242;
+                                case Weapon(id):
+                                    enumParam = id;
+                                case Active(id):
+                                    enumParam = id;
+                                case Talisman(id):
+                                    enumParam = id;
+                                case BagItem(id):
+                                    enumParam = id;
                                 case __D_Passive:
                                     enumParam = null;
-                                case Consumable(enumParam243):
-                                    enumParam = enumParam243;
-                                case PreciousLoot(enumParam244):
-                                    enumParam = enumParam244;
-                                case Meta(enumParam245):
-                                    enumParam = enumParam245;
-                                case Perk(enumParam246):
-                                    enumParam = enumParam246;
-                                case Skin(enumParam247):
-                                    enumParam = enumParam247;
-                                case Head(enumParam248):
-                                    enumParam = enumParam248;
-                                case Aspect(enumParam249):
-                                    enumParam = enumParam249;
-                                case BossRushStatueUnlock(enumParam250):
-                                    enumParam = enumParam250;
+                                case Consumable(id):
+                                    enumParam = id;
+                                case PreciousLoot(id):
+                                    enumParam = id;
+                                case Meta(id):
+                                    enumParam = id;
+                                case Perk(id):
+                                    enumParam = id;
+                                case Skin(id):
+                                    enumParam = id;
+                                case Head(id):
+                                    enumParam = id;
+                                case Aspect(id):
+                                    enumParam = id;
+                                case BossRushStatueUnlock(id):
+                                    enumParam = id;
                             }
                             ii2._itemData = dataItem4.byId.get(enumParam);
                         }
@@ -457,19 +457,19 @@ class Skill extends h2d.Layers {
             if (value == null) {
                 value = 1.0;
             }
-            var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 16711680;
-            color2.x = (n >> 16 & 255) / 255.0;
-            color2.y = (n >> 8 & 255) / 255.0;
-            color2.z = (n & 255) / 255.0;
-            color2.w = (n >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 16711680;
+            color2.x = (color >> 16 & 255) / 255.0;
+            color2.y = (color >> 8 & 255) / 255.0;
+            color2.z = (color & 255) / 255.0;
+            color2.w = (color >>> 24) / 255.0;
             var ammoIcon: h2d.Bitmap = this.ammoIcons[0];
             ammoIcon.scaleY = -1.0;
             var color3: h3d.Vector = this.ammoIcons[1].color;
-            var n2: Int = Std.int(255.0) << 24 | (r == 1.0 ? 8635452 : (r >= 0.5 ? 16762368 : 13386334));
-            color3.x = (n2 >> 16 & 255) / 255.0;
-            color3.y = (n2 >> 8 & 255) / 255.0;
-            color3.z = (n2 & 255) / 255.0;
-            color3.w = (n2 >>> 24) / 255.0;
+            var color4: Int = Std.int(255.0) << 24 | (r == 1.0 ? 8635452 : (r >= 0.5 ? 16762368 : 13386334));
+            color3.x = (color4 >> 16 & 255) / 255.0;
+            color3.y = (color4 >> 8 & 255) / 255.0;
+            color3.z = (color4 & 255) / 255.0;
+            color3.w = (color4 >>> 24) / 255.0;
             var ammoIcon2: h2d.Bitmap = this.ammoIcons[1];
             ammoIcon2.scaleY = -r;
         } else {
@@ -530,12 +530,12 @@ class Skill extends h2d.Layers {
                 }
                 var e1Color: h3d.Vector;
                 e1Color = e.color;
-                var n3: Int;
-                n3 = Std.int(255.0) << 24 | color;
-                e1Color.x = (n3 >> 16 & 255) / 255.0;
-                e1Color.y = (n3 >> 8 & 255) / 255.0;
-                e1Color.z = (n3 & 255) / 255.0;
-                e1Color.w = (n3 >>> 24) / 255.0;
+                var color2: Int;
+                color2 = Std.int(255.0) << 24 | color;
+                e1Color.x = (color2 >> 16 & 255) / 255.0;
+                e1Color.y = (color2 >> 8 & 255) / 255.0;
+                e1Color.z = (color2 & 255) / 255.0;
+                e1Color.w = (color2 >>> 24) / 255.0;
                 if (this.allowPartialAmmo && curAmmoIsUnavailable) {
                     var leftOver: Float;
                     leftOver = ammo - (this.ammoIcons.length - (j + 1));
@@ -555,12 +555,12 @@ class Skill extends h2d.Layers {
                         partialAmmoIcon6.scaleX = e.scaleX;
                         var partialAmmoIconColor: h3d.Vector;
                         partialAmmoIconColor = this.partialAmmoIcon.color;
-                        var n4: Int;
-                        n4 = Std.int(255.0) << 24 | color;
-                        partialAmmoIconColor.x = (n4 >> 16 & 255) / 255.0;
-                        partialAmmoIconColor.y = (n4 >> 8 & 255) / 255.0;
-                        partialAmmoIconColor.z = (n4 & 255) / 255.0;
-                        partialAmmoIconColor.w = (n4 >>> 24) / 255.0;
+                        var color2: Int;
+                        color2 = Std.int(255.0) << 24 | color;
+                        partialAmmoIconColor.x = (color2 >> 16 & 255) / 255.0;
+                        partialAmmoIconColor.y = (color2 >> 8 & 255) / 255.0;
+                        partialAmmoIconColor.z = (color2 & 255) / 255.0;
+                        partialAmmoIconColor.w = (color2 >>> 24) / 255.0;
                     }
                 }
                 j++;
@@ -595,11 +595,11 @@ class Skill extends h2d.Layers {
             if (value == null) {
                 value = 1.0;
             }
-            var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-            maxAmmoBoxColor.x = (n >> 16 & 255) / 255.0;
-            maxAmmoBoxColor.y = (n >> 8 & 255) / 255.0;
-            maxAmmoBoxColor.z = (n & 255) / 255.0;
-            maxAmmoBoxColor.w = (n >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+            maxAmmoBoxColor.x = (color >> 16 & 255) / 255.0;
+            maxAmmoBoxColor.y = (color >> 8 & 255) / 255.0;
+            maxAmmoBoxColor.z = (color & 255) / 255.0;
+            maxAmmoBoxColor.w = (color >>> 24) / 255.0;
             super.addChildAt(this.maxAmmoBox, Skill.DP_AMMO);
         }
         if (this.maxAmmoText == null) {
@@ -696,32 +696,32 @@ class Skill extends h2d.Layers {
                 if (ii2._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     switch (ii2.kind) {
-                        case Weapon(enumParam910):
-                            enumParam = enumParam910;
-                        case Active(enumParam911):
-                            enumParam = enumParam911;
-                        case Talisman(enumParam912):
-                            enumParam = enumParam912;
-                        case BagItem(enumParam913):
-                            enumParam = enumParam913;
+                        case Weapon(id):
+                            enumParam = id;
+                        case Active(id):
+                            enumParam = id;
+                        case Talisman(id):
+                            enumParam = id;
+                        case BagItem(id):
+                            enumParam = id;
                         case __D_Passive:
                             enumParam = null;
-                        case Consumable(enumParam914):
-                            enumParam = enumParam914;
-                        case PreciousLoot(enumParam915):
-                            enumParam = enumParam915;
-                        case Meta(enumParam916):
-                            enumParam = enumParam916;
-                        case Perk(enumParam917):
-                            enumParam = enumParam917;
-                        case Skin(enumParam918):
-                            enumParam = enumParam918;
-                        case Head(enumParam919):
-                            enumParam = enumParam919;
-                        case Aspect(enumParam920):
-                            enumParam = enumParam920;
-                        case BossRushStatueUnlock(enumParam921):
-                            enumParam = enumParam921;
+                        case Consumable(id):
+                            enumParam = id;
+                        case PreciousLoot(id):
+                            enumParam = id;
+                        case Meta(id):
+                            enumParam = id;
+                        case Perk(id):
+                            enumParam = id;
+                        case Skin(id):
+                            enumParam = id;
+                        case Head(id):
+                            enumParam = id;
+                        case Aspect(id):
+                            enumParam = id;
+                        case BossRushStatueUnlock(id):
+                            enumParam = id;
                     }
                     ii2._itemData = dataItem.byId.get(enumParam);
                 }
@@ -730,32 +730,32 @@ class Skill extends h2d.Layers {
                     if (ii2._itemData == null) {
                         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         switch (ii2.kind) {
-                            case Weapon(enumParam922):
-                                enumParam = enumParam922;
-                            case Active(enumParam923):
-                                enumParam = enumParam923;
-                            case Talisman(enumParam924):
-                                enumParam = enumParam924;
-                            case BagItem(enumParam925):
-                                enumParam = enumParam925;
+                            case Weapon(id):
+                                enumParam = id;
+                            case Active(id):
+                                enumParam = id;
+                            case Talisman(id):
+                                enumParam = id;
+                            case BagItem(id):
+                                enumParam = id;
                             case __D_Passive:
                                 enumParam = null;
-                            case Consumable(enumParam926):
-                                enumParam = enumParam926;
-                            case PreciousLoot(enumParam927):
-                                enumParam = enumParam927;
-                            case Meta(enumParam928):
-                                enumParam = enumParam928;
-                            case Perk(enumParam929):
-                                enumParam = enumParam929;
-                            case Skin(enumParam930):
-                                enumParam = enumParam930;
-                            case Head(enumParam931):
-                                enumParam = enumParam931;
-                            case Aspect(enumParam932):
-                                enumParam = enumParam932;
-                            case BossRushStatueUnlock(enumParam933):
-                                enumParam = enumParam933;
+                            case Consumable(id):
+                                enumParam = id;
+                            case PreciousLoot(id):
+                                enumParam = id;
+                            case Meta(id):
+                                enumParam = id;
+                            case Perk(id):
+                                enumParam = id;
+                            case Skin(id):
+                                enumParam = id;
+                            case Head(id):
+                                enumParam = id;
+                            case Aspect(id):
+                                enumParam = id;
+                            case BossRushStatueUnlock(id):
+                                enumParam = id;
                         }
                         ii2._itemData = dataItem2.byId.get(enumParam);
                     }
@@ -776,39 +776,39 @@ class Skill extends h2d.Layers {
             this.iconFg.set_visible(this.mainBg != null);
                         this.iconFg.set(null, "skillSlotLegendary");
             var iconBg2: HSprite = this.iconBg;
-                        var enumParam2: String;
+                        var kindId: String;
             iconBg2.set(null, "skillSlotFull");
             if (i._itemData == null) {
                 var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 switch (i.kind) {
-                    case Weapon(enumParam934):
-                        enumParam2 = enumParam934;
-                    case Active(enumParam935):
-                        enumParam2 = enumParam935;
-                    case Talisman(enumParam936):
-                        enumParam2 = enumParam936;
-                    case BagItem(enumParam937):
-                        enumParam2 = enumParam937;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam2 = null;
-                    case Consumable(enumParam938):
-                        enumParam2 = enumParam938;
-                    case PreciousLoot(enumParam939):
-                        enumParam2 = enumParam939;
-                    case Meta(enumParam940):
-                        enumParam2 = enumParam940;
-                    case Perk(enumParam941):
-                        enumParam2 = enumParam941;
-                    case Skin(enumParam942):
-                        enumParam2 = enumParam942;
-                    case Head(enumParam943):
-                        enumParam2 = enumParam943;
-                    case Aspect(enumParam944):
-                        enumParam2 = enumParam944;
-                    case BossRushStatueUnlock(enumParam945):
-                        enumParam2 = enumParam945;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                i._itemData = dataItem3.byId.get(enumParam2);
+                i._itemData = dataItem3.byId.get(kindId);
             }
             if (i._itemData.group == 7 || newActiveTiers.length == 0) {
                 this.setIconBgColors(16046925, null);
@@ -820,39 +820,39 @@ class Skill extends h2d.Layers {
                 this.iconFg.set_visible(this.mainBg != null);
                                 this.iconFg.set(null, "skillSlotColorless");
                 var iconBg3: HSprite = this.iconBg;
-                                var enumParam3: String;
+                                var kindId: String;
                 iconBg3.set(null, "skillSlotFull");
                 if (i._itemData == null) {
                     var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     switch (i.kind) {
-                        case Weapon(enumParam946):
-                            enumParam3 = enumParam946;
-                        case Active(enumParam947):
-                            enumParam3 = enumParam947;
-                        case Talisman(enumParam948):
-                            enumParam3 = enumParam948;
-                        case BagItem(enumParam949):
-                            enumParam3 = enumParam949;
+                        case Weapon(id):
+                            kindId = id;
+                        case Active(id):
+                            kindId = id;
+                        case Talisman(id):
+                            kindId = id;
+                        case BagItem(id):
+                            kindId = id;
                         case __D_Passive:
-                            enumParam3 = null;
-                        case Consumable(enumParam950):
-                            enumParam3 = enumParam950;
-                        case PreciousLoot(enumParam951):
-                            enumParam3 = enumParam951;
-                        case Meta(enumParam952):
-                            enumParam3 = enumParam952;
-                        case Perk(enumParam953):
-                            enumParam3 = enumParam953;
-                        case Skin(enumParam954):
-                            enumParam3 = enumParam954;
-                        case Head(enumParam955):
-                            enumParam3 = enumParam955;
-                        case Aspect(enumParam956):
-                            enumParam3 = enumParam956;
-                        case BossRushStatueUnlock(enumParam957):
-                            enumParam3 = enumParam957;
+                            kindId = null;
+                        case Consumable(id):
+                            kindId = id;
+                        case PreciousLoot(id):
+                            kindId = id;
+                        case Meta(id):
+                            kindId = id;
+                        case Perk(id):
+                            kindId = id;
+                        case Skin(id):
+                            kindId = id;
+                        case Head(id):
+                            kindId = id;
+                        case Aspect(id):
+                            kindId = id;
+                        case BossRushStatueUnlock(id):
+                            kindId = id;
                     }
-                    i._itemData = dataItem4.byId.get(enumParam3);
+                    i._itemData = dataItem4.byId.get(kindId);
                 }
                 if (i._itemData.group == 7 || newActiveTiers.length == 0) {
                     this.setIconBgColors(11714781, null);
@@ -1099,11 +1099,11 @@ class Skill extends h2d.Layers {
         }
         var flag3:Bool;
         if (this.ii != null && this.icon != null) {
-                var str:String; var enumParam:String;
-            str = i.getKindId();
-                var enumParam:String;
-            enumParam = this.ii.getKindId();
-            flag3 = str != enumParam;
+                var kindId:String; var enumParam:String;
+            kindId = i.getKindId();
+                var kindId2:String;
+            kindId2 = this.ii.getKindId();
+            flag3 = kindId != kindId2;
         } else {
             flag3 = true;
         }
@@ -1299,10 +1299,10 @@ class Skill extends h2d.Layers {
                 this.removeTierIcon();
             }
         } else {
-                var str:String; var enumParam:String;
-            str = i.getKindId();
+                var kindId:String; var enumParam:String;
+            kindId = i.getKindId();
                 var enumParam:String;
-            if (str == this.ii.getKindId()) {
+            if (kindId == this.ii.getKindId()) {
                 this.setBgColors(i, false);
                 this.setUpgradeLevel(i.getUpgradeLevel());
                 this.ii = i;
@@ -1446,20 +1446,20 @@ class Skill extends h2d.Layers {
             if (this.upIcon == null) {
                 var n: Null<Int>;
                 n = l - 1;
-                var value: Null<Float>;
-                value = 0.5;
-                var value2: Null<Float>;
-                value2 = 0.5;
-                if (value2 == null) {
-                    value2 = 0.0;
+                var pivotX: Null<Float>;
+                pivotX = 0.5;
+                var pivotY: Null<Float>;
+                pivotY = 0.5;
+                if (pivotY == null) {
+                    pivotY = 0.0;
                 }
-                if (value == null) {
-                    value = 0.0;
+                if (pivotX == null) {
+                    pivotX = 0.0;
                 }
                 if (n == null) {
                     n = 0;
                 }
-                this.upIcon = new h2d.Bitmap(Assets.gameElements.getTile("itemUpgrade", n, value, value2, null), null);
+                this.upIcon = new h2d.Bitmap(Assets.gameElements.getTile("itemUpgrade", n, pivotX, pivotY, null), null);
                 super.addChildAt(this.upIcon, Skill.DP_ICON);
                 this.onResize();
             }
@@ -1535,8 +1535,8 @@ class Skill extends h2d.Layers {
                 cptTxt = this.cptTxt;
                 var text: String;
                 text = cptTxt.text;
-                var str: String = (max == null ? null : Std.string(max));
-                cptTxt.set_text(text + "/" + str);
+                var max: String = (max == null ? null : Std.string(max));
+                cptTxt.set_text(text + "/" + max);
             }
         }
     }
@@ -2023,7 +2023,7 @@ class Skill extends h2d.Layers {
             lvlBg2.scaleY = pixelScale15;
             var lvlBg3: HSprite = this.lvlBg;
             var value17: Float = Skill.ICONBG_SIZE + (this.mainBg == null ? 0 : 2);
-            var n20: Int = Std.int(this.get_pixelScale() * value17);
+            var newSize2: Int = Std.int(this.get_pixelScale() * value17);
             var lvlBg4: HSprite = this.lvlBg;
             var iPoint2: h2d.col.IPoint;
             if (!lvlBg4.destroyed && lvlBg4.lib != null && lvlBg4.groupName != null && lvlBg4.frameData != null) {
@@ -2064,7 +2064,7 @@ class Skill extends h2d.Layers {
             }
             lvlBg4.rawTile.dx = iPoint2.x;
             lvlBg4.rawTile.dy = iPoint2.y;
-            var newSize:Float = n20;
+            var newSize:Float = newSize2;
             var rawTileWidth3: Float = lvlBg4.rawTile.width;
             var value18: Float = newSize - rawTileWidth3 * this.get_pixelScale();
             var x7: Float = Std.int(value18) >> 1;

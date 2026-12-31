@@ -629,34 +629,34 @@ class LevelStruct {
     }
 
     public function _createTeleport(ref: RoomNode, group: Null<Int>): RoomNode {
-        var flag: Bool;
-        var flag2: Bool;
+        var hasFlag: Bool;
+        var noFlag: Bool;
         var n: RoomNode = this.createNode("Teleport", null, group, null);
         if (ref.flags & 8 != 0) {
             var n2: Null<Int> = 15;
             var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
             if (n2 != null) {
-                flag = lInfosFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
+                hasFlag = lInfosFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
             } else {
                 if (null != null) {
-                    flag = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        flag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                     } else {
                         if (null != null) {
-                            flag = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                         } else {
-                            flag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
             }
-            flag2 = !flag;
+            noFlag = !hasFlag;
         } else {
-            flag2 = false;
+            noFlag = false;
         }
-        if (flag2) {
+        if (noFlag) {
             n.addFlag(RoomFlag.Outside);
         }
         return n;
@@ -744,11 +744,11 @@ class LevelStruct {
 
     public function pickRandomLoreRoom(a: Array<Rows.LoreRoomRow>): Rows.LoreRoomRow {
         var rlist: RandList<Rows.LoreRoomRow> = new RandList(this.rng.random, cast null);
-        var n: Int = 0;
-        while (n < a.length) {
-            var proba: Int = n;
-            var e: Rows.LoreRoomRow = a[n];
-            n++;
+        var i: Int = 0;
+        while (i < a.length) {
+            var proba: Int = i;
+            var e: Rows.LoreRoomRow = a[i];
+            i++;
             if (!tool.StoryManager.DEBUG_LORE && !this.canGenerateThisLoreRoom(e)) {
                 continue;
             }
@@ -893,33 +893,33 @@ class LevelStruct {
         if (l != null) {
             this.addLoreRoom(l, null);
         }
-        var flag: Bool;
+        var noFlag: Bool;
         if (this.user != null && this.user.game != null && this.user.game.spawnMimicInNextLevel && !this.user.game.get_isInSubMode()) {
             var n: Null<Int> = 0;
             var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
-            var flag2: Bool;
+            var hasFlag: Bool;
             if (null != null) {
-                flag2 = lInfosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                hasFlag = lInfosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    flag2 = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        flag2 = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                     } else {
                         if (n != null) {
-                            flag2 = lInfosFlagsProps.metaFlags & 1 << cast(n, Int) != 0;
+                            hasFlag = lInfosFlagsProps.metaFlags & 1 << cast(n, Int) != 0;
                         } else {
-                            flag2 = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
             }
-            flag = !flag2;
+            noFlag = !hasFlag;
         } else {
-            flag = false;
+            noFlag = false;
         }
-        if (flag) {
+        if (noFlag) {
             var loreRooms: Array<Rows.LoreRoomRow> = ([] : Array<Rows.LoreRoomRow>);
             for (item in (cast (cast (Data.loreRoom.all)) : Array<Rows.LoreRoomRow>)) {
                 var id2: String;

@@ -76,16 +76,16 @@ class Elevator extends en.Interactive {
         this.ty = (this.cy + 1) * 24;
         super.initLife(10000.0, null);
         super.setAffectS(22, 99999.0);
-        var value: Float = (this.yBottom - this.yTop + 1) / 15.0;
+        var maxSpeed2: Float = (this.yBottom - this.yTop + 1) / 15.0;
         var maxSpeed: Float = this.maxSpeed;
         var maxSpeed3: Float;
-        if (value < 2.0) {
+        if (maxSpeed2 < 2.0) {
             maxSpeed3 = 2.0;
         } else {
-            if (maxSpeed < value) {
+            if (maxSpeed < maxSpeed2) {
                 maxSpeed3 = maxSpeed;
             } else {
-                maxSpeed3 = value;
+                maxSpeed3 = maxSpeed2;
             }
         }
         this.speed = maxSpeed3;
@@ -211,18 +211,18 @@ class Elevator extends en.Interactive {
             }
             var rnd: ((Int) -> Int);
             rnd = (rnd1 == null ? Std.random : rnd1);
-            var get2: LibGroup;
-            get2 = assetsGameElements2.groups.get("largeChain");
-            var n2: Null<Int>;
-            n2 = rnd(get2.frames.length);
-            if (n2 == null) {
-                n2 = 0;
+            var group: LibGroup;
+            group = assetsGameElements2.groups.get("largeChain");
+            var rand: Null<Int>;
+            rand = rnd(group.frames.length);
+            if (rand == null) {
+                rand = 0;
             }
             if (bgChains.tile.isDisposed() && assetsGameElements2.pages.length == 1) {
                 bgChains.tile.setTexture(assetsGameElements2.pages[0].innerTex);
             }
             var e: HSpriteBE;
-            e = new HSpriteBE(bgChains, assetsGameElements2, "largeChain", n2);
+            e = new HSpriteBE(bgChains, assetsGameElements2, "largeChain", rand);
             var ePivot: SpritePivot;
             ePivot = e.pivot;
             ePivot.centerFactorX = 0.0;
@@ -271,10 +271,10 @@ class Elevator extends en.Interactive {
             }
             var rnd4: ((Int) -> Int);
             rnd4 = (rnd2 == null ? Std.random : rnd2);
-            var get3: LibGroup;
-            get3 = assetsGameElements3.groups.get("largeChain");
+            var group: LibGroup;
+            group = assetsGameElements3.groups.get("largeChain");
             var n4: Null<Int>;
-            n4 = rnd4(get3.frames.length);
+            n4 = rnd4(group.frames.length);
             if (n4 == null) {
                 n4 = 0;
             }
@@ -328,10 +328,10 @@ class Elevator extends en.Interactive {
             }
             var rnd5: ((Int) -> Int);
             rnd5 = (rnd3 == null ? Std.random : rnd3);
-            var get4: LibGroup;
-            get4 = assetsGameElements4.groups.get("largeChain");
+            var group: LibGroup;
+            group = assetsGameElements4.groups.get("largeChain");
             var n6: Null<Int>;
-            n6 = rnd5(get4.frames.length);
+            n6 = rnd5(group.frames.length);
             if (n6 == null) {
                 n6 = 0;
             }
@@ -516,12 +516,12 @@ class Elevator extends en.Interactive {
         this._level.fx.elevatorArrival(this);
         this._level.lAudio.playEventAt(this.sfxElevatorStop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
         var viewport: Viewport = this._level.viewport;
-        var value: Float = (this.cx + this.xr) * 24.0 - viewport.x;
-        var _abs54: Float = value < 0.0 ? -value : value;
+        var dx: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+        var _abs54: Float = dx < 0.0 ? -dx : dx;
         var flag: Bool;
         if (((viewport.wid >> 1) + 100 : Float) >= _abs54) {
-            var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
-            flag = (value2 < 0.0 ? -value2 : value2) <= ((viewport.hei >> 1) + 100 : Float);
+            var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+            flag = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + 100 : Float);
         } else {
             flag = false;
         }
@@ -557,9 +557,9 @@ class Elevator extends en.Interactive {
             if (e != this && !e.destroyed && (Std.is(e, en.Mob) || Std.is(e, en.Hero) || Std.is(e, en.Active)) && !e.cd.has("elevatorHit")) {
                 var flag2: Bool;
                 if (!((e.cy + e.yr) * 24.0 < (this.cy + this.yr) * 24.0 + 10.0) && !((this.cy + this.yr) * 24.0 + 48.0 < (e.cy + e.yr) * 24.0)) {
-                    var value2: Float;
-                    value2 = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-                    flag2 = (value2 < 0.0 ? -value2 : value2) >= (this.cWid * 0.5 + 0.35) * 24.0;
+                    var dx: Float;
+                    dx = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                    flag2 = (dx < 0.0 ? -dx : dx) >= (this.cWid * 0.5 + 0.35) * 24.0;
                 } else {
                     flag2 = true;
                 }
@@ -581,23 +581,23 @@ class Elevator extends en.Interactive {
                 eCd.setF("elevatorHit", 2.0 * e.cd.baseFps, false);
                 var a: tool.atk.AttackData;
                 if (Std.is(e, en.Hero)) {
-                    var obj: Dynamic;
-                    obj = 25;
+                    var baseDmg: Dynamic;
+                    baseDmg = 25;
                     var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                    a = tool.atk.AttackUtils.createFromMob(this, obj, levelMap.mobDmgTier);
+                    a = tool.atk.AttackUtils.createFromMob(this, baseDmg, levelMap.mobDmgTier);
                 } else {
-                    var obj2: Dynamic;
-                    obj2 = 500;
+                    var baseDmg: Dynamic;
+                    baseDmg = 500;
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                    a = tool.atk.AttackUtils.createFromHero(this, obj2, levelMap2.mobDmgTier);
+                    a = tool.atk.AttackUtils.createFromHero(this, baseDmg, levelMap2.mobDmgTier);
                 }
                 a.addTag(7);
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
                     var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    var value3: Float;
-                    value3 = dir * (0.4 + Math.random() * 0.09999999999999998);
-                    e.bump(value3, 0.0, null);
+                    var rand: Float;
+                    rand = dir * (0.4 + Math.random() * 0.09999999999999998);
+                    e.bump(rand, 0.0, null);
                     if (e.life <= 0) {
                         if (Std.is(e, en.Hero)) {
                             Achievements.setAchievement(EAchievement.FEAT_KILLYOURSELF_ELEVATOR);
@@ -673,9 +673,9 @@ class Elevator extends en.Interactive {
 			var mainShakeAmp2:Float = this.mainShakeAmp;
 			var me:pr.Game = pr.Game.ME;
 			var ftime2:Float = me.ftime;
-			var value2:Float = Math.cos(me.ftime * 0.3 + i * 1.4);
-			var value3:Float = 14.0 + mainShakeAmp2 * value2;
-			e.x = Std.int((14.0 + mainShakeAmp2 * value2 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0)));
+			var cosVal:Float = Math.cos(me.ftime * 0.3 + i * 1.4);
+			var value3:Float = 14.0 + mainShakeAmp2 * cosVal;
+			e.x = Std.int((14.0 + mainShakeAmp2 * cosVal > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0)));
 			i++;
 			e = eNext;
 		}
@@ -686,8 +686,8 @@ class Elevator extends en.Interactive {
 			var mainShakeAmp3:Float = this.mainShakeAmp;
 			var me2:pr.Game = pr.Game.ME;
 			var ftime3:Float = me2.ftime;
-			var value5:Float = Math.cos(0.3 + me2.ftime * 0.3 + i * 1.3);
-			var value6:Float = value4 + mainShakeAmp3 * value5;
+			var cosVal:Float = Math.cos(0.3 + me2.ftime * 0.3 + i * 1.3);
+			var value6:Float = value4 + mainShakeAmp3 * cosVal;
 			e.x = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0)));
 			i++;
 			e = eNext2;
@@ -701,8 +701,8 @@ class Elevator extends en.Interactive {
 			var value8:Float = this.bgShakeAmp * 3.0;
 			var me3:pr.Game = pr.Game.ME;
 			var ftime4:Float = me3.ftime;
-			var value9:Float = Math.cos(me3.ftime * 0.2 * shakeSpd + i2 * 0.8);
-			var value10:Float = value7 + value8 * value9;
+			var cosVal:Float = Math.cos(me3.ftime * 0.2 * shakeSpd + i2 * 0.8);
+			var value10:Float = value7 + value8 * cosVal;
 			e.x = Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0)));
 			i2++;
 			e = eNext3;
@@ -736,15 +736,15 @@ class Elevator extends en.Interactive {
                 if (!Std.is(e, en.Hero) && !Std.is(e, en.Active) && !Std.is(e, en.Mob) && !Std.is(e, en.inter.ItemDrop) && !Std.is(e, en.Loot) || Std.is(e, en.mob.S_LilStaphy)) {
                     continue;
                 }
-                var flag: Bool;
+                var inRange: Bool;
                 if (e.cx >= this.cx - this.cWid * 0.5 && e.cx < this.cx + this.cWid * 0.5) {
-                    var value: Float;
-                    value = (e.cy + e.yr) * 24.0 - (this.cy + this.yr) * 24.0;
-                    flag = (value < 0.0 ? -value : value) <= 2.0;
+                    var dy: Float;
+                    dy = (e.cy + e.yr) * 24.0 - (this.cy + this.yr) * 24.0;
+                    inRange = (dy < 0.0 ? -dy : dy) <= 2.0;
                 } else {
-                    flag = false;
+                    inRange = false;
                 }
-                if (flag) {
+                if (inRange) {
                     if (Std.is(e, en.Hero)) {
                         var viewport: Viewport;
                         viewport = this._level.viewport;
@@ -827,20 +827,20 @@ class Elevator extends en.Interactive {
                     e2Cd = e.cd;
                     var frames: Float;
                     frames = Math.ffloor(0.4 * e.cd.baseFps * 1000.0) / 1000.0;
-                    var get2: tool.Cooldown.ToolCdInst;
-                    get2 = e2Cd.fastCheck.get(e2Cd.key("overlapElevator"));
-                    if (get2 != null && frames < get2.frames && false) {
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = e2Cd.fastCheck.get(e2Cd.key("overlapElevator"));
+                    if (toolCdInst != null && frames < toolCdInst.frames && false) {
                         continue;
                     }
-                    if (frames <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            e2Cd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            e2Cd.fastCheck.remove(get2.k);
+                    if (frames <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            e2Cd.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            e2Cd.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get2 != null) {
-                            get2.frames = frames;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst;
                             cdInst = new tool.Cooldown.ToolCdInst(939524096, frames);
@@ -882,20 +882,20 @@ class Elevator extends en.Interactive {
             eCd = e.cd;
             var frames2: Float;
             frames2 = Math.ffloor(0.06 * e.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.ToolCdInst;
-            get3 = eCd.fastCheck.get(eCd.key("onElevator"));
-            if (get3 != null && frames2 < get3.frames && false) {
+            var toolCdInst: tool.Cooldown.ToolCdInst;
+            toolCdInst = eCd.fastCheck.get(eCd.key("onElevator"));
+            if (toolCdInst != null && frames2 < toolCdInst.frames && false) {
                 continue;
             }
-            if (frames2 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    eCd.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    eCd.fastCheck.remove(get3.k);
+            if (frames2 <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    eCd.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    eCd.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get3 != null) {
-                    get3.frames = frames2;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames2;
                 } else {
                     var cdInst2: tool.Cooldown.ToolCdInst;
                     cdInst2 = new tool.Cooldown.ToolCdInst(941621248, frames2);

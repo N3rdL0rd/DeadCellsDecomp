@@ -144,8 +144,8 @@ class Cannon extends en.active.Turret {
         }
         this.powerDistMul = cast(itemData.props.range, Float);
         this.rangeCase = Std.int(cast 11);
-        var n: Int = this.rangeCase + 1;
-        for (x in -this.rangeCase...n) {
+        var nextRangeCase: Int = this.rangeCase + 1;
+        for (x in -this.rangeCase...nextRangeCase) {
             super.addActiveCell(x, -1);
             super.addActiveCell(x, 0);
             super.addActiveCell(x, 1);
@@ -170,7 +170,7 @@ class Cannon extends en.active.Turret {
     public override function shoot(e: Entity): Void {
         var propsDps2: Float;
         var value: Float;
-        var value2: Float;
+        var propsDps4: Float;
         var itemData: Rows.ItemRow2;
         var itemData2: Rows.ItemRow2;
         var value4: Null<Float>;
@@ -216,8 +216,8 @@ class Cannon extends en.active.Turret {
                                     value = 0.9 + rand.rand() * 0.20000000000000007;
                                 }
                                 var value6: Float = propsDp * value;
-                                value2 = (Type.typeof(propsDps3[0]) == Type.ValueType.TInt ? Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) : value6);
-                                propsDps2 = value2;
+                                propsDps4 = (Type.typeof(propsDps3[0]) == Type.ValueType.TInt ? Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) : value6);
+                                propsDps2 = propsDps4;
                             }
                         } else {
                             if (flag) {
@@ -289,22 +289,22 @@ class Cannon extends en.active.Turret {
         rightCannon2.x = x;
         rightCannon2.y = y;
         var rightCannon3: HSprite = this.rightCannon;
-        var value: Float = (this.cd.has("shake") ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
-        rightCannon3.scaleX = 1.0 + value;
+        var rand: Float = (this.cd.has("shake") ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
+        rightCannon3.scaleX = 1.0 + rand;
         var rightCannon4: HSprite = this.rightCannon;
-        var value2: Float = (this.cd.has("shake") ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
-        rightCannon4.scaleY = 1.0 + value2;
+        var rand2: Float = (this.cd.has("shake") ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
+        rightCannon4.scaleY = 1.0 + rand2;
         var leftCannon2: HSprite = this.leftCannon;
         var x2: Float = this.get_shootX() + 16.0;
         var y2: Float = this.get_shootY() - 2.0 + d;
         leftCannon2.x = x2;
         leftCannon2.y = y2;
         var leftCannon3: HSprite = this.leftCannon;
-        var value3: Float = (this.cd.has("shake") ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
-        leftCannon3.scaleX = -1.0 + value3;
+        var rand3: Float = (this.cd.has("shake") ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
+        leftCannon3.scaleX = -1.0 + rand3;
         var leftCannon4: HSprite = this.leftCannon;
-        var value4: Float = (this.cd.has("shake") ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
-        leftCannon4.scaleY = 1.0 + value4;
+        var rand4: Float = (this.cd.has("shake") ? Math.random() * 0.1 * (Std.random(2) * 2 - 1) : 0.0);
+        leftCannon4.scaleY = 1.0 + rand4;
         if (!this.cd.has("noSparks")) {
             if (this.affects[37].length <= 0) {
                 this._level.fx.cannonSpark((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.sdir);

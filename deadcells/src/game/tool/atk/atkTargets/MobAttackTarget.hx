@@ -155,7 +155,7 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
 
     public override function postHitResultUpdate(atk: tool.atk.AttackData): Void {
         var inf: Rows.AffixRow;
-        var flag: Bool;
+        var hasDirectHitStunChance: Bool;
         var f: Float;
         var parent9: en.Mob;
         var parent3: en.Mob;
@@ -191,11 +191,11 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
             if (parent7._infos == null) {
                 parent7._infos = Data.mob.byId.get(parent7.type);
             }
-            flag = parent7._infos.props.directHitStunChance != null;
+            hasDirectHitStunChance = parent7._infos.props.directHitStunChance != null;
         } else {
-            flag = false;
+            hasDirectHitStunChance = false;
         }
-        if (flag && atk.breachBonus > -1.0) {
+        if (hasDirectHitStunChance && atk.breachBonus > -1.0) {
             var parent8: en.Mob = this.parent;
             if (parent8._infos == null) {
                 parent8._infos = Data.mob.byId.get(parent8.type);
@@ -246,12 +246,12 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
         if (this.parent.affects[107].length > 0) {
             var cd2: tool.Cooldown = this.parent.cd;
             var cd3: tool.Cooldown = this.parent.cd;
-            var value: Float = cast((cast Data.item.byId.get("RootTrap") : Rows.ItemRow2).props.effectCD, Float) * cd3.baseFps;
+            var frames: Float = cast((cast Data.item.byId.get("RootTrap") : Rows.ItemRow2).props.effectCD, Float) * cd3.baseFps;
             var flag2: Bool;
             if (cd2.has("rootTrapBuffLimit")) {
                 flag2 = true;
             } else {
-                cd2.setF("rootTrapBuffLimit", value, false);
+                cd2.setF("rootTrapBuffLimit", frames, false);
                 flag2 = false;
             }
             flag = !flag2;
@@ -268,12 +268,12 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
         if (this.parent.affects[106].length > 0) {
             var cd4: tool.Cooldown = this.parent.cd;
             var cd5: tool.Cooldown = this.parent.cd;
-            var value2: Float = cast((cast Data.item.byId.get("MarkBow") : Rows.ItemRow2).props.effectCD, Float) * cd5.baseFps;
+            var frames: Float = cast((cast Data.item.byId.get("MarkBow") : Rows.ItemRow2).props.effectCD, Float) * cd5.baseFps;
             var flag4: Bool;
             if (cd4.has("bowMarkLimit")) {
                 flag4 = true;
             } else {
-                cd4.setF("bowMarkLimit", value2, false);
+                cd4.setF("bowMarkLimit", frames, false);
                 flag4 = false;
             }
             flag3 = !flag4;
@@ -295,29 +295,29 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
                 var inf: Rows.ItemRow2 = Data.item.byId.get("P_ShareDamage");
                 var mobs: Array<en.Mob> = ([] : Array<en.Mob>);
                 for (item in (cast this.parent._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
-                    var flag: Bool;
+                    var inRange: Bool;
                     if (item != self.parent && item.affects[87].length > 0) {
                         var parent2: Entity = self.parent;
-                        var value: Float;
+                        var dist: Float;
                         if (parent2 == null) {
-                            value = 99999.0;
+                            dist = 99999.0;
                         } else {
-                            var value2: Float;
+                            var distSq: Float;
                             if (parent2 == null) {
-                                value2 = 99999.0;
+                                distSq = 99999.0;
                             } else {
                                 var heiScale: Float = 0.020833333333333332;
-                                var value3: Float = item.cx + item.xr - (parent2.cx + parent2.xr);
-                                var value4: Float = item.cy + item.yr - heiScale * item.hei - (parent2.cy + parent2.yr - heiScale * parent2.hei);
-                                value2 = value3 * value3 + value4 * value4;
+                                var dx: Float = item.cx + item.xr - (parent2.cx + parent2.xr);
+                                var targetCenterY: Float = item.cy + item.yr - heiScale * item.hei - (parent2.cy + parent2.yr - heiScale * parent2.hei);
+                                distSq = dx * dx + targetCenterY * targetCenterY;
                             }
-                            value = Math.sqrt(value2);
+                            dist = Math.sqrt(distSq);
                         }
-                        flag = value < cast(inf.props.range, Float);
+                        inRange = dist < cast(inf.props.range, Float);
                     } else {
-                        flag = false;
+                        inRange = false;
                     }
-                    if (flag) {
+                    if (inRange) {
                         mobs.push(item);
                     }
                 }

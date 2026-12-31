@@ -54,11 +54,11 @@ class Spikes extends en.LevelTrap {
         super.init();
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
-        var value: Float = Math.cos(this.ang - 1.57);
-        var n: Int = cx2 + Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
+        var cosVal: Float = Math.cos(this.ang - 1.57);
+        var cx: Int = cx2 + Std.int((cosVal > 0.0 ? cosVal + 0.5 : (cosVal < 0.0 ? cosVal - 0.5 : 0.0)));
         var cy2: Int = this.cy;
-        var value2: Float = Math.sin(this.ang - 1.57);
-        levelMap.addSpot(13, n, cy2 + Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))));
+        var sinVal: Float = Math.sin(this.ang - 1.57);
+        levelMap.addSpot(13, cx, cy2 + Std.int((sinVal > 0.0 ? sinVal + 0.5 : (sinVal < 0.0 ? sinVal - 0.5 : 0.0))));
         var ang: Float = this.ang;
         while (ang < -3.141592653589793) {
             ang += 6.283185307179586;
@@ -146,7 +146,7 @@ class Spikes extends en.LevelTrap {
                 x2_2 = x2;
             }
         }
-        var n2: Int = n | Std.int(x2_2 * 255.0 + 0.499) << 16;
+        var color: Int = n | Std.int(x2_2 * 255.0 + 0.499) << 16;
         var y2: Float = scrollerFogColor.y;
         var y2_2: Float;
         if (y2 < 0.0) {
@@ -158,7 +158,7 @@ class Spikes extends en.LevelTrap {
                 y2_2 = y2;
             }
         }
-        var n3: Int = n2 | Std.int(y2_2 * 255.0 + 0.499) << 8;
+        var n3: Int = color | Std.int(y2_2 * 255.0 + 0.499) << 8;
         var z2: Float = scrollerFogColor.z;
         var z2_2: Float;
         if (z2 < 0.0) {
@@ -205,11 +205,11 @@ class Spikes extends en.LevelTrap {
         }
         this.inGround = false;
         var viewport: Viewport = this._level.viewport;
-        var value: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+        var dx: Float = (this.cx + this.xr) * 24.0 - viewport.x;
         var flag: Bool;
-        if (((viewport.wid >> 1) + 48 : Float) >= (value < 0.0 ? -value : value)) {
-            var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
-            flag = (value2 < 0.0 ? -value2 : value2) <= ((viewport.hei >> 1) + 48 : Float);
+        if (((viewport.wid >> 1) + 48 : Float) >= (dx < 0.0 ? -dx : dx)) {
+            var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+            flag = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + 48 : Float);
         } else {
             flag = false;
         }
@@ -233,13 +233,13 @@ class Spikes extends en.LevelTrap {
 
     public override function dispose(): Void {
         super.dispose();
-        var map: LevelMap = this._level.map;
+        var levelMap: LevelMap = this._level.map;
         var cx2: Int = this.cx;
-        var value: Float = Math.cos(this.ang - 1.57);
-        var n: Int = cx2 + Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
+        var cosVal: Float = Math.cos(this.ang - 1.57);
+        var cx: Int = cx2 + Std.int((cosVal > 0.0 ? cosVal + 0.5 : (cosVal < 0.0 ? cosVal - 0.5 : 0.0)));
         var cy2: Int = this.cy;
-        var value2: Float = Math.sin(this.ang - 1.57);
-        map.removeSpot(13, n, cy2 + Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))));
+        var sinVal: Float = Math.sin(this.ang - 1.57);
+        levelMap.removeSpot(13, cx, cy2 + Std.int((sinVal > 0.0 ? sinVal + 0.5 : (sinVal < 0.0 ? sinVal - 0.5 : 0.0))));
     }
 
     public override function onTouch(e: Entity): Void {

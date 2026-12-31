@@ -40,22 +40,22 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
         this.cm.__add(function() {
         var heroCd: tool.Cooldown;
         var heroCd2: tool.Cooldown;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         var value: Float;
-        var get3: tool.Cooldown.ToolCdInst;
+        var toolCdInst2: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var get4: String = Lang.t.get("Comdemned to protect our dead.", null);
+        var label: String = Lang.t.get("Comdemned to protect our dead.", null);
         if (hero.life > 0 && !hero.destroyed) {
-            hero.say(get4, null, null, null);
+            hero.say(label, null, null, null);
             if (hero.lastSay != null) {
                 heroCd = hero.cd;
                 heroCd2 = hero.cd;
-                get2 = hero.cd.fastCheck.get(hero.cd.key("keepSaying"));
-                if (get2 == null) {
+                toolCdInst = hero.cd.fastCheck.get(hero.cd.key("keepSaying"));
+                if (toolCdInst == null) {
                     frames = 0.0;
                 } else {
-                    frames = get2.frames;
+                    frames = toolCdInst.frames;
                 }
                 heroCd.setF("keepSaying", frames / hero.cd.baseFps * 0.7 * heroCd2.baseFps, false);
                 hero.lastSay.hideBg();
@@ -68,22 +68,22 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
         this.cm.__add(function() {
         var heroCd: tool.Cooldown;
         var heroCd2: tool.Cooldown;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         var value: Float;
-        var get3: tool.Cooldown.ToolCdInst;
+        var toolCdInst2: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var get4: String = Lang.t.get("The wardens will recognize their own.", null);
+        var label: String = Lang.t.get("The wardens will recognize their own.", null);
         if (hero.life > 0 && !hero.destroyed) {
-            hero.say(get4, null, null, null);
+            hero.say(label, null, null, null);
             if (hero.lastSay != null) {
                 heroCd = hero.cd;
                 heroCd2 = hero.cd;
-                get2 = hero.cd.fastCheck.get(hero.cd.key("keepSaying"));
-                if (get2 == null) {
+                toolCdInst = hero.cd.fastCheck.get(hero.cd.key("keepSaying"));
+                if (toolCdInst == null) {
                     frames = 0.0;
                 } else {
-                    frames = get2.frames;
+                    frames = toolCdInst.frames;
                 }
                 heroCd.setF("keepSaying", frames / hero.cd.baseFps * 0.7 * heroCd2.baseFps, false);
                 hero.lastSay.hideBg();

@@ -136,12 +136,12 @@ class Trident extends tool.Cooldown.Weapon {
                 n = (value > 0.0 ? 1 : -1);
                 var value2: Float;
                 value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-                var value3: Float;
+                var absDiff: Float;
                 if (owner2.get_pf() == null) {
-                    value3 = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value4: Float;
-                    value4 = owner2.cx + owner2.xr;
+                    var ownerCellX: Float;
+                    ownerCellX = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner2.get_pf().left;
@@ -150,11 +150,11 @@ class Trident extends tool.Cooldown.Weapon {
                         pf = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var value5: Float;
-                    value5 = value4 - left;
-                    value3 = (value5 < 0.0 ? -value5 : value5);
+                    var diff: Float;
+                    diff = ownerCellX - left;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                if (value2 < value3) {
+                if (value2 < absDiff) {
                     (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
@@ -416,9 +416,9 @@ class Trident extends tool.Cooldown.Weapon {
                                 value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
                             }
                         }
-                        var value11: Float = (stabbedEntity.cx + stabbedEntity.xr) * 24.0;
-                        var value12: Float = (stabbedEntity.cy + stabbedEntity.yr) * 24.0 - stabbedEntity.hei * 0.5;
-                        flag3 = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + stabbedEntity.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + stabbedEntity.radius);
+                        var stabbedEntityX: Float = (stabbedEntity.cx + stabbedEntity.xr) * 24.0;
+                        var stabbedEntityCenterY: Float = (stabbedEntity.cy + stabbedEntity.yr) * 24.0 - stabbedEntity.hei * 0.5;
+                        flag3 = (value9 - stabbedEntityX) * (value9 - stabbedEntityX) + (value10 - stabbedEntityCenterY) * (value10 - stabbedEntityCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + stabbedEntity.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + stabbedEntity.radius);
                     } else {
                         var value13: Float;
                         if (area.relativeTo == null) {
@@ -533,13 +533,13 @@ class Trident extends tool.Cooldown.Weapon {
                 var infProps: Rows.StrikeRowProps = inf.props;
                 var propsTick: Float = cast(infProps.tick, Float);
                 var e1Cd2: tool.Cooldown = e.cd;
-                var value26: Float = propsTick * e1Cd2.baseFps;
+                var frames: Float = propsTick * e1Cd2.baseFps;
                 var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = e1Cd.fastCheck;
                 var flag11: Bool;
                 if (fastCheck2.exists(1415577600)) {
                     flag11 = true;
                 } else {
-                    e1Cd.setF("tridentBump", value26, false);
+                    e1Cd.setF("tridentBump", frames, false);
                     flag11 = false;
                 }
                 flag10 = !flag11;
@@ -626,13 +626,13 @@ class Trident extends tool.Cooldown.Weapon {
                         infProps5 = inf.props;
                         var value29: Float = cast(infProps5.tick, Float) * 2.0;
                         var cd3: tool.Cooldown = this.cd;
-                        var value30: Float = value29 * cd3.baseFps;
+                        var frames: Float = value29 * cd3.baseFps;
                         var fastCheck5: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = cd2.fastCheck;
                         var flag13: Bool;
                         if (fastCheck5.exists(1417674752)) {
                             flag13 = true;
                         } else {
-                            cd2.setF("tridentHitFx", value30, false);
+                            cd2.setF("tridentHitFx", frames, false);
                             flag13 = false;
                         }
                         flag12 = !flag13;

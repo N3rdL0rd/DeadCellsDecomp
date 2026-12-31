@@ -95,26 +95,26 @@ class TierItemFoundScoring extends GameCinematic {
         }
     }, 0, null);
             this.cm.__add(function() {
-        var value2: Float;
+        var absDiff: Float;
         var left: Int;
         var value3: Float = hero.dir * 0.1;
         if (hero.life > 0 && !hero.destroyed) {
             var n: Int = (value3 > 0.0 ? 1 : -1);
             var value4: Float = 0.5 + (hero.dx + hero.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
             if (hero.get_pf() == null) {
-                value2 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value5: Float = hero.cx + hero.xr;
+                var heroCellX: Float = hero.cx + hero.xr;
                 if (n == -1) {
                     left = hero.get_pf().left;
                 } else {
                     var pf: Platform = hero.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value6: Float = value5 - left;
-                value2 = (value6 < 0.0 ? -value6 : value6);
+                var diff: Float = heroCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value4 < value2) {
+            if (value4 < absDiff) {
                 hero.bump(value3, 0.0, true);
             }
         }
@@ -192,33 +192,33 @@ class TierItemFoundScoring extends GameCinematic {
         }, 100, null);
         }
         this.cm.__add(function() {
-        var value2: Float;
+        var absDiff: Float;
         var left: Int;
         var value3: Float = hero.dir * 0.1;
         if (hero.life > 0 && !hero.destroyed) {
             var n: Int = (value3 > 0.0 ? 1 : -1);
             var value4: Float = 0.5 + (hero.dx + hero.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
             if (hero.get_pf() == null) {
-                value2 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value5: Float = hero.cx + hero.xr;
+                var heroCellX: Float = hero.cx + hero.xr;
                 if (n == -1) {
                     left = hero.get_pf().left;
                 } else {
                     var pf: Platform = hero.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value6: Float = value5 - left;
-                value2 = (value6 < 0.0 ? -value6 : value6);
+                var diff: Float = heroCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value4 < value2) {
+            if (value4 < absDiff) {
                 hero.bump(value3, 0.0, true);
             }
         }
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function() {
-        var value7: Float;
+        var absDiff: Float;
         var left2: Int;
         var n: Float = -hero.dir * 0.05;
         var life: Int = hero.life;
@@ -226,19 +226,19 @@ class TierItemFoundScoring extends GameCinematic {
             var n2: Int = (n > 0.0 ? 1 : -1);
             var value5: Float = 0.5 + (hero.dx + hero.bdx + (n < 0.0 ? -n : n)) * 5.0;
             if (hero.get_pf() == null) {
-                value7 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value6: Float = hero.cx + hero.xr;
+                var heroCellX: Float = hero.cx + hero.xr;
                 if (n2 == -1) {
                     left2 = hero.get_pf().left;
                 } else {
                     var pf: Platform = hero.get_pf();
                     left2 = pf.left + pf.wid - 1 + 1;
                 }
-                var value: Float = value6 - left2;
-                value7 = (value < 0.0 ? -value : value);
+                var diff: Float = heroCellX - left2;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value5 < value7) {
+            if (value5 < absDiff) {
                 hero.bump(n, 0.0, true);
             }
         }

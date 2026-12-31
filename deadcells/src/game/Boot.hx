@@ -120,8 +120,8 @@ class Boot extends hxd.App {
         while (true) {
             var str: String = Std.string(i);
             var str2: String = file + str;
-            var str3: String = str2 + ".pak";
-            var exists: Bool = hxd.File.exists(str3);
+            var file2: String = str2 + ".pak";
+            var exists: Bool = hxd.File.exists(file2);
             if (!exists) {
                 break;
             }

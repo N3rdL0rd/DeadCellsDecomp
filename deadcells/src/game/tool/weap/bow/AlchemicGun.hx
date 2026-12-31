@@ -47,14 +47,14 @@ class AlchemicGun extends tool.weap.BaseBow {
             return (owner2.cy + owner2.yr) * 24.0 - 24.0;
         }
         var owner3: en.Hero = this.owner;
-        var value: Float = owner3.cy + owner3.yr;
+        var ownerCellY: Float = owner3.cy + owner3.yr;
         var n: Int = (this.gunCycle : Int) % 3;
         var n2: Int = switch (n) {
             case 0: 40;
             case 1: 42;
             default: 50;
         }
-        return value * 24.0 - n2;
+        return ownerCellY * 24.0 - n2;
     }
 
     public override function onBowCharging(r: Float): Void {
@@ -335,11 +335,11 @@ class AlchemicGun extends tool.weap.BaseBow {
 		var ang: Float = super.getBowTargetAng(cast 11, null, false);
 		var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
 		atk.overrideBaseDamage(0);
-		var value: Null<Float> = cast 1;
-		if (value == null) {
-			value = 1.0;
+		var spd: Null<Float> = cast 1;
+		if (spd == null) {
+			spd = 1.0;
 		}
-		var b: en.Bullet = new en.Bullet(this.owner, atk, ang, value, "smallArrow");
+		var b: en.Bullet = new en.Bullet(this.owner, atk, ang, spd, "smallArrow");
 		b.init();
 		b.enableHeroFalling(null);
 		b.shootFromWeapon(this);
@@ -354,8 +354,8 @@ class AlchemicGun extends tool.weap.BaseBow {
 			value2 = 1.0;
 		}
 		b.removeAllLights(true);
-		var value3: Float = 0.9 + Math.random() * 0.20000000000000007;
-		b.createLight(glowColor, 1.2 * cast(value2, Float), 5.0 * value3, 0.35);
+		var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
+		b.createLight(glowColor, 1.2 * cast(value2, Float), 5.0 * rand, 0.35);
 		b.onBulletHit = (e, a) -> {
 			if (!e.dontStopBullets) this.explode(b, e);
 		};
@@ -376,23 +376,23 @@ class AlchemicGun extends tool.weap.BaseBow {
 				if (item3._itemData == null) {
 					var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
 					var kind2: tool.InventItemKind = item3.kind;
-					var enumParam2: String;
+					var kindId: String;
 					switch (kind2) {
-						case tool.InventItemKind.Weapon(enumParam): enumParam2 = enumParam;
-						case tool.InventItemKind.Active(enumParam): enumParam2 = enumParam;
-						case tool.InventItemKind.Talisman(enumParam): enumParam2 = enumParam;
-						case tool.InventItemKind.BagItem(enumParam): enumParam2 = enumParam;
-						case tool.InventItemKind.__D_Passive: enumParam2 = null;
-						case tool.InventItemKind.Consumable(enumParam): enumParam2 = enumParam;
-						case tool.InventItemKind.PreciousLoot(enumParam): enumParam2 = enumParam;
-						case tool.InventItemKind.Meta(enumParam): enumParam2 = enumParam;
-						case tool.InventItemKind.Perk(enumParam): enumParam2 = enumParam;
-						case tool.InventItemKind.Skin(enumParam): enumParam2 = enumParam;
-						case tool.InventItemKind.Head(enumParam): enumParam2 = enumParam;
-						case tool.InventItemKind.Aspect(enumParam): enumParam2 = enumParam;
-						case tool.InventItemKind.BossRushStatueUnlock(enumParam): enumParam2 = enumParam;
+						case tool.InventItemKind.Weapon(id): kindId = id;
+						case tool.InventItemKind.Active(id): kindId = id;
+						case tool.InventItemKind.Talisman(id): kindId = id;
+						case tool.InventItemKind.BagItem(id): kindId = id;
+						case tool.InventItemKind.__D_Passive: kindId = null;
+						case tool.InventItemKind.Consumable(id): kindId = id;
+						case tool.InventItemKind.PreciousLoot(id): kindId = id;
+						case tool.InventItemKind.Meta(id): kindId = id;
+						case tool.InventItemKind.Perk(id): kindId = id;
+						case tool.InventItemKind.Skin(id): kindId = id;
+						case tool.InventItemKind.Head(id): kindId = id;
+						case tool.InventItemKind.Aspect(id): kindId = id;
+						case tool.InventItemKind.BossRushStatueUnlock(id): kindId = id;
 					}
-					item3._itemData = dataItem.byId.get(enumParam2);
+					item3._itemData = dataItem.byId.get(kindId);
 				}
 				var props3 = item3._itemData.props;
 				var duration: Float = cast(props3.duration, Float);
@@ -400,23 +400,23 @@ class AlchemicGun extends tool.weap.BaseBow {
 				if (item4._itemData == null) {
 					var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
 					var kind3: tool.InventItemKind = item4.kind;
-					var enumParam3: String;
+					var kindId: String;
 					switch (kind3) {
-						case tool.InventItemKind.Weapon(enumParam): enumParam3 = enumParam;
-						case tool.InventItemKind.Active(enumParam): enumParam3 = enumParam;
-						case tool.InventItemKind.Talisman(enumParam): enumParam3 = enumParam;
-						case tool.InventItemKind.BagItem(enumParam): enumParam3 = enumParam;
-						case tool.InventItemKind.__D_Passive: enumParam3 = null;
-						case tool.InventItemKind.Consumable(enumParam): enumParam3 = enumParam;
-						case tool.InventItemKind.PreciousLoot(enumParam): enumParam3 = enumParam;
-						case tool.InventItemKind.Meta(enumParam): enumParam3 = enumParam;
-						case tool.InventItemKind.Perk(enumParam): enumParam3 = enumParam;
-						case tool.InventItemKind.Skin(enumParam): enumParam3 = enumParam;
-						case tool.InventItemKind.Head(enumParam): enumParam3 = enumParam;
-						case tool.InventItemKind.Aspect(enumParam): enumParam3 = enumParam;
-						case tool.InventItemKind.BossRushStatueUnlock(enumParam): enumParam3 = enumParam;
+						case tool.InventItemKind.Weapon(id): kindId = id;
+						case tool.InventItemKind.Active(id): kindId = id;
+						case tool.InventItemKind.Talisman(id): kindId = id;
+						case tool.InventItemKind.BagItem(id): kindId = id;
+						case tool.InventItemKind.__D_Passive: kindId = null;
+						case tool.InventItemKind.Consumable(id): kindId = id;
+						case tool.InventItemKind.PreciousLoot(id): kindId = id;
+						case tool.InventItemKind.Meta(id): kindId = id;
+						case tool.InventItemKind.Perk(id): kindId = id;
+						case tool.InventItemKind.Skin(id): kindId = id;
+						case tool.InventItemKind.Head(id): kindId = id;
+						case tool.InventItemKind.Aspect(id): kindId = id;
+						case tool.InventItemKind.BossRushStatueUnlock(id): kindId = id;
 					}
-					item4._itemData = dataItem2.byId.get(enumParam3);
+					item4._itemData = dataItem2.byId.get(kindId);
 				}
 				var propsDps: Dynamic = item4._itemData.props.dps;
 				level.addAreaAffectS(cx, cy, aoe, 90, duration * 0.33, Const.scaleHeroValueToTier(propsDps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);

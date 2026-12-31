@@ -62,12 +62,12 @@ class Scribe extends en.inter.Npc {
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
                     var frames: Float;
-                    var get2: tool.Cooldown.ToolCdInst;
-                    get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                    if (get2 == null) {
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                    if (toolCdInst == null) {
                         frames = 0.0;
                     } else {
-                        frames = get2.frames;
+                        frames = toolCdInst.frames;
                     }
                     cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
@@ -89,13 +89,13 @@ class Scribe extends en.inter.Npc {
                     cd4 = this.cd;
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
-                    var get4: tool.Cooldown.ToolCdInst;
-                    get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                     var frames2: Float;
-                    if (get4 == null) {
+                    if (toolCdInst == null) {
                         frames2 = 0.0;
                     } else {
-                        frames2 = get4.frames;
+                        frames2 = toolCdInst.frames;
                     }
                     cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();

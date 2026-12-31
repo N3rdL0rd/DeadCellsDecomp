@@ -340,13 +340,13 @@ class Greenhouse extends level.LevelStruct {
         var rn: { var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; };
         for (gh in this.rightGreenhouses.concat(cast this.leftGreenhouses)) {
             if (gh.getMaxDepth() >= 0) {
-                var list: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>;
-                list = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
+                var bots2: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>;
+                bots2 = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
                 for (bottomRoom in gh.get_bottomRooms()) {
-                    list.push({ room: bottomRoom, node: gh.getMazeNode(bottomRoom), data: gh });
+                    bots2.push({ room: bottomRoom, node: gh.getMazeNode(bottomRoom), data: gh });
                 }
                 var bots: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>;
-                bots = list;
+                bots = bots2;
                 var concat: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>;
                 concat = cast availableRooms.concat(bots);
                 availableRooms = concat;
@@ -363,13 +363,13 @@ class Greenhouse extends level.LevelStruct {
                 availableRooms2.push(availableRoom);
             }
         }
-        var list2: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
+        var availableRooms3: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
         for (availableRoom2 in availableRooms2) {
             if (exitRoom == null || availableRoom2.data != exitRoom.data || 1.0 < Math.abs(availableRoom2.node.x - exitRoom.node.x)) {
-                list2.push(availableRoom2);
+                availableRooms3.push(availableRoom2);
             }
         }
-        availableRooms = list2;
+        availableRooms = availableRooms3;
         var list3: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
         for (availableRoom3 in availableRooms) {
             if (availableRoom3.data.isCorner(availableRoom3.node)) {
@@ -405,20 +405,20 @@ class Greenhouse extends level.LevelStruct {
             }
             tp.set_parent(rn.room);
             this.deadends.remove(rn.room);
-            var list5: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
+            var priorityRooms2: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
             for (priorityRoom in priorityRooms) {
                 if (priorityRoom.data != rn.data || 1.0 < Math.abs(priorityRoom.node.x - rn.node.x)) {
-                    list5.push(priorityRoom);
+                    priorityRooms2.push(priorityRoom);
                 }
             }
-            priorityRooms = list5;
-            var list6: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
+            priorityRooms = priorityRooms2;
+            var otherRooms2: Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }> = ([] : Array<{ var data: Pkg_level_struct_Greenhouse_GreenhouseData; var node: tool.Labyrinth.LabyrinthNode; var room: RoomNode; }>);
             for (otherRoom in otherRooms) {
                 if (otherRoom.data != rn.data || 1.0 < Math.abs(otherRoom.node.x - rn.node.x)) {
-                    list6.push(otherRoom);
+                    otherRooms2.push(otherRoom);
                 }
             }
-            otherRooms = list6;
+            otherRooms = otherRooms2;
         }
     }
 

@@ -118,12 +118,12 @@ class Boomerang extends Entity {
         }
         var cd2: tool.Cooldown = this.cd;
         var n: Int = -1681915904 | (e.__uid & 2097151);
-        var value: Float = cast(this.inf.props.tick, Float) * this.cd.baseFps;
+        var frames: Float = cast(this.inf.props.tick, Float) * this.cd.baseFps;
         var flag: Bool;
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setF(n, value, false);
+            cd2._setF(n, frames, false);
             flag = false;
         }
         if (!flag && this.onTouchTarget(e)) {
@@ -148,53 +148,53 @@ class Boomerang extends Entity {
 
     public function retrieve(): Void {
         var flag: Bool;
-        var flag2: Bool;
+        var parentAlive: Bool;
         var flag3: Bool;
-        var flag4: Bool;
+        var hasAmmo: Bool;
         var maxAmmo: Int;
         var maxAmmo2: Int;
         var maxAmmo3: Int;
         var cd2: tool.Cooldown = this.cd;
-        var value: Float = 99999.0 * this.cd.baseFps;
+        var frames: Float = 99999.0 * this.cd.baseFps;
         if (cd2.has("retrieved")) {
             flag = true;
         } else {
-            cd2.setF("retrieved", value, false);
+            cd2.setF("retrieved", frames, false);
             flag = false;
         }
         if (!flag && this.parent != null) {
             var parent: Entity = this.parent;
-            flag2 = parent.life > 0 && !parent.destroyed;
+            parentAlive = parent.life > 0 && !parent.destroyed;
         } else {
-            flag2 = false;
+            parentAlive = false;
         }
-        if (flag2) {
+        if (parentAlive) {
             var item: tool.InventItem = this.item;
-            var n: Int = item.ammo + 1;
+            var nextAmmo: Int = item.ammo + 1;
             if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
                 flag3 = false;
             } else {
                 flag3 = item.getKindId() != null;
             }
             if (flag3) {
-                flag4 = item.getItemData().commonProps.ammo != null;
+                hasAmmo = item.getItemData().commonProps.ammo != null;
             } else {
-                flag4 = false;
+                hasAmmo = false;
             }
-            if (flag4) {
+            if (hasAmmo) {
                 maxAmmo = item.getMaxAmmo();
-                if (n < 0) {
+                if (nextAmmo < 0) {
                     maxAmmo2 = 0;
                 } else {
-                    if (maxAmmo < n) {
+                    if (maxAmmo < nextAmmo) {
                         maxAmmo2 = maxAmmo;
                     } else {
-                        maxAmmo2 = n;
+                        maxAmmo2 = nextAmmo;
                     }
                 }
                 maxAmmo3 = maxAmmo2;
             } else {
-                maxAmmo3 = n;
+                maxAmmo3 = nextAmmo;
             }
             @:bypassAccessor item.ammo = maxAmmo3;
             HUD.ME.updateAmmo(this.item);
@@ -248,14 +248,14 @@ class Boomerang extends Entity {
         }
         if (this.comingBack) {
             var parent4: Entity = this.parent;
-            var value: Float = (parent4 == null ? 0.0 : Math.atan2((parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parent4.cx + parent4.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+            var ang3: Float = (parent4 == null ? 0.0 : Math.atan2((parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parent4.cx + parent4.xr) * 24.0 - (this.cx + this.xr) * 24.0));
             var ang2: Float = this.ang;
-            var value2: Float = value;
-            while (value2 < -3.141592653589793) {
-                value2 += 6.283185307179586;
+            var ang4: Float = ang3;
+            while (ang4 < -3.141592653589793) {
+                ang4 += 6.283185307179586;
             }
-            while (value2 > 3.141592653589793) {
-                value2 -= 6.283185307179586;
+            while (ang4 > 3.141592653589793) {
+                ang4 -= 6.283185307179586;
             }
             var ang: Float = ang2;
             while (ang < -3.141592653589793) {
@@ -264,7 +264,7 @@ class Boomerang extends Entity {
             while (ang > 3.141592653589793) {
                 ang -= 6.283185307179586;
             }
-            var value3: Float = value2 - ang;
+            var value3: Float = ang4 - ang;
             while (value3 < -3.141592653589793) {
                 value3 += 6.283185307179586;
             }
@@ -277,14 +277,14 @@ class Boomerang extends Entity {
             }
 this.ang += ({
             var parent2: Entity = this.parent;
-            var value4: Float = (parent2 == null ? 0.0 : Math.atan2((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parent2.cx + parent2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+            var ang: Float = (parent2 == null ? 0.0 : Math.atan2((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (parent2.cx + parent2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
             var ang4: Float = this.ang;
-            var value5: Float = value4;
-            while (value5 < -3.141592653589793) {
-                value5 += 6.283185307179586;
+            var ang2: Float = ang;
+            while (ang2 < -3.141592653589793) {
+                ang2 += 6.283185307179586;
             }
-            while (value5 > 3.141592653589793) {
-                value5 -= 6.283185307179586;
+            while (ang2 > 3.141592653589793) {
+                ang2 -= 6.283185307179586;
             }
             var ang3: Float = ang4;
             while (ang3 < -3.141592653589793) {
@@ -293,7 +293,7 @@ this.ang += ({
             while (ang3 > 3.141592653589793) {
                 ang3 -= 6.283185307179586;
             }
-            var value6: Float = value5 - ang3;
+            var value6: Float = ang2 - ang3;
             while (value6 < -3.141592653589793) {
                 value6 += 6.283185307179586;
             }
@@ -306,17 +306,17 @@ this.ang += ({
             var origin: tool.FPoint = this.origin;
             var x2: Float = origin.x;
             var y2: Float = origin.y;
-            var value7: Float = (this.cx + this.xr) * 24.0;
-            var value8: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            if (Math.sqrt((value7 - x2) * (value7 - x2) + (value8 - y2) * (value8 - y2)) / 24.0 >= this.maxDistCase) {
+            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            if (Math.sqrt((xPx - x2) * (xPx - x2) + (centerY - y2) * (centerY - y2)) / 24.0 >= this.maxDistCase) {
                 this.comeBack(false);
             }
         }
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-        var n: Int = this.cx + this.dir;
+        var cx: Int = this.cx + this.dir;
         var cy2: Int = this.cy;
         var flag2: Bool;
-        if (levelMap.hasColl(n, cy2)) {
+        if (levelMap.hasColl(cx, cy2)) {
             var dx2: Float = this.dx;
             flag2 = (dx2 > 0.0 ? 1 : (dx2 < 0.0 ? -1 : 0)) == this.dir;
         } else {
@@ -347,23 +347,23 @@ this.ang += ({
         var flag4: Bool;
         if (this.comingBack) {
             var parent5: Entity = this.parent;
-            var value9: Float;
+            var dist: Float;
             if (parent5 == null) {
-                value9 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value10: Float;
+                var distSq: Float;
                 if (parent5 == null) {
-                    value10 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value11: Float;
-                    value11 = this.cx + this.xr - (parent5.cx + parent5.xr);
-                    var value12: Float;
-                    value12 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent5.cy + parent5.yr - 0.020833333333333332 * parent5.hei);
-                    value10 = value11 * value11 + value12 * value12;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (parent5.cx + parent5.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent5.cy + parent5.yr - 0.020833333333333332 * parent5.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value9 = Math.sqrt(value10);
+                dist = Math.sqrt(distSq);
             }
-            flag4 = value9 <= 0.6;
+            flag4 = dist <= 0.6;
         } else {
             flag4 = false;
         }

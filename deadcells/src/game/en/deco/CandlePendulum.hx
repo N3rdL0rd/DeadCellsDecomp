@@ -45,20 +45,20 @@ class CandlePendulum extends en.deco.Pendulum {
             if (str == null || dcFrame < 0 || !slib3.groups.exists(str)) {
                 flag = false;
             } else {
-                var get2: LibGroup = slib3.groups.get(str);
-                flag = dcFrame < get2.frames.length && get2.frames[dcFrame] != null;
+                var group: LibGroup = slib3.groups.get(str);
+                flag = dcFrame < group.frames.length && group.frames[dcFrame] != null;
             }
         } else {
             flag = false;
         }
         if (flag) {
-            var f1: Null<Int> = dcFrame;
+            var dcFrame: Null<Int> = dcFrame;
             var smoothVal1: Null<Bool> = null;
             var dcNp1: Null<h2d.Object> = null;
-            if (f1 == null) {
-                f1 = 0;
+            if (dcFrame == null) {
+                dcFrame = 0;
             }
-            dc = new HSprite(this._level.slib, tname + "_noblood", f1, null);
+            dc = new HSprite(this._level.slib, tname + "_noblood", dcFrame, null);
             if (dcNp1 != null) {
                 dcNp1.addChild(dc);
             }
@@ -71,13 +71,13 @@ class CandlePendulum extends en.deco.Pendulum {
                 dc.smooth = smoothVal1;
             }
         } else {
-            var f2: Null<Int> = dcFrame;
+            var dcFrame: Null<Int> = dcFrame;
             var smoothVal2: Null<Bool> = null;
             var dcNp2: Null<h2d.Object> = null;
-            if (f2 == null) {
-                f2 = 0;
+            if (dcFrame == null) {
+                dcFrame = 0;
             }
-            dc = new HSprite(this._level.slib, tname, f2, null);
+            dc = new HSprite(this._level.slib, tname, dcFrame, null);
             if (dcNp2 != null) {
                 dcNp2.addChild(dc);
             }

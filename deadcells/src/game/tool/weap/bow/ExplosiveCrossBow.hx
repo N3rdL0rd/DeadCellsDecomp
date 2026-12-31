@@ -60,24 +60,24 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
             var e: Entity = e.next();
             var flag: Bool;
             if (e != te && e.life > 0 && !e.destroyed && e.canBeHitBy(this.owner)) {
-                var value: Float;
+                var dist: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var heiScale: Float = 0.020833333333333332;
-                        var value3: Float;
-                        value3 = (b.cx + b.xr) - (e.cx + e.xr);
+                        var dx: Float;
+                        dx = (b.cx + b.xr) - (e.cx + e.xr);
                         var dy: Float = ((b.cy + b.yr) - heiScale * b.hei) - ((e.cy + e.yr) - heiScale * e.hei);
-                        value2 = value3 * value3 + dy * dy;
+                        distSq = dx * dx + dy * dy;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
                 var curSkillInf: Rows.StrikeRow = this.get_curSkillInf();
-                flag = value <= cast(curSkillInf.props.range, Float);
+                flag = dist <= cast(curSkillInf.props.range, Float);
             } else {
                 flag = false;
             }
@@ -106,38 +106,38 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                 if (flag3) {
                     flag2 = sightB.sightCheckCase((e.cx - 1), e.cy, (null : Null<Int>)) || sightB.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
-                    var n: Int;
-                    n = Std.int((sightB.cx + sightB.xr) * 24.0 / 24.0);
-                    var n2: Int;
-                    n2 = Std.int((((sightB.cy + sightB.yr) * 24.0) - sightB.hei * 0.5) / 24.0);
-                    var n3: Int;
-                    n3 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                    var n4: Int;
-                    n4 = Std.int((((e.cy + e.yr) * 24.0) - e.hei * 0.5) / 24.0);
+                    var sightBCx: Int;
+                    sightBCx = Std.int((sightB.cx + sightB.xr) * 24.0 / 24.0);
+                    var sightBCenterCy: Int;
+                    sightBCenterCy = Std.int((((sightB.cy + sightB.yr) * 24.0) - sightB.hei * 0.5) / 24.0);
+                    var eCx: Int;
+                    eCx = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var eCenterCy: Int;
+                    eCenterCy = Std.int((((e.cy + e.yr) * 24.0) - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n5: Int;
-                        n5 = n;
+                        n5 = sightBCx;
                         var n6: Int;
-                        n6 = n2;
+                        n6 = sightBCenterCy;
                         var n7: Int;
-                        n7 = n3;
+                        n7 = eCx;
                         var n8: Int;
-                        n8 = n4;
+                        n8 = eCenterCy;
                         var levelMap2: LevelMap = (sightB._level == null ? null : sightB._level.map);
                         var levelMap3: LevelMap;
                         var flag4: Bool;
-                        if (!(n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei) || (n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei ? levelMap2.collisions[n + n2 * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[n + n2 * levelMap2.wid] & 4 == 0) {
+                        if (!(sightBCx >= 0 && sightBCx < levelMap2.wid && sightBCenterCy >= 0 && sightBCenterCy < levelMap2.hei) || (sightBCx >= 0 && sightBCx < levelMap2.wid && sightBCenterCy >= 0 && sightBCenterCy < levelMap2.hei ? levelMap2.collisions[sightBCx + sightBCenterCy * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[sightBCx + sightBCenterCy * levelMap2.wid] & 4 == 0) {
                             if (pickFlag) {
                                 if (sightB._level == null) {
                                     levelMap3 = null;
                                 } else {
                                     levelMap3 = sightB._level.map;
                                 }
-                                if (n >= 0 && n < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
-                                    if (levelMap3.collisions[n + n2 * levelMap3.wid] & 8 != 0) {
-                                        if (levelMap3.hasColl(n, n2 + 1)) {
-                                            var rtIndex = n2 - 1;
-                                            flag4 = n >= 0 && n < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n + (rtIndex) * levelMap3.wid] & 512 != 0;
+                                if (sightBCx >= 0 && sightBCx < levelMap3.wid && sightBCenterCy >= 0 && sightBCenterCy < levelMap3.hei) {
+                                    if (levelMap3.collisions[sightBCx + sightBCenterCy * levelMap3.wid] & 8 != 0) {
+                                        if (levelMap3.hasColl(sightBCx, sightBCenterCy + 1)) {
+                                            var rtIndex = sightBCenterCy - 1;
+                                            flag4 = sightBCx >= 0 && sightBCx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[sightBCx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                         } else {
                                             flag4 = true;
                                         }
@@ -159,14 +159,14 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                             var pickLimit2: Int;
                             pickLimit2 = cast(pickLimit, Int);
                             var wid6: Int;
-                            var n9: Int;
-                            n9 = n + n2 * levelMap4.wid;
-                            if (n9 >= levelMap4.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = sightBCx + sightBCenterCy * levelMap4.wid;
+                            if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag5 = false;
                             } else {
                                 var fastSpots2: Array<SpotFlags>;
                                 var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[n9];
+                                fastSpot = levelMap4.fastSpots[cellIdx];
                                 if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag5 = true; } else { flag5 = false; }
                             }
                         } else {
@@ -177,18 +177,18 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                             var levelMap5: LevelMap = (sightB._level == null ? null : sightB._level.map);
                             var levelMap6: LevelMap;
                             var flag7: Bool;
-                            if (!(n3 >= 0 && n3 < levelMap5.wid && n4 >= 0 && n4 < levelMap5.hei) || (n3 >= 0 && n3 < levelMap5.wid && n4 >= 0 && n4 < levelMap5.hei ? levelMap5.collisions[n3 + n4 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[n3 + n4 * levelMap5.wid] & 4 == 0) {
+                            if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || (eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei ? levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (pickFlag) {
                                     if (sightB._level == null) {
                                         levelMap6 = null;
                                     } else {
                                         levelMap6 = sightB._level.map;
                                     }
-                                    if (n3 >= 0 && n3 < levelMap6.wid && n4 >= 0 && n4 < levelMap6.hei) {
-                                        if (levelMap6.collisions[n3 + n4 * levelMap6.wid] & 8 != 0) {
-                                            if (levelMap6.hasColl(n3, n4 + 1)) {
-                                                var rtIndex = n4 - 1;
-                                                flag7 = n3 >= 0 && n3 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n3 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                                    if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                                        if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                            if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                                var rtIndex = eCenterCy - 1;
+                                                flag7 = eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                             } else {
                                                 flag7 = true;
                                             }
@@ -210,14 +210,14 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                 var pickLimit3: Int;
                                 pickLimit3 = cast(pickLimit, Int);
                                 var wid9: Int;
-                                var n10: Int;
-                                n10 = n3 + n4 * levelMap7.wid;
-                                if (n10 >= levelMap7.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = eCx + eCenterCy * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag8 = false;
                                 } else {
                                     var fastSpots3: Array<SpotFlags>;
                                     var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[n10];
+                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
                                     if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag8 = true; } else { flag8 = false; }
                                 }
                             } else {
@@ -230,21 +230,21 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                         if (flag6) {
                             flag2 = false;
                         } else {
-                            var n11: Int;
-                            n11 = n4 - n2;
-                            var n12: Int;
-                            n12 = n3 - n;
-                            var n13: Int;
-                            n13 = (n11 < 0 ? -n11 : n11);
-                            var n14: Int;
-                            n14 = (n12 < 0 ? -n12 : n12);
+                            var diff: Int;
+                            diff = eCenterCy - sightBCenterCy;
+                            var diff2: Int;
+                            diff2 = eCx - sightBCx;
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int;
+                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                             var flag9: Bool;
-                            flag9 = n13 > n14;
+                            flag9 = absDiff > absDiff2;
                             if (flag9) {
-                                n5 = n2;
-                                n6 = n;
-                                n7 = n4;
-                                n8 = n3;
+                                n5 = sightBCenterCy;
+                                n6 = sightBCx;
+                                n7 = eCenterCy;
+                                n8 = eCx;
                             }
                             if (n7 < n5) {
                                 var tmpSwap: Int = n5;
@@ -254,15 +254,15 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                 n6 = n8;
                                 n8 = tmpSwap;
                             }
-                            var n15: Int;
-                            n15 = n7 - n5;
-                            var n16: Int;
-                            n16 = n8 - n6;
+                            var diff3: Int;
+                            diff3 = n7 - n5;
+                            var diff4: Int;
+                            diff4 = n8 - n6;
                             var absTmp2: Int;
-                            var absTmp: Int = (n16 < 0 ? -n16 : n16);
+                            var absTmp: Int = (diff4 < 0 ? -diff4 : diff4);
                             absTmp2 = Math.floor(absTmp);
                             var n17: Int;
-                            n17 = Math.floor(n15 / 2.0);
+                            n17 = Math.floor(diff3 / 2.0);
                             var n18: Int;
                             n18 = n6;
                             var n19: Int;
@@ -307,14 +307,14 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                         var pickLimit4: Int;
                                         pickLimit4 = cast(pickLimit, Int);
                                         var wid11: Int;
-                                        var n20: Int;
-                                        n20 = n18 + i * levelMap10.wid;
-                                        if (n20 >= levelMap10.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = n18 + i * levelMap10.wid;
+                                        if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag12 = false;
                                         } else {
                                             var fastSpots4: Array<SpotFlags>;
                                             var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[n20];
+                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
                                             if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag12 = true; } else { flag12 = false; }
                                         }
                                     } else {
@@ -324,12 +324,12 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                         flag10 = false;
                                         break;
                                     }
-                                    var n21: Int;
-                                    n21 = n17 - absTmp2;
-                                    n17 = n21;
-                                    if (n21 < 0) {
+                                    var diff: Int;
+                                    diff = n17 - absTmp2;
+                                    n17 = diff;
+                                    if (diff < 0) {
                                         n18 += n19;
-                                        n17 += n15;
+                                        n17 += diff3;
                                     }
                                 }
                             } else {
@@ -370,14 +370,14 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                         var pickLimit5: Int;
                                         pickLimit5 = cast(pickLimit, Int);
                                         var wid14: Int;
-                                        var n22: Int;
-                                        n22 = i2 + n18 * levelMap13.wid;
-                                        if (n22 >= levelMap13.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = i2 + n18 * levelMap13.wid;
+                                        if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag14 = false;
                                         } else {
                                             var fastSpots5: Array<SpotFlags>;
                                             var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[n22];
+                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
                                             if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag14 = true; } else { flag14 = false; }
                                         }
                                     } else {
@@ -387,12 +387,12 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                         flag10 = false;
                                         break;
                                     }
-                                    var n23: Int;
-                                    n23 = n17 - absTmp2;
-                                    n17 = n23;
-                                    if (n23 < 0) {
+                                    var diff: Int;
+                                    diff = n17 - absTmp2;
+                                    n17 = diff;
+                                    if (diff < 0) {
                                         n18 += n19;
-                                        n17 += n15;
+                                        n17 += diff3;
                                     }
                                 }
                             }
@@ -400,32 +400,32 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                         }
                     } else {
                         var n24: Int;
-                        n24 = n;
+                        n24 = sightBCx;
                         var n25: Int;
-                        n25 = n2;
+                        n25 = sightBCenterCy;
                         var n26: Int;
-                        n26 = n3;
+                        n26 = eCx;
                         var n27: Int;
-                        n27 = n4;
+                        n27 = eCenterCy;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? sightB.isPositionEmptyWithoutOneWay : sightB.isPositionEmpty);
-                        if (!(isPositionEmptyWithoutOneWay(n, n2) && isPositionEmptyWithoutOneWay(n3, n4))) {
+                        if (!(isPositionEmptyWithoutOneWay(sightBCx, sightBCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                             flag2 = false;
                         } else {
-                            var n28: Int;
-                            n28 = n4 - n2;
-                            var n29: Int;
-                            n29 = n3 - n;
-                            var n30: Int;
-                            n30 = (n28 < 0 ? -n28 : n28);
-                            var n31: Int;
-                            n31 = (n29 < 0 ? -n29 : n29);
+                            var diff: Int;
+                            diff = eCenterCy - sightBCenterCy;
+                            var diff2: Int;
+                            diff2 = eCx - sightBCx;
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int;
+                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                             var flag15: Bool;
-                            flag15 = n30 > n31;
+                            flag15 = absDiff > absDiff2;
                             if (flag15) {
-                                n24 = n2;
-                                n25 = n;
-                                n26 = n4;
-                                n27 = n3;
+                                n24 = sightBCenterCy;
+                                n25 = sightBCx;
+                                n26 = eCenterCy;
+                                n27 = eCx;
                             }
                             if (n26 < n24) {
                                 var tmpSwap: Int = n24;
@@ -435,15 +435,15 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                 n25 = n27;
                                 n27 = tmpSwap;
                             }
-                            var n32: Int;
-                            n32 = n26 - n24;
-                            var n33: Int;
-                            n33 = n27 - n25;
+                            var diff3: Int;
+                            diff3 = n26 - n24;
+                            var diff4: Int;
+                            diff4 = n27 - n25;
                             var absTmp3: Int;
-                            var absTmp: Int = (n33 < 0 ? -n33 : n33);
+                            var absTmp: Int = (diff4 < 0 ? -diff4 : diff4);
                             absTmp3 = Math.floor(absTmp);
                             var n34: Int;
-                            n34 = Math.floor(n32 / 2.0);
+                            n34 = Math.floor(diff3 / 2.0);
                             var n35: Int;
                             n35 = n25;
                             var n36: Int;
@@ -456,12 +456,12 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                         flag16 = false;
                                         break;
                                     }
-                                    var n37: Int;
-                                    n37 = n34 - absTmp3;
-                                    n34 = n37;
-                                    if (n37 < 0) {
+                                    var diff: Int;
+                                    diff = n34 - absTmp3;
+                                    n34 = diff;
+                                    if (diff < 0) {
                                         n35 += n36;
-                                        n34 += n32;
+                                        n34 += diff3;
                                     }
                                 }
                             } else {
@@ -470,12 +470,12 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                                         flag16 = false;
                                         break;
                                     }
-                                    var n38: Int;
-                                    n38 = n34 - absTmp3;
-                                    n34 = n38;
-                                    if (n38 < 0) {
+                                    var diff: Int;
+                                    diff = n34 - absTmp3;
+                                    n34 = diff;
+                                    if (diff < 0) {
                                         n35 += n36;
-                                        n34 += n32;
+                                        n34 += diff3;
                                     }
                                 }
                             }
@@ -507,11 +507,11 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
         var ang: Float = super.getBowTargetAng(cast 11, null, false);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.overrideBaseDamage(0);
-        var value: Null<Float> = cast 1;
-        if (value == null) {
-            value = 1.0;
+        var spd: Null<Float> = cast 1;
+        if (spd == null) {
+            spd = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(this.owner, atk, ang, value, "smallArrow");
+        var b: en.Bullet = new en.Bullet(this.owner, atk, ang, spd, "smallArrow");
         b.init();
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
@@ -526,8 +526,8 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
             value2 = 1.0;
         }
         b.removeAllLights(true);
-        var value3: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(glowColor, 1.2 * cast(value2, Float), 5.0 * value3, 0.35);
+        var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
+        b.createLight(glowColor, 1.2 * cast(value2, Float), 5.0 * rand, 0.35);
         b.onBulletHit = (e2, a) -> {
             if (!e2.dontStopBullets) {
                 this.explode(b, e2);

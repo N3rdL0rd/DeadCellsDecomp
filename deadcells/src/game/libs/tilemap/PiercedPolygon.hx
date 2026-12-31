@@ -397,9 +397,9 @@ class PiercedPolygon {
                     var interY2: Int = inter.y;
                     var interX: Int = inter.x;
                     var interY: Int = inter.y;
-                    var n: Int = interX - 1;
-                    var n2: Int = interY - 1;
-                    var outside209=s.outsideVal; var outside: Int = n < 0 || n >= parser.wid ? outside209 : (n2 < 0 || n2 >= parser.hei ? outside209 : parser.grid[n2 * parser.wid + n]);
+                    var leftInterX: Int = interX - 1;
+                    var aboveInterY: Int = interY - 1;
+                    var outside209=s.outsideVal; var outside: Int = leftInterX < 0 || leftInterX >= parser.wid ? outside209 : (aboveInterY < 0 || aboveInterY >= parser.hei ? outside209 : parser.grid[aboveInterY * parser.wid + leftInterX]);
                     var flag:Bool;                if (s.earlyFilter != null && !s.earlyFilter(outside)) {
                         flag = false;
                     } else {
@@ -425,8 +425,8 @@ class PiercedPolygon {
                     }
                     var flag2: Bool;
                     var n3: Int = (flag ? 1 : 0);
-                    var n4: Int = interY - 1;
-                    var outside236=s.outsideVal; var outside2: Int = interX < 0 || interX >= parser.wid ? outside236 : (n4 < 0 || n4 >= parser.hei ? outside236 : parser.grid[n4 * parser.wid + interX]);
+                    var aboveInterY2: Int = interY - 1;
+                    var outside236=s.outsideVal; var outside2: Int = interX < 0 || interX >= parser.wid ? outside236 : (aboveInterY2 < 0 || aboveInterY2 >= parser.hei ? outside236 : parser.grid[aboveInterY2 * parser.wid + interX]);
                     if (s.earlyFilter != null && !s.earlyFilter(outside2)) {
                         flag2 = false;
                     } else {
@@ -478,8 +478,8 @@ class PiercedPolygon {
                     }
                     var flag4: Bool;
                     var n6: Int = n5 | (flag3 ? 1 : 0) << 2;
-                    var n7: Int = interX - 1;
-                    var outside289=s.outsideVal; var outside4: Int = n7 < 0 || n7 >= parser.wid ? outside289 : (interY < 0 || interY >= parser.hei ? outside289 : parser.grid[interY * parser.wid + n7]);
+                    var leftInterX2: Int = interX - 1;
+                    var outside289=s.outsideVal; var outside4: Int = leftInterX2 < 0 || leftInterX2 >= parser.wid ? outside289 : (interY < 0 || interY >= parser.hei ? outside289 : parser.grid[interY * parser.wid + leftInterX2]);
                     if (s.earlyFilter != null && !s.earlyFilter(outside4)) {
                         flag4 = false;
                     } else {

@@ -237,8 +237,8 @@ class Main extends Process {
                     if (this.options.debug != null && this.options.debug.level != null) {
                         var lvl: Rows.LevelRow2;
                         lvl = Data.level.resolve(this.options.debug.level, true);
-                        var info: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; } = (lvl == null ? null : cast { level: lvl.id, bossRuneActivated: (null:Null<Int>) });
-                        dispData = info;
+                        var dispData2: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; } = (lvl == null ? null : cast { level: lvl.id, bossRuneActivated: (null:Null<Int>) });
+                        dispData = dispData2;
                     } else {
                         dispData = cast { level: "PrisonStart", bossRuneActivated: (null:Null<Int>) };
                     }

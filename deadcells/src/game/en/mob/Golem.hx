@@ -50,8 +50,8 @@ class Golem extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         this.orgues = ([] : Array<{ var e: HSprite; var s: Float; var t: Float; }>);
-        var get2: SpriteLib = Assets.lib.get("atlas/golem.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.golem_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/golem.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.golem_n));
         this.spr.get_anim().registerStateAnim("stun", 11, null, function(): Bool {
         if (this.cd != null) {
             return this.cd.has("tempDeath");
@@ -204,8 +204,8 @@ class Golem extends en.Mob {
                 this.tw.createMs(this2.fxPunch.alpha, 0.0, 100.0);
                 this.cancelVelocities();
             };
-                var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("dashing"));
-                this.lockAiS(((get4 == null ? 0.0 : get4.frames)) / this.cd.baseFps + cast(inf.props.duration, Float));
+                var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("dashing"));
+                this.lockAiS(((toolCdInst == null ? 0.0 : toolCdInst.frames)) / this.cd.baseFps + cast(inf.props.duration, Float));
                 atk.playReleaseSfx(null, null);
                 this.tw.createMs(this.fxPunch.alpha, 1.0, 100.0);
                 var reset: tool.Team.TeamIterator;
@@ -221,16 +221,16 @@ class Golem extends en.Mob {
                     if (next.isDodgingWithoutParry()) {
                         continue;
                     }
-                    var value3: Float;
+                    var distSq: Float;
                     if (next == null) {
-                        value3 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var k: Float = 0.020833333333333332;
-                        var value4: Float = this.cx + this.xr - (next.cx + next.xr);
-                        var value5: Float = this.cy + this.yr - k * this.hei - (next.cy + next.yr - k * next.hei);
-                        value3 = value4 * value4 + value5 * value5;
+                        var dx: Float = this.cx + this.xr - (next.cx + next.xr);
+                        var centerY: Float = this.cy + this.yr - k * this.hei - (next.cy + next.yr - k * next.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    if (value3 <= 9.0) {
+                    if (distSq <= 9.0) {
                         var punchArea: tool.Area = this.punchArea;
                         var flag: Bool;
                         if (next.life > 0 && !next.destroyed) {
@@ -384,11 +384,11 @@ class Golem extends en.Mob {
                                             value15 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + punchArea.y;
                                         }
                                     }
-                                    var value16: Float;
-                                    value16 = (next.cx + next.xr) * 24.0;
-                                    var value17: Float;
-                                    value17 = (next.cy + next.yr) * 24.0 - next.hei * 0.5;
-                                    flag = (value14 - value16) * (value14 - value16) + (value15 - value17) * (value15 - value17) <= (punchArea.widPx / 24.0 * 24.0 * 0.5 + next.radius) * (punchArea.widPx / 24.0 * 24.0 * 0.5 + next.radius);
+                                    var nextX: Float;
+                                    nextX = (next.cx + next.xr) * 24.0;
+                                    var nextCenterY: Float;
+                                    nextCenterY = (next.cy + next.yr) * 24.0 - next.hei * 0.5;
+                                    flag = (value14 - nextX) * (value14 - nextX) + (value15 - nextCenterY) * (value15 - nextCenterY) <= (punchArea.widPx / 24.0 * 24.0 * 0.5 + next.radius) * (punchArea.widPx / 24.0 * 24.0 * 0.5 + next.radius);
                                 } else {
                                     var value18: Float;
                                     if (punchArea.relativeTo == null) {
@@ -703,15 +703,15 @@ class Golem extends en.Mob {
             if (next.isDodgingWithoutParry()) {
                 continue;
             }
-            var value: Float;
+            var distSq: Float;
             if (next == null) {
-                value = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value2: Float = this.cx + this.xr - (next.cx + next.xr);
-                var value3: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (next.cy + next.yr - 0.020833333333333332 * next.hei);
-                value = value2 * value2 + value3 * value3;
+                var dx: Float = this.cx + this.xr - (next.cx + next.xr);
+                var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (next.cy + next.yr - 0.020833333333333332 * next.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            if (value <= 9.0) {
+            if (distSq <= 9.0) {
                 var punchArea: tool.Area = this.punchArea;
                 var flag: Bool;
                 if (next.life > 0 && !next.destroyed) {
@@ -865,11 +865,11 @@ class Golem extends en.Mob {
                                     value13 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + punchArea.y;
                                 }
                             }
-                            var value14: Float;
-                            value14 = (next.cx + next.xr) * 24.0;
-                            var value15: Float;
-                            value15 = (next.cy + next.yr) * 24.0 - next.hei * 0.5;
-                            flag = (value12 - value14) * (value12 - value14) + (value13 - value15) * (value13 - value15) <= (punchArea.widPx / 24.0 * 24.0 * 0.5 + next.radius) * (punchArea.widPx / 24.0 * 24.0 * 0.5 + next.radius);
+                            var nextX: Float;
+                            nextX = (next.cx + next.xr) * 24.0;
+                            var nextCenterY: Float;
+                            nextCenterY = (next.cy + next.yr) * 24.0 - next.hei * 0.5;
+                            flag = (value12 - nextX) * (value12 - nextX) + (value13 - nextCenterY) * (value13 - nextCenterY) <= (punchArea.widPx / 24.0 * 24.0 * 0.5 + next.radius) * (punchArea.widPx / 24.0 * 24.0 * 0.5 + next.radius);
                         } else {
                             var value16: Float;
                             if (punchArea.relativeTo == null) {
@@ -979,16 +979,16 @@ class Golem extends en.Mob {
         var flag: Bool;
         if (this.nemesisTarget != null) {
             var nemesisTarget2: Entity = this.nemesisTarget;
-            var value: Float;
+            var distSq: Float;
             if (nemesisTarget2 == null) {
-                value = 99999.0;
+                distSq = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var value2: Float = this.cx + this.xr - (nemesisTarget2.cx + nemesisTarget2.xr);
-                var value3: Float = this.cy + this.yr - roundtripScale * this.hei - (nemesisTarget2.cy + nemesisTarget2.yr - roundtripScale * nemesisTarget2.hei);
-                value = value2 * value2 + value3 * value3;
+                var dx: Float = this.cx + this.xr - (nemesisTarget2.cx + nemesisTarget2.xr);
+                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (nemesisTarget2.cy + nemesisTarget2.yr - roundtripScale * nemesisTarget2.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            flag = value <= 9.0;
+            flag = distSq <= 9.0;
         } else {
             flag = false;
         }
@@ -1011,8 +1011,8 @@ class Golem extends en.Mob {
             if ((nemesisTarget4._level != null) && (((nemesisTarget4._level == null ? null : nemesisTarget4._level.map)) != null)) {
                 var levelMap: LevelMap = (nemesisTarget4._level == null ? null : nemesisTarget4._level.map);
                 var cx2: Int = nemesisTarget4.cx;
-                var n: Int = nemesisTarget4.cy + 1;
-                flag3 = levelMap.hasColl(cx2, n) && nemesisTarget4.yr >= (nemesisTarget4._level == null ? null : nemesisTarget4._level.map).getGroundYr(nemesisTarget4.cx, nemesisTarget4.cy, nemesisTarget4.xr, nemesisTarget4.yr) && nemesisTarget4.dy == 0.0 || !nemesisTarget4.ignoreSlopes && Math.abs(nemesisTarget4.dy) < 0.1 && ({
+                var belowNemesisTargetCy: Int = nemesisTarget4.cy + 1;
+                flag3 = levelMap.hasColl(cx2, belowNemesisTargetCy) && nemesisTarget4.yr >= (nemesisTarget4._level == null ? null : nemesisTarget4._level.map).getGroundYr(nemesisTarget4.cx, nemesisTarget4.cy, nemesisTarget4.xr, nemesisTarget4.yr) && nemesisTarget4.dy == 0.0 || !nemesisTarget4.ignoreSlopes && Math.abs(nemesisTarget4.dy) < 0.1 && ({
                     var levelMap2: LevelMap = (nemesisTarget4._level == null ? null : nemesisTarget4._level.map);
                     var cx: Int = nemesisTarget4.cx;
                     var cy: Int = nemesisTarget4.cy;
@@ -1026,16 +1026,16 @@ class Golem extends en.Mob {
         }
         if (flag3 && this.nemesisTarget.canBeDetected() && super.get_pf() != null && this.nemesisTarget.get_pf() != super.get_pf()) {
             var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
-            var n2: Int = this.cx + this.dir * 2;
+            var cx: Int = this.cx + this.dir * 2;
             var cy2: Int = this.cy;
-            var flag4: Bool = !levelMap3.hasColl(n2, cy2) && (this.dir == 1 && this.cx + this.dir * 2 < ({ var pf: Platform = super.get_pf(); pf.left + pf.wid - 1; }) || this.dir == -1 && this.cx + this.dir * 2 > super.get_pf().left);
+            var flag4: Bool = !levelMap3.hasColl(cx, cy2) && (this.dir == 1 && this.cx + this.dir * 2 < ({ var pf: Platform = super.get_pf(); pf.left + pf.wid - 1; }) || this.dir == -1 && this.cx + this.dir * 2 > super.get_pf().left);
             if (flag4) {
                 this.tcx = this.cx + this.dir * 2;
             } else {
                 var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
-                var n3: Int = this.cx - this.dir * 2;
+                var cx: Int = this.cx - this.dir * 2;
                 var cy3: Int = this.cy;
-                var flag5: Bool = !levelMap4.hasColl(n3, cy3) && (this.dir == 1 && this.cx + this.dir * 2 > super.get_pf().left || this.dir == -1 && this.cx + this.dir * 2 < ({ var pf: Platform = super.get_pf(); pf.left + pf.wid - 1; }));
+                var flag5: Bool = !levelMap4.hasColl(cx, cy3) && (this.dir == 1 && this.cx + this.dir * 2 > super.get_pf().left || this.dir == -1 && this.cx + this.dir * 2 < ({ var pf: Platform = super.get_pf(); pf.left + pf.wid - 1; }));
                 if (flag5) {
                     this.tcx = this.cx - this.dir * 2;
                 }

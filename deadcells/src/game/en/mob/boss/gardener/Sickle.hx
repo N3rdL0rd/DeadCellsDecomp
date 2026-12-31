@@ -40,8 +40,8 @@ class Sickle extends en.Bullet {
         super.initGfx();
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("sickleTimeLimit", 2.5 * this.cd.baseFps, false);
-        var get3: SpriteLib = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
-        super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Gardener_Sickle_Bullet0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Gardener_Sickle_Bullet0_n));
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.load("atlas/Gardener_Sickle_Bullet_tracks.json"));
         this.spr.get_anim().play("spin", null, null).loop(null);
         super.set_easeSpritePos(true);
@@ -250,11 +250,11 @@ class Sickle extends en.Bullet {
                                     value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + sickleHitBox.y;
                                 }
                             }
-                            var value11: Float;
-                            value11 = (e2.cx + e2.xr) * 24.0;
-                            var value12: Float;
-                            value12 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                            flag = (value5 - value11) * (value5 - value11) + (value10 - value12) * (value10 - value12) <= (sickleHitBox.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (sickleHitBox.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
+                            var eX: Float;
+                            eX = (e2.cx + e2.xr) * 24.0;
+                            var eCenterY: Float;
+                            eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                            flag = (value5 - eX) * (value5 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (sickleHitBox.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (sickleHitBox.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                         } else {
                             var value13: Float;
                             if (sickleHitBox.relativeTo == null) {
@@ -337,40 +337,40 @@ class Sickle extends en.Bullet {
         var targetAngle: Float = Math.atan2((from2.cy + from2.yr) * 24.0 - from2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (from3.cx + from3.xr) * 24.0 - (this.cx + this.xr) * 24.0);
         var speedVector: h2d.col.Point = new h2d.col.Point(Math.cos(targetAngle), Math.sin(targetAngle));
         var from4: en.mob.boss.GardenerBoss = this.from;
-        var value: Float;
+        var dist2: Float;
         if (from4 == null) {
-            value = 99999.0;
+            dist2 = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (from4 == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float;
-                value3 = this.cx + this.xr - (from4.cx + from4.xr);
-                var value4: Float;
-                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (from4.cy + from4.yr - 0.020833333333333332 * from4.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float;
+                dx = this.cx + this.xr - (from4.cx + from4.xr);
+                var centerY: Float;
+                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (from4.cy + from4.yr - 0.020833333333333332 * from4.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist2 = Math.sqrt(distSq);
         }
-        var value5: Float = value / cast(this.inf.props.distance, Float);
+        var value5: Float = dist2 / cast(this.inf.props.distance, Float);
         var ratio: Float = (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
         var from5: en.mob.boss.GardenerBoss = this.from;
         var distCase: Float;
         if (from5 == null) {
             distCase = 99999.0;
         } else {
-            var value6: Float;
+            var distSq: Float;
             if (from5 == null) {
-                value6 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value7: Float;
-                value7 = this.cx + this.xr - (from5.cx + from5.xr);
-                var value8: Float;
-                value8 = this.cy + this.yr - 0.020833333333333332 * this.hei - (from5.cy + from5.yr - 0.020833333333333332 * from5.hei);
-                value6 = value7 * value7 + value8 * value8;
+                var dx: Float;
+                dx = this.cx + this.xr - (from5.cx + from5.xr);
+                var centerY: Float;
+                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (from5.cy + from5.yr - 0.020833333333333332 * from5.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            distCase = Math.sqrt(value6);
+            distCase = Math.sqrt(distSq);
         }
         var propsFrict: Float = cast(this.inf.props.frict, Float);
         var value9: Float = 1.0 - ratio;
@@ -391,9 +391,9 @@ class Sickle extends en.Bullet {
             frict3 = frict;
         } else {
             var n: Int = 10;
-            var n2: Int = 0;
-            while (n2 < 3) {
-                n2++;
+            var i: Int = 0;
+            while (i < 3) {
+                i++;
                 n *= 10;
             }
             var value11: Float = n * frict;
@@ -407,8 +407,8 @@ class Sickle extends en.Bullet {
         var dx2: Float = this.dx;
         var dy2: Float = this.dy;
         var speedLimit: Float = Math.max(0.7, Math.sqrt(dx2 * dx2 + dy2 * dy2));
-        var value12: Float = Math.sqrt(speedVector.x * speedVector.x + speedVector.y * speedVector.y);
-        if (speedLimit < value12) {
+        var dist: Float = Math.sqrt(speedVector.x * speedVector.x + speedVector.y * speedVector.y);
+        if (speedLimit < dist) {
             speedVector.normalize();
             speedVector.x *= speedLimit;
             speedVector.y *= speedLimit;
@@ -574,11 +574,11 @@ class Sickle extends en.Bullet {
                                 value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + sickleHitBox.y;
                             }
                         }
-                        var value11: Float;
-                        value11 = (from.cx + from.xr) * 24.0;
-                        var value12: Float;
-                        value12 = (from.cy + from.yr) * 24.0 - from.hei * 0.5;
-                        flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (sickleHitBox.widPx / 24.0 * 24.0 * 0.5 + from.radius) * (sickleHitBox.widPx / 24.0 * 24.0 * 0.5 + from.radius);
+                        var fromX: Float;
+                        fromX = (from.cx + from.xr) * 24.0;
+                        var fromCenterY: Float;
+                        fromCenterY = (from.cy + from.yr) * 24.0 - from.hei * 0.5;
+                        flag = (value9 - fromX) * (value9 - fromX) + (value10 - fromCenterY) * (value10 - fromCenterY) <= (sickleHitBox.widPx / 24.0 * 24.0 * 0.5 + from.radius) * (sickleHitBox.widPx / 24.0 * 24.0 * 0.5 + from.radius);
                     } else {
                         var value13: Float;
                         if (sickleHitBox.relativeTo == null) {
@@ -731,9 +731,9 @@ class Sickle extends en.Bullet {
                 }
                 var cx2: Int;
                 cx2 = this.cx;
-                var n: Int;
-                n = this.cy + 1;
-                if (levelMap2.hasColl(cx2, n) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                var belowCy: Int;
+                belowCy = this.cy + 1;
+                if (levelMap2.hasColl(cx2, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                     var levelMap3: LevelMap;
@@ -799,15 +799,15 @@ class Sickle extends en.Bullet {
                 if (e == null) {
                     dist = 99999.0;
                 } else {
-                    var value: Float;
-                    value = (this.cx + this.xr) * 24.0;
-                    var value2: Float;
-                    value2 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var value3: Float;
-                    value3 = (e.cx + e.xr) * 24.0;
-                    var value4: Float;
-                    value4 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    dist = Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4));
+                    var xPx: Float;
+                    xPx = (this.cx + this.xr) * 24.0;
+                    var centerY: Float;
+                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var eX: Float;
+                    eX = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float;
+                    eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                 }
                 var forceX: Float;
                 forceX = cast(this.inf.props.bump, Float) * ((e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0) / dist;

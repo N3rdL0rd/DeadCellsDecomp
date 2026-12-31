@@ -301,19 +301,19 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             var new_item: tool.InventItem = (item != null ? this.hero.transformInventoryItem(item, null) : null);
             var skill: OldSkill = (new_item != null ? this.getOldSkill(new_item) : null);
             if (skill != null && this.hero.cd.has("cooldownBeforeTransform" + new_item.permanentId)) {
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.hero.cd.fastCheck.get(this.hero.cd.key("cooldownBeforeTransform" + new_item.permanentId));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("cooldownBeforeTransform" + new_item.permanentId));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 var cdSkill: Float;
                 cdSkill = frames / this.hero.cd.baseFps;
                 var heroCd: tool.Cooldown;
                 heroCd = this.hero.cd;
-                var get3: tool.Cooldown.ToolCdInst;
-                get3 = heroCd.fastCheck.get(heroCd.key("cooldownBeforeTransform" + new_item.permanentId));
-                if (get3 != null) {
-                    heroCd.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    heroCd.fastCheck.remove(get3.k);
+                var toolCdInst2: tool.Cooldown.ToolCdInst;
+                toolCdInst2 = heroCd.fastCheck.get(heroCd.key("cooldownBeforeTransform" + new_item.permanentId));
+                if (toolCdInst2 != null) {
+                    heroCd.cdList.remove(toolCdInst2);
+                    toolCdInst2.frames = 0.0;
+                    heroCd.fastCheck.remove(toolCdInst2.k);
                 }
                 skill.startCooldown(cdSkill);
             }
@@ -625,30 +625,30 @@ class HeroActiveSkillsManager extends tool.HeroManager {
     public function onItemTransformDone(oldItem: tool.InventItem, newItem: tool.InventItem): Void {
         if (this.hero.cd.has("autoTransformItem" + oldItem.permanentId)) {
             var heroCd2: tool.Cooldown = this.hero.cd;
-            var get2: tool.Cooldown.ToolCdInst = heroCd2.fastCheck.get(heroCd2.key("autoTransformItem" + oldItem.permanentId));
-            if (get2 != null) {
-                heroCd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                heroCd2.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = heroCd2.fastCheck.get(heroCd2.key("autoTransformItem" + oldItem.permanentId));
+            if (toolCdInst != null) {
+                heroCd2.cdList.remove(toolCdInst);
+                toolCdInst.frames = 0.0;
+                heroCd2.fastCheck.remove(toolCdInst.k);
             }
         }
         if (oldItem.hasTag("AutoTransformInto")) {
             var skill: OldSkill = this.getOldSkill(newItem);
             if (skill != null) {
                 if (this.hero.cd.has("cooldownBeforeTransform" + newItem.permanentId)) {
-                    var get4: tool.Cooldown.ToolCdInst;
-                    get4 = this.hero.cd.fastCheck.get(this.hero.cd.key("cooldownBeforeTransform" + newItem.permanentId));
-                    var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("cooldownBeforeTransform" + newItem.permanentId));
+                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                     var cdSkill: Float;
                     cdSkill = frames / this.hero.cd.baseFps;
                     var heroCd3: tool.Cooldown;
                     heroCd3 = this.hero.cd;
-                    var get3: tool.Cooldown.ToolCdInst;
-                    get3 = heroCd3.fastCheck.get(heroCd3.key("cooldownBeforeTransform" + newItem.permanentId));
-                    if (get3 != null) {
-                        heroCd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        heroCd3.fastCheck.remove(get3.k);
+                    var toolCdInst2: tool.Cooldown.ToolCdInst;
+                    toolCdInst2 = heroCd3.fastCheck.get(heroCd3.key("cooldownBeforeTransform" + newItem.permanentId));
+                    if (toolCdInst2 != null) {
+                        heroCd3.cdList.remove(toolCdInst2);
+                        toolCdInst2.frames = 0.0;
+                        heroCd3.fastCheck.remove(toolCdInst2.k);
                     }
                     skill.startCooldown(cdSkill);
                 } else {
@@ -814,23 +814,23 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 a.addTag(12);
                 var hero: Entity;
                 hero = this.hero;
-                var value: Float;
-                value = (this.hero.dir == 1 ? 0.0 : 3.14);
-                var value2: Null<Float>;
+                var ang: Float;
+                ang = (this.hero.dir == 1 ? 0.0 : 3.14);
+                var rand2: Null<Float>;
                 {
-                    var value3: Float;
+                    var rand: Float;
                     if (cast((null : Null<Bool>), Bool)) {
-                        value3 = (1.2 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
+                        rand = (1.2 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
                     } else {
-                        value3 = 1.2 + Math.random() * 0.30000000000000004;
+                        rand = 1.2 + Math.random() * 0.30000000000000004;
                     }
-                    value2 = value3;
+                    rand2 = rand;
                 }
-                if (value2 == null) {
-                    value2 = 1.0;
+                if (rand2 == null) {
+                    rand2 = 1.0;
                 }
                 var b: en.Bullet;
-                b = new en.Bullet(hero, a, value, value2, "smallArrow");
+                b = new en.Bullet(hero, a, ang, rand2, "smallArrow");
                 b.init();
         {
                     var bSpr: HSprite;
@@ -839,12 +839,12 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                     var rpFrame = 0;
                     bSpr.set(rpPage, "magicArrow", rpFrame);
         }
-                var value4: Float;
-                value4 = Math.random() * 8.0 * (Std.random(2) * 2 - 1);
+                var rand: Float;
+                rand = Math.random() * 8.0 * (Std.random(2) * 2 - 1);
                 var value5: Float;
                 value5 = h;
                 var rpOff = cast((null : Null<Bool>), Bool) ? Math.random() * 0.5 * (Std.random(2) * 2 - 1) : Math.random() * 0.5;
-                b.offsetOrigin(value4, value5 * rpOff * (j % 2 == 0 ? -1 : 1));
+                b.offsetOrigin(rand, value5 * rpOff * (j % 2 == 0 ? -1 : 1));
                 b.tail = en.BulletTail.Line(33023, 0.7, null);
                 var value6: Float;
                 value6 = 0.4 * j / cast(n, Int);

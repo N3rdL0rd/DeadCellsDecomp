@@ -347,12 +347,12 @@ class BaseShield extends tool.Cooldown.Weapon {
                             value3 = (grenadeCx2 + grenade.xr) * 24.0;
                             var grenadeRadius: Float;
                             grenadeRadius = grenade.radius;
-                            var value4: Float;
-                            value4 = value3 - grenade.radius;
+                            var diff: Float;
+                            diff = value3 - grenade.radius;
                             var areaWidPx: Float;
                             areaWidPx = area.widPx;
                             var flag2: Bool;
-                            if (value >= value4 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= diff - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value5: Float;
                                 if (area.relativeTo == null) {
                                     value5 = area.x;
@@ -537,12 +537,12 @@ class BaseShield extends tool.Cooldown.Weapon {
                             value24 = (grenadeCx6 + grenade.xr) * 24.0;
                             var grenadeRadius3: Float;
                             grenadeRadius3 = grenade.radius;
-                            var value25: Float;
-                            value25 = value24 - grenade.radius;
+                            var diff: Float;
+                            diff = value24 - grenade.radius;
                             var areaWidPx5: Float;
                             areaWidPx5 = area.widPx;
                             var flag4: Bool;
-                            if (value22 >= value25 - area.widPx * 0.5) {
+                            if (value22 >= diff - area.widPx * 0.5) {
                                 var value26: Float;
                                 if (area.relativeTo == null) {
                                     value26 = area.x;
@@ -785,11 +785,11 @@ class BaseShield extends tool.Cooldown.Weapon {
                             value50 = value49 + grenade.radius;
                             var areaWidPx8: Float;
                             areaWidPx8 = area.widPx;
-                            var value51: Float;
-                            value51 = area.widPx / 24.0;
+                            var wid: Float;
+                            wid = area.widPx / 24.0;
                             var grenadeRadius6: Float;
                             grenadeRadius6 = grenade.radius;
-                            flag = (value18 - value46) * (value18 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + grenade.radius);
+                            flag = (value18 - value46) * (value18 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (wid * 24.0 * 0.5 + grenade.radius);
                         } else {
                             var value52: Float;
                             if (area.relativeTo == null) {
@@ -1026,12 +1026,12 @@ class BaseShield extends tool.Cooldown.Weapon {
                             value74 = (bulletCx2 + bullet.xr) * 24.0;
                             var bulletRadius: Float;
                             bulletRadius = bullet.radius;
-                            var value75: Float;
-                            value75 = value74 - bullet.radius;
+                            var diff: Float;
+                            diff = value74 - bullet.radius;
                             var areaWidPx11: Float;
                             areaWidPx11 = area.widPx;
                             var flag9: Bool;
-                            if (value72 >= value75 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value72 >= diff - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value76: Float;
                                 if (area.relativeTo == null) {
                                     value76 = area.x;
@@ -1216,12 +1216,12 @@ class BaseShield extends tool.Cooldown.Weapon {
                             value94 = (bulletCx6 + bullet.xr) * 24.0;
                             var bulletRadius3: Float;
                             bulletRadius3 = bullet.radius;
-                            var value95: Float;
-                            value95 = value94 - bullet.radius;
+                            var diff: Float;
+                            diff = value94 - bullet.radius;
                             var areaWidPx15: Float;
                             areaWidPx15 = area.widPx;
                             var flag11: Bool;
-                            if (value92 >= value95 - area.widPx * 0.5) {
+                            if (value92 >= diff - area.widPx * 0.5) {
                                 var value96: Float;
                                 if (area.relativeTo == null) {
                                     value96 = area.x;
@@ -1464,11 +1464,11 @@ class BaseShield extends tool.Cooldown.Weapon {
                             value121 = value120 + bullet.radius;
                             var areaWidPx18: Float;
                             areaWidPx18 = area.widPx;
-                            var value122: Float;
-                            value122 = area.widPx / 24.0;
+                            var wid: Float;
+                            wid = area.widPx / 24.0;
                             var bulletRadius6: Float;
                             bulletRadius6 = bullet.radius;
-                            flag8 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (value122 * 24.0 * 0.5 + bullet.radius);
+                            flag8 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (wid * 24.0 * 0.5 + bullet.radius);
                         } else {
                             var value123: Float;
                             if (area.relativeTo == null) {
@@ -1685,10 +1685,10 @@ class BaseShield extends tool.Cooldown.Weapon {
     if ((owner2.life > 0 && !owner2.destroyed && this.owner.lastParryShield == this && a.hitResult == HitResult.Block || this.owner.get_isRollParry() && this.owner.inventory != null && this.owner.inventory.getBackpackWeapon() == this.item) && !a.hasTag(7)) {
         this.triggerParryFeedbacks();
         this.applyStunAndBumpFromParry(a);
-        var enumParam: String;
-        enumParam = this.item.getKindId();
+        var kindId: String;
+        kindId = this.item.getKindId();
         var flag: Bool;
-        if (enumParam != "HoldShield") {
+        if (kindId != "HoldShield") {
             flag = this.item.getKindId() != "AlucardShield";
         } else {
             flag = false;
@@ -1717,15 +1717,15 @@ class BaseShield extends tool.Cooldown.Weapon {
                 this.owner.setPerkCooldownS(null, "P_Backpack_Shield", cast((cast Data.item.byId.get("P_Backpack_Shield") : Rows.ItemRow2).props.cooldown, Float));
             }
         }
-        var flag2: Bool;
+        var aSourceAlive: Bool;
         if (!a.hasTag(18) && (a.source == null || a.carrier != null || a.hasTag(14) || a.hasTag(29))) {
-            flag2 = false;
+            aSourceAlive = false;
         } else {
             var aSource: Entity;
             aSource = a.source;
-            flag2 = aSource.life > 0 && !aSource.destroyed;
+            aSourceAlive = aSource.life > 0 && !aSource.destroyed;
         }
-        if (flag2) {
+        if (aSourceAlive) {
             this.shieldCounterAttack(a, true);
         }
     }
@@ -1747,15 +1747,15 @@ class BaseShield extends tool.Cooldown.Weapon {
                 this.counterBullet(a, (cast carrier2 : en.Bullet), false);
             }
         }
-        var flag3: Bool;
+        var aSourceAlive: Bool;
         if (!a.hasTag(18) && (a.source == null || a.carrier != null || a.hasTag(14) || a.hasTag(29))) {
-            flag3 = false;
+            aSourceAlive = false;
         } else {
             var aSource2: Entity;
             aSource2 = a.source;
-            flag3 = aSource2.life > 0 && !aSource2.destroyed;
+            aSourceAlive = aSource2.life > 0 && !aSource2.destroyed;
         }
-        if (flag3) {
+        if (aSourceAlive) {
             this.shieldCounterAttack(a, false);
         }
     }

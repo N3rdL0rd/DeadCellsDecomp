@@ -138,24 +138,24 @@ class StartCollectorFight extends GameCinematic {
         bossCd.unset("flyTeleport");
     }, 0, null);
                 this.cm.__add(function() {
-        var fn3: Room;
-        var fn: LevelMap;
+        var roomAt3: Room;
+        var levelMap3: LevelMap;
         var roomAt: Room;
         var levelMap: LevelMap;
         var roomAt2: Room;
         var levelMap2: LevelMap;
         var arg0Boss: en.mob.boss.Collector = this.boss;
         if (arg0Boss._level == null) {
-            fn3 = null;
+            roomAt3 = null;
         } else {
             if (arg0Boss._level == null) {
-                fn = null;
+                levelMap3 = null;
             } else {
-                fn = arg0Boss._level.map;
+                levelMap3 = arg0Boss._level.map;
             }
-            fn3 = fn.getRoomAt(arg0Boss.cx, arg0Boss.cy);
+            roomAt3 = levelMap3.getRoomAt(arg0Boss.cx, arg0Boss.cy);
         }
-        var marker: Marker = fn3.getMarker("CustomSpot", "spawnBoss" + arg0Boss.phase);
+        var marker: Marker = roomAt3.getMarker("CustomSpot", "spawnBoss" + arg0Boss.phase);
         if (arg0Boss._level == null) {
             roomAt = null;
         } else {
@@ -345,24 +345,24 @@ class StartCollectorFight extends GameCinematic {
         bossCd.unset("flyTeleport");
     }, 0, null);
                 this.cm.__add(function() {
-        var fn3: Room;
-        var fn: LevelMap;
+        var roomAt3: Room;
+        var levelMap3: LevelMap;
         var roomAt: Room;
         var levelMap: LevelMap;
         var roomAt2: Room;
         var levelMap2: LevelMap;
         var arg0Boss: en.mob.boss.Collector = this.boss;
         if (arg0Boss._level == null) {
-            fn3 = null;
+            roomAt3 = null;
         } else {
             if (arg0Boss._level == null) {
-                fn = null;
+                levelMap3 = null;
             } else {
-                fn = arg0Boss._level.map;
+                levelMap3 = arg0Boss._level.map;
             }
-            fn3 = fn.getRoomAt(arg0Boss.cx, arg0Boss.cy);
+            roomAt3 = levelMap3.getRoomAt(arg0Boss.cx, arg0Boss.cy);
         }
-        var marker: Marker = fn3.getMarker("CustomSpot", "spawnBoss" + arg0Boss.phase);
+        var marker: Marker = roomAt3.getMarker("CustomSpot", "spawnBoss" + arg0Boss.phase);
         if (arg0Boss._level == null) {
             roomAt = null;
         } else {
@@ -474,12 +474,12 @@ class StartCollectorFight extends GameCinematic {
         if (this.cd.has("collectorElectric")) {
             var cd2: Cooldown = this.cd;
             var cd3: Cooldown = this.cd;
-            var value: Float = (0.1 + Math.random() * 0.19999999999999998) * cd3.baseFps;
+            var rand: Float = (0.1 + Math.random() * 0.19999999999999998) * cd3.baseFps;
             var flag2: Bool;
             if (cd2.has("electricFx")) {
                 flag2 = true;
             } else {
-                cd2.setF("electricFx", value, true, null);
+                cd2.setF("electricFx", rand, true, null);
                 flag2 = false;
             }
             flag = !flag2;
@@ -490,10 +490,10 @@ class StartCollectorFight extends GameCinematic {
             var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
             var boss2: en.mob.boss.Collector = this.boss;
             var bossRadius: Float = this.boss.radius;
-            var value2: Float = (boss2.cx + boss2.xr) * 24.0 + Math.random() * bossRadius * (Std.random(2) * 2 - 1);
+            var x: Float = (boss2.cx + boss2.xr) * 24.0 + Math.random() * bossRadius * (Std.random(2) * 2 - 1);
             var boss3: en.mob.boss.Collector = this.boss;
             var bossHei: Float = this.boss.hei;
-            var p: HParticle = curLevelFx.playAnimOld("collectorElectricA", value2, (boss3.cy + boss3.yr) * 24.0 - Math.random() * bossHei, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.6, null, null);
+            var p: HParticle = curLevelFx.playAnimOld("collectorElectricA", x, (boss3.cy + boss3.yr) * 24.0 - Math.random() * bossHei, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.6, null, null);
             p.rotation = Math.random() * 6.28;
         }
     }

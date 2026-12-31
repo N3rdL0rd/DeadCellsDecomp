@@ -141,27 +141,27 @@ class PressurePlate extends en.Interactive {
         var self = this;
         var entitys: Array<Entity> = ([] : Array<Entity>);
         for (item in (cast this._level.entitiesByClass.get(38538) : Array<Entity>)) {
-            var n: Int;
+            var cellToRoom2: Int;
             if (item._level == null) {
-                n = -1;
+                cellToRoom2 = -1;
             } else {
                 var levelMap: LevelMap = (item._level == null ? null : item._level.map);
                 var cx2: Int = item.cx;
                 var cy2: Int = item.cy;
                 var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
-                n = cellToRoom;
+                cellToRoom2 = cellToRoom;
             }
-            var n2: Int;
+            var cellToRoom: Int;
             if (self._level == null) {
-                n2 = -1;
+                cellToRoom = -1;
             } else {
                 var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
                 var cx3: Int = self.cx;
                 var cy3: Int = self.cy;
                 var cellToRoom2: Int = (cx3 >= 0 && cx3 < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei ? levelMap2.cellToRoom[cx3 + cy3 * levelMap2.wid] : -1);
-                n2 = cellToRoom2;
+                cellToRoom = cellToRoom2;
             }
-            if (n == n2 && (Std.is(item, en.Interactive) && (cast item : en.Interactive).triggerability != Triggerability.Never || Std.is(item, en.ltrap.TriggeredPF) || Std.is(item, en.ltrap.TriggeredSpikes))) {
+            if (cellToRoom2 == cellToRoom && (Std.is(item, en.Interactive) && (cast item : en.Interactive).triggerability != Triggerability.Never || Std.is(item, en.ltrap.TriggeredPF) || Std.is(item, en.ltrap.TriggeredSpikes))) {
                 entitys.push(item);
             }
         }
@@ -170,12 +170,12 @@ class PressurePlate extends en.Interactive {
         if (this.triggerId == null) {
             var dh: tool.DecisionHelper<Entity> = new tool.DecisionHelper<Entity>((cast entitys : Array<Entity>));
             dh.score(function(element1) {
-                var value: Float = self.cx - element1.cx;
-                return -(value < 0.0 ? -value : value);
+                var dx: Float = self.cx - element1.cx;
+                return -(dx < 0.0 ? -dx : dx);
             });
             dh.score(function(element2) {
-                var value2: Float = self.cy - element2.cy;
-                return -(value2 < 0.0 ? -value2 : value2) * 0.05;
+                var dy: Float = self.cy - element2.cy;
+                return -(dy < 0.0 ? -dy : dy) * 0.05;
             });
             dh.remove(function(element3) {
                 return Std.is(element3, en.ltrap.TriggeredSpikes);
@@ -223,9 +223,9 @@ class PressurePlate extends en.Interactive {
             }
             var all: Array<en.ltrap.TriggeredPF> = ([] : Array<en.ltrap.TriggeredPF>);
             for (item in (cast this._level.entitiesByClass.get(4391) : Array<en.ltrap.TriggeredPF>)) {
-                var n: Int;
+                var cellToRoom2: Int;
                 if (item._level == null) {
-                    n = -1;
+                    cellToRoom2 = -1;
                 } else {
                     var levelMap: LevelMap = (item._level == null ? null : item._level.map);
                     var cx2: Int;
@@ -233,11 +233,11 @@ class PressurePlate extends en.Interactive {
                     var cy2: Int;
                     cy2 = item.cy;
                     var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
-                    n = cellToRoom;
+                    cellToRoom2 = cellToRoom;
                 }
-                var n2: Int;
+                var cellToRoom: Int;
                 if (pe._level == null) {
-                    n2 = -1;
+                    cellToRoom = -1;
                 } else {
                     var levelMap2: LevelMap = (pe._level == null ? null : pe._level.map);
                     var peCx: Int;
@@ -245,9 +245,9 @@ class PressurePlate extends en.Interactive {
                     var peCy: Int;
                     peCy = pe.cy;
                     var cellToRoom2: Int = (peCx >= 0 && peCx < levelMap2.wid && peCy >= 0 && peCy < levelMap2.hei ? levelMap2.cellToRoom[peCx + peCy * levelMap2.wid] : -1);
-                    n2 = cellToRoom2;
+                    cellToRoom = cellToRoom2;
                 }
-                if (n == n2 && item.cy == pe.cy) {
+                if (cellToRoom2 == cellToRoom && item.cy == pe.cy) {
                     all.push(item);
                 }
             }
@@ -278,9 +278,9 @@ class PressurePlate extends en.Interactive {
             }
             var all: Array<en.ltrap.TriggeredSpikes> = ([] : Array<en.ltrap.TriggeredSpikes>);
             for (item2 in (cast this._level.entitiesByClass.get(38199) : Array<en.ltrap.TriggeredSpikes>)) {
-                var n3: Int;
+                var cellToRoom: Int;
                 if (item2._level == null) {
-                    n3 = -1;
+                    cellToRoom = -1;
                 } else {
                     var levelMap3: LevelMap = (item2._level == null ? null : item2._level.map);
                     var cx3: Int;
@@ -288,11 +288,11 @@ class PressurePlate extends en.Interactive {
                     var cy3: Int;
                     cy3 = item2.cy;
                     var cellToRoom3: Int = (cx3 >= 0 && cx3 < levelMap3.wid && cy3 >= 0 && cy3 < levelMap3.hei ? levelMap3.cellToRoom[cx3 + cy3 * levelMap3.wid] : -1);
-                    n3 = cellToRoom3;
+                    cellToRoom = cellToRoom3;
                 }
-                var n4: Int;
+                var cellToRoom2: Int;
                 if (pe._level == null) {
-                    n4 = -1;
+                    cellToRoom2 = -1;
                 } else {
                     var levelMap4: LevelMap = (pe._level == null ? null : pe._level.map);
                     var pe1Cx: Int;
@@ -300,9 +300,9 @@ class PressurePlate extends en.Interactive {
                     var pe1Cy: Int;
                     pe1Cy = pe.cy;
                     var cellToRoom4: Int = (pe1Cx >= 0 && pe1Cx < levelMap4.wid && pe1Cy >= 0 && pe1Cy < levelMap4.hei ? levelMap4.cellToRoom[pe1Cx + pe1Cy * levelMap4.wid] : -1);
-                    n4 = cellToRoom4;
+                    cellToRoom2 = cellToRoom4;
                 }
-                if (n3 == n4 && item2.cy == pe.cy) {
+                if (cellToRoom == cellToRoom2 && item2.cy == pe.cy) {
                     all.push(item2);
                 }
             }
@@ -334,63 +334,63 @@ class PressurePlate extends en.Interactive {
             var onIt: Entity = null;
             for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var value = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                var flag: Bool;
+                var inRange: Bool;
                 if (value) {
                     var delta = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-                    flag = (delta < 0.0 ? -delta : delta) <= 18.0;
-                } else flag = false;
+                    inRange = (delta < 0.0 ? -delta : delta) <= 18.0;
+                } else inRange = false;
                 var tr0_var361_2: Bool;
-                if (flag && e.cy == this.cy) {
+                if (inRange && e.cy == this.cy) {
                     var is2: Bool;
                     var tr0_rtFlag0:Bool = false;
                     var tr0_rtLimit0:Null<Int> = null;
                     var tr0_rtOwner0:Entity = this;
-                    var tr0_var13: Bool;
+                    var hasColl: Bool;
                     if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                        var tr0_var9: level.LevelMap;
+                        var levelMap: level.LevelMap;
                         if (this._level == null) {
-                            tr0_var9 = null;
+                            levelMap = null;
                         } else {
-                            tr0_var9 = this._level.map;
+                            levelMap = this._level.map;
                         }
                         var tr0_eCx: Int = e.cx;
                         var tr0_eCy: Int = e.cy;
-                        tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                        hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
                     } else {
-                        tr0_var13 = false;
+                        hasColl = false;
                     }
-                    if (tr0_var13) {
+                    if (hasColl) {
                         tr0_var361_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
-                        var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                        var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                        var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                        var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                        var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                        var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                        var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                        var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                         if (tr0_rtLimit0 != null) {
-                            var tr0_var127: Int = tr0_var95;
-                            var tr0_var29: Int = tr0_var106;
-                            var tr0_var30: Int = tr0_var115;
-                            var tr0_var31: Int = tr0_var126;
-                            var tr0_var129: level.LevelMap;
+                            var tr0_var127: Int = cx;
+                            var tr0_var29: Int = centerCy;
+                            var tr0_var30: Int = eCx;
+                            var tr0_var31: Int = eCenterCy;
+                            var levelMap: level.LevelMap;
                             if ((this : Entity)._level == null) {
-                                tr0_var129 = null;
+                                levelMap = null;
                             } else {
-                                tr0_var129 = (this : Entity)._level.map;
+                                levelMap = (this : Entity)._level.map;
                             }
                             var tr0_var37: Bool;
-                            if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                            if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    var tr0_var16: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if ((this : Entity)._level == null) {
-                                        tr0_var16 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var16 = (this : Entity)._level.map;
+                                        levelMap = (this : Entity)._level.map;
                                     }
-                                    if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                        if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                            if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                                var tr0_rtIndex = tr0_var106 - 1;
-                                                tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                                    if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
+                                        if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
+                                            if (levelMap.hasColl(cx, centerCy + 1)) {
+                                                var tr0_rtIndex = centerCy - 1;
+                                                tr0_var37 = cx >= 0 && cx < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[cx + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                             } else {
                                                 tr0_var37 = true;
                                             }
@@ -408,45 +408,45 @@ class PressurePlate extends en.Interactive {
                             }
                             var tr0_var40: Bool;
                             if (!tr0_var37) {
-                                var tr0_var215: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if ((this : Entity)._level == null) {
-                                    tr0_var215 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr0_var215 = (this : Entity)._level.map;
+                                    levelMap = (this : Entity)._level.map;
                                 }
                                 var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                                var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                                if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                                var cellIdx: Int = cx + centerCy * levelMap.wid;
+                                if (cellIdx >= levelMap.fastSpots.length) {
                                     tr0_var40 = false;
                                 } else {
-                                    var tr0_var41: level.LevelTypes.SpotFlags = tr0_var215.fastSpots[tr0_var220];
-                                    if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                    var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                    if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                                 }
                             } else {
                                 tr0_var40 = true;
                             }
                             var tr0_var341: Bool;
                             if (tr0_var40) {
-                                var tr0_var231: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if ((this : Entity)._level == null) {
-                                    tr0_var231 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr0_var231 = (this : Entity)._level.map;
+                                    levelMap = (this : Entity)._level.map;
                                 }
                                 var tr0_var44: Bool;
-                                if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                                if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        var tr0_var35: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if ((this : Entity)._level == null) {
-                                            tr0_var35 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var35 = (this : Entity)._level.map;
+                                            levelMap = (this : Entity)._level.map;
                                         }
-                                        if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                            if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                                if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                                    var tr0_rtIndex = tr0_var126 - 1;
-                                                    tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                        if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
+                                            if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
+                                                if (levelMap.hasColl(eCx, eCenterCy + 1)) {
+                                                    var tr0_rtIndex = eCenterCy - 1;
+                                                    tr0_var44 = eCx >= 0 && eCx < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[eCx + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                 } else {
                                                     tr0_var44 = true;
                                                 }
@@ -464,19 +464,19 @@ class PressurePlate extends en.Interactive {
                                 }
                                 var tr0_var45: Bool;
                                 if (!tr0_var44) {
-                                    var tr0_var322: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if ((this : Entity)._level == null) {
-                                        tr0_var322 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var322 = (this : Entity)._level.map;
+                                        levelMap = (this : Entity)._level.map;
                                     }
                                     var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                                    var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                                    if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                                    var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
+                                    if (cellIdx >= levelMap.fastSpots.length) {
                                         tr0_var45 = false;
                                     } else {
-                                        var tr0_var332: level.LevelTypes.SpotFlags = tr0_var322.fastSpots[tr0_var327];
-                                        if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                        var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                        if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                                     }
                                 } else {
                                     tr0_var45 = true;
@@ -488,16 +488,16 @@ class PressurePlate extends en.Interactive {
                             if (tr0_var341) {
                                 tr0_var361_2 = false;
                             } else {
-                                var tr0_var344: Int = tr0_var126 - tr0_var106;
-                                var tr0_var345: Int = tr0_var115 - tr0_var95;
-                                var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                                var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                                var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                                var diff: Int = eCenterCy - centerCy;
+                                var diff2: Int = eCx - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var tr0_var350: Bool = absDiff > absDiff2;
                                 if (tr0_var350) {
-                                    tr0_var127 = tr0_var106;
-                                    tr0_var29 = tr0_var95;
-                                    tr0_var30 = tr0_var126;
-                                    tr0_var31 = tr0_var115;
+                                    tr0_var127 = centerCy;
+                                    tr0_var29 = cx;
+                                    tr0_var30 = eCenterCy;
+                                    tr0_var31 = eCx;
                                 }
                                 if (tr0_var30 < tr0_var127) {
                                     var tr0_var351: Int = tr0_var127;
@@ -507,37 +507,37 @@ class PressurePlate extends en.Interactive {
                                     tr0_var29 = tr0_var31;
                                     tr0_var31 = tr0_var352;
                                 }
-                                var tr0_var353: Int = tr0_var30 - tr0_var127;
+                                var diff3: Int = tr0_var30 - tr0_var127;
                                 var tr0_var354: Int;
-                                var tr0_var354: Int = tr0_var31 - tr0_var29;
-                                var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                                var tr0_var356: Int = Math.floor(tr0_var356T);
-                                var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                                var diff4: Int = tr0_var31 - tr0_var29;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                var absDiff4: Int = Math.floor(absDiff3);
+                                var tr0_var360: Int = Math.floor(diff3 / 2.0);
                                 var tr0_var49: Int = tr0_var29;
                                 var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                                 var tr0_var361: Bool = true;
                                 if (tr0_var350) {
-                                    for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
-                                        var tr0_var364: level.LevelMap;
+                                    for (i in tr0_var127...(tr0_var30 + 1)) {
+                                        var levelMap: level.LevelMap;
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var364 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var364 = tr0_rtOwner0._level.map;
+                                            levelMap = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var58: Bool;
-                                        if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                        if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                var tr0_var397: level.LevelMap;
+                                                var levelMap: level.LevelMap;
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var397 = null;
+                                                    levelMap = null;
                                                 } else {
-                                                    tr0_var397 = tr0_rtOwner0._level.map;
+                                                    levelMap = tr0_rtOwner0._level.map;
                                                 }
-                                                if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                                    if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                        if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                            var tr0_rtIndex = tr0_var362 - 1;
-                                                            tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                                if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
+                                                    if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
+                                                        if (levelMap.hasColl(tr0_var49, i + 1)) {
+                                                            var tr0_rtIndex = i - 1;
+                                                            tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[tr0_var49 + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                         } else {
                                                             tr0_var58 = true;
                                                         }
@@ -555,19 +555,19 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var tr0_var60: Bool;
                                         if (!tr0_var58) {
-                                            var tr0_var451: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var451 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr0_var451 = tr0_rtOwner0._level.map;
+                                                levelMap = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                            var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                            if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                            var cellIdx: Int = tr0_var49 + i * levelMap.wid;
+                                            if (cellIdx >= levelMap.fastSpots.length) {
                                                 tr0_var60 = false;
                                             } else {
-                                                var tr0_var461: level.LevelTypes.SpotFlags = tr0_var451.fastSpots[tr0_var456];
-                                                if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                                if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                             }
                                         } else {
                                             tr0_var60 = true;
@@ -576,35 +576,35 @@ class PressurePlate extends en.Interactive {
                                             tr0_var361 = false;
                                             break;
                                         }
-                                        var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                        tr0_var360 = tr0_var471;
-                                        if (tr0_var471 < 0) {
+                                        var diff: Int = tr0_var360 - absDiff4;
+                                        tr0_var360 = diff;
+                                        if (diff < 0) {
                                             tr0_var49 += tr0_var50;
-                                            tr0_var360 += tr0_var353;
+                                            tr0_var360 += diff3;
                                         }
                                     }
                                 } else {
-                                    for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
-                                        var tr0_var480: level.LevelMap;
+                                    for (i in tr0_var127...(tr0_var30 + 1)) {
+                                        var levelMap: level.LevelMap;
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var480 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var480 = tr0_rtOwner0._level.map;
+                                            levelMap = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var571: Bool;
-                                        if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                        if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                var tr0_var516: level.LevelMap;
+                                                var levelMap: level.LevelMap;
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var516 = null;
+                                                    levelMap = null;
                                                 } else {
-                                                    tr0_var516 = tr0_rtOwner0._level.map;
+                                                    levelMap = tr0_rtOwner0._level.map;
                                                 }
-                                                if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                                    if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                        if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                                if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
+                                                    if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
+                                                        if (levelMap.hasColl(i, tr0_var49 + 1)) {
                                                             var tr0_rtIndex = tr0_var49 - 1;
-                                                            tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                            tr0_var571 = i >= 0 && i < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[i + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                         } else {
                                                             tr0_var571 = true;
                                                         }
@@ -622,19 +622,19 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var tr0_var581: Bool;
                                         if (!tr0_var571) {
-                                            var tr0_var573: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var573 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr0_var573 = tr0_rtOwner0._level.map;
+                                                levelMap = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                            var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                            if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                            var cellIdx: Int = i + tr0_var49 * levelMap.wid;
+                                            if (cellIdx >= levelMap.fastSpots.length) {
                                                 tr0_var581 = false;
                                             } else {
-                                                var tr0_var584: level.LevelTypes.SpotFlags = tr0_var573.fastSpots[tr0_var578];
-                                                if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                                if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                             }
                                         } else {
                                             tr0_var581 = true;
@@ -643,35 +643,35 @@ class PressurePlate extends en.Interactive {
                                             tr0_var361 = false;
                                             break;
                                         }
-                                        var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                        tr0_var360 = tr0_var594;
-                                        if (tr0_var594 < 0) {
+                                        var diff: Int = tr0_var360 - absDiff4;
+                                        tr0_var360 = diff;
+                                        if (diff < 0) {
                                             tr0_var49 += tr0_var50;
-                                            tr0_var360 += tr0_var353;
+                                            tr0_var360 += diff3;
                                         }
                                     }
                                 }
                                 tr0_var361_2 = tr0_var361;
                             }
                         } else {
-                            var tr0_var598: Int = tr0_var95;
-                            var tr0_var599: Int = tr0_var106;
-                            var tr0_var600: Int = tr0_var115;
-                            var tr0_var601: Int = tr0_var126;
+                            var tr0_var598: Int = cx;
+                            var tr0_var599: Int = centerCy;
+                            var tr0_var600: Int = eCx;
+                            var tr0_var601: Int = eCenterCy;
                             var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                            if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                            if (!(tr0_var61(cx, centerCy) && tr0_var61(eCx, eCenterCy))) {
                                 tr0_var361_2 = false;
                             } else {
-                                var tr0_var605: Int = tr0_var126 - tr0_var106;
-                                var tr0_var606: Int = tr0_var115 - tr0_var95;
-                                var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                                var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                                var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                                var diff: Int = eCenterCy - centerCy;
+                                var diff2: Int = eCx - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var tr0_var611: Bool = absDiff > absDiff2;
                                 if (tr0_var611) {
-                                    tr0_var598 = tr0_var106;
-                                    tr0_var599 = tr0_var95;
-                                    tr0_var600 = tr0_var126;
-                                    tr0_var601 = tr0_var115;
+                                    tr0_var598 = centerCy;
+                                    tr0_var599 = cx;
+                                    tr0_var600 = eCenterCy;
+                                    tr0_var601 = eCx;
                                 }
                                 if (tr0_var600 < tr0_var598) {
                                     var tr0_var612: Int = tr0_var598;
@@ -681,39 +681,39 @@ class PressurePlate extends en.Interactive {
                                     tr0_var599 = tr0_var601;
                                     tr0_var601 = tr0_var613;
                                 }
-                                var tr0_var614: Int = tr0_var600 - tr0_var598;
+                                var diff3: Int = tr0_var600 - tr0_var598;
                                 var tr0_var615: Int;
-                                var tr0_var615: Int = tr0_var601 - tr0_var599;
-                                var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                                var tr0_var619: Int = Math.floor(tr0_var619T);
-                                var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                                var diff4: Int = tr0_var601 - tr0_var599;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                var absDiff4: Int = Math.floor(absDiff3);
+                                var tr0_var623: Int = Math.floor(diff3 / 2.0);
                                 var tr0_var624: Int = tr0_var599;
                                 var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                                 var tr0_var626: Bool = true;
                                 if (tr0_var611) {
-                                    for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                        if (!tr0_var61(tr0_var624, tr0_var630)) {
+                                    for (i in tr0_var598...(tr0_var600 + 1)) {
+                                        if (!tr0_var61(tr0_var624, i)) {
                                             tr0_var626 = false;
                                             break;
                                         }
-                                        var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                        tr0_var623 = tr0_var633;
-                                        if (tr0_var633 < 0) {
+                                        var diff: Int = tr0_var623 - absDiff4;
+                                        tr0_var623 = diff;
+                                        if (diff < 0) {
                                             tr0_var624 += tr0_var625;
-                                            tr0_var623 += tr0_var614;
+                                            tr0_var623 += diff3;
                                         }
                                     }
                                 } else {
-                                    for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                        if (!tr0_var61(tr0_var640, tr0_var624)) {
+                                    for (i in tr0_var598...(tr0_var600 + 1)) {
+                                        if (!tr0_var61(i, tr0_var624)) {
                                             tr0_var626 = false;
                                             break;
                                         }
-                                        var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                        tr0_var623 = tr0_var643;
-                                        if (tr0_var643 < 0) {
+                                        var diff: Int = tr0_var623 - absDiff4;
+                                        tr0_var623 = diff;
+                                        if (diff < 0) {
                                             tr0_var624 += tr0_var625;
-                                            tr0_var623 += tr0_var614;
+                                            tr0_var623 += diff3;
                                         }
                                     }
                                 }
@@ -731,63 +731,63 @@ class PressurePlate extends en.Interactive {
             }
             for (e in (cast this._level.entitiesByClass.get(17969) : Array<en.Homunculus>)) {
                 var value2 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                var flag2: Bool;
+                var inRange: Bool;
                 if (value2) {
                     var delta = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-                    flag2 = (delta < 0.0 ? -delta : delta) <= 18.0;
-                } else flag2 = false;
+                    inRange = (delta < 0.0 ? -delta : delta) <= 18.0;
+                } else inRange = false;
                 var tr1_var361_2: Bool;
-                if (flag2 && e.cy == this.cy) {
+                if (inRange && e.cy == this.cy) {
                     var is3: Bool;
                     var tr1_rtFlag0:Bool = false;
                     var tr1_rtLimit0:Null<Int> = null;
                     var tr1_rtOwner0:Entity = this;
-                    var tr1_var13: Bool;
+                    var hasColl: Bool;
                     if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                        var tr1_var9: level.LevelMap;
+                        var levelMap: level.LevelMap;
                         if (this._level == null) {
-                            tr1_var9 = null;
+                            levelMap = null;
                         } else {
-                            tr1_var9 = this._level.map;
+                            levelMap = this._level.map;
                         }
                         var tr1_eCx: Int = e.cx;
                         var tr1_eCy: Int = e.cy;
-                        tr1_var13 = tr1_var9.hasColl(tr1_eCx, tr1_eCy);
+                        hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
                     } else {
-                        tr1_var13 = false;
+                        hasColl = false;
                     }
-                    if (tr1_var13) {
+                    if (hasColl) {
                         tr1_var361_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
-                        var tr1_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                        var tr1_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                        var tr1_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                        var tr1_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                        var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                        var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                        var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                        var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                         if (tr1_rtLimit0 != null) {
-                            var tr1_var127: Int = tr1_var95;
-                            var tr1_var29: Int = tr1_var106;
-                            var tr1_var30: Int = tr1_var115;
-                            var tr1_var31: Int = tr1_var126;
-                            var tr1_var129: level.LevelMap;
+                            var tr1_var127: Int = cx;
+                            var tr1_var29: Int = centerCy;
+                            var tr1_var30: Int = eCx;
+                            var tr1_var31: Int = eCenterCy;
+                            var levelMap: level.LevelMap;
                             if ((this : Entity)._level == null) {
-                                tr1_var129 = null;
+                                levelMap = null;
                             } else {
-                                tr1_var129 = (this : Entity)._level.map;
+                                levelMap = (this : Entity)._level.map;
                             }
                             var tr1_var37: Bool;
-                            if (!(tr1_var95 >= 0 && tr1_var95 < tr1_var129.wid && tr1_var106 >= 0 && tr1_var106 < tr1_var129.hei) || tr1_var129.hasColl(tr1_var95, tr1_var106) && tr1_var129.collisions[tr1_var95 + tr1_var106 * tr1_var129.wid] & 4 == 0) {
+                            if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                                 if (tr1_rtFlag0) {
-                                    var tr1_var16: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if ((this : Entity)._level == null) {
-                                        tr1_var16 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr1_var16 = (this : Entity)._level.map;
+                                        levelMap = (this : Entity)._level.map;
                                     }
-                                    if (tr1_var95 >= 0 && tr1_var95 < tr1_var16.wid && tr1_var106 >= 0 && tr1_var106 < tr1_var16.hei) {
-                                        if (tr1_var16.collisions[tr1_var95 + tr1_var106 * tr1_var16.wid] & 8 != 0) {
-                                            if (tr1_var16.hasColl(tr1_var95, tr1_var106 + 1)) {
-                                                var tr1_rtIndex = tr1_var106 - 1;
-                                                tr1_var37 = tr1_var95 >= 0 && tr1_var95 < tr1_var16.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var16.hei && tr1_var16.collisions[tr1_var95 + (tr1_rtIndex) * tr1_var16.wid] & 512 != 0;
+                                    if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
+                                        if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
+                                            if (levelMap.hasColl(cx, centerCy + 1)) {
+                                                var tr1_rtIndex = centerCy - 1;
+                                                tr1_var37 = cx >= 0 && cx < levelMap.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap.hei && levelMap.collisions[cx + (tr1_rtIndex) * levelMap.wid] & 512 != 0;
                                             } else {
                                                 tr1_var37 = true;
                                             }
@@ -805,45 +805,45 @@ class PressurePlate extends en.Interactive {
                             }
                             var tr1_var40: Bool;
                             if (!tr1_var37) {
-                                var tr1_var215: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if ((this : Entity)._level == null) {
-                                    tr1_var215 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr1_var215 = (this : Entity)._level.map;
+                                    levelMap = (this : Entity)._level.map;
                                 }
                                 var tr1_var217: Int = cast(tr1_rtLimit0, Int);
-                                var tr1_var220: Int = tr1_var95 + tr1_var106 * tr1_var215.wid;
-                                if (tr1_var220 >= tr1_var215.fastSpots.length) {
+                                var cellIdx: Int = cx + centerCy * levelMap.wid;
+                                if (cellIdx >= levelMap.fastSpots.length) {
                                     tr1_var40 = false;
                                 } else {
-                                    var tr1_var41: level.LevelTypes.SpotFlags = tr1_var215.fastSpots[tr1_var220];
-                                    if (tr1_var41 != null && (tr1_var217 > 31 ? tr1_var41.high : tr1_var41.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                                    var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                    if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
                                 }
                             } else {
                                 tr1_var40 = true;
                             }
                             var tr1_var341: Bool;
                             if (tr1_var40) {
-                                var tr1_var231: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if ((this : Entity)._level == null) {
-                                    tr1_var231 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr1_var231 = (this : Entity)._level.map;
+                                    levelMap = (this : Entity)._level.map;
                                 }
                                 var tr1_var44: Bool;
-                                if (!(tr1_var115 >= 0 && tr1_var115 < tr1_var231.wid && tr1_var126 >= 0 && tr1_var126 < tr1_var231.hei) || tr1_var231.hasColl(tr1_var115, tr1_var126) && tr1_var231.collisions[tr1_var115 + tr1_var126 * tr1_var231.wid] & 4 == 0) {
+                                if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
                                     if (tr1_rtFlag0) {
-                                        var tr1_var35: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if ((this : Entity)._level == null) {
-                                            tr1_var35 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr1_var35 = (this : Entity)._level.map;
+                                            levelMap = (this : Entity)._level.map;
                                         }
-                                        if (tr1_var115 >= 0 && tr1_var115 < tr1_var35.wid && tr1_var126 >= 0 && tr1_var126 < tr1_var35.hei) {
-                                            if (tr1_var35.collisions[tr1_var115 + tr1_var126 * tr1_var35.wid] & 8 != 0) {
-                                                if (tr1_var35.hasColl(tr1_var115, tr1_var126 + 1)) {
-                                                    var tr1_rtIndex = tr1_var126 - 1;
-                                                    tr1_var44 = tr1_var115 >= 0 && tr1_var115 < tr1_var35.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var35.hei && tr1_var35.collisions[tr1_var115 + (tr1_rtIndex) * tr1_var35.wid] & 512 != 0;
+                                        if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
+                                            if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
+                                                if (levelMap.hasColl(eCx, eCenterCy + 1)) {
+                                                    var tr1_rtIndex = eCenterCy - 1;
+                                                    tr1_var44 = eCx >= 0 && eCx < levelMap.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap.hei && levelMap.collisions[eCx + (tr1_rtIndex) * levelMap.wid] & 512 != 0;
                                                 } else {
                                                     tr1_var44 = true;
                                                 }
@@ -861,19 +861,19 @@ class PressurePlate extends en.Interactive {
                                 }
                                 var tr1_var45: Bool;
                                 if (!tr1_var44) {
-                                    var tr1_var322: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if ((this : Entity)._level == null) {
-                                        tr1_var322 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr1_var322 = (this : Entity)._level.map;
+                                        levelMap = (this : Entity)._level.map;
                                     }
                                     var tr1_var324: Int = cast(tr1_rtLimit0, Int);
-                                    var tr1_var327: Int = tr1_var115 + tr1_var126 * tr1_var322.wid;
-                                    if (tr1_var327 >= tr1_var322.fastSpots.length) {
+                                    var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
+                                    if (cellIdx >= levelMap.fastSpots.length) {
                                         tr1_var45 = false;
                                     } else {
-                                        var tr1_var332: level.LevelTypes.SpotFlags = tr1_var322.fastSpots[tr1_var327];
-                                        if (tr1_var332 != null && (tr1_var324 > 31 ? tr1_var332.high : tr1_var332.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                                        var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                        if (fastSpot != null && (tr1_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
                                     }
                                 } else {
                                     tr1_var45 = true;
@@ -885,16 +885,16 @@ class PressurePlate extends en.Interactive {
                             if (tr1_var341) {
                                 tr1_var361_2 = false;
                             } else {
-                                var tr1_var344: Int = tr1_var126 - tr1_var106;
-                                var tr1_var345: Int = tr1_var115 - tr1_var95;
-                                var tr1_var347: Int = (tr1_var344 < 0 ? -tr1_var344 : tr1_var344);
-                                var tr1_var349: Int = (tr1_var345 < 0 ? -tr1_var345 : tr1_var345);
-                                var tr1_var350: Bool = tr1_var347 > tr1_var349;
+                                var diff: Int = eCenterCy - centerCy;
+                                var diff2: Int = eCx - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var tr1_var350: Bool = absDiff > absDiff2;
                                 if (tr1_var350) {
-                                    tr1_var127 = tr1_var106;
-                                    tr1_var29 = tr1_var95;
-                                    tr1_var30 = tr1_var126;
-                                    tr1_var31 = tr1_var115;
+                                    tr1_var127 = centerCy;
+                                    tr1_var29 = cx;
+                                    tr1_var30 = eCenterCy;
+                                    tr1_var31 = eCx;
                                 }
                                 if (tr1_var30 < tr1_var127) {
                                     var tr1_var351: Int = tr1_var127;
@@ -904,37 +904,37 @@ class PressurePlate extends en.Interactive {
                                     tr1_var29 = tr1_var31;
                                     tr1_var31 = tr1_var352;
                                 }
-                                var tr1_var353: Int = tr1_var30 - tr1_var127;
+                                var diff3: Int = tr1_var30 - tr1_var127;
                                 var tr1_var354: Int;
-                                var tr1_var354: Int = tr1_var31 - tr1_var29;
-                                var tr1_var356T: Int = (tr1_var354 < 0 ? -tr1_var354 : tr1_var354);
-                                var tr1_var356: Int = Math.floor(tr1_var356T);
-                                var tr1_var360: Int = Math.floor(tr1_var353 / 2.0);
+                                var diff4: Int = tr1_var31 - tr1_var29;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                var absDiff4: Int = Math.floor(absDiff3);
+                                var tr1_var360: Int = Math.floor(diff3 / 2.0);
                                 var tr1_var49: Int = tr1_var29;
                                 var tr1_var50: Int = (tr1_var29 < tr1_var31 ? 1 : -1);
                                 var tr1_var361: Bool = true;
                                 if (tr1_var350) {
-                                    for (tr1_var362 in tr1_var127...(tr1_var30 + 1)) {
-                                        var tr1_var364: level.LevelMap;
+                                    for (i in tr1_var127...(tr1_var30 + 1)) {
+                                        var levelMap: level.LevelMap;
                                         if (tr1_rtOwner0._level == null) {
-                                            tr1_var364 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr1_var364 = tr1_rtOwner0._level.map;
+                                            levelMap = tr1_rtOwner0._level.map;
                                         }
                                         var tr1_var58: Bool;
-                                        if (!(tr1_var49 >= 0 && tr1_var49 < tr1_var364.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var364.hei) || (tr1_var49 >= 0 && tr1_var49 < tr1_var364.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var364.hei ? tr1_var364.collisions[tr1_var49 + tr1_var362 * tr1_var364.wid] & 1 != 0 : true) && tr1_var364.collisions[tr1_var49 + tr1_var362 * tr1_var364.wid] & 4 == 0) {
+                                        if (!(tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr1_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr1_var49 + i * levelMap.wid] & 4 == 0) {
                                             if (tr1_rtFlag0) {
-                                                var tr1_var397: level.LevelMap;
+                                                var levelMap: level.LevelMap;
                                                 if (tr1_rtOwner0._level == null) {
-                                                    tr1_var397 = null;
+                                                    levelMap = null;
                                                 } else {
-                                                    tr1_var397 = tr1_rtOwner0._level.map;
+                                                    levelMap = tr1_rtOwner0._level.map;
                                                 }
-                                                if (tr1_var49 >= 0 && tr1_var49 < tr1_var397.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var397.hei) {
-                                                    if (tr1_var397.collisions[tr1_var49 + tr1_var362 * tr1_var397.wid] & 8 != 0) {
-                                                        if (tr1_var397.hasColl(tr1_var49, tr1_var362 + 1)) {
-                                                            var tr1_rtIndex = tr1_var362 - 1;
-                                                            tr1_var58 = tr1_var49 >= 0 && tr1_var49 < tr1_var397.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var397.hei && tr1_var397.collisions[tr1_var49 + (tr1_rtIndex) * tr1_var397.wid] & 512 != 0;
+                                                if (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
+                                                    if (levelMap.collisions[tr1_var49 + i * levelMap.wid] & 8 != 0) {
+                                                        if (levelMap.hasColl(tr1_var49, i + 1)) {
+                                                            var tr1_rtIndex = i - 1;
+                                                            tr1_var58 = tr1_var49 >= 0 && tr1_var49 < levelMap.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap.hei && levelMap.collisions[tr1_var49 + (tr1_rtIndex) * levelMap.wid] & 512 != 0;
                                                         } else {
                                                             tr1_var58 = true;
                                                         }
@@ -952,19 +952,19 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var tr1_var60: Bool;
                                         if (!tr1_var58) {
-                                            var tr1_var451: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr1_rtOwner0._level == null) {
-                                                tr1_var451 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr1_var451 = tr1_rtOwner0._level.map;
+                                                levelMap = tr1_rtOwner0._level.map;
                                             }
                                             var tr1_var453: Int = cast(tr1_rtLimit0, Int);
-                                            var tr1_var456: Int = tr1_var49 + tr1_var362 * tr1_var451.wid;
-                                            if (tr1_var456 >= tr1_var451.fastSpots.length) {
+                                            var cellIdx: Int = tr1_var49 + i * levelMap.wid;
+                                            if (cellIdx >= levelMap.fastSpots.length) {
                                                 tr1_var60 = false;
                                             } else {
-                                                var tr1_var461: level.LevelTypes.SpotFlags = tr1_var451.fastSpots[tr1_var456];
-                                                if (tr1_var461 != null && (tr1_var453 > 31 ? tr1_var461.high : tr1_var461.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                                var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                                if (fastSpot != null && (tr1_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
                                             }
                                         } else {
                                             tr1_var60 = true;
@@ -973,35 +973,35 @@ class PressurePlate extends en.Interactive {
                                             tr1_var361 = false;
                                             break;
                                         }
-                                        var tr1_var471: Int = tr1_var360 - tr1_var356;
-                                        tr1_var360 = tr1_var471;
-                                        if (tr1_var471 < 0) {
+                                        var diff: Int = tr1_var360 - absDiff4;
+                                        tr1_var360 = diff;
+                                        if (diff < 0) {
                                             tr1_var49 += tr1_var50;
-                                            tr1_var360 += tr1_var353;
+                                            tr1_var360 += diff3;
                                         }
                                     }
                                 } else {
-                                    for (tr1_var478 in tr1_var127...(tr1_var30 + 1)) {
-                                        var tr1_var480: level.LevelMap;
+                                    for (i in tr1_var127...(tr1_var30 + 1)) {
+                                        var levelMap: level.LevelMap;
                                         if (tr1_rtOwner0._level == null) {
-                                            tr1_var480 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr1_var480 = tr1_rtOwner0._level.map;
+                                            levelMap = tr1_rtOwner0._level.map;
                                         }
                                         var tr1_var571: Bool;
-                                        if (!(tr1_var478 >= 0 && tr1_var478 < tr1_var480.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var480.hei) || (tr1_var478 >= 0 && tr1_var478 < tr1_var480.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var480.hei ? tr1_var480.collisions[tr1_var478 + tr1_var49 * tr1_var480.wid] & 1 != 0 : true) && tr1_var480.collisions[tr1_var478 + tr1_var49 * tr1_var480.wid] & 4 == 0) {
+                                        if (!(i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei ? levelMap.collisions[i + tr1_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr1_var49 * levelMap.wid] & 4 == 0) {
                                             if (tr1_rtFlag0) {
-                                                var tr1_var516: level.LevelMap;
+                                                var levelMap: level.LevelMap;
                                                 if (tr1_rtOwner0._level == null) {
-                                                    tr1_var516 = null;
+                                                    levelMap = null;
                                                 } else {
-                                                    tr1_var516 = tr1_rtOwner0._level.map;
+                                                    levelMap = tr1_rtOwner0._level.map;
                                                 }
-                                                if (tr1_var478 >= 0 && tr1_var478 < tr1_var516.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var516.hei) {
-                                                    if (tr1_var516.collisions[tr1_var478 + tr1_var49 * tr1_var516.wid] & 8 != 0) {
-                                                        if (tr1_var516.hasColl(tr1_var478, tr1_var49 + 1)) {
+                                                if (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) {
+                                                    if (levelMap.collisions[i + tr1_var49 * levelMap.wid] & 8 != 0) {
+                                                        if (levelMap.hasColl(i, tr1_var49 + 1)) {
                                                             var tr1_rtIndex = tr1_var49 - 1;
-                                                            tr1_var571 = tr1_var478 >= 0 && tr1_var478 < tr1_var516.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var516.hei && tr1_var516.collisions[tr1_var478 + (tr1_rtIndex) * tr1_var516.wid] & 512 != 0;
+                                                            tr1_var571 = i >= 0 && i < levelMap.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap.hei && levelMap.collisions[i + (tr1_rtIndex) * levelMap.wid] & 512 != 0;
                                                         } else {
                                                             tr1_var571 = true;
                                                         }
@@ -1019,19 +1019,19 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var tr1_var581: Bool;
                                         if (!tr1_var571) {
-                                            var tr1_var573: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr1_rtOwner0._level == null) {
-                                                tr1_var573 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr1_var573 = tr1_rtOwner0._level.map;
+                                                levelMap = tr1_rtOwner0._level.map;
                                             }
                                             var tr1_var575: Int = cast(tr1_rtLimit0, Int);
-                                            var tr1_var578: Int = tr1_var478 + tr1_var49 * tr1_var573.wid;
-                                            if (tr1_var578 >= tr1_var573.fastSpots.length) {
+                                            var cellIdx: Int = i + tr1_var49 * levelMap.wid;
+                                            if (cellIdx >= levelMap.fastSpots.length) {
                                                 tr1_var581 = false;
                                             } else {
-                                                var tr1_var584: level.LevelTypes.SpotFlags = tr1_var573.fastSpots[tr1_var578];
-                                                if (tr1_var584 != null && (tr1_var575 > 31 ? tr1_var584.high : tr1_var584.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                                var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                                if (fastSpot != null && (tr1_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
                                             }
                                         } else {
                                             tr1_var581 = true;
@@ -1040,35 +1040,35 @@ class PressurePlate extends en.Interactive {
                                             tr1_var361 = false;
                                             break;
                                         }
-                                        var tr1_var594: Int = tr1_var360 - tr1_var356;
-                                        tr1_var360 = tr1_var594;
-                                        if (tr1_var594 < 0) {
+                                        var diff: Int = tr1_var360 - absDiff4;
+                                        tr1_var360 = diff;
+                                        if (diff < 0) {
                                             tr1_var49 += tr1_var50;
-                                            tr1_var360 += tr1_var353;
+                                            tr1_var360 += diff3;
                                         }
                                     }
                                 }
                                 tr1_var361_2 = tr1_var361;
                             }
                         } else {
-                            var tr1_var598: Int = tr1_var95;
-                            var tr1_var599: Int = tr1_var106;
-                            var tr1_var600: Int = tr1_var115;
-                            var tr1_var601: Int = tr1_var126;
+                            var tr1_var598: Int = cx;
+                            var tr1_var599: Int = centerCy;
+                            var tr1_var600: Int = eCx;
+                            var tr1_var601: Int = eCenterCy;
                             var tr1_var61: ((Int, Int) -> Bool) = (tr1_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                            if (!(tr1_var61(tr1_var95, tr1_var106) && tr1_var61(tr1_var115, tr1_var126))) {
+                            if (!(tr1_var61(cx, centerCy) && tr1_var61(eCx, eCenterCy))) {
                                 tr1_var361_2 = false;
                             } else {
-                                var tr1_var605: Int = tr1_var126 - tr1_var106;
-                                var tr1_var606: Int = tr1_var115 - tr1_var95;
-                                var tr1_var608: Int = (tr1_var605 < 0 ? -tr1_var605 : tr1_var605);
-                                var tr1_var610: Int = (tr1_var606 < 0 ? -tr1_var606 : tr1_var606);
-                                var tr1_var611: Bool = tr1_var608 > tr1_var610;
+                                var diff: Int = eCenterCy - centerCy;
+                                var diff2: Int = eCx - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var tr1_var611: Bool = absDiff > absDiff2;
                                 if (tr1_var611) {
-                                    tr1_var598 = tr1_var106;
-                                    tr1_var599 = tr1_var95;
-                                    tr1_var600 = tr1_var126;
-                                    tr1_var601 = tr1_var115;
+                                    tr1_var598 = centerCy;
+                                    tr1_var599 = cx;
+                                    tr1_var600 = eCenterCy;
+                                    tr1_var601 = eCx;
                                 }
                                 if (tr1_var600 < tr1_var598) {
                                     var tr1_var612: Int = tr1_var598;
@@ -1078,39 +1078,39 @@ class PressurePlate extends en.Interactive {
                                     tr1_var599 = tr1_var601;
                                     tr1_var601 = tr1_var613;
                                 }
-                                var tr1_var614: Int = tr1_var600 - tr1_var598;
+                                var diff3: Int = tr1_var600 - tr1_var598;
                                 var tr1_var615: Int;
-                                var tr1_var615: Int = tr1_var601 - tr1_var599;
-                                var tr1_var619T: Int = (tr1_var615 < 0 ? -tr1_var615 : tr1_var615);
-                                var tr1_var619: Int = Math.floor(tr1_var619T);
-                                var tr1_var623: Int = Math.floor(tr1_var614 / 2.0);
+                                var diff4: Int = tr1_var601 - tr1_var599;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                var absDiff4: Int = Math.floor(absDiff3);
+                                var tr1_var623: Int = Math.floor(diff3 / 2.0);
                                 var tr1_var624: Int = tr1_var599;
                                 var tr1_var625: Int = (tr1_var599 < tr1_var601 ? 1 : -1);
                                 var tr1_var626: Bool = true;
                                 if (tr1_var611) {
-                                    for (tr1_var630 in tr1_var598...(tr1_var600 + 1)) {
-                                        if (!tr1_var61(tr1_var624, tr1_var630)) {
+                                    for (i in tr1_var598...(tr1_var600 + 1)) {
+                                        if (!tr1_var61(tr1_var624, i)) {
                                             tr1_var626 = false;
                                             break;
                                         }
-                                        var tr1_var633: Int = tr1_var623 - tr1_var619;
-                                        tr1_var623 = tr1_var633;
-                                        if (tr1_var633 < 0) {
+                                        var diff: Int = tr1_var623 - absDiff4;
+                                        tr1_var623 = diff;
+                                        if (diff < 0) {
                                             tr1_var624 += tr1_var625;
-                                            tr1_var623 += tr1_var614;
+                                            tr1_var623 += diff3;
                                         }
                                     }
                                 } else {
-                                    for (tr1_var640 in tr1_var598...(tr1_var600 + 1)) {
-                                        if (!tr1_var61(tr1_var640, tr1_var624)) {
+                                    for (i in tr1_var598...(tr1_var600 + 1)) {
+                                        if (!tr1_var61(i, tr1_var624)) {
                                             tr1_var626 = false;
                                             break;
                                         }
-                                        var tr1_var643: Int = tr1_var623 - tr1_var619;
-                                        tr1_var623 = tr1_var643;
-                                        if (tr1_var643 < 0) {
+                                        var diff: Int = tr1_var623 - absDiff4;
+                                        tr1_var623 = diff;
+                                        if (diff < 0) {
                                             tr1_var624 += tr1_var625;
-                                            tr1_var623 += tr1_var614;
+                                            tr1_var623 += diff3;
                                         }
                                     }
                                 }
@@ -1128,63 +1128,63 @@ class PressurePlate extends en.Interactive {
             }
             for (e in (cast this._level.entitiesByClass.get(40423) : Array<pow.PolloPower>)) {
                 var value3 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                var flag3: Bool;
+                var inRange: Bool;
                 if (value3) {
                     var delta = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-                    flag3 = (delta < 0.0 ? -delta : delta) <= 18.0;
-                } else flag3 = false;
+                    inRange = (delta < 0.0 ? -delta : delta) <= 18.0;
+                } else inRange = false;
                 var tr2_var361_2: Bool;
-                if (flag3 && e.cy == this.cy) {
+                if (inRange && e.cy == this.cy) {
                     var is4: Bool;
                     var tr2_rtFlag0:Bool = false;
                     var tr2_rtLimit0:Null<Int> = null;
                     var tr2_rtOwner0:Entity = this;
-                    var tr2_var13: Bool;
+                    var hasColl: Bool;
                     if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                        var tr2_var9: level.LevelMap;
+                        var levelMap: level.LevelMap;
                         if (this._level == null) {
-                            tr2_var9 = null;
+                            levelMap = null;
                         } else {
-                            tr2_var9 = this._level.map;
+                            levelMap = this._level.map;
                         }
                         var tr2_eCx: Int = e.cx;
                         var tr2_eCy: Int = e.cy;
-                        tr2_var13 = tr2_var9.hasColl(tr2_eCx, tr2_eCy);
+                        hasColl = levelMap.hasColl(tr2_eCx, tr2_eCy);
                     } else {
-                        tr2_var13 = false;
+                        hasColl = false;
                     }
-                    if (tr2_var13) {
+                    if (hasColl) {
                         tr2_var361_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
-                        var tr2_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                        var tr2_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                        var tr2_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                        var tr2_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                        var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                        var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                        var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                        var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                         if (tr2_rtLimit0 != null) {
-                            var tr2_var127: Int = tr2_var95;
-                            var tr2_var29: Int = tr2_var106;
-                            var tr2_var30: Int = tr2_var115;
-                            var tr2_var31: Int = tr2_var126;
-                            var tr2_var129: level.LevelMap;
+                            var tr2_var127: Int = cx;
+                            var tr2_var29: Int = centerCy;
+                            var tr2_var30: Int = eCx;
+                            var tr2_var31: Int = eCenterCy;
+                            var levelMap: level.LevelMap;
                             if ((this : Entity)._level == null) {
-                                tr2_var129 = null;
+                                levelMap = null;
                             } else {
-                                tr2_var129 = (this : Entity)._level.map;
+                                levelMap = (this : Entity)._level.map;
                             }
                             var tr2_var37: Bool;
-                            if (!(tr2_var95 >= 0 && tr2_var95 < tr2_var129.wid && tr2_var106 >= 0 && tr2_var106 < tr2_var129.hei) || tr2_var129.hasColl(tr2_var95, tr2_var106) && tr2_var129.collisions[tr2_var95 + tr2_var106 * tr2_var129.wid] & 4 == 0) {
+                            if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                                 if (tr2_rtFlag0) {
-                                    var tr2_var16: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if ((this : Entity)._level == null) {
-                                        tr2_var16 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr2_var16 = (this : Entity)._level.map;
+                                        levelMap = (this : Entity)._level.map;
                                     }
-                                    if (tr2_var95 >= 0 && tr2_var95 < tr2_var16.wid && tr2_var106 >= 0 && tr2_var106 < tr2_var16.hei) {
-                                        if (tr2_var16.collisions[tr2_var95 + tr2_var106 * tr2_var16.wid] & 8 != 0) {
-                                            if (tr2_var16.hasColl(tr2_var95, tr2_var106 + 1)) {
-                                                var tr2_rtIndex = tr2_var106 - 1;
-                                                tr2_var37 = tr2_var95 >= 0 && tr2_var95 < tr2_var16.wid && tr2_rtIndex >= 0 && tr2_rtIndex < tr2_var16.hei && tr2_var16.collisions[tr2_var95 + (tr2_rtIndex) * tr2_var16.wid] & 512 != 0;
+                                    if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
+                                        if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
+                                            if (levelMap.hasColl(cx, centerCy + 1)) {
+                                                var tr2_rtIndex = centerCy - 1;
+                                                tr2_var37 = cx >= 0 && cx < levelMap.wid && tr2_rtIndex >= 0 && tr2_rtIndex < levelMap.hei && levelMap.collisions[cx + (tr2_rtIndex) * levelMap.wid] & 512 != 0;
                                             } else {
                                                 tr2_var37 = true;
                                             }
@@ -1202,45 +1202,45 @@ class PressurePlate extends en.Interactive {
                             }
                             var tr2_var40: Bool;
                             if (!tr2_var37) {
-                                var tr2_var215: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if ((this : Entity)._level == null) {
-                                    tr2_var215 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr2_var215 = (this : Entity)._level.map;
+                                    levelMap = (this : Entity)._level.map;
                                 }
                                 var tr2_var217: Int = cast(tr2_rtLimit0, Int);
-                                var tr2_var220: Int = tr2_var95 + tr2_var106 * tr2_var215.wid;
-                                if (tr2_var220 >= tr2_var215.fastSpots.length) {
+                                var cellIdx: Int = cx + centerCy * levelMap.wid;
+                                if (cellIdx >= levelMap.fastSpots.length) {
                                     tr2_var40 = false;
                                 } else {
-                                    var tr2_var41: level.LevelTypes.SpotFlags = tr2_var215.fastSpots[tr2_var220];
-                                    if (tr2_var41 != null && (tr2_var217 > 31 ? tr2_var41.high : tr2_var41.low) & 1 << tr2_var217 != 0) { tr2_var40 = true; } else { tr2_var40 = false; }
+                                    var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                    if (fastSpot != null && (tr2_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var217 != 0) { tr2_var40 = true; } else { tr2_var40 = false; }
                                 }
                             } else {
                                 tr2_var40 = true;
                             }
                             var tr2_var341: Bool;
                             if (tr2_var40) {
-                                var tr2_var231: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if ((this : Entity)._level == null) {
-                                    tr2_var231 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr2_var231 = (this : Entity)._level.map;
+                                    levelMap = (this : Entity)._level.map;
                                 }
                                 var tr2_var44: Bool;
-                                if (!(tr2_var115 >= 0 && tr2_var115 < tr2_var231.wid && tr2_var126 >= 0 && tr2_var126 < tr2_var231.hei) || tr2_var231.hasColl(tr2_var115, tr2_var126) && tr2_var231.collisions[tr2_var115 + tr2_var126 * tr2_var231.wid] & 4 == 0) {
+                                if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
                                     if (tr2_rtFlag0) {
-                                        var tr2_var35: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if ((this : Entity)._level == null) {
-                                            tr2_var35 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr2_var35 = (this : Entity)._level.map;
+                                            levelMap = (this : Entity)._level.map;
                                         }
-                                        if (tr2_var115 >= 0 && tr2_var115 < tr2_var35.wid && tr2_var126 >= 0 && tr2_var126 < tr2_var35.hei) {
-                                            if (tr2_var35.collisions[tr2_var115 + tr2_var126 * tr2_var35.wid] & 8 != 0) {
-                                                if (tr2_var35.hasColl(tr2_var115, tr2_var126 + 1)) {
-                                                    var tr2_rtIndex = tr2_var126 - 1;
-                                                    tr2_var44 = tr2_var115 >= 0 && tr2_var115 < tr2_var35.wid && tr2_rtIndex >= 0 && tr2_rtIndex < tr2_var35.hei && tr2_var35.collisions[tr2_var115 + (tr2_rtIndex) * tr2_var35.wid] & 512 != 0;
+                                        if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
+                                            if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
+                                                if (levelMap.hasColl(eCx, eCenterCy + 1)) {
+                                                    var tr2_rtIndex = eCenterCy - 1;
+                                                    tr2_var44 = eCx >= 0 && eCx < levelMap.wid && tr2_rtIndex >= 0 && tr2_rtIndex < levelMap.hei && levelMap.collisions[eCx + (tr2_rtIndex) * levelMap.wid] & 512 != 0;
                                                 } else {
                                                     tr2_var44 = true;
                                                 }
@@ -1258,19 +1258,19 @@ class PressurePlate extends en.Interactive {
                                 }
                                 var tr2_var45: Bool;
                                 if (!tr2_var44) {
-                                    var tr2_var322: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if ((this : Entity)._level == null) {
-                                        tr2_var322 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr2_var322 = (this : Entity)._level.map;
+                                        levelMap = (this : Entity)._level.map;
                                     }
                                     var tr2_var324: Int = cast(tr2_rtLimit0, Int);
-                                    var tr2_var327: Int = tr2_var115 + tr2_var126 * tr2_var322.wid;
-                                    if (tr2_var327 >= tr2_var322.fastSpots.length) {
+                                    var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
+                                    if (cellIdx >= levelMap.fastSpots.length) {
                                         tr2_var45 = false;
                                     } else {
-                                        var tr2_var332: level.LevelTypes.SpotFlags = tr2_var322.fastSpots[tr2_var327];
-                                        if (tr2_var332 != null && (tr2_var324 > 31 ? tr2_var332.high : tr2_var332.low) & 1 << tr2_var324 != 0) { tr2_var45 = true; } else { tr2_var45 = false; }
+                                        var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                        if (fastSpot != null && (tr2_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var324 != 0) { tr2_var45 = true; } else { tr2_var45 = false; }
                                     }
                                 } else {
                                     tr2_var45 = true;
@@ -1282,16 +1282,16 @@ class PressurePlate extends en.Interactive {
                             if (tr2_var341) {
                                 tr2_var361_2 = false;
                             } else {
-                                var tr2_var344: Int = tr2_var126 - tr2_var106;
-                                var tr2_var345: Int = tr2_var115 - tr2_var95;
-                                var tr2_var347: Int = (tr2_var344 < 0 ? -tr2_var344 : tr2_var344);
-                                var tr2_var349: Int = (tr2_var345 < 0 ? -tr2_var345 : tr2_var345);
-                                var tr2_var350: Bool = tr2_var347 > tr2_var349;
+                                var diff: Int = eCenterCy - centerCy;
+                                var diff2: Int = eCx - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var tr2_var350: Bool = absDiff > absDiff2;
                                 if (tr2_var350) {
-                                    tr2_var127 = tr2_var106;
-                                    tr2_var29 = tr2_var95;
-                                    tr2_var30 = tr2_var126;
-                                    tr2_var31 = tr2_var115;
+                                    tr2_var127 = centerCy;
+                                    tr2_var29 = cx;
+                                    tr2_var30 = eCenterCy;
+                                    tr2_var31 = eCx;
                                 }
                                 if (tr2_var30 < tr2_var127) {
                                     var tr2_var351: Int = tr2_var127;
@@ -1301,37 +1301,37 @@ class PressurePlate extends en.Interactive {
                                     tr2_var29 = tr2_var31;
                                     tr2_var31 = tr2_var352;
                                 }
-                                var tr2_var353: Int = tr2_var30 - tr2_var127;
+                                var diff3: Int = tr2_var30 - tr2_var127;
                                 var tr2_var354: Int;
-                                var tr2_var354: Int = tr2_var31 - tr2_var29;
-                                var tr2_var356T: Int = (tr2_var354 < 0 ? -tr2_var354 : tr2_var354);
-                                var tr2_var356: Int = Math.floor(tr2_var356T);
-                                var tr2_var360: Int = Math.floor(tr2_var353 / 2.0);
+                                var diff4: Int = tr2_var31 - tr2_var29;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                var absDiff4: Int = Math.floor(absDiff3);
+                                var tr2_var360: Int = Math.floor(diff3 / 2.0);
                                 var tr2_var49: Int = tr2_var29;
                                 var tr2_var50: Int = (tr2_var29 < tr2_var31 ? 1 : -1);
                                 var tr2_var361: Bool = true;
                                 if (tr2_var350) {
-                                    for (tr2_var362 in tr2_var127...(tr2_var30 + 1)) {
-                                        var tr2_var364: level.LevelMap;
+                                    for (i in tr2_var127...(tr2_var30 + 1)) {
+                                        var levelMap: level.LevelMap;
                                         if (tr2_rtOwner0._level == null) {
-                                            tr2_var364 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr2_var364 = tr2_rtOwner0._level.map;
+                                            levelMap = tr2_rtOwner0._level.map;
                                         }
                                         var tr2_var58: Bool;
-                                        if (!(tr2_var49 >= 0 && tr2_var49 < tr2_var364.wid && tr2_var362 >= 0 && tr2_var362 < tr2_var364.hei) || (tr2_var49 >= 0 && tr2_var49 < tr2_var364.wid && tr2_var362 >= 0 && tr2_var362 < tr2_var364.hei ? tr2_var364.collisions[tr2_var49 + tr2_var362 * tr2_var364.wid] & 1 != 0 : true) && tr2_var364.collisions[tr2_var49 + tr2_var362 * tr2_var364.wid] & 4 == 0) {
+                                        if (!(tr2_var49 >= 0 && tr2_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr2_var49 >= 0 && tr2_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr2_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr2_var49 + i * levelMap.wid] & 4 == 0) {
                                             if (tr2_rtFlag0) {
-                                                var tr2_var397: level.LevelMap;
+                                                var levelMap: level.LevelMap;
                                                 if (tr2_rtOwner0._level == null) {
-                                                    tr2_var397 = null;
+                                                    levelMap = null;
                                                 } else {
-                                                    tr2_var397 = tr2_rtOwner0._level.map;
+                                                    levelMap = tr2_rtOwner0._level.map;
                                                 }
-                                                if (tr2_var49 >= 0 && tr2_var49 < tr2_var397.wid && tr2_var362 >= 0 && tr2_var362 < tr2_var397.hei) {
-                                                    if (tr2_var397.collisions[tr2_var49 + tr2_var362 * tr2_var397.wid] & 8 != 0) {
-                                                        if (tr2_var397.hasColl(tr2_var49, tr2_var362 + 1)) {
-                                                            var tr2_rtIndex = tr2_var362 - 1;
-                                                            tr2_var58 = tr2_var49 >= 0 && tr2_var49 < tr2_var397.wid && tr2_rtIndex >= 0 && tr2_rtIndex < tr2_var397.hei && tr2_var397.collisions[tr2_var49 + (tr2_rtIndex) * tr2_var397.wid] & 512 != 0;
+                                                if (tr2_var49 >= 0 && tr2_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
+                                                    if (levelMap.collisions[tr2_var49 + i * levelMap.wid] & 8 != 0) {
+                                                        if (levelMap.hasColl(tr2_var49, i + 1)) {
+                                                            var tr2_rtIndex = i - 1;
+                                                            tr2_var58 = tr2_var49 >= 0 && tr2_var49 < levelMap.wid && tr2_rtIndex >= 0 && tr2_rtIndex < levelMap.hei && levelMap.collisions[tr2_var49 + (tr2_rtIndex) * levelMap.wid] & 512 != 0;
                                                         } else {
                                                             tr2_var58 = true;
                                                         }
@@ -1349,19 +1349,19 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var tr2_var60: Bool;
                                         if (!tr2_var58) {
-                                            var tr2_var451: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr2_rtOwner0._level == null) {
-                                                tr2_var451 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr2_var451 = tr2_rtOwner0._level.map;
+                                                levelMap = tr2_rtOwner0._level.map;
                                             }
                                             var tr2_var453: Int = cast(tr2_rtLimit0, Int);
-                                            var tr2_var456: Int = tr2_var49 + tr2_var362 * tr2_var451.wid;
-                                            if (tr2_var456 >= tr2_var451.fastSpots.length) {
+                                            var cellIdx: Int = tr2_var49 + i * levelMap.wid;
+                                            if (cellIdx >= levelMap.fastSpots.length) {
                                                 tr2_var60 = false;
                                             } else {
-                                                var tr2_var461: level.LevelTypes.SpotFlags = tr2_var451.fastSpots[tr2_var456];
-                                                if (tr2_var461 != null && (tr2_var453 > 31 ? tr2_var461.high : tr2_var461.low) & 1 << tr2_var453 != 0) { tr2_var60 = true; } else { tr2_var60 = false; }
+                                                var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                                if (fastSpot != null && (tr2_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var453 != 0) { tr2_var60 = true; } else { tr2_var60 = false; }
                                             }
                                         } else {
                                             tr2_var60 = true;
@@ -1370,35 +1370,35 @@ class PressurePlate extends en.Interactive {
                                             tr2_var361 = false;
                                             break;
                                         }
-                                        var tr2_var471: Int = tr2_var360 - tr2_var356;
-                                        tr2_var360 = tr2_var471;
-                                        if (tr2_var471 < 0) {
+                                        var diff: Int = tr2_var360 - absDiff4;
+                                        tr2_var360 = diff;
+                                        if (diff < 0) {
                                             tr2_var49 += tr2_var50;
-                                            tr2_var360 += tr2_var353;
+                                            tr2_var360 += diff3;
                                         }
                                     }
                                 } else {
-                                    for (tr2_var478 in tr2_var127...(tr2_var30 + 1)) {
-                                        var tr2_var480: level.LevelMap;
+                                    for (i in tr2_var127...(tr2_var30 + 1)) {
+                                        var levelMap: level.LevelMap;
                                         if (tr2_rtOwner0._level == null) {
-                                            tr2_var480 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr2_var480 = tr2_rtOwner0._level.map;
+                                            levelMap = tr2_rtOwner0._level.map;
                                         }
                                         var tr2_var571: Bool;
-                                        if (!(tr2_var478 >= 0 && tr2_var478 < tr2_var480.wid && tr2_var49 >= 0 && tr2_var49 < tr2_var480.hei) || (tr2_var478 >= 0 && tr2_var478 < tr2_var480.wid && tr2_var49 >= 0 && tr2_var49 < tr2_var480.hei ? tr2_var480.collisions[tr2_var478 + tr2_var49 * tr2_var480.wid] & 1 != 0 : true) && tr2_var480.collisions[tr2_var478 + tr2_var49 * tr2_var480.wid] & 4 == 0) {
+                                        if (!(i >= 0 && i < levelMap.wid && tr2_var49 >= 0 && tr2_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr2_var49 >= 0 && tr2_var49 < levelMap.hei ? levelMap.collisions[i + tr2_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr2_var49 * levelMap.wid] & 4 == 0) {
                                             if (tr2_rtFlag0) {
-                                                var tr2_var516: level.LevelMap;
+                                                var levelMap: level.LevelMap;
                                                 if (tr2_rtOwner0._level == null) {
-                                                    tr2_var516 = null;
+                                                    levelMap = null;
                                                 } else {
-                                                    tr2_var516 = tr2_rtOwner0._level.map;
+                                                    levelMap = tr2_rtOwner0._level.map;
                                                 }
-                                                if (tr2_var478 >= 0 && tr2_var478 < tr2_var516.wid && tr2_var49 >= 0 && tr2_var49 < tr2_var516.hei) {
-                                                    if (tr2_var516.collisions[tr2_var478 + tr2_var49 * tr2_var516.wid] & 8 != 0) {
-                                                        if (tr2_var516.hasColl(tr2_var478, tr2_var49 + 1)) {
+                                                if (i >= 0 && i < levelMap.wid && tr2_var49 >= 0 && tr2_var49 < levelMap.hei) {
+                                                    if (levelMap.collisions[i + tr2_var49 * levelMap.wid] & 8 != 0) {
+                                                        if (levelMap.hasColl(i, tr2_var49 + 1)) {
                                                             var tr2_rtIndex = tr2_var49 - 1;
-                                                            tr2_var571 = tr2_var478 >= 0 && tr2_var478 < tr2_var516.wid && tr2_rtIndex >= 0 && tr2_rtIndex < tr2_var516.hei && tr2_var516.collisions[tr2_var478 + (tr2_rtIndex) * tr2_var516.wid] & 512 != 0;
+                                                            tr2_var571 = i >= 0 && i < levelMap.wid && tr2_rtIndex >= 0 && tr2_rtIndex < levelMap.hei && levelMap.collisions[i + (tr2_rtIndex) * levelMap.wid] & 512 != 0;
                                                         } else {
                                                             tr2_var571 = true;
                                                         }
@@ -1416,19 +1416,19 @@ class PressurePlate extends en.Interactive {
                                         }
                                         var tr2_var581: Bool;
                                         if (!tr2_var571) {
-                                            var tr2_var573: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr2_rtOwner0._level == null) {
-                                                tr2_var573 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr2_var573 = tr2_rtOwner0._level.map;
+                                                levelMap = tr2_rtOwner0._level.map;
                                             }
                                             var tr2_var575: Int = cast(tr2_rtLimit0, Int);
-                                            var tr2_var578: Int = tr2_var478 + tr2_var49 * tr2_var573.wid;
-                                            if (tr2_var578 >= tr2_var573.fastSpots.length) {
+                                            var cellIdx: Int = i + tr2_var49 * levelMap.wid;
+                                            if (cellIdx >= levelMap.fastSpots.length) {
                                                 tr2_var581 = false;
                                             } else {
-                                                var tr2_var584: level.LevelTypes.SpotFlags = tr2_var573.fastSpots[tr2_var578];
-                                                if (tr2_var584 != null && (tr2_var575 > 31 ? tr2_var584.high : tr2_var584.low) & 1 << tr2_var575 != 0) { tr2_var581 = true; } else { tr2_var581 = false; }
+                                                var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                                if (fastSpot != null && (tr2_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var575 != 0) { tr2_var581 = true; } else { tr2_var581 = false; }
                                             }
                                         } else {
                                             tr2_var581 = true;
@@ -1437,35 +1437,35 @@ class PressurePlate extends en.Interactive {
                                             tr2_var361 = false;
                                             break;
                                         }
-                                        var tr2_var594: Int = tr2_var360 - tr2_var356;
-                                        tr2_var360 = tr2_var594;
-                                        if (tr2_var594 < 0) {
+                                        var diff: Int = tr2_var360 - absDiff4;
+                                        tr2_var360 = diff;
+                                        if (diff < 0) {
                                             tr2_var49 += tr2_var50;
-                                            tr2_var360 += tr2_var353;
+                                            tr2_var360 += diff3;
                                         }
                                     }
                                 }
                                 tr2_var361_2 = tr2_var361;
                             }
                         } else {
-                            var tr2_var598: Int = tr2_var95;
-                            var tr2_var599: Int = tr2_var106;
-                            var tr2_var600: Int = tr2_var115;
-                            var tr2_var601: Int = tr2_var126;
+                            var tr2_var598: Int = cx;
+                            var tr2_var599: Int = centerCy;
+                            var tr2_var600: Int = eCx;
+                            var tr2_var601: Int = eCenterCy;
                             var tr2_var61: ((Int, Int) -> Bool) = (tr2_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                            if (!(tr2_var61(tr2_var95, tr2_var106) && tr2_var61(tr2_var115, tr2_var126))) {
+                            if (!(tr2_var61(cx, centerCy) && tr2_var61(eCx, eCenterCy))) {
                                 tr2_var361_2 = false;
                             } else {
-                                var tr2_var605: Int = tr2_var126 - tr2_var106;
-                                var tr2_var606: Int = tr2_var115 - tr2_var95;
-                                var tr2_var608: Int = (tr2_var605 < 0 ? -tr2_var605 : tr2_var605);
-                                var tr2_var610: Int = (tr2_var606 < 0 ? -tr2_var606 : tr2_var606);
-                                var tr2_var611: Bool = tr2_var608 > tr2_var610;
+                                var diff: Int = eCenterCy - centerCy;
+                                var diff2: Int = eCx - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var tr2_var611: Bool = absDiff > absDiff2;
                                 if (tr2_var611) {
-                                    tr2_var598 = tr2_var106;
-                                    tr2_var599 = tr2_var95;
-                                    tr2_var600 = tr2_var126;
-                                    tr2_var601 = tr2_var115;
+                                    tr2_var598 = centerCy;
+                                    tr2_var599 = cx;
+                                    tr2_var600 = eCenterCy;
+                                    tr2_var601 = eCx;
                                 }
                                 if (tr2_var600 < tr2_var598) {
                                     var tr2_var612: Int = tr2_var598;
@@ -1475,39 +1475,39 @@ class PressurePlate extends en.Interactive {
                                     tr2_var599 = tr2_var601;
                                     tr2_var601 = tr2_var613;
                                 }
-                                var tr2_var614: Int = tr2_var600 - tr2_var598;
+                                var diff3: Int = tr2_var600 - tr2_var598;
                                 var tr2_var615: Int;
-                                var tr2_var615: Int = tr2_var601 - tr2_var599;
-                                var tr2_var619T: Int = (tr2_var615 < 0 ? -tr2_var615 : tr2_var615);
-                                var tr2_var619: Int = Math.floor(tr2_var619T);
-                                var tr2_var623: Int = Math.floor(tr2_var614 / 2.0);
+                                var diff4: Int = tr2_var601 - tr2_var599;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                var absDiff4: Int = Math.floor(absDiff3);
+                                var tr2_var623: Int = Math.floor(diff3 / 2.0);
                                 var tr2_var624: Int = tr2_var599;
                                 var tr2_var625: Int = (tr2_var599 < tr2_var601 ? 1 : -1);
                                 var tr2_var626: Bool = true;
                                 if (tr2_var611) {
-                                    for (tr2_var630 in tr2_var598...(tr2_var600 + 1)) {
-                                        if (!tr2_var61(tr2_var624, tr2_var630)) {
+                                    for (i in tr2_var598...(tr2_var600 + 1)) {
+                                        if (!tr2_var61(tr2_var624, i)) {
                                             tr2_var626 = false;
                                             break;
                                         }
-                                        var tr2_var633: Int = tr2_var623 - tr2_var619;
-                                        tr2_var623 = tr2_var633;
-                                        if (tr2_var633 < 0) {
+                                        var diff: Int = tr2_var623 - absDiff4;
+                                        tr2_var623 = diff;
+                                        if (diff < 0) {
                                             tr2_var624 += tr2_var625;
-                                            tr2_var623 += tr2_var614;
+                                            tr2_var623 += diff3;
                                         }
                                     }
                                 } else {
-                                    for (tr2_var640 in tr2_var598...(tr2_var600 + 1)) {
-                                        if (!tr2_var61(tr2_var640, tr2_var624)) {
+                                    for (i in tr2_var598...(tr2_var600 + 1)) {
+                                        if (!tr2_var61(i, tr2_var624)) {
                                             tr2_var626 = false;
                                             break;
                                         }
-                                        var tr2_var643: Int = tr2_var623 - tr2_var619;
-                                        tr2_var623 = tr2_var643;
-                                        if (tr2_var643 < 0) {
+                                        var diff: Int = tr2_var623 - absDiff4;
+                                        tr2_var623 = diff;
+                                        if (diff < 0) {
                                             tr2_var624 += tr2_var625;
-                                            tr2_var623 += tr2_var614;
+                                            tr2_var623 += diff3;
                                         }
                                     }
                                 }

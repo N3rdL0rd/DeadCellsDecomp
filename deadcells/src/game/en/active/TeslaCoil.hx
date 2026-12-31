@@ -90,9 +90,9 @@ class TeslaCoil extends en.active.Turret {
                     flag3 = false;
                 }
                 if (flag3) {
-                    var n2: Int;
-                    n2 = e.cx - 1;
-                    flag = super.sightCheckCase(n2, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
+                    var leftECx: Int;
+                    leftECx = e.cx - 1;
+                    flag = super.sightCheckCase(leftECx, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var cx2: Float;
                     cx2 = this.cx;
@@ -102,8 +102,8 @@ class TeslaCoil extends en.active.Turret {
                     cy4 = this.cy;
                     var value: Float;
                     value = (cy4 + this.yr) * 24.0;
-                    var n4: Int;
-                    n4 = Std.int((value - this.hei * 0.5) / 24.0);
+                    var y: Int;
+                    y = Std.int((value - this.hei * 0.5) / 24.0);
                     var eCx4: Float;
                     eCx4 = e.cx;
                     var n5: Int;
@@ -112,31 +112,31 @@ class TeslaCoil extends en.active.Turret {
                     eCy4 = e.cy;
                     var value2: Float;
                     value2 = (eCy4 + e.yr) * 24.0;
-                    var n6: Int;
-                    n6 = Std.int((value2 - e.hei * 0.5) / 24.0);
+                    var y2: Int;
+                    y2 = Std.int((value2 - e.hei * 0.5) / 24.0);
                     if (n != null) {
                         var n7: Int;
                         n7 = n3;
                         var n8: Int;
-                        n8 = n4;
+                        n8 = y;
                         var n9: Int;
                         n9 = n5;
                         var n10: Int;
-                        n10 = n6;
+                        n10 = y2;
                         var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var levelMap3: LevelMap;
                         var flag4: Bool;
-                        if (!(n3 >= 0 && n3 < levelMap2.wid && n4 >= 0 && n4 < levelMap2.hei) || (n3 >= 0 && n3 < levelMap2.wid && n4 >= 0 && n4 < levelMap2.hei ? levelMap2.collisions[n3 + n4 * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[n3 + n4 * levelMap2.wid] & 4 == 0) {
+                        if (!(n3 >= 0 && n3 < levelMap2.wid && y >= 0 && y < levelMap2.hei) || (n3 >= 0 && n3 < levelMap2.wid && y >= 0 && y < levelMap2.hei ? levelMap2.collisions[n3 + y * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[n3 + y * levelMap2.wid] & 4 == 0) {
                             if (flag2) {
                                 if ((this : Entity)._level == null) {
                                     levelMap3 = null;
                                 } else {
                                     levelMap3 = (this : Entity)._level.map;
                                 }
-                                if (n3 >= 0 && n3 < levelMap3.wid && n4 >= 0 && n4 < levelMap3.hei) {
-                                    if (levelMap3.collisions[n3 + n4 * levelMap3.wid] & 8 != 0) {
-                                        if (levelMap3.hasColl(n3, n4 + 1)) {
-                                            var roundtripIndex = n4 - 1;
+                                if (n3 >= 0 && n3 < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
+                                    if (levelMap3.collisions[n3 + y * levelMap3.wid] & 8 != 0) {
+                                        if (levelMap3.hasColl(n3, y + 1)) {
+                                            var roundtripIndex = y - 1;
                                             flag4 = n3 >= 0 && n3 < levelMap3.wid && roundtripIndex >= 0 && roundtripIndex < levelMap3.hei && levelMap3.collisions[n3 + (roundtripIndex) * levelMap3.wid] & 512 != 0;
                                         } else {
                                             flag4 = true;
@@ -158,13 +158,13 @@ class TeslaCoil extends en.active.Turret {
                             var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var n11: Int;
                             n11 = cast(n, Int);
-                            var n12: Int;
-                            n12 = n3 + n4 * levelMap4.wid;
-                            if (n12 >= levelMap4.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = n3 + y * levelMap4.wid;
+                            if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag5 = false;
                             } else {
                                 var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[n12];
+                                fastSpot = levelMap4.fastSpots[cellIdx];
                                 if (fastSpot != null && (n11 > 31 ? fastSpot.high : fastSpot.low) & 1 << n11 != 0) { flag5 = true; } else { flag5 = false; }
                             }
                         } else {
@@ -175,17 +175,17 @@ class TeslaCoil extends en.active.Turret {
                             var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var levelMap6: LevelMap;
                             var flag7: Bool;
-                            if (!(n5 >= 0 && n5 < levelMap5.wid && n6 >= 0 && n6 < levelMap5.hei) || (n5 >= 0 && n5 < levelMap5.wid && n6 >= 0 && n6 < levelMap5.hei ? levelMap5.collisions[n5 + n6 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[n5 + n6 * levelMap5.wid] & 4 == 0) {
+                            if (!(n5 >= 0 && n5 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei) || (n5 >= 0 && n5 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei ? levelMap5.collisions[n5 + y2 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[n5 + y2 * levelMap5.wid] & 4 == 0) {
                                 if (flag2) {
                                     if ((this : Entity)._level == null) {
                                         levelMap6 = null;
                                     } else {
                                         levelMap6 = (this : Entity)._level.map;
                                     }
-                                    if (n5 >= 0 && n5 < levelMap6.wid && n6 >= 0 && n6 < levelMap6.hei) {
-                                        if (levelMap6.collisions[n5 + n6 * levelMap6.wid] & 8 != 0) {
-                                            if (levelMap6.hasColl(n5, n6 + 1)) {
-                                                var roundtripIndex = n6 - 1;
+                                    if (n5 >= 0 && n5 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
+                                        if (levelMap6.collisions[n5 + y2 * levelMap6.wid] & 8 != 0) {
+                                            if (levelMap6.hasColl(n5, y2 + 1)) {
+                                                var roundtripIndex = y2 - 1;
                                                 flag7 = n5 >= 0 && n5 < levelMap6.wid && roundtripIndex >= 0 && roundtripIndex < levelMap6.hei && levelMap6.collisions[n5 + (roundtripIndex) * levelMap6.wid] & 512 != 0;
                                             } else {
                                                 flag7 = true;
@@ -207,13 +207,13 @@ class TeslaCoil extends en.active.Turret {
                                 var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                 var n13: Int;
                                 n13 = cast(n, Int);
-                                var n14: Int;
-                                n14 = n5 + n6 * levelMap7.wid;
-                                if (n14 >= levelMap7.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = n5 + y2 * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag8 = false;
                                 } else {
                                     var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[n14];
+                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
                                     if (fastSpot2 != null && (n13 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n13 != 0) { flag8 = true; } else { flag8 = false; }
                                 }
                             } else {
@@ -226,20 +226,20 @@ class TeslaCoil extends en.active.Turret {
                         if (flag6) {
                             flag = false;
                         } else {
-                            var n15: Int;
-                            n15 = n6 - n4;
-                            var n16: Int;
-                            n16 = n5 - n3;
-                            var n17: Int;
-                            n17 = (n15 < 0 ? -n15 : n15);
-                            var n18: Int;
-                            n18 = (n16 < 0 ? -n16 : n16);
+                            var dy: Int;
+                            dy = y2 - y;
+                            var diff: Int;
+                            diff = n5 - n3;
+                            var absDy: Int;
+                            absDy = (dy < 0 ? -dy : dy);
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
                             var flag9: Bool;
-                            flag9 = n17 > n18;
+                            flag9 = absDy > absDiff;
                             if (flag9) {
-                                n7 = n4;
+                                n7 = y;
                                 n8 = n3;
-                                n9 = n6;
+                                n9 = y2;
                                 n10 = n5;
                             }
                             if (n9 < n7) {
@@ -252,15 +252,15 @@ class TeslaCoil extends en.active.Turret {
                                 n8 = n10;
                                 n10 = n20;
                             }
-                            var n21: Int;
-                            n21 = n9 - n7;
-                            var n22: Int;
-                            n22 = n10 - n8;
-                            var n23: Int;
-                            var n24: Int = (n22 < 0 ? -n22 : n22);
-                            n23 = Math.floor(n24);
+                            var diff2: Int;
+                            diff2 = n9 - n7;
+                            var diff3: Int;
+                            diff3 = n10 - n8;
+                            var absDiff3: Int;
+                            var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                            absDiff3 = Math.floor(absDiff2);
                             var n25: Int;
-                            n25 = Math.floor(n21 / 2.0);
+                            n25 = Math.floor(diff2 / 2.0);
                             var n26: Int;
                             n26 = n8;
                             var n27: Int;
@@ -304,13 +304,13 @@ class TeslaCoil extends en.active.Turret {
                                         var levelMap10: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                         var n28: Int;
                                         n28 = cast(n, Int);
-                                        var n29: Int;
-                                        n29 = n26 + i * levelMap10.wid;
-                                        if (n29 >= levelMap10.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = n26 + i * levelMap10.wid;
+                                        if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag12 = false;
                                         } else {
                                             var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[n29];
+                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
                                             if (fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0) { flag12 = true; } else { flag12 = false; }
                                         }
                                     } else {
@@ -320,12 +320,12 @@ class TeslaCoil extends en.active.Turret {
                                         flag10 = false;
                                         break;
                                     }
-                                    var n30: Int;
-                                    n30 = n25 - n23;
-                                    n25 = n30;
-                                    if (n30 < 0) {
+                                    var diff: Int;
+                                    diff = n25 - absDiff3;
+                                    n25 = diff;
+                                    if (diff < 0) {
                                         n26 += n27;
-                                        n25 += n21;
+                                        n25 += diff2;
                                     }
                                 }
                             } else {
@@ -365,13 +365,13 @@ class TeslaCoil extends en.active.Turret {
                                         var levelMap13: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                         var n31: Int;
                                         n31 = cast(n, Int);
-                                        var n32: Int;
-                                        n32 = i2 + n26 * levelMap13.wid;
-                                        if (n32 >= levelMap13.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = i2 + n26 * levelMap13.wid;
+                                        if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag14 = false;
                                         } else {
                                             var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[n32];
+                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
                                             if (fastSpot4 != null && (n31 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n31 != 0) { flag14 = true; } else { flag14 = false; }
                                         }
                                     } else {
@@ -381,12 +381,12 @@ class TeslaCoil extends en.active.Turret {
                                         flag10 = false;
                                         break;
                                     }
-                                    var n33: Int;
-                                    n33 = n25 - n23;
-                                    n25 = n33;
-                                    if (n33 < 0) {
+                                    var diff: Int;
+                                    diff = n25 - absDiff3;
+                                    n25 = diff;
+                                    if (diff < 0) {
                                         n26 += n27;
-                                        n25 += n21;
+                                        n25 += diff2;
                                     }
                                 }
                             }
@@ -396,29 +396,29 @@ class TeslaCoil extends en.active.Turret {
                         var n34: Int;
                         n34 = n3;
                         var n35: Int;
-                        n35 = n4;
+                        n35 = y;
                         var n36: Int;
                         n36 = n5;
                         var n37: Int;
-                        n37 = n6;
+                        n37 = y2;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (flag2 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                        if (!(isPositionEmptyWithoutOneWay(n3, n4) && isPositionEmptyWithoutOneWay(n5, n6))) {
+                        if (!(isPositionEmptyWithoutOneWay(n3, y) && isPositionEmptyWithoutOneWay(n5, y2))) {
                             flag = false;
                         } else {
-                            var n38: Int;
-                            n38 = n6 - n4;
-                            var n39: Int;
-                            n39 = n5 - n3;
-                            var n40: Int;
-                            n40 = (n38 < 0 ? -n38 : n38);
-                            var n41: Int;
-                            n41 = (n39 < 0 ? -n39 : n39);
+                            var dy: Int;
+                            dy = y2 - y;
+                            var diff: Int;
+                            diff = n5 - n3;
+                            var absDy: Int;
+                            absDy = (dy < 0 ? -dy : dy);
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
                             var flag15: Bool;
-                            flag15 = n40 > n41;
+                            flag15 = absDy > absDiff;
                             if (flag15) {
-                                n34 = n4;
+                                n34 = y;
                                 n35 = n3;
-                                n36 = n6;
+                                n36 = y2;
                                 n37 = n5;
                             }
                             if (n36 < n34) {
@@ -431,15 +431,15 @@ class TeslaCoil extends en.active.Turret {
                                 n35 = n37;
                                 n37 = n43;
                             }
-                            var n44: Int;
-                            n44 = n36 - n34;
-                            var n45: Int;
-                            n45 = n37 - n35;
-                            var n46: Int;
-                            var n47: Int = (n45 < 0 ? -n45 : n45);
-                            n46 = Math.floor(n47);
+                            var diff2: Int;
+                            diff2 = n36 - n34;
+                            var diff3: Int;
+                            diff3 = n37 - n35;
+                            var absDiff3: Int;
+                            var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                            absDiff3 = Math.floor(absDiff2);
                             var n48: Int;
-                            n48 = Math.floor(n44 / 2.0);
+                            n48 = Math.floor(diff2 / 2.0);
                             var n49: Int;
                             n49 = n35;
                             var n50: Int;
@@ -452,12 +452,12 @@ class TeslaCoil extends en.active.Turret {
                                         flag16 = false;
                                         break;
                                     }
-                                    var n51: Int;
-                                    n51 = n48 - n46;
-                                    n48 = n51;
-                                    if (n51 < 0) {
+                                    var diff: Int;
+                                    diff = n48 - absDiff3;
+                                    n48 = diff;
+                                    if (diff < 0) {
                                         n49 += n50;
-                                        n48 += n44;
+                                        n48 += diff2;
                                     }
                                 }
                             } else {
@@ -466,12 +466,12 @@ class TeslaCoil extends en.active.Turret {
                                         flag16 = false;
                                         break;
                                     }
-                                    var n52: Int;
-                                    n52 = n48 - n46;
-                                    n48 = n52;
-                                    if (n52 < 0) {
+                                    var diff: Int;
+                                    diff = n48 - absDiff3;
+                                    n48 = diff;
+                                    if (diff < 0) {
                                         n49 += n50;
-                                        n48 += n44;
+                                        n48 += diff2;
                                     }
                                 }
                             }
@@ -514,7 +514,7 @@ class TeslaCoil extends en.active.Turret {
 
     public override function fixedUpdate(): Void {
         var enumParam: String;
-        var value: Float;
+        var aoeDurationS: Float;
         var itemData: Rows.ItemRow2;
         var item4: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -525,14 +525,14 @@ class TeslaCoil extends en.active.Turret {
         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind4: tool.InventItemKind;
         var eCd: tool.Cooldown;
-        var value2: Float;
+        var frames: Float;
         var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
         var flag: Bool;
         var fx2: Fx;
         var headX: Float;
         var headY: Float;
-        var value3: Float;
-        var value4: Float;
+        var eCellX: Float;
+        var eCenterY: Float;
         var itemData3: Rows.ItemRow2;
         var item6: tool.InventItem;
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -575,17 +575,17 @@ class TeslaCoil extends en.active.Turret {
         super.fixedUpdate();
         if (this.cd.has("firing")) {
             if (this.affects[37].length <= 0) {
-                var n: Int;
-                n = Std.int(this.rangeCase + 1);
-                for (d in 2...n) {
+                var nextRangeCase: Int;
+                nextRangeCase = Std.int(this.rangeCase + 1);
+                for (d in 2...nextRangeCase) {
                     var level2: pr.Level;
                     level2 = this._level;
-                    var n2: Int;
-                    n2 = this.cx - d;
+                    var diff: Int;
+                    diff = this.cx - d;
                     var cy2: Int;
                     cy2 = this.cy;
-                    var value8: Float;
-                    value8 = 0.8 + Math.random() * 0.30000000000000004;
+                    var rand: Float;
+                    rand = 0.8 + Math.random() * 0.30000000000000004;
                     var itemData8: Rows.ItemRow2;
                     if (this.item == null) {
                         itemData8 = null;
@@ -598,38 +598,38 @@ class TeslaCoil extends en.active.Turret {
                             var kind2: tool.InventItemKind;
                             kind2 = item3.kind;
                             switch (kind2) {
-                                case Weapon(enumParam501):
-                                    enumParam = enumParam501;
-                                case Active(enumParam502):
-                                    enumParam = enumParam502;
-                                case Talisman(enumParam503):
-                                    enumParam = enumParam503;
-                                case BagItem(enumParam504):
-                                    enumParam = enumParam504;
+                                case Weapon(id):
+                                    enumParam = id;
+                                case Active(id):
+                                    enumParam = id;
+                                case Talisman(id):
+                                    enumParam = id;
+                                case BagItem(id):
+                                    enumParam = id;
                                 case __D_Passive:
                                     enumParam = null;
-                                case Consumable(enumParam505):
-                                    enumParam = enumParam505;
-                                case PreciousLoot(enumParam506):
-                                    enumParam = enumParam506;
-                                case Meta(enumParam507):
-                                    enumParam = enumParam507;
-                                case Perk(enumParam508):
-                                    enumParam = enumParam508;
-                                case Skin(enumParam509):
-                                    enumParam = enumParam509;
-                                case Head(enumParam510):
-                                    enumParam = enumParam510;
-                                case Aspect(enumParam511):
-                                    enumParam = enumParam511;
-                                case BossRushStatueUnlock(enumParam512):
-                                    enumParam = enumParam512;
+                                case Consumable(id):
+                                    enumParam = id;
+                                case PreciousLoot(id):
+                                    enumParam = id;
+                                case Meta(id):
+                                    enumParam = id;
+                                case Perk(id):
+                                    enumParam = id;
+                                case Skin(id):
+                                    enumParam = id;
+                                case Head(id):
+                                    enumParam = id;
+                                case Aspect(id):
+                                    enumParam = id;
+                                case BossRushStatueUnlock(id):
+                                    enumParam = id;
                             }
                             item3._itemData = dataItem.byId.get(enumParam);
                         }
                         itemData8 = (cast item3._itemData);
                     }
-                    value = value8 * cast(itemData8.props.aoeDuration, Float);
+                    aoeDurationS = rand * cast(itemData8.props.aoeDuration, Float);
                     if (this.item == null) {
                         itemData = null;
                     } else {
@@ -638,32 +638,32 @@ class TeslaCoil extends en.active.Turret {
                             dataItem2 = Data.item;
                             kind3 = item4.kind;
                             switch (kind3) {
-                                case Weapon(enumParam513):
-                                    enumParam = enumParam513;
-                                case Active(enumParam514):
-                                    enumParam = enumParam514;
-                                case Talisman(enumParam515):
-                                    enumParam = enumParam515;
-                                case BagItem(enumParam516):
-                                    enumParam = enumParam516;
+                                case Weapon(id):
+                                    enumParam = id;
+                                case Active(id):
+                                    enumParam = id;
+                                case Talisman(id):
+                                    enumParam = id;
+                                case BagItem(id):
+                                    enumParam = id;
                                 case __D_Passive:
                                     enumParam = null;
-                                case Consumable(enumParam517):
-                                    enumParam = enumParam517;
-                                case PreciousLoot(enumParam518):
-                                    enumParam = enumParam518;
-                                case Meta(enumParam519):
-                                    enumParam = enumParam519;
-                                case Perk(enumParam520):
-                                    enumParam = enumParam520;
-                                case Skin(enumParam521):
-                                    enumParam = enumParam521;
-                                case Head(enumParam522):
-                                    enumParam = enumParam522;
-                                case Aspect(enumParam523):
-                                    enumParam = enumParam523;
-                                case BossRushStatueUnlock(enumParam524):
-                                    enumParam = enumParam524;
+                                case Consumable(id):
+                                    enumParam = id;
+                                case PreciousLoot(id):
+                                    enumParam = id;
+                                case Meta(id):
+                                    enumParam = id;
+                                case Perk(id):
+                                    enumParam = id;
+                                case Skin(id):
+                                    enumParam = id;
+                                case Head(id):
+                                    enumParam = id;
+                                case Aspect(id):
+                                    enumParam = id;
+                                case BossRushStatueUnlock(id):
+                                    enumParam = id;
                             }
                             item4._itemData = dataItem2.byId.get(enumParam);
                         }
@@ -678,55 +678,55 @@ class TeslaCoil extends en.active.Turret {
                             dataItem3 = Data.item;
                             kind4 = item5.kind;
                             switch (kind4) {
-                                case Weapon(enumParam525):
-                                    enumParam = enumParam525;
-                                case Active(enumParam526):
-                                    enumParam = enumParam526;
-                                case Talisman(enumParam527):
-                                    enumParam = enumParam527;
-                                case BagItem(enumParam528):
-                                    enumParam = enumParam528;
+                                case Weapon(id):
+                                    enumParam = id;
+                                case Active(id):
+                                    enumParam = id;
+                                case Talisman(id):
+                                    enumParam = id;
+                                case BagItem(id):
+                                    enumParam = id;
                                 case __D_Passive:
                                     enumParam = null;
-                                case Consumable(enumParam529):
-                                    enumParam = enumParam529;
-                                case PreciousLoot(enumParam530):
-                                    enumParam = enumParam530;
-                                case Meta(enumParam531):
-                                    enumParam = enumParam531;
-                                case Perk(enumParam532):
-                                    enumParam = enumParam532;
-                                case Skin(enumParam533):
-                                    enumParam = enumParam533;
-                                case Head(enumParam534):
-                                    enumParam = enumParam534;
-                                case Aspect(enumParam535):
-                                    enumParam = enumParam535;
-                                case BossRushStatueUnlock(enumParam536):
-                                    enumParam = enumParam536;
+                                case Consumable(id):
+                                    enumParam = id;
+                                case PreciousLoot(id):
+                                    enumParam = id;
+                                case Meta(id):
+                                    enumParam = id;
+                                case Perk(id):
+                                    enumParam = id;
+                                case Skin(id):
+                                    enumParam = id;
+                                case Head(id):
+                                    enumParam = id;
+                                case Aspect(id):
+                                    enumParam = id;
+                                case BossRushStatueUnlock(id):
+                                    enumParam = id;
                             }
                             item5._itemData = dataItem3.byId.get(enumParam);
                         }
                         itemData2 = (cast item5._itemData);
                     }
-                    level2.addAreaAffectS(n2, cy2, value, 93, cast(propsDuration, Float), Const.scaleHeroValueToTier(itemData2.props.dps, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);
+                    level2.addAreaAffectS(diff, cy2, aoeDurationS, 93, cast(propsDuration, Float), Const.scaleHeroValueToTier(itemData2.props.dps, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);
                 }
                 for (e in this.getVictims()) {
                     eCd = e.cd;
-                    value2 = 0.2 * e.cd.baseFps;
+                    frames = 0.2 * e.cd.baseFps;
                     fastCheck = eCd.fastCheck;
                     if (eCd.has("teslaCoilHit")) {
                         flag = true;
                     } else {
-                        eCd.setF("teslaCoilHit", value2, false);
+                        eCd.setF("teslaCoilHit", frames, false);
                         flag = false;
                     }
                     if (!flag) {
                         fx2 = this._level.fx;
                         headX = super.get_headX();
                         headY = super.get_headY();
-                        value3 = e.cx + e.xr;
-                        value4 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        eCellX = e.cx + e.xr;
+                        eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                         if (this.item == null) {
                             itemData3 = null;
                         } else {
@@ -735,32 +735,32 @@ class TeslaCoil extends en.active.Turret {
                                 dataItem4 = Data.item;
                                 kind5 = item6.kind;
                                 switch (kind5) {
-                                    case Weapon(enumParam537):
-                                        enumParam = enumParam537;
-                                    case Active(enumParam538):
-                                        enumParam = enumParam538;
-                                    case Talisman(enumParam539):
-                                        enumParam = enumParam539;
-                                    case BagItem(enumParam540):
-                                        enumParam = enumParam540;
+                                    case Weapon(id):
+                                        enumParam = id;
+                                    case Active(id):
+                                        enumParam = id;
+                                    case Talisman(id):
+                                        enumParam = id;
+                                    case BagItem(id):
+                                        enumParam = id;
                                     case __D_Passive:
                                         enumParam = null;
-                                    case Consumable(enumParam541):
-                                        enumParam = enumParam541;
-                                    case PreciousLoot(enumParam542):
-                                        enumParam = enumParam542;
-                                    case Meta(enumParam543):
-                                        enumParam = enumParam543;
-                                    case Perk(enumParam544):
-                                        enumParam = enumParam544;
-                                    case Skin(enumParam545):
-                                        enumParam = enumParam545;
-                                    case Head(enumParam546):
-                                        enumParam = enumParam546;
-                                    case Aspect(enumParam547):
-                                        enumParam = enumParam547;
-                                    case BossRushStatueUnlock(enumParam548):
-                                        enumParam = enumParam548;
+                                    case Consumable(id):
+                                        enumParam = id;
+                                    case PreciousLoot(id):
+                                        enumParam = id;
+                                    case Meta(id):
+                                        enumParam = id;
+                                    case Perk(id):
+                                        enumParam = id;
+                                    case Skin(id):
+                                        enumParam = id;
+                                    case Head(id):
+                                        enumParam = id;
+                                    case Aspect(id):
+                                        enumParam = id;
+                                    case BossRushStatueUnlock(id):
+                                        enumParam = id;
                                 }
                                 item6._itemData = dataItem4.byId.get(enumParam);
                             }
@@ -775,38 +775,38 @@ class TeslaCoil extends en.active.Turret {
                                 dataItem5 = Data.item;
                                 kind6 = item7.kind;
                                 switch (kind6) {
-                                    case Weapon(enumParam549):
-                                        enumParam = enumParam549;
-                                    case Active(enumParam550):
-                                        enumParam = enumParam550;
-                                    case Talisman(enumParam551):
-                                        enumParam = enumParam551;
-                                    case BagItem(enumParam552):
-                                        enumParam = enumParam552;
+                                    case Weapon(id):
+                                        enumParam = id;
+                                    case Active(id):
+                                        enumParam = id;
+                                    case Talisman(id):
+                                        enumParam = id;
+                                    case BagItem(id):
+                                        enumParam = id;
                                     case __D_Passive:
                                         enumParam = null;
-                                    case Consumable(enumParam553):
-                                        enumParam = enumParam553;
-                                    case PreciousLoot(enumParam554):
-                                        enumParam = enumParam554;
-                                    case Meta(enumParam555):
-                                        enumParam = enumParam555;
-                                    case Perk(enumParam556):
-                                        enumParam = enumParam556;
-                                    case Skin(enumParam557):
-                                        enumParam = enumParam557;
-                                    case Head(enumParam558):
-                                        enumParam = enumParam558;
-                                    case Aspect(enumParam559):
-                                        enumParam = enumParam559;
-                                    case BossRushStatueUnlock(enumParam560):
-                                        enumParam = enumParam560;
+                                    case Consumable(id):
+                                        enumParam = id;
+                                    case PreciousLoot(id):
+                                        enumParam = id;
+                                    case Meta(id):
+                                        enumParam = id;
+                                    case Perk(id):
+                                        enumParam = id;
+                                    case Skin(id):
+                                        enumParam = id;
+                                    case Head(id):
+                                        enumParam = id;
+                                    case Aspect(id):
+                                        enumParam = id;
+                                    case BossRushStatueUnlock(id):
+                                        enumParam = id;
                                 }
                                 item7._itemData = dataItem5.byId.get(enumParam);
                             }
                             itemData4 = (cast item7._itemData);
                         }
-                        fx2.lightningBolt(headX, headY, value3 * 24.0, value4, 0.2, cast(propsColor, Int), cast(itemData4.props.color, Int), null, null, null);
+                        fx2.lightningBolt(headX, headY, eCellX * 24.0, eCenterY, 0.2, cast(propsColor, Int), cast(itemData4.props.color, Int), null, null, null);
                         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_teslaCoil_release, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
                         if (this.item == null) {
                             itemData5 = null;
@@ -816,32 +816,32 @@ class TeslaCoil extends en.active.Turret {
                                 dataItem6 = Data.item;
                                 kind7 = item8.kind;
                                 switch (kind7) {
-                                    case Weapon(enumParam561):
-                                        enumParam = enumParam561;
-                                    case Active(enumParam562):
-                                        enumParam = enumParam562;
-                                    case Talisman(enumParam563):
-                                        enumParam = enumParam563;
-                                    case BagItem(enumParam564):
-                                        enumParam = enumParam564;
+                                    case Weapon(id):
+                                        enumParam = id;
+                                    case Active(id):
+                                        enumParam = id;
+                                    case Talisman(id):
+                                        enumParam = id;
+                                    case BagItem(id):
+                                        enumParam = id;
                                     case __D_Passive:
                                         enumParam = null;
-                                    case Consumable(enumParam565):
-                                        enumParam = enumParam565;
-                                    case PreciousLoot(enumParam566):
-                                        enumParam = enumParam566;
-                                    case Meta(enumParam567):
-                                        enumParam = enumParam567;
-                                    case Perk(enumParam568):
-                                        enumParam = enumParam568;
-                                    case Skin(enumParam569):
-                                        enumParam = enumParam569;
-                                    case Head(enumParam570):
-                                        enumParam = enumParam570;
-                                    case Aspect(enumParam571):
-                                        enumParam = enumParam571;
-                                    case BossRushStatueUnlock(enumParam572):
-                                        enumParam = enumParam572;
+                                    case Consumable(id):
+                                        enumParam = id;
+                                    case PreciousLoot(id):
+                                        enumParam = id;
+                                    case Meta(id):
+                                        enumParam = id;
+                                    case Perk(id):
+                                        enumParam = id;
+                                    case Skin(id):
+                                        enumParam = id;
+                                    case Head(id):
+                                        enumParam = id;
+                                    case Aspect(id):
+                                        enumParam = id;
+                                    case BossRushStatueUnlock(id):
+                                        enumParam = id;
                                 }
                                 item8._itemData = dataItem6.byId.get(enumParam);
                             }
@@ -922,32 +922,32 @@ class TeslaCoil extends en.active.Turret {
                                 dataItem7 = Data.item;
                                 kind8 = item9.kind;
                                 switch (kind8) {
-                                    case Weapon(enumParam573):
-                                        enumParam = enumParam573;
-                                    case Active(enumParam574):
-                                        enumParam = enumParam574;
-                                    case Talisman(enumParam575):
-                                        enumParam = enumParam575;
-                                    case BagItem(enumParam576):
-                                        enumParam = enumParam576;
+                                    case Weapon(id):
+                                        enumParam = id;
+                                    case Active(id):
+                                        enumParam = id;
+                                    case Talisman(id):
+                                        enumParam = id;
+                                    case BagItem(id):
+                                        enumParam = id;
                                     case __D_Passive:
                                         enumParam = null;
-                                    case Consumable(enumParam577):
-                                        enumParam = enumParam577;
-                                    case PreciousLoot(enumParam578):
-                                        enumParam = enumParam578;
-                                    case Meta(enumParam579):
-                                        enumParam = enumParam579;
-                                    case Perk(enumParam580):
-                                        enumParam = enumParam580;
-                                    case Skin(enumParam581):
-                                        enumParam = enumParam581;
-                                    case Head(enumParam582):
-                                        enumParam = enumParam582;
-                                    case Aspect(enumParam583):
-                                        enumParam = enumParam583;
-                                    case BossRushStatueUnlock(enumParam584):
-                                        enumParam = enumParam584;
+                                    case Consumable(id):
+                                        enumParam = id;
+                                    case PreciousLoot(id):
+                                        enumParam = id;
+                                    case Meta(id):
+                                        enumParam = id;
+                                    case Perk(id):
+                                        enumParam = id;
+                                    case Skin(id):
+                                        enumParam = id;
+                                    case Head(id):
+                                        enumParam = id;
+                                    case Aspect(id):
+                                        enumParam = id;
+                                    case BossRushStatueUnlock(id):
+                                        enumParam = id;
                                 }
                                 item9._itemData = dataItem7.byId.get(enumParam);
                             }
@@ -965,32 +965,32 @@ class TeslaCoil extends en.active.Turret {
                                     dataItem8 = Data.item;
                                     kind9 = item10.kind;
                                     switch (kind9) {
-                                        case Weapon(enumParam585):
-                                            enumParam = enumParam585;
-                                        case Active(enumParam586):
-                                            enumParam = enumParam586;
-                                        case Talisman(enumParam587):
-                                            enumParam = enumParam587;
-                                        case BagItem(enumParam588):
-                                            enumParam = enumParam588;
+                                        case Weapon(id):
+                                            enumParam = id;
+                                        case Active(id):
+                                            enumParam = id;
+                                        case Talisman(id):
+                                            enumParam = id;
+                                        case BagItem(id):
+                                            enumParam = id;
                                         case __D_Passive:
                                             enumParam = null;
-                                        case Consumable(enumParam589):
-                                            enumParam = enumParam589;
-                                        case PreciousLoot(enumParam590):
-                                            enumParam = enumParam590;
-                                        case Meta(enumParam591):
-                                            enumParam = enumParam591;
-                                        case Perk(enumParam592):
-                                            enumParam = enumParam592;
-                                        case Skin(enumParam593):
-                                            enumParam = enumParam593;
-                                        case Head(enumParam594):
-                                            enumParam = enumParam594;
-                                        case Aspect(enumParam595):
-                                            enumParam = enumParam595;
-                                        case BossRushStatueUnlock(enumParam596):
-                                            enumParam = enumParam596;
+                                        case Consumable(id):
+                                            enumParam = id;
+                                        case PreciousLoot(id):
+                                            enumParam = id;
+                                        case Meta(id):
+                                            enumParam = id;
+                                        case Perk(id):
+                                            enumParam = id;
+                                        case Skin(id):
+                                            enumParam = id;
+                                        case Head(id):
+                                            enumParam = id;
+                                        case Aspect(id):
+                                            enumParam = id;
+                                        case BossRushStatueUnlock(id):
+                                            enumParam = id;
                                     }
                                     item10._itemData = dataItem8.byId.get(enumParam);
                                 }
@@ -1085,8 +1085,8 @@ class TeslaCoil extends en.active.Turret {
                     spr2.setEmptyTexture();
                 }
                 var level2: pr.Level = this._level;
-                var value: Float = (this.cx + this.xr) * 24.0;
-                var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float = (this.cx + this.xr) * 24.0;
+                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 if (this.item == null) {
                     itemData = null;
                 } else {
@@ -1100,22 +1100,22 @@ class TeslaCoil extends en.active.Turret {
                     var item4: tool.InventItem = this.item;
                     itemData2 = (cast item4.getItemData());
                 }
-                FlashLight.create(level2, value, value2, cast(propsColor, Int), 120.0, cast 2, itemData2.props.effectCD, null);
+                FlashLight.create(level2, xPx, centerY, cast(propsColor, Int), 120.0, cast 2, itemData2.props.effectCD, null);
             }
             var spr3: HSprite = this.spr;
             var x: Float = spr3.x + Std.random(2) * (Std.random(2) * 2 - 1);
             spr3.x = x;
             if (!this.cd.hasSetF("teslaCoilRandomBoltFX", ({ var rate: tool.Cooldown = this.cd; Math.random() * 0.2 * rate.baseFps; }), false)) {
-                var n: Int = this.rangeCase * 24;
-                var randomX: Float = (24.0 + Math.random() * (n - 24.0)) * (Std.random(2) * 2 - 1);
-                var n2: Int = this.rangeCase * 24;
-                var randomY: Float = 24.0 + Math.random() * (n2 - 24.0);
+                var rangeCasePx: Int = this.rangeCase * 24;
+                var randomX: Float = (24.0 + Math.random() * (rangeCasePx - 24.0)) * (Std.random(2) * 2 - 1);
+                var rangeCasePx2: Int = this.rangeCase * 24;
+                var randomY: Float = 24.0 + Math.random() * (rangeCasePx2 - 24.0);
                 if (super.sightCheckCase(Std.int(((this.cx + this.xr) * 24.0 + randomX) / 24.0), Std.int(((this.cy + this.yr) * 24.0 - randomY) / 24.0), false, null)) {
                     var fx2: Fx = this._level.fx;
                     var headX: Float = super.get_headX();
                     var headY: Float = super.get_headY();
-                    var value3: Float = (this.cx + this.xr) * 24.0;
-                    var value4: Float = (this.cy + this.yr) * 24.0;
+                    var xPx: Float = (this.cx + this.xr) * 24.0;
+                    var yPx: Float = (this.cy + this.yr) * 24.0;
                     if (this.item == null) {
                         itemData3 = null;
                     } else {
@@ -1129,19 +1129,19 @@ class TeslaCoil extends en.active.Turret {
                         var item6: tool.InventItem = this.item;
                         itemData4 = (cast item6.getItemData());
                     }
-                    fx2.lightningBolt(headX, headY, value3 + randomX, value4 - randomY, 0.2, cast(propsColor2, Int), cast(itemData4.props.color, Int), null, false, false);
+                    fx2.lightningBolt(headX, headY, xPx + randomX, yPx - randomY, 0.2, cast(propsColor2, Int), cast(itemData4.props.color, Int), null, false, false);
                 }
             }
             if (!this.cd.hasSetS("teslaCoilCircleBoltFX", 0.4, false)) {
                 var fx3: Fx = this._level.fx;
-                var n3: Int = this.rangeCase * 24;
+                var rangeCasePx: Int = this.rangeCase * 24;
                 if (this.item == null) {
                     itemData5 = null;
                 } else {
                     var item7: tool.InventItem = this.item;
                     itemData5 = (cast item7.getItemData());
                 }
-                fx3.teslaCoilElectricArea(this, n3, cast(itemData5.props.color, Int));
+                fx3.teslaCoilElectricArea(this, rangeCasePx, cast(itemData5.props.color, Int));
             }
         } else {
             if (this.spr.groupName == "turretCoilOn") {

@@ -55,16 +55,16 @@ class MariaCat extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get3: SpriteLib = Assets.lib.get("atlas/Cat.atlas");
-        super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Cat0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/Cat.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Cat0_n));
         this.spr.get_anim().registerStateAnim("jumpFly", 20, null, function(): Bool {
         var frames: Float;
         if (this.cd.has("teleJumping")) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
-            if (get2 == null) {
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
+            if (toolCdInst == null) {
                 frames = 0.0;
             } else {
-                frames = get2.frames;
+                frames = toolCdInst.frames;
             }
         } else {
             return false;
@@ -127,9 +127,9 @@ class MariaCat extends en.Mob {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -162,40 +162,40 @@ class MariaCat extends en.Mob {
         for (item in Bresenham.getDisc(this.cx, this.cy, Std.int(maxJumpDistance))) {
             var levelMap: LevelMap = (self._level == null ? null : self._level.map);
             var spotK: Int = cast 5;
-            var n: Int;
-            n = item.x + item.y * levelMap.wid;
+            var cellIdx: Int;
+            cellIdx = item.x + item.y * levelMap.wid;
             var flag: Bool;
-            if (n >= levelMap.fastSpots.length) {
+            if (cellIdx >= levelMap.fastSpots.length) {
                 flag = false;
             } else {
                 var fastSpot: SpotFlags;
-                fastSpot = levelMap.fastSpots[n];
+                fastSpot = levelMap.fastSpots[cellIdx];
                 if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
             }
-            var flag2: Bool;
+            var noColl: Bool;
             if (!flag) {
                 var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
                 var x3: Int;
                 x3 = item.x;
-                var n2: Int;
-                n2 = item.y - 1;
-                flag2 = !(levelMap2.hasColl(x3, n2));
+                var aboveItemY: Int;
+                aboveItemY = item.y - 1;
+                noColl = !(levelMap2.hasColl(x3, aboveItemY));
             } else {
-                flag2 = false;
+                noColl = false;
             }
-            var flag3: Bool;
-            if (flag2) {
+            var noColl2: Bool;
+            if (noColl) {
                 var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
                 var x4: Int;
                 x4 = item.x;
                 var y3: Int;
                 y3 = item.y;
-                flag3 = !(levelMap3.hasColl(x4, y3));
+                noColl2 = !(levelMap3.hasColl(x4, y3));
             } else {
-                flag3 = false;
+                noColl2 = false;
             }
             var flag4: Bool;
-            if (flag3) {
+            if (noColl2) {
                 var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
                 var x5: Int;
                 x5 = item.x;
@@ -210,9 +210,9 @@ class MariaCat extends en.Mob {
                 var levelMap5: LevelMap = (self._level == null ? null : self._level.map);
                 var x6: Int;
                 x6 = item.x;
-                var n3: Int;
-                n3 = item.y + 1;
-                hasColl = levelMap5.hasColl(x6, n3);
+                var belowItemY: Int;
+                belowItemY = item.y + 1;
+                hasColl = levelMap5.hasColl(x6, belowItemY);
             } else {
                 hasColl = false;
             }
@@ -244,8 +244,8 @@ class MariaCat extends en.Mob {
                 var y5: Float = item3.y;
                 var mariaCx: Float = self.maria.cx;
                 var mariaCy: Float = self.maria.cy;
-                var value: Float = Math.sqrt((x7 - mariaCx) * (x7 - mariaCx) + (y5 - mariaCy) * (y5 - mariaCy));
-                return (value < 20.0 ? value * 3.0 : 0.0);
+                var dist: Float = Math.sqrt((x7 - mariaCx) * (x7 - mariaCx) + (y5 - mariaCy) * (y5 - mariaCy));
+                return (dist < 20.0 ? dist * 3.0 : 0.0);
             });
         }
         (cast this.positionDecisionHelper : tool.DecisionHelper<h2d.col.IPoint>).score(function(item4) {
@@ -278,24 +278,24 @@ class MariaCat extends en.Mob {
             return;
         }
         var gameHero: en.Hero = this._level.game.hero;
-        var value: Float;
+        var dist: Float;
         if (gameHero == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (gameHero == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var value3: Float;
-                value3 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                var value4: Float;
-                value4 = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float;
+                dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var centerY: Float;
+                centerY = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        if (value < 2.0 && !this.cd.has("noWtf")) {
+        if (dist < 2.0 && !this.cd.has("noWtf")) {
             var cd2: tool.Cooldown = this.cd;
             cd2.setF("wtfACat", 2.0 * this.cd.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
@@ -303,31 +303,31 @@ class MariaCat extends en.Mob {
             this.spr.get_anim().play("jumpLand", null, null);
             var gameHero2: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1));
-            var value5: Float = -dir * 0.4;
+            var dx: Float = -dir * 0.4;
             if (this.life > 0 && !this.destroyed) {
-                var n: Int;
-                n = (value5 > 0.0 ? 1 : -1);
-                var value6: Float = 0.5 + (this.dx + this.bdx + (value5 < 0.0 ? -value5 : value5)) * 5.0;
-                var value7: Float;
+                var signDx: Int;
+                signDx = (dx > 0.0 ? 1 : -1);
+                var value6: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
+                var absDiff: Float;
                 if (super.get_pf() == null) {
-                    value7 = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value8: Float;
-                    value8 = this.cx + this.xr;
+                    var cellX: Float;
+                    cellX = this.cx + this.xr;
                     var left: Int;
-                    if (n == -1) {
+                    if (signDx == -1) {
                         left = super.get_pf().left;
                     } else {
                         var pf: Platform;
                         pf = super.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var value9: Float;
-                    value9 = value8 - left;
-                    value7 = (value9 < 0.0 ? -value9 : value9);
+                    var diff: Float;
+                    diff = cellX - left;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                if (value6 < value7) {
-                    super.bump(value5, -0.6, true);
+                if (value6 < absDiff) {
+                    super.bump(dx, -0.6, true);
                 }
             }
             this._level.fx.attackAnnounce(this);

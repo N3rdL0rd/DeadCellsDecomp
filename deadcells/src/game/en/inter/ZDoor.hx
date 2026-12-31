@@ -37,14 +37,14 @@ class ZDoor extends en.Interactive {
         this.onScreenPadding = 200;
         super.setAffectS(31, 99999.0);
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-        var n: Int = this.cx + 3;
+        var cx: Int = this.cx + 3;
         var cy2: Int = this.cy;
         var hasColl: Bool;
-        if (!(levelMap.hasColl(n, cy2))) {
+        if (!(levelMap.hasColl(cx, cy2))) {
             var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-            var n2: Int = this.cx + 4;
+            var cx: Int = this.cx + 4;
             var cy3: Int = this.cy;
-            hasColl = levelMap2.hasColl(n2, cy3);
+            hasColl = levelMap2.hasColl(cx, cy3);
         } else {
             hasColl = true;
         }
@@ -330,20 +330,20 @@ class ZDoor extends en.Interactive {
             var arrow2: HSprite = this.arrow;
             arrow2.x = (this.cx + this.xr) * 24.0;
             var arrow3: HSprite = this.arrow;
-            var value: Float = this.cy + this.yr;
+            var cellY: Float = this.cy + this.yr;
             var value2: Float = Math.sin(pr.Game.ME.ftime * 0.1) * 12.0;
-            arrow3.y = value * 24.0 - 82.0 - (value2 < 0.0 ? -value2 : value2);
+            arrow3.y = cellY * 24.0 - 82.0 - (value2 < 0.0 ? -value2 : value2);
             var arrow4: HSprite = this.arrow;
             arrow4.rotation = 1.57;
             var close: Bool = false;
             for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
-                var value3: Float;
+                var dist: Float;
                 if (e == null) {
-                    value3 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value4: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value4 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var cx2: Int;
                         cx2 = this.cx;
@@ -385,12 +385,12 @@ class ZDoor extends en.Interactive {
                         eHei = e.hei;
                         var value10: Float;
                         value10 = value8 - (value9 - 0.020833333333333332 * e.hei);
-                        value4 = value6 * value6 + value10 * value10;
+                        distSq = value6 * value6 + value10 * value10;
                     }
-                    value3 = Math.sqrt(value4);
+                    dist = Math.sqrt(distSq);
                 }
                 var tr0Var397_2: Bool;
-                if (value3 <= 5.0) {
+                if (dist <= 5.0) {
                     var flag: Bool;
                     var tr0Var165: LevelMap;
                     var tr0Var27: LevelMap;
@@ -769,12 +769,12 @@ class ZDoor extends en.Interactive {
                     var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
                     var byCx: Int;
                     byCx = by.cx;
-                    var n: Int;
-                    n = by.cy + 1;
+                    var belowByCy: Int;
+                    belowByCy = by.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(byCx, n)) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+                    if ((levelMap2.hasColl(byCx, belowByCy)) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {

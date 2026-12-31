@@ -45,7 +45,7 @@ class CollectorBomb extends en.Grenade {
         this.explosionRadius = cast(inf.props.distance, Float) * 24.0;
         this.onTrigger = () -> {
         var o: tool.Team.TeamIterator;
-        var value: Float;
+        var dist: Float;
         var flag: Bool;
         var sightCheckCase: Bool;
         var flag2: Bool;
@@ -73,8 +73,8 @@ class CollectorBomb extends en.Grenade {
         var props: Rows.MobSkillRowProps;
         var propsPower3: Float;
         var value2: Float;
-        var value3: Float;
-        var value4: Float;
+        var dist2: Float;
+        var distSq: Float;
         this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.explosionRadius, 16729927, 4717055);
         var collector: en.mob.boss.Collector = this.collector;
         if (collector._team == null) {
@@ -86,52 +86,52 @@ class CollectorBomb extends en.Grenade {
         while (o.hasNext()) {
             var o: Entity = o.next();
             if (o == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value5: Float = ((this.cx : Float) + this.xr) * 24.0;
-                var value6: Float = (((this.cy : Float) + this.yr) * 24.0 : Float) - this.hei * 0.5;
-                var value7: Float = ((o.cx : Float) + o.xr) * 24.0;
-                var value8: Float = ((o.cy : Float) + o.yr) * 24.0;
+                var xPx: Float = ((this.cx : Float) + this.xr) * 24.0;
+                var centerY: Float = (((this.cy : Float) + this.yr) * 24.0 : Float) - this.hei * 0.5;
+                var oX: Float = ((o.cx : Float) + o.xr) * 24.0;
+                var oY: Float = ((o.cy : Float) + o.yr) * 24.0;
                 var value9: Float = o.hei * 0.5;
-                var bodyY_var: Float = value8 - value9;
-                value = Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - bodyY_var) * (value6 - bodyY_var));
+                var bodyY_var: Float = oY - value9;
+                dist = Math.sqrt((xPx - oX) * (xPx - oX) + (centerY - bodyY_var) * (centerY - bodyY_var));
             }
-            if (this.explosionRadius >= value) {
+            if (this.explosionRadius >= dist) {
                 var pickFlag: Bool = false;
                     var pickLimit: Null<Int> = null;
                     var this2: Entity = this;
                     if ((Std.is(o, en.inter.Door) || Std.is(o, en.active.EtheralDoorSocle)) && ((this._level == null ? null : this._level.map)).hasColl(o.cx, o.cy)) {
                         sightCheckCase = (!(this.sightCheckCase((o.cx - 1), o.cy, (null : Null<Int>))) ? this.sightCheckCase((o.cx + 1), o.cy, (null : Null<Int>)) : true);
                     } else {
-                        var n6: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                        var n7: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                        var n8: Int = Std.int((o.cx + o.xr) * 24.0 / 24.0);
-                        var n9: Int = Std.int(((o.cy + o.yr) * 24.0 - o.hei * 0.5) / 24.0);
+                        var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                        var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                        var oCx: Int = Std.int((o.cx + o.xr) * 24.0 / 24.0);
+                        var oCenterCy: Int = Std.int(((o.cy + o.yr) * 24.0 - o.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
                             var n10: Int;
-                            n10 = n6;
+                            n10 = cx;
                             var n3: Int;
-                            n3 = n7;
+                            n3 = centerCy;
                             var swapA2: Int;
-                            swapA2 = n8;
+                            swapA2 = oCx;
                             var n11: Int;
-                            n11 = n9;
+                            n11 = oCenterCy;
                             var levelMap5: LevelMap = (this2._level == null ? null : this2._level.map);
-                            var flag14: Bool = n6 >= 0 && n6 < levelMap5.wid && n7 >= 0 && n7 < levelMap5.hei && (!(levelMap5.hasColl(n6, n7)) || levelMap5.collisions[n6 + n7 * levelMap5.wid] & 4 != 0) || pickFlag && ({ var levelMap6: LevelMap = (this2._level == null ? null : this2._level.map); n6 >= 0 && n6 < levelMap6.wid && n7 >= 0 && n7 < levelMap6.hei && (levelMap6.collisions[n6 + n7 * levelMap6.wid] & 8 != 0 && (!(levelMap6.hasColl(n6, n7 + 1)) || ({ var probeY: Int = n7 - 1; n6 >= 0 && n6 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n6 + probeY * levelMap6.wid] & 512 != 0; }))); });
+                            var flag14: Bool = cx >= 0 && cx < levelMap5.wid && centerCy >= 0 && centerCy < levelMap5.hei && (!(levelMap5.hasColl(cx, centerCy)) || levelMap5.collisions[cx + centerCy * levelMap5.wid] & 4 != 0) || pickFlag && ({ var levelMap6: LevelMap = (this2._level == null ? null : this2._level.map); cx >= 0 && cx < levelMap6.wid && centerCy >= 0 && centerCy < levelMap6.hei && (levelMap6.collisions[cx + centerCy * levelMap6.wid] & 8 != 0 && (!(levelMap6.hasColl(cx, centerCy + 1)) || ({ var probeY: Int = centerCy - 1; cx >= 0 && cx < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[cx + probeY * levelMap6.wid] & 512 != 0; }))); });
                             var flag6: Bool;
                             if (!flag14) {
                                 var levelMap7: LevelMap = (this2._level == null ? null : this2._level.map);
                                 var pickLimit2: Int;
                                 pickLimit2 = cast(pickLimit, Int);
                                 var wid6: Int;
-                                var n12: Int;
-                                n12 = n6 + n7 * levelMap7.wid;
-                                if (n12 >= levelMap7.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = cx + centerCy * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag6 = false;
                                 } else {
                                     var fastSpots2: Array<Dynamic>;
                                     var fastSpot: SpotFlags;
-                                    fastSpot = levelMap7.fastSpots[n12];
+                                    fastSpot = levelMap7.fastSpots[cellIdx];
                                     if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag6 = true; } else { flag6 = false; }
                                 }
                             } else {
@@ -140,21 +140,21 @@ class CollectorBomb extends en.Grenade {
                             var flag15: Bool;
                             if (flag6) {
                                 var levelMap8: LevelMap = (this2._level == null ? null : this2._level.map);
-                                var flag16: Bool = n8 >= 0 && n8 < levelMap8.wid && n9 >= 0 && n9 < levelMap8.hei && (!(levelMap8.hasColl(n8, n9)) || levelMap8.collisions[n8 + n9 * levelMap8.wid] & 4 != 0) || pickFlag && ({ var levelMap2: LevelMap = (this2._level == null ? null : this2._level.map); n8 >= 0 && n8 < levelMap2.wid && n9 >= 0 && n9 < levelMap2.hei && (levelMap2.collisions[n8 + n9 * levelMap2.wid] & 8 != 0 && (!(levelMap2.hasColl(n8, n9 + 1)) || ({ var probeY: Int = n9 - 1; n8 >= 0 && n8 < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[n8 + probeY * levelMap2.wid] & 512 != 0; }))); });
+                                var flag16: Bool = oCx >= 0 && oCx < levelMap8.wid && oCenterCy >= 0 && oCenterCy < levelMap8.hei && (!(levelMap8.hasColl(oCx, oCenterCy)) || levelMap8.collisions[oCx + oCenterCy * levelMap8.wid] & 4 != 0) || pickFlag && ({ var levelMap2: LevelMap = (this2._level == null ? null : this2._level.map); oCx >= 0 && oCx < levelMap2.wid && oCenterCy >= 0 && oCenterCy < levelMap2.hei && (levelMap2.collisions[oCx + oCenterCy * levelMap2.wid] & 8 != 0 && (!(levelMap2.hasColl(oCx, oCenterCy + 1)) || ({ var probeY: Int = oCenterCy - 1; oCx >= 0 && oCx < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[oCx + probeY * levelMap2.wid] & 512 != 0; }))); });
                                 var flag17: Bool;
                                 if (!flag16) {
                                     var levelMap9: LevelMap = (this2._level == null ? null : this2._level.map);
                                     var pickLimit3: Int;
                                     pickLimit3 = cast(pickLimit, Int);
                                     var wid9: Int;
-                                    var n13: Int;
-                                    n13 = n8 + n9 * levelMap9.wid;
-                                    if (n13 >= levelMap9.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = oCx + oCenterCy * levelMap9.wid;
+                                    if (cellIdx >= levelMap9.fastSpots.length) {
                                         flag17 = false;
                                     } else {
                                         var fastSpots3: Array<Dynamic>;
                                         var fastSpot2: SpotFlags;
-                                        fastSpot2 = levelMap9.fastSpots[n13];
+                                        fastSpot2 = levelMap9.fastSpots[cellIdx];
                                         if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag17 = true; } else { flag17 = false; }
                                     }
                                 } else {
@@ -167,21 +167,21 @@ class CollectorBomb extends en.Grenade {
                             if (flag15) {
                                 sightCheckCase = false;
                             } else {
-                                var n14: Int;
-                                n14 = n9 - n7;
-                                var n15: Int;
-                                n15 = n8 - n6;
-                                var n16: Int;
-                                n16 = (n14 < 0 ? -n14 : n14);
-                                var n17: Int;
-                                n17 = (n15 < 0 ? -n15 : n15);
+                                var diff: Int;
+                                diff = oCenterCy - centerCy;
+                                var diff2: Int;
+                                diff2 = oCx - cx;
+                                var absDiff: Int;
+                                absDiff = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int;
+                                absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                                 var flag18: Bool;
-                                flag18 = n16 > n17;
+                                flag18 = absDiff > absDiff2;
                                 if (flag18) {
-                                    n10 = n7;
-                                    n3 = n6;
-                                    swapA2 = n9;
-                                    n11 = n8;
+                                    n10 = centerCy;
+                                    n3 = cx;
+                                    swapA2 = oCenterCy;
+                                    n11 = oCx;
                                 }
                                 if (swapA2 < n10) {
                                     var swapA: Int = n10;
@@ -191,20 +191,20 @@ class CollectorBomb extends en.Grenade {
                                     n3 = n11;
                                     n11 = swapB;
                                 }
-                                var n18: Int;
-                                n18 = swapA2 - n10;
-                                var n19: Int;
-                                n19 = n11 - n3;
-                                var n20: Int;
-                                n20 = Math.floor((((n19 < 0 ? -n19 : n19) : Int)));
+                                var diff3: Int;
+                                diff3 = swapA2 - n10;
+                                var diff4: Int;
+                                diff4 = n11 - n3;
+                                var absDiff3: Int;
+                                absDiff3 = Math.floor((((diff4 < 0 ? -diff4 : diff4) : Int)));
                                 var n21: Int;
-                                n21 = Math.floor(n18 / 2.0);
+                                n21 = Math.floor(diff3 / 2.0);
                                 var n22: Int;
                                 n22 = n3;
                                 var n23: Int;
                                 n23 = (n3 < n11 ? 1 : -1);
-                                var flag19: Bool;
-                                flag19 = true;
+                                var sightCheckCase2: Bool;
+                                sightCheckCase2 = true;
                                 if (flag18) {
                                     for (i in n10...(swapA2 + 1)) {
                                         var levelMap10: LevelMap = (this2._level == null ? null : this2._level.map);
@@ -215,29 +215,29 @@ class CollectorBomb extends en.Grenade {
                                             var pickLimit4: Int;
                                             pickLimit4 = cast(pickLimit, Int);
                                             var wid11: Int;
-                                            var n24: Int;
-                                            n24 = n22 + i * levelMap12.wid;
-                                            if (n24 >= levelMap12.fastSpots.length) {
+                                            var cellIdx: Int;
+                                            cellIdx = n22 + i * levelMap12.wid;
+                                            if (cellIdx >= levelMap12.fastSpots.length) {
                                                 flag21 = false;
                                             } else {
                                                 var fastSpots4: Array<Dynamic>;
                                                 var fastSpot3: SpotFlags;
-                                                fastSpot3 = levelMap12.fastSpots[n24];
+                                                fastSpot3 = levelMap12.fastSpots[cellIdx];
                                                 if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag21 = true; } else { flag21 = false; }
                                             }
                                         } else {
                                             flag21 = true;
                                         }
                                         if (!flag21) {
-                                            flag19 = false;
+                                            sightCheckCase2 = false;
                                             break;
                                         }
-                                        var n25: Int;
-                                        n25 = n21 - n20;
-                                        n21 = n25;
-                                        if (n25 < 0) {
+                                        var diff: Int;
+                                        diff = n21 - absDiff3;
+                                        n21 = diff;
+                                        if (diff < 0) {
                                             n22 += n23;
-                                            n21 += n18;
+                                            n21 += diff3;
                                         }
                                     }
                                 } else {
@@ -250,62 +250,62 @@ class CollectorBomb extends en.Grenade {
                                             var pickLimit5: Int;
                                             pickLimit5 = cast(pickLimit, Int);
                                             var wid14: Int;
-                                            var n26: Int;
-                                            n26 = i2 + n22 * levelMap15.wid;
-                                            if (n26 >= levelMap15.fastSpots.length) {
+                                            var cellIdx: Int;
+                                            cellIdx = i2 + n22 * levelMap15.wid;
+                                            if (cellIdx >= levelMap15.fastSpots.length) {
                                                 flag23 = false;
                                             } else {
                                                 var fastSpots5: Array<Dynamic>;
                                                 var fastSpot4: SpotFlags;
-                                                fastSpot4 = levelMap15.fastSpots[n26];
+                                                fastSpot4 = levelMap15.fastSpots[cellIdx];
                                                 if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag23 = true; } else { flag23 = false; }
                                             }
                                         } else {
                                             flag23 = true;
                                         }
                                         if (!flag23) {
-                                            flag19 = false;
+                                            sightCheckCase2 = false;
                                             break;
                                         }
-                                        var n27: Int;
-                                        n27 = n21 - n20;
-                                        n21 = n27;
-                                        if (n27 < 0) {
+                                        var diff: Int;
+                                        diff = n21 - absDiff3;
+                                        n21 = diff;
+                                        if (diff < 0) {
                                             n22 += n23;
-                                            n21 += n18;
+                                            n21 += diff3;
                                         }
                                     }
                                 }
-                                sightCheckCase = flag19;
+                                sightCheckCase = sightCheckCase2;
                             }
                         } else {
                             var n28: Int;
-                            n28 = n6;
+                            n28 = cx;
                             var n29: Int;
-                            n29 = n7;
+                            n29 = centerCy;
                             var n30: Int;
-                            n30 = n8;
+                            n30 = oCx;
                             var n31: Int;
-                            n31 = n9;
+                            n31 = oCenterCy;
                             var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                            if (!(isPositionEmptyWithoutOneWay(n6, n7) && isPositionEmptyWithoutOneWay(n8, n9))) {
+                            if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(oCx, oCenterCy))) {
                                 sightCheckCase = false;
                             } else {
-                                var n32: Int;
-                                n32 = n9 - n7;
-                                var n33: Int;
-                                n33 = n8 - n6;
-                                var n34: Int;
-                                n34 = (n32 < 0 ? -n32 : n32);
-                                var n35: Int;
-                                n35 = (n33 < 0 ? -n33 : n33);
+                                var diff: Int;
+                                diff = oCenterCy - centerCy;
+                                var diff2: Int;
+                                diff2 = oCx - cx;
+                                var absDiff: Int;
+                                absDiff = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int;
+                                absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                                 var flag24: Bool;
-                                flag24 = n34 > n35;
+                                flag24 = absDiff > absDiff2;
                                 if (flag24) {
-                                    n28 = n7;
-                                    n29 = n6;
-                                    n30 = n9;
-                                    n31 = n8;
+                                    n28 = centerCy;
+                                    n29 = cx;
+                                    n30 = oCenterCy;
+                                    n31 = oCx;
                                 }
                                 if (n30 < n28) {
                                     var swapA: Int = n28;
@@ -315,50 +315,50 @@ class CollectorBomb extends en.Grenade {
                                     n29 = n31;
                                     n31 = swapB;
                                 }
-                                var n36: Int;
-                                n36 = n30 - n28;
-                                var n37: Int;
-                                n37 = n31 - n29;
-                                var n38: Int;
-                                n38 = Math.floor((((n37 < 0 ? -n37 : n37) : Int)));
+                                var diff3: Int;
+                                diff3 = n30 - n28;
+                                var diff4: Int;
+                                diff4 = n31 - n29;
+                                var absDiff3: Int;
+                                absDiff3 = Math.floor((((diff4 < 0 ? -diff4 : diff4) : Int)));
                                 var n39: Int;
-                                n39 = Math.floor(n36 / 2.0);
+                                n39 = Math.floor(diff3 / 2.0);
                                 var n5: Int;
                                 n5 = n29;
                                 var n40: Int;
                                 n40 = (n29 < n31 ? 1 : -1);
-                                var flag25: Bool;
-                                flag25 = true;
+                                var sightCheckCase2: Bool;
+                                sightCheckCase2 = true;
                                 if (flag24) {
                                     for (i3 in n28...(n30 + 1)) {
                                         if (!isPositionEmptyWithoutOneWay(n5, i3)) {
-                                            flag25 = false;
+                                            sightCheckCase2 = false;
                                             break;
                                         }
-                                        var n41: Int;
-                                        n41 = n39 - n38;
-                                        n39 = n41;
-                                        if (n41 < 0) {
+                                        var diff: Int;
+                                        diff = n39 - absDiff3;
+                                        n39 = diff;
+                                        if (diff < 0) {
                                             n5 += n40;
-                                            n39 += n36;
+                                            n39 += diff3;
                                         }
                                     }
                                 } else {
                                     for (i4 in n28...(n30 + 1)) {
                                         if (!isPositionEmptyWithoutOneWay(i4, n5)) {
-                                            flag25 = false;
+                                            sightCheckCase2 = false;
                                             break;
                                         }
-                                        var n42: Int;
-                                        n42 = n39 - n38;
-                                        n39 = n42;
-                                        if (n42 < 0) {
+                                        var diff: Int;
+                                        diff = n39 - absDiff3;
+                                        n39 = diff;
+                                        if (diff < 0) {
                                             n5 += n40;
-                                            n39 += n36;
+                                            n39 += diff3;
                                         }
                                     }
                                 }
-                                sightCheckCase = flag25;
+                                sightCheckCase = sightCheckCase2;
                             }
                         }
                     }
@@ -433,22 +433,22 @@ class CollectorBomb extends en.Grenade {
         if (!(0.0 >= propsPower3) && this._level != null) {
             for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
                 if (listCurrentQuadElement == null) {
-                    value3 = 99999.0;
+                    dist2 = 99999.0;
                 } else {
                     if (listCurrentQuadElement == null) {
-                        value4 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var footK: Float = 0.020833333333333332;
                         var dxx: Float = this.cx + this.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
                         var dyy: Float = this.cy + this.yr - footK * this.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - footK * listCurrentQuadElement.hei);
-                        value4 = dxx * dxx + dyy * dyy;
+                        distSq = dxx * dxx + dyy * dyy;
                     }
-                    value3 = Math.sqrt(value4);
+                    dist2 = Math.sqrt(distSq);
                 }
-                if (value3 < propsDistance) {
+                if (dist2 < propsDistance) {
                     var intensityFromDist: Float = this.getIntensityFromDist(listCurrentQuadElement, propsDistance);
-                    var value11: Float = propsPower3 * intensityFromDist;
-                    if (value11 <= 0.0) {
+                    var baseDmg: Float = propsPower3 * intensityFromDist;
+                    if (baseDmg <= 0.0) {
                         continue;
                     }
                     var is2: Bool = true;
@@ -458,9 +458,9 @@ class CollectorBomb extends en.Grenade {
                         is2 = Std.is(this3.parent, en.Hero);
                     }
                     if (is2) {
-                        tool.atk.AttackUtils.createFromHeroAndHit(this.parent, value11, null, listCurrentQuadElement);
+                        tool.atk.AttackUtils.createFromHeroAndHit(this.parent, baseDmg, null, listCurrentQuadElement);
                     } else {
-                        tool.atk.AttackUtils.createFromMobAndHit(this.parent, value11, null, listCurrentQuadElement);
+                        tool.atk.AttackUtils.createFromMobAndHit(this.parent, baseDmg, null, listCurrentQuadElement);
                     }
                 }
             }

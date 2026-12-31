@@ -68,8 +68,8 @@ class RoomNode {
             var k2: RoomNode;
             k2 = k.next();
             if (k2.subTeleportTo != null) {
-                var get2: RoomNode = map.get(k2.subTeleportTo);
-                (map.get(k2) : RoomNode).subTeleportTo = get2;
+                var subTeleportTo: RoomNode = map.get(k2.subTeleportTo);
+                (map.get(k2) : RoomNode).subTeleportTo = subTeleportTo;
             }
         }
         return rootCopy;

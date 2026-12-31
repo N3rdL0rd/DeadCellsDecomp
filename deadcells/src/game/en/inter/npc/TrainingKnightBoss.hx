@@ -73,51 +73,51 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                 var sentenceIndex: Int = Std.random(3);
                 switch (sentenceIndex) {
                     case 0:
-                        var value = Lang.t.get("Once more unto the breach, I see? || TutoKnight boss room emote",null);
+                        var label = Lang.t.get("Once more unto the breach, I see? || TutoKnight boss room emote",null);
                         if (this.life > 0 && !this.destroyed) {
-                            super.say(value, null, null, null);
+                            super.say(label, null, null, null);
                             if (this.lastSay != null) {
                                 var cd2: tool.Cooldown;
                                 cd2 = this.cd;
                                 var cd3: tool.Cooldown;
                                 cd3 = this.cd;
-                                var get2: tool.Cooldown.ToolCdInst;
-                                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                                var toolCdInst: tool.Cooldown.ToolCdInst;
+                                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                                 this.lastSay.hideBg();
                                 this.lastSay.tf.set_textColor(16777215);
                             }
                         }
                     case 1:
-                        var value2 = Lang.t.get("Good training!",null);
+                        var label2 = Lang.t.get("Good training!",null);
                         if (this.life > 0 && !this.destroyed) {
-                            super.say(value2, null, null, null);
+                            super.say(label2, null, null, null);
                             if (this.lastSay != null) {
                                 var cd4: tool.Cooldown;
                                 cd4 = this.cd;
                                 var cd5: tool.Cooldown;
                                 cd5 = this.cd;
-                                var get4: tool.Cooldown.ToolCdInst;
-                                get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                                var frames2: Float = (get4 == null ? 0.0 : get4.frames);
+                                var toolCdInst: tool.Cooldown.ToolCdInst;
+                                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                                var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                                 cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                                 this.lastSay.hideBg();
                                 this.lastSay.tf.set_textColor(16777215);
                             }
                         }
                     case 2:
-                        var value3 = Lang.t.get("And once again, don't fear death.",null);
+                        var label3 = Lang.t.get("And once again, don't fear death.",null);
                         if (this.life > 0 && !this.destroyed) {
-                            super.say(value3, null, null, null);
+                            super.say(label3, null, null, null);
                             if (this.lastSay != null) {
                                 var cd6: tool.Cooldown;
                                 cd6 = this.cd;
                                 var cd7: tool.Cooldown;
                                 cd7 = this.cd;
-                                var get6: tool.Cooldown.ToolCdInst;
-                                get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                                var frames3: Float = (get6 == null ? 0.0 : get6.frames);
+                                var toolCdInst: tool.Cooldown.ToolCdInst;
+                                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                                var frames3: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                                 cd6.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                                 this.lastSay.hideBg();
                                 this.lastSay.tf.set_textColor(16777215);

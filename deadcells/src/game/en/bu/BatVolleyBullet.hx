@@ -100,10 +100,10 @@ class BatVolleyBullet extends en.Bullet {
 
     public override function onStep(): Void {
         var self = this;
-        var map: LevelMap = this._level == null ? null : this._level.map;
+        var levelMap: LevelMap = this._level == null ? null : this._level.map;
         var x: Float = this.spr == null ? (this.cx + this.xr) * 24.0 : this.spr.x;
         var nextX: Int = Std.int((x + this.dir * 15) / 24.0);
-        var hasCollOnNextSpot: Bool = map.hasColl(nextX, this.cy);
+        var hasCollOnNextSpot: Bool = levelMap.hasColl(nextX, this.cy);
         if (hasCollOnNextSpot && !this.destroyed) {
             if (this.bigBrains) {
                 var newDir: Int = self.dir * -1 >= 0 ? 1 : -1;

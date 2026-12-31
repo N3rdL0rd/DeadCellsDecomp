@@ -133,31 +133,31 @@ class ParryShield extends tool.weap.BaseShield {
             if (Std.is(e, en.Grenade)) {
                 var grenade: en.Grenade;
                 grenade = (cast e : en.Grenade);
-                var value: Float;
-                value = (0.1 + Math.random() * 0.04999999999999999) * (Std.random(2) * 2 - 1);
+                var rand: Float;
+                rand = (0.1 + Math.random() * 0.04999999999999999) * (Std.random(2) * 2 - 1);
                 var cd2: tool.Cooldown;
                 cd2 = grenade.cd;
                 var cd3: tool.Cooldown;
                 cd3 = grenade.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = grenade.cd.fastCheck.get(grenade.cd.key("gTimer"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = grenade.cd.fastCheck.get(grenade.cd.key("gTimer"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 var frames2: Float;
-                frames2 = Math.ffloor((frames / grenade.cd.baseFps + value) * cd3.baseFps * 1000.0) / 1000.0;
-                var get3: tool.Cooldown.ToolCdInst;
-                get3 = cd2.fastCheck.get(cd2.key("gTimer"));
-                if (get3 != null && frames2 < get3.frames && false) {
+                frames2 = Math.ffloor((frames / grenade.cd.baseFps + rand) * cd3.baseFps * 1000.0) / 1000.0;
+                var toolCdInst2: tool.Cooldown.ToolCdInst;
+                toolCdInst2 = cd2.fastCheck.get(cd2.key("gTimer"));
+                if (toolCdInst2 != null && frames2 < toolCdInst2.frames && false) {
                     continue;
                 }
-                if (frames2 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd2.fastCheck.remove(get3.k);
+                if (frames2 <= 0.0 && toolCdInst2 != null) {
+                    if (toolCdInst2 != null) {
+                        cd2.cdList.remove(toolCdInst2);
+                        toolCdInst2.frames = 0.0;
+                        cd2.fastCheck.remove(toolCdInst2.k);
                     }
                 } else {
-                    if (get3 != null) {
-                        get3.frames = frames2;
+                    if (toolCdInst2 != null) {
+                        toolCdInst2.frames = frames2;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(369098752, frames2);

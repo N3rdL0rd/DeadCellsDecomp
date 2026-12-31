@@ -180,8 +180,8 @@ class TeleportExit extends en.inter.Exit {
             throw "Cannot access tile when there is multiple pages";
         }
         this.alphaMapSV = bgLib.pages[0].height / assetsFx.pages[0].height;
-        var get2: LibGroup = Assets.fx.groups.get("portalAlphaMap");
-        var fdMap: FrameData = (get2 == null ? null : get2.frames[0]);
+        var group: LibGroup = Assets.fx.groups.get("portalAlphaMap");
+        var fdMap: FrameData = (group == null ? null : group.frames[0]);
         var fdBg: FrameData = this.bg.frameData;
         var assetsFx2: SpriteLib = Assets.fx;
         if (assetsFx2.pages.length > 1) {
@@ -224,8 +224,8 @@ class TeleportExit extends en.inter.Exit {
                 this._level.fx.portalPart((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.floatingY, 8450041);
             }
         }
-        var value: Float = Math.cos(Std.int(pr.Game.ME.ftime) / 20.0);
-        this.add.alpha = 0.75 + value * 0.25;
+        var cosVal: Float = Math.cos(Std.int(pr.Game.ME.ftime) / 20.0);
+        this.add.alpha = 0.75 + cosVal * 0.25;
         this.varDX = ((this.cx + this.xr) * 24.0 - this._level.viewport.x) / 10.0;
         this.varDY = ((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this._level.viewport.y) / 10.0;
         var bg2: HSprite = this.bg;

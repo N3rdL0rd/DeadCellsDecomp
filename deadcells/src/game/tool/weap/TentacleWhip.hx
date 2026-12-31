@@ -27,9 +27,9 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         this.lastGrapX = -1.0;
         this.hookX = null;
         super(o, i);
-        var get2: SpriteLib = Assets.lib.get("atlas/TentacleWhip.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/TentacleWhip.atlas");
         var dpRoomFrontHero: Int = Const.DP_ROOM_FRONT_HERO;
-        this.initSprite(get2, null, 0.5, 0.5, dpRoomFrontHero, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.TentacleWhip0_n));
+        this.initSprite(lib, null, 0.5, 0.5, dpRoomFrontHero, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.TentacleWhip0_n));
         this.sprLevel = this.owner._level;
         this.spr.set_visible(false);
     }
@@ -95,12 +95,12 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         a.addTag(7);
         a.addTag(14);
-        var value: LevelMap;
+        var levelMap: LevelMap;
         this.chain.onUpdateCb = function() {
         var e: tool.Team.TeamIterator;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var flag: Bool;
-        var flag2: Bool;
+        var inRange: Bool;
+        var inRange2: Bool;
         var flag3: Bool;
         if (this.chain == null) {
             this.lastGrapX = -1.0;
@@ -117,27 +117,27 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             var e: Entity = e.next();
             if ((!Std.is(e, en.Mob) && e.canBeHitBy(this.owner) && this.owner.isOpponent(e)) && (e.affects[3].length <= 0)) {
                 var cdInst: Float = e.cx - this.owner.cx;
-                flag = (cdInst < 0.0 ? -cdInst : cdInst) < 15.0;
+                inRange = (cdInst < 0.0 ? -cdInst : cdInst) < 15.0;
             } else {
-                flag = false;
+                inRange = false;
             }
-            if (flag) {
-                var value2: Float = e.cy - this.owner.cy;
-                flag2 = (value2 < 0.0 ? -value2 : value2) < 5.0;
+            if (inRange) {
+                var dy: Float = e.cy - this.owner.cy;
+                inRange2 = (dy < 0.0 ? -dy : dy) < 5.0;
             } else {
-                flag2 = false;
+                inRange2 = false;
             }
-            if (flag2) {
+            if (inRange2) {
                 var arg0Chain: tool.HookChain = this.chain;
                 var value3: Float = arg0Chain.owner.get_shootX() + arg0Chain.dir * arg0Chain.maxChainLength * arg0Chain.ratio;
                 var shootY: Float = this.chain.owner.get_shootY();
-                var value4: Float = (e.cx + e.xr) * 24.0;
-                var value: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                if (!(Math.sqrt((value4 - value3) * (value4 - value3) + (value - shootY) * (value - shootY)) <= e.radius + this.chain.hookRadius)) {
+                var eX: Float = (e.cx + e.xr) * 24.0;
+                var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                if (!(Math.sqrt((eX - value3) * (eX - value3) + (eCenterY - shootY) * (eCenterY - shootY)) <= e.radius + this.chain.hookRadius)) {
                     var arg0Chain2: tool.HookChain = this.chain;
                     var value5: Float = (e.cx + e.xr) * 24.0 - (arg0Chain2.owner.get_shootX() + arg0Chain2.dir * arg0Chain2.maxChainLength * arg0Chain2.ratio);
-                    var value6: Float = (e.cx + e.xr) * 24.0 - this.lastGrapX;
-                    flag3 = (value5 > 0.0 ? 1 : (value5 < 0.0 ? -1 : 0)) != (value6 > 0.0 ? 1 : (value6 < 0.0 ? -1 : 0)) && this.chain.owner.get_shootY() >= (e.cy + e.yr) * 24.0 - e.hei && this.chain.owner.get_shootY() <= (e.cy + e.yr) * 24.0;
+                    var dx: Float = (e.cx + e.xr) * 24.0 - this.lastGrapX;
+                    flag3 = (value5 > 0.0 ? 1 : (value5 < 0.0 ? -1 : 0)) != (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0)) && this.chain.owner.get_shootY() >= (e.cy + e.yr) * 24.0 - e.hei && this.chain.owner.get_shootY() <= (e.cy + e.yr) * 24.0;
                 } else {
                     flag3 = true;
                 }
@@ -165,24 +165,24 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             this.playHitSfx(null, null, (null : Null<Bool>), null, null);
             if (Std.is(e, en.Mob)) {
                 var owner3: en.Hero = this.owner;
-                var value7: Float;
-                var value8: Float;
+                var dist: Float;
+                var ownerCenterY: Float;
                 if (e == null) {
-                    value7 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value9: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value9 = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        var value10: Float = owner3.cx + owner3.xr - (e.cx + e.xr);
-                        value8 = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                        value9 = value10 * value10 + value8 * value8;
+                        var dx: Float = owner3.cx + owner3.xr - (e.cx + e.xr);
+                        ownerCenterY = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                        distSq = dx * dx + ownerCenterY * ownerCenterY;
                     }
-                    value7 = Math.sqrt(value9);
+                    dist = Math.sqrt(distSq);
                 }
                 var team: Float = cast(cinf.props.limit, Float);
                 var flag4: Bool;
-                if (!(team < value7)) {
+                if (!(team < dist)) {
                     var owner2: en.Hero = this.owner;
                     var flag5: Bool;
                     flag5 = (owner2._level != null) && ((owner2._level == null ? null : owner2._level.map) != null) && (((owner2._level == null ? null : owner2._level.map)).hasColl(owner2.cx, owner2.cy + 1) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0 || !owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1 && ({ var levelMap: LevelMap = (owner2._level == null ? null : owner2._level.map); var cx: Int = owner2.cx; var cy: Int = owner2.cy; cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei && levelMap.collisions[cx + cy * levelMap.wid] & 512 != 0; }));
@@ -270,11 +270,11 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var get2: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(ownerCd.key("tentacleWhipPulling" + this.item.permanentId));
-        if (get2 != null) {
-            ownerCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            ownerCd.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(ownerCd.key("tentacleWhipPulling" + this.item.permanentId));
+        if (toolCdInst != null) {
+            ownerCd.cdList.remove(toolCdInst);
+            toolCdInst.frames = 0.0;
+            ownerCd.fastCheck.remove(toolCdInst.k);
         }
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
         if (super.get_cycle() == 0) {
@@ -535,9 +535,9 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                                     value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
                                 }
                             }
-                            var value11: Float = (e.cx + e.xr) * 24.0;
-                            var value12: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                            flag2 = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+                            var eX: Float = (e.cx + e.xr) * 24.0;
+                            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            flag2 = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                         } else {
                             var value13: Float;
                             if (area.relativeTo == null) {
@@ -601,60 +601,60 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             flag2 = false;
         }
         if (flag2 && e.canBeHit()) {
-            var map: LevelMap = this.owner._level.map;
+            var levelMap: LevelMap = this.owner._level.map;
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
-            if (!map.hasColl(eCx, eCy)) {
+            if (!levelMap.hasColl(eCx, eCy)) {
                 var g: Entity = this.owner;
                 var tr0_rtFlag0:Bool = false;
                 var tr0_rtLimit0:Null<Int> = null;
                 var tr0_rtOwner0:Entity = g;
-                var tr0_var13: Bool;
+                var hasColl: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                    var tr0_var9: level.LevelMap;
+                    var levelMap: level.LevelMap;
                     if (g._level == null) {
-                        tr0_var9 = null;
+                        levelMap = null;
                     } else {
-                        tr0_var9 = g._level.map;
+                        levelMap = g._level.map;
                     }
                     var tr0_eCx: Int = e.cx;
                     var tr0_eCy: Int = e.cy;
-                    tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                    hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
                 } else {
-                    tr0_var13 = false;
+                    hasColl = false;
                 }
-                if (tr0_var13) {
+                if (hasColl) {
                     return g.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || g.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
-                    var tr0_var95: Int = Std.int((g.cx + g.xr) * 24.0 / 24.0);
-                    var tr0_var106: Int = Std.int(((g.cy + g.yr) * 24.0 - g.hei * 0.5) / 24.0);
-                    var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                    var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                    var gCx: Int = Std.int((g.cx + g.xr) * 24.0 / 24.0);
+                    var gCenterCy: Int = Std.int(((g.cy + g.yr) * 24.0 - g.hei * 0.5) / 24.0);
+                    var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                     if (tr0_rtLimit0 != null) {
-                        var tr0_var127: Int = tr0_var95;
-                        var tr0_var29: Int = tr0_var106;
-                        var tr0_var30: Int = tr0_var115;
-                        var tr0_var31: Int = tr0_var126;
-                        var tr0_var129: level.LevelMap;
+                        var tr0_var127: Int = gCx;
+                        var tr0_var29: Int = gCenterCy;
+                        var tr0_var30: Int = eCx;
+                        var tr0_var31: Int = eCenterCy;
+                        var levelMap: level.LevelMap;
                         if (tr0_rtOwner0._level == null) {
-                            tr0_var129 = null;
+                            levelMap = null;
                         } else {
-                            tr0_var129 = tr0_rtOwner0._level.map;
+                            levelMap = tr0_rtOwner0._level.map;
                         }
                         var tr0_var37: Bool;
-                        if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                        if (!(gCx >= 0 && gCx < levelMap.wid && gCenterCy >= 0 && gCenterCy < levelMap.hei) || levelMap.hasColl(gCx, gCenterCy) && levelMap.collisions[gCx + gCenterCy * levelMap.wid] & 4 == 0) {
                             if (tr0_rtFlag0) {
-                                var tr0_var16: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if (tr0_rtOwner0._level == null) {
-                                    tr0_var16 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr0_var16 = tr0_rtOwner0._level.map;
+                                    levelMap = tr0_rtOwner0._level.map;
                                 }
-                                if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                    if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                        if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                            var tr0_rtIndex = tr0_var106 - 1;
-                                            tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                                if (gCx >= 0 && gCx < levelMap.wid && gCenterCy >= 0 && gCenterCy < levelMap.hei) {
+                                    if (levelMap.collisions[gCx + gCenterCy * levelMap.wid] & 8 != 0) {
+                                        if (levelMap.hasColl(gCx, gCenterCy + 1)) {
+                                            var tr0_rtIndex = gCenterCy - 1;
+                                            tr0_var37 = gCx >= 0 && gCx < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[gCx + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                         } else {
                                             tr0_var37 = true;
                                         }
@@ -672,45 +672,45 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                         }
                         var tr0_var40: Bool;
                         if (!tr0_var37) {
-                            var tr0_var215: level.LevelMap;
+                            var levelMap: level.LevelMap;
                             if (tr0_rtOwner0._level == null) {
-                                tr0_var215 = null;
+                                levelMap = null;
                             } else {
-                                tr0_var215 = tr0_rtOwner0._level.map;
+                                levelMap = tr0_rtOwner0._level.map;
                             }
                             var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                            var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                            if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                            var cellIdx: Int = gCx + gCenterCy * levelMap.wid;
+                            if (cellIdx >= levelMap.fastSpots.length) {
                                 tr0_var40 = false;
                             } else {
-                                var tr0_var41: level.LevelTypes.SpotFlags = tr0_var215.fastSpots[tr0_var220];
-                                if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                             }
                         } else {
                             tr0_var40 = true;
                         }
                         var tr0_var341: Bool;
                         if (tr0_var40) {
-                            var tr0_var231: level.LevelMap;
+                            var levelMap: level.LevelMap;
                             if (tr0_rtOwner0._level == null) {
-                                tr0_var231 = null;
+                                levelMap = null;
                             } else {
-                                tr0_var231 = tr0_rtOwner0._level.map;
+                                levelMap = tr0_rtOwner0._level.map;
                             }
                             var tr0_var44: Bool;
-                            if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                            if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    var tr0_var35: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var35 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var35 = tr0_rtOwner0._level.map;
+                                        levelMap = tr0_rtOwner0._level.map;
                                     }
-                                    if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                        if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                            if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                                var tr0_rtIndex = tr0_var126 - 1;
-                                                tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                    if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
+                                        if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
+                                            if (levelMap.hasColl(eCx, eCenterCy + 1)) {
+                                                var tr0_rtIndex = eCenterCy - 1;
+                                                tr0_var44 = eCx >= 0 && eCx < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[eCx + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                             } else {
                                                 tr0_var44 = true;
                                             }
@@ -728,19 +728,19 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                             }
                             var tr0_var45: Bool;
                             if (!tr0_var44) {
-                                var tr0_var322: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if (tr0_rtOwner0._level == null) {
-                                    tr0_var322 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr0_var322 = tr0_rtOwner0._level.map;
+                                    levelMap = tr0_rtOwner0._level.map;
                                 }
                                 var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                                var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                                if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                                var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
+                                if (cellIdx >= levelMap.fastSpots.length) {
                                     tr0_var45 = false;
                                 } else {
-                                    var tr0_var332: level.LevelTypes.SpotFlags = tr0_var322.fastSpots[tr0_var327];
-                                    if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                    if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -752,16 +752,16 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                         if (tr0_var341) {
                             return false;
                         } else {
-                            var tr0_var344: Int = tr0_var126 - tr0_var106;
-                            var tr0_var345: Int = tr0_var115 - tr0_var95;
-                            var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                            var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                            var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                            var diff: Int = eCenterCy - gCenterCy;
+                            var diff2: Int = eCx - gCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var tr0_var350: Bool = absDiff > absDiff2;
                             if (tr0_var350) {
-                                tr0_var127 = tr0_var106;
-                                tr0_var29 = tr0_var95;
-                                tr0_var30 = tr0_var126;
-                                tr0_var31 = tr0_var115;
+                                tr0_var127 = gCenterCy;
+                                tr0_var29 = gCx;
+                                tr0_var30 = eCenterCy;
+                                tr0_var31 = eCx;
                             }
                             if (tr0_var30 < tr0_var127) {
                                 var tr0_var351: Int = tr0_var127;
@@ -771,37 +771,37 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                                 tr0_var29 = tr0_var31;
                                 tr0_var31 = tr0_var352;
                             }
-                            var tr0_var353: Int = tr0_var30 - tr0_var127;
+                            var diff3: Int = tr0_var30 - tr0_var127;
                             var tr0_var354: Int;
-                            var tr0_var354: Int = tr0_var31 - tr0_var29;
-                            var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                            var tr0_var356: Int = Math.floor(tr0_var356T);
-                            var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                            var diff4: Int = tr0_var31 - tr0_var29;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            var absDiff4: Int = Math.floor(absDiff3);
+                            var tr0_var360: Int = Math.floor(diff3 / 2.0);
                             var tr0_var49: Int = tr0_var29;
                             var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
-                            var tr0_var361: Bool = true;
+                            var result: Bool = true;
                             if (tr0_var350) {
-                                for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
-                                    var tr0_var364: level.LevelMap;
+                                for (i in tr0_var127...(tr0_var30 + 1)) {
+                                    var levelMap: level.LevelMap;
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var364 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var364 = tr0_rtOwner0._level.map;
+                                        levelMap = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var58: Bool;
-                                    if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                    if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var tr0_var397: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var397 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr0_var397 = tr0_rtOwner0._level.map;
+                                                levelMap = tr0_rtOwner0._level.map;
                                             }
-                                            if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                                if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                    if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                        var tr0_rtIndex = tr0_var362 - 1;
-                                                        tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                            if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
+                                                if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
+                                                    if (levelMap.hasColl(tr0_var49, i + 1)) {
+                                                        var tr0_rtIndex = i - 1;
+                                                        tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[tr0_var49 + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                     } else {
                                                         tr0_var58 = true;
                                                     }
@@ -819,56 +819,56 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                                     }
                                     var tr0_var60: Bool;
                                     if (!tr0_var58) {
-                                        var tr0_var451: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var451 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var451 = tr0_rtOwner0._level.map;
+                                            levelMap = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                        var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                        if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                        var cellIdx: Int = tr0_var49 + i * levelMap.wid;
+                                        if (cellIdx >= levelMap.fastSpots.length) {
                                             tr0_var60 = false;
                                         } else {
-                                            var tr0_var461: level.LevelTypes.SpotFlags = tr0_var451.fastSpots[tr0_var456];
-                                            if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                            if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                         }
                                     } else {
                                         tr0_var60 = true;
                                     }
                                     if (!tr0_var60) {
-                                        tr0_var361 = false;
+                                        result = false;
                                         break;
                                     }
-                                    var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                    tr0_var360 = tr0_var471;
-                                    if (tr0_var471 < 0) {
+                                    var diff: Int = tr0_var360 - absDiff4;
+                                    tr0_var360 = diff;
+                                    if (diff < 0) {
                                         tr0_var49 += tr0_var50;
-                                        tr0_var360 += tr0_var353;
+                                        tr0_var360 += diff3;
                                     }
                                 }
                             } else {
-                                for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
-                                    var tr0_var480: level.LevelMap;
+                                for (i in tr0_var127...(tr0_var30 + 1)) {
+                                    var levelMap: level.LevelMap;
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var480 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var480 = tr0_rtOwner0._level.map;
+                                        levelMap = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var571: Bool;
-                                    if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                    if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var tr0_var516: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var516 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr0_var516 = tr0_rtOwner0._level.map;
+                                                levelMap = tr0_rtOwner0._level.map;
                                             }
-                                            if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                                if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                    if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                            if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
+                                                if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
+                                                    if (levelMap.hasColl(i, tr0_var49 + 1)) {
                                                         var tr0_rtIndex = tr0_var49 - 1;
-                                                        tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                        tr0_var571 = i >= 0 && i < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[i + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                     } else {
                                                         tr0_var571 = true;
                                                     }
@@ -886,56 +886,56 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                                     }
                                     var tr0_var581: Bool;
                                     if (!tr0_var571) {
-                                        var tr0_var573: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var573 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var573 = tr0_rtOwner0._level.map;
+                                            levelMap = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                        var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                        if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                        var cellIdx: Int = i + tr0_var49 * levelMap.wid;
+                                        if (cellIdx >= levelMap.fastSpots.length) {
                                             tr0_var581 = false;
                                         } else {
-                                            var tr0_var584: level.LevelTypes.SpotFlags = tr0_var573.fastSpots[tr0_var578];
-                                            if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                            if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                         }
                                     } else {
                                         tr0_var581 = true;
                                     }
                                     if (!tr0_var581) {
-                                        tr0_var361 = false;
+                                        result = false;
                                         break;
                                     }
-                                    var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                    tr0_var360 = tr0_var594;
-                                    if (tr0_var594 < 0) {
+                                    var diff: Int = tr0_var360 - absDiff4;
+                                    tr0_var360 = diff;
+                                    if (diff < 0) {
                                         tr0_var49 += tr0_var50;
-                                        tr0_var360 += tr0_var353;
+                                        tr0_var360 += diff3;
                                     }
                                 }
                             }
-                            return tr0_var361;
+                            return result;
                         }
                     } else {
-                        var tr0_var598: Int = tr0_var95;
-                        var tr0_var599: Int = tr0_var106;
-                        var tr0_var600: Int = tr0_var115;
-                        var tr0_var601: Int = tr0_var126;
+                        var tr0_var598: Int = gCx;
+                        var tr0_var599: Int = gCenterCy;
+                        var tr0_var600: Int = eCx;
+                        var tr0_var601: Int = eCenterCy;
                         var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? g.isPositionEmptyWithoutOneWay : g.isPositionEmpty);
-                        if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                        if (!(tr0_var61(gCx, gCenterCy) && tr0_var61(eCx, eCenterCy))) {
                             return false;
                         } else {
-                            var tr0_var605: Int = tr0_var126 - tr0_var106;
-                            var tr0_var606: Int = tr0_var115 - tr0_var95;
-                            var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                            var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                            var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                            var diff: Int = eCenterCy - gCenterCy;
+                            var diff2: Int = eCx - gCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var tr0_var611: Bool = absDiff > absDiff2;
                             if (tr0_var611) {
-                                tr0_var598 = tr0_var106;
-                                tr0_var599 = tr0_var95;
-                                tr0_var600 = tr0_var126;
-                                tr0_var601 = tr0_var115;
+                                tr0_var598 = gCenterCy;
+                                tr0_var599 = gCx;
+                                tr0_var600 = eCenterCy;
+                                tr0_var601 = eCx;
                             }
                             if (tr0_var600 < tr0_var598) {
                                 var tr0_var612: Int = tr0_var598;
@@ -945,43 +945,43 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                                 tr0_var599 = tr0_var601;
                                 tr0_var601 = tr0_var613;
                             }
-                            var tr0_var614: Int = tr0_var600 - tr0_var598;
+                            var diff3: Int = tr0_var600 - tr0_var598;
                             var tr0_var615: Int;
-                            var tr0_var615: Int = tr0_var601 - tr0_var599;
-                            var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                            var tr0_var619: Int = Math.floor(tr0_var619T);
-                            var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                            var diff4: Int = tr0_var601 - tr0_var599;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            var absDiff4: Int = Math.floor(absDiff3);
+                            var tr0_var623: Int = Math.floor(diff3 / 2.0);
                             var tr0_var624: Int = tr0_var599;
                             var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
-                            var tr0_var626: Bool = true;
+                            var result: Bool = true;
                             if (tr0_var611) {
-                                for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                    if (!tr0_var61(tr0_var624, tr0_var630)) {
-                                        tr0_var626 = false;
+                                for (i in tr0_var598...(tr0_var600 + 1)) {
+                                    if (!tr0_var61(tr0_var624, i)) {
+                                        result = false;
                                         break;
                                     }
-                                    var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                    tr0_var623 = tr0_var633;
-                                    if (tr0_var633 < 0) {
+                                    var diff: Int = tr0_var623 - absDiff4;
+                                    tr0_var623 = diff;
+                                    if (diff < 0) {
                                         tr0_var624 += tr0_var625;
-                                        tr0_var623 += tr0_var614;
+                                        tr0_var623 += diff3;
                                     }
                                 }
                             } else {
-                                for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                    if (!tr0_var61(tr0_var640, tr0_var624)) {
-                                        tr0_var626 = false;
+                                for (i in tr0_var598...(tr0_var600 + 1)) {
+                                    if (!tr0_var61(i, tr0_var624)) {
+                                        result = false;
                                         break;
                                     }
-                                    var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                    tr0_var623 = tr0_var643;
-                                    if (tr0_var643 < 0) {
+                                    var diff: Int = tr0_var623 - absDiff4;
+                                    tr0_var623 = diff;
+                                    if (diff < 0) {
                                         tr0_var624 += tr0_var625;
-                                        tr0_var623 += tr0_var614;
+                                        tr0_var623 += diff3;
                                     }
                                 }
                             }
-                            return tr0_var626;
+                            return result;
                         }
                     }
                 }
@@ -1013,11 +1013,11 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                         if (owner3.life > 0 && !owner3.destroyed) {
                             var n: Int = (value17 > 0.0 ? 1 : -1);
                             var value18: Float = 0.5 + (owner3.dx + owner3.bdx + (value17 < 0.0 ? -value17 : value17)) * 5.0;
-                            var value19: Float;
+                            var absDiff: Float;
                             if (owner3.get_pf() == null) {
-                                value19 = 0.0;
+                                absDiff = 0.0;
                             } else {
-                                var value20: Float = owner3.cx + owner3.xr;
+                                var ownerCellX: Float = owner3.cx + owner3.xr;
                                 var left: Int;
                                 if (n == -1) {
                                     left = owner3.get_pf().left;
@@ -1025,10 +1025,10 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                                     var pf: Platform = owner3.get_pf();
                                     left = pf.left + pf.wid - 1 + 1;
                                 }
-                                var value21: Float = value20 - left;
-                                value19 = (value21 < 0.0 ? -value21 : value21);
+                                var diff: Float = ownerCellX - left;
+                                absDiff = (diff < 0.0 ? -diff : diff);
                             }
-                            if (value18 < value19) {
+                            if (value18 < absDiff) {
                                 (owner3 : Entity).bump(value17, 0.0, true);
                             }
                         }
@@ -1042,9 +1042,9 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         super.postUpdate();
         var sprLevel: pr.Level = this.sprLevel;
         if (sprLevel != this.owner._level) {
-            var get2: SpriteLib = Assets.lib.get("atlas/TentacleWhip.atlas");
+            var lib: SpriteLib = Assets.lib.get("atlas/TentacleWhip.atlas");
             var dpRoomFrontHero: Int = Const.DP_ROOM_FRONT_HERO;
-            this.initSprite(get2, null, 0.5, 0.5, dpRoomFrontHero, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.TentacleWhip0_n));
+            this.initSprite(lib, null, 0.5, 0.5, dpRoomFrontHero, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.TentacleWhip0_n));
             this.sprLevel = this.owner._level;
         }
         var otherPlaying: Bool = false;
@@ -1098,15 +1098,15 @@ class TentacleWhip extends tool.Cooldown.Weapon {
 
     public override function fixedUpdate(): Void {
         if (this.owner.cd.has("tentacleWhipPulling" + this.item.permanentId)) {
-            var flag: Bool;
+            var tooFar: Bool;
             if (this.hookX != null && Math.abs(this.owner.cx - cast(this.hookX, Float)) > 1.0) {
                 var owner3: en.Hero;
                 owner3 = this.owner;
-                flag = Math.abs((owner3.cx + owner3.xr) * 24.0 - this.lastX) > 5.0;
+                tooFar = Math.abs((owner3.cx + owner3.xr) * 24.0 - this.lastX) > 5.0;
             } else {
-                flag = false;
+                tooFar = false;
             }
-            if (flag) {
+            if (tooFar) {
                 var dir: Int;
                 dir = (cast(this.hookX, Float) < this.owner.cx ? -1 : 1);
                 var owner4: en.Hero;
@@ -1149,11 +1149,11 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         this.owner.removeAllAffects(4);
         this.owner.spr.get_anim().stopWithStateAnims();
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var get2: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(ownerCd.key("tentacleWhipPulling" + this.item.permanentId));
-        if (get2 != null) {
-            ownerCd.cdList.remove(get2);
-            get2.frames = 0.0;
-            ownerCd.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(ownerCd.key("tentacleWhipPulling" + this.item.permanentId));
+        if (toolCdInst != null) {
+            ownerCd.cdList.remove(toolCdInst);
+            toolCdInst.frames = 0.0;
+            ownerCd.fastCheck.remove(toolCdInst.k);
         }
         if (super.get_cycle() != 2) {
             var ownerCd2: tool.Cooldown = this.owner.cd;
@@ -1176,12 +1176,12 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 var levelMap2: LevelMap = (owner2._level == null ? null : owner2._level.map);
                 var cx2: Int;
                 cx2 = owner2.cx;
-                var n: Int;
-                n = owner2.cy + 1;
+                var belowOwnerCy: Int;
+                belowOwnerCy = owner2.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[cx2 + n * levelMap2.wid] & 1 != 0 : true) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0) {
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowOwnerCy >= 0 && belowOwnerCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowOwnerCy * levelMap2.wid] & 1 != 0 : true) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1) {

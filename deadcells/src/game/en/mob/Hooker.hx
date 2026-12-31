@@ -26,8 +26,8 @@ class Hooker extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/hooker.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.hooker_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/hooker.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.hooker_n));
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var flag: Bool;
@@ -35,8 +35,8 @@ class Hooker extends en.Mob {
         if (this._level != null && (this._level == null ? null : this._level.map) != null) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var arg0Cx: Int = this.cx;
-            var n: Int = this.cy + 1;
-            if (!(levelMap.hasColl(arg0Cx, n) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            var belowCy: Int = this.cy + 1;
+            if (!(levelMap.hasColl(arg0Cx, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     var cx: Int = this.cx;
@@ -62,8 +62,8 @@ class Hooker extends en.Mob {
         if (this._level != null && (this._level == null ? null : this._level.map) != null) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var arg0Cx: Int = this.cx;
-            var n: Int = this.cy + 1;
-            if (!(levelMap.hasColl(arg0Cx, n) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            var belowCy: Int = this.cy + 1;
+            if (!(levelMap.hasColl(arg0Cx, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     var cx: Int = this.cx;
@@ -197,8 +197,8 @@ class Hooker extends en.Mob {
         };
         atk2.dynOnExecute = (inf) -> {
         var power2: Dynamic = inf2.power;
-        var n: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power2, n);
+        var tier: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power2, tier);
         this.chain.launch(a, null);
         this.lockAiS(1.0);
         atk2.playReleaseSfx(null, null);
@@ -218,9 +218,9 @@ class Hooker extends en.Mob {
         var arg0Chain3: tool.HookChain;
         var value: Float;
         var shootY: Float;
-        var value2: Float;
-        var value3: Float;
-        var value4: Float;
+        var eX: Float;
+        var eCenterY: Float;
+        var dist: Float;
         var atk: tool.atk.AttackData;
         if (this._team == null) {
             e = null;
@@ -243,10 +243,10 @@ class Hooker extends en.Mob {
                     arg0Chain3 = this.chain;
                     value = arg0Chain3.owner.get_shootX() + arg0Chain3.dir * arg0Chain3.maxChainLength * arg0Chain3.ratio;
                     shootY = this.chain.owner.get_shootY();
-                    value2 = (e1.cx + e1.xr) * 24.0;
-                    value3 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                    value4 = Math.sqrt((value2 - value) * (value2 - value) + (value3 - shootY) * (value3 - shootY));
-                    if (!(e1.radius + this.chain.hookRadius >= value4) && (!((e1.cx + e1.xr) * 24.0 >= xmin) || !(xmax >= (e1.cx + e1.xr) * 24.0) || !((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= yneeded - e1.radius) || !(yneeded + e1.radius >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5))) {
+                    eX = (e1.cx + e1.xr) * 24.0;
+                    eCenterY = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    dist = Math.sqrt((eX - value) * (eX - value) + (eCenterY - shootY) * (eCenterY - shootY));
+                    if (!(e1.radius + this.chain.hookRadius >= dist) && (!((e1.cx + e1.xr) * 24.0 >= xmin) || !(xmax >= (e1.cx + e1.xr) * 24.0) || !((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= yneeded - e1.radius) || !(yneeded + e1.radius >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5))) {
                         continue;
                     }
                     atk = tool.atk.AttackUtils.createFromMobAndHit(this, 1, null, e1);
@@ -285,23 +285,23 @@ class Hooker extends en.Mob {
         super.fixedUpdate();
         if (this.diffLayer >= 1) {
             for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
-                var value: Float;
+                var dist: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        var value3: Float;
-                        value3 = this.cx + this.xr - (e.cx + e.xr);
-                        var value4: Float;
-                        value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                        value2 = value3 * value3 + value4 * value4;
+                        var dx: Float;
+                        dx = this.cx + this.xr - (e.cx + e.xr);
+                        var centerY: Float;
+                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
-                if (value <= 1.0) {
+                if (dist <= 1.0) {
                     if (e.affects[3].length > 0) {
                         var inf: Rows.MobSkillRow;
                         inf = super.getOldSkillInfos("rollKick");

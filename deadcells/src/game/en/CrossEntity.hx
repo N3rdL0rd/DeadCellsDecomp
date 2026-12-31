@@ -198,13 +198,13 @@ class CrossEntity extends Entity {
             case 1:
                 var propsColor3: UInt = cast(propsColor, UInt);
                 var propsColor4: UInt = cast(propsColor2, UInt);
-                var value2: Float = propsColor3 >>> 16;
-                var value3: Float = value2 + ((propsColor4 >>> 16) - value2) * value;
-                var value4: Float = propsColor3 >>> 8 & 255;
-                var value5: Float = value4 + ((propsColor4 >>> 8 & 255) - value4) * value;
-                var value6: Float = propsColor3 & 255;
-                var value7: Float = value6 + ((propsColor4 & 255) - value6) * value;
-                color = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) << 16 | Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0)));
+                var red: Float = propsColor3 >>> 16;
+                var mixedRed: Float = red + ((propsColor4 >>> 16) - red) * value;
+                var green: Float = propsColor3 >>> 8 & 255;
+                var mixedGreen: Float = green + ((propsColor4 >>> 8 & 255) - green) * value;
+                var blue: Float = propsColor3 & 255;
+                var mixedBlue: Float = blue + ((propsColor4 & 255) - blue) * value;
+                color = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0)));
             case 4:
                 var propsColor5: { var b: Int; var g: Int; var r: Int; } = cast propsColor;
                 var propsColor6: { var b: Int; var g: Int; var r: Int; } = cast propsColor2;
@@ -220,11 +220,11 @@ class CrossEntity extends Entity {
         if (value9 == null) {
             value9 = 1.0;
         }
-        var n3: Int = Std.int(cast(value9, Float) * 255.0) << 24 | color;
-        fakeCrossColor.x = (n3 >> 16 & 255) / 255.0;
-        fakeCrossColor.y = (n3 >> 8 & 255) / 255.0;
-        fakeCrossColor.z = (n3 & 255) / 255.0;
-        fakeCrossColor.w = (n3 >>> 24) / 255.0;
+        var color2: Int = Std.int(cast(value9, Float) * 255.0) << 24 | color;
+        fakeCrossColor.x = (color2 >> 16 & 255) / 255.0;
+        fakeCrossColor.y = (color2 >> 8 & 255) / 255.0;
+        fakeCrossColor.z = (color2 & 255) / 255.0;
+        fakeCrossColor.w = (color2 >>> 24) / 255.0;
         this.fakeCrosses[i] = fakeCross;
     }
 
@@ -421,7 +421,7 @@ class CrossEntity extends Entity {
     }
 
     public function retrieve(): Void {
-        var flag: Bool;
+        var hasAmmo: Bool;
         var maxAmmo: Int;
         var maxAmmo2: Int;
         var maxAmmo3: Int;
@@ -434,7 +434,7 @@ class CrossEntity extends Entity {
         }
         if (flag2) {
             var item: tool.InventItem = this.item;
-            var n: Int = item.ammo + 1;
+            var nextAmmo: Int = item.ammo + 1;
             var flag3: Bool;
             if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
                 flag3 = false;
@@ -442,24 +442,24 @@ class CrossEntity extends Entity {
                 flag3 = item.getKindId() != null;
             }
             if (flag3) {
-                flag = item.getItemData().commonProps.ammo != null;
+                hasAmmo = item.getItemData().commonProps.ammo != null;
             } else {
-                flag = false;
+                hasAmmo = false;
             }
-            if (flag) {
+            if (hasAmmo) {
                 maxAmmo = item.getMaxAmmo();
-                if (n < 0) {
+                if (nextAmmo < 0) {
                     maxAmmo2 = 0;
                 } else {
-                    if (maxAmmo < n) {
+                    if (maxAmmo < nextAmmo) {
                         maxAmmo2 = maxAmmo;
                     } else {
-                        maxAmmo2 = n;
+                        maxAmmo2 = nextAmmo;
                     }
                 }
                 maxAmmo3 = maxAmmo2;
             } else {
-                maxAmmo3 = n;
+                maxAmmo3 = nextAmmo;
             }
             @:bypassAccessor item.ammo = maxAmmo3;
             HUD.ME.updateAmmo(this.item);
@@ -480,12 +480,12 @@ class CrossEntity extends Entity {
         var tick: Float = cast(this.infos.props.tick, Float) * (this.cd.has("stay") ? 0.5 : 1.0);
         var cd2: tool.Cooldown = this.cd;
         var n: Int = 956301312 | (opponent.__uid & 2097151);
-        var value: Float = cast(this.infos.props.tick, Float) * this.cd.baseFps;
+        var frames: Float = cast(this.infos.props.tick, Float) * this.cd.baseFps;
         var flag: Bool;
         if (cd2.fastCheck.exists(n)) {
             flag = true;
         } else {
-            cd2._setF(n, value, false);
+            cd2._setF(n, frames, false);
             flag = false;
         }
         if (!flag) {

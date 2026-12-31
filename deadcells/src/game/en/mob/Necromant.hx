@@ -35,10 +35,10 @@ class Necromant extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/Necromant.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Necromant0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/Necromant.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Necromant0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -48,11 +48,11 @@ class Necromant extends en.Mob {
         var flag2: Bool;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                levelMap4 = null;
             } else {
-                get2 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (get2 != null) {
+            if (levelMap4 != null) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -107,7 +107,7 @@ class Necromant extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get3: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -116,11 +116,11 @@ class Necromant extends en.Mob {
         var levelMap3: LevelMap;
         if (this._level != null) {
             if (this._level == null) {
-                get3 = null;
+                levelMap4 = null;
             } else {
-                get3 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (get3 != null) {
+            if (levelMap4 != null) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -290,8 +290,8 @@ class Necromant extends en.Mob {
             if (!Std.is(e, en.Mob) && !Std.is(e, en.Pet)) {
                 var flag2: Bool;
                 if (Std.is(e, en.Hero)) {
-                    var value: Float = e.cx - targetCx;
-                    flag2 = (value < 0.0 ? -value : value) <= (cast(inf.props.range, Int) : Float);
+                    var diff: Float = e.cx - targetCx;
+                    flag2 = (diff < 0.0 ? -diff : diff) <= (cast(inf.props.range, Int) : Float);
                 } else {
                     flag2 = false;
                 }
@@ -328,28 +328,28 @@ class Necromant extends en.Mob {
         var n: Int = (dir == -1 ? cx2 - pf.left : pf.left + pf.wid - 1 - cx2);
         var dist: Int = (propsX2 < n ? propsX2 : n);
         var aTarget2: Entity = this.aTarget;
-        var value: Float;
+        var dist3: Float;
         if (aTarget2 == null) {
-            value = 99999.0;
+            dist3 = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (aTarget2 == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float;
-                value3 = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
-                var value4: Float;
-                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float;
+                dx = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
+                var centerY: Float;
+                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist3 = Math.sqrt(distSq);
         }
         var value5: Int;
-        if (value >= 0.0) {
-            value5 = Std.int(value);
+        if (dist3 >= 0.0) {
+            value5 = Std.int(dist3);
         } else {
-            var value6: Int = Std.int(value);
-            value5 = (value == value6 ? value6 : value6 - 1);
+            var dist: Int = Std.int(dist3);
+            value5 = (dist3 == dist ? dist : dist - 1);
         }
         var dist2: Int = (dist < value5 ? dist : value5);
         dist = dist2;
@@ -391,58 +391,58 @@ class Necromant extends en.Mob {
         all = cast all.concat(cast bootlegShovelmans);
         var chooser: tool.DecisionHelper<Entity> = new tool.DecisionHelper<Entity>((cast all : Array<Entity>));
         chooser.remove(function(element1) {
-            var value: Float;
+            var dist: Float;
             if (element1 == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (element1 == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value3: Float = this.cx + this.xr - (element1.cx + element1.xr);
-                    var value4: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (element1.cy + element1.yr - 0.020833333333333332 * element1.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float = this.cx + this.xr - (element1.cx + element1.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (element1.cy + element1.yr - 0.020833333333333332 * element1.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            return value > this.reviveSkillInf.radius;
+            return dist > this.reviveSkillInf.radius;
         });
         if (this.aTarget != null) {
             chooser.score(function(element2) {
                 var aTarget: Entity = this.aTarget;
-                var value5: Float;
+                var dist: Float;
                 if (aTarget == null) {
-                    value5 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value6: Float;
+                    var distSq: Float;
                     if (aTarget == null) {
-                        value6 = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        var value7: Float = element2.cx + element2.xr - (aTarget.cx + aTarget.xr);
-                        var value8: Float = element2.cy + element2.yr - 0.020833333333333332 * element2.hei - (aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei);
-                        value6 = value7 * value7 + value8 * value8;
+                        var dx: Float = element2.cx + element2.xr - (aTarget.cx + aTarget.xr);
+                        var elementCenterY: Float = element2.cy + element2.yr - 0.020833333333333332 * element2.hei - (aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei);
+                        distSq = dx * dx + elementCenterY * elementCenterY;
                     }
-                    value5 = Math.sqrt(value6);
+                    dist = Math.sqrt(distSq);
                 }
-                return -value5;
+                return -dist;
             });
         }
         chooser.score(function(element3) {
-            var value9: Float;
+            var dist: Float;
             if (element3 == null) {
-                value9 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value10: Float;
+                var distSq: Float;
                 if (element3 == null) {
-                    value10 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value11: Float = this.cx + this.xr - (element3.cx + element3.xr);
-                    var value12: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (element3.cy + element3.yr - 0.020833333333333332 * element3.hei);
-                    value10 = value11 * value11 + value12 * value12;
+                    var dx: Float = this.cx + this.xr - (element3.cx + element3.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (element3.cy + element3.yr - 0.020833333333333332 * element3.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value9 = Math.sqrt(value10);
+                dist = Math.sqrt(distSq);
             }
-            return -value9;
+            return -dist;
         });
         chooser.score(function(element4) {
             element4;
@@ -452,23 +452,23 @@ class Necromant extends en.Mob {
     }
 
     public function isInDangerFrom(aTarget: Entity): Bool {
-        var value: Float;
-        var value2: Float;
-        var value3: Float;
-        var value4: Float;
+        var dist: Float;
+        var distSq: Float;
+        var dx: Float;
+        var centerY: Float;
         if (this.isOnScreen && aTarget != null) {
             if (aTarget.get_pf() != super.get_pf()) {
                 if (aTarget == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
                     if (aTarget == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        value3 = this.cx + this.xr - (aTarget.cx + aTarget.xr);
-                        value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei);
-                        value2 = value3 * value3 + value4 * value4;
+                        dx = this.cx + this.xr - (aTarget.cx + aTarget.xr);
+                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
             } else {
                 return true;
@@ -476,7 +476,7 @@ class Necromant extends en.Mob {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            return value <= cast(this._infos.props.near, Float);
+            return dist <= cast(this._infos.props.near, Float);
         }
         return false;
     }
@@ -491,8 +491,8 @@ class Necromant extends en.Mob {
             if (this._level != null && (this._level == null ? null : this._level.map) != null) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int = this.cx;
-                var n: Int = this.cy + 1;
-                if (!(levelMap.hasColl(cx2, n) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                var belowCy: Int = this.cy + 1;
+                if (!(levelMap.hasColl(cx2, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                         var cx: Int = this.cx;

@@ -41,32 +41,32 @@ class BootlegRandom {
                 variants.push(item);
             }
         }
-        var n: Int = cast(historySize, Int) - variants.length;
-        variantList.add(en.mob.Variant.Sword, ((n < 0 ? 0 : n) : Int));
+        var diff: Int = cast(historySize, Int) - variants.length;
+        variantList.add(en.mob.Variant.Sword, ((diff < 0 ? 0 : diff) : Int));
         var variants2: Array<en.mob.Variant> = ([] : Array<en.mob.Variant>);
         for (item2 in en.mob.BootlegRandom.variantHistory) {
             if (item2 == en.mob.Variant.Shovel) {
                 variants2.push(item2);
             }
         }
-        var n2: Int = cast(historySize, Int) - variants2.length;
-        variantList.add(en.mob.Variant.Shovel, ((n2 < 0 ? 0 : n2) : Int));
+        var diff2: Int = cast(historySize, Int) - variants2.length;
+        variantList.add(en.mob.Variant.Shovel, ((diff2 < 0 ? 0 : diff2) : Int));
         var variants3: Array<en.mob.Variant> = ([] : Array<en.mob.Variant>);
         for (item3 in en.mob.BootlegRandom.variantHistory) {
             if (item3 == en.mob.Variant.Bow) {
                 variants3.push(item3);
             }
         }
-        var n3: Int = cast(historySize, Int) - variants3.length;
-        variantList.add(en.mob.Variant.Bow, ((n3 < 0 ? 0 : n3) : Int));
+        var diff3: Int = cast(historySize, Int) - variants3.length;
+        variantList.add(en.mob.Variant.Bow, ((diff3 < 0 ? 0 : diff3) : Int));
         var variants4: Array<en.mob.Variant> = ([] : Array<en.mob.Variant>);
         for (item4 in en.mob.BootlegRandom.variantHistory) {
             if (item4 == en.mob.Variant.Homunculus) {
                 variants4.push(item4);
             }
         }
-        var n4: Int = cast(historySize, Int) - variants4.length;
-        variantList.add(en.mob.Variant.Homunculus, ((n4 < 0 ? 0 : n4) : Int));
+        var diff4: Int = cast(historySize, Int) - variants4.length;
+        variantList.add(en.mob.Variant.Homunculus, ((diff4 < 0 ? 0 : diff4) : Int));
         var ret: en.mob.Variant = variantList.draw(null);
         en.mob.BootlegRandom.variantHistory.push(ret);
         if (en.mob.BootlegRandom.variantHistory.length > cast(historySize, Int)) {

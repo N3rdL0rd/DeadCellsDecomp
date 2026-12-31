@@ -492,8 +492,8 @@ class User implements hxbit.Serializable {
         var str2: String = str + Std.string(isCustom2);
         var str3: String = str2 + ", mode : ";
         var str4: String = str3 + Std.string(mode);
-        var value = {fileName: "src/User.hx", lineNumber: 510, className: "User", methodName: "newGame"};
-        tool.log.LogUtils.logInformation(str4, value);
+        var pos = {fileName: "src/User.hx", lineNumber: 510, className: "User", methodName: "newGame"};
+        tool.log.LogUtils.logInformation(str4, pos);
         if (this.activeMods == null) {
             this.activeMods = ([] : Array<haxe.Int64>);
         }
@@ -595,22 +595,22 @@ class User implements hxbit.Serializable {
             if (d != null) {
                 if (gdata.isCustom && gdata.cgData.numSaveMoney >= 0) {
                     var group: Int = this.itemMeta.getDeathMoneyRetrieval(gdata.cgData.numSaveMoney);
-                    var n: Int = cast(d, Int);
+                    var group3: Int = cast(d, Int);
                     var group2: Int;
-                    if (group < n) {
+                    if (group < group3) {
                         group2 = group;
                     } else {
-                        group2 = n;
+                        group2 = group3;
                     }
                     this.deathMoney = group2;
                 } else {
                     var deathMoneyRetrieval: Int = this.itemMeta.getDeathMoneyRetrieval();
-                    var n2: Int = cast(d, Int);
+                    var deathMoneyRetrieval3: Int = cast(d, Int);
                     var deathMoneyRetrieval2: Int;
-                    if (deathMoneyRetrieval < n2) {
+                    if (deathMoneyRetrieval < deathMoneyRetrieval3) {
                         deathMoneyRetrieval2 = deathMoneyRetrieval;
                     } else {
-                        deathMoneyRetrieval2 = n2;
+                        deathMoneyRetrieval2 = deathMoneyRetrieval3;
                     }
                     this.deathMoney = deathMoneyRetrieval2;
                 }
@@ -635,18 +635,18 @@ class User implements hxbit.Serializable {
             } else {
                 flag8 = true;
             }
-            var flag9: Bool;
+            var newSubModeGame: Bool;
             if (!flag8) {
                 switch (mode) {
                     case NewBossRushGame(_, _, _, _):
-                        flag9 = true;
+                        newSubModeGame = true;
                     default:
-                        flag9 = false;
+                        newSubModeGame = false;
                 }
             } else {
-                flag9 = true;
+                newSubModeGame = true;
             }
-            this.userStats.speedrunData.newGame(flag9);
+            this.userStats.speedrunData.newGame(newSubModeGame);
         }
         game.transitionToLevel();
     }
@@ -712,10 +712,10 @@ class User implements hxbit.Serializable {
                 } else {
                     cellCost = 999;
                 }
-                var n: Int = cellCost - 1;
+                var prevCellCost: Int = cellCost - 1;
                 var investedCells: Int;
-                if (n < eN) {
-                    investedCells = n;
+                if (prevCellCost < eN) {
+                    investedCells = prevCellCost;
                 } else {
                     investedCells = eN;
                 }

@@ -70,10 +70,10 @@ class BankEntrance extends GameCinematic {
                 this.cm.__add(function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         var value: Float;
-        var get3: tool.Cooldown.ToolCdInst;
+        var toolCdInst2: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0WalkTo: Entity = this.walkTo;
         var text: String = Lang.t.get("U28_SIGN_CINE_DIALOG_2",null);
@@ -82,11 +82,11 @@ class BankEntrance extends GameCinematic {
             if (arg0WalkTo.lastSay != null) {
                 cd2 = arg0WalkTo.cd;
                 cd3 = arg0WalkTo.cd;
-                get2 = arg0WalkTo.cd.fastCheck.get(arg0WalkTo.cd.key("keepSaying"));
-                if (get2 == null) {
+                toolCdInst = arg0WalkTo.cd.fastCheck.get(arg0WalkTo.cd.key("keepSaying"));
+                if (toolCdInst == null) {
                     frames = 0.0;
                 } else {
-                    frames = get2.frames;
+                    frames = toolCdInst.frames;
                 }
                 cd2.setF("keepSaying", frames / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps, false);
                 arg0WalkTo.lastSay.hideBg();
@@ -99,10 +99,10 @@ class BankEntrance extends GameCinematic {
                 this.cm.__add(function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         var value: Float;
-        var get3: tool.Cooldown.ToolCdInst;
+        var toolCdInst2: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0WalkTo: Entity = this.walkTo;
         var text: String = Lang.t.get("U28_SIGN_CINE_DIALOG_3",null);
@@ -111,11 +111,11 @@ class BankEntrance extends GameCinematic {
             if (arg0WalkTo.lastSay != null) {
                 cd2 = arg0WalkTo.cd;
                 cd3 = arg0WalkTo.cd;
-                get2 = arg0WalkTo.cd.fastCheck.get(arg0WalkTo.cd.key("keepSaying"));
-                if (get2 == null) {
+                toolCdInst = arg0WalkTo.cd.fastCheck.get(arg0WalkTo.cd.key("keepSaying"));
+                if (toolCdInst == null) {
                     frames = 0.0;
                 } else {
-                    frames = get2.frames;
+                    frames = toolCdInst.frames;
                 }
                 cd2.setF("keepSaying", frames / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps, false);
                 arg0WalkTo.lastSay.hideBg();

@@ -139,7 +139,7 @@ class HandBase extends en.Mob {
         if (this.right) {
             this.sprScaleX = -1.0;
         }
-        var get3: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var centerFactorX: Null<Float> = 0.5;
         var centerFactorY: Null<Float> = 0.5;
         if (centerFactorY == null) {
@@ -148,7 +148,7 @@ class HandBase extends en.Mob {
         if (centerFactorX == null) {
             centerFactorX = 0.0;
         }
-        var hSprite: HSprite = new HSprite(get3, (this.right ? "rightHandSpellFront" : "leftHandSpellFront"), 0, null);
+        var hSprite: HSprite = new HSprite(lib, (this.right ? "rightHandSpellFront" : "leftHandSpellFront"), 0, null);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -163,7 +163,7 @@ class HandBase extends en.Mob {
         this.overFx = hSprite;
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 15554833, outer: 15026451 }];
         var glowShader: GlowKey = new GlowKey(colorsData);
-        var get2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var centerFactorX2: Null<Float> = 0.5;
         var centerFactorY2: Null<Float> = 0.5;
         if (centerFactorY2 == null) {
@@ -172,7 +172,7 @@ class HandBase extends en.Mob {
         if (centerFactorX2 == null) {
             centerFactorX2 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(get2, (this.right ? "rightHandGlow" : "leftHandGlow"), 0, null);
+        var hSprite2: HSprite = new HSprite(lib2, (this.right ? "rightHandGlow" : "leftHandGlow"), 0, null);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite2);
         }
@@ -235,12 +235,12 @@ class HandBase extends en.Mob {
         maskShaderUvScale__.z = 0.0;
         maskShaderUvScale__.w = 1.0;
         (cast this.glowFx.addShader(this.maskShader) : h3d.shader.AlphaMap);
-        var str: String = (this.right ? "rightHandOpened" : "leftHandOpened");
-        this.spr.get_anim().registerStateAnim(str, 0, null, null);
-        var str2: String = (this.right ? "rightHandSpell" : "leftHandSpell");
-        this.spr.get_anim().registerStateAnim(str2, 1, null, () -> this.curAction == en.mob.boss.giant.GHAction.GH_ShootGrid);
-        var str3: String = (this.right ? "rightHandClosed" : "leftHandClosed");
-        this.spr.get_anim().registerStateAnim(str3, 2, null, function(): Bool {
+        var group: String = (this.right ? "rightHandOpened" : "leftHandOpened");
+        this.spr.get_anim().registerStateAnim(group, 0, null, null);
+        var group2: String = (this.right ? "rightHandSpell" : "leftHandSpell");
+        this.spr.get_anim().registerStateAnim(group2, 1, null, () -> this.curAction == en.mob.boss.giant.GHAction.GH_ShootGrid);
+        var group3: String = (this.right ? "rightHandClosed" : "leftHandClosed");
+        this.spr.get_anim().registerStateAnim(group3, 2, null, function(): Bool {
         if (this.curAction != en.mob.boss.giant.GHAction.GH_Stomp && this.curAction != en.mob.boss.giant.GHAction.GH_Grounded && this.curAction != en.mob.boss.giant.GHAction.GH_DoubleStomp && this.curAction != en.mob.boss.giant.GHAction.GH_StompHell && !this.cd.has("swiping") && !this.isChargingSkill("swipe") && !this.isChargingSkill("chargeSuper") && !this.cd.has("superCharged") && this.moveTargetSkill != "bulletHell" && this.moveTargetSkill != "stompHell" && !this.isChargingSkill("bulletHell")) {
             return this.forceClosed;
         }
@@ -282,10 +282,10 @@ class HandBase extends en.Mob {
             this.collisionMode = CollisionMode.Normal;
             return;
         }
-        var value: Float = (this.cx + this.xr) * 24.0;
-        var value2: Float = (this.cy + this.yr) * 24.0;
+        var xPx: Float = (this.cx + this.xr) * 24.0;
+        var yPx: Float = (this.cy + this.yr) * 24.0;
         var moveTargetX2: Float = this.moveTargetX;
-        if (Math.sqrt((value - moveTargetX2) * (value - moveTargetX2) + (value2 - this.moveTargetY) * (value2 - this.moveTargetY)) < this.moveTargetTolerance) {
+        if (Math.sqrt((xPx - moveTargetX2) * (xPx - moveTargetX2) + (yPx - this.moveTargetY) * (yPx - this.moveTargetY)) < this.moveTargetTolerance) {
             this.moveTargetReached = true;
             this.collisionMode = CollisionMode.Normal;
             if (this.moveTargetSkill != null) {
@@ -406,20 +406,20 @@ class HandBase extends en.Mob {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
-            var value: Float;
-            value = (e.cx + e.xr) * 24.0;
-            var value2: Float;
-            value2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var eX: Float;
+            eX = (e.cx + e.xr) * 24.0;
+            var eCenterY: Float;
+            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             var flag: Bool;
-            if ((value - x) * (value - x) + (value2 - y) * (value2 - y) <= 2304.0) {
+            if ((eX - x) * (eX - x) + (eCenterY - y) * (eCenterY - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e.cd;
                 var n: Int = 2084569088 | (this.__uid & 2097151);
-                var value3: Float = 0.5 * e.cd.baseFps;
+                var frames: Float = 0.5 * e.cd.baseFps;
                 var flag2: Bool;
                 if (e1Cd.fastCheck.exists(n)) {
                     flag2 = true;
                 } else {
-                    e1Cd._setF(n, value3, false);
+                    e1Cd._setF(n, frames, false);
                     flag2 = false;
                 }
                 flag = !flag2;
@@ -463,11 +463,11 @@ class HandBase extends en.Mob {
                 atk2.playChargeSfx(null, null);
             }
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("prepareDoubleStomp"));
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("prepareDoubleStomp"));
+            if (toolCdInst != null) {
+                cd2.cdList.remove(toolCdInst);
+                toolCdInst.frames = 0.0;
+                cd2.fastCheck.remove(toolCdInst.k);
             }
             return;
         };
@@ -760,21 +760,21 @@ class HandBase extends en.Mob {
             var e: Entity = e.next();
             var flag: Bool;
             if (e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
-                var value: Float;
+                var dist: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
-                    value2 = (this.cx + this.xr) * 24.0;
-                    var value3: Float;
-                    value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var value4: Float;
-                    value4 = (e.cx + e.xr) * 24.0;
-                    var value5: Float;
-                    value5 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
+                    var xPx: Float;
+                    xPx = (this.cx + this.xr) * 24.0;
+                    var centerY: Float;
+                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var eX: Float;
+                    eX = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float;
+                    eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                 }
-                flag = value <= this.radius + e.radius;
+                flag = dist <= this.radius + e.radius;
             } else {
                 flag = false;
             }
@@ -829,21 +829,21 @@ class HandBase extends en.Mob {
             var e: Entity = e.next();
             var flag: Bool;
             if (e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
-                var value: Float;
+                var dist: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
-                    value2 = (this.cx + this.xr) * 24.0;
-                    var value3: Float;
-                    value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var value4: Float;
-                    value4 = (e.cx + e.xr) * 24.0;
-                    var value5: Float;
-                    value5 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
+                    var xPx: Float;
+                    xPx = (this.cx + this.xr) * 24.0;
+                    var centerY: Float;
+                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var eX: Float;
+                    eX = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float;
+                    eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                 }
-                flag = value <= this.radius + e.radius;
+                flag = dist <= this.radius + e.radius;
             } else {
                 flag = false;
             }
@@ -892,8 +892,8 @@ class HandBase extends en.Mob {
         spr3.x = x;
         var spr4: HSprite = this.spr;
         var y2: Float = spr4.y;
-        var value: Float = Math.sin(pr.Game.ME.ftime * 0.04 + this.__uid);
-        spr4.y = y2 + value * 4.0;
+        var sinVal: Float = Math.sin(pr.Game.ME.ftime * 0.04 + this.__uid);
+        spr4.y = y2 + sinVal * 4.0;
         if (!super.aiLocked()) {
             this.idleTime += super.get_tmod() / 60.0;
         }
@@ -1122,10 +1122,10 @@ class HandBase extends en.Mob {
             }
             var a: Float = Math.atan2((this.giant.combatZoneCYMax - 1 - 5) * 24 - (this.cy + this.yr) * 24.0, trackX - (this.cx + this.xr) * 24.0);
             var s: Float = 0.04 * cast(super.getOldSkillInfos("stomp").props.move, Float) * super.getMoveSpeedMul();
-            var value: Float = (this.cx + this.xr) * 24.0;
-            var value2: Float = (this.cy + this.yr) * 24.0;
+            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var yPx: Float = (this.cy + this.yr) * 24.0;
             var value3: Float = (this.giant.combatZoneCYMax - 1 - 5) * 24;
-            if ((value - trackX) * (value - trackX) + (value2 - value3) * (value2 - value3) >= 576.0) {
+            if ((xPx - trackX) * (xPx - trackX) + (yPx - value3) * (yPx - value3) >= 576.0) {
                 this.dx += s * Math.cos(a);
                 this.dy += s * Math.sin(a);
             } else {

@@ -33,11 +33,11 @@ class EliteSideKick extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.zombie0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.zombie0_n));
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -45,7 +45,7 @@ class EliteSideKick extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
@@ -56,7 +56,7 @@ class EliteSideKick extends en.Mob {
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -64,7 +64,7 @@ class EliteSideKick extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });

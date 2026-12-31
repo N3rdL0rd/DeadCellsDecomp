@@ -90,20 +90,20 @@ class TimeDistorsion extends Power {
             this.tick();
         }
         var cd2: tool.Cooldown = this.cd;
-        var value: Float = 0.06 * this.cd.baseFps;
+        var frames: Float = 0.06 * this.cd.baseFps;
         var flag: Bool;
         if (cd2.has("fx")) {
             flag = true;
         } else {
-            cd2.setF("fx", value, false);
+            cd2.setF("fx", frames, false);
             flag = false;
         }
         if (!flag) {
             this.owner._level.fx.timeDistorsion(this.owner, 5272137, 4414582);
         }
         if (!this.endSfxLaunched) {
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
-            var frames: Float = (get3 == null ? 0.0 : get3.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             var remaining: Float = frames / this.cd.baseFps;
             var duration: Float = hxd.Res.sfx.active.active_timedist_end.getData().get_duration();
             if (duration >= remaining) {

@@ -158,23 +158,23 @@ class IceArmor extends Power {
                     Bresenham.iterateDisc(ice.cx, ice.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (sourceGrenade.sightCheckCase(inf, var2, (null : Null<Int>))) {
             var level2: pr.Level = sourceGrenade._level;
-            var value2: Float = 0.7 + Math.random() * 0.5;
+            var rand: Float = 0.7 + Math.random() * 0.5;
             var value3: Float = (sourceGrenade.brutalityTier + sourceGrenade.survivalTier + sourceGrenade.tacticTier) / 3.0;
-            level2.addAreaAffectS(inf, var2, value2 * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value3)) * sourceGrenade.dmgMul, null);
+            level2.addAreaAffectS(inf, var2, rand * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value3)) * sourceGrenade.dmgMul, null);
         }
         return;
     });
                 }
                 if (ice.hasReceivedAffix("MiracleOfLife") && Math.random() < cast((cast Data.affix.byId.get("MiracleOfLife") : Rows.AffixRow).props.prct, Float)) {
-                    var get4: Rows.MobRow;
-                    get4 = Data.mob.byId.get("S_HeroChicken");
-                    var get6: Rows.AffixRow;
-                    get6 = Data.affix.byId.get("MiracleOfLife");
+                    var mobData: Rows.MobRow;
+                    mobData = Data.mob.byId.get("S_HeroChicken");
+                    var affixData: Rows.AffixRow;
+                    affixData = Data.affix.byId.get("MiracleOfLife");
                     var propsPower: Dynamic;
-                    propsPower = get6.props.power;
+                    propsPower = affixData.props.power;
                     var propsPower2: Float;
-                    var value3: libs.Rand;
-                    value3 = null;
+                    var rand: libs.Rand;
+                    rand = null;
                     var flag: Bool;
                     flag = false;
                     if (propsPower == null) {
@@ -196,11 +196,11 @@ class IceArmor extends Power {
                                     } else {
                                         var propsPower4: Float = propsPower3[0];
                                         var value4: Float;
-                                        if (value3 == null) {
+                                        if (rand == null) {
                                             value4 = 0.9 + Math.random() * 0.20000000000000007;
                                         } else {
-                                            var seed: Float = (value3.seed * 16807.0) % 2147483647.0;
-                                            value3.seed = seed;
+                                            var seed: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                            rand.seed = seed;
                                             value4 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                         }
                                         var value5: Float = propsPower4 * value4;
@@ -210,14 +210,14 @@ class IceArmor extends Power {
                                     if (flag) {
                                         propsPower2 = (propsPower3[0] + propsPower3[1]) * 0.5;
                                     } else {
-                                        if (value3 == null) {
+                                        if (rand == null) {
                                             var propsPower5: Float = propsPower3[0];
                                             var propsPower6: Float = propsPower3[1];
                                             propsPower2 = propsPower5 + Math.random() * (propsPower6 - propsPower5);
                                         } else {
                                             var propsPower7: Float = propsPower3[0];
-                                            var seed2: Float = (value3.seed * 16807.0) % 2147483647.0;
-                                            value3.seed = seed2;
+                                            var seed2: Float = (rand.seed * 16807.0) % 2147483647.0;
+                                            rand.seed = seed2;
                                             propsPower2 = propsPower7 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (propsPower3[1] - propsPower7);
                                         }
                                     }
@@ -232,19 +232,19 @@ class IceArmor extends Power {
                     n = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
                     var hero: en.Hero;
                     hero = pr.Game.ME.hero;
-                    var n2: Int;
-                    n2 = 0;
+                    var i: Int;
+                    i = 0;
                     var n3: Int = n;
-                    while (n2 < n3) {
-                        n2++;
+                    while (i < n3) {
+                        i++;
                         var create: en.mob.S_HeroChicken;
-                        create = (cast en.Mob.create(get4.id, ice._level, ice.cx, ice.cy, Std.int((ice.brutalityTier + ice.survivalTier + ice.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
+                        create = (cast en.Mob.create(mobData.id, ice._level, ice.cx, ice.cy, Std.int((ice.brutalityTier + ice.survivalTier + ice.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                         hero.addSideKick(create);
                         create.set_team(hero._team);
                         create.parent = hero;
                         create.dx = 0.2 * hero.dir;
                         create.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);
-                        create.setDurationS(cast(get6.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
+                        create.setDurationS(cast(affixData.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
                     }
                 }
                 if (ice.explodeSound != null) {

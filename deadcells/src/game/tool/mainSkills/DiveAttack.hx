@@ -94,8 +94,8 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                         if (!this.hero.cd.has("diveAttackOrJumpDownHeld")) {
                             this.hero.cd.setF("diveAttackOrJumpDownHeld", (0.1 + 0.1) * this.hero.cd.baseFps, false);
                         } else {
-                            var get3: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("diveAttackOrJumpDownHeld"));
-                            var frames: Float = (get3 == null ? 0.0 : get3.frames);
+                            var toolCdInst: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("diveAttackOrJumpDownHeld"));
+                            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                             if (frames / this.hero.cd.baseFps <= 0.1) {
                                 this.hero.cd.setF("diveAttackOrJumpDownHeldLock", 0.2 * this.hero.cd.baseFps, false);
                                 return true;
@@ -153,12 +153,12 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                         }
                         var cx2: Int;
                         cx2 = hero2.cx;
-                        var n: Int;
-                        n = hero2.cy + 1;
+                        var belowHeroCy: Int;
+                        belowHeroCy = hero2.cy + 1;
                         var levelMap3: LevelMap;
                         var cx: Int;
                         var cy: Int;
-                        if ((cx2 >= 0 && cx2 < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[cx2 + n * levelMap2.wid] & 1 != 0 : true) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                        if ((cx2 >= 0 && cx2 < levelMap2.wid && belowHeroCy >= 0 && belowHeroCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowHeroCy * levelMap2.wid] & 1 != 0 : true) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
                             flag2 = true;
                         } else {
                             if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
@@ -220,31 +220,31 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
             e.holdWhile(this.isDiving, false, 0.2, null);
         }
         for (i in 0...this.heightIgnored + 1) {
-            var map2: LevelMap;
-            map2 = this.hero._level.map;
+            var levelMap: LevelMap;
+            levelMap = this.hero._level.map;
             var heroCx: Int;
             heroCx = this.hero.cx;
             var n: Int;
             n = this.hero.cy + i;
-            if (heroCx >= 0 && heroCx < map2.wid && n >= 0 && n < map2.hei) {
-                if (map2.collisions[heroCx + n * map2.wid] & 16 != 0) {
+            if (heroCx >= 0 && heroCx < levelMap.wid && n >= 0 && n < levelMap.hei) {
+                if (levelMap.collisions[heroCx + n * levelMap.wid] & 16 != 0) {
                     this.hero.ignoreGround = { cx: this.hero.cx, untilY: this.hero.cy + i };
                     break;
                 }
             }
         }
         for (i in 0...this.heightIgnored + 1) {
-            var map3: LevelMap;
-            map3 = this.hero._level.map;
+            var levelMap: LevelMap;
+            levelMap = this.hero._level.map;
             var heroCx2: Int;
             heroCx2 = this.hero.cx;
             var n2: Int;
             n2 = this.hero.cy + i;
             var flag: Bool;
-            if (heroCx2 >= 0 && heroCx2 < map3.wid && n2 >= 0 && n2 < map3.hei) {
-                if (map3.collisions[heroCx2 + n2 * map3.wid] & 8 != 0) {
-                    if (map3.hasColl(heroCx2, n2 + 1)) {
-                        flag = ({ var probeY: Int = n2 - 1; heroCx2 >= 0 && heroCx2 < map3.wid && probeY >= 0 && probeY < map3.hei && map3.collisions[heroCx2 + probeY * map3.wid] & 512 != 0; });
+            if (heroCx2 >= 0 && heroCx2 < levelMap.wid && n2 >= 0 && n2 < levelMap.hei) {
+                if (levelMap.collisions[heroCx2 + n2 * levelMap.wid] & 8 != 0) {
+                    if (levelMap.hasColl(heroCx2, n2 + 1)) {
+                        flag = ({ var probeY: Int = n2 - 1; heroCx2 >= 0 && heroCx2 < levelMap.wid && probeY >= 0 && probeY < levelMap.hei && levelMap.collisions[heroCx2 + probeY * levelMap.wid] & 512 != 0; });
                     } else {
                         flag = true;
                     }
@@ -320,13 +320,13 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
             var flag:Bool;
             if (this.hero.sightCheckCase(this.hero.cx + ox, this.hero.cy, (null:Null<Int>))) {
                 var hero11: en.Hero = this.hero;
-                var map: LevelMap = hero11._level.map;
+                var levelMap: LevelMap = hero11._level.map;
                 var hero12: en.Hero = this.hero;
                 var n: Int = hero12.cx + ox;
                 var hero13: en.Hero = this.hero;
-                var n2: Int = hero13.cy + 1;
-                if (n >= 0 && n < map.wid && n2 >= 0 && n2 < map.hei) {
-                    flag = map.collisions[n + n2 * map.wid] & 1 != 0;
+                var belowHeroCy: Int = hero13.cy + 1;
+                if (n >= 0 && n < levelMap.wid && belowHeroCy >= 0 && belowHeroCy < levelMap.hei) {
+                    flag = levelMap.collisions[n + belowHeroCy * levelMap.wid] & 1 != 0;
                 } else {
                     flag = true;
                 }
@@ -425,52 +425,52 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                     var tr0_rtFlag0:Bool = false;
                     var tr0_rtLimit0:Null<Int> = null;
                     var tr0_rtOwner0:Entity = hero21;
-                    var tr0_var13: Bool;
+                    var hasColl: Bool;
                     if (Std.is(element, en.inter.Door) || Std.is(element, en.active.EtheralDoorSocle)) {
-                        var tr0_var9: level.LevelMap;
+                        var levelMap: level.LevelMap;
                         if (hero21._level == null) {
-                            tr0_var9 = null;
+                            levelMap = null;
                         } else {
-                            tr0_var9 = hero21._level.map;
+                            levelMap = hero21._level.map;
                         }
                         var tr0_eCx: Int = element.cx;
                         var tr0_eCy: Int = element.cy;
-                        tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                        hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
                     } else {
-                        tr0_var13 = false;
+                        hasColl = false;
                     }
-                    if (tr0_var13) {
+                    if (hasColl) {
                         tr0_var361_2 = hero21.sightCheckCase(element.cx - 1, element.cy, (null : Null<Int>)) || hero21.sightCheckCase(element.cx + 1, element.cy, (null : Null<Int>));
                     } else {
-                        var tr0_var95: Int = Std.int((hero21.cx + hero21.xr) * 24.0 / 24.0);
-                        var tr0_var106: Int = Std.int(((hero21.cy + hero21.yr) * 24.0 - hero21.hei * 0.5) / 24.0);
-                        var tr0_var115: Int = Std.int((element.cx + element.xr) * 24.0 / 24.0);
-                        var tr0_var126: Int = Std.int(((element.cy + element.yr) * 24.0 - element.hei * 0.5) / 24.0);
+                        var heroCx: Int = Std.int((hero21.cx + hero21.xr) * 24.0 / 24.0);
+                        var heroCenterCy: Int = Std.int(((hero21.cy + hero21.yr) * 24.0 - hero21.hei * 0.5) / 24.0);
+                        var elementCx: Int = Std.int((element.cx + element.xr) * 24.0 / 24.0);
+                        var elementCenterCy: Int = Std.int(((element.cy + element.yr) * 24.0 - element.hei * 0.5) / 24.0);
                         if (tr0_rtLimit0 != null) {
-                            var tr0_var127: Int = tr0_var95;
-                            var tr0_var29: Int = tr0_var106;
-                            var tr0_var30: Int = tr0_var115;
-                            var tr0_var31: Int = tr0_var126;
-                            var tr0_var129: level.LevelMap;
+                            var tr0_var127: Int = heroCx;
+                            var tr0_var29: Int = heroCenterCy;
+                            var tr0_var30: Int = elementCx;
+                            var tr0_var31: Int = elementCenterCy;
+                            var levelMap: level.LevelMap;
                             if ((hero21 : Entity)._level == null) {
-                                tr0_var129 = null;
+                                levelMap = null;
                             } else {
-                                tr0_var129 = (hero21 : Entity)._level.map;
+                                levelMap = (hero21 : Entity)._level.map;
                             }
                             var tr0_var37: Bool;
-                            if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                            if (!(heroCx >= 0 && heroCx < levelMap.wid && heroCenterCy >= 0 && heroCenterCy < levelMap.hei) || levelMap.hasColl(heroCx, heroCenterCy) && levelMap.collisions[heroCx + heroCenterCy * levelMap.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    var tr0_var16: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if ((hero21 : Entity)._level == null) {
-                                        tr0_var16 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var16 = (hero21 : Entity)._level.map;
+                                        levelMap = (hero21 : Entity)._level.map;
                                     }
-                                    if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                        if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                            if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                                var tr0_rtIndex = tr0_var106 - 1;
-                                                tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                                    if (heroCx >= 0 && heroCx < levelMap.wid && heroCenterCy >= 0 && heroCenterCy < levelMap.hei) {
+                                        if (levelMap.collisions[heroCx + heroCenterCy * levelMap.wid] & 8 != 0) {
+                                            if (levelMap.hasColl(heroCx, heroCenterCy + 1)) {
+                                                var tr0_rtIndex = heroCenterCy - 1;
+                                                tr0_var37 = heroCx >= 0 && heroCx < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[heroCx + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                             } else {
                                                 tr0_var37 = true;
                                             }
@@ -488,45 +488,45 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                             }
                             var tr0_var40: Bool;
                             if (!tr0_var37) {
-                                var tr0_var215: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if ((hero21 : Entity)._level == null) {
-                                    tr0_var215 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr0_var215 = (hero21 : Entity)._level.map;
+                                    levelMap = (hero21 : Entity)._level.map;
                                 }
                                 var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                                var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                                if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                                var cellIdx: Int = heroCx + heroCenterCy * levelMap.wid;
+                                if (cellIdx >= levelMap.fastSpots.length) {
                                     tr0_var40 = false;
                                 } else {
-                                    var tr0_var41: level.LevelTypes.SpotFlags = tr0_var215.fastSpots[tr0_var220];
-                                    if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                    var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                    if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                                 }
                             } else {
                                 tr0_var40 = true;
                             }
                             var tr0_var341: Bool;
                             if (tr0_var40) {
-                                var tr0_var231: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if ((hero21 : Entity)._level == null) {
-                                    tr0_var231 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr0_var231 = (hero21 : Entity)._level.map;
+                                    levelMap = (hero21 : Entity)._level.map;
                                 }
                                 var tr0_var44: Bool;
-                                if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                                if (!(elementCx >= 0 && elementCx < levelMap.wid && elementCenterCy >= 0 && elementCenterCy < levelMap.hei) || levelMap.hasColl(elementCx, elementCenterCy) && levelMap.collisions[elementCx + elementCenterCy * levelMap.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        var tr0_var35: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if ((hero21 : Entity)._level == null) {
-                                            tr0_var35 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var35 = (hero21 : Entity)._level.map;
+                                            levelMap = (hero21 : Entity)._level.map;
                                         }
-                                        if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                            if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                                if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                                    var tr0_rtIndex = tr0_var126 - 1;
-                                                    tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                        if (elementCx >= 0 && elementCx < levelMap.wid && elementCenterCy >= 0 && elementCenterCy < levelMap.hei) {
+                                            if (levelMap.collisions[elementCx + elementCenterCy * levelMap.wid] & 8 != 0) {
+                                                if (levelMap.hasColl(elementCx, elementCenterCy + 1)) {
+                                                    var tr0_rtIndex = elementCenterCy - 1;
+                                                    tr0_var44 = elementCx >= 0 && elementCx < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[elementCx + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                 } else {
                                                     tr0_var44 = true;
                                                 }
@@ -544,19 +544,19 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                 }
                                 var tr0_var45: Bool;
                                 if (!tr0_var44) {
-                                    var tr0_var322: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if ((hero21 : Entity)._level == null) {
-                                        tr0_var322 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var322 = (hero21 : Entity)._level.map;
+                                        levelMap = (hero21 : Entity)._level.map;
                                     }
                                     var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                                    var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                                    if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                                    var cellIdx: Int = elementCx + elementCenterCy * levelMap.wid;
+                                    if (cellIdx >= levelMap.fastSpots.length) {
                                         tr0_var45 = false;
                                     } else {
-                                        var tr0_var332: level.LevelTypes.SpotFlags = tr0_var322.fastSpots[tr0_var327];
-                                        if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                        var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                        if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                                     }
                                 } else {
                                     tr0_var45 = true;
@@ -568,16 +568,16 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                             if (tr0_var341) {
                                 tr0_var361_2 = false;
                             } else {
-                                var tr0_var344: Int = tr0_var126 - tr0_var106;
-                                var tr0_var345: Int = tr0_var115 - tr0_var95;
-                                var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                                var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                                var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                                var diff: Int = elementCenterCy - heroCenterCy;
+                                var diff2: Int = elementCx - heroCx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var tr0_var350: Bool = absDiff > absDiff2;
                                 if (tr0_var350) {
-                                    tr0_var127 = tr0_var106;
-                                    tr0_var29 = tr0_var95;
-                                    tr0_var30 = tr0_var126;
-                                    tr0_var31 = tr0_var115;
+                                    tr0_var127 = heroCenterCy;
+                                    tr0_var29 = heroCx;
+                                    tr0_var30 = elementCenterCy;
+                                    tr0_var31 = elementCx;
                                 }
                                 if (tr0_var30 < tr0_var127) {
                                     var tr0_var351: Int = tr0_var127;
@@ -587,37 +587,37 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                     tr0_var29 = tr0_var31;
                                     tr0_var31 = tr0_var352;
                                 }
-                                var tr0_var353: Int = tr0_var30 - tr0_var127;
+                                var diff3: Int = tr0_var30 - tr0_var127;
                                 var tr0_var354: Int;
-                                var tr0_var354: Int = tr0_var31 - tr0_var29;
-                                var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                                var tr0_var356: Int = Math.floor(tr0_var356T);
-                                var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                                var diff4: Int = tr0_var31 - tr0_var29;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                var absDiff4: Int = Math.floor(absDiff3);
+                                var tr0_var360: Int = Math.floor(diff3 / 2.0);
                                 var tr0_var49: Int = tr0_var29;
                                 var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                                 var tr0_var361: Bool = true;
                                 if (tr0_var350) {
-                                    for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
-                                        var tr0_var364: level.LevelMap;
+                                    for (i in tr0_var127...(tr0_var30 + 1)) {
+                                        var levelMap: level.LevelMap;
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var364 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var364 = tr0_rtOwner0._level.map;
+                                            levelMap = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var58: Bool;
-                                        if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                        if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                var tr0_var397: level.LevelMap;
+                                                var levelMap: level.LevelMap;
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var397 = null;
+                                                    levelMap = null;
                                                 } else {
-                                                    tr0_var397 = tr0_rtOwner0._level.map;
+                                                    levelMap = tr0_rtOwner0._level.map;
                                                 }
-                                                if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                                    if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                        if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                            var tr0_rtIndex = tr0_var362 - 1;
-                                                            tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                                if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
+                                                    if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
+                                                        if (levelMap.hasColl(tr0_var49, i + 1)) {
+                                                            var tr0_rtIndex = i - 1;
+                                                            tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[tr0_var49 + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                         } else {
                                                             tr0_var58 = true;
                                                         }
@@ -635,19 +635,19 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                         }
                                         var tr0_var60: Bool;
                                         if (!tr0_var58) {
-                                            var tr0_var451: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var451 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr0_var451 = tr0_rtOwner0._level.map;
+                                                levelMap = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                            var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                            if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                            var cellIdx: Int = tr0_var49 + i * levelMap.wid;
+                                            if (cellIdx >= levelMap.fastSpots.length) {
                                                 tr0_var60 = false;
                                             } else {
-                                                var tr0_var461: level.LevelTypes.SpotFlags = tr0_var451.fastSpots[tr0_var456];
-                                                if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                                if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                             }
                                         } else {
                                             tr0_var60 = true;
@@ -656,35 +656,35 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                             tr0_var361 = false;
                                             break;
                                         }
-                                        var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                        tr0_var360 = tr0_var471;
-                                        if (tr0_var471 < 0) {
+                                        var diff: Int = tr0_var360 - absDiff4;
+                                        tr0_var360 = diff;
+                                        if (diff < 0) {
                                             tr0_var49 += tr0_var50;
-                                            tr0_var360 += tr0_var353;
+                                            tr0_var360 += diff3;
                                         }
                                     }
                                 } else {
-                                    for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
-                                        var tr0_var480: level.LevelMap;
+                                    for (i in tr0_var127...(tr0_var30 + 1)) {
+                                        var levelMap: level.LevelMap;
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var480 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var480 = tr0_rtOwner0._level.map;
+                                            levelMap = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var571: Bool;
-                                        if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                        if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                var tr0_var516: level.LevelMap;
+                                                var levelMap: level.LevelMap;
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var516 = null;
+                                                    levelMap = null;
                                                 } else {
-                                                    tr0_var516 = tr0_rtOwner0._level.map;
+                                                    levelMap = tr0_rtOwner0._level.map;
                                                 }
-                                                if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                                    if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                        if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                                if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
+                                                    if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
+                                                        if (levelMap.hasColl(i, tr0_var49 + 1)) {
                                                             var tr0_rtIndex = tr0_var49 - 1;
-                                                            tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                            tr0_var571 = i >= 0 && i < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[i + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                         } else {
                                                             tr0_var571 = true;
                                                         }
@@ -702,19 +702,19 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                         }
                                         var tr0_var581: Bool;
                                         if (!tr0_var571) {
-                                            var tr0_var573: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var573 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr0_var573 = tr0_rtOwner0._level.map;
+                                                levelMap = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                            var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                            if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                            var cellIdx: Int = i + tr0_var49 * levelMap.wid;
+                                            if (cellIdx >= levelMap.fastSpots.length) {
                                                 tr0_var581 = false;
                                             } else {
-                                                var tr0_var584: level.LevelTypes.SpotFlags = tr0_var573.fastSpots[tr0_var578];
-                                                if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                                if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                             }
                                         } else {
                                             tr0_var581 = true;
@@ -723,35 +723,35 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                             tr0_var361 = false;
                                             break;
                                         }
-                                        var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                        tr0_var360 = tr0_var594;
-                                        if (tr0_var594 < 0) {
+                                        var diff: Int = tr0_var360 - absDiff4;
+                                        tr0_var360 = diff;
+                                        if (diff < 0) {
                                             tr0_var49 += tr0_var50;
-                                            tr0_var360 += tr0_var353;
+                                            tr0_var360 += diff3;
                                         }
                                     }
                                 }
                                 tr0_var361_2 = tr0_var361;
                             }
                         } else {
-                            var tr0_var598: Int = tr0_var95;
-                            var tr0_var599: Int = tr0_var106;
-                            var tr0_var600: Int = tr0_var115;
-                            var tr0_var601: Int = tr0_var126;
+                            var tr0_var598: Int = heroCx;
+                            var tr0_var599: Int = heroCenterCy;
+                            var tr0_var600: Int = elementCx;
+                            var tr0_var601: Int = elementCenterCy;
                             var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? hero21.isPositionEmptyWithoutOneWay : hero21.isPositionEmpty);
-                            if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                            if (!(tr0_var61(heroCx, heroCenterCy) && tr0_var61(elementCx, elementCenterCy))) {
                                 tr0_var361_2 = false;
                             } else {
-                                var tr0_var605: Int = tr0_var126 - tr0_var106;
-                                var tr0_var606: Int = tr0_var115 - tr0_var95;
-                                var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                                var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                                var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                                var diff: Int = elementCenterCy - heroCenterCy;
+                                var diff2: Int = elementCx - heroCx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var tr0_var611: Bool = absDiff > absDiff2;
                                 if (tr0_var611) {
-                                    tr0_var598 = tr0_var106;
-                                    tr0_var599 = tr0_var95;
-                                    tr0_var600 = tr0_var126;
-                                    tr0_var601 = tr0_var115;
+                                    tr0_var598 = heroCenterCy;
+                                    tr0_var599 = heroCx;
+                                    tr0_var600 = elementCenterCy;
+                                    tr0_var601 = elementCx;
                                 }
                                 if (tr0_var600 < tr0_var598) {
                                     var tr0_var612: Int = tr0_var598;
@@ -761,39 +761,39 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                     tr0_var599 = tr0_var601;
                                     tr0_var601 = tr0_var613;
                                 }
-                                var tr0_var614: Int = tr0_var600 - tr0_var598;
+                                var diff3: Int = tr0_var600 - tr0_var598;
                                 var tr0_var615: Int;
-                                var tr0_var615: Int = tr0_var601 - tr0_var599;
-                                var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                                var tr0_var619: Int = Math.floor(tr0_var619T);
-                                var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                                var diff4: Int = tr0_var601 - tr0_var599;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                var absDiff4: Int = Math.floor(absDiff3);
+                                var tr0_var623: Int = Math.floor(diff3 / 2.0);
                                 var tr0_var624: Int = tr0_var599;
                                 var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                                 var tr0_var626: Bool = true;
                                 if (tr0_var611) {
-                                    for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                        if (!tr0_var61(tr0_var624, tr0_var630)) {
+                                    for (i in tr0_var598...(tr0_var600 + 1)) {
+                                        if (!tr0_var61(tr0_var624, i)) {
                                             tr0_var626 = false;
                                             break;
                                         }
-                                        var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                        tr0_var623 = tr0_var633;
-                                        if (tr0_var633 < 0) {
+                                        var diff: Int = tr0_var623 - absDiff4;
+                                        tr0_var623 = diff;
+                                        if (diff < 0) {
                                             tr0_var624 += tr0_var625;
-                                            tr0_var623 += tr0_var614;
+                                            tr0_var623 += diff3;
                                         }
                                     }
                                 } else {
-                                    for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                        if (!tr0_var61(tr0_var640, tr0_var624)) {
+                                    for (i in tr0_var598...(tr0_var600 + 1)) {
+                                        if (!tr0_var61(i, tr0_var624)) {
                                             tr0_var626 = false;
                                             break;
                                         }
-                                        var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                        tr0_var623 = tr0_var643;
-                                        if (tr0_var643 < 0) {
+                                        var diff: Int = tr0_var623 - absDiff4;
+                                        tr0_var623 = diff;
+                                        if (diff < 0) {
                                             tr0_var624 += tr0_var625;
-                                            tr0_var623 += tr0_var614;
+                                            tr0_var623 += diff3;
                                         }
                                     }
                                 }
@@ -843,22 +843,22 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
             var flag:Bool;
             if (e.canBeHitBy(this.hero)) {
                 var hero26: en.Hero = this.hero;
-                var value5: Float;
+                var dist: Float;
                 if (e == null) {
-                    value5 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value6: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value6 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var half = 0.020833333333333332;
                         var dx = hero26.cx + hero26.xr - (e.cx + e.xr);
                         var dy = hero26.cy + hero26.yr - half * hero26.hei - (e.cy + e.yr - half * e.hei);
-                        value6 = dx * dx + dy * dy;
+                        distSq = dx * dx + dy * dy;
                     }
-                    value5 = Math.sqrt(value6);
+                    dist = Math.sqrt(distSq);
                 }
-                flag = value5 <= r + 1;
+                flag = dist <= r + 1;
             } else {
                 flag = false;
             }
@@ -868,52 +868,52 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                 var tr1_rtFlag0:Bool = false;
                 var tr1_rtLimit0:Null<Int> = null;
                 var tr1_rtOwner0:Entity = hero27;
-                var tr1_var13: Bool;
+                var hasColl: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                    var tr1_var9: level.LevelMap;
+                    var levelMap: level.LevelMap;
                     if (hero27._level == null) {
-                        tr1_var9 = null;
+                        levelMap = null;
                     } else {
-                        tr1_var9 = hero27._level.map;
+                        levelMap = hero27._level.map;
                     }
                     var tr1_eCx: Int = e.cx;
                     var tr1_eCy: Int = e.cy;
-                    tr1_var13 = tr1_var9.hasColl(tr1_eCx, tr1_eCy);
+                    hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
                 } else {
-                    tr1_var13 = false;
+                    hasColl = false;
                 }
-                if (tr1_var13) {
+                if (hasColl) {
                     tr1_var361_2 = hero27.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || hero27.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
-                    var tr1_var95: Int = Std.int((hero27.cx + hero27.xr) * 24.0 / 24.0);
-                    var tr1_var106: Int = Std.int(((hero27.cy + hero27.yr) * 24.0 - hero27.hei * 0.5) / 24.0);
-                    var tr1_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                    var tr1_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                    var heroCx: Int = Std.int((hero27.cx + hero27.xr) * 24.0 / 24.0);
+                    var heroCenterCy: Int = Std.int(((hero27.cy + hero27.yr) * 24.0 - hero27.hei * 0.5) / 24.0);
+                    var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                     if (tr1_rtLimit0 != null) {
-                        var tr1_var127: Int = tr1_var95;
-                        var tr1_var29: Int = tr1_var106;
-                        var tr1_var30: Int = tr1_var115;
-                        var tr1_var31: Int = tr1_var126;
-                        var tr1_var129: level.LevelMap;
+                        var tr1_var127: Int = heroCx;
+                        var tr1_var29: Int = heroCenterCy;
+                        var tr1_var30: Int = eCx;
+                        var tr1_var31: Int = eCenterCy;
+                        var levelMap: level.LevelMap;
                         if ((hero27 : Entity)._level == null) {
-                            tr1_var129 = null;
+                            levelMap = null;
                         } else {
-                            tr1_var129 = (hero27 : Entity)._level.map;
+                            levelMap = (hero27 : Entity)._level.map;
                         }
                         var tr1_var37: Bool;
-                        if (!(tr1_var95 >= 0 && tr1_var95 < tr1_var129.wid && tr1_var106 >= 0 && tr1_var106 < tr1_var129.hei) || tr1_var129.hasColl(tr1_var95, tr1_var106) && tr1_var129.collisions[tr1_var95 + tr1_var106 * tr1_var129.wid] & 4 == 0) {
+                        if (!(heroCx >= 0 && heroCx < levelMap.wid && heroCenterCy >= 0 && heroCenterCy < levelMap.hei) || levelMap.hasColl(heroCx, heroCenterCy) && levelMap.collisions[heroCx + heroCenterCy * levelMap.wid] & 4 == 0) {
                             if (tr1_rtFlag0) {
-                                var tr1_var16: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if ((hero27 : Entity)._level == null) {
-                                    tr1_var16 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr1_var16 = (hero27 : Entity)._level.map;
+                                    levelMap = (hero27 : Entity)._level.map;
                                 }
-                                if (tr1_var95 >= 0 && tr1_var95 < tr1_var16.wid && tr1_var106 >= 0 && tr1_var106 < tr1_var16.hei) {
-                                    if (tr1_var16.collisions[tr1_var95 + tr1_var106 * tr1_var16.wid] & 8 != 0) {
-                                        if (tr1_var16.hasColl(tr1_var95, tr1_var106 + 1)) {
-                                            var tr1_rtIndex = tr1_var106 - 1;
-                                            tr1_var37 = tr1_var95 >= 0 && tr1_var95 < tr1_var16.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var16.hei && tr1_var16.collisions[tr1_var95 + (tr1_rtIndex) * tr1_var16.wid] & 512 != 0;
+                                if (heroCx >= 0 && heroCx < levelMap.wid && heroCenterCy >= 0 && heroCenterCy < levelMap.hei) {
+                                    if (levelMap.collisions[heroCx + heroCenterCy * levelMap.wid] & 8 != 0) {
+                                        if (levelMap.hasColl(heroCx, heroCenterCy + 1)) {
+                                            var tr1_rtIndex = heroCenterCy - 1;
+                                            tr1_var37 = heroCx >= 0 && heroCx < levelMap.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap.hei && levelMap.collisions[heroCx + (tr1_rtIndex) * levelMap.wid] & 512 != 0;
                                         } else {
                                             tr1_var37 = true;
                                         }
@@ -931,45 +931,45 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                         }
                         var tr1_var40: Bool;
                         if (!tr1_var37) {
-                            var tr1_var215: level.LevelMap;
+                            var levelMap: level.LevelMap;
                             if ((hero27 : Entity)._level == null) {
-                                tr1_var215 = null;
+                                levelMap = null;
                             } else {
-                                tr1_var215 = (hero27 : Entity)._level.map;
+                                levelMap = (hero27 : Entity)._level.map;
                             }
                             var tr1_var217: Int = cast(tr1_rtLimit0, Int);
-                            var tr1_var220: Int = tr1_var95 + tr1_var106 * tr1_var215.wid;
-                            if (tr1_var220 >= tr1_var215.fastSpots.length) {
+                            var cellIdx: Int = heroCx + heroCenterCy * levelMap.wid;
+                            if (cellIdx >= levelMap.fastSpots.length) {
                                 tr1_var40 = false;
                             } else {
-                                var tr1_var41: level.LevelTypes.SpotFlags = tr1_var215.fastSpots[tr1_var220];
-                                if (tr1_var41 != null && (tr1_var217 > 31 ? tr1_var41.high : tr1_var41.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                                var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
                             }
                         } else {
                             tr1_var40 = true;
                         }
                         var tr1_var341: Bool;
                         if (tr1_var40) {
-                            var tr1_var231: level.LevelMap;
+                            var levelMap: level.LevelMap;
                             if ((hero27 : Entity)._level == null) {
-                                tr1_var231 = null;
+                                levelMap = null;
                             } else {
-                                tr1_var231 = (hero27 : Entity)._level.map;
+                                levelMap = (hero27 : Entity)._level.map;
                             }
                             var tr1_var44: Bool;
-                            if (!(tr1_var115 >= 0 && tr1_var115 < tr1_var231.wid && tr1_var126 >= 0 && tr1_var126 < tr1_var231.hei) || tr1_var231.hasColl(tr1_var115, tr1_var126) && tr1_var231.collisions[tr1_var115 + tr1_var126 * tr1_var231.wid] & 4 == 0) {
+                            if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
                                 if (tr1_rtFlag0) {
-                                    var tr1_var35: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if ((hero27 : Entity)._level == null) {
-                                        tr1_var35 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr1_var35 = (hero27 : Entity)._level.map;
+                                        levelMap = (hero27 : Entity)._level.map;
                                     }
-                                    if (tr1_var115 >= 0 && tr1_var115 < tr1_var35.wid && tr1_var126 >= 0 && tr1_var126 < tr1_var35.hei) {
-                                        if (tr1_var35.collisions[tr1_var115 + tr1_var126 * tr1_var35.wid] & 8 != 0) {
-                                            if (tr1_var35.hasColl(tr1_var115, tr1_var126 + 1)) {
-                                                var tr1_rtIndex = tr1_var126 - 1;
-                                                tr1_var44 = tr1_var115 >= 0 && tr1_var115 < tr1_var35.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var35.hei && tr1_var35.collisions[tr1_var115 + (tr1_rtIndex) * tr1_var35.wid] & 512 != 0;
+                                    if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
+                                        if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
+                                            if (levelMap.hasColl(eCx, eCenterCy + 1)) {
+                                                var tr1_rtIndex = eCenterCy - 1;
+                                                tr1_var44 = eCx >= 0 && eCx < levelMap.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap.hei && levelMap.collisions[eCx + (tr1_rtIndex) * levelMap.wid] & 512 != 0;
                                             } else {
                                                 tr1_var44 = true;
                                             }
@@ -987,19 +987,19 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                             }
                             var tr1_var45: Bool;
                             if (!tr1_var44) {
-                                var tr1_var322: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if ((hero27 : Entity)._level == null) {
-                                    tr1_var322 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr1_var322 = (hero27 : Entity)._level.map;
+                                    levelMap = (hero27 : Entity)._level.map;
                                 }
                                 var tr1_var324: Int = cast(tr1_rtLimit0, Int);
-                                var tr1_var327: Int = tr1_var115 + tr1_var126 * tr1_var322.wid;
-                                if (tr1_var327 >= tr1_var322.fastSpots.length) {
+                                var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
+                                if (cellIdx >= levelMap.fastSpots.length) {
                                     tr1_var45 = false;
                                 } else {
-                                    var tr1_var332: level.LevelTypes.SpotFlags = tr1_var322.fastSpots[tr1_var327];
-                                    if (tr1_var332 != null && (tr1_var324 > 31 ? tr1_var332.high : tr1_var332.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                                    var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                    if (fastSpot != null && (tr1_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
                                 }
                             } else {
                                 tr1_var45 = true;
@@ -1011,16 +1011,16 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                         if (tr1_var341) {
                             tr1_var361_2 = false;
                         } else {
-                            var tr1_var344: Int = tr1_var126 - tr1_var106;
-                            var tr1_var345: Int = tr1_var115 - tr1_var95;
-                            var tr1_var347: Int = (tr1_var344 < 0 ? -tr1_var344 : tr1_var344);
-                            var tr1_var349: Int = (tr1_var345 < 0 ? -tr1_var345 : tr1_var345);
-                            var tr1_var350: Bool = tr1_var347 > tr1_var349;
+                            var diff: Int = eCenterCy - heroCenterCy;
+                            var diff2: Int = eCx - heroCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var tr1_var350: Bool = absDiff > absDiff2;
                             if (tr1_var350) {
-                                tr1_var127 = tr1_var106;
-                                tr1_var29 = tr1_var95;
-                                tr1_var30 = tr1_var126;
-                                tr1_var31 = tr1_var115;
+                                tr1_var127 = heroCenterCy;
+                                tr1_var29 = heroCx;
+                                tr1_var30 = eCenterCy;
+                                tr1_var31 = eCx;
                             }
                             if (tr1_var30 < tr1_var127) {
                                 var tr1_var351: Int = tr1_var127;
@@ -1030,37 +1030,37 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                 tr1_var29 = tr1_var31;
                                 tr1_var31 = tr1_var352;
                             }
-                            var tr1_var353: Int = tr1_var30 - tr1_var127;
+                            var diff3: Int = tr1_var30 - tr1_var127;
                             var tr1_var354: Int;
-                            var tr1_var354: Int = tr1_var31 - tr1_var29;
-                            var tr1_var356T: Int = (tr1_var354 < 0 ? -tr1_var354 : tr1_var354);
-                            var tr1_var356: Int = Math.floor(tr1_var356T);
-                            var tr1_var360: Int = Math.floor(tr1_var353 / 2.0);
+                            var diff4: Int = tr1_var31 - tr1_var29;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            var absDiff4: Int = Math.floor(absDiff3);
+                            var tr1_var360: Int = Math.floor(diff3 / 2.0);
                             var tr1_var49: Int = tr1_var29;
                             var tr1_var50: Int = (tr1_var29 < tr1_var31 ? 1 : -1);
                             var tr1_var361: Bool = true;
                             if (tr1_var350) {
-                                for (tr1_var362 in tr1_var127...(tr1_var30 + 1)) {
-                                    var tr1_var364: level.LevelMap;
+                                for (i in tr1_var127...(tr1_var30 + 1)) {
+                                    var levelMap: level.LevelMap;
                                     if (tr1_rtOwner0._level == null) {
-                                        tr1_var364 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr1_var364 = tr1_rtOwner0._level.map;
+                                        levelMap = tr1_rtOwner0._level.map;
                                     }
                                     var tr1_var58: Bool;
-                                    if (!(tr1_var49 >= 0 && tr1_var49 < tr1_var364.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var364.hei) || (tr1_var49 >= 0 && tr1_var49 < tr1_var364.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var364.hei ? tr1_var364.collisions[tr1_var49 + tr1_var362 * tr1_var364.wid] & 1 != 0 : true) && tr1_var364.collisions[tr1_var49 + tr1_var362 * tr1_var364.wid] & 4 == 0) {
+                                    if (!(tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr1_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr1_var49 + i * levelMap.wid] & 4 == 0) {
                                         if (tr1_rtFlag0) {
-                                            var tr1_var397: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr1_rtOwner0._level == null) {
-                                                tr1_var397 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr1_var397 = tr1_rtOwner0._level.map;
+                                                levelMap = tr1_rtOwner0._level.map;
                                             }
-                                            if (tr1_var49 >= 0 && tr1_var49 < tr1_var397.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var397.hei) {
-                                                if (tr1_var397.collisions[tr1_var49 + tr1_var362 * tr1_var397.wid] & 8 != 0) {
-                                                    if (tr1_var397.hasColl(tr1_var49, tr1_var362 + 1)) {
-                                                        var tr1_rtIndex = tr1_var362 - 1;
-                                                        tr1_var58 = tr1_var49 >= 0 && tr1_var49 < tr1_var397.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var397.hei && tr1_var397.collisions[tr1_var49 + (tr1_rtIndex) * tr1_var397.wid] & 512 != 0;
+                                            if (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
+                                                if (levelMap.collisions[tr1_var49 + i * levelMap.wid] & 8 != 0) {
+                                                    if (levelMap.hasColl(tr1_var49, i + 1)) {
+                                                        var tr1_rtIndex = i - 1;
+                                                        tr1_var58 = tr1_var49 >= 0 && tr1_var49 < levelMap.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap.hei && levelMap.collisions[tr1_var49 + (tr1_rtIndex) * levelMap.wid] & 512 != 0;
                                                     } else {
                                                         tr1_var58 = true;
                                                     }
@@ -1078,19 +1078,19 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                     }
                                     var tr1_var60: Bool;
                                     if (!tr1_var58) {
-                                        var tr1_var451: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if (tr1_rtOwner0._level == null) {
-                                            tr1_var451 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr1_var451 = tr1_rtOwner0._level.map;
+                                            levelMap = tr1_rtOwner0._level.map;
                                         }
                                         var tr1_var453: Int = cast(tr1_rtLimit0, Int);
-                                        var tr1_var456: Int = tr1_var49 + tr1_var362 * tr1_var451.wid;
-                                        if (tr1_var456 >= tr1_var451.fastSpots.length) {
+                                        var cellIdx: Int = tr1_var49 + i * levelMap.wid;
+                                        if (cellIdx >= levelMap.fastSpots.length) {
                                             tr1_var60 = false;
                                         } else {
-                                            var tr1_var461: level.LevelTypes.SpotFlags = tr1_var451.fastSpots[tr1_var456];
-                                            if (tr1_var461 != null && (tr1_var453 > 31 ? tr1_var461.high : tr1_var461.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                            var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                            if (fastSpot != null && (tr1_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
                                         }
                                     } else {
                                         tr1_var60 = true;
@@ -1099,35 +1099,35 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                         tr1_var361 = false;
                                         break;
                                     }
-                                    var tr1_var471: Int = tr1_var360 - tr1_var356;
-                                    tr1_var360 = tr1_var471;
-                                    if (tr1_var471 < 0) {
+                                    var diff: Int = tr1_var360 - absDiff4;
+                                    tr1_var360 = diff;
+                                    if (diff < 0) {
                                         tr1_var49 += tr1_var50;
-                                        tr1_var360 += tr1_var353;
+                                        tr1_var360 += diff3;
                                     }
                                 }
                             } else {
-                                for (tr1_var478 in tr1_var127...(tr1_var30 + 1)) {
-                                    var tr1_var480: level.LevelMap;
+                                for (i in tr1_var127...(tr1_var30 + 1)) {
+                                    var levelMap: level.LevelMap;
                                     if (tr1_rtOwner0._level == null) {
-                                        tr1_var480 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr1_var480 = tr1_rtOwner0._level.map;
+                                        levelMap = tr1_rtOwner0._level.map;
                                     }
                                     var tr1_var571: Bool;
-                                    if (!(tr1_var478 >= 0 && tr1_var478 < tr1_var480.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var480.hei) || (tr1_var478 >= 0 && tr1_var478 < tr1_var480.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var480.hei ? tr1_var480.collisions[tr1_var478 + tr1_var49 * tr1_var480.wid] & 1 != 0 : true) && tr1_var480.collisions[tr1_var478 + tr1_var49 * tr1_var480.wid] & 4 == 0) {
+                                    if (!(i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei ? levelMap.collisions[i + tr1_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr1_var49 * levelMap.wid] & 4 == 0) {
                                         if (tr1_rtFlag0) {
-                                            var tr1_var516: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr1_rtOwner0._level == null) {
-                                                tr1_var516 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr1_var516 = tr1_rtOwner0._level.map;
+                                                levelMap = tr1_rtOwner0._level.map;
                                             }
-                                            if (tr1_var478 >= 0 && tr1_var478 < tr1_var516.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var516.hei) {
-                                                if (tr1_var516.collisions[tr1_var478 + tr1_var49 * tr1_var516.wid] & 8 != 0) {
-                                                    if (tr1_var516.hasColl(tr1_var478, tr1_var49 + 1)) {
+                                            if (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) {
+                                                if (levelMap.collisions[i + tr1_var49 * levelMap.wid] & 8 != 0) {
+                                                    if (levelMap.hasColl(i, tr1_var49 + 1)) {
                                                         var tr1_rtIndex = tr1_var49 - 1;
-                                                        tr1_var571 = tr1_var478 >= 0 && tr1_var478 < tr1_var516.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var516.hei && tr1_var516.collisions[tr1_var478 + (tr1_rtIndex) * tr1_var516.wid] & 512 != 0;
+                                                        tr1_var571 = i >= 0 && i < levelMap.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap.hei && levelMap.collisions[i + (tr1_rtIndex) * levelMap.wid] & 512 != 0;
                                                     } else {
                                                         tr1_var571 = true;
                                                     }
@@ -1145,19 +1145,19 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                     }
                                     var tr1_var581: Bool;
                                     if (!tr1_var571) {
-                                        var tr1_var573: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if (tr1_rtOwner0._level == null) {
-                                            tr1_var573 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr1_var573 = tr1_rtOwner0._level.map;
+                                            levelMap = tr1_rtOwner0._level.map;
                                         }
                                         var tr1_var575: Int = cast(tr1_rtLimit0, Int);
-                                        var tr1_var578: Int = tr1_var478 + tr1_var49 * tr1_var573.wid;
-                                        if (tr1_var578 >= tr1_var573.fastSpots.length) {
+                                        var cellIdx: Int = i + tr1_var49 * levelMap.wid;
+                                        if (cellIdx >= levelMap.fastSpots.length) {
                                             tr1_var581 = false;
                                         } else {
-                                            var tr1_var584: level.LevelTypes.SpotFlags = tr1_var573.fastSpots[tr1_var578];
-                                            if (tr1_var584 != null && (tr1_var575 > 31 ? tr1_var584.high : tr1_var584.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                            var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                            if (fastSpot != null && (tr1_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
                                         }
                                     } else {
                                         tr1_var581 = true;
@@ -1166,35 +1166,35 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                         tr1_var361 = false;
                                         break;
                                     }
-                                    var tr1_var594: Int = tr1_var360 - tr1_var356;
-                                    tr1_var360 = tr1_var594;
-                                    if (tr1_var594 < 0) {
+                                    var diff: Int = tr1_var360 - absDiff4;
+                                    tr1_var360 = diff;
+                                    if (diff < 0) {
                                         tr1_var49 += tr1_var50;
-                                        tr1_var360 += tr1_var353;
+                                        tr1_var360 += diff3;
                                     }
                                 }
                             }
                             tr1_var361_2 = tr1_var361;
                         }
                     } else {
-                        var tr1_var598: Int = tr1_var95;
-                        var tr1_var599: Int = tr1_var106;
-                        var tr1_var600: Int = tr1_var115;
-                        var tr1_var601: Int = tr1_var126;
+                        var tr1_var598: Int = heroCx;
+                        var tr1_var599: Int = heroCenterCy;
+                        var tr1_var600: Int = eCx;
+                        var tr1_var601: Int = eCenterCy;
                         var tr1_var61: ((Int, Int) -> Bool) = (tr1_rtFlag0 ? hero27.isPositionEmptyWithoutOneWay : hero27.isPositionEmpty);
-                        if (!(tr1_var61(tr1_var95, tr1_var106) && tr1_var61(tr1_var115, tr1_var126))) {
+                        if (!(tr1_var61(heroCx, heroCenterCy) && tr1_var61(eCx, eCenterCy))) {
                             tr1_var361_2 = false;
                         } else {
-                            var tr1_var605: Int = tr1_var126 - tr1_var106;
-                            var tr1_var606: Int = tr1_var115 - tr1_var95;
-                            var tr1_var608: Int = (tr1_var605 < 0 ? -tr1_var605 : tr1_var605);
-                            var tr1_var610: Int = (tr1_var606 < 0 ? -tr1_var606 : tr1_var606);
-                            var tr1_var611: Bool = tr1_var608 > tr1_var610;
+                            var diff: Int = eCenterCy - heroCenterCy;
+                            var diff2: Int = eCx - heroCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var tr1_var611: Bool = absDiff > absDiff2;
                             if (tr1_var611) {
-                                tr1_var598 = tr1_var106;
-                                tr1_var599 = tr1_var95;
-                                tr1_var600 = tr1_var126;
-                                tr1_var601 = tr1_var115;
+                                tr1_var598 = heroCenterCy;
+                                tr1_var599 = heroCx;
+                                tr1_var600 = eCenterCy;
+                                tr1_var601 = eCx;
                             }
                             if (tr1_var600 < tr1_var598) {
                                 var tr1_var612: Int = tr1_var598;
@@ -1204,39 +1204,39 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                                 tr1_var599 = tr1_var601;
                                 tr1_var601 = tr1_var613;
                             }
-                            var tr1_var614: Int = tr1_var600 - tr1_var598;
+                            var diff3: Int = tr1_var600 - tr1_var598;
                             var tr1_var615: Int;
-                            var tr1_var615: Int = tr1_var601 - tr1_var599;
-                            var tr1_var619T: Int = (tr1_var615 < 0 ? -tr1_var615 : tr1_var615);
-                            var tr1_var619: Int = Math.floor(tr1_var619T);
-                            var tr1_var623: Int = Math.floor(tr1_var614 / 2.0);
+                            var diff4: Int = tr1_var601 - tr1_var599;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            var absDiff4: Int = Math.floor(absDiff3);
+                            var tr1_var623: Int = Math.floor(diff3 / 2.0);
                             var tr1_var624: Int = tr1_var599;
                             var tr1_var625: Int = (tr1_var599 < tr1_var601 ? 1 : -1);
                             var tr1_var626: Bool = true;
                             if (tr1_var611) {
-                                for (tr1_var630 in tr1_var598...(tr1_var600 + 1)) {
-                                    if (!tr1_var61(tr1_var624, tr1_var630)) {
+                                for (i in tr1_var598...(tr1_var600 + 1)) {
+                                    if (!tr1_var61(tr1_var624, i)) {
                                         tr1_var626 = false;
                                         break;
                                     }
-                                    var tr1_var633: Int = tr1_var623 - tr1_var619;
-                                    tr1_var623 = tr1_var633;
-                                    if (tr1_var633 < 0) {
+                                    var diff: Int = tr1_var623 - absDiff4;
+                                    tr1_var623 = diff;
+                                    if (diff < 0) {
                                         tr1_var624 += tr1_var625;
-                                        tr1_var623 += tr1_var614;
+                                        tr1_var623 += diff3;
                                     }
                                 }
                             } else {
-                                for (tr1_var640 in tr1_var598...(tr1_var600 + 1)) {
-                                    if (!tr1_var61(tr1_var640, tr1_var624)) {
+                                for (i in tr1_var598...(tr1_var600 + 1)) {
+                                    if (!tr1_var61(i, tr1_var624)) {
                                         tr1_var626 = false;
                                         break;
                                     }
-                                    var tr1_var643: Int = tr1_var623 - tr1_var619;
-                                    tr1_var623 = tr1_var643;
-                                    if (tr1_var643 < 0) {
+                                    var diff: Int = tr1_var623 - absDiff4;
+                                    tr1_var623 = diff;
+                                    if (diff < 0) {
                                         tr1_var624 += tr1_var625;
-                                        tr1_var623 += tr1_var614;
+                                        tr1_var623 += diff3;
                                     }
                                 }
                             }
@@ -1253,8 +1253,8 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                 var hero28: en.Hero = this.hero;
                 var dir:Int = (e == null ? hero28.dir : ((hero28.cx + hero28.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
                 var direction:Float = dir;
-                var value7 = (cast((null : Null<Bool>), Bool) ? (0.2 + Math.random() * 0.09999999999999998) * (Std.random(2) * 2 - 1) : 0.2 + Math.random() * 0.09999999999999998);
-                e.bump(direction * value7, 0.0, null);
+                var rand = (cast((null : Null<Bool>), Bool) ? (0.2 + Math.random() * 0.09999999999999998) * (Std.random(2) * 2 - 1) : 0.2 + Math.random() * 0.09999999999999998);
+                e.bump(direction * rand, 0.0, null);
                 var hero29: en.Hero = this.hero;
                 var brutalityTier3: Int = hero29.brutalityTier;
                 var survivalTier3: Int = hero29.survivalTier;
@@ -1289,28 +1289,28 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                     var level2 = this.hero._level;
                     var cx = this.hero.cx + dx;
                     var cy = this.hero.cy + -1;
-                    var value8 = (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999);
+                    var rand = (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999);
                     var heroStats = this.hero;
                     var avgTier = (heroStats.brutalityTier + heroStats.survivalTier + heroStats.tacticTier) / 3.0;
-                    level2.addAreaAffectS(cx, cy, value8 * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, Std.int(avgTier)), null);
+                    level2.addAreaAffectS(cx, cy, rand * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, Std.int(avgTier)), null);
                 }
                 if (this.hero.sightCheckCase(this.hero.cx + dx, this.hero.cy, (null:Null<Int>))) {
                     var level3 = this.hero._level;
                     var cx = this.hero.cx + dx;
                     var cy = this.hero.cy;
-                    var value9 = (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999);
+                    var rand = (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999);
                     var heroStats = this.hero;
                     var avgTier = (heroStats.brutalityTier + heroStats.survivalTier + heroStats.tacticTier) / 3.0;
-                    level3.addAreaAffectS(cx, cy, value9 * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, Std.int(avgTier)), null);
+                    level3.addAreaAffectS(cx, cy, rand * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, Std.int(avgTier)), null);
                 }
                 if (this.hero.sightCheckCase(this.hero.cx + dx, this.hero.cy + 1, (null:Null<Int>))) {
                     var level4 = this.hero._level;
                     var cx = this.hero.cx + dx;
                     var cy = this.hero.cy + 1;
-                    var value10 = (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999);
+                    var rand = (cast((null : Null<Bool>), Bool) ? (0.8 + Math.random() * 0.3999999999999999) * (Std.random(2) * 2 - 1) : 0.8 + Math.random() * 0.3999999999999999);
                     var heroStats = this.hero;
                     var avgTier = (heroStats.brutalityTier + heroStats.survivalTier + heroStats.tacticTier) / 3.0;
-                    level4.addAreaAffectS(cx, cy, value10 * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, Std.int(avgTier)), null);
+                    level4.addAreaAffectS(cx, cy, rand * cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, Std.int(avgTier)), null);
                 }
             }
         }
@@ -1348,17 +1348,17 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
             var sRadius: Float = s.radius;
             var r: Float = heroRadius + sRadius;
             var hero64: en.Hero = this.hero;
-            var value11: Float;
+            var distSq: Float;
             if (s == null) {
-                value11 = 99999.0;
+                distSq = 99999.0;
             } else {
                 var x1 = (hero64.cx + hero64.xr) * 24.0;
                 var y1 = (hero64.cy + hero64.yr) * 24.0 - hero64.hei * 0.5;
                 var x2 = (s.cx + s.xr) * 24.0;
                 var y2 = (s.cy + s.yr) * 24.0 - s.hei * 0.5;
-                value11 = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);
+                distSq = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);
             }
-            if (r * r >= value11) {
+            if (r * r >= distSq) {
                 Achievements.setAchievement(EAchievement.FEAT_DIVE_SPIKES);
             }
         }
@@ -1370,8 +1370,8 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
                 var hero66: en.Hero = this.hero;
                 var heroCx: Int = hero66.cx;
                 var e1Cx: Int = e.cx;
-                var value12: Float = heroCx - e1Cx;
-                flag = (value12 < 0.0 ? -value12 : value12) > 2.0;
+                var diff: Float = heroCx - e1Cx;
+                flag = (diff < 0.0 ? -diff : diff) > 2.0;
             } else {
                 flag = true;
             }

@@ -57,7 +57,7 @@ class Console extends h2d.Console {
         this.flags.set(ui.Console.HIDE_DEBUG, true);
         super.addCommand("memorydump", "Create memory dump file", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), () -> hl.Gc.dumpMemory(null));
         super.addCommand("toggleUI", "Toggle all UI", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
-        var n: Null<Int>;
+        var color: Null<Int>;
         var hideUi: String = ui.Console.HIDE_UI;
         if (this.flags.exists(hideUi)) {
             this.flags.remove(hideUi);
@@ -67,11 +67,11 @@ class Console extends h2d.Console {
         this.updateUIVisibility();
         var str: String = (this.flags.exists(ui.Console.HIDE_UI) ? "OFF" : "ON");
         if (this.flags.exists(ui.Console.HIDE_UI)) {
-            n = 16711680;
+            color = 16711680;
         } else {
-            n = 65280;
+            color = 65280;
         }
-        this.log("UI " + str, n);
+        this.log("UI " + str, color);
     });
         super.addCommand("flags", "List flags", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
         this.log("Current flags:", null);
@@ -91,7 +91,7 @@ class Console extends h2d.Console {
         }
         this.log(pr.Game.ME.hero.inventory.items.length + " item(s)", null);
         for (i in pr.Game.ME.hero.inventory.items) {
-            var str2: String = " -> " + Std.string(i);
+            var logText: String = " -> " + Std.string(i);
             if (i.getItemData().tier1 == null) {
                 tierColor = 11648214;
             } else {
@@ -112,11 +112,11 @@ class Console extends h2d.Console {
                     tierColor = tier.color;
                 }
             }
-            this.log(str2, tierColor);
+            this.log(logText, tierColor);
         }
     });
         super.addCommand("gif", "to set the game for the Gifs", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
-        var n: Null<Int>;
+        var color: Null<Int>;
         var v: Bool = !this.flags.exists(ui.Console.HIDE_UI);
         this.flags.set(ui.Console.VP, v);
         this.flags.set("nofx", v);
@@ -125,11 +125,11 @@ class Console extends h2d.Console {
         this.updateUIVisibility();
         var str3: String = (this.flags.exists(ui.Console.HIDE_UI) ? "OFF" : "ON");
         if (this.flags.exists(ui.Console.HIDE_UI)) {
-            n = 16711680;
+            color = 16711680;
         } else {
-            n = 65280;
+            color = 65280;
         }
-        this.log("UI " + str3, n);
+        this.log("UI " + str3, color);
     });
         super.addCommand("market", "to set the game for market", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
         var v: Bool = !this.flags.exists("NoStatusIcon");
@@ -205,8 +205,8 @@ class Console extends h2d.Console {
     }
 
     public function logError(e: Dynamic): Void {
-        var str: String = (e == null ? null : Std.string(e));
-        this.log(str, 16711680);
+        var logText: String = (e == null ? null : Std.string(e));
+        this.log(logText, 16711680);
         h2d.Console.HIDE_LOG_TIMEOUT = 9999.0;
     }
 
@@ -394,15 +394,15 @@ class Console extends h2d.Console {
             var maxLife: Int = 100;
             var testTiers = function(best2: Int, mid2: Int, low: Int): Void {
                 this.log('T.$best2.$mid2.$low (ups=${(best2 + mid2 + low - 3)})', null);
-                var str: String = "> B: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, best2, mid2, low) + Const.scaleHeroLifeToTier(maxLife, null, best2, low, mid2)) * 0.5) + " HP";
+                var logText: String = "> B: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, best2, mid2, low) + Const.scaleHeroLifeToTier(maxLife, null, best2, low, mid2)) * 0.5) + " HP";
                 var color2: Int = (cast Data.tier.byId.get("Brutality") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
-                this.log(str, color2);
-                var str2: String = "> T: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, mid2, best2, low) + Const.scaleHeroLifeToTier(maxLife, null, low, best2, mid2)) * 0.5) + " HP";
+                this.log(logText, color2);
+                var logText2: String = "> T: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, mid2, best2, low) + Const.scaleHeroLifeToTier(maxLife, null, low, best2, mid2)) * 0.5) + " HP";
                 var color3: Int = (cast Data.tier.byId.get("Tactic") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
-                this.log(str2, color3);
-                var value6: String = "> S: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, mid2, low, best2) + Const.scaleHeroLifeToTier(maxLife, null, low, mid2, best2)) * 0.5) + " HP";
+                this.log(logText2, color3);
+                var logText3: String = "> S: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, mid2, low, best2) + Const.scaleHeroLifeToTier(maxLife, null, low, mid2, best2)) * 0.5) + " HP";
                 var color4: Int = (cast Data.tier.byId.get("Survival") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
-                this.log(value6, color4);
+                this.log(logText3, color4);
             };
             testTiers(15, 9, 4);
             testTiers(13, 8, 7);
@@ -482,19 +482,19 @@ class Console extends h2d.Console {
                 frames = Math.ffloor(s * baseFps * 1000.0) / 1000.0;
                 var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                 fastCheck = heroCd.fastCheck;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = fastCheck.get(n5);
-                if (get2 != null && frames < get2.frames && false) {
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = fastCheck.get(n5);
+                if (toolCdInst != null && frames < toolCdInst.frames && false) {
                 } else
-                if (frames <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        heroCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        heroCd.fastCheck.remove(get2.k);
+                if (frames <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        heroCd.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        heroCd.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(n5, frames);

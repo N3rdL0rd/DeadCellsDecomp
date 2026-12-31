@@ -82,7 +82,7 @@ class HomunculusFlush extends en.Deco {
         this.emit = e;
         var emit: Emitter = this.emit;
         var x: Float = (this.cx + this.xr) * 24.0;
-        var value: Float = (this.cy + this.yr) * 24.0;
+        var yPx: Float = (this.cy + this.yr) * 24.0;
         var spr: HSprite = this.spr;
         var iPoint: h2d.col.IPoint;
         if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
@@ -126,7 +126,7 @@ class HomunculusFlush extends en.Deco {
         var ewid: Null<Float> = null;
         var ehei: Null<Float> = null;
         emit.x = x;
-        emit.y = value + spr.rawTile.height;
+        emit.y = yPx + spr.rawTile.height;
         if (ewid != null) {
             emit.wid = ewid;
         }
@@ -177,9 +177,9 @@ class HomunculusFlush extends en.Deco {
         for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
             var flag: Bool;
             if (e.awake) {
-                var n: Int;
+                var cellToRoom2: Int;
                 if (e._level == null) {
-                    n = -1;
+                    cellToRoom2 = -1;
                 } else {
                     var levelMap: LevelMap = (e._level == null ? null : e._level.map);
                     var eCx: Int;
@@ -187,11 +187,11 @@ class HomunculusFlush extends en.Deco {
                     var eCy: Int;
                     eCy = e.cy;
                     var cellToRoom: Int = (eCx >= 0 && eCx < levelMap.wid && eCy >= 0 && eCy < levelMap.hei ? levelMap.cellToRoom[eCx + eCy * levelMap.wid] : -1);
-                    n = cellToRoom;
+                    cellToRoom2 = cellToRoom;
                 }
-                var n2: Int;
+                var cellToRoom: Int;
                 if (this._level == null) {
-                    n2 = -1;
+                    cellToRoom = -1;
                 } else {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
@@ -199,9 +199,9 @@ class HomunculusFlush extends en.Deco {
                     var cy2: Int;
                     cy2 = this.cy;
                     var cellToRoom2: Int = (cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei ? levelMap2.cellToRoom[cx2 + cy2 * levelMap2.wid] : -1);
-                    n2 = cellToRoom2;
+                    cellToRoom = cellToRoom2;
                 }
-                flag = n == n2;
+                flag = cellToRoom2 == cellToRoom;
             } else {
                 flag = false;
             }
@@ -213,9 +213,9 @@ class HomunculusFlush extends en.Deco {
             }
         }
         for (e in (cast this._level.entitiesByClass.get(17969) : Array<en.Homunculus>)) {
-            var n3: Int;
+            var cellToRoom: Int;
             if (e._level == null) {
-                n3 = -1;
+                cellToRoom = -1;
             } else {
                 var levelMap3: LevelMap = (e._level == null ? null : e._level.map);
                 var e1Cx: Int;
@@ -223,11 +223,11 @@ class HomunculusFlush extends en.Deco {
                 var e1Cy: Int;
                 e1Cy = e.cy;
                 var cellToRoom3: Int = (e1Cx >= 0 && e1Cx < levelMap3.wid && e1Cy >= 0 && e1Cy < levelMap3.hei ? levelMap3.cellToRoom[e1Cx + e1Cy * levelMap3.wid] : -1);
-                n3 = cellToRoom3;
+                cellToRoom = cellToRoom3;
             }
-            var n4: Int;
+            var cellToRoom2: Int;
             if (this._level == null) {
-                n4 = -1;
+                cellToRoom2 = -1;
             } else {
                 var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
@@ -235,9 +235,9 @@ class HomunculusFlush extends en.Deco {
                 var cy3: Int;
                 cy3 = this.cy;
                 var cellToRoom4: Int = (cx3 >= 0 && cx3 < levelMap4.wid && cy3 >= 0 && cy3 < levelMap4.hei ? levelMap4.cellToRoom[cx3 + cy3 * levelMap4.wid] : -1);
-                n4 = cellToRoom4;
+                cellToRoom2 = cellToRoom4;
             }
-            if (n3 == n4) {
+            if (cellToRoom == cellToRoom2) {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
                 cd3.setF("active", this.cd.baseFps, false);
@@ -246,55 +246,55 @@ class HomunculusFlush extends en.Deco {
         }
         if (this.cd.has("active") && !this.cd.hasSetS("part", (1.0 + Math.random() * 3.0), false)) {
             var i: Int = 0;
-            var n5: Int = 1 + Std.random(2);
-            while (i < n5) {
+            var rand: Int = 1 + Std.random(2);
+            while (i < rand) {
                 i++;
                 var level2: pr.Level;
                 level2 = this._level;
-                var value: Float;
-                value = this.cx + this.xr;
+                var cellX: Float;
+                cellX = this.cx + this.xr;
                 var value2: Float;
                 value2 = -12.0 + Math.random() * 24.0;
-                var value3: Float;
-                value3 = this.cy + this.yr;
-                var value4: Float;
-                value4 = 1.0 + Math.random() * 7.0;
-                var n6: Null<Int>;
-                n6 = 3627049;
-                if (n6 == null) {
-                    n6 = 7278867;
+                var cellY: Float;
+                cellY = this.cy + this.yr;
+                var rand: Float;
+                rand = 1.0 + Math.random() * 7.0;
+                var bloodCol: Null<Int>;
+                bloodCol = 3627049;
+                if (bloodCol == null) {
+                    bloodCol = 7278867;
                 }
                 var e: en.BodyPart;
-                e = new en.BodyPart(level2, value * 24.0 + value2, value3 * 24.0 + value4, ([] : Array<{ var k: String; var t: Float; }>), 5715735, n6, false, true, null, null);
+                e = new en.BodyPart(level2, cellX * 24.0 + value2, cellY * 24.0 + rand, ([] : Array<{ var k: String; var t: Float; }>), 5715735, bloodCol, false, true, null, null);
                 e.init();
                 var e2Cd: tool.Cooldown;
                 e2Cd = e.cd;
                 var e2Cd2: tool.Cooldown;
                 e2Cd2 = e.cd;
-                var value5: Float;
-                value5 = 2.0 + Math.random() * 4.0;
+                var rand2: Float;
+                rand2 = 2.0 + Math.random() * 4.0;
                 var baseFps: Float;
                 baseFps = e2Cd2.baseFps;
                 var ffloor: Float;
-                ffloor = Math.ffloor(value5 * e2Cd2.baseFps * 1000.0);
+                ffloor = Math.ffloor(rand2 * e2Cd2.baseFps * 1000.0);
                 var frames: Float;
                 frames = ffloor / 1000.0;
                 var fastCheck: haxe.ds.IntMap<Dynamic>;
                 fastCheck = e2Cd.fastCheck;
                 var get5: Dynamic;
                 get5 = e2Cd.fastCheck.get(e2Cd.key("alive"));
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = get5;
-                if (get2 == null || !(frames < get2.frames) || !false) {
-                    if (frames <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            e2Cd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            e2Cd.fastCheck.remove(get2.k);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = get5;
+                if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
+                    if (frames <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            e2Cd.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            e2Cd.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get2 != null) {
-                            get2.frames = frames;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst;
                             cdInst = new tool.Cooldown.ToolCdInst(132120576, frames);

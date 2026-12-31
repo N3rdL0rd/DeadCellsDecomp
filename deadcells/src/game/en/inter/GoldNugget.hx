@@ -302,18 +302,18 @@ class GoldNugget extends en.Interactive {
             me = pr.Game.ME;
             var ftime2: Float;
             ftime2 = me.ftime;
-            var value2: Float;
-            value2 = Math.sin(off + me.ftime * 0.032);
-            s.x = value + value2;
+            var sinVal: Float;
+            sinVal = Math.sin(off + me.ftime * 0.032);
+            s.x = value + sinVal;
             var value3: Float;
             value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + oy;
             var me2: pr.Game;
             me2 = pr.Game.ME;
             var ftime3: Float;
             ftime3 = me2.ftime;
-            var value4: Float;
-            value4 = Math.cos(off + me2.ftime * 0.061);
-            s.y = value3 + value4 * 3.0;
+            var cosVal: Float;
+            cosVal = Math.cos(off + me2.ftime * 0.061);
+            s.y = value3 + cosVal * 3.0;
             var exists: Bool;
             exists = this.cd.has("oreShine" + i);
             if (!exists) {

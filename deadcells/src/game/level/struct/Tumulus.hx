@@ -40,19 +40,19 @@ class Tumulus extends level.LevelStruct {
 
     public function createBuildingBefore(tr: RoomNode, counter: Int, withZDoor: Bool): Void {
         var parts: Array<RoomNode> = ([] : Array<RoomNode>);
-        var n: Null<Int> = (withZDoor ? 87 : 86);
-        super.createNode("Combat", null, n, "rockL" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: false }).addBefore(tr, null).addToList(parts, null);
-        var n2: Null<Int> = (withZDoor ? 87 : 86);
-        super.createNode("Combat", null, n2, "rockR" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: true }).addBefore(tr, null).addToList(parts, null).setConstraint(LinkConstraint.RightOnly).setChildPriority(2);
+        var group: Null<Int> = (withZDoor ? 87 : 86);
+        super.createNode("Combat", null, group, "rockL" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: false }).addBefore(tr, null).addToList(parts, null);
+        var group2: Null<Int> = (withZDoor ? 87 : 86);
+        super.createNode("Combat", null, group2, "rockR" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: true }).addBefore(tr, null).addToList(parts, null).setConstraint(LinkConstraint.RightOnly).setChildPriority(2);
     }
 
     public function createLargeBuildingBefore(tr: RoomNode, counter: Int, withZDoor: Bool): Void {
         var parts: Array<RoomNode> = ([] : Array<RoomNode>);
-        var n: Null<Int> = (withZDoor ? 87 : 86);
-        super.createNode("Combat", null, n, "rockL" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: false }).addBefore(tr, null).addToList(parts, null);
+        var group: Null<Int> = (withZDoor ? 87 : 86);
+        super.createNode("Combat", null, group, "rockL" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: false }).addBefore(tr, null).addToList(parts, null);
         super.createNode("Combat", null, 88, "rockM" + counter).addFlag(RoomFlag.Outside).addBefore(tr, null).addToList(parts, null);
-        var n2: Null<Int> = (withZDoor ? 87 : 86);
-        super.createNode("Combat", null, n2, "rockR" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: true }).addBefore(tr, null).addToList(parts, null).setConstraint(LinkConstraint.RightOnly).setChildPriority(2);
+        var group2: Null<Int> = (withZDoor ? 87 : 86);
+        super.createNode("Combat", null, group2, "rockR" + counter).addFlag(RoomFlag.Outside).addGenData({ shouldBeFlipped: true }).addBefore(tr, null).addToList(parts, null).setConstraint(LinkConstraint.RightOnly).setChildPriority(2);
     }
 
     public function replaceByRunicZDoor(roomToFill: RoomNode, content: RoomNode, neededRunes: Int, clue: ZDoorContentClue, combatRooms: Null<Int>, combatGroup: Null<Int>): RoomNode {
@@ -90,8 +90,8 @@ class Tumulus extends level.LevelStruct {
             cross = addGenData2;
             sub = cross;
             i = 0;
-            var n: Int = cast(combatRooms, Int) - 1;
-            while (i < n) {
+            var prevCombatRooms: Int = cast(combatRooms, Int) - 1;
+            while (i < prevCombatRooms) {
                 i++;
                 var addGenData3: RoomNode;
                 addGenData3 = super.createNode("Combat", null, combatGroup, null).addGenData({ specificBiome: "TumulusInt" });
@@ -102,7 +102,7 @@ class Tumulus extends level.LevelStruct {
         } else {
             var combatRooms2: Int = cast(combatRooms, Int);
             var addGenData4: RoomNode;
-            var n2: Int;
+            var prevCombatRooms: Int;
             var addGenData6: RoomNode;
             switch (combatRooms2) {
                 case 0:
@@ -116,8 +116,8 @@ class Tumulus extends level.LevelStruct {
                     cross = addGenData4;
                     sub = cross;
                     i = 0;
-                    n2 = cast(combatRooms, Int) - 1;
-                    while (i < n2) {
+                    prevCombatRooms = cast(combatRooms, Int) - 1;
+                    while (i < prevCombatRooms) {
                         i++;
                         var addGenData5: RoomNode;
                         addGenData5 = super.createNode("Combat", null, combatGroup, null).addGenData({ specificBiome: "TumulusInt" });

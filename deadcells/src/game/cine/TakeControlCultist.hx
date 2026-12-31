@@ -26,35 +26,35 @@ class TakeControlCultist extends GameCinematic {
         this.blackScreen.alpha = 0.0;
         Main.ME.root.addChildAt(this.blackScreen, Const.ROOT_DP_CINE_BARS);
         var doSwap: (Void -> Void) = () -> {
-        var map4: LevelMap;
-        var n: Int;
+        var levelMap: LevelMap;
+        var leftPCx: Int;
         var pCy2: Int;
-        var map5: LevelMap;
-        var n2: Int;
+        var levelMap2: LevelMap;
+        var rightPCx: Int;
         var pCy3: Int;
         var info: { var cx: Int; var cy: Int; };
         deadCultist.visible = false;
         var p: { var cx: Int; var cy: Int; } = { cx: deadCultist.cx, cy: deadCultist.cy };
-        var map2: LevelMap = level.map;
+        var levelMap3: LevelMap = level.map;
         var pCx: Int = p.cx;
         var pCy: Int = p.cy;
-        if (map2.hasColl(pCx, pCy)) {
-            var map3: LevelMap = level.map;
+        if (levelMap3.hasColl(pCx, pCy)) {
+            var levelMap3: LevelMap = level.map;
             var pCx2: Int = p.cx;
-            var n3: Int = p.cy - 1;
-            if (!(map3.hasColl(pCx2, n3))) {
+            var abovePCy: Int = p.cy - 1;
+            if (!(levelMap3.hasColl(pCx2, abovePCy))) {
                 p = { cx: p.cx, cy: p.cy - 1 };
             } else {
-                map4 = level.map;
-                n = p.cx - 1;
+                levelMap = level.map;
+                leftPCx = p.cx - 1;
                 pCy2 = p.cy;
-                if (!(map4.hasColl(n, pCy2))) {
+                if (!(levelMap.hasColl(leftPCx, pCy2))) {
                     p = { cx: p.cx - 1, cy: p.cy };
                 } else {
-                    map5 = level.map;
-                    n2 = p.cx + 1;
+                    levelMap2 = level.map;
+                    rightPCx = p.cx + 1;
                     pCy3 = p.cy;
-                    if (!(map5.hasColl(n2, pCy3))) {
+                    if (!(levelMap2.hasColl(rightPCx, pCy3))) {
                         info = { cx: p.cx + 1, cy: p.cy };
                     } else {
                         info = { cx: hero.lastStablePt.cx, cy: hero.lastStablePt.cy };

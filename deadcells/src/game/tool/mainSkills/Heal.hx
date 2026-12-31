@@ -162,38 +162,38 @@ class Heal extends tool.Cooldown.HeroMainSkill {
 
     public override function onPickItem(from: Entity, i: tool.InventItem): Void {
         var iKind: tool.InventItemKind = i.kind;
-        var enumParam: String;
+        var kindId: String;
         switch (iKind) {
-            case Weapon(enumParam37):
-                enumParam = enumParam37;
-            case Active(enumParam38):
-                enumParam = enumParam38;
-            case Talisman(enumParam39):
-                enumParam = enumParam39;
-            case BagItem(enumParam40):
-                enumParam = enumParam40;
+            case Weapon(id):
+                kindId = id;
+            case Active(id):
+                kindId = id;
+            case Talisman(id):
+                kindId = id;
+            case BagItem(id):
+                kindId = id;
             case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam41):
-                enumParam = enumParam41;
-            case PreciousLoot(enumParam42):
-                enumParam = enumParam42;
-            case Meta(enumParam43):
-                enumParam = enumParam43;
-            case Perk(enumParam44):
-                enumParam = enumParam44;
-            case Skin(enumParam45):
-                enumParam = enumParam45;
-            case Head(enumParam46):
-                enumParam = enumParam46;
-            case Aspect(enumParam47):
-                enumParam = enumParam47;
-            case BossRushStatueUnlock(enumParam48):
-                enumParam = enumParam48;
+                kindId = null;
+            case Consumable(id):
+                kindId = id;
+            case PreciousLoot(id):
+                kindId = id;
+            case Meta(id):
+                kindId = id;
+            case Perk(id):
+                kindId = id;
+            case Skin(id):
+                kindId = id;
+            case Head(id):
+                kindId = id;
+            case Aspect(id):
+                kindId = id;
+            case BossRushStatueUnlock(id):
+                kindId = id;
         }
-        if (enumParam != null) {
+        if (kindId != null) {
             var enumParam2: String = "FlaskRefill";
-            if (enumParam == "FlaskRefill") {
+            if (kindId == "FlaskRefill") {
                 this.addHealingFlaskUnit(i.getKindId());
             }
         }
@@ -274,36 +274,36 @@ class Heal extends tool.Cooldown.HeroMainSkill {
         var flag: Bool;
         if (this.isEnabled()) {
             var itemKind: tool.InventItemKind = item.kind;
-            var enumParam: String;
+            var kindId: String;
             switch (itemKind) {
-                case Weapon(enumParam25):
-                    enumParam = enumParam25;
-                case Active(enumParam26):
-                    enumParam = enumParam26;
-                case Talisman(enumParam27):
-                    enumParam = enumParam27;
-                case BagItem(enumParam28):
-                    enumParam = enumParam28;
+                case Weapon(id):
+                    kindId = id;
+                case Active(id):
+                    kindId = id;
+                case Talisman(id):
+                    kindId = id;
+                case BagItem(id):
+                    kindId = id;
                 case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam29):
-                    enumParam = enumParam29;
-                case PreciousLoot(enumParam30):
-                    enumParam = enumParam30;
-                case Meta(enumParam31):
-                    enumParam = enumParam31;
-                case Perk(enumParam32):
-                    enumParam = enumParam32;
-                case Skin(enumParam33):
-                    enumParam = enumParam33;
-                case Head(enumParam34):
-                    enumParam = enumParam34;
-                case Aspect(enumParam35):
-                    enumParam = enumParam35;
-                case BossRushStatueUnlock(enumParam36):
-                    enumParam = enumParam36;
+                    kindId = null;
+                case Consumable(id):
+                    kindId = id;
+                case PreciousLoot(id):
+                    kindId = id;
+                case Meta(id):
+                    kindId = id;
+                case Perk(id):
+                    kindId = id;
+                case Skin(id):
+                    kindId = id;
+                case Head(id):
+                    kindId = id;
+                case Aspect(id):
+                    kindId = id;
+                case BossRushStatueUnlock(id):
+                    kindId = id;
             }
-            flag = enumParam == "FlaskRefill";
+            flag = kindId == "FlaskRefill";
         } else {
             flag = false;
         }

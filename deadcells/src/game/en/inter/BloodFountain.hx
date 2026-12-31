@@ -37,9 +37,9 @@ class BloodFountain extends en.Interactive {
             if (!slib.groups.exists("bloodFountainFlow_noblood")) {
                 flag = false;
             } else {
-                var get2: LibGroup;
-                get2 = slib.groups.get("bloodFountainFlow_noblood");
-                flag = get2.frames.length > 0 && get2.frames[0] != null;
+                var group: LibGroup;
+                group = slib.groups.get("bloodFountainFlow_noblood");
+                flag = group.frames.length > 0 && group.frames[0] != null;
             }
         }
         if (flag) {
@@ -152,9 +152,9 @@ class BloodFountain extends en.Interactive {
         if (shouldUseNoBlood) {
             var slib2: SpriteLib = this._level.slib;
             if (0 >= 0 && slib2.groups.exists("BloodFountainStart_noblood")) {
-                var get2: LibGroup;
-                get2 = slib2.groups.get("BloodFountainStart_noblood");
-                flag = get2.frames.length > 0 && get2.frames[0] != null;
+                var group: LibGroup;
+                group = slib2.groups.get("BloodFountainStart_noblood");
+                flag = group.frames.length > 0 && group.frames[0] != null;
             } else {
                 flag = false;
             }
@@ -174,9 +174,9 @@ class BloodFountain extends en.Interactive {
         if (shouldUseNoBlood) {
             var slib3: SpriteLib = this._level.slib;
             if (0 >= 0 && slib3.groups.exists("bloodFountainFlow_noblood")) {
-                var get3: LibGroup;
-                get3 = slib3.groups.get("bloodFountainFlow_noblood");
-                flag2 = get3.frames.length > 0 && get3.frames[0] != null;
+                var group: LibGroup;
+                group = slib3.groups.get("bloodFountainFlow_noblood");
+                flag2 = group.frames.length > 0 && group.frames[0] != null;
             } else {
                 flag2 = false;
             }

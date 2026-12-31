@@ -132,9 +132,9 @@ class Crypt extends BiomeDisp {
                 for (cy in r.y...r.y + r.hei) {
                     var lmap5: LevelMap;
                     lmap5 = this.lmap;
-                    var n: Int;
-                    n = r.x - 1;
-                    var decoGrid: Int = (n >= 0 && n < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[n + cy * lmap5.wid] : 0);
+                    var leftRX: Int;
+                    leftRX = r.x - 1;
+                    var decoGrid: Int = (leftRX >= 0 && leftRX < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[leftRX + cy * lmap5.wid] : 0);
                     if (decoGrid & 64 != 0) {
                         validLeft = false;
                     }
@@ -155,9 +155,9 @@ class Crypt extends BiomeDisp {
                     lmap6 = this.lmap;
                     var n3: Int;
                     n3 = r.x + i;
-                    var n4: Int;
-                    n4 = r.y - 1;
-                    var decoGrid3: Int = (n3 >= 0 && n3 < lmap6.wid && n4 >= 0 && n4 < lmap6.hei ? lmap6.decoGrid[n3 + n4 * lmap6.wid] : 0);
+                    var aboveRY: Int;
+                    aboveRY = r.y - 1;
+                    var decoGrid3: Int = (n3 >= 0 && n3 < lmap6.wid && aboveRY >= 0 && aboveRY < lmap6.hei ? lmap6.decoGrid[n3 + aboveRY * lmap6.wid] : 0);
                     if (decoGrid3 & 128 != 0) {
                         validLeft = false;
                     }
@@ -175,9 +175,9 @@ class Crypt extends BiomeDisp {
                     lmap3 = this.lmap;
                     var n7: Int;
                     n7 = r.x + r.wid - i - 1;
-                    var n8: Int;
-                    n8 = r.y - 1;
-                    var decoGrid5: Int = (n7 >= 0 && n7 < lmap3.wid && n8 >= 0 && n8 < lmap3.hei ? lmap3.decoGrid[n7 + n8 * lmap3.wid] : 0);
+                    var aboveRY2: Int;
+                    aboveRY2 = r.y - 1;
+                    var decoGrid5: Int = (n7 >= 0 && n7 < lmap3.wid && aboveRY2 >= 0 && aboveRY2 < lmap3.hei ? lmap3.decoGrid[n7 + aboveRY2 * lmap3.wid] : 0);
                     if (decoGrid5 & 128 != 0) {
                         validRight = false;
                     }
@@ -280,19 +280,19 @@ class Crypt extends BiomeDisp {
         var wallUsed: DecoFlag = DecoFlag.WallUsed;
         var zXmin: Int = z.xmin;
         var zYmin: Int = z.ymin;
-        var n2: Int = z.xmax - z.xmin;
-        var n3: Int = z.ymax - z.ymin;
-        for (i2 in 0...n3) {
-            for (i3 in 0...n2) {
-                var n4: Int;
-                n4 = zXmin + i3 + (zYmin + i2) * lmap.wid;
+        var diff: Int = z.xmax - z.xmin;
+        var diff2: Int = z.ymax - z.ymin;
+        for (i2 in 0...diff2) {
+            for (i3 in 0...diff) {
+                var idx: Int;
+                idx = zXmin + i3 + (zYmin + i2) * lmap.wid;
                 var decoGrid: Array<Int>;
                 decoGrid = lmap.decoGrid;
                 var n5: Int;
                 n5 = 1 << Type.enumIndex(wallUsed);
                 var varrmw: Int;
-                varrmw = decoGrid[n4];
-                decoGrid[n4] = varrmw | n5;
+                varrmw = decoGrid[idx];
+                decoGrid[idx] = varrmw | n5;
             }
         }
     }

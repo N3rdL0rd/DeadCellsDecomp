@@ -33,17 +33,17 @@ class Rat extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/Rat.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Rat0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/Rat.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Rat0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var flag: Bool;
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
         if (this._level != null) {
-            get2 = this._level == null ? null : this._level.map;
-            if (get2 != null) {
+            levelMap4 = this._level == null ? null : this._level.map;
+            if (levelMap4 != null) {
                 levelMap = this._level == null ? null : this._level.map;
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     levelMap2 = this._level == null ? null : this._level.map;
@@ -79,13 +79,13 @@ class Rat extends en.Mob {
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
         var flag: Bool;
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
         if (this._level != null) {
-            get2 = this._level == null ? null : this._level.map;
-            if (get2 != null) {
+            levelMap4 = this._level == null ? null : this._level.map;
+            if (levelMap4 != null) {
                 levelMap = this._level == null ? null : this._level.map;
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     levelMap2 = this._level == null ? null : this._level.map;
@@ -191,16 +191,16 @@ class Rat extends en.Mob {
         for (e in this._team.asMobs) {
             var flag: Bool;
             if (e != this && e.type == this.type && e.life > 0) {
-                var value: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var k: Float = 0.020833333333333332;
-                    var value2: Float = this.cx + this.xr - (e.cx + e.xr);
-                    var value3: Float = this.cy + this.yr - k * this.hei - (e.cy + e.yr - k * e.hei);
-                    value = value2 * value2 + value3 * value3;
+                    var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float = this.cy + this.yr - k * this.hei - (e.cy + e.yr - k * e.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                flag = value <= 25.0;
+                flag = distSq <= 25.0;
             } else {
                 flag = false;
             }
@@ -271,12 +271,12 @@ class Rat extends en.Mob {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
-                var n: Int;
-                n = this.cy + 1;
+                var belowCy: Int;
+                belowCy = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[cx2 + n * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -313,12 +313,12 @@ class Rat extends en.Mob {
             if (this.aTarget != null) {
                 var aTarget2: Entity;
                 aTarget2 = this.aTarget;
-                var value: Float;
-                value = aTarget2.cx + aTarget2.xr - (this.cx + this.xr);
+                var dx: Float;
+                dx = aTarget2.cx + aTarget2.xr - (this.cx + this.xr);
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                tooClose = (value < 0.0 ? -value : value) <= cast(this._infos.props.near, Float);
+                tooClose = (dx < 0.0 ? -dx : dx) <= cast(this._infos.props.near, Float);
             } else {
                 tooClose = false;
             }
@@ -398,12 +398,12 @@ class Rat extends en.Mob {
             if (super.get_pf() == null) {
                 value3 = 0.0;
             } else {
-                var value4: Float;
-                value4 = this.cx + this.xr;
+                var cellX: Float;
+                cellX = this.cx + this.xr;
                 var pf: Platform;
                 pf = super.get_pf();
                 var value5: Float;
-                value5 = value4 - (pf.left + pf.wid - 1 + 1);
+                value5 = cellX - (pf.left + pf.wid - 1 + 1);
                 value3 = (value5 < 0.0 ? -value5 : value5);
             }
             flag = value3 <= 1.0;
@@ -440,8 +440,8 @@ class Rat extends en.Mob {
             this.applyJumpHit();
             var cd2: tool.Cooldown = this.cd;
             cd2.unset("jumping");
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
-            var frames: Float = (get3 == null ? 0.0 : get3.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             super.lockAiS(frames / this.cd.baseFps + 0.5);
         }
     }
@@ -642,11 +642,11 @@ class Rat extends en.Mob {
                                     value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + jumpHit.y;
                                 }
                             }
-                            var value11: Float;
-                            value11 = (e.cx + e.xr) * 24.0;
-                            var value12: Float;
-                            value12 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                            flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (jumpHit.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (jumpHit.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+                            var eX: Float;
+                            eX = (e.cx + e.xr) * 24.0;
+                            var eCenterY: Float;
+                            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (jumpHit.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (jumpHit.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                         } else {
                             var value13: Float;
                             if (jumpHit.relativeTo == null) {

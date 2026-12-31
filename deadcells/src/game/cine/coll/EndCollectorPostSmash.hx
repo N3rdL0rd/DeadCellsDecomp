@@ -98,11 +98,11 @@ class EndCollectorPostSmash extends GameCinematic {
         if (value == null) {
             value = 1.0;
         }
-        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-        @:bypassAccessor blackBgColor.x = (n >> 16 & 255) / 255.0;
-        @:bypassAccessor blackBgColor.y = (n >> 8 & 255) / 255.0;
-        blackBgColor.z = (n & 255) / 255.0;
-        blackBgColor.w = (n >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+        @:bypassAccessor blackBgColor.x = (color >> 16 & 255) / 255.0;
+        @:bypassAccessor blackBgColor.y = (color >> 8 & 255) / 255.0;
+        blackBgColor.z = (color & 255) / 255.0;
+        blackBgColor.w = (color >>> 24) / 255.0;
         this.blackBg.alpha = 0.0;
         pr.Game.ME.curLevel.scroller.addChildAt(this.blackBg, Const.DP_ROOM_MAIN_BACK);
         var centerFactorX2: Null<Float> = 0.5;

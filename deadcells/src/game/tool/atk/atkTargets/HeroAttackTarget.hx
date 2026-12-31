@@ -131,8 +131,8 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                                     }
                                     var value2: Float;
                                     value2 = propsPrct5 * value;
-                                    var value3: Float = (Type.typeof(propsPrct4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                                    propsPrct = value3;
+                                    var propsPrct2: Float = (Type.typeof(propsPrct4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
+                                    propsPrct = propsPrct2;
                                 } else {
                                     propsPrct = propsPrct4[0];
                                 }
@@ -254,8 +254,8 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                                     }
                                     var value5: Float;
                                     value5 = propsPrct11 * value4;
-                                    var value6: Float = (Type.typeof(propsPrct10[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
-                                    propsPrct8 = value6;
+                                    var propsPrct: Float = (Type.typeof(propsPrct10[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
+                                    propsPrct8 = propsPrct;
                                 } else {
                                     propsPrct8 = propsPrct10[0];
                                 }
@@ -377,8 +377,8 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                                     }
                                     var value8: Float;
                                     value8 = propsPrct17 * value7;
-                                    var value9: Float = (Type.typeof(propsPrct16[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
-                                    propsPrct14 = value9;
+                                    var propsPrct: Float = (Type.typeof(propsPrct16[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
+                                    propsPrct14 = propsPrct;
                                 } else {
                                     propsPrct14 = propsPrct16[0];
                                 }
@@ -484,10 +484,10 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
             }
         }
         var reduce2: Float = (reduce > 0.3 ? 0.3 : reduce);
-        var value: Float = dmgReduceMul * (1.0 - reduce2);
-        dmgReduceMul = value;
+        var dmgReduceMul2: Float = dmgReduceMul * (1.0 - reduce2);
+        dmgReduceMul = dmgReduceMul2;
         if (this.parent.affects[117].length > 0) {
-            dmgReduceMul = value * (1.0 - cast((cast Data.item.byId.get("P_DmgRevenge") : Rows.ItemRow2).props.prct2, Float));
+            dmgReduceMul = dmgReduceMul2 * (1.0 - cast((cast Data.item.byId.get("P_DmgRevenge") : Rows.ItemRow2).props.prct2, Float));
         }
         var inf: Rows.ItemRow2;
         if (this.parent.affects[134].length > 0) {
@@ -601,17 +601,17 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
             } else {
                 flag = false;
             }
-            var flag2: Bool;
+            var noSetF: Bool;
             if (flag) {
                 var cd2: tool.Cooldown;
                 cd2 = this.parent.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.parent.cd;
-                flag2 = !cd2.hasSetF("infectIncLimit", cast(this.parent.getInfectionTickLimitS(), Float) * cd3.baseFps, false);
+                noSetF = !cd2.hasSetF("infectIncLimit", cast(this.parent.getInfectionTickLimitS(), Float) * cd3.baseFps, false);
             } else {
-                flag2 = false;
+                noSetF = false;
             }
-            if (flag2) {
+            if (noSetF) {
                 this.parent.addInfection(cast((cast Data.truelle.byId.get("MobHitAddInfection") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value1, Float), null, null);
             }
             if ((atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && this.parent.inventory.hasEquipedAffix("PoisonSkin") && atk.source.canBeHitBy(this.parent) && !atk.hasTag(27)) {
@@ -640,7 +640,7 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
         var n2: Int;
         if (this.parent.sightCheckCase(x2, y, false, null) && Std.random(100) < 66) {
             var level2: pr.Level = this.parent._level;
-            var value: Float = 0.7 + Math.random() * 0.5;
+            var rand: Float = 0.7 + Math.random() * 0.5;
             var parent2: en.Hero = this.parent;
             var brutalityTier2: Int = parent2.brutalityTier;
             var survivalTier2: Int = parent2.survivalTier;
@@ -650,7 +650,7 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
             } else {
                 survivalTier3 = tacticTier2;
             }
-            level2.addAreaAffectS(x2, y, value * cast(inf.props.aoeDuration, Float), 90, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, (survivalTier3 < brutalityTier2 ? brutalityTier2 : survivalTier3)), null);
+            level2.addAreaAffectS(x2, y, rand * cast(inf.props.aoeDuration, Float), 90, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, (survivalTier3 < brutalityTier2 ? brutalityTier2 : survivalTier3)), null);
         }
         return;
     });

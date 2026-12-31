@@ -119,22 +119,22 @@ class Blobby extends en.Mob {
         atk.addSurroundingCircle(inf.radius);
         atk.canUse = () -> {
             var aTarget2: Entity = this.aTarget;
-            var value: Float;
+            var dist: Float;
             if (aTarget2 == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (aTarget2 == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var scale=0.020833333333333332;            var value3: Float = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
-                    var value4: Float = this.cy + this.yr - scale * this.hei - (aTarget2.cy + aTarget2.yr - scale * aTarget2.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var scale=0.020833333333333332;            var dx: Float = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
+                    var centerY: Float = this.cy + this.yr - scale * this.hei - (aTarget2.cy + aTarget2.yr - scale * aTarget2.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
             var propsDistance: Float = cast(inf.props.distance, Float);
-            if (!(value >= propsDistance)) {
+            if (!(dist >= propsDistance)) {
                 return this.aTarget.get_pf() != null && this.aTarget.get_pf() != this.get_pf();
             }
             return true;
@@ -149,19 +149,19 @@ class Blobby extends en.Mob {
             _tween.update(fn2);
             this.delayer.addS(null, function() {
                 var fx2: Fx = this._level.fx;
-                var value5: Float = this.cx + this.xr;
+                var cellX: Float = this.cx + this.xr;
                 var fastSpot: Float = this.cy + this.yr;
                 var radius: Float = this.radius;
                 if (this._infos == null) {
-                    var get2: Rows.MobRow = Data.mob.byId.get(this.type);
-                    this._infos = get2;
+                    var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                    this._infos = mobData;
                 }
                 var flesh: Null<Int> = this._infos.flesh1;
                 if (this._infos == null) {
-                    var get3: Rows.MobRow = Data.mob.byId.get(this.type);
-                    this._infos = get3;
+                    var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                    this._infos = mobData;
                 }
-                fx2.dirtExplosion(value5 * 24.0, fastSpot * 24.0, radius, cast(flesh, Int), cast(this._infos.flesh2, Int), true);
+                fx2.dirtExplosion(cellX * 24.0, fastSpot * 24.0, radius, cast(flesh, Int), cast(this._infos.flesh2, Int), true);
             }, cast(inf.props.delay, Float));
             this.spr.get_anim().play("stunIdle", null, null).stopOnLastFrame().reverse();
             atk.playChargeSfx(null, null);
@@ -178,27 +178,27 @@ class Blobby extends en.Mob {
                     all = dh.all[i2];
                     var item2: h2d.col.IPoint;
                     item2 = all.item;
-                    var value5: LevelMap = (this._level == null ? null : this._level.map);
-                    var spotK2:Int=17;                var n: Int;
-                    n = item2.x + item2.y * value5.wid;
+                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
+                    var spotK2:Int=17;                var cellIdx: Int;
+                    cellIdx = item2.x + item2.y * levelMap.wid;
                     var flag3: Bool;
-                    if (n >= value5.fastSpots.length) {
+                    if (cellIdx >= levelMap.fastSpots.length) {
                         flag3 = false;
                     } else {
                         var fastSpot: SpotFlags;
-                        fastSpot = value5.fastSpots[n];
+                        fastSpot = levelMap.fastSpots[cellIdx];
                         if (fastSpot != null && (spotK2 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK2 != 0) { flag3 = true; } else { flag3 = false; }
                     }
                     var flag4: Bool;
                     if (!flag3) {
-                        var value3: LevelMap = (this._level == null ? null : this._level.map);
+                        var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                         var x2: Int;
                         x2 = item2.x;
-                        var n2: Int;
-                        n2 = item2.y - 1;
+                        var aboveItemY: Int;
+                        aboveItemY = item2.y - 1;
                         var flag6: Bool;
-                        if (x2 >= 0 && x2 < value3.wid && n2 >= 0 && n2 < value3.hei) {
-                            flag6 = value3.collisions[x2 + n2 * value3.wid] & 1 != 0;
+                        if (x2 >= 0 && x2 < levelMap.wid && aboveItemY >= 0 && aboveItemY < levelMap.hei) {
+                            flag6 = levelMap.collisions[x2 + aboveItemY * levelMap.wid] & 1 != 0;
                         } else {
                             flag6 = true;
                         }
@@ -228,10 +228,10 @@ class Blobby extends en.Mob {
                         var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                         var x4: Int;
                         x4 = item2.x;
-                        var n3: Int;
-                        n3 = item2.y + 1;
-                        if (x4 >= 0 && x4 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) {
-                            fn = levelMap3.collisions[x4 + n3 * levelMap3.wid] & 1 != 0;
+                        var belowItemY: Int;
+                        belowItemY = item2.y + 1;
+                        if (x4 >= 0 && x4 < levelMap3.wid && belowItemY >= 0 && belowItemY < levelMap3.hei) {
+                            fn = levelMap3.collisions[x4 + belowItemY * levelMap3.wid] & 1 != 0;
                         } else {
                             fn = true;
                         }
@@ -325,13 +325,13 @@ class Blobby extends en.Mob {
                                 var levelMap9: LevelMap = (this2._level == null ? null : this2._level.map);
                                 var flag12: Int;
                                 flag12 = cast(flag,Int);
-                                var n8: Int;
-                                n8 = n4 + n5 * levelMap9.wid;
-                                if (n8 >= levelMap9.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = n4 + n5 * levelMap9.wid;
+                                if (cellIdx >= levelMap9.fastSpots.length) {
                                     flag10 = false;
                                 } else {
                                     var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap9.fastSpots[n8];
+                                    fastSpot2 = levelMap9.fastSpots[cellIdx];
                                     var flag13: Bool;
                                     if (fastSpot2 != null && (flag12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << flag12 != 0) { flag13 = true; } else { flag13 = false; }
                                     flag10 = flag13;
@@ -387,13 +387,13 @@ class Blobby extends en.Mob {
                                     var levelMap13: LevelMap = (this2._level == null ? null : this2._level.map);
                                     var flag18: Int;
                                     flag18 = cast(flag,Int);
-                                    var n12: Int;
-                                    n12 = cx + cy * levelMap13.wid;
-                                    if (n12 >= levelMap13.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = cx + cy * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag16 = false;
                                     } else {
                                         var fastSpot3: SpotFlags;
-                                        fastSpot3 = levelMap13.fastSpots[n12];
+                                        fastSpot3 = levelMap13.fastSpots[cellIdx];
                                         var flag19: Bool;
                                         if (fastSpot3 != null && (flag18 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << flag18 != 0) { flag19 = true; } else { flag19 = false; }
                                         flag16 = flag19;
@@ -413,16 +413,16 @@ class Blobby extends en.Mob {
                     if (flag14) {
                         flag20 = false;
                     } else {
-                        var n13: Int;
-                        n13 = cy - n5;
-                        var n14: Int;
-                        n14 = cx - n4;
-                        var n15: Int;
-                        n15 = (n13 < 0 ? -n13 : n13);
-                        var n16: Int;
-                        n16 = (n14 < 0 ? -n14 : n14);
+                        var diff: Int;
+                        diff = cy - n5;
+                        var diff2: Int;
+                        diff2 = cx - n4;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag21: Bool;
-                        flag21 = n15 > n16;
+                        flag21 = absDiff > absDiff2;
                         if (flag21){
                             var n18: Int;
                             n18 = n4;
@@ -434,24 +434,24 @@ class Blobby extends en.Mob {
                             cy = cx2;
                         }
                         if (cx < n4) {
-                            var n19: Int;
-                            n19 = n4;
+                            var cx2: Int;
+                            cx2 = n4;
                             n4 = cx;
-                            cx = n19;
-                            var n20: Int;
-                            n20 = n5;
+                            cx = cx2;
+                            var cy2: Int;
+                            cy2 = n5;
                             n5 = cy;
-                            cy = n20;
+                            cy = cy2;
                         }
-                        var n21: Int;
-                        n21 = cx - n4;
-                        var n22: Int;
-                        n22 = cy - n5;
-                        var n23: Int;
-                        var n24: Int = (n22 < 0 ? -n22 : n22);
-                        n23 = Math.floor(n24);
+                        var diff3: Int;
+                        diff3 = cx - n4;
+                        var diff4: Int;
+                        diff4 = cy - n5;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n25: Int;
-                        n25 = Math.floor(n21 / 2.0);
+                        n25 = Math.floor(diff3 / 2.0);
                         var n11: Int;
                         n11 = n5;
                         var value6: Int;
@@ -459,9 +459,9 @@ class Blobby extends en.Mob {
                         var flag22: Bool;
                         flag22 = true;
                         if (flag21) {
-                            var n17: Int;
-                            n17 = cx + 1;
-                            for (i5 in n4...n17) {
+                            var rightCx: Int;
+                            rightCx = cx + 1;
+                            for (i5 in n4...rightCx) {
                                 var levelMap14: LevelMap = (this2._level == null ? null : this2._level.map);
                                 var flag15: Bool;
                                 if (levelMap14 == null) {
@@ -504,13 +504,13 @@ class Blobby extends en.Mob {
                                             var levelMap17: LevelMap = (this2._level == null ? null : this2._level.map);
                                             var flag24: Int;
                                             flag24 = cast(flag,Int);
-                                            var n29: Int;
-                                            n29 = n11 + i5 * levelMap17.wid;
-                                            if (n29 >= levelMap17.fastSpots.length) {
+                                            var cellIdx: Int;
+                                            cellIdx = n11 + i5 * levelMap17.wid;
+                                            if (cellIdx >= levelMap17.fastSpots.length) {
                                                 flag15 = false;
                                             } else {
                                                 var fastSpot4: SpotFlags;
-                                                fastSpot4 = levelMap17.fastSpots[n29];
+                                                fastSpot4 = levelMap17.fastSpots[cellIdx];
                                                 var flag25: Bool;
                                                 if (fastSpot4 != null && (flag24 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << flag24 != 0) { flag25 = true; } else { flag25 = false; }
                                                 flag15 = flag25;
@@ -526,18 +526,18 @@ class Blobby extends en.Mob {
                                     flag22 = false;
                                     break;
                                 }
-                                var n30: Int;
-                                n30 = n25 - n23;
-                                n25 = n30;
-                                if (n30 < 0) {
+                                var diff: Int;
+                                diff = n25 - absDiff4;
+                                n25 = diff;
+                                if (diff < 0) {
                                     n11 += value6;
-                                    n25 += n21;
+                                    n25 += diff3;
                                 }
                             }
                         } else {
-                            var n31: Int;
-                            n31 = cx + 1;
-                            for (i6 in n4...n31) {
+                            var rightCx: Int;
+                            rightCx = cx + 1;
+                            for (i6 in n4...rightCx) {
                                 var levelMap18: LevelMap = (this2._level == null ? null : this2._level.map);
                                 var flag26: Bool;
                                 if (levelMap18 == null) {
@@ -580,13 +580,13 @@ class Blobby extends en.Mob {
                                             var levelMap21: LevelMap = (this2._level == null ? null : this2._level.map);
                                             var flag28: Int;
                                             flag28 = cast(flag,Int);
-                                            var n34: Int;
-                                            n34 = i6 + n11 * levelMap21.wid;
-                                            if (n34 >= levelMap21.fastSpots.length) {
+                                            var cellIdx: Int;
+                                            cellIdx = i6 + n11 * levelMap21.wid;
+                                            if (cellIdx >= levelMap21.fastSpots.length) {
                                                 flag26 = false;
                                             } else {
                                                 var fastSpot5: SpotFlags;
-                                                fastSpot5 = levelMap21.fastSpots[n34];
+                                                fastSpot5 = levelMap21.fastSpots[cellIdx];
                                                 var flag29: Bool;
                                                 if (fastSpot5 != null && (flag28 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << flag28 != 0) { flag29 = true; } else { flag29 = false; }
                                                 flag26 = flag29;
@@ -602,12 +602,12 @@ class Blobby extends en.Mob {
                                     flag22 = false;
                                     break;
                                 }
-                                var n35: Int;
-                                n35 = n25 - n23;
-                                n25 = n35;
-                                if (n35 < 0) {
+                                var diff: Int;
+                                diff = n25 - absDiff4;
+                                n25 = diff;
+                                if (diff < 0) {
                                     n11 += value6;
-                                    n25 += n21;
+                                    n25 += diff3;
                                 }
                             }
                         }
@@ -626,9 +626,9 @@ class Blobby extends en.Mob {
                         all5 = dh.all[i7];
                         var x5: Int;
                         x5 = (all5.item : h2d.col.IPoint).x;
-                        var value7: Float;
-                        value7 = x5 - this.aTarget.cx;
-                        flag30 = (aTargetDx > 0.0 ? 1 : (aTargetDx < 0.0 ? -1 : 0)) == (value7 > 0.0 ? 1 : (value7 < 0.0 ? -1 : 0));
+                        var dx: Float;
+                        dx = x5 - this.aTarget.cx;
+                        flag30 = (aTargetDx > 0.0 ? 1 : (aTargetDx < 0.0 ? -1 : 0)) == (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0));
                     } else {
                         flag30 = false;
                     }
@@ -663,11 +663,11 @@ class Blobby extends en.Mob {
                     all8 = dh.all[i8];
                     var score3: Float;
                     score3 = all8.score;
-                    var value13: Float;
-                    value13 = Math.sqrt((value8 - value11) * (value8 - value11) + (value10 - value12) * (value10 - value12));
+                    var dist: Float;
+                    dist = Math.sqrt((value8 - value11) * (value8 - value11) + (value10 - value12) * (value10 - value12));
                     var inf3: Rows.MobSkillRow;
                     inf3 = inf;
-                    all8.score = score3 + -Math.abs(value13 - cast(inf3.props.x, Float));
+                    all8.score = score3 + -Math.abs(dist - cast(inf3.props.x, Float));
                 }
             }
             for (i9 in 0...dh.elementsCount) {
@@ -720,8 +720,8 @@ class Blobby extends en.Mob {
             if (aTarget9 == null) {
                 dir3 = this.dir;
             } else {
-                var value19: Float = this.cx + this.xr;
-                dir3 = ((aTarget9.cx + aTarget9.xr) * 24.0 < value19 * 24.0 ? -1 : 1);
+                var cellX: Float = this.cx + this.xr;
+                dir3 = ((aTarget9.cx + aTarget9.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
             }
             var dir4: Int = (dir3 >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != dir4) {
@@ -729,18 +729,18 @@ class Blobby extends en.Mob {
             }
             @:bypassAccessor this.dir = dir4;
             var fx2: Fx = this._level.fx;
-            var value20: Float = this.cx + this.xr;
-            var value21: Float = this.cy + this.yr;
+            var cellX: Float = this.cx + this.xr;
+            var cellY: Float = this.cy + this.yr;
             if (this._infos == null) {
-                var get2: Rows.MobRow = Data.mob.byId.get(this.type);
-                this._infos = get2;
+                var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                this._infos = mobData;
             }
             var flesh: Null<Int> = this._infos.flesh1;
             if (this._infos == null) {
-                var get3: Rows.MobRow = Data.mob.byId.get(this.type);
-                this._infos = get3;
+                var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                this._infos = mobData;
             }
-            fx2.dirtExplosion(value20 * 24.0, value21 * 24.0, 3.0, cast(flesh, Int), cast(this._infos.flesh2, Int), true);
+            fx2.dirtExplosion(cellX * 24.0, cellY * 24.0, 3.0, cast(flesh, Int), cast(this._infos.flesh2, Int), true);
             var _tween: Tween = this.tw.createS(this.sprScaleY, 1.0, TType.TElasticEnd, inf.lockAiAfter);
             var fn4: (Void -> Float) = function(): Float {return this.sprScaleX=2.0-this.sprScaleY;};
             var fn3: (Void -> Void);
@@ -768,11 +768,11 @@ class Blobby extends en.Mob {
             return;
         };
         atk3.dynOnAttackAnim = () -> {
-            var fn5: pr.Level;
-            var value6: en.mob.Blobby;
-            var get2: Rows.MobRow;
+            var level: pr.Level;
+            var blobby: en.mob.Blobby;
+            var mobData: Rows.MobRow;
             var mob: Rows.MobRow;
-            var get3: Rows.MobRow;
+            var mobData2: Rows.MobRow;
             var mob2: Rows.MobRow;
             var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
             if (!play.destroyed && play.stack.length > 0) {
@@ -783,17 +783,17 @@ class Blobby extends en.Mob {
             var stop: Int = 6;
             var count: Int = 4;
             for (i in 0...count) {
-                var fx2:Fx=this._level.fx;        var value22: Float = (this.cx + this.xr) * 24.0 + (i * (stop - start) / count + Math.random() * 0.35 * (Std.random(2) * 2 - 1) + start) * 24.0;var value23=(this.cy+this.yr)*24.0;
+                var fx2:Fx=this._level.fx;        var x: Float = (this.cx + this.xr) * 24.0 + (i * (stop - start) / count + Math.random() * 0.35 * (Std.random(2) * 2 - 1) + start) * 24.0;var yPx=(this.cy+this.yr)*24.0;
                 if (this._infos == null) {
-                    get2 = Data.mob.byId.get(this.type);
-                    this._infos = get2;
+                    mobData = Data.mob.byId.get(this.type);
+                    this._infos = mobData;
                 }
                 var flesh=this._infos.flesh1;
                 if (this._infos == null) {
-                    get3 = Data.mob.byId.get(this.type);
-                    this._infos = get3;
+                    mobData2 = Data.mob.byId.get(this.type);
+                    this._infos = mobData2;
                 }
-                fx2.dirtExplosion(value22,value23,5.0,cast(flesh,Int),cast(this._infos.flesh2,Int),true);
+                fx2.dirtExplosion(x,yPx,5.0,cast(flesh,Int),cast(this._infos.flesh2,Int),true);
             }
             return;
         };
@@ -818,74 +818,74 @@ class Blobby extends en.Mob {
             var n38: Int;
             var n39: Int;
             var fn6: ((Int, Int) -> Bool);
-            var get2: tool.Cooldown.ToolCdInst;
+            var toolCdInst: tool.Cooldown.ToolCdInst;
             var flag5: Bool;
             var tr0_var361_2: Bool;
-            var tr0_var9: level.LevelMap;
-            var tr0_var129: level.LevelMap;
-            var tr0_var16: level.LevelMap;
-            var tr0_var215: level.LevelMap;
-            var tr0_var41: level.LevelTypes.SpotFlags;
-            var tr0_var231: level.LevelMap;
-            var tr0_var35: level.LevelMap;
-            var tr0_var322: level.LevelMap;
-            var tr0_var332: level.LevelTypes.SpotFlags;
+            var levelMap: level.LevelMap;
+            var levelMap2: level.LevelMap;
+            var levelMap3: level.LevelMap;
+            var levelMap4: level.LevelMap;
+            var fastSpot: level.LevelTypes.SpotFlags;
+            var levelMap5: level.LevelMap;
+            var levelMap6: level.LevelMap;
+            var levelMap7: level.LevelMap;
+            var fastSpot2: level.LevelTypes.SpotFlags;
             var tr0_var354: Int;
-            var tr0_var364: level.LevelMap;
-            var tr0_var397: level.LevelMap;
-            var tr0_var451: level.LevelMap;
-            var tr0_var461: level.LevelTypes.SpotFlags;
-            var tr0_var480: level.LevelMap;
-            var tr0_var516: level.LevelMap;
-            var tr0_var573: level.LevelMap;
-            var tr0_var584: level.LevelTypes.SpotFlags;
+            var levelMap8: level.LevelMap;
+            var levelMap9: level.LevelMap;
+            var levelMap10: level.LevelMap;
+            var fastSpot3: level.LevelTypes.SpotFlags;
+            var levelMap11: level.LevelMap;
+            var levelMap12: level.LevelMap;
+            var levelMap13: level.LevelMap;
+            var fastSpot4: level.LevelTypes.SpotFlags;
             var tr0_var615: Int;
             var tr0_rtFlag0:Bool = false;
             var tr0_rtLimit0:Null<Int> = null;
             var tr0_rtOwner0:Entity = this;
-            var tr0_var13: Bool;
+            var hasColl: Bool;
             if (Std.is(inf, en.inter.Door) || Std.is(inf, en.active.EtheralDoorSocle)) {
                 if (this._level == null) {
-                    tr0_var9 = null;
+                    levelMap = null;
                 } else {
-                    tr0_var9 = this._level.map;
+                    levelMap = this._level.map;
                 }
                 var tr0_eCx: Int = inf.cx;
                 var tr0_eCy: Int = inf.cy;
-                tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
             } else {
-                tr0_var13 = false;
+                hasColl = false;
             }
-            if (tr0_var13) {
+            if (hasColl) {
                 tr0_var361_2 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
             } else {
-                var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var tr0_var115: Int = Std.int((inf.cx + inf.xr) * 24.0 / 24.0);
-                var tr0_var126: Int = Std.int(((inf.cy + inf.yr) * 24.0 - inf.hei * 0.5) / 24.0);
+                var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var infCx: Int = Std.int((inf.cx + inf.xr) * 24.0 / 24.0);
+                var infCenterCy: Int = Std.int(((inf.cy + inf.yr) * 24.0 - inf.hei * 0.5) / 24.0);
                 if (tr0_rtLimit0 != null) {
-                    var tr0_var127: Int = tr0_var95;
-                    var tr0_var29: Int = tr0_var106;
-                    var tr0_var30: Int = tr0_var115;
-                    var tr0_var31: Int = tr0_var126;
+                    var tr0_var127: Int = cx;
+                    var tr0_var29: Int = centerCy;
+                    var tr0_var30: Int = infCx;
+                    var tr0_var31: Int = infCenterCy;
                     if (tr0_rtOwner0._level == null) {
-                        tr0_var129 = null;
+                        levelMap2 = null;
                     } else {
-                        tr0_var129 = tr0_rtOwner0._level.map;
+                        levelMap2 = tr0_rtOwner0._level.map;
                     }
                     var tr0_var37: Bool;
-                    if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                    if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (tr0_rtFlag0) {
                             if (tr0_rtOwner0._level == null) {
-                                tr0_var16 = null;
+                                levelMap3 = null;
                             } else {
-                                tr0_var16 = tr0_rtOwner0._level.map;
+                                levelMap3 = tr0_rtOwner0._level.map;
                             }
-                            if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                    if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                        var tr0_rtIndex = tr0_var106 - 1;
-                                        tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                        var tr0_rtIndex = centerCy - 1;
+                                        tr0_var37 = cx >= 0 && cx < levelMap3.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap3.hei && levelMap3.collisions[cx + (tr0_rtIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         tr0_var37 = true;
                                     }
@@ -904,17 +904,17 @@ class Blobby extends en.Mob {
                     var tr0_var40: Bool;
                     if (!tr0_var37) {
                         if (tr0_rtOwner0._level == null) {
-                            tr0_var215 = null;
+                            levelMap4 = null;
                         } else {
-                            tr0_var215 = tr0_rtOwner0._level.map;
+                            levelMap4 = tr0_rtOwner0._level.map;
                         }
                         var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                        var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                        if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                        var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             tr0_var40 = false;
                         } else {
-                            tr0_var41 = tr0_var215.fastSpots[tr0_var220];
-                            if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                            fastSpot = levelMap4.fastSpots[cellIdx];
+                            if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                         }
                     } else {
                         tr0_var40 = true;
@@ -922,23 +922,23 @@ class Blobby extends en.Mob {
                     var tr0_var341: Bool;
                     if (tr0_var40) {
                         if (tr0_rtOwner0._level == null) {
-                            tr0_var231 = null;
+                            levelMap5 = null;
                         } else {
-                            tr0_var231 = tr0_rtOwner0._level.map;
+                            levelMap5 = tr0_rtOwner0._level.map;
                         }
                         var tr0_var44: Bool;
-                        if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                        if (!(infCx >= 0 && infCx < levelMap5.wid && infCenterCy >= 0 && infCenterCy < levelMap5.hei) || levelMap5.hasColl(infCx, infCenterCy) && levelMap5.collisions[infCx + infCenterCy * levelMap5.wid] & 4 == 0) {
                             if (tr0_rtFlag0) {
                                 if (tr0_rtOwner0._level == null) {
-                                    tr0_var35 = null;
+                                    levelMap6 = null;
                                 } else {
-                                    tr0_var35 = tr0_rtOwner0._level.map;
+                                    levelMap6 = tr0_rtOwner0._level.map;
                                 }
-                                if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                    if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                        if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                            var tr0_rtIndex = tr0_var126 - 1;
-                                            tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                if (infCx >= 0 && infCx < levelMap6.wid && infCenterCy >= 0 && infCenterCy < levelMap6.hei) {
+                                    if (levelMap6.collisions[infCx + infCenterCy * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(infCx, infCenterCy + 1)) {
+                                            var tr0_rtIndex = infCenterCy - 1;
+                                            tr0_var44 = infCx >= 0 && infCx < levelMap6.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap6.hei && levelMap6.collisions[infCx + (tr0_rtIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             tr0_var44 = true;
                                         }
@@ -957,17 +957,17 @@ class Blobby extends en.Mob {
                         var tr0_var45: Bool;
                         if (!tr0_var44) {
                             if (tr0_rtOwner0._level == null) {
-                                tr0_var322 = null;
+                                levelMap7 = null;
                             } else {
-                                tr0_var322 = tr0_rtOwner0._level.map;
+                                levelMap7 = tr0_rtOwner0._level.map;
                             }
                             var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                            var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                            if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                            var cellIdx: Int = infCx + infCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 tr0_var45 = false;
                             } else {
-                                tr0_var332 = tr0_var322.fastSpots[tr0_var327];
-                                if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                fastSpot2 = levelMap7.fastSpots[cellIdx];
+                                if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                             }
                         } else {
                             tr0_var45 = true;
@@ -979,16 +979,16 @@ class Blobby extends en.Mob {
                     if (tr0_var341) {
                         tr0_var361_2 = false;
                     } else {
-                        var tr0_var344: Int = tr0_var126 - tr0_var106;
-                        var tr0_var345: Int = tr0_var115 - tr0_var95;
-                        var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                        var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                        var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                        var diff: Int = infCenterCy - centerCy;
+                        var diff2: Int = infCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var tr0_var350: Bool = absDiff > absDiff2;
                         if (tr0_var350) {
-                            tr0_var127 = tr0_var106;
-                            tr0_var29 = tr0_var95;
-                            tr0_var30 = tr0_var126;
-                            tr0_var31 = tr0_var115;
+                            tr0_var127 = centerCy;
+                            tr0_var29 = cx;
+                            tr0_var30 = infCenterCy;
+                            tr0_var31 = infCx;
                         }
                         if (tr0_var30 < tr0_var127) {
                             var tr0_var351: Int = tr0_var127;
@@ -998,34 +998,34 @@ class Blobby extends en.Mob {
                             tr0_var29 = tr0_var31;
                             tr0_var31 = tr0_var352;
                         }
-                        var tr0_var353: Int = tr0_var30 - tr0_var127;
-                        var tr0_var354: Int = tr0_var31 - tr0_var29;
-                        var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                        var tr0_var356: Int = Math.floor(tr0_var356T);
-                        var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                        var diff3: Int = tr0_var30 - tr0_var127;
+                        var diff4: Int = tr0_var31 - tr0_var29;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var tr0_var360: Int = Math.floor(diff3 / 2.0);
                         var tr0_var49: Int = tr0_var29;
                         var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                         var tr0_var361: Bool = true;
                         if (tr0_var350) {
-                            for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
+                            for (i in tr0_var127...(tr0_var30 + 1)) {
                                 if (tr0_rtOwner0._level == null) {
-                                    tr0_var364 = null;
+                                    levelMap8 = null;
                                 } else {
-                                    tr0_var364 = tr0_rtOwner0._level.map;
+                                    levelMap8 = tr0_rtOwner0._level.map;
                                 }
                                 var tr0_var58: Bool;
-                                if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var397 = null;
+                                            levelMap9 = null;
                                         } else {
-                                            tr0_var397 = tr0_rtOwner0._level.map;
+                                            levelMap9 = tr0_rtOwner0._level.map;
                                         }
-                                        if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                            if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                    var tr0_rtIndex = tr0_var362 - 1;
-                                                    tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                        if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                            if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
+                                                if (levelMap9.hasColl(tr0_var49, i + 1)) {
+                                                    var tr0_rtIndex = i - 1;
+                                                    tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap9.hei && levelMap9.collisions[tr0_var49 + (tr0_rtIndex) * levelMap9.wid] & 512 != 0;
                                                 } else {
                                                     tr0_var58 = true;
                                                 }
@@ -1044,17 +1044,17 @@ class Blobby extends en.Mob {
                                 var tr0_var60: Bool;
                                 if (!tr0_var58) {
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var451 = null;
+                                        levelMap10 = null;
                                     } else {
-                                        tr0_var451 = tr0_rtOwner0._level.map;
+                                        levelMap10 = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                    var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                    if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                    var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         tr0_var60 = false;
                                     } else {
-                                        tr0_var461 = tr0_var451.fastSpots[tr0_var456];
-                                        if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
+                                        if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                     }
                                 } else {
                                     tr0_var60 = true;
@@ -1063,33 +1063,33 @@ class Blobby extends en.Mob {
                                     tr0_var361 = false;
                                     break;
                                 }
-                                var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                tr0_var360 = tr0_var471;
-                                if (tr0_var471 < 0) {
+                                var diff: Int = tr0_var360 - absDiff4;
+                                tr0_var360 = diff;
+                                if (diff < 0) {
                                     tr0_var49 += tr0_var50;
-                                    tr0_var360 += tr0_var353;
+                                    tr0_var360 += diff3;
                                 }
                             }
                         } else {
-                            for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
+                            for (i in tr0_var127...(tr0_var30 + 1)) {
                                 if (tr0_rtOwner0._level == null) {
-                                    tr0_var480 = null;
+                                    levelMap11 = null;
                                 } else {
-                                    tr0_var480 = tr0_rtOwner0._level.map;
+                                    levelMap11 = tr0_rtOwner0._level.map;
                                 }
                                 var tr0_var571: Bool;
-                                if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var516 = null;
+                                            levelMap12 = null;
                                         } else {
-                                            tr0_var516 = tr0_rtOwner0._level.map;
+                                            levelMap12 = tr0_rtOwner0._level.map;
                                         }
-                                        if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                            if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                        if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
+                                            if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
+                                                if (levelMap12.hasColl(i, tr0_var49 + 1)) {
                                                     var tr0_rtIndex = tr0_var49 - 1;
-                                                    tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                    tr0_var571 = i >= 0 && i < levelMap12.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap12.hei && levelMap12.collisions[i + (tr0_rtIndex) * levelMap12.wid] & 512 != 0;
                                                 } else {
                                                     tr0_var571 = true;
                                                 }
@@ -1108,17 +1108,17 @@ class Blobby extends en.Mob {
                                 var tr0_var581: Bool;
                                 if (!tr0_var571) {
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var573 = null;
+                                        levelMap13 = null;
                                     } else {
-                                        tr0_var573 = tr0_rtOwner0._level.map;
+                                        levelMap13 = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                    var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                    if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                    var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         tr0_var581 = false;
                                     } else {
-                                        tr0_var584 = tr0_var573.fastSpots[tr0_var578];
-                                        if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
+                                        if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                     }
                                 } else {
                                     tr0_var581 = true;
@@ -1127,35 +1127,35 @@ class Blobby extends en.Mob {
                                     tr0_var361 = false;
                                     break;
                                 }
-                                var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                tr0_var360 = tr0_var594;
-                                if (tr0_var594 < 0) {
+                                var diff: Int = tr0_var360 - absDiff4;
+                                tr0_var360 = diff;
+                                if (diff < 0) {
                                     tr0_var49 += tr0_var50;
-                                    tr0_var360 += tr0_var353;
+                                    tr0_var360 += diff3;
                                 }
                             }
                         }
                         tr0_var361_2 = tr0_var361;
                     }
                 } else {
-                    var tr0_var598: Int = tr0_var95;
-                    var tr0_var599: Int = tr0_var106;
-                    var tr0_var600: Int = tr0_var115;
-                    var tr0_var601: Int = tr0_var126;
+                    var tr0_var598: Int = cx;
+                    var tr0_var599: Int = centerCy;
+                    var tr0_var600: Int = infCx;
+                    var tr0_var601: Int = infCenterCy;
                     var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                    if (!(tr0_var61(cx, centerCy) && tr0_var61(infCx, infCenterCy))) {
                         tr0_var361_2 = false;
                     } else {
-                        var tr0_var605: Int = tr0_var126 - tr0_var106;
-                        var tr0_var606: Int = tr0_var115 - tr0_var95;
-                        var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                        var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                        var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                        var diff: Int = infCenterCy - centerCy;
+                        var diff2: Int = infCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var tr0_var611: Bool = absDiff > absDiff2;
                         if (tr0_var611) {
-                            tr0_var598 = tr0_var106;
-                            tr0_var599 = tr0_var95;
-                            tr0_var600 = tr0_var126;
-                            tr0_var601 = tr0_var115;
+                            tr0_var598 = centerCy;
+                            tr0_var599 = cx;
+                            tr0_var600 = infCenterCy;
+                            tr0_var601 = infCx;
                         }
                         if (tr0_var600 < tr0_var598) {
                             var tr0_var612: Int = tr0_var598;
@@ -1165,38 +1165,38 @@ class Blobby extends en.Mob {
                             tr0_var599 = tr0_var601;
                             tr0_var601 = tr0_var613;
                         }
-                        var tr0_var614: Int = tr0_var600 - tr0_var598;
-                        var tr0_var615: Int = tr0_var601 - tr0_var599;
-                        var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                        var tr0_var619: Int = Math.floor(tr0_var619T);
-                        var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                        var diff3: Int = tr0_var600 - tr0_var598;
+                        var diff4: Int = tr0_var601 - tr0_var599;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var tr0_var623: Int = Math.floor(diff3 / 2.0);
                         var tr0_var624: Int = tr0_var599;
                         var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                         var tr0_var626: Bool = true;
                         if (tr0_var611) {
-                            for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                if (!tr0_var61(tr0_var624, tr0_var630)) {
+                            for (i in tr0_var598...(tr0_var600 + 1)) {
+                                if (!tr0_var61(tr0_var624, i)) {
                                     tr0_var626 = false;
                                     break;
                                 }
-                                var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                tr0_var623 = tr0_var633;
-                                if (tr0_var633 < 0) {
+                                var diff: Int = tr0_var623 - absDiff4;
+                                tr0_var623 = diff;
+                                if (diff < 0) {
                                     tr0_var624 += tr0_var625;
-                                    tr0_var623 += tr0_var614;
+                                    tr0_var623 += diff3;
                                 }
                             }
                         } else {
-                            for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                if (!tr0_var61(tr0_var640, tr0_var624)) {
+                            for (i in tr0_var598...(tr0_var600 + 1)) {
+                                if (!tr0_var61(i, tr0_var624)) {
                                     tr0_var626 = false;
                                     break;
                                 }
-                                var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                tr0_var623 = tr0_var643;
-                                if (tr0_var643 < 0) {
+                                var diff: Int = tr0_var623 - absDiff4;
+                                tr0_var623 = diff;
+                                if (diff < 0) {
                                     tr0_var624 += tr0_var625;
-                                    tr0_var623 += tr0_var614;
+                                    tr0_var623 += diff3;
                                 }
                             }
                         }
@@ -1217,17 +1217,17 @@ class Blobby extends en.Mob {
                     flag31 = true;
                 } else {
                     var frames: Float = Math.ffloor(value25 * 1000.0) / 1000.0;
-                    get2 = cd2.fastCheck.get(cd2.key("oneBodySlamSFX"));
-                    if (get2 != null && frames < get2.frames && false) {} else {
-                        if (frames <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
+                    toolCdInst = cd2.fastCheck.get(cd2.key("oneBodySlamSFX"));
+                    if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
+                        if (frames <= 0.0 && toolCdInst != null) {
+                            if (toolCdInst != null) {
+                                cd2.cdList.remove(toolCdInst);
+                                toolCdInst.frames = 0.0;
+                                cd2.fastCheck.remove(toolCdInst.k);
                             }
                         } else {
-                            if (get2 != null) {
-                                get2.frames = frames;
+                            if (toolCdInst != null) {
+                                toolCdInst.frames = frames;
                             } else {
                                 var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1950351360, frames);
                                 cd2.fastCheck.set(cd2.key("oneBodySlamSFX"), cdInst);
@@ -1293,18 +1293,18 @@ class Blobby extends en.Mob {
                 value24 = 1.0;
             }
             b.removeAllLights(true);
-            var value6: Float = 0.9 + Math.random() * 0.20000000000000007;
-            b.createLight(16758801, 1.2 * cast(value24, Float), 5.0 * value6, 0.35);
+            var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
+            b.createLight(16758801, 1.2 * cast(value24, Float), 5.0 * rand, 0.35);
             b.enableDefaultGravity(null);
             b.maxDist = cast(inf2.props.distance, Float) * 24.0;
             if (this._infos == null) {
-                var get2: Rows.MobRow = Data.mob.byId.get(this.type);
-                this._infos = get2;
+                var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                this._infos = mobData;
             }
             b.trailColor1 = cast(this._infos.flesh1, Int);
             if (this._infos == null) {
-                var get3: Rows.MobRow = Data.mob.byId.get(this.type);
-                this._infos = get3;
+                var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                this._infos = mobData;
             }
             b.trailColor2 = cast(this._infos.flesh2, Int);
             b.tail = en.BulletTail.Line(16758801, 0.4, null);
@@ -1368,12 +1368,12 @@ class Blobby extends en.Mob {
                 var flag2: Bool;
                 if (!hasColl) {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                    var n: Int = this.cy + 1;
-                    if (caseX >= 0 && caseX < levelMap2.wid && n >= 0 && n < levelMap2.hei) {
-if (caseX >= 0 && caseX < levelMap2.wid && n >= 0 && n < levelMap2.hei) {
-if (levelMap2.collisions[caseX + n * levelMap2.wid] & 8 != 0) {
-                        if (levelMap2.hasColl(caseX, n + 1)) {
-                            flag2 = ({ var probeY: Int = n - 1; caseX >= 0 && caseX < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[caseX + probeY * levelMap2.wid] & 512 != 0; });
+                    var belowCy: Int = this.cy + 1;
+                    if (caseX >= 0 && caseX < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei) {
+if (caseX >= 0 && caseX < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei) {
+if (levelMap2.collisions[caseX + belowCy * levelMap2.wid] & 8 != 0) {
+                        if (levelMap2.hasColl(caseX, belowCy + 1)) {
+                            flag2 = ({ var probeY: Int = belowCy - 1; caseX >= 0 && caseX < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[caseX + probeY * levelMap2.wid] & 512 != 0; });
                         } else {
                             flag2 = true;
                         }
@@ -1387,17 +1387,17 @@ if (levelMap2.collisions[caseX + n * levelMap2.wid] & 8 != 0) {
                 }
                 var flag3: Bool;
                 if (flag2) {
-                    var map: LevelMap;
-                    map = this._level.map;
+                    var levelMap: LevelMap;
+                    levelMap = this._level.map;
                     var spotK: Int = cast 5;
-                    var n2: Int;
-                    n2 = this.cx + this.cy * map.wid;
+                    var cellIdx: Int;
+                    cellIdx = this.cx + this.cy * levelMap.wid;
                     var flag4: Bool;
-                    if (n2 >= map.fastSpots.length) {
+                    if (cellIdx >= levelMap.fastSpots.length) {
                         flag4 = false;
                     } else {
                         var fastSpot: SpotFlags;
-                        fastSpot = map.fastSpots[n2];
+                        fastSpot = levelMap.fastSpots[cellIdx];
                         if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag4 = true; } else { flag4 = false; }
                     }
                     flag3 = !flag4;

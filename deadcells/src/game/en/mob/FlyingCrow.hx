@@ -124,8 +124,8 @@ class FlyingCrow extends en.Mob {
                         }
                         var value3: Float;
                         value3 = value * value2;
-                        var value4: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
-                        dmg = value4;
+                        var dmg2: Float = (Type.typeof(values[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
+                        dmg = dmg2;
                     }
                 } else {
                     if (rangeRng == null) {
@@ -168,23 +168,23 @@ class FlyingCrow extends en.Mob {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var hero: en.Hero = this.hero;
-        var value: Float;
+        var dist: Float;
         if (hero == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (hero == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float;
-                value3 = this.cx + this.xr - (hero.cx + hero.xr);
-                var value4: Float;
-                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float;
+                dx = this.cx + this.xr - (hero.cx + hero.xr);
+                var centerY: Float;
+                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        if (value > 30.0) {
+        if (dist > 30.0) {
             super.destroy();
         }
         if (this.isNew) {

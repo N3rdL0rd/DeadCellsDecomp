@@ -30,8 +30,8 @@ class KillQueenCinem extends KeyframesCinematic {
         this.tw.createMs(this.endMask.alpha, 0>1.0, 1000.0).end(function(): Void {
             this.tw.createMs(this.endMask.alpha, 1>0.0, 500.0);
             var me: Audio = Audio.ME;
-            var get2: hxd.res.Sound = tool.MusicManager.get("toplighthouse_cutscene", null);
-            this.music = me.playUIEvent(get2, null);
+            var snd: hxd.res.Sound = tool.MusicManager.get("toplighthouse_cutscene", null);
+            this.music = me.playUIEvent(snd, null);
             this.next();
         });
     }
@@ -125,7 +125,7 @@ class KillQueenCinem extends KeyframesCinematic {
                             n = 0;
                         }
                     }
-                    var value3: Float = n / 2.0;
+                    var centerX2: Float = n / 2.0;
                     var value4: Float = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) / this.fxSbAdd.scaleY;
                     var n4: Int;
                     if (value4 > 0.0) {
@@ -139,7 +139,7 @@ class KillQueenCinem extends KeyframesCinematic {
                             n4 = 0;
                         }
                     }
-                    var value5: Float = n4 / 2.0;
+                    var centerY2: Float = n4 / 2.0;
                     var value6: Float = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) / this.fxSbAdd.scaleX;
                     var n7: Int;
                     if (value6 > 0.0) {
@@ -178,8 +178,8 @@ class KillQueenCinem extends KeyframesCinematic {
                     var PI2: Float = 6.283185307179586;
                     var PI: Float = 3.141592653589793;
                     var GRID: Int = 24;
-                    var centerX: Float = value3;
-                    var centerY: Float = value5;
+                    var centerX: Float = centerX2;
+                    var centerY: Float = centerY2;
                     var wid: Float = value7;
                     var hei: Float = rpHeight;
                     var frequency2: Float = frequency;
@@ -196,16 +196,16 @@ class KillQueenCinem extends KeyframesCinematic {
                     var rpY = centerY - rnd(0.0, hei, true) / 2.0;
                     p = rpOwner.fxPool.alloc(rpOwner.fxSbAdd, makeFxTile, rpX, rpY, (null : { var __alloc: Int; }), null);
                             var rtChannelWeight: Float = 1.0;
-                            var value9: Float = (((16777215 : UInt) >>> 16) : UInt);
-                            var value10: Float = ((((4443621 : UInt) >>> 16) : UInt) - value9) * rtChannelWeight;
-                            var value11: Float = value9 + value10;
+                            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+                            var value10: Float = ((((4443621 : UInt) >>> 16) : UInt) - red) * rtChannelWeight;
+                            var value11: Float = red + value10;
                             p.r = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) / 255.0;
-                            var value12: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                            var value13: Float = value12 + ((((4443621 : UInt) >>> 8 & 255) : UInt) - value12) * rtChannelWeight;
-                            p.g = Std.int((value13 > 0.0 ? value13 + 0.5 : (value13 < 0.0 ? value13 - 0.5 : 0.0))) / 255.0;
-                            var value14: Float = (((16777215 : UInt) & 255) : UInt);
-                            var value15: Float = ((((4443621 : UInt) & 255) : UInt) - value14) * rtChannelWeight;
-                            var value16: Float = value14 + value15;
+                            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                            var mixedGreen: Float = green + ((((4443621 : UInt) >>> 8 & 255) : UInt) - green) * rtChannelWeight;
+                            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+                            var blue: Float = (((16777215 : UInt) & 255) : UInt);
+                            var value15: Float = ((((4443621 : UInt) & 255) : UInt) - blue) * rtChannelWeight;
+                            var value16: Float = blue + value15;
                             p.b = Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0))) / 255.0;
                             p.scaleMul = rnd(0.98, 0.99);
                             p.setFadeS(rnd(0.98, 1.02), 0.0, 1.0);
@@ -217,8 +217,8 @@ class KillQueenCinem extends KeyframesCinematic {
                             var rnd2: Float = rnd(0.0, frequency2);
                             var pFps: Int = p.fps;
                             var pFps2: Float = pFps;
-                            var value17: Float = rnd2 * pFps2;
-                            p.delayF = value17;
+                            var delayF: Float = rnd2 * pFps2;
+                            p.delayF = delayF;
                             p.set_lifeS(rnd(0.2, 0.6));
                         }
                     }

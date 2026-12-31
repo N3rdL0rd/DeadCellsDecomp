@@ -74,8 +74,8 @@ class AlucardCoffin extends Entity {
         var _tween: Tween = this.tw.create_(function(): Dynamic { return (this.cy + this.yr) * 24.0; }, function(_setV: Dynamic): Void { var y = cast(_setV, Float); this.setPosPixel((this.cx + this.xr) * 24.0, y); }, baseY, baseY - 40.0, TType.TEaseIn, 1200.0);
         _tween.onEnd = function() {
         var arg0Glow_wireframe: HSprite = this.glow_wireframe;
-        var value: Float = this.cy + this.yr;
-        arg0Glow_wireframe.y = value * 24.0;
+        var cellY: Float = this.cy + this.yr;
+        arg0Glow_wireframe.y = cellY * 24.0;
 
         this.tw.createMs(this.glow_wireframe.alpha, 0>1.0, 1500.0);
 

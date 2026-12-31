@@ -30,10 +30,10 @@ class GameOver extends Process {
         this.f.set_isVertical(true);
         this.f.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         var zzSmooth0: Null<Bool> = null;
-        var f2: h2d.Flow = this.f;
+        var flow: h2d.Flow = this.f;
         var hSprite: HSprite = new HSprite(Assets.gameElements, "levelNameLine", 0);
-        if (f2 != null) {
-            f2.addChild(hSprite);
+        if (flow != null) {
+            flow.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = 0.0;
@@ -73,7 +73,7 @@ class GameOver extends Process {
         var centerFactorX: Null<Float> = cast 0;
         var centerFactorY: Null<Float> = cast 1;
         var zzSmooth1: Null<Bool> = null;
-        var f3: h2d.Flow = this.f;
+        var flow2: h2d.Flow = this.f;
         if (centerFactorY == null) {
             centerFactorY = 0.0;
         }
@@ -84,8 +84,8 @@ class GameOver extends Process {
             n3 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.gameElements, "levelNameLine", n3);
-        if (f3 != null) {
-            f3.addChild(hSprite2);
+        if (flow2 != null) {
+            flow2.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(centerFactorX, Float);
@@ -130,9 +130,9 @@ class GameOver extends Process {
         s.scaleY *= -1.0;
         this.f.set_minWidth(this.f.set_maxWidth((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width() : Int)));
         this.f.reflow();
-        var f4: h2d.Flow = this.f;
+        var flow: h2d.Flow = this.f;
         var y: Float = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.25 - this.f.get_outerHeight() * 0.5;
-        f4.y = y;
+        flow.y = y;
     }
 
     public function dispose(): Void {

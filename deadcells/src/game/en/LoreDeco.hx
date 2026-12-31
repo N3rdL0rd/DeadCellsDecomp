@@ -64,9 +64,9 @@ class LoreDeco {
                 if (noBloodSpriteName == null || randFrame < 0 || !atlas2.groups.exists(noBloodSpriteName)) {
                     flag = false;
                 } else {
-                    var get2: LibGroup = atlas2.groups.get(noBloodSpriteName);
-                    var numFrames = get2.frames.length;
-                    flag = randFrame < numFrames && get2.frames[randFrame] != null;
+                    var group: LibGroup = atlas2.groups.get(noBloodSpriteName);
+                    var numFrames = group.frames.length;
+                    flag = randFrame < numFrames && group.frames[randFrame] != null;
                 }
             } else {
                 flag = false;
@@ -175,9 +175,9 @@ class LoreDeco {
                         if (noBloodSpriteName == null || frame < 0 || !atlas6.groups.exists(noBloodSpriteName)) {
                             flag2 = false;
                         } else {
-                            var get4: LibGroup = atlas6.groups.get(noBloodSpriteName);
-                            var numFrames = get4.frames.length;
-                            flag2 = frame < numFrames && get4.frames[frame] != null;
+                            var group: LibGroup = atlas6.groups.get(noBloodSpriteName);
+                            var numFrames = group.frames.length;
+                            flag2 = frame < numFrames && group.frames[frame] != null;
                         }
                     } else {
                         flag2 = false;
@@ -230,8 +230,8 @@ class LoreDeco {
                         if (noBloodSpriteName == null || !atlas7.groups.exists(noBloodSpriteName)) {
                             flag = false;
                         } else {
-                            var get5: LibGroup = atlas7.groups.get(noBloodSpriteName);
-                            flag = get5.frames.length > 0 && get5.frames[0] != null;
+                            var group: LibGroup = atlas7.groups.get(noBloodSpriteName);
+                            flag = group.frames.length > 0 && group.frames[0] != null;
                         }
                     } else {
                         flag = false;
@@ -352,9 +352,9 @@ class LoreDeco {
                         if (noBloodSpriteName == null || randFrame < 0 || !atlas9.groups.exists(noBloodSpriteName)) {
                             flag = false;
                         } else {
-                            var get6: LibGroup = atlas9.groups.get(noBloodSpriteName);
-                            var numFrames = get6.frames.length;
-                            flag = randFrame < numFrames && get6.frames[randFrame] != null;
+                            var group: LibGroup = atlas9.groups.get(noBloodSpriteName);
+                            var numFrames = group.frames.length;
+                            flag = randFrame < numFrames && group.frames[randFrame] != null;
                         }
                     } else {
                         flag = false;
@@ -422,9 +422,9 @@ class LoreDeco {
                         if (noBloodSpriteName == null || randFrame < 0 || !atlas5.groups.exists(noBloodSpriteName)) {
                             flag = false;
                         } else {
-                            var get3: LibGroup = atlas5.groups.get(noBloodSpriteName);
-                            var numFrames = get3.frames.length;
-                            flag = randFrame < numFrames && get3.frames[randFrame] != null;
+                            var group: LibGroup = atlas5.groups.get(noBloodSpriteName);
+                            var numFrames = group.frames.length;
+                            flag = randFrame < numFrames && group.frames[randFrame] != null;
                         }
                     } else {
                         flag = false;
@@ -619,11 +619,11 @@ class LoreDeco {
         if (value == null) {
             value = 1.0;
         }
-        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | parseInt;
-        color.x = (n >> 16 & 255) / 255.0;
-        color.y = (n >> 8 & 255) / 255.0;
-        color.z = (n & 255) / 255.0;
-        color.w = (n >>> 24) / 255.0;
+        var color2: Int = Std.int(cast(value, Float) * 255.0) << 24 | parseInt;
+        color.x = (color2 >> 16 & 255) / 255.0;
+        color.y = (color2 >> 8 & 255) / 255.0;
+        color.z = (color2 & 255) / 255.0;
+        color.w = (color2 >>> 24) / 255.0;
     }
 
     public function addNormalMap(): Void {

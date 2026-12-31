@@ -21,9 +21,9 @@ class ForceField extends en.Interactive {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int;
             cx2 = this.cx;
-            var n: Int;
-            n = this.cy - this.cHei;
-            if (levelMap.hasCollEq(cx2, n, 225, 1) || this.cy - this.cHei <= 0) {
+            var diff: Int;
+            diff = this.cy - this.cHei;
+            if (levelMap.hasCollEq(cx2, diff, 225, 1) || this.cy - this.cHei <= 0) {
                 break;
             }
             this.cHei++;
@@ -122,30 +122,30 @@ class ForceField extends en.Interactive {
         if (this.closed && !this.cd.hasSetS("colFx", 0.06, false)) {
             this._level.fx.columnWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.cHei * 24, 5098971, 4542635);
         }
-        var flag: Bool;
+        var inRange: Bool;
         if (this._level.game.isScoring() && !this._level.game.scoring.endOpened && !this._level.game.hasCinematic()) {
             var gameHero: en.Hero = this._level.game.hero;
-            var value: Float;
+            var dist: Float;
             if (gameHero == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (gameHero == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            flag = value <= 2.0;
+            inRange = dist <= 2.0;
         } else {
-            flag = false;
+            inRange = false;
         }
-        if (flag && !this.cd.hasSetS("greet", 99999.0, false)) {
+        if (inRange && !this.cd.hasSetS("greet", 99999.0, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
             var text: String = Lang.t.get("Il y a sûrement quelque part un moyen d'ouvrir cette barrière...",null);
             if (gameHero2.life > 0 && !gameHero2.destroyed) {
@@ -155,9 +155,9 @@ class ForceField extends en.Interactive {
                     cd4 = gameHero2.cd;
                     var cd5: tool.Cooldown;
                     cd5 = gameHero2.cd;
-                    var get4: tool.Cooldown.ToolCdInst;
-                    get4 = gameHero2.cd.fastCheck.get(gameHero2.cd.key("keepSaying"));
-                    var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = gameHero2.cd.fastCheck.get(gameHero2.cd.key("keepSaying"));
+                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                     cd4.setF("keepSaying", frames / gameHero2.cd.baseFps * 0.7 * cd5.baseFps, false);
                     gameHero2.lastSay.hideBg();
                     gameHero2.lastSay.tf.set_textColor(16777215);
@@ -165,23 +165,23 @@ class ForceField extends en.Interactive {
             }
         } else {
             var gameHero3: en.Hero = this._level.game.hero;
-            var value5: Float;
+            var dist: Float;
             if (gameHero3 == null) {
-                value5 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value6: Float;
+                var distSq: Float;
                 if (gameHero3 == null) {
-                    value6 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value7: Float;
-                    value7 = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
-                    var value8: Float;
-                    value8 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero3.cy + gameHero3.yr - 0.020833333333333332 * gameHero3.hei);
-                    value6 = value7 * value7 + value8 * value8;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero3.cy + gameHero3.yr - 0.020833333333333332 * gameHero3.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value5 = Math.sqrt(value6);
+                dist = Math.sqrt(distSq);
             }
-            if (value5 > 4.0) {
+            if (dist > 4.0) {
                 var cd6: tool.Cooldown;
                 cd6 = this.cd;
                 cd6.unset("greet");

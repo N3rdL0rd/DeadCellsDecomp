@@ -83,8 +83,8 @@ class PopDamage extends Process {
         var tw2: Tweenie = this.tw;
         var n: Int = ad.dirSourceToTarget() * Std.int(this.get_pixelScale() * 45.0);
         var random: Int = Std.random(5);
-        var n2: Int = Std.random(2) * 2 - 1;
-        var value: Float = random * n2 * this.get_pixelScale();
+        var randSign: Int = Std.random(2) * 2 - 1;
+        var value: Float = random * randSign * this.get_pixelScale();
         var value2: Int = Std.int(value);
         tw2.createMs(this.flow.x, n + value2, TType.TEaseOut, 120);
         var tw4: Tweenie = this.tw;

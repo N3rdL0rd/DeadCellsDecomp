@@ -11,8 +11,8 @@ class MobWalkBounce extends tool.mv.MobWalk {
     }
 
     public override function updateWalk(): Void {
-        var value: Float = this.t.cx - this.parent.cx;
-        if ((value < 0.0 ? -value : value) < cast(this.inf.props.distance, Float)) {
+        var dx: Float = this.t.cx - this.parent.cx;
+        if ((dx < 0.0 ? -dx : dx) < cast(this.inf.props.distance, Float)) {
             super.updateWalk();
         } else {
             if (!this.parent.cd.has("stepIdle") && !this.parent.cd.has("stepMoving")) {
@@ -21,10 +21,10 @@ class MobWalkBounce extends tool.mv.MobWalk {
                 parentCd.setF("stepMoving", (15 + Std.random(3)), false);
                 super.onStep();
                 if (this.parent.cx < this.t.cx || this.t.cx < this.parent.cx) {
-                    var value2: Float;
-                    value2 = this.t.cx - this.parent.cx;
+                    var dx: Float;
+                    dx = this.t.cx - this.parent.cx;
                     var dir: Int;
-                    dir = (value2 > 0.0 ? 1 : (value2 < 0.0 ? -1 : 0));
+                    dir = (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0));
                     var offsetCx: Float;
                     offsetCx = cast(this.inf.props.distance, Float) * dir;
                     var targetCx: Float;

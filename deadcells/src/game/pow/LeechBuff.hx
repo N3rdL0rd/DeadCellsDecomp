@@ -69,7 +69,7 @@ class LeechBuff extends PassivePower {
                 item4 = this.item;
                 itemData2 = (cast item4.getItemData());
             }
-            var value2: Float = cast(propsPrct, Float) - cast(itemData2.commonProps.customScaling, Float) * (tier - 1);
+            var prctOfLifeToReduce2: Float = cast(propsPrct, Float) - cast(itemData2.commonProps.customScaling, Float) * (tier - 1);
             if (this.item == null) {
                 itemData3 = null;
             } else {
@@ -84,24 +84,24 @@ class LeechBuff extends PassivePower {
                 itemData4 = (cast item6.getItemData());
             }
             var propsPrct2: Float = cast(itemData4.props.prct, Float);
-            if (value2 < commonPropsScaledValueCap) {
+            if (prctOfLifeToReduce2 < commonPropsScaledValueCap) {
                 prctOfLifeToReduce = commonPropsScaledValueCap;
             } else {
-                if (propsPrct2 < value2) {
+                if (propsPrct2 < prctOfLifeToReduce2) {
                     prctOfLifeToReduce = propsPrct2;
                 } else {
-                    prctOfLifeToReduce = value2;
+                    prctOfLifeToReduce = prctOfLifeToReduce2;
                 }
             }
-            var n: Int = Std.int(this.owner.life - this.owner.maxLife * prctOfLifeToReduce);
+            var newLife2: Int = Std.int(this.owner.life - this.owner.maxLife * prctOfLifeToReduce);
             var ownerMaxLife: Int = this.owner.maxLife;
-            if (n < 1) {
+            if (newLife2 < 1) {
                 newLife = 1;
             } else {
-                if (ownerMaxLife < n) {
+                if (ownerMaxLife < newLife2) {
                     newLife = ownerMaxLife;
                 } else {
-                    newLife = n;
+                    newLife = newLife2;
                 }
             }
             (cast this.owner : en.Hero).setLifeAndRally(newLife, newLife);
@@ -169,13 +169,13 @@ class LeechBuff extends PassivePower {
             this.owner.setAffectS(78, this.owner.getHighestAffectDurationS(78) + cast(affInf.props.duration, Float));
             var cd3: tool.Cooldown = (cast this.owner : en.Hero).cd;
             var cd2: tool.Cooldown = (cast this.owner : en.Hero).cd;
-            var get2: tool.Cooldown.ToolCdInst = (cast this.owner : en.Hero).cd.fastCheck.get(245366784);
-            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = (cast this.owner : en.Hero).cd.fastCheck.get(245366784);
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             cd3.setF("LeechBuffEnd", (frames / (cast this.owner : en.Hero).cd.baseFps + cast(affInf.props.duration, Float)) * cd2.baseFps, false);
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
-            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("checkEternalHunger"));
-            var frames2: Float = (get4 == null ? 0.0 : get4.frames);
+            var toolCdInst2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("checkEternalHunger"));
+            var frames2: Float = (toolCdInst2 == null ? 0.0 : toolCdInst2.frames);
             cd4.setF("checkEternalHunger", (frames2 / this.cd.baseFps + cast(affInf.props.duration, Float)) * cd5.baseFps, false);
             var owner2: Entity = this.owner;
             var owner3: Entity = this.owner;

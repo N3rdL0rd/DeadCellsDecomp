@@ -255,10 +255,10 @@ class Shipwreck extends DynamicBiomeDisp {
         var n8: Int = Std.int(py2 / 24) - 1;
         for (i in 0...(cast 2 : Int)) {
             for (i2 in 0...(cast 1 : Int)) {
-                var n9: Int = n7 + i2 + (n8 + i) * lmap5.wid;
+                var idx: Int = n7 + i2 + (n8 + i) * lmap5.wid;
                 var decoGrid: Array<Int> = lmap5.decoGrid;
                 var n10: Int = 1 << Type.enumIndex(wallUsed);
-                decoGrid[n9] = (decoGrid[n9] : Int) | n10;
+                decoGrid[idx] = (decoGrid[idx] : Int) | n10;
             }
         }
         this.level.lAudio.addAmbientPoint(hxd.Res.sfx.env.torch_loop1, px2, py2, 0.1);
@@ -279,17 +279,17 @@ class Shipwreck extends DynamicBiomeDisp {
             start = -1;
             var xmin: Int;
             xmin = start;
-            var n: Int;
-            n = 0;
+            var i: Int;
+            i = 0;
             var lmapWid: Int;
             lmapWid = this.lmap.wid;
-            while (n < lmapWid) {
+            while (i < lmapWid) {
                 var cx: Int;
-                cx = n;
+                cx = i;
                 var xmax: Int;
                 xmax = cx;
                 xmax = cx;
-                n++;
+                i++;
                 var lmap3: LevelMap;
                 lmap3 = this.lmap;
                 var decoGrid: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
@@ -939,15 +939,15 @@ class Shipwreck extends DynamicBiomeDisp {
     public function renderCornerExt(): Void {
         var flipMode: TileFlipMode = TileFlipMode.None;
         var shouldDisplay: Bool;
-        var n: Int = this.level.map.wid - 1;
-        for (cx in 1...n) {
+        var prevMapWid: Int = this.level.map.wid - 1;
+        for (cx in 1...prevMapWid) {
             var levelMap: LevelMap;
             levelMap = this.level.map;
             var hei: Int;
             hei = levelMap.hei;
-            var n2: Int;
-            n2 = levelMap.hei - 1;
-            for (cy in 1...n2) {
+            var prevLevelMapHei: Int;
+            prevLevelMapHei = levelMap.hei - 1;
+            for (cy in 1...prevLevelMapHei) {
                 if (this.level.map.getRoomAt(cx, cy) == null && this.level.map.getRoomAt(cx + 1, cy) == null && this.level.map.getRoomAt(cx - 1, cy) == null && this.level.map.getRoomAt(cx, cy + 1) == null && this.level.map.getRoomAt(cx, cy - 1) == null) {
                     shouldDisplay = false;
                     if (this.level.map.getRoomAt(cx + 1, cy + 1) != null) {
@@ -1020,10 +1020,10 @@ class Shipwreck extends DynamicBiomeDisp {
                 if (cx >= this.lmap.wid || this.lmap.getRoomAt(cx, cy) != null || currentWidth >= maxLimit) {
                     break;
                 }
-                var n2: Int;
-                n2 = cx + (towardLeft ? -1 : 1);
-                cx = n2;
-                currentWidth = (n2 - rect.x) * (towardLeft ? -1 : 1);
+                var cx2: Int;
+                cx2 = cx + (towardLeft ? -1 : 1);
+                cx = cx2;
+                currentWidth = (cx2 - rect.x) * (towardLeft ? -1 : 1);
             }
             if (currentWidth < min) {
                 min = currentWidth;
@@ -1044,10 +1044,10 @@ class Shipwreck extends DynamicBiomeDisp {
                 if (cy >= this.lmap.hei || this.lmap.getRoomAt(cx, cy) != null || currentHeight >= maxLimit) {
                     break;
                 }
-                var n2: Int;
-                n2 = cy + (towardUp ? 1 : -1);
-                cy = n2;
-                currentHeight = (n2 - rect.y) * (towardUp ? 1 : -1);
+                var cy2: Int;
+                cy2 = cy + (towardUp ? 1 : -1);
+                cy = cy2;
+                currentHeight = (cy2 - rect.y) * (towardUp ? 1 : -1);
             }
             if (currentHeight < min) {
                 min = currentHeight;
@@ -1092,17 +1092,17 @@ class Shipwreck extends DynamicBiomeDisp {
                 }
                 sizeOfSpritesDeck.resize(sizeOfSpritesDeck.length - 1);
             }
-            var list: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = ([] : Array<{ var frames: Array<Int>; var height: Int; var width: Int; }>);
+            var sizeOfSpritesDeck2: Array<{ var frames: Array<Int>; var height: Int; var width: Int; }> = ([] : Array<{ var frames: Array<Int>; var height: Int; var width: Int; }>);
             for (item in sizeOfSpritesDeck) {
                 if (widthThreshold >= item.width) {
-                    list.push(item);
+                    sizeOfSpritesDeck2.push(item);
                 }
             }
-            sizeOfSpritesDeck = list;
+            sizeOfSpritesDeck = sizeOfSpritesDeck2;
             if (sizeOfSpritesDeck.length == 0) {
                 break;
             }
-            var randomSprite: { var frames: Array<Int>; var height: Int; var width: Int; } = ArrayStd.getRandom((cast list : Array<Dynamic>), null);
+            var randomSprite: { var frames: Array<Int>; var height: Int; var width: Int; } = ArrayStd.getRandom((cast sizeOfSpritesDeck2 : Array<Dynamic>), null);
             spritesArray.push(randomSprite);
             sizeToComplete -= randomSprite.height;
         }
@@ -1142,11 +1142,11 @@ class Shipwreck extends DynamicBiomeDisp {
         var n2: Int = Math.ceil(tileSize.cy * 0.041666666666666664);
         for (i in 0...n2) {
             for (i2 in 0...n) {
-                var n3: Int = cx + i2 + (cy + i) * lmap.wid;
+                var idx: Int = cx + i2 + (cy + i) * lmap.wid;
                 var decoGrid: Array<Int> = lmap.decoGrid;
                 var n4: Int = 1 << Type.enumIndex(wallUsed);
-                var varrmw: Int = decoGrid[n3];
-                decoGrid[n3] = varrmw | n4;
+                var varrmw: Int = decoGrid[idx];
+                decoGrid[idx] = varrmw | n4;
             }
         }
         if (withGlow) {
@@ -1158,15 +1158,15 @@ class Shipwreck extends DynamicBiomeDisp {
         var offsetX: Float = 0.0;
         var offsetY: Float = 0.0;
         if (frame < 5 && frame >= 0) {
-            var info: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle == null ? null : Data.truelle.byId.get("ShipwreckBlorgLightOffset");
-            var values: Array<Float> = info == null ? null : info.value0;
+            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle == null ? null : Data.truelle.byId.get("ShipwreckBlorgLightOffset");
+            var values: Array<Float> = truelleData == null ? null : truelleData.value0;
             offsetX = values[frame];
-            var info2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle == null ? null : Data.truelle.byId.get("ShipwreckBlorgLightOffset");
-            var values2: Array<Float> = info2 == null ? null : info2.value1;
+            var truelleData2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle == null ? null : Data.truelle.byId.get("ShipwreckBlorgLightOffset");
+            var values2: Array<Float> = truelleData2 == null ? null : truelleData2.value1;
             offsetY = values2[frame];
         }
-        var info3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle == null ? null : Data.truelle.byId.get("ShipwreckBlorgLightRadius");
-        super.addDecoLight(px + offsetX, py + offsetY, "Torch", (info3 == null ? null : info3.value0)[frame]);
+        var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle == null ? null : Data.truelle.byId.get("ShipwreckBlorgLightRadius");
+        super.addDecoLight(px + offsetX, py + offsetY, "Torch", (truelleData == null ? null : truelleData.value0)[frame]);
     }
 
     public override function applyLightConf(light: PointLight, lightKind: String, radius: Float = -1.0): Void {
@@ -1410,8 +1410,8 @@ class Shipwreck extends DynamicBiomeDisp {
                 n13++;
                 var bTile: h2d.Tile = e.b.tile;
                 var value12: Float = e.dx + i * 30;
-                var value13: Float = Math.cos(t * 0.02 + i);
-                var n14: Int = Std.int(value12 + value13 * 4.0);
+                var cosVal: Float = Math.cos(t * 0.02 + i);
+                var n14: Int = Std.int(value12 + cosVal * 4.0);
                 levelFx2 = Math.cos(i * 1.5 + t * 0.06);
                 bTile.setPosition(n14, Std.int(4.0 + levelFx2 * 4.0));
                 e.dx -= 0.15;
@@ -1461,12 +1461,12 @@ class Shipwreck extends DynamicBiomeDisp {
         var pixelY: Float = e2.y + rnd(3.0, e2.hei - 6.0);
         var levelViewport: Viewport = this.level.viewport;
                 var rpPad = 100;
-        var value3: Float = pixelX - levelViewport.x;
+        var dx: Float = pixelX - levelViewport.x;
         var flag: Bool;
-        var rpAbsvar43 = value3 < 0.0 ? -value3 : value3;
+        var rpAbsvar43 = dx < 0.0 ? -dx : dx;
                 if (((levelViewport.wid >> 1) + rpPad : Float) >= rpAbsvar43) {
-            var value4: Float = pixelY - levelViewport.y;
-            flag = (value4 < 0.0 ? -value4 : value4) <= ((levelViewport.hei >> 1) + rpPad : Float);
+            var dy: Float = pixelY - levelViewport.y;
+            flag = (dy < 0.0 ? -dy : dy) <= ((levelViewport.hei >> 1) + rpPad : Float);
         } else {
             flag = false;
         }
@@ -1477,11 +1477,11 @@ class Shipwreck extends DynamicBiomeDisp {
         pixelY = e2.y + rnd(3.0, e2.hei - 6.0);
         var levelViewport3: Viewport = this.level.viewport;
                 var rpPad3 = 100;
-        var value5: Float = pixelX - levelViewport3.x;
-        var rpAbsvar87 = value5 < 0.0 ? -value5 : value5;
+        var dx2: Float = pixelX - levelViewport3.x;
+        var rpAbsvar87 = dx2 < 0.0 ? -dx2 : dx2;
                 if (((levelViewport3.wid >> 1) + rpPad3 : Float) >= rpAbsvar87) {
-            var value: Float = pixelY - levelViewport3.y;
-            flag = (value < 0.0 ? -value : value) <= ((levelViewport3.hei >> 1) + rpPad3 : Float);
+            var dy: Float = pixelY - levelViewport3.y;
+            flag = (dy < 0.0 ? -dy : dy) <= ((levelViewport3.hei >> 1) + rpPad3 : Float);
         } else {
             flag = false;
         }
@@ -1492,11 +1492,11 @@ class Shipwreck extends DynamicBiomeDisp {
         pixelY = e2.y + rnd(3.0, e2.hei);
         var levelViewport4: Viewport = this.level.viewport;
                 var rpPad4 = 100;
-        var value6: Float = pixelX - levelViewport4.x;
-        var rpAbsvar132 = value6 < 0.0 ? -value6 : value6;
+        var dx3: Float = pixelX - levelViewport4.x;
+        var rpAbsvar132 = dx3 < 0.0 ? -dx3 : dx3;
                 if (((levelViewport4.wid >> 1) + rpPad4 : Float) >= rpAbsvar132) {
-            var value7: Float = pixelY - levelViewport4.y;
-            flag = (value7 < 0.0 ? -value7 : value7) <= ((levelViewport4.hei >> 1) + rpPad4 : Float);
+            var dy: Float = pixelY - levelViewport4.y;
+            flag = (dy < 0.0 ? -dy : dy) <= ((levelViewport4.hei >> 1) + rpPad4 : Float);
         } else {
             flag = false;
         }
@@ -1523,13 +1523,13 @@ class Shipwreck extends DynamicBiomeDisp {
                     pixelY = e2.y + rnd(0.0, 1.0, true);
                     var levelViewport2: Viewport = this.level.viewport;
                 var rpPad2 = 100;
-                    var value9: Float = pixelX - levelViewport2.x;
-            var value10: Float = (value9 < 0.0 ? -value9 : value9);
+                    var dx: Float = pixelX - levelViewport2.x;
+            var absDx: Float = (dx < 0.0 ? -dx : dx);
 
             var flag2: Bool;
-            if ((levelViewport2.wid >> 1) + rpPad2 >= value10) {
-                var value11: Float = pixelY - levelViewport2.y;
-                flag2 = (value11 < 0.0 ? -value11 : value11) <= ((levelViewport2.hei >> 1) + rpPad2 : Float);
+            if ((levelViewport2.wid >> 1) + rpPad2 >= absDx) {
+                var dy: Float = pixelY - levelViewport2.y;
+                flag2 = (dy < 0.0 ? -dy : dy) <= ((levelViewport2.hei >> 1) + rpPad2 : Float);
             } else {
                 flag2 = false;
             }
@@ -1683,11 +1683,11 @@ class Shipwreck extends DynamicBiomeDisp {
             return;
         }
         var n: Int = rect.wid * rect.hei;
-        var list: Array<Bool> = [];
+        var rgrid2: Array<Bool> = [];
         if (n > 0) {
-            list[n - 1] = cast(null, Bool);
+            rgrid2[n - 1] = cast(null, Bool);
         }
-        var rgrid: Array<Bool> = list;
+        var rgrid: Array<Bool> = rgrid2;
         var rectHei: Int = rect.hei;
         for (y in 0...rectHei) {
             var rectWid: Int;
@@ -1713,9 +1713,9 @@ class Shipwreck extends DynamicBiomeDisp {
                 } else {
                     flag = false;
                 }
-                var n6: Int;
-                n6 = x + y * r.wid;
-                rgrid[n6] = flag;
+                var cellIdx: Int;
+                cellIdx = x + y * r.wid;
+                rgrid[cellIdx] = flag;
             }
         }
         var holeGrid: Array<Bool> = this.createHoleGridWithBounds(r, rect, rgrid);
@@ -1744,13 +1744,13 @@ class Shipwreck extends DynamicBiomeDisp {
                 lmap4 = this.lmap;
                 var wid: Int;
                 wid = lmap4.wid;
-                var n9: Int;
-                n9 = cx + cy * lmap4.wid;
+                var cellIdx: Int;
+                cellIdx = cx + cy * lmap4.wid;
                 var decoGrid: Array<Int>;
                 decoGrid = lmap4.decoGrid;
                 var varrmw: Int;
-                varrmw = decoGrid[n9];
-                decoGrid[n9] = varrmw | 16;
+                varrmw = decoGrid[cellIdx];
+                decoGrid[cellIdx] = varrmw | 16;
                 if (cx < xmin) {
                     xmin = cx;
                 } else {
@@ -1828,7 +1828,7 @@ class Shipwreck extends DynamicBiomeDisp {
                     x2_2 = x2;
                 }
             }
-            var n2: Int = n | Std.int(x2_2 * 255.0 + 0.499) << 16;
+            var color: Int = n | Std.int(x2_2 * 255.0 + 0.499) << 16;
             var y2: Float = smokeColor.y;
             var y2_2: Float;
             if (y2 < 0.0) {
@@ -1840,7 +1840,7 @@ class Shipwreck extends DynamicBiomeDisp {
                     y2_2 = y2;
                 }
             }
-            var n3: Int = n2 | Std.int(y2_2 * 255.0 + 0.499) << 8;
+            var n3: Int = color | Std.int(y2_2 * 255.0 + 0.499) << 8;
             var z2: Float = smokeColor.z;
             var z2_2: Float;
             if (z2 < 0.0) {
@@ -1905,12 +1905,12 @@ class Shipwreck extends DynamicBiomeDisp {
             be.scaleY = (ymax - ymin) * 24 / be.t.height * 1.5;
             var addColor2: Int = cast(addColor, Int);
             var rtChannelWeight47: Float = 1.0;
-            var value: Float = (((16777215 : UInt) >>> 16) : UInt);
-            be.r = libs.MLib.round(value + (((addColor2 >>> 16) : UInt) - value) * rtChannelWeight47) / 255.0;
-            var value2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            be.g = libs.MLib.round(value2 + (((addColor2 >>> 8 & 255) : UInt) - value2) * rtChannelWeight47) / 255.0;
-            var value3: Float = (((16777215 : UInt) & 255) : UInt);
-            be.b = libs.MLib.round(value3 + (((addColor2 & 255) : UInt) - value3) * rtChannelWeight47) / 255.0;
+            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+            be.r = libs.MLib.round(red + (((addColor2 >>> 16) : UInt) - red) * rtChannelWeight47) / 255.0;
+            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            be.g = libs.MLib.round(green + (((addColor2 >>> 8 & 255) : UInt) - green) * rtChannelWeight47) / 255.0;
+            var blue: Float = (((16777215 : UInt) & 255) : UInt);
+            be.b = libs.MLib.round(blue + (((addColor2 & 255) : UInt) - blue) * rtChannelWeight47) / 255.0;
             be.a = cast(this.godrayInfos.props.alpha, Float);
             var z: Float;
             var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }> = ([] : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>);
@@ -1950,27 +1950,27 @@ class Shipwreck extends DynamicBiomeDisp {
                 var seed: Float;
                 seed = (rng5.seed * 16807.0) % 2147483647.0;
                 rng5.seed = seed;
-                var value4: Float;
-                value4 = (ymax - y) * 24.0;
-                be.scaleY = value4 / be.t.height * (0.5 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.75);
+                var diffPx: Float;
+                diffPx = (ymax - y) * 24.0;
+                be.scaleY = diffPx / be.t.height * (0.5 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.75);
                 var addColor3: Int;
                 addColor3 = cast(addColor, Int);
-                var value5: Float;
+                var red: Float;
                 var rtChannelWeight132: Float = 1.0;
-                value5 = (((16777215 : UInt) >>> 16) : UInt);
-                var value6: Float;
-                value6 = ((addColor3 >>> 16) : UInt);
-                be.r = libs.MLib.round(value5 + (value6 - value5) * rtChannelWeight132) / 255.0;
-                var value7: Float;
-                value7 = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                var value8: Float;
-                value8 = ((addColor3 >>> 8 & 255) : UInt);
-                be.g = libs.MLib.round(value7 + (value8 - value7) * rtChannelWeight132) / 255.0;
-                var value9: Float;
-                value9 = (((16777215 : UInt) & 255) : UInt);
-                var value10: Float;
-                value10 = ((addColor3 & 255) : UInt);
-                be.b = libs.MLib.round(value9 + (value10 - value9) * rtChannelWeight132) / 255.0;
+                red = (((16777215 : UInt) >>> 16) : UInt);
+                var red2: Float;
+                red2 = ((addColor3 >>> 16) : UInt);
+                be.r = libs.MLib.round(red + (red2 - red) * rtChannelWeight132) / 255.0;
+                var green: Float;
+                green = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                var green2: Float;
+                green2 = ((addColor3 >>> 8 & 255) : UInt);
+                be.g = libs.MLib.round(green + (green2 - green) * rtChannelWeight132) / 255.0;
+                var blue: Float;
+                blue = (((16777215 : UInt) & 255) : UInt);
+                var blue2: Float;
+                blue2 = ((addColor3 & 255) : UInt);
+                be.b = libs.MLib.round(blue + (blue2 - blue) * rtChannelWeight132) / 255.0;
                 var rand: Float;
                 rand = this.rng.rand();
                 var rng7: Rand;
@@ -1999,11 +1999,11 @@ class Shipwreck extends DynamicBiomeDisp {
             py = (cy + this.oneWayLightWallOffset) * 24.0;
             for (cx in 0...this.lmap.wid) {
                 var lmap4: LevelMap = this.lmap;
-                var flag: Bool = cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei && (lmap4.collisions[cx + cy * lmap4.wid] & 8 != 0 && (!lmap4.hasColl(cx, cy + 1) || ({
-                    var n: Int = cy - 1;
-                    cx >= 0 && cx < lmap4.wid && n >= 0 && n < lmap4.hei && lmap4.collisions[cx + n * lmap4.wid] & 512 != 0;
+                var tileTest: Bool = cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei && (lmap4.collisions[cx + cy * lmap4.wid] & 8 != 0 && (!lmap4.hasColl(cx, cy + 1) || ({
+                    var aboveCy: Int = cy - 1;
+                    cx >= 0 && cx < lmap4.wid && aboveCy >= 0 && aboveCy < lmap4.hei && lmap4.collisions[cx + aboveCy * lmap4.wid] & 512 != 0;
                 })));
-                if (!flag) {
+                if (!tileTest) {
                     continue;
                 }
                 var lmap2: LevelMap = this.lmap;
@@ -2374,9 +2374,9 @@ class Shipwreck extends DynamicBiomeDisp {
                 var ymid: Float;
                 ymid = (ymin + grRoom2.y + grRoom2.hei) * 24 * 0.5;
                 for (ray in (cast gr.rays : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>)) {
-                    var value: Float;
-                    value = Math.cos(ray.t + this.ftime / 60.0 * ray.speed);
-                    ray.be.a = (value + 1.0) * 0.5 * 0.1;
+                    var cosVal: Float;
+                    cosVal = Math.cos(ray.t + this.ftime / 60.0 * ray.speed);
+                    ray.be.a = (cosVal + 1.0) * 0.5 * 0.1;
                     var dx: Float;
                     dx = (vp.x - xmid) * (1.0 - ray.z);
                     var dy: Float;

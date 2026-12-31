@@ -64,9 +64,9 @@ class RockPile extends en.Interactive {
             this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK_FX);
             var value: Float;
             value = Math.random() * 0.3;
-            var value2: Float;
-            value2 = Std.random(2) * 2 - 1;
-            e.rotation = value * value2;
+            var randSign: Float;
+            randSign = Std.random(2) * 2 - 1;
+            e.rotation = value * randSign;
             var scaleX: Float;
             scaleX = 0.9 + Math.random() * 0.20000000000000007;
             e.scaleX = scaleX;
@@ -148,9 +148,9 @@ class RockPile extends en.Interactive {
         if (this.cd.has("pileShake")) {
             var eE3: HSprite;
             eE3 = e.e;
-            var value: Float;
-            value = eE3.x + Math.cos(pr.Game.ME.ftime * 1.5 + i * (2.0 + Math.random() * 0.5)) * this.cd._getRatio(this.cd.key("pileShake"));
-            eE3.x = value;
+            var offsetX: Float;
+            offsetX = eE3.x + Math.cos(pr.Game.ME.ftime * 1.5 + i * (2.0 + Math.random() * 0.5)) * this.cd._getRatio(this.cd.key("pileShake"));
+            eE3.x = offsetX;
             var eE4: HSprite;
             eE4 = e.e;
             var value2: Float;
@@ -161,8 +161,8 @@ class RockPile extends en.Interactive {
     }
     if (this.cd.has("pileShake")) {
         var spr3: HSprite = this.spr;
-        var value: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 1.5) * this.cd._getRatio(this.cd.key("pileShake"));
-        spr3.x = value;
+        var offsetX: Float = spr3.x + Math.cos(pr.Game.ME.ftime * 1.5) * this.cd._getRatio(this.cd.key("pileShake"));
+        spr3.x = offsetX;
     }
 }
 
@@ -173,11 +173,11 @@ class RockPile extends en.Interactive {
                 continue;
             }
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-            var n: Int;
-            n = Std.int(e.x / 24.0);
-            var n2: Int;
-            n2 = Std.int((e.y + 2.0) / 24.0);
-            if (!(levelMap.hasColl(n, n2))) {
+            var cellX: Int;
+            cellX = Std.int(e.x / 24.0);
+            var cy: Int;
+            cy = Std.int((e.y + 2.0) / 24.0);
+            if (!(levelMap.hasColl(cellX, cy))) {
                 e.onGround = false;
             }
             if (!e.onGround) {
@@ -220,9 +220,9 @@ class RockPile extends en.Interactive {
             var hasColl: Bool;
             if (!e.onGround) {
                 var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
-                var n3: Int = Std.int(e.x / 24.0);
-                var n4: Int = Std.int((e.y + 2.0) / 24.0);
-                hasColl = levelMap5.hasColl(n3, n4);
+                var cellX: Int = Std.int(e.x / 24.0);
+                var cy: Int = Std.int((e.y + 2.0) / 24.0);
+                hasColl = levelMap5.hasColl(cellX, cy);
             } else {
                 hasColl = false;
             }

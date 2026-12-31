@@ -23,11 +23,11 @@ class ClubBroken extends tool.Cooldown.Weapon {
             value2 = 0.0;
             value = value2;
         } else {
-            var get2: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("customWoodClubAutoTransform" + this.item.permanentId));
-            if (get2 == null) {
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("customWoodClubAutoTransform" + this.item.permanentId));
+            if (toolCdInst == null) {
                 frames = 0.0;
             } else {
-                frames = get2.frames;
+                frames = toolCdInst.frames;
             }
             value2 = frames / this.owner.cd.baseFps;
             value = value2;
@@ -70,12 +70,12 @@ class ClubBroken extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var absDiff: Float;
             if (owner2.get_pf() == null) {
-                value3 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value4: Float;
-                value4 = owner2.cx + owner2.xr;
+                var ownerCellX: Float;
+                ownerCellX = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
@@ -84,11 +84,11 @@ class ClubBroken extends tool.Cooldown.Weapon {
                     pf = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float;
-                value5 = value4 - left;
-                value3 = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float;
+                diff = ownerCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value2 < value3) {
+            if (value2 < absDiff) {
                 (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
@@ -139,11 +139,11 @@ class ClubBroken extends tool.Cooldown.Weapon {
         }
         if (this.item.hasAffix("RebuildOnKill") && e.life <= 0) {
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var get2: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(ownerCd.key("customWoodClubAutoTransform" + this.item.permanentId));
-            if (get2 != null) {
-                ownerCd.cdList.remove(get2);
-                get2.frames = 0.0;
-                ownerCd.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(ownerCd.key("customWoodClubAutoTransform" + this.item.permanentId));
+            if (toolCdInst != null) {
+                ownerCd.cdList.remove(toolCdInst);
+                toolCdInst.frames = 0.0;
+                ownerCd.fastCheck.remove(toolCdInst.k);
             }
         }
     }
@@ -155,15 +155,15 @@ class ClubBroken extends tool.Cooldown.Weapon {
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var n: Int = 1304428544 | (this.item.permanentId & 2097151);
             var ownerCd: tool.Cooldown = this.owner.cd;
-            var get2: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("autoTransformItem" + this.item.permanentId));
-            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("autoTransformItem" + this.item.permanentId));
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             ownerCd2._setF(n, frames / this.owner.cd.baseFps * ownerCd.baseFps, false);
             var ownerCd3: tool.Cooldown = this.owner.cd;
-            var get4: tool.Cooldown.ToolCdInst = ownerCd3.fastCheck.get(ownerCd3.key("autoTransformItem" + this.item.permanentId));
-            if (get4 != null) {
-                ownerCd3.cdList.remove(get4);
-                get4.frames = 0.0;
-                ownerCd3.fastCheck.remove(get4.k);
+            var toolCdInst2: tool.Cooldown.ToolCdInst = ownerCd3.fastCheck.get(ownerCd3.key("autoTransformItem" + this.item.permanentId));
+            if (toolCdInst2 != null) {
+                ownerCd3.cdList.remove(toolCdInst2);
+                toolCdInst2.frames = 0.0;
+                ownerCd3.fastCheck.remove(toolCdInst2.k);
             }
         }
         if (this.owner != null && this.owner.cd != null && !this.owner.cd.has("customWoodClubAutoTransform" + this.item.permanentId)) {
@@ -231,17 +231,17 @@ class ClubBroken extends tool.Cooldown.Weapon {
             i++;
             var p: HParticle = fx.allocBgNormal(fxTile._fxGibWood[Std.random(fxTile._fxGibWood.length)], (hero.cx + hero.xr) * 24.0 + rnd(0.0, 300.0, true), (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + rnd(0.0, 150.0, true), (null : { var __alloc: Int; }));
             var rnd2: Float = rnd(0.0, 0.4);
-            var value: Float = 16777215 >>> 16;
-            var value2: Float = ((0 >>> 16) - value) * rnd2;
-            var value3: Float = value + value2;
-            p.r = Std.int((value + value2 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) / 255.0;
-            var value4: Float = 16777215 >>> 8 & 255;
-            var value5: Float = value4 + ((0 >>> 8 & 255) - value4) * rnd2;
-            p.g = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) / 255.0;
-            var value6: Float = 16777215 & 255;
-            var value7: Float = ((0 & 255) - value6) * rnd2;
-            var value8: Float = value6 + value7;
-            p.b = Std.int((value6 + value7 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
+            var red: Float = 16777215 >>> 16;
+            var value2: Float = ((0 >>> 16) - red) * rnd2;
+            var value3: Float = red + value2;
+            p.r = Std.int((red + value2 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) / 255.0;
+            var green: Float = 16777215 >>> 8 & 255;
+            var mixedGreen: Float = green + ((0 >>> 8 & 255) - green) * rnd2;
+            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+            var blue: Float = 16777215 & 255;
+            var value7: Float = ((0 & 255) - blue) * rnd2;
+            var value8: Float = blue + value7;
+            p.b = Std.int((blue + value7 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
             p.scaleX = p.scaleY = rnd(0.5, 1.5);
             p.setFadeS(1.0, 0.3, 1.5);
             p.rotation = rnd(0.0, 6.28);
@@ -360,9 +360,9 @@ class ClubBroken extends tool.Cooldown.Weapon {
             if (this.owner != null && this.owner.cd != null && !this.owner.cd.has("customWoodClubAutoTransform" + this.item.permanentId) || this.owner == null || this.owner.cd == null) {
                 value = 0.0;
             } else {
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.owner.cd.fastCheck.get(this.owner.cd.key("customWoodClubAutoTransform" + this.item.permanentId));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("customWoodClubAutoTransform" + this.item.permanentId));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 value = frames / this.owner.cd.baseFps;
             }
             flag = value <= 1.0;

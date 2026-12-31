@@ -36,8 +36,8 @@ class FlipPF extends en.LevelTrap {
         levelMap5.removeSpot(14, this.xLeft, spY);
         var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
         levelMap6.removeSpot(15, this.xRight, spY);
-        var n: Int = this.xRight + 1;
-        for (x in this.xLeft...n) {
+        var nextXRight: Int = this.xRight + 1;
+        for (x in this.xLeft...nextXRight) {
             var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
             levelMap7.addSpot(25, x, cy - 1);
             var levelMap8: LevelMap = (this._level == null ? null : this._level.map);

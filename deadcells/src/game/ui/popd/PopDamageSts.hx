@@ -34,11 +34,11 @@ class PopDamageSts extends PopDamage {
     public override function doMovement(e: Entity, ad: tool.atk.AttackData): Void {
         var tw2: Tweenie = this.tw;
         var dirSourceToTarget: Int = ad.dirSourceToTarget();
-        var value2: Float = 35 + Std.random(16);
-        var n: Int = dirSourceToTarget * Std.int(this.get_pixelScale() * value2);
+        var rand: Float = 35 + Std.random(16);
+        var n: Int = dirSourceToTarget * Std.int(this.get_pixelScale() * rand);
         var random: Int = Std.random(5);
-        var n2: Int = Std.random(2) * 2 - 1;
-        var drift: Float = random * n2;
+        var randSign: Int = Std.random(2) * 2 - 1;
+        var drift: Float = random * randSign;
         var scaledDrift = this.get_pixelScale() * drift;
         tw2.createMs(this.flow.x, n + Std.int(scaledDrift), TType.TEaseOut, 120);
     }

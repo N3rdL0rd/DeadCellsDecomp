@@ -773,10 +773,10 @@ class ReplaceItem extends Process {
             var flag4: Bool;
             if (!isDown2) {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
-                var n4: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int> = controller8.getCameraSticks(true);
                 var rightDeadZone2: Null<Float> = controller8.rightDeadZone;
-                var axisValue: Float = controller8.axisValue(31, 29, cameraSticks, rightDeadZone2, n4);
+                var axisValue: Float = controller8.axisValue(31, 29, cameraSticks, rightDeadZone2, scale);
                 flag4 = axisValue < 0.0;
             } else {
                 flag4 = true;
@@ -840,10 +840,10 @@ class ReplaceItem extends Process {
             var flag5: Bool;
             if (!isDown4) {
                 var controller10: tool.Controller.ControllerAccess = this.controller;
-                var n5: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int> = controller10.getCameraSticks(true);
                 var rightDeadZone3: Null<Float> = controller10.rightDeadZone;
-                var axisValue2: Float = controller10.axisValue(31, 29, cameraSticks2, rightDeadZone3, n5);
+                var axisValue2: Float = controller10.axisValue(31, 29, cameraSticks2, rightDeadZone3, scale);
                 flag5 = axisValue2 > 0.0;
             } else {
                 flag5 = true;
@@ -938,38 +938,38 @@ class ReplaceItem extends Process {
                     var controller5: tool.Controller.ControllerAccess = this.controller;
                     var item3: tool.InventItem = this.item;
                     if (item3._itemData == null) {
-                        var enumParam:String;
+                        var kindId:String;
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var kind2: tool.InventItemKind = item3.kind;
                         switch (kind2) {
-                            case Weapon(enumParam2099):
-                                enumParam = enumParam2099;
-                            case Active(enumParam2100):
-                                enumParam = enumParam2100;
-                            case Talisman(enumParam2101):
-                                enumParam = enumParam2101;
-                            case BagItem(enumParam2102):
-                                enumParam = enumParam2102;
+                            case Weapon(id):
+                                kindId = id;
+                            case Active(id):
+                                kindId = id;
+                            case Talisman(id):
+                                kindId = id;
+                            case BagItem(id):
+                                kindId = id;
                             case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam2103):
-                                enumParam = enumParam2103;
-                            case PreciousLoot(enumParam2104):
-                                enumParam = enumParam2104;
-                            case Meta(enumParam2105):
-                                enumParam = enumParam2105;
-                            case Perk(enumParam2106):
-                                enumParam = enumParam2106;
-                            case Skin(enumParam2107):
-                                enumParam = enumParam2107;
-                            case Head(enumParam2108):
-                                enumParam = enumParam2108;
-                            case Aspect(enumParam2109):
-                                enumParam = enumParam2109;
-                            case BossRushStatueUnlock(enumParam2110):
-                                enumParam = enumParam2110;
+                                kindId = null;
+                            case Consumable(id):
+                                kindId = id;
+                            case PreciousLoot(id):
+                                kindId = id;
+                            case Meta(id):
+                                kindId = id;
+                            case Perk(id):
+                                kindId = id;
+                            case Skin(id):
+                                kindId = id;
+                            case Head(id):
+                                kindId = id;
+                            case Aspect(id):
+                                kindId = id;
+                            case BossRushStatueUnlock(id):
+                                kindId = id;
                         }
-                        item3._itemData = dataItem.byId.get(enumParam);
+                        item3._itemData = dataItem.byId.get(kindId);
                     }
                     itemData = (cast item3._itemData);
                     if (controller5.isPressed((itemData.group != 4 && itemData.group != 5 && itemData.group != 6 ? 21 : 20))) {
@@ -977,38 +977,38 @@ class ReplaceItem extends Process {
                     } else {
                         var item4: tool.InventItem = this.item;
                         if (item4._itemData == null) {
-                            var enumParam:String;
+                            var kindId:String;
                             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             var kind3: tool.InventItemKind = item4.kind;
                             switch (kind3) {
-                                case Weapon(enumParam2111):
-                                    enumParam = enumParam2111;
-                                case Active(enumParam2112):
-                                    enumParam = enumParam2112;
-                                case Talisman(enumParam2113):
-                                    enumParam = enumParam2113;
-                                case BagItem(enumParam2114):
-                                    enumParam = enumParam2114;
+                                case Weapon(id):
+                                    kindId = id;
+                                case Active(id):
+                                    kindId = id;
+                                case Talisman(id):
+                                    kindId = id;
+                                case BagItem(id):
+                                    kindId = id;
                                 case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(enumParam2115):
-                                    enumParam = enumParam2115;
-                                case PreciousLoot(enumParam2116):
-                                    enumParam = enumParam2116;
-                                case Meta(enumParam2117):
-                                    enumParam = enumParam2117;
-                                case Perk(enumParam2118):
-                                    enumParam = enumParam2118;
-                                case Skin(enumParam2119):
-                                    enumParam = enumParam2119;
-                                case Head(enumParam2120):
-                                    enumParam = enumParam2120;
-                                case Aspect(enumParam2121):
-                                    enumParam = enumParam2121;
-                                case BossRushStatueUnlock(enumParam2122):
-                                    enumParam = enumParam2122;
+                                    kindId = null;
+                                case Consumable(id):
+                                    kindId = id;
+                                case PreciousLoot(id):
+                                    kindId = id;
+                                case Meta(id):
+                                    kindId = id;
+                                case Perk(id):
+                                    kindId = id;
+                                case Skin(id):
+                                    kindId = id;
+                                case Head(id):
+                                    kindId = id;
+                                case Aspect(id):
+                                    kindId = id;
+                                case BossRushStatueUnlock(id):
+                                    kindId = id;
                             }
-                            item4._itemData = dataItem2.byId.get(enumParam);
+                            item4._itemData = dataItem2.byId.get(kindId);
                         }
                         itemData2 = (cast item4._itemData);
                         var isPressed: Bool;

@@ -39,9 +39,9 @@ class PlagueDoctor extends en.inter.Npc {
                     cd3 = this.cd;
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
-                    var get2: tool.Cooldown.ToolCdInst;
-                    get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                    var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                     cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);

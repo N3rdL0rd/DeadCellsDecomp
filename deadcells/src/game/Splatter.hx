@@ -54,9 +54,9 @@ class Splatter {
                 e.spr.scaleX *= (0.9 + Math.random() * 0.09999999999999998) * (0.9 + 0.1 * (1.0 - i / n));
                 e.spr.scaleY *= (0.6 + Math.random() * 0.30000000000000004) * (0.8 + 0.2 * (1.0 - i / n));
                 e.spr.a *= 0.7 + 0.3 * (1.0 - i / n);
-                var value2: Float;
-                value2 = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
-                e.spr.rotation = a + value2;
+                var rand: Float;
+                rand = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
+                e.spr.rotation = a + rand;
                 var value3: Float;
                 value3 = t * i / n + Math.random() * 0.01 * (Std.random(2) * 2 - 1);
                 if (!(value3 < 0.0)) {
@@ -105,9 +105,9 @@ class Splatter {
                 e.spr.scaleX *= (0.6 + Math.random() * 0.20000000000000007) * (0.5 + 0.5 * (1.0 - i / n));
                 e.spr.scaleY *= (0.3 + Math.random() * 0.2) * (0.5 + 0.5 * (1.0 - i / n));
                 e.spr.a *= 0.7 + 0.3 * (1.0 - i / n);
-                var value2: Float;
-                value2 = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
-                e.spr.rotation = a + value2;
+                var rand: Float;
+                rand = Math.random() * 0.05 * (Std.random(2) * 2 - 1);
+                e.spr.rotation = a + rand;
                 var value3: Float;
                 value3 = t * i / n + Math.random() * 0.01 * (Std.random(2) * 2 - 1);
                 if (!(value3 < 0.0)) {
@@ -172,16 +172,16 @@ class Splatter {
             d = 7.0 + Math.random() * 5.0;
             var level2: pr.Level;
             level2 = e._level;
-            var value2: Float;
-            value2 = (e.cx + e.xr) * 24.0 + Math.cos(a) * d;
-            var value3: Float;
-            value3 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            var value4: Float;
-            value4 = Math.sin(a);
+            var offsetX: Float;
+            offsetX = (e.cx + e.xr) * 24.0 + Math.cos(a) * d;
+            var eCenterY: Float;
+            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var sinVal: Float;
+            sinVal = Math.sin(a);
             var value5: Float;
             value5 = e.hei * 0.5;
             var e: Splatter;
-            e = Splatter.create(level2, "bloodSplatter", value2, value3 + value4 * (d + Math.random() * value5), null);
+            e = Splatter.create(level2, "bloodSplatter", offsetX, eCenterY + sinVal * (d + Math.random() * value5), null);
             if (e != null) {
                 e.spr.rotation = (Math.random() * 6.28 : Float);
                 var e1Spr: HSpriteBE;
@@ -316,12 +316,12 @@ class Splatter {
             s.spr.rotation = rotation2;
             var sSpr2: HSpriteBE = s.spr;
             sSpr2.scaleX = sSpr2.scaleY = 0.7 + Math.random() * 0.30000000000000004;
-            var value: Float = 0.2 + Math.random() * 0.09999999999999998;
-            if (!(value < 0.0)) {
+            var rand: Float = 0.2 + Math.random() * 0.09999999999999998;
+            if (!(rand < 0.0)) {
                 var sCd: Cooldown;
                 sCd = s.cd;
                 var value2: Float;
-                value2 = value * s.cd.baseFps;
+                value2 = rand * s.cd.baseFps;
                 var cb: (Void -> Void);
                 cb = function(): Void {
                     s.spr.visible = true;
@@ -385,12 +385,12 @@ class Splatter {
             s.spr.rotation = Math.random() * 6.28;
             var sSpr2: HSpriteBE = s.spr;
             sSpr2.scaleX = sSpr2.scaleY = 0.8 + Math.random() * 0.3999999999999999;
-            var value: Float = 0.2 + Math.random() * 0.09999999999999998;
-            if (!(value < 0.0)) {
+            var rand: Float = 0.2 + Math.random() * 0.09999999999999998;
+            if (!(rand < 0.0)) {
                 var sCd: Cooldown;
                 sCd = s.cd;
                 var value2: Float;
-                value2 = value * s.cd.baseFps;
+                value2 = rand * s.cd.baseFps;
                 var cb: (Void -> Void);
                 cb = function(): Void {
                     s.spr.visible = true;
@@ -464,9 +464,9 @@ class Splatter {
             if (!(str != null && tFrame >= 0 && assetsGameElements2.groups.exists(str))) {
                 flag = false;
             } else {
-                var get2: LibGroup;
-                get2 = assetsGameElements2.groups.get(str);
-                flag = tFrame < get2.frames.length && get2.frames[tFrame] != null;
+                var group: LibGroup;
+                group = assetsGameElements2.groups.get(str);
+                flag = tFrame < group.frames.length && group.frames[tFrame] != null;
             }
         } else {
             flag = false;
@@ -518,12 +518,12 @@ class Splatter {
         var spr3: HSpriteBE = this.spr;
         var col2: Int = cast(col, Int);
         var rtChannelWeight: Float = 1.0;
-        var value: Float = (((16777215 : UInt) >>> 16) : UInt);
-        spr3.r = libs.MLib.round(value + (((col2 >>> 16) : UInt) - value) * rtChannelWeight) / 255.0;
-        var value2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        spr3.g = libs.MLib.round(value2 + (((col2 >>> 8 & 255) : UInt) - value2) * rtChannelWeight) / 255.0;
-        var value3: Float = (((16777215 : UInt) & 255) : UInt);
-        spr3.b = libs.MLib.round(value3 + (((col2 & 255) : UInt) - value3) * rtChannelWeight) / 255.0;
+        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+        spr3.r = libs.MLib.round(red + (((col2 >>> 16) : UInt) - red) * rtChannelWeight) / 255.0;
+        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        spr3.g = libs.MLib.round(green + (((col2 >>> 8 & 255) : UInt) - green) * rtChannelWeight) / 255.0;
+        var blue: Float = (((16777215 : UInt) & 255) : UInt);
+        spr3.b = libs.MLib.round(blue + (((col2 & 255) : UInt) - blue) * rtChannelWeight) / 255.0;
         this.spr.scaleX = 0.8 + Math.random() * 0.3999999999999999;
         this.spr.scaleY = 0.8 + Math.random() * 0.3999999999999999;
         var spr4: HSpriteBE = this.spr;

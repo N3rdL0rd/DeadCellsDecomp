@@ -540,12 +540,12 @@ class Greenhouse extends DynamicBiomeDisp {
     }
 
     public function addFlask(groupName: String, px: Float, py: Float, rx: Float = 0.0, ry: Float = 0.0, i: Null<Int>): Void {
-        var str: String = "flask/" + groupName;
-        groupName = str;
+        var groupName2: String = "flask/" + groupName;
+        groupName = groupName2;
         if (i == null) {
             var rng: libs.Rand = this.rng;
             var levelSlib: libs.heaps.slib.SpriteLib = this.level.slib;
-            var str2: String = str + "_alpha";
+            var str2: String = groupName2 + "_alpha";
             var n: Int = 0;
             if (str2 == null || n < 0 || !levelSlib.groups.exists(str2) || n >= (levelSlib.groups.get(str2) : libs.heaps.slib.LibGroup).frames.length) {
                 throw "Unknown group " + str2;
@@ -1282,9 +1282,9 @@ class Greenhouse extends DynamicBiomeDisp {
         for (r in ranges) {
             for (cx in r.xmin...r.xmax) {
                 var lmap2: LevelMap = this.lmap;
-                var n: Int = z.ymax - 1;
+                var prevYmax: Int = z.ymax - 1;
                 var decoGrid2: Array<Int> = lmap2.decoGrid;
-                decoGrid2[(cx + n * lmap2.wid)] = lmap2.decoGrid[cx + n * lmap2.wid] | 524288;
+                decoGrid2[(cx + prevYmax * lmap2.wid)] = lmap2.decoGrid[cx + prevYmax * lmap2.wid] | 524288;
                 for (cy in r.ymin...r.ymax) {
                     var lmap3: LevelMap = this.lmap;
                     var decoGrid3: Array<Int> = lmap3.decoGrid;

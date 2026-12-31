@@ -18,12 +18,12 @@ class Observatory extends Astrolab {
 
     public override function decorateRoom(r: Room): Void {
         super.decorateRoom(r);
-        inline function addFlagRect(lmap: LevelMap, flag: DecoFlag, x: Int, y: Int, w: Int, h: Int): Void {
+        inline function addFlagRect(lmap: LevelMap, decoFlag: DecoFlag, x: Int, y: Int, w: Int, h: Int): Void {
             for (dy in 0...h) {
                 for (dx in 0...w) {
                     var cell: Int = x + dx + (y + dy) * lmap.wid;
                     var grid: Array<Int> = lmap.decoGrid;
-                    var bit: Int = 1 << Type.enumIndex(flag);
+                    var bit: Int = 1 << Type.enumIndex(decoFlag);
                     var merged: Int = grid[cell] | bit;
                     grid[cell] = merged;
                 }

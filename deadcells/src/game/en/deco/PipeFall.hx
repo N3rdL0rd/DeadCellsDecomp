@@ -35,9 +35,9 @@ class PipeFall extends en.Deco {
     public override function initGfx(): Void {
         super.initGfx();
         var slib: SpriteLib = this._level.slib;
-        var value: Null<Float> = 0.5;
-        var value2: Null<Float> = (this.forCastle ? 0.5 : cast 1);
-        super.initSprite(slib, "pipeFront", value, value2, Const.DP_ROOM_WALLS, true, 0.85, this._level.norm);
+        var xr: Null<Float> = 0.5;
+        var yr: Null<Float> = (this.forCastle ? 0.5 : cast 1);
+        super.initSprite(slib, "pipeFront", xr, yr, Const.DP_ROOM_WALLS, true, 0.85, this._level.norm);
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         var tileWater: h2d.Tile = hxd.Res.pipeFrontWater.toTile().clone();
@@ -61,11 +61,11 @@ class PipeFall extends en.Deco {
         water.x = -32.0;
         var waterColor: h3d.Vector = this.water.color;
         var level2: pr.Level = this._level;
-        var n: Int = Std.int(255.0) << 24 | color;
-        waterColor.x = (n >> 16 & 255) / 255.0;
-        waterColor.y = (n >> 8 & 255) / 255.0;
-        waterColor.z = (n & 255) / 255.0;
-        waterColor.w = (n >>> 24) / 255.0;
+        var color2: Int = Std.int(255.0) << 24 | color;
+        waterColor.x = (color2 >> 16 & 255) / 255.0;
+        waterColor.y = (color2 >> 8 & 255) / 255.0;
+        waterColor.z = (color2 & 255) / 255.0;
+        waterColor.w = (color2 >>> 24) / 255.0;
         this._level.lDisp.applyLayerConf(this.water, "MainBackWalls", true);
         var centerFactorX: Null<Float> = 0.5;
         var centerFactorY: Null<Float> = cast 1;
@@ -99,11 +99,11 @@ class PipeFall extends en.Deco {
         if (value3 == null) {
             value3 = 1.0;
         }
-        var n2: Int = Std.int(cast(value3, Float) * 255.0) << 24 | color;
-        topColor.x = (n2 >> 16 & 255) / 255.0;
-        topColor.y = (n2 >> 8 & 255) / 255.0;
-        topColor.z = (n2 & 255) / 255.0;
-        topColor.w = (n2 >>> 24) / 255.0;
+        var color3: Int = Std.int(cast(value3, Float) * 255.0) << 24 | color;
+        topColor.x = (color3 >> 16 & 255) / 255.0;
+        topColor.y = (color3 >> 8 & 255) / 255.0;
+        topColor.z = (color3 & 255) / 255.0;
+        topColor.w = (color3 >>> 24) / 255.0;
         this._level.scroller.addChildAt(this.top, Const.DP_ROOM_BACK_DECO);
         var centerFactorX2: Null<Float> = 0.5;
         var centerFactorY2: Null<Float> = 0.5;
@@ -138,11 +138,11 @@ class PipeFall extends en.Deco {
         if (value4 == null) {
             value4 = 1.0;
         }
-        var n3: Int = Std.int(cast(value4, Float) * 255.0) << 24 | color;
-        specColor.x = (n3 >> 16 & 255) / 255.0;
-        specColor.y = (n3 >> 8 & 255) / 255.0;
-        specColor.z = (n3 & 255) / 255.0;
-        specColor.w = (n3 >>> 24) / 255.0;
+        var color4: Int = Std.int(cast(value4, Float) * 255.0) << 24 | color;
+        specColor.x = (color4 >> 16 & 255) / 255.0;
+        specColor.y = (color4 >> 8 & 255) / 255.0;
+        specColor.z = (color4 & 255) / 255.0;
+        specColor.w = (color4 >>> 24) / 255.0;
         this._level.scroller.addChildAt(this.spec, Const.DP_ROOM_BACK_DECO);
         this.speedWater = 3.0 + Math.random() * 2.0;
     }

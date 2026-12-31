@@ -116,25 +116,25 @@ class MobSkill extends tool.skill.Skill {
             if (hasColl) {
                 flag3 = (cast owner4 : Entity).sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || (cast owner4 : Entity).sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
-                var n: Int = Std.int((owner4.cx + owner4.xr) * 24.0 / 24.0);
-                var n2: Int = Std.int(((owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5) / 24.0);
-                var n3: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                var n4: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                var ownerCx: Int = Std.int((owner4.cx + owner4.xr) * 24.0 / 24.0);
+                var ownerCenterCy: Int = Std.int(((owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5) / 24.0);
+                var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                 if (rtLimit != null) {
-                    var n5: Int = n;
-                    var n6: Int = n2;
-                    var n7: Int = n3;
-                    var n8: Int = n4;
+                    var n5: Int = ownerCx;
+                    var n6: Int = ownerCenterCy;
+                    var n7: Int = eCx;
+                    var n8: Int = eCenterCy;
                     var levelMap2: LevelMap = (owner4._level == null ? null : owner4._level.map);
                     var flag4: Bool;
-                    if (!(n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei) || levelMap2.hasColl(n, n2) && levelMap2.collisions[n + n2 * levelMap2.wid] & 4 == 0) {
+                    if (!(ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) || levelMap2.hasColl(ownerCx, ownerCenterCy) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
                             var levelMap3: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                            if (n >= 0 && n < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
-                                if (levelMap3.collisions[n + n2 * levelMap3.wid] & 8 != 0) {
-                                    if (levelMap3.hasColl(n, n2 + 1)) {
-                                        var rtIndex = n2 - 1;
-                                        flag4 = n >= 0 && n < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n + (rtIndex) * levelMap3.wid] & 512 != 0;
+                            if (ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) {
+                                if (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) {
+                                        var rtIndex = ownerCenterCy - 1;
+                                        flag4 = ownerCx >= 0 && ownerCx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[ownerCx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         flag4 = true;
                                     }
@@ -154,11 +154,11 @@ class MobSkill extends tool.skill.Skill {
                     if (!flag4) {
                         var levelMap4: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var rtLimit2: Int = cast(rtLimit, Int);
-                        var n9: Int = n + n2 * levelMap4.wid;
-                        if (n9 >= levelMap4.fastSpots.length) {
+                        var cellIdx: Int = ownerCx + ownerCenterCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             flag5 = false;
                         } else {
-                            var fastSpot: SpotFlags = levelMap4.fastSpots[n9];
+                            var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
                             if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag5 = true; } else { flag5 = false; }
                         }
                     } else {
@@ -168,14 +168,14 @@ class MobSkill extends tool.skill.Skill {
                     if (flag5) {
                         var levelMap5: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var flag7: Bool;
-                        if (!(n3 >= 0 && n3 < levelMap5.wid && n4 >= 0 && n4 < levelMap5.hei) || levelMap5.hasColl(n3, n4) && levelMap5.collisions[n3 + n4 * levelMap5.wid] & 4 == 0) {
+                        if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
                                 var levelMap6: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                                if (n3 >= 0 && n3 < levelMap6.wid && n4 >= 0 && n4 < levelMap6.hei) {
-                                    if (levelMap6.collisions[n3 + n4 * levelMap6.wid] & 8 != 0) {
-                                        if (levelMap6.hasColl(n3, n4 + 1)) {
-                                            var rtIndex = n4 - 1;
-                                            flag7 = n3 >= 0 && n3 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n3 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                                if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                                    if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                            var rtIndex = eCenterCy - 1;
+                                            flag7 = eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             flag7 = true;
                                         }
@@ -195,11 +195,11 @@ class MobSkill extends tool.skill.Skill {
                         if (!flag7) {
                             var levelMap7: LevelMap = (owner4._level == null ? null : owner4._level.map);
                             var rtLimit3: Int = cast(rtLimit, Int);
-                            var n10: Int = n3 + n4 * levelMap7.wid;
-                            if (n10 >= levelMap7.fastSpots.length) {
+                            var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag8 = false;
                             } else {
-                                var fastSpot2: SpotFlags = levelMap7.fastSpots[n10];
+                                var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag8 = true; } else { flag8 = false; }
                             }
                         } else {
@@ -212,16 +212,16 @@ class MobSkill extends tool.skill.Skill {
                     if (flag6) {
                         flag3 = false;
                     } else {
-                        var n11: Int = n4 - n2;
-                        var n12: Int = n3 - n;
-                        var n13: Int = (n11 < 0 ? -n11 : n11);
-                        var n14: Int = (n12 < 0 ? -n12 : n12);
-                        var flag9: Bool = n13 > n14;
+                        var diff: Int = eCenterCy - ownerCenterCy;
+                        var diff2: Int = eCx - ownerCx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag9: Bool = absDiff > absDiff2;
                         if (flag9) {
-                            n5 = n2;
-                            n6 = n;
-                            n7 = n4;
-                            n8 = n3;
+                            n5 = ownerCenterCy;
+                            n6 = ownerCx;
+                            n7 = eCenterCy;
+                            n8 = eCx;
                         }
                         if (n7 < n5) {
                             var n15: Int = n5;
@@ -231,11 +231,11 @@ class MobSkill extends tool.skill.Skill {
                             n6 = n8;
                             n8 = n16;
                         }
-                        var n17: Int = n7 - n5;
-                        var n18: Int = n8 - n6;
-                        var absY: Int = n18 < 0 ? -n18 : n18;
+                        var diff3: Int = n7 - n5;
+                        var diff4: Int = n8 - n6;
+                        var absY: Int = diff4 < 0 ? -diff4 : diff4;
                         var absY2: Int = Math.floor(absY);
-                        var n19: Int = Math.floor(n17 / 2.0);
+                        var n19: Int = Math.floor(diff3 / 2.0);
                         var n20: Int = n6;
                         var n21: Int = (n6 < n8 ? 1 : -1);
                         var flag10: Bool = true;
@@ -270,11 +270,11 @@ class MobSkill extends tool.skill.Skill {
                                 if (!flag11) {
                                     var levelMap10: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
                                     var rtLimit4: Int = cast(rtLimit, Int);
-                                    var n22: Int = n20 + i * levelMap10.wid;
-                                    if (n22 >= levelMap10.fastSpots.length) {
+                                    var cellIdx: Int = n20 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag12 = false;
                                     } else {
-                                        var fastSpot3: SpotFlags = levelMap10.fastSpots[n22];
+                                        var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
                                         if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag12 = true; } else { flag12 = false; }
                                     }
                                 } else {
@@ -287,7 +287,7 @@ class MobSkill extends tool.skill.Skill {
                                 n19 -= absY2;
                                 if (n19 < 0) {
                                     n20 += n21;
-                                    n19 += n17;
+                                    n19 += diff3;
                                 }
                             }
                         } else {
@@ -321,11 +321,11 @@ class MobSkill extends tool.skill.Skill {
                                 if (!flag13) {
                                     var levelMap13: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
                                     var rtLimit5: Int = cast(rtLimit, Int);
-                                    var n23: Int = i2 + n20 * levelMap13.wid;
-                                    if (n23 >= levelMap13.fastSpots.length) {
+                                    var cellIdx: Int = i2 + n20 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag14 = false;
                                     } else {
-                                        var fastSpot4: SpotFlags = levelMap13.fastSpots[n23];
+                                        var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
                                         if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag14 = true; } else { flag14 = false; }
                                     }
                                 } else {
@@ -338,31 +338,31 @@ class MobSkill extends tool.skill.Skill {
                                 n19 -= absY2;
                                 if (n19 < 0) {
                                     n20 += n21;
-                                    n19 += n17;
+                                    n19 += diff3;
                                 }
                             }
                         }
                         flag3 = flag10;
                     }
                 } else {
-                    var n24: Int = n;
-                    var n25: Int = n2;
-                    var n26: Int = n3;
-                    var n27: Int = n4;
+                    var n24: Int = ownerCx;
+                    var n25: Int = ownerCenterCy;
+                    var n26: Int = eCx;
+                    var n27: Int = eCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag ? owner4.isPositionEmptyWithoutOneWay : owner4.isPositionEmpty);
-                    if (!(isPositionEmptyWithoutOneWay(n, n2) && isPositionEmptyWithoutOneWay(n3, n4))) {
+                    if (!(isPositionEmptyWithoutOneWay(ownerCx, ownerCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                         flag3 = false;
                     } else {
-                        var n28: Int = n4 - n2;
-                        var n29: Int = n3 - n;
-                        var n30: Int = (n28 < 0 ? -n28 : n28);
-                        var n31: Int = (n29 < 0 ? -n29 : n29);
-                        var flag15: Bool = n30 > n31;
+                        var diff: Int = eCenterCy - ownerCenterCy;
+                        var diff2: Int = eCx - ownerCx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag15: Bool = absDiff > absDiff2;
                         if (flag15) {
-                            n24 = n2;
-                            n25 = n;
-                            n26 = n4;
-                            n27 = n3;
+                            n24 = ownerCenterCy;
+                            n25 = ownerCx;
+                            n26 = eCenterCy;
+                            n27 = eCx;
                         }
                         if (n26 < n24) {
                             var n32: Int = n24;
@@ -372,11 +372,11 @@ class MobSkill extends tool.skill.Skill {
                             n25 = n27;
                             n27 = n33;
                         }
-                        var n34: Int = n26 - n24;
-                        var n35: Int = n27 - n25;
-                        var absX: Int = n35 < 0 ? -n35 : n35;
+                        var diff3: Int = n26 - n24;
+                        var diff4: Int = n27 - n25;
+                        var absX: Int = diff4 < 0 ? -diff4 : diff4;
                         var absX2: Int = Math.floor(absX);
-                        var n36: Int = Math.floor(n34 / 2.0);
+                        var n36: Int = Math.floor(diff3 / 2.0);
                         var n37: Int = n25;
                         var n38: Int = (n25 < n27 ? 1 : -1);
                         var flag16: Bool = true;
@@ -389,7 +389,7 @@ class MobSkill extends tool.skill.Skill {
                                 n36 -= absX2;
                                 if (n36 < 0) {
                                     n37 += n38;
-                                    n36 += n34;
+                                    n36 += diff3;
                                 }
                             }
                         } else {
@@ -401,7 +401,7 @@ class MobSkill extends tool.skill.Skill {
                                 n36 -= absX2;
                                 if (n36 < 0) {
                                     n37 += n38;
-                                    n36 += n34;
+                                    n36 += diff3;
                                 }
                             }
                         }
@@ -467,17 +467,17 @@ class MobSkill extends tool.skill.Skill {
                 if (e != this.owner && e.type == (cast this.owner : en.Mob).type && e.life > 0) {
                     var owner3: Entity;
                     owner3 = this.owner;
-                    var value: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        var value2: Float;
-                        value2 = owner3.cx + owner3.xr - (e.cx + e.xr);
-                        var value3: Float;
-                        value3 = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                        value = value2 * value2 + value3 * value3;
+                        var dx: Float;
+                        dx = owner3.cx + owner3.xr - (e.cx + e.xr);
+                        var ownerCenterY: Float;
+                        ownerCenterY = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                        distSq = dx * dx + ownerCenterY * ownerCenterY;
                     }
-                    flag2 = value <= this.PREVENT_SAME_SKILL_RANGE * this.PREVENT_SAME_SKILL_RANGE;
+                    flag2 = distSq <= this.PREVENT_SAME_SKILL_RANGE * this.PREVENT_SAME_SKILL_RANGE;
                 } else {
                     flag2 = true;
                 }
@@ -551,12 +551,12 @@ class MobSkill extends tool.skill.Skill {
                 headX = this.owner.get_headX();
                 var headY: Float;
                 headY = this.owner.get_headY();
-                var value: Float;
-                value = headX - viewport.x;
-                if (((viewport.wid >> 1) + -25 : Float) >= (value < 0.0 ? -value : value)) {
-                    var value2: Float;
-                    value2 = headY - viewport.y;
-                    flag = (value2 < 0.0 ? -value2 : value2) <= ((viewport.hei >> 1) + -25 : Float);
+                var dx: Float;
+                dx = headX - viewport.x;
+                if (((viewport.wid >> 1) + -25 : Float) >= (dx < 0.0 ? -dx : dx)) {
+                    var dy: Float;
+                    dy = headY - viewport.y;
+                    flag = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + -25 : Float);
                 } else {
                     flag = false;
                 }

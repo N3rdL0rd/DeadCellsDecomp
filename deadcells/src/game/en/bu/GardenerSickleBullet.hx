@@ -87,9 +87,9 @@ class GardenerSickleBullet extends en.Bullet {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
         var dpForeground: Int = Const.DP_FOREGROUND;
-        super.initSprite(get2, "spin", 0.5, 0.5, null, true, (dpForeground : Float), ImageExtender.toNormalMap(hxd.Res.atlas.Gardener_Sickle_Bullet0_n));
+        super.initSprite(lib, "spin", 0.5, 0.5, null, true, (dpForeground : Float), ImageExtender.toNormalMap(hxd.Res.atlas.Gardener_Sickle_Bullet0_n));
         this.spr.get_anim().play("spin", null, null).loop(null);
         this.sprScaleX = this.sprScaleY = 0.75;
         var retinas: Array<HSprite> = ([] : Array<HSprite>);
@@ -98,8 +98,8 @@ class GardenerSickleBullet extends en.Bullet {
         var groupInfo: LibGroup = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas").groups.get("spin");
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
-            var get3: SpriteLib;
-            get3 = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
+            var lib: SpriteLib;
+            lib = Assets.lib.get("atlas/Gardener_Sickle_Bullet.atlas");
             var n: Null<Int>;
             n = 0;
             var centerFactorX: Null<Float>;
@@ -116,7 +116,7 @@ class GardenerSickleBullet extends en.Bullet {
                 n = 0;
             }
             var e: HSprite;
-            e = new HSprite(get3, "spin", n);
+            e = new HSprite(lib, "spin", n);
             if (null != null) {
                 null.addChild(e);
             }
@@ -317,10 +317,10 @@ class GardenerSickleBullet extends en.Bullet {
     }
 
     public function accelerateTowardParent(): Void {
-        var value: Float;
-        var value2: Float;
-        var value3: Float;
-        var value4: Float;
+        var dist2: Float;
+        var distSq: Float;
+        var dx: Float;
+        var centerY: Float;
         var propsFrict2: Float;
         var parent2: Entity = this.parent;
         var parent3: Entity = this.parent;
@@ -329,26 +329,26 @@ class GardenerSickleBullet extends en.Bullet {
         speedVector.y *= 0.01;
         var parent4: Entity = this.parent;
         if (parent4 == null) {
-            value = 99999.0;
+            dist2 = 99999.0;
         } else {
             if (parent4 == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                value3 = this.cx + this.xr - (parent4.cx + parent4.xr);
-                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent4.cy + parent4.yr - 0.020833333333333332 * parent4.hei);
-                value2 = value3 * value3 + value4 * value4;
+                dx = this.cx + this.xr - (parent4.cx + parent4.xr);
+                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent4.cy + parent4.yr - 0.020833333333333332 * parent4.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist2 = Math.sqrt(distSq);
         }
-        var value5: Float = value / cast(this.itemInf.props.distance, Float);
+        var value5: Float = dist2 / cast(this.itemInf.props.distance, Float);
         var ratio: Float = (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
         var propsFrict: Float = cast(this.itemInf.props.frict, Float);
-        var value6: Float = 1.0 - ratio;
+        var propsFrict3: Float = 1.0 - ratio;
         if (propsFrict < 1.0) {
             propsFrict2 = 1.0;
         } else {
-            if (value6 < propsFrict) {
-                propsFrict2 = value6;
+            if (propsFrict3 < propsFrict) {
+                propsFrict2 = propsFrict3;
             } else {
                 propsFrict2 = propsFrict;
             }
@@ -361,8 +361,8 @@ class GardenerSickleBullet extends en.Bullet {
         var dx2: Float = this.dx;
         var dy2: Float = this.dy;
         var speedLimit: Float = Math.max(cast(this.itemInf.props.limit, Float), Math.sqrt(dx2 * dx2 + dy2 * dy2));
-        var value7: Float = Math.sqrt(speedVector.x * speedVector.x + speedVector.y * speedVector.y);
-        if (speedLimit < value7) {
+        var dist: Float = Math.sqrt(speedVector.x * speedVector.x + speedVector.y * speedVector.y);
+        if (speedLimit < dist) {
             speedVector.normalize();
             speedVector.x *= speedLimit;
             speedVector.y *= speedLimit;
@@ -385,13 +385,13 @@ class GardenerSickleBullet extends en.Bullet {
             }
             var parent6: Entity;
             parent6 = this.parent;
-            var value: Float;
-            value = (this.cx + this.xr) * 24.0 - (parent6.cx + parent6.xr) * 24.0;
+            var dx: Float;
+            dx = (this.cx + this.xr) * 24.0 - (parent6.cx + parent6.xr) * 24.0;
             var parent2: Entity;
             parent2 = this.parent;
-            var value2: Float;
-            value2 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5);
-            if (Math.sqrt(value * value + value2 * value2) < this.parent.radius + this.pickupWidth) {
+            var centerY: Float;
+            centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5);
+            if (Math.sqrt(dx * dx + centerY * centerY) < this.parent.radius + this.pickupWidth) {
                 this._level.fx.shieldParryStart(this.parent, this.getAppropriateGlowColor(), (this.dx > 0.0 ? -1 : 1));
                 var lAudio: LevelAudio;
                 lAudio = this._level.lAudio;

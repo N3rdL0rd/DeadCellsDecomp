@@ -190,21 +190,21 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                 previousGlowData = glow.getGlowData(0);
                 var previousGlowDataInner: Int;
                 previousGlowDataInner = previousGlowData.inner;
-                var value: Float;
-                value = (previousGlowDataInner >>> 16 : UInt);
-                var value2: Float;
-                value2 = value + (((16004662 >>> 16 : UInt) : Float) - value) * 0.05;
-                var value3: Float;
-                value3 = ((previousGlowDataInner >>> 8 & 255) : UInt);
-                var value4: Float;
-                value4 = value3 + (((16004662 >>> 8 & 255 : UInt) : Float) - value3) * 0.05;
+                var red: Float;
+                red = (previousGlowDataInner >>> 16 : UInt);
+                var mixedRed: Float;
+                mixedRed = red + (((16004662 >>> 16 : UInt) : Float) - red) * 0.05;
+                var green: Float;
+                green = ((previousGlowDataInner >>> 8 & 255) : UInt);
+                var mixedGreen: Float;
+                mixedGreen = green + (((16004662 >>> 8 & 255 : UInt) : Float) - green) * 0.05;
                 var value5: Float;
                 value5 = ((previousGlowDataInner & 255) : UInt);
                 var value6: Float;
                 value6 = value5 + (((16004662 & 255 : UInt) : Float) - value5) * 0.05;
                 var nativeArray2: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
                 nativeArray2 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-                nativeArray2[0] = cast { inner: Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) << 16 | Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) << 8 | Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) };
+                nativeArray2[0] = cast { inner: Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) };
                 colorsData = cast hl.types.ArrayObj.alloc(nativeArray2);
                 glow.setGlowDatas(colorsData);
             }
@@ -268,20 +268,20 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                 frames = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
                 var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                 fastCheck = cd5.fastCheck;
-                var get5: tool.Cooldown.ToolCdInst;
-                get5 = cd5.fastCheck.get(cd5.key("changeChainFrame"));
-                if (get5 != null && frames < get5.frames && false) {
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = cd5.fastCheck.get(cd5.key("changeChainFrame"));
+                if (toolCdInst != null && frames < toolCdInst.frames && false) {
                     continue;
                 }
-                if (frames <= 0.0 && get5 != null) {
-                    if (get5 != null) {
-                        cd5.cdList.remove(get5);
-                        get5.frames = 0.0;
-                        cd5.fastCheck.remove(get5.k);
+                if (frames <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd5.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd5.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get5 != null) {
-                        get5.frames = frames;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(979369984, frames);

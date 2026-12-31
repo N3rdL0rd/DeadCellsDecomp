@@ -148,8 +148,8 @@ class AnswerBox extends Process {
     public override function postUpdate(): Void {
         super.postUpdate();
         var arrow: HSprite = this.arrow;
-        var value: Float = Math.cos(this.ftime * 0.2);
-        arrow.x = value * 3.0;
+        var cosVal: Float = Math.cos(this.ftime * 0.2);
+        arrow.x = cosVal * 3.0;
     }
 
     public override function onResize(): Void {
@@ -158,13 +158,13 @@ class AnswerBox extends Process {
         this.refreshBg();
         var tf4: Text = this.tf;
         var bounds: h2d.col.Bounds = this.box.getBounds(null, null);
-        var value: Float = bounds.xMax - bounds.xMin;
+        var diff: Float = bounds.xMax - bounds.xMin;
         var tf2: Text = this.tf;
-        var x: Float = Std.int(value - Std.int(tf2.get_textWidth() * tf2.scaleX)) * 0.5;
+        var x: Float = Std.int(diff - Std.int(tf2.get_textWidth() * tf2.scaleX)) * 0.5;
         var bounds2: h2d.col.Bounds = this.box.getBounds(null, null);
-        var value2: Float = bounds2.yMax - bounds2.yMin;
+        var diff2: Float = bounds2.yMax - bounds2.yMin;
         var tf3: Text = this.tf;
-        var y: Float = Std.int(value2 - Std.int(tf3.get_textHeight() * tf3.scaleY)) * 0.5;
+        var y: Float = Std.int(diff2 - Std.int(tf3.get_textHeight() * tf3.scaleY)) * 0.5;
         tf4.x = x;
         tf4.y = y;
         var arrow2: HSprite = this.arrow;

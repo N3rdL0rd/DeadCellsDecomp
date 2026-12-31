@@ -27,11 +27,11 @@ class BootlegShovelman extends en.mob.BootlegBase {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedShovel.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheadedShovel0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedShovel.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheadedShovel0_n));
         this.spr.get_anim().registerStateAnim("bootlegRaise", 12, 0.0, () -> this.hidden);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -39,8 +39,8 @@ class BootlegShovelman extends en.mob.BootlegBase {
         var flag: Bool;
         var levelMap3: LevelMap;
         if (this._level != null) {
-            get2 = this._level == null ? null : this._level.map;
-            if (get2 != null) {
+            levelMap4 = this._level == null ? null : this._level.map;
+            if (levelMap4 != null) {
                 levelMap = this._level == null ? null : this._level.map;
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
@@ -77,7 +77,7 @@ class BootlegShovelman extends en.mob.BootlegBase {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -85,8 +85,8 @@ class BootlegShovelman extends en.mob.BootlegBase {
         var flag: Bool;
         var levelMap3: LevelMap;
         if (this._level != null) {
-            get2 = this._level == null ? null : this._level.map;
-            if (get2 != null) {
+            levelMap4 = this._level == null ? null : this._level.map;
+            if (levelMap4 != null) {
                 levelMap = this._level == null ? null : this._level.map;
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
@@ -154,8 +154,8 @@ class BootlegShovelman extends en.mob.BootlegBase {
     };
         atk.dynOnFxFrame = () -> {
         var fx2: Fx = this._level.fx;
-        var value: Float = cast(inf.chargeAnimSpd, Float) * atk.getCastSpeed();
-        fx2.playWeaponFx(this, "fxShovelA", value, null, null, null);
+        var speed: Float = cast(inf.chargeAnimSpd, Float) * atk.getCastSpeed();
+        fx2.playWeaponFx(this, "fxShovelA", speed, null, null, null);
         return;
     };
         atk.dynOnTouchEntity = function(e): Void {
@@ -209,8 +209,8 @@ class BootlegShovelman extends en.mob.BootlegBase {
         var value11: Float;
         var relativeTo15: Entity;
         var relativeTo16: Entity;
-        var value12: Float;
-        var value13: Float;
+        var gX: Float;
+        var gCenterY: Float;
         var value14: Float;
         var relativeTo17: Entity;
         var value15: Float;
@@ -221,7 +221,7 @@ class BootlegShovelman extends en.mob.BootlegBase {
         var value17: Float;
         var relativeTo21: Entity;
         var relativeTo22: Entity;
-        var value18: Float;
+        var ang2: Float;
         var ang: Float;
         var dx: Float;
         var dy: Float;
@@ -359,9 +359,9 @@ class BootlegShovelman extends en.mob.BootlegBase {
                                     value11 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + arg0RepelArea.y;
                                 }
                             }
-                            value12 = (g.cx + g.xr) * 24.0;
-                            value13 = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
-                            flag = (value10 - value12) * (value10 - value12) + (value11 - value13) * (value11 - value13) <= (arg0RepelArea.widPx / 24.0 * 24.0 * 0.5 + g.radius) * (arg0RepelArea.widPx / 24.0 * 24.0 * 0.5 + g.radius);
+                            gX = (g.cx + g.xr) * 24.0;
+                            gCenterY = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
+                            flag = (value10 - gX) * (value10 - gX) + (value11 - gCenterY) * (value11 - gCenterY) <= (arg0RepelArea.widPx / 24.0 * 24.0 * 0.5 + g.radius) * (arg0RepelArea.widPx / 24.0 * 24.0 * 0.5 + g.radius);
                         } else {
                             var flag5:Bool;
                             var flag3:Bool;
@@ -423,11 +423,11 @@ class BootlegShovelman extends en.mob.BootlegBase {
             if (flag) {
                 g.cancelVelocities();
                 if (g == null) {
-                    value18 = 0.0;
+                    ang2 = 0.0;
                 } else {
-                    value18 = Math.atan2((g.cy + g.yr) * 24.0 - g.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (g.cx + g.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                    ang2 = Math.atan2((g.cy + g.yr) * 24.0 - g.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (g.cx + g.xr) * 24.0 - (this.cx + this.xr) * 24.0);
                 }
-                ang = value18 + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
+                ang = ang2 + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
                 dx = Math.cos(ang) * cast(this.repelSkillInf.props.bump, Float);
                 dy = Math.sin(ang) * cast(this.repelSkillInf.props.bump, Float);
                 dy2 = (dy > -0.1 ? -0.1 : dy);
@@ -608,11 +608,11 @@ class BootlegShovelman extends en.mob.BootlegBase {
                                         value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + repelArea.y;
                                     }
                                 }
-                                var value11: Float;
-                                value11 = (g.cx + g.xr) * 24.0;
-                                var value12: Float;
-                                value12 = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
-                                flag2 = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (repelArea.widPx / 24.0 * 24.0 * 0.5 + g.radius) * (repelArea.widPx / 24.0 * 24.0 * 0.5 + g.radius);
+                                var gX: Float;
+                                gX = (g.cx + g.xr) * 24.0;
+                                var gCenterY: Float;
+                                gCenterY = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
+                                flag2 = (value9 - gX) * (value9 - gX) + (value10 - gCenterY) * (value10 - gCenterY) <= (repelArea.widPx / 24.0 * 24.0 * 0.5 + g.radius) * (repelArea.widPx / 24.0 * 24.0 * 0.5 + g.radius);
                             } else {
                                 var value13: Float;
                                 if (repelArea.relativeTo == null) {

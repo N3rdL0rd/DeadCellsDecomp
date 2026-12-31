@@ -108,15 +108,15 @@ class Torch extends en.Bullet {
     public override function onReachSomething(): Void {
         super.onReachSomething();
         if (this.fireActive) {
-            var map: LevelMap = this._level.map;
-            var n: Int = this.lastStablePt.cx + this.lastStablePt.cy * map.wid;
+            var levelMap2: LevelMap = this._level.map;
+            var cellIdx: Int = this.lastStablePt.cx + this.lastStablePt.cy * levelMap2.wid;
             var levelMap: Bool;
             var fastSpot: SpotFlags;
             var n2: Int;
-            if (n >= map.fastSpots.length) {
+            if (cellIdx >= levelMap2.fastSpots.length) {
                 levelMap = false;
             } else {
-                fastSpot = map.fastSpots[n];
+                fastSpot = levelMap2.fastSpots[cellIdx];
                 var spotK: Int = 5;
                 if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { levelMap = true; } else { levelMap = false; }
             }
@@ -158,13 +158,13 @@ class Torch extends en.Bullet {
                     var levelMap5: LevelMap = (self._level == null ? null : self._level.map);
                     var ignoreSpotType2: Int;
                     ignoreSpotType2 = cast(ignoreSpotType, Int);
-                    var n6: Int;
-                    n6 = cx + cy * levelMap5.wid;
-                    if (n6 >= levelMap5.fastSpots.length) {
+                    var cellIdx: Int;
+                    cellIdx = cx + cy * levelMap5.wid;
+                    if (cellIdx >= levelMap5.fastSpots.length) {
                         flag4 = false;
                     } else {
                         var fastSpot3: SpotFlags;
-                        fastSpot3 = levelMap5.fastSpots[n6];
+                        fastSpot3 = levelMap5.fastSpots[cellIdx];
                         var flag6: Bool;
                         if (fastSpot3 != null && (ignoreSpotType2 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << ignoreSpotType2 != 0) { flag6 = true; } else { flag6 = false; }
                         flag4 = flag6;
@@ -192,13 +192,13 @@ class Torch extends en.Bullet {
                         var levelMap9: LevelMap = (self._level == null ? null : self._level.map);
                         var ignoreSpotType3: Int;
                         ignoreSpotType3 = cast(ignoreSpotType, Int);
-                        var n7: Int;
-                        n7 = x2 + y * levelMap9.wid;
-                        if (n7 >= levelMap9.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = x2 + y * levelMap9.wid;
+                        if (cellIdx >= levelMap9.fastSpots.length) {
                             flag8 = false;
                         } else {
                             var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap9.fastSpots[n7];
+                            fastSpot4 = levelMap9.fastSpots[cellIdx];
                             var flag9: Bool;
                             if (fastSpot4 != null && (ignoreSpotType3 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << ignoreSpotType3 != 0) { flag9 = true; } else { flag9 = false; }
                             flag8 = flag9;
@@ -218,12 +218,12 @@ var flag3: Bool;
         if (flag7) {
             flag3 = false;
         } else {
-        var n8: Int = y - cy;
-        var n3: Int = x2 - cx;
-        var n9: Int = (n8 < 0 ? -n8 : n8);
-        var n10: Int = (n3 < 0 ? -n3 : n3);
-        var flag: Bool = n9 > n10;
-        if (flag) {
+        var dy: Int = y - cy;
+        var dx: Int = x2 - cx;
+        var absDy: Int = (dy < 0 ? -dy : dy);
+        var absDx: Int = (dx < 0 ? -dx : dx);
+        var steep: Bool = absDy > absDx;
+        if (steep) {
             var cx2: Int = cx;
             cx = cy;
             cy = cx2;
@@ -238,15 +238,15 @@ var flag3: Bool;
             cy = n5;
             n5 = cy2;
         }
-        var n4: Int = this2 - cx;
-        var n11: Int = n5 - cy;
-        var n12: Int = (n11 < 0 ? -n11 : n11);
-        var n13: Int = Math.floor(n12);
-        var n14: Int = Math.floor(n4 / 2.0);
+        var diff: Int = this2 - cx;
+        var diff2: Int = n5 - cy;
+        var absDiff: Int = (diff2 < 0 ? -diff2 : diff2);
+        var absDiff2: Int = Math.floor(absDiff);
+        var n14: Int = Math.floor(diff / 2.0);
         var cy3: Int = cy;
         var n15: Int = (cy < n5 ? 1 : -1);
         var flag10: Bool = true;
-        if (flag) {
+        if (steep) {
             for (i in cx...this2 + 1) {
                 var levelMap10: LevelMap = (self._level == null ? null : self._level.map);
                 var flag11: Bool;
@@ -262,13 +262,13 @@ var flag3: Bool;
                             var levelMap13: LevelMap = (self._level == null ? null : self._level.map);
                             var ignoreSpotType4: Int;
                             ignoreSpotType4 = cast(ignoreSpotType, Int);
-                            var n16: Int;
-                            n16 = cy3 + i * levelMap13.wid;
-                            if (n16 >= levelMap13.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = cy3 + i * levelMap13.wid;
+                            if (cellIdx >= levelMap13.fastSpots.length) {
                                 flag11 = false;
                             } else {
                                 var fastSpot5: SpotFlags;
-                                fastSpot5 = levelMap13.fastSpots[n16];
+                                fastSpot5 = levelMap13.fastSpots[cellIdx];
                                 var flag13: Bool;
                                 if (fastSpot5 != null && (ignoreSpotType4 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << ignoreSpotType4 != 0) { flag13 = true; } else { flag13 = false; }
                                 flag11 = flag13;
@@ -284,12 +284,12 @@ var flag3: Bool;
                     flag10 = false;
                     break;
                 }
-                var n17: Int;
-                n17 = n14 - n13;
-                n14 = n17;
-                if (n17 < 0) {
+                var diff2: Int;
+                diff2 = n14 - absDiff2;
+                n14 = diff2;
+                if (diff2 < 0) {
                     cy3 += n15;
-                    n14 += n4;
+                    n14 += diff;
                 }
             }
         } else {
@@ -308,13 +308,13 @@ var flag3: Bool;
                             var levelMap16: LevelMap = (self._level == null ? null : self._level.map);
                             var ignoreSpotType5: Int;
                             ignoreSpotType5 = cast(ignoreSpotType, Int);
-                            var n18: Int;
-                            n18 = i2 + cy3 * levelMap16.wid;
-                            if (n18 >= levelMap16.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = i2 + cy3 * levelMap16.wid;
+                            if (cellIdx >= levelMap16.fastSpots.length) {
                                 flag14 = false;
                             } else {
                                 var fastSpot2: SpotFlags;
-                                fastSpot2 = levelMap16.fastSpots[n18];
+                                fastSpot2 = levelMap16.fastSpots[cellIdx];
                                 var flag16: Bool;
                                 if (fastSpot2 != null && (ignoreSpotType5 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << ignoreSpotType5 != 0) { flag16 = true; } else { flag16 = false; }
                                 flag14 = flag16;
@@ -330,12 +330,12 @@ var flag3: Bool;
                     flag10 = false;
                     break;
                 }
-                var n19: Int;
-                n19 = n14 - n13;
-                n14 = n19;
-                if (n19 < 0) {
+                var diff2: Int;
+                diff2 = n14 - absDiff2;
+                n14 = diff2;
+                if (diff2 < 0) {
                     cy3 += n15;
-                    n14 += n4;
+                    n14 += diff;
                 }
             }
         }

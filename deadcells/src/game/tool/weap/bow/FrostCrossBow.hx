@@ -30,12 +30,12 @@ class FrostCrossBow extends tool.weap.BaseBow {
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var owner: Entity = this.owner;
-        var value: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
+        var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
         var speed: Null<Float> = super.get_curSkillInf().props.speed;
         if (speed == null) {
             speed = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(owner, atk, value, speed, "smallArrow");
+        var b: en.Bullet = new en.Bullet(owner, atk, ang, speed, "smallArrow");
         b.init();
         b.shootFromWeapon(this);
         b.maxDist = super.get_curSkillInf().area.width * 24.0;
@@ -55,8 +55,8 @@ class FrostCrossBow extends tool.weap.BaseBow {
             value2 = 1.0;
         }
         b.removeAllLights(true);
-        var value3: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(65497, 1.2 * cast(value2, Float), 5.0 * value3, 0.35);
+        var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
+        b.createLight(65497, 1.2 * cast(value2, Float), 5.0 * rand, 0.35);
         b.onFixedUpdate = function() {
         b._level.addTickAreaAffectS(b.cx, b.cy + -1, 92, 4.0, 0.0);
         b._level.addTickAreaAffectS(b.cx, b.cy, 92, 4.0, 0.0);
@@ -176,14 +176,14 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             }
             var flag3: Bool;
             if (!(levelMap2.hasColl(curCx, (this.owner.cy - 1)))) {
-                var n: Int = curCx - this.owner.cx;
+                var diff: Int = curCx - this.owner.cx;
                 var area: tool.Area;
                 if (this.areas != null) {
                     area = this.areas[super.get_cycle()];
                 } else {
                     area = null;
                 }
-                flag3 = (((n < 0 ? -n : n))) < area.widPx / 24.0;
+                flag3 = (((diff < 0 ? -diff : diff))) < area.widPx / 24.0;
             } else {
                 flag3 = false;
             }
@@ -195,11 +195,11 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         var curPx: Float = (curCx + 0.5 - 0.4 * this.owner.dir) * 24.0;
         var emptyAtk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         emptyAtk.overrideBaseDamage(0);
-        var value: Null<Float> = 1.0;
-        if (value == null) {
-            value = 1.0;
+        var spd: Null<Float> = 1.0;
+        if (spd == null) {
+            spd = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(this.owner, emptyAtk, ang, value, "smallArrow");
+        var b: en.Bullet = new en.Bullet(this.owner, emptyAtk, ang, spd, "smallArrow");
         b.init();
         b.maxDist = 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), 0.3 + Math.random() * 0.3, null);
@@ -220,7 +220,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         if (rtFrame < 0 || !lib2.groups.exists("iceArrow") || (lib2.groups.get("iceArrow") : LibGroup).frames.length <= rtFrame) {
             throw "Unknown group " + "iceArrow";
         }
-        var n2: Int = (rtRandom == null ? Std.random : rtRandom)((lib2.groups.get("iceArrow") : LibGroup).frames.length);
+        var idx: Int = (rtRandom == null ? Std.random : rtRandom)((lib2.groups.get("iceArrow") : LibGroup).frames.length);
         if (rtLib != null) {
             if (rtLib.pages == null || rtLib.pages.length == 0) {
                 throw "sprite sheet has no backing texture, please generate one";
@@ -265,11 +265,11 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             if (currentGroup2 == null) {
                 frame = null;
             } else {
-                frame = currentGroup2.frames[n2];
+                frame = currentGroup2.frames[idx];
             }
             bSpr.frameData = frame;
             if (bSpr.frameData == null) {
-                throw 'Unknown frame: ${bSpr.groupName}($n2)';
+                throw 'Unknown frame: ${bSpr.groupName}($idx)';
             }
             if (bSpr.rawTile == null) {
                 bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
@@ -280,7 +280,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
                 bSpr.onPageChange();
             }
             bSpr.lastPage = bSpr.frameData.page;
-            bSpr.setFrame(n2);
+            bSpr.setFrame(idx);
         } else {
             bSpr.setEmptyTexture();
         }
@@ -290,8 +290,8 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             bulletsOut.push(b);
         }
         var startX: Float = super.get_shootX() + this.owner.dir * 15;
-        var value3: Float = startX - curPx;
-        var dist: Float = (value3 < 0.0 ? -value3 : value3);
+        var diff: Float = startX - curPx;
+        var dist: Float = (diff < 0.0 ? -diff : diff);
         dist /= 1.5;
         var startX2: Float = curPx - this.owner.dir * dist;
         this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));

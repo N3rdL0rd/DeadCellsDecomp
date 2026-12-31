@@ -73,12 +73,12 @@ class LaserGlaive extends tool.Cooldown.Weapon {
                 n = (value2 > 0.0 ? 1 : -1);
                 var value3: Float;
                 value3 = 0.5 + (owner2.dx + owner2.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
-                var value4: Float;
+                var absDiff: Float;
                 if (owner2.get_pf() == null) {
-                    value4 = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value5: Float;
-                    value5 = owner2.cx + owner2.xr;
+                    var ownerCellX: Float;
+                    ownerCellX = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner2.get_pf().left;
@@ -87,11 +87,11 @@ class LaserGlaive extends tool.Cooldown.Weapon {
                         pf = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var value6: Float;
-                    value6 = value5 - left;
-                    value4 = (value6 < 0.0 ? -value6 : value6);
+                    var diff: Float;
+                    diff = ownerCellX - left;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                if (value3 < value4) {
+                if (value3 < absDiff) {
                     (cast owner2 : Entity).bump(value2, 0.0, true);
                 }
             }
@@ -138,8 +138,8 @@ class LaserGlaive extends tool.Cooldown.Weapon {
                                 }
                                 var value8: Float;
                                 value8 = power6 * value7;
-                                var value9: Float = (Type.typeof(power5[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
-                                power2 = value9;
+                                var power: Float = (Type.typeof(power5[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
+                                power2 = power;
                             } else {
                                 power2 = power5[0];
                             }

@@ -74,8 +74,8 @@ class Tick extends en.Mob {
             this.sbFx.hasRotationScale = true;
             this._level.scroller.addChildAt(this.sbFx, Const.DP_ROOM_MAIN_FX);
         }
-        var get2: SpriteLib = Assets.lib.get("atlas/Tick.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Tick0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/Tick.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Tick0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var flag: Bool;
         if (this._level != null) {
@@ -290,24 +290,24 @@ class Tick extends en.Mob {
         arg0Cd.unset("jumpOver");
     };
         atk.canUse = () -> {
-        var value: Float;
-        var value2: Float;
-        var value3: Float;
-        var value4: Float;
+        var dist: Float;
+        var distSq: Float;
+        var dx: Float;
+        var centerY: Float;
         var aTarget: Entity = this.aTarget;
         if (aTarget == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
             if (aTarget == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                value3 = this.cx + this.xr - (aTarget.cx + aTarget.xr);
-                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei);
-                value2 = value3 * value3 + value4 * value4;
+                dx = this.cx + this.xr - (aTarget.cx + aTarget.xr);
+                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        return value > cast(inf.props.range, Int);
+        return dist > cast(inf.props.range, Int);
     };
     }
 
@@ -388,11 +388,11 @@ class Tick extends en.Mob {
         pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.enm.enm_tick_rising, this, null, null, null);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("rising"));
-        if (get2 == null) {
+        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("rising"));
+        if (toolCdInst == null) {
             frames = 0.0;
         } else {
-            frames = get2.frames;
+            frames = toolCdInst.frames;
         }
         cd2.setF("risingImmunity", frames / this.cd.baseFps * 0.75 * cd3.baseFps, false);
     }
@@ -437,21 +437,21 @@ class Tick extends en.Mob {
     }
 
     public override function canBeRevealedBy(h: en.Hero): Bool {
-        var value: Float;
+        var distSq: Float;
         if (!h.destroyed) {
             if (h == null) {
-                value = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value2: Float;
-                value2 = this.cx + this.xr - (h.cx + h.xr);
-                var value3: Float;
-                value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
-                value = value2 * value2 + value3 * value3;
+                var dx: Float;
+                dx = this.cx + this.xr - (h.cx + h.xr);
+                var centerY: Float;
+                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
+                distSq = dx * dx + centerY * centerY;
             }
         } else {
             return false;
         }
-        return value <= 400.0;
+        return distSq <= 400.0;
     }
 
     public override function onDie(): Void {

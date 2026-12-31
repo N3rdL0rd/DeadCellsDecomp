@@ -61,12 +61,12 @@ class ChickenGrenade extends en.Grenade {
     });
             }
             if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast((cast Data.affix.byId.get("MiracleOfLife") : Rows.AffixRow).props.prct, Float)) {
-                var get4: Rows.MobRow;
-                get4 = Data.mob.byId.get("S_HeroChicken");
-                var get6: Rows.AffixRow;
-                get6 = Data.affix.byId.get("MiracleOfLife");
+                var mobData: Rows.MobRow;
+                mobData = Data.mob.byId.get("S_HeroChicken");
+                var affixData: Rows.AffixRow;
+                affixData = Data.affix.byId.get("MiracleOfLife");
                 var propsPower: Dynamic;
-                propsPower = get6.props.power;
+                propsPower = affixData.props.power;
                 var propsPower2: Float;
                 var rand: libs.Rand;
                 rand = null;
@@ -127,19 +127,19 @@ class ChickenGrenade extends en.Grenade {
                 n = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
-                var n2: Int;
-                n2 = 0;
+                var i: Int;
+                i = 0;
                 var rtBound:Int = n;
-                while (n2 < rtBound) {
-                    n2++;
+                while (i < rtBound) {
+                    i++;
                     var create: en.mob.S_HeroChicken;
-                    create = (cast en.Mob.create(get4.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
+                    create = (cast en.Mob.create(mobData.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                     hero.addSideKick(create);
                     create.set_team(hero._team);
                     create.parent = hero;
                     create.dx = 0.2 * hero.dir;
                     create.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);
-                    create.setDurationS(cast(get6.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
+                    create.setDurationS(cast(affixData.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
                 }
             }
             if (this.explodeSound != null) {

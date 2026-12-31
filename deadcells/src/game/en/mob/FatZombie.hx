@@ -36,10 +36,10 @@ class FatZombie extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/FatZombie.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.FatZombie0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/FatZombie.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.FatZombie0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -49,11 +49,11 @@ class FatZombie extends en.Mob {
         var flag2: Bool;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                levelMap4 = null;
             } else {
-                get2 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (get2 != null) {
+            if (levelMap4 != null) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -108,7 +108,7 @@ class FatZombie extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -117,11 +117,11 @@ class FatZombie extends en.Mob {
         var levelMap3: LevelMap;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                levelMap4 = null;
             } else {
-                get2 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (get2 != null) {
+            if (levelMap4 != null) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -235,7 +235,7 @@ class FatZombie extends en.Mob {
             return;
         };
         this.roll.dynOnTouchEntity = (e) -> {
-            var value: Float;
+            var absDiff: Float;
             var left: Int;
             var hit: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
             if (hit.isSuccess()) {
@@ -247,19 +247,19 @@ class FatZombie extends en.Mob {
                         var fastSpot: Int = (value2 > 0.0 ? 1 : -1);
                         var value3: Float = 0.5 + (e.dx + e.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
                         if (e.get_pf() == null) {
-                            value = 0.0;
+                            absDiff = 0.0;
                         } else {
-                            var value4: Float = e.cx + e.xr;
+                            var eCellX: Float = e.cx + e.xr;
                             if (fastSpot == -1) {
                                 left = e.get_pf().left;
                             } else {
                                 var pf: Platform = e.get_pf();
                                 left = pf.left + pf.wid - 1 + 1;
                             }
-                            var value5: Float = value4 - left;
-                            value = (value5 < 0.0 ? -value5 : value5);
+                            var diff: Float = eCellX - left;
+                            absDiff = (diff < 0.0 ? -diff : diff);
                         }
-                        if (value3 < value) {
+                        if (value3 < absDiff) {
                             e.bump(value2, -0.2, true);
                         }
                     }
@@ -421,18 +421,18 @@ class FatZombie extends en.Mob {
                     }
                     while (e.hasNext()) {
                         var e: Entity = e.next();
-                        var value15: Float;
+                        var dist: Float;
                         if (e == null) {
-                            value15 = 99999.0;
+                            dist = 99999.0;
                         } else {
                             var rtX = ((this.cx + this.xr) * 24.0);
                             var rtY = (((this.cy + this.yr) * 24.0) - this.hei * 0.5);
                             var rtEX = ((e.cx + e.xr) * 24.0);
                             var rtEY = ((e.cy + e.yr) * 24.0) - (e.hei * 0.5);
-                            value15 = Math.sqrt((rtX - rtEX) * (rtX - rtEX) + (rtY - rtEY) * (rtY - rtEY));
+                            dist = Math.sqrt((rtX - rtEX) * (rtX - rtEX) + (rtY - rtEY) * (rtY - rtEY));
                         }
                         var flag: Bool;
-                        if (inf3.radius * 24.0 >= value15) {
+                        if (inf3.radius * 24.0 >= dist) {
                             var rtOneWay:Bool = false;
                             var rtSpot:Null<Int> = null;
                             var this2: Entity = this;
@@ -452,34 +452,34 @@ class FatZombie extends en.Mob {
                             if (flag2) {
                                 flag = this.sightCheckCase((e.cx - 1), e.cy, (null : Null<Int>)) || this.sightCheckCase((e.cx + 1), e.cy, (null : Null<Int>));
                             } else {
-                                var value16 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                                var value17 = Std.int((((this.cy + this.yr) * 24.0) - this.hei * 0.5) / 24.0);
-                                var value18 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                                var value19 = Std.int((((e.cy + e.yr) * 24.0) - e.hei * 0.5) / 24.0);
+                                var cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                                var centerCy = Std.int((((this.cy + this.yr) * 24.0) - this.hei * 0.5) / 24.0);
+                                var eCx = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                                var eCenterCy = Std.int((((e.cy + e.yr) * 24.0) - e.hei * 0.5) / 24.0);
                                 if (rtSpot != null) {
                                     var value20: Int;
-                                    value20 = value16;
+                                    value20 = cx;
                                     var value21: Int;
-                                    value21 = value17;
+                                    value21 = centerCy;
                                     var value22: Int;
-                                    value22 = value18;
+                                    value22 = eCx;
                                     var value23: Int;
-                                    value23 = value19;
+                                    value23 = eCenterCy;
                                     var levelMap7: LevelMap = (this2._level == null ? null : this2._level.map);
                                     var levelMap8: LevelMap;
                                     var flag3: Bool;
-                                    if (!(value16 >= 0 && value16 < levelMap7.wid && value17 >= 0 && value17 < levelMap7.hei) || (value16 >= 0 && value16 < levelMap7.wid && value17 >= 0 && value17 < levelMap7.hei ? levelMap7.collisions[value16 + value17 * levelMap7.wid] & 1 != 0 : true) && levelMap7.collisions[value16 + value17 * levelMap7.wid] & 4 == 0) {
+                                    if (!(cx >= 0 && cx < levelMap7.wid && centerCy >= 0 && centerCy < levelMap7.hei) || (cx >= 0 && cx < levelMap7.wid && centerCy >= 0 && centerCy < levelMap7.hei ? levelMap7.collisions[cx + centerCy * levelMap7.wid] & 1 != 0 : true) && levelMap7.collisions[cx + centerCy * levelMap7.wid] & 4 == 0) {
                                         if (rtOneWay) {
                                             if (this2._level == null) {
                                                 levelMap8 = null;
                                             } else {
                                                 levelMap8 = this2._level.map;
                                             }
-                                            if (value16 >= 0 && value16 < levelMap8.wid && value17 >= 0 && value17 < levelMap8.hei) {
-                                                if (levelMap8.collisions[value16 + value17 * levelMap8.wid] & 8 != 0) {
-                                                    if (levelMap8.hasColl(value16, value17 + 1)) {
-                                                        var rtIndex = value17 - 1;
-                                                        flag3 = value16 >= 0 && value16 < levelMap8.wid && rtIndex >= 0 && rtIndex < levelMap8.hei && levelMap8.collisions[value16 + (rtIndex) * levelMap8.wid] & 512 != 0;
+                                            if (cx >= 0 && cx < levelMap8.wid && centerCy >= 0 && centerCy < levelMap8.hei) {
+                                                if (levelMap8.collisions[cx + centerCy * levelMap8.wid] & 8 != 0) {
+                                                    if (levelMap8.hasColl(cx, centerCy + 1)) {
+                                                        var rtIndex = centerCy - 1;
+                                                        flag3 = cx >= 0 && cx < levelMap8.wid && rtIndex >= 0 && rtIndex < levelMap8.hei && levelMap8.collisions[cx + (rtIndex) * levelMap8.wid] & 512 != 0;
                                                     } else {
                                                         flag3 = true;
                                                     }
@@ -501,14 +501,14 @@ class FatZombie extends en.Mob {
                                         var rtSpot2: Int;
                                         rtSpot2 = cast(rtSpot, Int);
                                         var wid7: Int;
-                                        var n: Int;
-                                        n = value16 + value17 * levelMap9.wid;
-                                        if (n >= levelMap9.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = cx + centerCy * levelMap9.wid;
+                                        if (cellIdx >= levelMap9.fastSpots.length) {
                                             flag4 = false;
                                         } else {
                                             var fastSpots2: Array<Dynamic>;
                                             var fastSpot: SpotFlags;
-                                            fastSpot = levelMap9.fastSpots[n];
+                                            fastSpot = levelMap9.fastSpots[cellIdx];
                                             if (fastSpot != null && (rtSpot2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtSpot2 != 0) { flag4 = true; } else { flag4 = false; }
                                         }
                                     } else {
@@ -519,18 +519,18 @@ class FatZombie extends en.Mob {
                                         var levelMap10: LevelMap = (this2._level == null ? null : this2._level.map);
                                         var levelMap11: LevelMap;
                                         var flag6: Bool;
-                                        if (!(value18 >= 0 && value18 < levelMap10.wid && value19 >= 0 && value19 < levelMap10.hei) || (value18 >= 0 && value18 < levelMap10.wid && value19 >= 0 && value19 < levelMap10.hei ? levelMap10.collisions[value18 + value19 * levelMap10.wid] & 1 != 0 : true) && levelMap10.collisions[value18 + value19 * levelMap10.wid] & 4 == 0) {
+                                        if (!(eCx >= 0 && eCx < levelMap10.wid && eCenterCy >= 0 && eCenterCy < levelMap10.hei) || (eCx >= 0 && eCx < levelMap10.wid && eCenterCy >= 0 && eCenterCy < levelMap10.hei ? levelMap10.collisions[eCx + eCenterCy * levelMap10.wid] & 1 != 0 : true) && levelMap10.collisions[eCx + eCenterCy * levelMap10.wid] & 4 == 0) {
                                             if (rtOneWay) {
                                                 if (this2._level == null) {
                                                     levelMap11 = null;
                                                 } else {
                                                     levelMap11 = this2._level.map;
                                                 }
-                                                if (value18 >= 0 && value18 < levelMap11.wid && value19 >= 0 && value19 < levelMap11.hei) {
-                                                    if (levelMap11.collisions[value18 + value19 * levelMap11.wid] & 8 != 0) {
-                                                        if (levelMap11.hasColl(value18, value19 + 1)) {
-                                                            var rtIndex = value19 - 1;
-                                                            flag6 = value18 >= 0 && value18 < levelMap11.wid && rtIndex >= 0 && rtIndex < levelMap11.hei && levelMap11.collisions[value18 + (rtIndex) * levelMap11.wid] & 512 != 0;
+                                                if (eCx >= 0 && eCx < levelMap11.wid && eCenterCy >= 0 && eCenterCy < levelMap11.hei) {
+                                                    if (levelMap11.collisions[eCx + eCenterCy * levelMap11.wid] & 8 != 0) {
+                                                        if (levelMap11.hasColl(eCx, eCenterCy + 1)) {
+                                                            var rtIndex = eCenterCy - 1;
+                                                            flag6 = eCx >= 0 && eCx < levelMap11.wid && rtIndex >= 0 && rtIndex < levelMap11.hei && levelMap11.collisions[eCx + (rtIndex) * levelMap11.wid] & 512 != 0;
                                                         } else {
                                                             flag6 = true;
                                                         }
@@ -552,14 +552,14 @@ class FatZombie extends en.Mob {
                                             var rtSpot3: Int;
                                             rtSpot3 = cast(rtSpot, Int);
                                             var wid10: Int;
-                                            var n2: Int;
-                                            n2 = value18 + value19 * levelMap12.wid;
-                                            if (n2 >= levelMap12.fastSpots.length) {
+                                            var cellIdx: Int;
+                                            cellIdx = eCx + eCenterCy * levelMap12.wid;
+                                            if (cellIdx >= levelMap12.fastSpots.length) {
                                                 flag7 = false;
                                             } else {
                                                 var fastSpots3: Array<Dynamic>;
                                                 var fastSpot2: SpotFlags;
-                                                fastSpot2 = levelMap12.fastSpots[n2];
+                                                fastSpot2 = levelMap12.fastSpots[cellIdx];
                                                 if (fastSpot2 != null && (rtSpot3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtSpot3 != 0) { flag7 = true; } else { flag7 = false; }
                                             }
                                         } else {
@@ -572,21 +572,21 @@ class FatZombie extends en.Mob {
                                     if (flag5) {
                                         flag = false;
                                     } else {
-                                        var n3: Int;
-                                        n3 = value19 - value17;
-                                        var n4: Int;
-                                        n4 = value18 - value16;
-                                        var n5: Int;
-                                        n5 = (n3 < 0 ? -n3 : n3);
-                                        var n6: Int;
-                                        n6 = (n4 < 0 ? -n4 : n4);
+                                        var diff: Int;
+                                        diff = eCenterCy - centerCy;
+                                        var diff2: Int;
+                                        diff2 = eCx - cx;
+                                        var absDiff: Int;
+                                        absDiff = (diff < 0 ? -diff : diff);
+                                        var absDiff2: Int;
+                                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                                         var flag8: Bool;
-                                        flag8 = n5 > n6;
+                                        flag8 = absDiff > absDiff2;
                                         if (flag8) {
-                                            value20 = value17;
-                                            value21 = value16;
-                                            value22 = value19;
-                                            value23 = value18;
+                                            value20 = centerCy;
+                                            value21 = cx;
+                                            value22 = eCenterCy;
+                                            value23 = eCx;
                                         }
                                         if (value22 < value20) {
                                             var value24: Int;
@@ -598,15 +598,15 @@ class FatZombie extends en.Mob {
                                             value21 = value23;
                                             value23 = value25;
                                         }
-                                        var n7: Int;
-                                        n7 = value22 - value20;
-                                        var n8: Int;
-                                        n8 = value23 - value21;
-                                        var n9: Int;
-                                        var n10: Int = (n8 < 0 ? -n8 : n8);
-                                        n9 = Math.floor(n10);
+                                        var diff3: Int;
+                                        diff3 = value22 - value20;
+                                        var diff4: Int;
+                                        diff4 = value23 - value21;
+                                        var absDiff4: Int;
+                                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                        absDiff4 = Math.floor(absDiff3);
                                         var n11: Int;
-                                        n11 = Math.floor(n7 / 2.0);
+                                        n11 = Math.floor(diff3 / 2.0);
                                         var value14: Int;
                                         value14 = value21;
                                         var n12: Int;
@@ -652,14 +652,14 @@ class FatZombie extends en.Mob {
                                                     var rtSpot4: Int;
                                                     rtSpot4 = cast(rtSpot, Int);
                                                     var wid12: Int;
-                                                    var n14: Int;
-                                                    n14 = value14 + i * levelMap15.wid;
-                                                    if (n14 >= levelMap15.fastSpots.length) {
+                                                    var cellIdx: Int;
+                                                    cellIdx = value14 + i * levelMap15.wid;
+                                                    if (cellIdx >= levelMap15.fastSpots.length) {
                                                         flag11 = false;
                                                     } else {
                                                         var fastSpots4: Array<Dynamic>;
                                                         var fastSpot3: SpotFlags;
-                                                        fastSpot3 = levelMap15.fastSpots[n14];
+                                                        fastSpot3 = levelMap15.fastSpots[cellIdx];
                                                         if (fastSpot3 != null && (rtSpot4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtSpot4 != 0) { flag11 = true; } else { flag11 = false; }
                                                     }
                                                 } else {
@@ -669,12 +669,12 @@ class FatZombie extends en.Mob {
                                                     flag9 = false;
                                                     break;
                                                 }
-                                                var n15: Int;
-                                                n15 = n11 - n9;
-                                                n11 = n15;
-                                                if (n15 < 0) {
+                                                var diff: Int;
+                                                diff = n11 - absDiff4;
+                                                n11 = diff;
+                                                if (diff < 0) {
                                                     value14 += n12;
-                                                    n11 += n7;
+                                                    n11 += diff3;
                                                 }
                                             }
                                         } else {
@@ -716,14 +716,14 @@ class FatZombie extends en.Mob {
                                                     var rtSpot5: Int;
                                                     rtSpot5 = cast(rtSpot, Int);
                                                     var wid15: Int;
-                                                    var n17: Int;
-                                                    n17 = i2 + value14 * levelMap18.wid;
-                                                    if (n17 >= levelMap18.fastSpots.length) {
+                                                    var cellIdx: Int;
+                                                    cellIdx = i2 + value14 * levelMap18.wid;
+                                                    if (cellIdx >= levelMap18.fastSpots.length) {
                                                         flag13 = false;
                                                     } else {
                                                         var fastSpots5: Array<Dynamic>;
                                                         var fastSpot4: SpotFlags;
-                                                        fastSpot4 = levelMap18.fastSpots[n17];
+                                                        fastSpot4 = levelMap18.fastSpots[cellIdx];
                                                         if (fastSpot4 != null && (rtSpot5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtSpot5 != 0) { flag13 = true; } else { flag13 = false; }
                                                     }
                                                 } else {
@@ -733,12 +733,12 @@ class FatZombie extends en.Mob {
                                                     flag9 = false;
                                                     break;
                                                 }
-                                                var n18: Int;
-                                                n18 = n11 - n9;
-                                                n11 = n18;
-                                                if (n18 < 0) {
+                                                var diff: Int;
+                                                diff = n11 - absDiff4;
+                                                n11 = diff;
+                                                if (diff < 0) {
                                                     value14 += n12;
-                                                    n11 += n7;
+                                                    n11 += diff3;
                                                 }
                                             }
                                         }
@@ -746,32 +746,32 @@ class FatZombie extends en.Mob {
                                     }
                                 } else {
                                     var value26: Int;
-                                    value26 = value16;
+                                    value26 = cx;
                                     var value27: Int;
-                                    value27 = value17;
+                                    value27 = centerCy;
                                     var value28: Int;
-                                    value28 = value18;
+                                    value28 = eCx;
                                     var value29: Int;
-                                    value29 = value19;
+                                    value29 = eCenterCy;
                                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtOneWay ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                                    if (!(isPositionEmptyWithoutOneWay(value16, value17) && isPositionEmptyWithoutOneWay(value18, value19))) {
+                                    if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                                         flag = false;
                                     } else {
-                                        var n19: Int;
-                                        n19 = value19 - value17;
-                                        var n20: Int;
-                                        n20 = value18 - value16;
-                                        var n21: Int;
-                                        n21 = (n19 < 0 ? -n19 : n19);
-                                        var n22: Int;
-                                        n22 = (n20 < 0 ? -n20 : n20);
+                                        var diff: Int;
+                                        diff = eCenterCy - centerCy;
+                                        var diff2: Int;
+                                        diff2 = eCx - cx;
+                                        var absDiff: Int;
+                                        absDiff = (diff < 0 ? -diff : diff);
+                                        var absDiff2: Int;
+                                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                                         var flag14: Bool;
-                                        flag14 = n21 > n22;
+                                        flag14 = absDiff > absDiff2;
                                         if (flag14) {
-                                            value26 = value17;
-                                            value27 = value16;
-                                            value28 = value19;
-                                            value29 = value18;
+                                            value26 = centerCy;
+                                            value27 = cx;
+                                            value28 = eCenterCy;
+                                            value29 = eCx;
                                         }
                                         if (value28 < value26) {
                                             var value30: Int;
@@ -783,15 +783,15 @@ class FatZombie extends en.Mob {
                                             value27 = value29;
                                             value29 = value31;
                                         }
-                                        var n23: Int;
-                                        n23 = value28 - value26;
-                                        var n24: Int;
-                                        n24 = value29 - value27;
-                                        var n25: Int;
-                                        var n26: Int = (n24 < 0 ? -n24 : n24);
-                                        n25 = Math.floor(n26);
+                                        var diff3: Int;
+                                        diff3 = value28 - value26;
+                                        var diff4: Int;
+                                        diff4 = value29 - value27;
+                                        var absDiff4: Int;
+                                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                        absDiff4 = Math.floor(absDiff3);
                                         var n27: Int;
-                                        n27 = Math.floor(n23 / 2.0);
+                                        n27 = Math.floor(diff3 / 2.0);
                                         var value32: Int;
                                         value32 = value27;
                                         var n28: Int;
@@ -805,12 +805,12 @@ class FatZombie extends en.Mob {
                                                     flag15 = false;
                                                     break;
                                                 }
-                                                var n30: Int;
-                                                n30 = n27 - n25;
-                                                n27 = n30;
-                                                if (n30 < 0) {
+                                                var diff: Int;
+                                                diff = n27 - absDiff4;
+                                                n27 = diff;
+                                                if (diff < 0) {
                                                     value32 += n28;
-                                                    n27 += n23;
+                                                    n27 += diff3;
                                                 }
                                             }
                                         } else {
@@ -820,12 +820,12 @@ class FatZombie extends en.Mob {
                                                     flag15 = false;
                                                     break;
                                                 }
-                                                var n32: Int;
-                                                n32 = n27 - n25;
-                                                n27 = n32;
-                                                if (n32 < 0) {
+                                                var diff: Int;
+                                                diff = n27 - absDiff4;
+                                                n27 = diff;
+                                                if (diff < 0) {
                                                     value32 += n28;
-                                                    n27 += n23;
+                                                    n27 += diff3;
                                                 }
                                             }
                                         }

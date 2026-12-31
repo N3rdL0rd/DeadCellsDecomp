@@ -72,12 +72,12 @@ class GenericCell extends en.Loot {
         super.initSprite(Assets.gameElements, "empty", 0.5, cast 1, Const.DP_ROOM_FRONT, null, null, null);
         this.cell = new UpgradeCell(this._level.game, null, (this.sprScaleX + this.sprScaleY) * 0.5, this.colorOverride);
         var cellOutColor: Int = this.cell.outColor;
-        var n: Int = (cellOutColor >> 16) & 255;
-        var n2: Int = (cellOutColor >> 8) & 255;
-        var n3: Int = cellOutColor & 255;
-        var value: Float = n / 255.0;
-        var value2: Float = n2 / 255.0;
-        var value3: Float = n3 / 255.0;
+        var red: Int = (cellOutColor >> 16) & 255;
+        var green: Int = (cellOutColor >> 8) & 255;
+        var blue: Int = cellOutColor & 255;
+        var value: Float = red / 255.0;
+        var value2: Float = green / 255.0;
+        var value3: Float = blue / 255.0;
         var value4: Float;
         if (value2 >= value && value3 >= value) {
             value4 = value;
@@ -98,15 +98,15 @@ class GenericCell extends en.Loot {
                 value5 = value3;
             }
         }
-        var value6: Float = value5 - value4;
+        var diff: Float = value5 - value4;
         var value7: Float = 0.0;
         var value8: Float = 0.0;
         var value9: Float = 0.0;
-        if (value6 != 0.0) {
-            value8 = value6 / value5;
-            var value10: Float = ((value5 - value) / 6.0 + value6 / 2.0) / value6;
-            var value11: Float = ((value5 - value2) / 6.0 + value6 / 2.0) / value6;
-            var value12: Float = ((value5 - value3) / 6.0 + value6 / 2.0) / value6;
+        if (diff != 0.0) {
+            value8 = diff / value5;
+            var value10: Float = ((value5 - value) / 6.0 + diff / 2.0) / diff;
+            var value11: Float = ((value5 - value2) / 6.0 + diff / 2.0) / diff;
+            var value12: Float = ((value5 - value3) / 6.0 + diff / 2.0) / diff;
             if (value == value5) {
                 value7 = value12 - value11;
             } else {
@@ -227,9 +227,9 @@ class GenericCell extends en.Loot {
             this.dx += Math.cos(a) * s;
             this.dy += Math.sin(a) * s;
             this.scale *= 0.98;
-            var value: Float = (this.cx + this.xr) * 24.0;
-            var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            if (Math.sqrt((value - tx) * (value - tx) + (value2 - ty) * (value2 - ty)) <= 4.0) {
+            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            if (Math.sqrt((xPx - tx) * (xPx - tx) + (centerY - ty) * (centerY - ty)) <= 4.0) {
                 this.cell.setBlendMode(h2d.BlendMode.Add);
                 var cell: UpgradeCell;
                 cell = this.cell;

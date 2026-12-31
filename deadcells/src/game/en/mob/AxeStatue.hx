@@ -76,8 +76,8 @@ class AxeStatue extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/Statue4.atlas");
-        super.initSprite(get2, "inactive", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Statue40_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/Statue4.atlas");
+        super.initSprite(lib, "inactive", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Statue40_n));
         this.sprScaleX = 1.0;
         this.sprScaleY = 1.0;
         this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
@@ -98,7 +98,7 @@ class AxeStatue extends en.Mob {
         var levelMap3: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
@@ -125,7 +125,7 @@ class AxeStatue extends en.Mob {
         var levelMap3: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value2: LevelMap;
+        var levelMap2: LevelMap;
         var cx2: Int;
         var cx: Int;
         if (this.isAwake) {
@@ -147,7 +147,7 @@ class AxeStatue extends en.Mob {
         var levelMap3: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value2: LevelMap;
+        var levelMap2: LevelMap;
         var cx2: Int;
         var cx: Int;
         var flag4: Bool;
@@ -362,33 +362,33 @@ class AxeStatue extends en.Mob {
         if (hasColl) {
             flag = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
         } else {
-            var n7: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-            var n8: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-            var n9: Int = Std.int((inf.cx + inf.xr) * 24.0 / 24.0);
-            var n10: Int = Std.int(((inf.cy + inf.yr) * 24.0 - inf.hei * 0.5) / 24.0);
+            var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+            var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+            var infCx: Int = Std.int((inf.cx + inf.xr) * 24.0 / 24.0);
+            var infCenterCy: Int = Std.int(((inf.cy + inf.yr) * 24.0 - inf.hei * 0.5) / 24.0);
             if (omitted != null) {
-                var n11: Int = n7;
-                var n12: Int = n8;
-                var n13: Int = n9;
-                var n14: Int = n10;
+                var n11: Int = cx;
+                var n12: Int = centerCy;
+                var n13: Int = infCx;
+                var n14: Int = infCenterCy;
                 if (this2._level == null) {
                     levelMap2 = null;
                 } else {
                     levelMap2 = this2._level.map;
                 }
-                var flag5: Bool = n7 >= 0 && n7 < levelMap2.wid && n8 >= 0 && n8 < levelMap2.hei && (!levelMap2.hasColl(n7, n8) || levelMap2.collisions[n7 + n8 * levelMap2.wid] & 4 != 0);
-                if (!flag5) {
+                var tileTest: Bool = cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei && (!levelMap2.hasColl(cx, centerCy) || levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 != 0);
+                if (!tileTest) {
                     if (this2._level == null) {
                         levelMap4 = null;
                     } else {
                         levelMap4 = this2._level.map;
                     }
                     var n15: Int = cast(null, Int);
-                    var n16: Int = n7 + n8 * levelMap4.wid;
-                    if (n16 >= levelMap4.fastSpots.length) {
+                    var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                    if (cellIdx >= levelMap4.fastSpots.length) {
                         flag2 = false;
                     } else {
-                        var fastSpot: SpotFlags = levelMap4.fastSpots[n16];
+                        var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
                         if (fastSpot != null && (n15 > 31 ? fastSpot.high : fastSpot.low) & 1 << n15 != 0) { flag2 = true; } else { flag2 = false; }
                     }
                 } else {
@@ -400,19 +400,19 @@ class AxeStatue extends en.Mob {
                     } else {
                         levelMap5 = this2._level.map;
                     }
-                    var flag11: Bool = n9 >= 0 && n9 < levelMap5.wid && n10 >= 0 && n10 < levelMap5.hei && (!levelMap5.hasColl(n9, n10) || levelMap5.collisions[n9 + n10 * levelMap5.wid] & 4 != 0);
-                    if (!flag11) {
+                    var tileTest: Bool = infCx >= 0 && infCx < levelMap5.wid && infCenterCy >= 0 && infCenterCy < levelMap5.hei && (!levelMap5.hasColl(infCx, infCenterCy) || levelMap5.collisions[infCx + infCenterCy * levelMap5.wid] & 4 != 0);
+                    if (!tileTest) {
                         if (this2._level == null) {
                             levelMap7 = null;
                         } else {
                             levelMap7 = this2._level.map;
                         }
                         var n17: Int = cast(null, Int);
-                        var n18: Int = n9 + n10 * levelMap7.wid;
-                        if (n18 >= levelMap7.fastSpots.length) {
+                        var cellIdx: Int = infCx + infCenterCy * levelMap7.wid;
+                        if (cellIdx >= levelMap7.fastSpots.length) {
                             flag3 = false;
                         } else {
-                            var fastSpot2: SpotFlags = levelMap7.fastSpots[n18];
+                            var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
                             if (fastSpot2 != null && (n17 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n17 != 0) { flag3 = true; } else { flag3 = false; }
                         }
                     } else {
@@ -425,16 +425,16 @@ class AxeStatue extends en.Mob {
                 if (flag4) {
                     flag = false;
                 } else {
-                    var n19: Int = n10 - n8;
-                    var n20: Int = n9 - n7;
-                    var n21: Int = (n19 < 0 ? -n19 : n19);
-                    var n22: Int = (n20 < 0 ? -n20 : n20);
-                    var flag12: Bool = n21 > n22;
+                    var diff: Int = infCenterCy - centerCy;
+                    var diff2: Int = infCx - cx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var flag12: Bool = absDiff > absDiff2;
                     if (flag12) {
-                        n11 = n8;
-                        n12 = n7;
-                        n13 = n10;
-                        n14 = n9;
+                        n11 = centerCy;
+                        n12 = cx;
+                        n13 = infCenterCy;
+                        n14 = infCx;
                     }
                     if (n13 < n11) {
                         var n23: Int = n11;
@@ -444,11 +444,11 @@ class AxeStatue extends en.Mob {
                         n12 = n14;
                         n14 = n24;
                     }
-                    var n25: Int = n13 - n11;
-                    var n26: Int = n14 - n12;
-                    var n27: Int = (n26 < 0 ? -n26 : n26);
-                    var n28: Int = Math.floor(n27);
-                    var n29: Int = Math.floor(n25 / 2.0);
+                    var diff3: Int = n13 - n11;
+                    var diff4: Int = n14 - n12;
+                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                    var absDiff4: Int = Math.floor(absDiff3);
+                    var n29: Int = Math.floor(diff3 / 2.0);
                     var n30: Int = n12;
                     var n31: Int = (n12 < n14 ? 1 : -1);
                     var flag13: Bool = true;
@@ -459,19 +459,19 @@ class AxeStatue extends en.Mob {
                             } else {
                                 levelMap8 = this2._level.map;
                             }
-                            var flag9: Bool = n30 >= 0 && n30 < levelMap8.wid && i >= 0 && i < levelMap8.hei && (!levelMap8.hasColl(n30, i) || levelMap8.collisions[n30 + i * levelMap8.wid] & 4 != 0);
-                            if (!flag9) {
+                            var tileTest: Bool = n30 >= 0 && n30 < levelMap8.wid && i >= 0 && i < levelMap8.hei && (!levelMap8.hasColl(n30, i) || levelMap8.collisions[n30 + i * levelMap8.wid] & 4 != 0);
+                            if (!tileTest) {
                                 if (this2._level == null) {
                                     levelMap10 = null;
                                 } else {
                                     levelMap10 = this2._level.map;
                                 }
                                 var n32: Int = cast(null, Int);
-                                var n33: Int = n30 + i * levelMap10.wid;
-                                if (n33 >= levelMap10.fastSpots.length) {
+                                var cellIdx: Int = n30 + i * levelMap10.wid;
+                                if (cellIdx >= levelMap10.fastSpots.length) {
                                     flag7 = false;
                                 } else {
-                                    var fastSpot3: SpotFlags = levelMap10.fastSpots[n33];
+                                    var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
                                     if (fastSpot3 != null && (n32 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n32 != 0) { flag7 = true; } else { flag7 = false; }
                                 }
                             } else {
@@ -481,11 +481,11 @@ class AxeStatue extends en.Mob {
                                 flag13 = false;
                                 break;
                             }
-                            var n34: Int = n29 - n28;
-                            n29 = n34;
-                            if (n34 < 0) {
+                            var diff: Int = n29 - absDiff4;
+                            n29 = diff;
+                            if (diff < 0) {
                                 n30 += n31;
-                                n29 += n25;
+                                n29 += diff3;
                             }
                         }
                     } else {
@@ -495,19 +495,19 @@ class AxeStatue extends en.Mob {
                             } else {
                                 levelMap11 = this2._level.map;
                             }
-                            var flag14: Bool = i2 >= 0 && i2 < levelMap11.wid && n30 >= 0 && n30 < levelMap11.hei && (!levelMap11.hasColl(i2, n30) || levelMap11.collisions[i2 + n30 * levelMap11.wid] & 4 != 0);
-                            if (!flag14) {
+                            var tileTest: Bool = i2 >= 0 && i2 < levelMap11.wid && n30 >= 0 && n30 < levelMap11.hei && (!levelMap11.hasColl(i2, n30) || levelMap11.collisions[i2 + n30 * levelMap11.wid] & 4 != 0);
+                            if (!tileTest) {
                                 if (this2._level == null) {
                                     levelMap13 = null;
                                 } else {
                                     levelMap13 = this2._level.map;
                                 }
                                 var n35: Int = cast(null, Int);
-                                var n36: Int = i2 + n30 * levelMap13.wid;
-                                if (n36 >= levelMap13.fastSpots.length) {
+                                var cellIdx: Int = i2 + n30 * levelMap13.wid;
+                                if (cellIdx >= levelMap13.fastSpots.length) {
                                     flag10 = false;
                                 } else {
-                                    var fastSpot4: SpotFlags = levelMap13.fastSpots[n36];
+                                    var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
                                     if (fastSpot4 != null && (n35 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n35 != 0) { flag10 = true; } else { flag10 = false; }
                                 }
                             } else {
@@ -517,37 +517,37 @@ class AxeStatue extends en.Mob {
                                 flag13 = false;
                                 break;
                             }
-                            var n37: Int = n29 - n28;
-                            n29 = n37;
-                            if (n37 < 0) {
+                            var diff: Int = n29 - absDiff4;
+                            n29 = diff;
+                            if (diff < 0) {
                                 n30 += n31;
-                                n29 += n25;
+                                n29 += diff3;
                             }
                         }
                     }
                     flag = flag13;
                 }
             } else {
-                var n38: Int = n7;
-                var n39: Int = n8;
-                var n40: Int = n9;
-                var n41: Int = n10;
+                var n38: Int = cx;
+                var n39: Int = centerCy;
+                var n40: Int = infCx;
+                var n41: Int = infCenterCy;
                 if (noOneWay) {
                     isPositionEmptyWithoutOneWay = this.isPositionEmptyWithoutOneWay;
                 } else {
                     isPositionEmptyWithoutOneWay = this.isPositionEmpty;
                 }
-                if (isPositionEmptyWithoutOneWay(n7, n8) && isPositionEmptyWithoutOneWay(n9, n10)) {
-                    var n42: Int = n10 - n8;
-                    var n43: Int = n9 - n7;
-                    var n44: Int = (n42 < 0 ? -n42 : n42);
-                    var n45: Int = (n43 < 0 ? -n43 : n43);
-                    var flag15: Bool = n44 > n45;
+                if (isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(infCx, infCenterCy)) {
+                    var diff: Int = infCenterCy - centerCy;
+                    var diff2: Int = infCx - cx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var flag15: Bool = absDiff > absDiff2;
                     if (flag15) {
-                        n38 = n8;
-                        n39 = n7;
-                        n40 = n10;
-                        n41 = n9;
+                        n38 = centerCy;
+                        n39 = cx;
+                        n40 = infCenterCy;
+                        n41 = infCx;
                     }
                     if (n40 < n38) {
                         var n46: Int = n38;
@@ -557,11 +557,11 @@ class AxeStatue extends en.Mob {
                         n39 = n41;
                         n41 = n47;
                     }
-                    var n48: Int = n40 - n38;
-                    var n49: Int = n41 - n39;
-                    var n50: Int = (n49 < 0 ? -n49 : n49);
-                    var n51: Int = Math.floor(n50);
-                    var n52: Int = Math.floor(n48 / 2.0);
+                    var diff3: Int = n40 - n38;
+                    var diff4: Int = n41 - n39;
+                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                    var absDiff4: Int = Math.floor(absDiff3);
+                    var n52: Int = Math.floor(diff3 / 2.0);
                     var n53: Int = n39;
                     var n54: Int = (n39 < n41 ? 1 : -1);
                     var flag16: Bool = true;
@@ -571,11 +571,11 @@ class AxeStatue extends en.Mob {
                                 flag16 = false;
                                 break;
                             }
-                            var n55: Int = n52 - n51;
-                            n52 = n55;
-                            if (n55 < 0) {
+                            var diff: Int = n52 - absDiff4;
+                            n52 = diff;
+                            if (diff < 0) {
                                 n53 += n54;
-                                n52 += n48;
+                                n52 += diff3;
                             }
                         }
                     } else {
@@ -584,11 +584,11 @@ class AxeStatue extends en.Mob {
                                 flag16 = false;
                                 break;
                             }
-                            var n56: Int = n52 - n51;
-                            n52 = n56;
-                            if (n56 < 0) {
+                            var diff: Int = n52 - absDiff4;
+                            n52 = diff;
+                            if (diff < 0) {
                                 n53 += n54;
-                                n52 += n48;
+                                n52 += diff3;
                             }
                         }
                     }
@@ -667,31 +667,31 @@ class AxeStatue extends en.Mob {
             } else {
                 flag = false;
             }
-            var flag2: Bool;
+            var inRange: Bool;
             if (flag && super.get_pf() == this.aTarget.get_pf()) {
                 var aTarget3: Entity;
                 aTarget3 = this.aTarget;
-                var value: Float;
+                var dist: Float;
                 if (aTarget3 == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (aTarget3 == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        var value3: Float;
-                        value3 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                        var value4: Float;
-                        value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
-                        value2 = value3 * value3 + value4 * value4;
+                        var dx: Float;
+                        dx = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                        var centerY: Float;
+                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
-                flag2 = value <= 4.0;
+                inRange = dist <= 4.0;
             } else {
-                flag2 = false;
+                inRange = false;
             }
-            if (flag2) {
+            if (inRange) {
                 this.move.stop();
             }
         }
@@ -721,33 +721,33 @@ class AxeStatue extends en.Mob {
         this._level.cm.__add(() -> this._level.viewport.shakeS(1.2, 1.2, 2.0), 0, null);
         this._level.cm.__add(function() {
         var fx2: Fx = this._level.fx;
-        var value: Float = this.cx + this.xr;
+        var cellX: Float = this.cx + this.xr;
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-        var n: Int = levelMap.getCeilY(this.cx, this.cy, null, null) * 24;
+        var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null) * 24;
         var value2: Float = this.radius / 2.0;
-        fx2.lightningBolt(value * 24.0, n, (this.cx + this.xr) * 24.0 + Math.random() * value2 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+        fx2.lightningBolt(cellX * 24.0, ceilY, (this.cx + this.xr) * 24.0 + Math.random() * value2 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
     }, 0, null);
         this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50), 0, null);
         this._level.cm.__add(function(): Void {
         }, 400, null);
         this._level.cm.__add(function() {
         var fx2: Fx = this._level.fx;
-        var value: Float = this.cx + this.xr;
+        var cellX: Float = this.cx + this.xr;
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-        var n: Int = levelMap.getCeilY(this.cx, this.cy, null, null) * 24;
+        var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null) * 24;
         var value2: Float = this.radius / 2.0;
-        fx2.lightningBolt(value * 24.0, n, (this.cx + this.xr) * 24.0 + Math.random() * value2 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+        fx2.lightningBolt(cellX * 24.0, ceilY, (this.cx + this.xr) * 24.0 + Math.random() * value2 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
     }, 0, null);
         this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50), 0, null);
         this._level.cm.__add(function(): Void {
         }, 400, null);
         this._level.cm.__add(function() {
         var fx2: Fx = this._level.fx;
-        var value: Float = this.cx + this.xr;
+        var cellX: Float = this.cx + this.xr;
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-        var n: Int = levelMap.getCeilY(this.cx, this.cy, null, null) * 24;
+        var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null) * 24;
         var value2: Float = this.radius / 2.0;
-        fx2.lightningBolt(value * 24.0, n, (this.cx + this.xr) * 24.0 + Math.random() * value2 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
+        fx2.lightningBolt(cellX * 24.0, ceilY, (this.cx + this.xr) * 24.0 + Math.random() * value2 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.75, 5.0 + Math.random() * 5.0, 16711680, 16744448, null, null, null);
     }, 0, null);
         this._level.cm.__add(() -> this._level.fx.statueExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10197915, 14671839, this.radius * 2.0, this.hei, (this.cy + this.yr) * 24.0, 50), 0, null);
         this._level.cm.__add(function(): Void {
@@ -778,8 +778,8 @@ class AxeStatue extends en.Mob {
         this._level.cm.__add(function() {
         var arg0Cd: tool.Cooldown = this.cd;
         var arg0Cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("rising"));
-        arg0Cd.setF("risingImmunity", ((get2 == null ? 0.0 : get2.frames)) / this.cd.baseFps * 0.75 * arg0Cd2.baseFps, false);
+        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("rising"));
+        arg0Cd.setF("risingImmunity", ((toolCdInst == null ? 0.0 : toolCdInst.frames)) / this.cd.baseFps * 0.75 * arg0Cd2.baseFps, false);
     }, 0, null);
         this._level.cm.__add(function(): Void { this.isAwake = true; }, 0, null);
         this._level.cm.__add(() -> this.enablePhysics(), 0, null);

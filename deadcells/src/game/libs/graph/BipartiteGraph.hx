@@ -99,23 +99,23 @@ class BipartiteGraph {
         }
         var adjU: Array<Array<Int>> = lists;
         var n3: Int = this.n;
-        var list: Array<Int> = ([] : Array<Int>);
+        var matchU2: Array<Int> = ([] : Array<Int>);
         if (n3 > 0) {
-            list[n3 - 1] = cast(null, Int);
+            matchU2[n3 - 1] = cast(null, Int);
         }
-        var matchU: Array<Int> = list;
+        var matchU: Array<Int> = matchU2;
         var n4: Int = this.n;
-        var list2: Array<Int> = ([] : Array<Int>);
+        var matchCount2: Array<Int> = ([] : Array<Int>);
         if (n4 > 0) {
-            list2[n4 - 1] = cast(null, Int);
+            matchCount2[n4 - 1] = cast(null, Int);
         }
-        var matchCount: Array<Int> = list2;
+        var matchCount: Array<Int> = matchCount2;
         var n5: Int = this.n;
-        var list3: Array<Bool> = [];
+        var coverU2: Array<Bool> = [];
         if (n5 > 0) {
-            list3[n5 - 1] = cast(null, Bool);
+            coverU2[n5 - 1] = cast(null, Bool);
         }
-        var coverU: Array<Bool> = list3;
+        var coverU: Array<Bool> = coverU2;
         for (u in 0...this.n) {
             adjU[u] = ([] : Array<Int>);
             matchU[u] = -1;
@@ -129,17 +129,17 @@ class BipartiteGraph {
         }
         var adjV: Array<Array<Int>> = lists2;
         var m3: Int = this.m;
-        var list4: Array<Int> = ([] : Array<Int>);
+        var matchV2: Array<Int> = ([] : Array<Int>);
         if (m3 > 0) {
-            list4[m3 - 1] = cast(null, Int);
+            matchV2[m3 - 1] = cast(null, Int);
         }
-        var matchV: Array<Int> = list4;
+        var matchV: Array<Int> = matchV2;
         var m4: Int = this.m;
-        var list5: Array<Bool> = [];
+        var coverV2: Array<Bool> = [];
         if (m4 > 0) {
-            list5[m4 - 1] = cast(null, Bool);
+            coverV2[m4 - 1] = cast(null, Bool);
         }
-        var coverV: Array<Bool> = list5;
+        var coverV: Array<Bool> = coverV2;
         for (v in 0...this.m) {
             adjV[v] = ([] : Array<Int>);
             matchV[v] = -1;
@@ -184,18 +184,18 @@ class BipartiteGraph {
 
     public function maximumIndependentSet(): Array<Array<Int>> {
         var cover: Array<Array<Int>> = this.minimumVertexCover();
-        var list: Array<Int> = ([] : Array<Int>);
+        var left2: Array<Int> = ([] : Array<Int>);
         var n2: Int = this.n;
         for (i in 0...n2) {
-            list.push(i);
+            left2.push(i);
         }
-        var left: Array<Int> = list;
-        var list2: Array<Int> = ([] : Array<Int>);
+        var left: Array<Int> = left2;
+        var right2: Array<Int> = ([] : Array<Int>);
         var m2: Int = this.m;
         for (i in 0...m2) {
-            list2.push(i);
+            right2.push(i);
         }
-        var right: Array<Int> = list2;
+        var right: Array<Int> = right2;
         var i: Int = 0;
         for (i2 in cover[0]) {
             i = i2;

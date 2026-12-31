@@ -38,12 +38,12 @@ class ScoringInfo extends Process {
         this.previousTime = 999999;
         this.previousMultCombo = 0;
         this.killed = false;
-        var flag: Null<Bool> = true;
-        if (flag == null) {
-            flag = false;
+        var instant: Null<Bool> = true;
+        if (instant == null) {
+            instant = false;
         }
         if (ScoringInfo.ME != null) {
-            ScoringInfo.ME.kill(flag);
+            ScoringInfo.ME.kill(instant);
         }
         super(hud);
         ScoringInfo.ME = this;
@@ -114,11 +114,11 @@ class ScoringInfo extends Process {
         if (value == null) {
             value = 1.0;
         }
-        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 8770815;
-        fxNovaComboColor.x = (n >> 16 & 255) / 255.0;
-        fxNovaComboColor.y = (n >> 8 & 255) / 255.0;
-        fxNovaComboColor.z = (n & 255) / 255.0;
-        fxNovaComboColor.w = (n >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 8770815;
+        fxNovaComboColor.x = (color >> 16 & 255) / 255.0;
+        fxNovaComboColor.y = (color >> 8 & 255) / 255.0;
+        fxNovaComboColor.z = (color & 255) / 255.0;
+        fxNovaComboColor.w = (color >>> 24) / 255.0;
         var fxNovaCombo: HSprite = this.fxNovaCombo;
         fxNovaCombo.scaleX = 0.0;
         fxNovaCombo.scaleY = 0.0;
@@ -148,11 +148,11 @@ class ScoringInfo extends Process {
         if (value2 == null) {
             value2 = 1.0;
         }
-        var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 15863053;
-        fxNovaTimeColor.x = (n2 >> 16 & 255) / 255.0;
-        fxNovaTimeColor.y = (n2 >> 8 & 255) / 255.0;
-        fxNovaTimeColor.z = (n2 & 255) / 255.0;
-        fxNovaTimeColor.w = (n2 >>> 24) / 255.0;
+        var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 15863053;
+        fxNovaTimeColor.x = (color2 >> 16 & 255) / 255.0;
+        fxNovaTimeColor.y = (color2 >> 8 & 255) / 255.0;
+        fxNovaTimeColor.z = (color2 & 255) / 255.0;
+        fxNovaTimeColor.w = (color2 >>> 24) / 255.0;
         var fxNovaTime: HSprite = this.fxNovaTime;
         fxNovaTime.scaleX = 0.0;
         fxNovaTime.scaleY = 0.0;

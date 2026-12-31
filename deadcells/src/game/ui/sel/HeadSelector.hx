@@ -60,7 +60,7 @@ class HeadSelector extends GridSelector {
         var i: Int = 0;
         this.headContainer = new h2d.Object(this.root);
         this.createHeroSpr();
-        var get2: SpriteLib = Assets.lib.get("atlas/customHead.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/customHead.atlas");
         var centerFactorX: Null<Float> = 0.5;
         var centerFactorY: Null<Float> = 0.5;
         var zzSmooth: Null<Bool> = null;
@@ -71,7 +71,7 @@ class HeadSelector extends GridSelector {
         if (centerFactorX == null) {
             centerFactorX = 0.0;
         }
-        var hSprite: HSprite = new HSprite(get2, "noHead", 0, null);
+        var hSprite: HSprite = new HSprite(lib, "noHead", 0, null);
         if (headContainer != null) {
             headContainer.addChild(hSprite);
         }
@@ -109,7 +109,7 @@ class HeadSelector extends GridSelector {
     public function createHeroSpr(): Void {
         this.heroSpr = null;
         var userSkinInfos: Rows.SkinRow = (cast pr.Game.ME.user.getHeroSkinInfos());
-        var get2: SpriteLib = Assets.lib.get("atlas/heroSkins.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/heroSkins.atlas");
         var centerFactorX: Null<Float> = 0.5;
         var centerFactorY: Null<Float> = 0.5;
         var zzSmooth: Null<Bool> = null;
@@ -120,7 +120,7 @@ class HeadSelector extends GridSelector {
         if (centerFactorX == null) {
             centerFactorX = 0.0;
         }
-        var hSprite: HSprite = new HSprite(get2, userSkinInfos.model + "_idle", 0, null);
+        var hSprite: HSprite = new HSprite(lib, userSkinInfos.model + "_idle", 0, null);
         if (headContainer != null) {
             headContainer.addChild(hSprite);
         }
@@ -886,32 +886,32 @@ class HeadSelector extends GridSelector {
                                             var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                             var kind9: tool.InventItemKind = fromItem2.kind;
                                             switch (kind9) {
-                                                case Weapon(enumParam3503):
-                                                    enumParam = enumParam3503;
-                                                case Active(enumParam3504):
-                                                    enumParam = enumParam3504;
-                                                case Talisman(enumParam3505):
-                                                    enumParam = enumParam3505;
-                                                case BagItem(enumParam3506):
-                                                    enumParam = enumParam3506;
+                                                case Weapon(id):
+                                                    enumParam = id;
+                                                case Active(id):
+                                                    enumParam = id;
+                                                case Talisman(id):
+                                                    enumParam = id;
+                                                case BagItem(id):
+                                                    enumParam = id;
                                                 case __D_Passive:
                                                     enumParam = null;
-                                                case Consumable(enumParam3507):
-                                                    enumParam = enumParam3507;
-                                                case PreciousLoot(enumParam3508):
-                                                    enumParam = enumParam3508;
-                                                case Meta(enumParam3509):
-                                                    enumParam = enumParam3509;
-                                                case Perk(enumParam3510):
-                                                    enumParam = enumParam3510;
-                                                case Skin(enumParam3511):
-                                                    enumParam = enumParam3511;
-                                                case Head(enumParam3512):
-                                                    enumParam = enumParam3512;
-                                                case Aspect(enumParam3513):
-                                                    enumParam = enumParam3513;
-                                                case BossRushStatueUnlock(enumParam3514):
-                                                    enumParam = enumParam3514;
+                                                case Consumable(id):
+                                                    enumParam = id;
+                                                case PreciousLoot(id):
+                                                    enumParam = id;
+                                                case Meta(id):
+                                                    enumParam = id;
+                                                case Perk(id):
+                                                    enumParam = id;
+                                                case Skin(id):
+                                                    enumParam = id;
+                                                case Head(id):
+                                                    enumParam = id;
+                                                case Aspect(id):
+                                                    enumParam = id;
+                                                case BossRushStatueUnlock(id):
+                                                    enumParam = id;
                                             }
                                             fromItem2._itemData = dataItem4.byId.get(enumParam);
                                         }
@@ -2496,32 +2496,32 @@ class HeadSelector extends GridSelector {
                                             var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                             var kind25: tool.InventItemKind = fromItem3.kind;
                                             switch (kind25) {
-                                                case Weapon(enumParam3515):
-                                                    enumParam = enumParam3515;
-                                                case Active(enumParam3516):
-                                                    enumParam = enumParam3516;
-                                                case Talisman(enumParam3517):
-                                                    enumParam = enumParam3517;
-                                                case BagItem(enumParam3518):
-                                                    enumParam = enumParam3518;
+                                                case Weapon(id):
+                                                    enumParam = id;
+                                                case Active(id):
+                                                    enumParam = id;
+                                                case Talisman(id):
+                                                    enumParam = id;
+                                                case BagItem(id):
+                                                    enumParam = id;
                                                 case __D_Passive:
                                                     enumParam = null;
-                                                case Consumable(enumParam3519):
-                                                    enumParam = enumParam3519;
-                                                case PreciousLoot(enumParam3520):
-                                                    enumParam = enumParam3520;
-                                                case Meta(enumParam3521):
-                                                    enumParam = enumParam3521;
-                                                case Perk(enumParam3522):
-                                                    enumParam = enumParam3522;
-                                                case Skin(enumParam3523):
-                                                    enumParam = enumParam3523;
-                                                case Head(enumParam3524):
-                                                    enumParam = enumParam3524;
-                                                case Aspect(enumParam3525):
-                                                    enumParam = enumParam3525;
-                                                case BossRushStatueUnlock(enumParam3526):
-                                                    enumParam = enumParam3526;
+                                                case Consumable(id):
+                                                    enumParam = id;
+                                                case PreciousLoot(id):
+                                                    enumParam = id;
+                                                case Meta(id):
+                                                    enumParam = id;
+                                                case Perk(id):
+                                                    enumParam = id;
+                                                case Skin(id):
+                                                    enumParam = id;
+                                                case Head(id):
+                                                    enumParam = id;
+                                                case Aspect(id):
+                                                    enumParam = id;
+                                                case BossRushStatueUnlock(id):
+                                                    enumParam = id;
                                             }
                                             fromItem3._itemData = dataItem8.byId.get(enumParam);
                                         }

@@ -152,11 +152,11 @@ class Club extends tool.Cooldown.Weapon {
             if (owner2.life > 0 && !owner2.destroyed) {
                 var n: Int = (value > 0.0 ? 1 : -1);
                 var value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-                var value3: Float;
+                var absDiff: Float;
                 if (owner2.get_pf() == null) {
-                    value3 = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value4: Float = owner2.cx + owner2.xr;
+                    var ownerCellX: Float = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner2.get_pf().left;
@@ -164,10 +164,10 @@ class Club extends tool.Cooldown.Weapon {
                         var pf: Platform = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var value5: Float = value4 - left;
-                    value3 = (value5 < 0.0 ? -value5 : value5);
+                    var diff: Float = ownerCellX - left;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                if (value2 < value3) {
+                if (value2 < absDiff) {
                     (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
@@ -207,14 +207,14 @@ class Club extends tool.Cooldown.Weapon {
         } else {
             var cx: Int = this.owner.cx + this.owner.dir * 0;
             var cy: Int = this.owner.cy;
-            var map2: LevelMap = this.owner._level.map;
+            var levelMap: LevelMap = this.owner._level.map;
                 var spotK: Int = 11;
-            var n3: Int = cx + cy * map2.wid;
+            var cellIdx: Int = cx + cy * levelMap.wid;
             var flag3: Bool;
-            if (n3 >= map2.fastSpots.length) {
+            if (cellIdx >= levelMap.fastSpots.length) {
                 flag3 = false;
             } else {
-                var fastSpot: SpotFlags = map2.fastSpots[n3];
+                var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
                 if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag3 = true; } else { flag3 = false; }
             }
             if (flag3) {
@@ -224,14 +224,14 @@ class Club extends tool.Cooldown.Weapon {
             }
             var cx2: Int = this.owner.cx + this.owner.dir;
             var cy = this.owner.cy;
-            var map3: LevelMap = this.owner._level.map;
+            var levelMap2: LevelMap = this.owner._level.map;
                 var spotK2: Int = 11;
-            var n5: Int = cx2 + cy * map3.wid;
+            var cellIdx2: Int = cx2 + cy * levelMap2.wid;
             var flag4: Bool;
-            if (n5 >= map3.fastSpots.length) {
+            if (cellIdx2 >= levelMap2.fastSpots.length) {
                 flag4 = false;
             } else {
-                var fastSpot2: SpotFlags = map3.fastSpots[n5];
+                var fastSpot2: SpotFlags = levelMap2.fastSpots[cellIdx2];
                 if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag4 = true; } else { flag4 = false; }
             }
             if (flag4) {
@@ -241,14 +241,14 @@ class Club extends tool.Cooldown.Weapon {
             }
             var cx3: Int = this.owner.cx + this.owner.dir * 2;
             var cy = this.owner.cy;
-            var map4: LevelMap = this.owner._level.map;
+            var levelMap3: LevelMap = this.owner._level.map;
                 var spotK3: Int = 11;
-            var n7: Int = cx3 + cy * map4.wid;
+            var cellIdx3: Int = cx3 + cy * levelMap3.wid;
             var flag5: Bool;
-            if (n7 >= map4.fastSpots.length) {
+            if (cellIdx3 >= levelMap3.fastSpots.length) {
                 flag5 = false;
             } else {
-                var fastSpot3: SpotFlags = map4.fastSpots[n7];
+                var fastSpot3: SpotFlags = levelMap3.fastSpots[cellIdx3];
                 if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag5 = true; } else { flag5 = false; }
             }
             if (flag5) {
@@ -326,9 +326,9 @@ class Club extends tool.Cooldown.Weapon {
             }
             var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
             if (props.duration != null) {
-                var value: Float;
-                value = e.getDiminishingFactor(68, 1, 3, null) * cast(super.get_curSkillInf().props.duration, Float);
-                e.setAffectS(8, value);
+                var sec: Float;
+                sec = e.getDiminishingFactor(68, 1, 3, null) * cast(super.get_curSkillInf().props.duration, Float);
+                e.setAffectS(8, sec);
             }
         }
     }

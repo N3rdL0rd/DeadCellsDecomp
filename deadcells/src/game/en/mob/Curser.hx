@@ -32,8 +32,8 @@ class Curser extends en.Mob {
 
     public override function initGfx(): Void {
     super.initGfx();
-    var get2: SpriteLib = Assets.lib.get("atlas/Curser.atlas");
-    super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Curser0_n));
+    var lib: SpriteLib = Assets.lib.get("atlas/Curser.atlas");
+    super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Curser0_n));
     this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.Curser_tracks);
     this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var levelMap: LevelMap;
@@ -182,9 +182,9 @@ class Curser extends en.Mob {
                 roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
             }
             if (roomAt2 != null) {
-                var n: Int;
+                var cellToRoom2: Int;
                 if (this._level == null) {
-                    n = -1;
+                    cellToRoom2 = -1;
                 } else {
                     var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
@@ -192,11 +192,11 @@ class Curser extends en.Mob {
                     var cy2: Int;
                     cy2 = this.cy;
                     var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei ? levelMap3.cellToRoom[cx2 + cy2 * levelMap3.wid] : -1);
-                    n = cellToRoom;
+                    cellToRoom2 = cellToRoom;
                 }
-                var n2: Int;
+                var cellToRoom: Int;
                 if (e._level == null) {
-                    n2 = -1;
+                    cellToRoom = -1;
                 } else {
                     var levelMap4: LevelMap = (e._level == null ? null : e._level.map);
                     var eCx: Int;
@@ -204,42 +204,42 @@ class Curser extends en.Mob {
                     var eCy: Int;
                     eCy = e.cy;
                     var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap4.wid && eCy >= 0 && eCy < levelMap4.hei ? levelMap4.cellToRoom[eCx + eCy * levelMap4.wid] : -1);
-                    n2 = cellToRoom2;
+                    cellToRoom = cellToRoom2;
                 }
-                flag = n == n2 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
+                flag = cellToRoom2 == cellToRoom || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
             } else {
                 flag = false;
             }
         } else {
             flag = false;
         }
-        var value: Float;
+        var dist: Float;
         if (flag) {
             if (e == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (e.cx + e.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
 
         var value5: Float;
         if (this.affects[33].length > 0) {
-            var value6: Float = this.cy - e.cy;
-            value5 = ((value6 < 0.0 ? -value6 : value6) <= 3.0 ? 0.75 : 0.4);
+            var dy: Float = this.cy - e.cy;
+            value5 = ((dy < 0.0 ? -dy : dy) <= 3.0 ? 0.75 : 0.4);
         } else {
             value5 = 1.0;
         }
-        return value <= (cast 15) * value5;
+        return dist <= (cast 15) * value5;
         } else {
             return false;
         }

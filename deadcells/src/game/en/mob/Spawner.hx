@@ -160,8 +160,8 @@ class Spawner extends en.Mob {
         }
         this._level.fx.customMask(4817699, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         var fx2: Fx = this._level.fx;
-        var value3: Float = (this.cx + this.xr) * 24.0;
-        var value4: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = (this.cx + this.xr) * 24.0;
+        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
@@ -169,7 +169,7 @@ class Spawner extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        fx2.solidExplosion(value3, value4, cast(flesh, Int), cast(this._infos.flesh2, Int));
+        fx2.solidExplosion(xPx, centerY, cast(flesh, Int), cast(this._infos.flesh2, Int));
         this._level.fx.slimeGroundSpread((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 16088594, 10634812, 40.0);
         Splatter.explosion(this);
         var lAudio = this._level.lAudio;
@@ -421,19 +421,19 @@ class Spawner extends en.Mob {
                 while (x.hasNext()) {
                     var x: Int = x.next();
                     var walkY2: Float = super.get_pf().walkY;
-                    var value: Float = this.cx + this.xr;
-                    var value2: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                    var cellX: Float = this.cx + this.xr;
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
                     var value3: Float = x + 0.5;
                     var flag2: Bool;
                     var ty2: Float = walkY2 + 0.5;
-                    if (Math.sqrt((value - value3) * (value - value3) + (value2 - ty2) * (value2 - ty2)) >= 2.0) {
+                    if (Math.sqrt((cellX - value3) * (cellX - value3) + (centerY - ty2) * (centerY - ty2)) >= 2.0) {
                         var walkY3: Float = super.get_pf().walkY;
                         var ty3: Float;
-                        var value4: Float = this.cx + this.xr;
-                        var value5: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                        var cellX: Float = this.cx + this.xr;
+                        var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
                         var value6: Float = x + 0.5;
                         ty3 = walkY3 + 0.5;
-                        flag2 = Math.sqrt((value4 - value6) * (value4 - value6) + (value5 - ty3) * (value5 - ty3)) <= this.range;
+                        flag2 = Math.sqrt((cellX - value6) * (cellX - value6) + (centerY - ty3) * (centerY - ty3)) <= this.range;
                     } else {
                         flag2 = false;
                     }
@@ -453,43 +453,43 @@ class Spawner extends en.Mob {
                 }
                 var closest: en.Hero = null;
                 for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
-                    var value7: Float;
+                    var dist: Float;
                     if (e == null) {
-                        value7 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value8: Float;
+                        var distSq: Float;
                         if (e == null) {
-                            value8 = 99999.0;
+                            distSq = 99999.0;
                         } else {
                             var k0: Float = 0.020833333333333332;
-                            var value9: Float = this.cx + this.xr - (e.cx + e.xr);
-                            var value10: Float = this.cy + this.yr - k0 * this.hei - (e.cy + e.yr - k0 * e.hei);
-                            value8 = value9 * value9 + value10 * value10;
+                            var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                            var centerY: Float = this.cy + this.yr - k0 * this.hei - (e.cy + e.yr - k0 * e.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value7 = Math.sqrt(value8);
+                        dist = Math.sqrt(distSq);
                     }
-                    if (this.range >= value7) {
+                    if (this.range >= dist) {
                         var flag3: Bool;
                         if (closest != null) {
-                            var value11: Float;
+                            var distSq: Float;
                             if (closest == null) {
-                                value11 = 99999.0;
+                                distSq = 99999.0;
                             } else {
                                 var k1: Float = 0.020833333333333332;
-                                var value12: Float = this.cx + this.xr - (closest.cx + closest.xr);
-                                var value13: Float = this.cy + this.yr - k1 * this.hei - (closest.cy + closest.yr - k1 * closest.hei);
-                                value11 = value12 * value12 + value13 * value13;
+                                var dx: Float = this.cx + this.xr - (closest.cx + closest.xr);
+                                var centerY: Float = this.cy + this.yr - k1 * this.hei - (closest.cy + closest.yr - k1 * closest.hei);
+                                distSq = dx * dx + centerY * centerY;
                             }
-                            var value14: Float;
+                            var distSq2: Float;
                             if (e == null) {
-                                value14 = 99999.0;
+                                distSq2 = 99999.0;
                             } else {
                                 var k2: Float = 0.020833333333333332;
-                                var value15: Float = this.cx + this.xr - (e.cx + e.xr);
-                                var value16: Float = this.cy + this.yr - k2 * this.hei - (e.cy + e.yr - k2 * e.hei);
-                                value14 = value15 * value15 + value16 * value16;
+                                var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                                var centerY: Float = this.cy + this.yr - k2 * this.hei - (e.cy + e.yr - k2 * e.hei);
+                                distSq2 = dx * dx + centerY * centerY;
                             }
-                            flag3 = value11 > value14;
+                            flag3 = distSq > distSq2;
                         } else {
                             flag3 = true;
                         }
@@ -498,12 +498,12 @@ class Spawner extends en.Mob {
                         }
                         this.cd.setS("sawHero", 5.0, false);
                         (cast this.dh : tool.DecisionHelper<tool.CPoint>).remove(function(element) {
-                            var value17: Float = element.cx - e.cx;
-                            return (value17 < 0.0 ? -value17 : value17) <= 2.0;
+                            var dx: Float = element.cx - e.cx;
+                            return (dx < 0.0 ? -dx : dx) <= 2.0;
                         });
                         (cast this.dh : tool.DecisionHelper<tool.CPoint>).score(function(element) {
-                            var value18: Float = element.cx - e.cx;
-                            return -(value18 < 0.0 ? -value18 : value18) + Std.random(3);
+                            var dx: Float = element.cx - e.cx;
+                            return -(dx < 0.0 ? -dx : dx) + Std.random(3);
                         });
                         (cast this.dh : tool.DecisionHelper<tool.CPoint>).score(function(element) return this.cd.has("recent" + element.cx) ? -6.0 : 0.0);
                         break;

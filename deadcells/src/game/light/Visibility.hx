@@ -141,31 +141,31 @@ class Visibility {
             var value: Float = x3 * wDx;
             var wDy: Float = w.dy;
             var value2: Float = value + y3 * wDy;
-            var value3: Float;
+            var distSq: Float;
             if (value2 < 0.0) {
-                value3 = x3 * x3 + y3 * y3;
+                distSq = x3 * x3 + y3 * y3;
             } else {
                 if (w.lenSq < value2) {
                     var wDx2: Float = w.dx;
                     var value4: Float = center5.x - (w.x + wDx2);
                     var wDy2: Float = w.dy;
                     var value5: Float = center5.y - (w.y + wDy2);
-                    value3 = value4 * value4 + value5 * value5;
+                    distSq = value4 * value4 + value5 * value5;
                 } else {
                     var wInvLenSq: Float = w.invLenSq;
                     var value6: Float = value2 * wInvLenSq;
                     var wDx3: Float = w.dx;
                     var value7: Float = w.x + value6 * wDx3;
                     var x2: Float = center5.x;
-                    var value8: Float = value7 - x2;
+                    var diff: Float = value7 - x2;
                     var wDy3: Float = w.dy;
                     var value9: Float = w.y + value6 * wDy3;
                     var y2: Float = center5.y;
-                    var value10: Float = value9 - y2;
-                    value3 = value8 * value8 + value10 * value10;
+                    var diff2: Float = value9 - y2;
+                    distSq = diff * diff + diff2 * diff2;
                 }
             }
-            if(value3>=rangeSq) continue; if(!w.updateEdges(this.center,range)){
+            if(distSq>=rangeSq) continue; if(!w.updateEdges(this.center,range)){
                 continue;
             }
             var wE2: Edge = w.e2;
@@ -1154,14 +1154,14 @@ class Visibility {
             var tmpPoint23: IPoint = this.tmpPoint2;
             var center2: IPoint = this.center;
             var centerX: Float = center2.x;
-            var value: Float = Math.cos(a);
+            var cosVal: Float = Math.cos(a);
             var range2: Float = this.range;
-            var x: Float = centerX + value * range2;
+            var x: Float = centerX + cosVal * range2;
             var center4: IPoint = this.center;
             var centerY: Float = center4.y;
-            var value2: Float = Math.sin(a);
+            var sinVal: Float = Math.sin(a);
             var range3: Float = this.range;
-            var y: Float = centerY + value2 * range3;
+            var y: Float = centerY + sinVal * range3;
             @:bypassAccessor tmpPoint23.x = x;
             @:bypassAccessor tmpPoint23.y = y;
             var tmpPoint24: IPoint = this.tmpPoint2;
@@ -1673,8 +1673,8 @@ class Visibility {
                     amax = amin2;
                     e.nextWall = next.wall;
                 }
-                var flag: Bool = e.begin || next.begin;
-                e.begin = flag;
+                var begin: Bool = e.begin || next.begin;
+                e.begin = begin;
                 var nextNext: Edge = next.next;
                 next = next.next;
                 overlaps = true;
@@ -1753,12 +1753,12 @@ class Visibility {
                     } else {
                         var center3: IPoint;
                         center3 = this.center;
-                        var value2: Float;
-                        value2 = inter.x - center3.x;
-                        var value3: Float;
-                        value3 = inter.y - center3.y;
+                        var dx: Float;
+                        dx = inter.x - center3.x;
+                        var dy: Float;
+                        dy = inter.y - center3.y;
                         var interDsq: Float;
-                        interDsq = value2 * value2 + value3 * value3;
+                        interDsq = dx * dx + dy * dy;
                         if (interDsq < e.distSq) {
                             skip = true;
                             break;
@@ -1906,18 +1906,18 @@ class Wall extends h2d.col.Segment {
         var x: Float = p1.x;
         var y: Float = p1.y;
         p1.onCircle = p2.onCircle = false;
-        var value: Float = p1.x - center.x;
-        var value2: Float = p1.y - center.y;
+        var dx2: Float = p1.x - center.x;
+        var dy2: Float = p1.y - center.y;
         var t: Float;
-        if (rsqr < value * value + value2 * value2) {
+        if (rsqr < dx2 * dx2 + dy2 * dy2) {
             t = (-B - sqrtDet) / (2.0 * A);
             p1.x = x + t * dx;
             p1.y = y + t * dy;
             p1.onCircle = true;
         }
-        var value3: Float = p2.x - center.x;
-        var value4: Float = p2.y - center.y;
-        if (rsqr < value3 * value3 + value4 * value4) {
+        var dx3: Float = p2.x - center.x;
+        var dy3: Float = p2.y - center.y;
+        if (rsqr < dx3 * dx3 + dy3 * dy3) {
             t = (-B + sqrtDet) / (2.0 * A);
             p2.x = x + t * dx;
             p2.y = y + t * dy;
@@ -1946,13 +1946,13 @@ class Wall extends h2d.col.Segment {
         this.e1.angle = Math.atan2(this.e1.y - center.y, this.e1.x - center.x);
         this.e2.angle = Math.atan2(this.e2.y - center.y, this.e2.x - center.x);
         var e13: Edge = this.e1;
-        var value: Float = e13.x - center.x;
-        var value2: Float = e13.y - center.y;
-        this.e1.distSq = value * value + value2 * value2;
+        var dx: Float = e13.x - center.x;
+        var dy: Float = e13.y - center.y;
+        this.e1.distSq = dx * dx + dy * dy;
         var e23: Edge = this.e2;
-        var value3: Float = e23.x - center.x;
-        var value4: Float = e23.y - center.y;
-        this.e2.distSq = value3 * value3 + value4 * value4;
+        var dx2: Float = e23.x - center.x;
+        var dy2: Float = e23.y - center.y;
+        this.e2.distSq = dx2 * dx2 + dy2 * dy2;
         var dAngle: Float = this.e2.angle - this.e1.angle;
         if (-Math.PI >= dAngle) {
             dAngle += 2.0 * Math.PI;

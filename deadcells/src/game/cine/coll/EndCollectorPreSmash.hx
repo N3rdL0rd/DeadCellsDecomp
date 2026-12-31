@@ -13,8 +13,8 @@ class EndCollectorPreSmash extends GameCinematic {
         this.hero = pr.Game.ME.hero;
         this.collector = collector;
         var lt: LightTip = collector.createLightTip(Direction.Up);
-        var get3: String = Lang.t.get("En finir", null);
-        lt.addControlLabel([14], get3, null);
+        var label: String = Lang.t.get("En finir", null);
+        lt.addControlLabel([14], label, null);
         lt.hide();
         pr.Game.ME.data.stopGameTime = true;
         var reduceCollectorHei = function(): Float {

@@ -739,8 +739,8 @@ class ItemMetaManager implements hxbit.Serializable {
     }
 
     public function f_getMaxCells(upLevel: Int): Float {
-        var info: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("ForgeCellCosts"));
-        var a: Array<Float> = (info == null ? null : info.value0);
+        var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("ForgeCellCosts"));
+        var a: Array<Float> = (truelleData == null ? null : truelleData.value0);
         if (upLevel - 1 >= a.length) {
             return a[a.length - 1];
         }

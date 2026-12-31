@@ -105,8 +105,8 @@ class MagicBow extends tool.weap.BaseBow {
                 value = 1.0;
             }
             bullet.removeAllLights(true);
-            var value2: Float = 0.9 + Math.random() * 0.20000000000000007;
-            bullet.createLight(glowColor, 1.2 * cast(value, Float), 5.0 * value2, 0.35);
+            var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
+            bullet.createLight(glowColor, 1.2 * cast(value, Float), 5.0 * rand, 0.35);
             bullet.hitLightIntensity = 1.0 / arrowCount;
             var curSkillInf3: Rows.StrikeRow = super.get_curSkillInf();
             bullet.setGlowColor(cast(curSkillInf3.glowColor, Int), null, null, null);

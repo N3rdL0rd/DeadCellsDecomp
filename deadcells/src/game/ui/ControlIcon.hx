@@ -49,23 +49,23 @@ class ControlIcon extends h2d.Object {
     }
 
     public function setAction(act: Int): Void {
-        var n: Null<Int> = null;
+        var padA2: Null<Int> = null;
         var mK_Gamepad: tool.MainKey;
         this.act = act;
         var controller: tool.Controller = Boot.ME.controller;
         if (controller.mainMode == tool.MainMode.MM_Gamepad) {
             var bindings: tool.Controller.BindingProfiles = (null == null ? controller.get_bindings() : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
             var padA: Int = bindings.padA[act];
-            var n2: Null<Int>;
+            var padA3: Null<Int>;
             if (padA < 0) {
-                n2 = null;
+                padA3 = null;
             } else {
-                n = padA;
-                n2 = n;
+                padA2 = padA;
+                padA3 = padA2;
             }
-            var n3: Int = cast(n, Int);
-            if (n3 >= 0 && n3 < 28) {
-                mK_Gamepad = tool.MainKey.MK_Gamepad(n);
+            var padA4: Int = cast(padA2, Int);
+            if (padA4 >= 0 && padA4 < 28) {
+                mK_Gamepad = tool.MainKey.MK_Gamepad(padA2);
             } else {
                 var bindings2: tool.Controller.BindingProfiles = (null == null ? controller.get_bindings() : (cast(null, Bool) ? controller.normalBindings : controller.customBindings));
                 var padB: Int = bindings2.padB[act];
@@ -78,7 +78,7 @@ class ControlIcon extends h2d.Object {
                     var padC: Int = bindings3.padC[act];
                     var padC2: Null<Int> = (padC < 0 ? null : padC);
                     var padC3: Int = cast(padC2, Int);
-                    mK_Gamepad = (padC3 >= 0 && padC3 < 28 ? tool.MainKey.MK_Gamepad(padC2) : tool.MainKey.MK_Gamepad(n2));
+                    mK_Gamepad = (padC3 >= 0 && padC3 < 28 ? tool.MainKey.MK_Gamepad(padC2) : tool.MainKey.MK_Gamepad(padA3));
                 }
             }
         } else {

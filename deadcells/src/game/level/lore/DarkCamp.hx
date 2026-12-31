@@ -42,18 +42,18 @@ class DarkCamp extends LoreManager {
                 if (pf.wid < 6) {
                     continue;
                 }
-                var n: Int = pf.left + 1;
+                var nextLeft: Int = pf.left + 1;
                 var n2: Int = pf.left + pf.wid - 1 - 1;
                 var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
                 rseed.seed = seed;
-                var cx: Int = n + ((Std.int(seed) & 1073741823) : Int) % ((n2 - n + 1) : Int);
+                var cx: Int = nextLeft + ((Std.int(seed) & 1073741823) : Int) % ((n2 - nextLeft + 1) : Int);
                 var viewport: Viewport = this.get_viewport();
                 var margin: Int = 100;
                 var value3: Float = (cx + 0.5) * 24.0;
-                var value4: Float = value3 - viewport.x;
-                var value5: Float = (value4 < 0.0 ? -value4 : value4);
+                var diff: Float = value3 - viewport.x;
+                var absDiff: Float = (diff < 0.0 ? -diff : diff);
                 var flag: Bool;
-                if ((viewport.wid >> 1) + margin >= value5) {
+                if ((viewport.wid >> 1) + margin >= absDiff) {
                     var value6: Float = (pf.walkY : Int) * 24 - viewport.y;
                     flag = (value6 < 0.0 ? -value6 : value6) <= ((viewport.hei >> 1) + margin : Float);
                 } else {

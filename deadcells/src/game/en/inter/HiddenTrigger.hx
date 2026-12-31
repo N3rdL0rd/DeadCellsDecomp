@@ -79,9 +79,9 @@ class HiddenTrigger extends en.Interactive {
                         var never2: Triggerability = Triggerability.Never;
                         var flag: Bool;
                         if (triggerability != never2) {
-                            var n: Int;
+                            var cellToRoom2: Int;
                             if (item2._level == null) {
-                                n = -1;
+                                cellToRoom2 = -1;
                             } else {
                                 var levelMap: LevelMap = (item2._level == null ? null : item2._level.map);
                                 var cx3: Int = item2.cx;
@@ -92,11 +92,11 @@ class HiddenTrigger extends en.Interactive {
                                 } else {
                                     cellToRoom = -1;
                                 }
-                                n = cellToRoom;
+                                cellToRoom2 = cellToRoom;
                             }
-                            var n2: Int;
+                            var cellToRoom: Int;
                             if (host._level == null) {
-                                n2 = -1;
+                                cellToRoom = -1;
                             } else {
                                 var levelMap2: LevelMap = (host._level == null ? null : host._level.map);
                                 var cx4: Int = host.cx;
@@ -107,9 +107,9 @@ class HiddenTrigger extends en.Interactive {
                                 } else {
                                     cellToRoom2 = -1;
                                 }
-                                n2 = cellToRoom2;
+                                cellToRoom = cellToRoom2;
                             }
-                            flag = n == n2;
+                            flag = cellToRoom2 == cellToRoom;
                         } else {
                             flag = false;
                         }
@@ -122,14 +122,14 @@ class HiddenTrigger extends en.Interactive {
                         if (!dh.all[i].out) {
                             var all: tool.DecisionHelper.DecisionElement<en.Interactive> = dh.all[i];
                             var item: en.Interactive = all.item;
-                            var value3: Float;
+                            var distSq: Float;
                             if (item == null) {
-                                value3 = 99999.0;
+                                distSq = 99999.0;
                             } else {
-                                var hs=0.020833333333333332;var offX=(host.cx+host.xr)-(item.cx+item.xr);var offY=(host.cy+host.yr-hs*host.hei)-(item.cy+item.yr-hs*item.hei);value3=offX*offX+offY*offY;
+                                var hs=0.020833333333333332;var offX=(host.cx+host.xr)-(item.cx+item.xr);var offY=(host.cy+host.yr-hs*host.hei)-(item.cy+item.yr-hs*item.hei);distSq=offX*offX+offY*offY;
                             }
                             var all2: tool.DecisionHelper.DecisionElement<en.Interactive> = dh.all[i];
-                            all2.score += -value3;
+                            all2.score += -distSq;
                         }
                     }
                     var e: en.Interactive = dh.getBest();
@@ -179,11 +179,11 @@ class HiddenTrigger extends en.Interactive {
                                 if (installMaskCacheDirty) {
                                     var installMask: Int = 0;
                                     var n3: Int = 1;
-                                    var n4: Int = 0;
+                                    var i: Int = 0;
                                     var allEnums2: Array<tool.DLCId> = Type.allEnums(tool.DLCId);
-                                    while (n4 < allEnums2.length) {
-                                        var allEnum: tool.DLCId = allEnums2[n4];
-                                        n4++;
+                                    while (i < allEnums2.length) {
+                                        var allEnum: tool.DLCId = allEnums2[i];
+                                        i++;
                                         var steamId: Int = tool.DLC.getSteamId(allEnum);
                                         var isDlcInstalled2: Bool = Api.isDlcInstalled(steamId);
                                         if (isDlcInstalled2) {
@@ -216,28 +216,28 @@ class HiddenTrigger extends en.Interactive {
                         case "autoValidBP":
                             if (this._level.game.hero.blueprints.length > 0) {
                                 t = 0;
-                                var n5: Int = 0;
+                                var i: Int = 0;
                                 var heroBlueprints: Array<String> = cast this._level.game.hero.blueprints;
-                                while (n5 < heroBlueprints.length) {
-                                    var k = heroBlueprints[n5];
-                                    n5++;
+                                while (i < heroBlueprints.length) {
+                                    var k = heroBlueprints[i];
+                                    i++;
                                     if (this._level.game.user.itemMeta.revealItem(k, true)) {
                                         this.delayer.addS(null,()->{
                                             var fx2: Fx = this._level.fx;
                                             var gameHero: en.Hero = this._level.game.hero;
                                             var hei: Float = (gameHero.cx+gameHero.xr)*24.0;
                                             var gameHero2: en.Hero = this._level.game.hero;
-                                            var value4: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
+                                            var gameHeroCenterY: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
                                             var random: Float = Math.random();
-                                            var value5: Null<Float> = 0.4 + Math.random() * 0.19999999999999996;
+                                            var rand: Null<Float> = 0.4 + Math.random() * 0.19999999999999996;
                                             var value6: Null<Float> = 1.0;
                                             if (value6 == null) {
                                                 value6 = 1.0;
                                             }
-                                            if (value5 == null) {
-                                                value5 = 1.0;
+                                            if (rand == null) {
+                                                rand = 1.0;
                                             }
-                                            var triggerability: { var h: Float; var l: Float; var s: Float; } = cast { h: random, s: value5, l: value6 };
+                                            var triggerability: { var h: Float; var l: Float; var s: Float; } = cast { h: random, s: rand, l: value6 };
                                             var roomAt2=0;var roomAt=0;var value7=0;var l2=0.;var l3=0.;var l4=0.;
                                             if (triggerability.s == 0.0) {
                                                 var n6: Int = Math.round(triggerability.l * 255.0);
@@ -276,7 +276,7 @@ class HiddenTrigger extends en.Interactive {
                                                 roomAt = Math.round(l3 * 255.0);
                                                 value7 = Math.round(l4 * 255.0);
                                             }
-                                            fx2.firework(hei, value4, roomAt2 << 16 | roomAt << 8 | value7, 5 + Std.random(6));
+                                            fx2.firework(hei, gameHeroCenterY, roomAt2 << 16 | roomAt << 8 | value7, 5 + Std.random(6));
                                             var r: String = Cdb.getBlueprintRarity(k);
                                             this._level.game.log.blueprint(k, r, true, false);
                                             return;
@@ -318,11 +318,11 @@ class HiddenTrigger extends en.Interactive {
                             }
                         case "bank_entranceMIChallenge":
                             if (Std.is(by, en.Hero)) {
-                                var n7: Int = 0;
+                                var i: Int = 0;
                                 var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this._level.entitiesByClass.get(60264);
-                                while (n7 < hiddenTriggers.length) {
-                                    ht = hiddenTriggers[n7];
-                                    n7++;
+                                while (i < hiddenTriggers.length) {
+                                    ht = hiddenTriggers[i];
+                                    i++;
                                     hero = (cast by : en.Hero);
                                     if (ht.genericEventId == this.genericEventId) {
                                         var entitiesByClass: haxe.ds.IntMap<Dynamic> = this._level.entitiesByClass;
@@ -346,20 +346,20 @@ class HiddenTrigger extends en.Interactive {
                             }
                         case "castleEliteRoom":
                             if (Std.is(by, en.Hero)) {
-                                var n8: Int = 0;
+                                var i: Int = 0;
                                 var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this._level.entitiesByClass.get(60264);
-                                while (n8 < hiddenTriggers.length) {
-                                    ht = hiddenTriggers[n8];
-                                    n8++;
+                                while (i < hiddenTriggers.length) {
+                                    ht = hiddenTriggers[i];
+                                    i++;
                                     if (ht.genericEventId == this.genericEventId) {
                                         ht.used = true;
                                     }
                                 }
-                                var n9: Int = 0;
+                                var i2: Int = 0;
                                 var forceFields: Array<en.inter.ForceField> = cast this._level.entitiesByClass.get(47407);
-                                while (n9 < forceFields.length) {
-                                    var ff: en.inter.ForceField = forceFields[n9];
-                                    n9++;
+                                while (i2 < forceFields.length) {
+                                    var ff: en.inter.ForceField = forceFields[i2];
+                                    i2++;
                                     if (ff._level == null) {
                                         roomAt = null;
                                     } else {
@@ -376,11 +376,11 @@ class HiddenTrigger extends en.Interactive {
                                         ff.close(null);
                                     }
                                 }
-                                var n10: Int = 0;
+                                var i3: Int = 0;
                                 var mobStatues: Array<en.inter.MobStatue> = cast this._level.entitiesByClass.get(52764);
-                                while (n10 < mobStatues.length) {
-                                    var ms: en.inter.MobStatue = mobStatues[n10];
-                                    n10++;
+                                while (i3 < mobStatues.length) {
+                                    var ms: en.inter.MobStatue = mobStatues[i3];
+                                    i3++;
                                     var roomAt3: Room;
                                     if (ms._level == null) {
                                         roomAt3 = null;
@@ -455,11 +455,11 @@ class HiddenTrigger extends en.Interactive {
                             if (flag5) {
                                 this._level.game.user.story.counters.set("cliffUnlocked", 1);
                                 Achievements.setAchievement(EAchievement.FEAT_COSTUME_REQUIRED);
-                                var n11: Int = 0;
+                                var i: Int = 0;
                                 var rockDoorWithCultistStatueses: Array<en.inter.exit.RockDoorWithCultistStatues> = cast this._level.entitiesByClass.get(29730);
-                                while (n11 < rockDoorWithCultistStatueses.length) {
-                                    var e: en.inter.exit.RockDoorWithCultistStatues = rockDoorWithCultistStatueses[n11];
-                                    n11++;
+                                while (i < rockDoorWithCultistStatueses.length) {
+                                    var e: en.inter.exit.RockDoorWithCultistStatues = rockDoorWithCultistStatueses[i];
+                                    i++;
                                     e.open();
                                 }
                             } else {
@@ -482,11 +482,11 @@ class HiddenTrigger extends en.Interactive {
                                 return;
                             }
                             var hero = (cast by : en.Hero);
-                            var n12: Int = 0;
+                            var i: Int = 0;
                             var bossDoors: Array<en.inter.door.BossDoor> = cast this._level.entitiesByClass.get(30847);
-                            while (n12 < bossDoors.length) {
-                                var door: en.inter.door.BossDoor = bossDoors[n12];
-                                n12++;
+                            while (i < bossDoors.length) {
+                                var door: en.inter.door.BossDoor = bossDoors[i];
+                                i++;
                                 var roomAt6: Room;
                                 if (door._level == null) {
                                     roomAt6 = null;
@@ -545,11 +545,11 @@ class HiddenTrigger extends en.Interactive {
                         case "entranceLighthouse":
                             if (Std.is(by, en.Hero)) {
                                 new EnterLighthouse((cast by : en.Hero));
-                                var n13: Int = 0;
+                                var i: Int = 0;
                                 var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this._level.entitiesByClass.get(60264);
-                                while (n13 < hiddenTriggers.length) {
-                                    ht = hiddenTriggers[n13];
-                                    n13++;
+                                while (i < hiddenTriggers.length) {
+                                    ht = hiddenTriggers[i];
+                                    i++;
                                     if (ht.genericEventId == this.genericEventId) {
                                         ht.used = true;
                                     }
@@ -579,11 +579,11 @@ class HiddenTrigger extends en.Interactive {
                                 this._level.game.user.story.counters.set("sawGiantEscaped", 1);
                                 new GiantEscape(this._level.game.hero);
                             } else {
-                                var n14: Int = 0;
+                                var i: Int = 0;
                                 var examinables: Array<en.inter.Examinable> = cast this._level.entitiesByClass.get(6498);
-                                while (n14 < examinables.length) {
-                                    e = examinables[n14];
-                                    n14++;
+                                while (i < examinables.length) {
+                                    e = examinables[i];
+                                    i++;
                                     var roomAt8: Room;
                                     if (e._level == null) {
                                         roomAt8 = null;
@@ -606,20 +606,20 @@ class HiddenTrigger extends en.Interactive {
                                     } else {
                                         if (e.customId == "hole") {
                                             var e1Cd: tool.Cooldown = e.cd;
-                                            var get2: Dynamic = e1Cd.fastCheck.get(e1Cd.key("autoUse"));
-                                            var get4: tool.Cooldown.ToolCdInst = get2;
-                                            if (get4 != null) {
-                                                e1Cd.cdList.remove(get4);
-                                                get4.frames = 0.0;
-                                                e1Cd.fastCheck.remove(get4.k);
+                                            var toolCdInst: Dynamic = e1Cd.fastCheck.get(e1Cd.key("autoUse"));
+                                            var toolCdInst2: tool.Cooldown.ToolCdInst = toolCdInst;
+                                            if (toolCdInst2 != null) {
+                                                e1Cd.cdList.remove(toolCdInst2);
+                                                toolCdInst2.frames = 0.0;
+                                                e1Cd.fastCheck.remove(toolCdInst2.k);
                                             }
                                             var e1Cd2: tool.Cooldown = e.cd;
-                                            var get3: Dynamic = e1Cd2.fastCheck.get(e1Cd2.key("noTip"));
-                                            var get5: tool.Cooldown.ToolCdInst = get3;
-                                            if (get5 != null) {
-                                                e1Cd2.cdList.remove(get5);
-                                                get5.frames = 0.0;
-                                                e1Cd2.fastCheck.remove(get5.k);
+                                            var toolCdInst3: Dynamic = e1Cd2.fastCheck.get(e1Cd2.key("noTip"));
+                                            var toolCdInst4: tool.Cooldown.ToolCdInst = toolCdInst3;
+                                            if (toolCdInst4 != null) {
+                                                e1Cd2.cdList.remove(toolCdInst4);
+                                                toolCdInst4.frames = 0.0;
+                                                e1Cd2.fastCheck.remove(toolCdInst4.k);
                                             }
                                         }
                                     }
@@ -694,11 +694,11 @@ class HiddenTrigger extends en.Interactive {
                                 }
                                 if (flag9) {
                                     new cine.IntroduceAmazonBrutal((cast by : en.Hero));
-                                    var n15: Int = 0;
+                                    var i: Int = 0;
                                     var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this._level.entitiesByClass.get(60264);
-                                    while (n15 < hiddenTriggers.length) {
-                                        ht = hiddenTriggers[n15];
-                                        n15++;
+                                    while (i < hiddenTriggers.length) {
+                                        ht = hiddenTriggers[i];
+                                        i++;
                                         var roomAt10: Room;
                                         if (ht._level == null) {
                                             roomAt10 = null;
@@ -736,11 +736,11 @@ class HiddenTrigger extends en.Interactive {
                                 }
                                 if (flag11) {
                                     new cine.IntroduceAmazonTactic((cast by : en.Hero));
-                                    var n16: Int = 0;
+                                    var i: Int = 0;
                                     var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this._level.entitiesByClass.get(60264);
-                                    while (n16 < hiddenTriggers.length) {
-                                        ht = hiddenTriggers[n16];
-                                        n16++;
+                                    while (i < hiddenTriggers.length) {
+                                        ht = hiddenTriggers[i];
+                                        i++;
                                         var roomAt12: Room;
                                         if (ht._level == null) {
                                             roomAt12 = null;
@@ -766,18 +766,18 @@ class HiddenTrigger extends en.Interactive {
                                 this.used = false;
                             }
                         case "lockBossRune":
-                            var n17: Int = 0;
+                            var i2: Int = 0;
                             var switchBossRunes: Array<en.inter.SwitchBossRune> = cast this._level.entitiesByClass.get(11020);
-                            while (n17 < switchBossRunes.length) {
-                                var sbr: en.inter.SwitchBossRune = switchBossRunes[n17];
-                                n17++;
+                            while (i2 < switchBossRunes.length) {
+                                var sbr: en.inter.SwitchBossRune = switchBossRunes[i2];
+                                i2++;
                                 sbr.lock();
                             }
-                            var n18: Int = 0;
+                            var i3: Int = 0;
                             var aspectMasters: Array<en.inter.npc.AspectMaster> = cast this._level.entitiesByClass.get(51661);
-                            while (n18 < aspectMasters.length) {
-                                var aspectMaster: en.inter.npc.AspectMaster = aspectMasters[n18];
-                                n18++;
+                            while (i3 < aspectMasters.length) {
+                                var aspectMaster: en.inter.npc.AspectMaster = aspectMasters[i3];
+                                i3++;
                                 aspectMaster.lock();
                             }
                             var enumValueMap: haxe.ds.EnumValueMap<Dynamic,String> = new haxe.ds.EnumValueMap<Dynamic,String>();
@@ -815,11 +815,11 @@ class HiddenTrigger extends en.Interactive {
                                 new NunchuckPanIntro((cast by : en.Hero));
                             }
                         case "openTriggeredDoors":
-                            var n19: Int = 0;
+                            var i4: Int = 0;
                             var triggeredDoors: Array<en.inter.door.TriggeredDoor> = cast this._level.entitiesByClass.get(64804);
-                            while (n19 < triggeredDoors.length) {
-                                var door: en.inter.door.TriggeredDoor = triggeredDoors[n19];
-                                n19++;
+                            while (i4 < triggeredDoors.length) {
+                                var door: en.inter.door.TriggeredDoor = triggeredDoors[i4];
+                                i4++;
                                 var roomAt14: Room;
                                 if (door._level == null) {
                                     roomAt14 = null;
@@ -861,11 +861,11 @@ class HiddenTrigger extends en.Interactive {
                                 levelMap18 = this._level.map;
                             }
                             var room: Room = levelMap18.getRoomAt(this.cx, this.cy);
-                            var n20: Int = 0;
+                            var i5: Int = 0;
                             var doors: Array<en.inter.Door> = cast this._level.entitiesByClass.get(30924);
-                            while (n20 < doors.length) {
-                                var door: en.inter.Door = doors[n20];
-                                n20++;
+                            while (i5 < doors.length) {
+                                var door: en.inter.Door = doors[i5];
+                                i5++;
                                 var levelMap19: LevelMap = (this._level == null ? null : this._level.map);
                                 if (levelMap19.getRoomAt(door.cx, door.cy) == room && door.broken) {
                                     worthy = false;
@@ -873,21 +873,21 @@ class HiddenTrigger extends en.Interactive {
                                 }
                             }
                             if (worthy) {
-                                var n21: Int = 0;
+                                var i: Int = 0;
                                 var examinables: Array<en.inter.Examinable> = cast this._level.entitiesByClass.get(6498);
-                                while (n21 < examinables.length) {
-                                    e = examinables[n21];
-                                    n21++;
+                                while (i < examinables.length) {
+                                    e = examinables[i];
+                                    i++;
                                     if (e.customId == "unworthy") {
                                         e.destroy();
                                     }
                                 }
                             } else {
-                                var n22: Int = 0;
+                                var i: Int = 0;
                                 var examinables: Array<en.inter.Examinable> = cast this._level.entitiesByClass.get(6498);
-                                while (n22 < examinables.length) {
-                                    e = examinables[n22];
-                                    n22++;
+                                while (i < examinables.length) {
+                                    e = examinables[i];
+                                    i++;
                                     if (e.customId == "worthy") {
                                         e.destroy();
                                     }
@@ -940,7 +940,7 @@ class HiddenTrigger extends en.Interactive {
                             var roomAt17: Room;
                             var levelMap21: LevelMap;
                             var flag10: Bool;
-                            var n23: Int;
+                            var i6: Int;
                             var hiddenTriggers: Array<en.inter.HiddenTrigger>;
                             var roomAt18: Room;
                             var levelMap22: LevelMap;
@@ -950,11 +950,11 @@ class HiddenTrigger extends en.Interactive {
                                 if (Std.is(by, en.Hero)) {
                                     var hero: en.Hero = (cast by : en.Hero);
                                     new EnterTimeKeeperRoomFirst(hero);
-                                    var n24: Int = 0;
+                                    var i: Int = 0;
                                     var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this._level.entitiesByClass.get(60264);
-                                    while (n24 < hiddenTriggers.length) {
-                                        ht = hiddenTriggers[n24];
-                                        n24++;
+                                    while (i < hiddenTriggers.length) {
+                                        ht = hiddenTriggers[i];
+                                        i++;
                                         var roomAt20: Room;
                                         if (ht._level == null) {
                                             roomAt20 = null;
@@ -1009,11 +1009,11 @@ class HiddenTrigger extends en.Interactive {
                                     } else {
                                         new EnterRoomBoss((cast by : en.Hero));
                                     }
-                                    n23 = 0;
+                                    i6 = 0;
                                     hiddenTriggers = (cast this._level.entitiesByClass.get(60264));
-                                    while (n23 < hiddenTriggers.length) {
-                                        ht = hiddenTriggers[n23];
-                                        n23++;
+                                    while (i6 < hiddenTriggers.length) {
+                                        ht = hiddenTriggers[i6];
+                                        i6++;
                                         if (ht._level == null) {
                                             roomAt18 = null;
                                         } else {
@@ -1085,11 +1085,11 @@ class HiddenTrigger extends en.Interactive {
                             }
                             if (flag16) {
                                 new cine.EnterDookuBossRoom((cast by : en.Hero));
-                                var n25: Int = 0;
+                                var i: Int = 0;
                                 var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this._level.entitiesByClass.get(60264);
-                                while (n25 < hiddenTriggers.length) {
-                                    ht = hiddenTriggers[n25];
-                                    n25++;
+                                while (i < hiddenTriggers.length) {
+                                    ht = hiddenTriggers[i];
+                                    i++;
                                     var roomAt24: Room;
                                     if (ht._level == null) {
                                         roomAt24 = null;
@@ -1135,11 +1135,11 @@ class HiddenTrigger extends en.Interactive {
                             }
                             if (flag17) {
                                 new EnterRoomGardenerBoss((cast by : en.Hero));
-                                var n26: Int = 0;
+                                var i: Int = 0;
                                 var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this._level.entitiesByClass.get(60264);
-                                while (n26 < hiddenTriggers.length) {
-                                    ht = hiddenTriggers[n26];
-                                    n26++;
+                                while (i < hiddenTriggers.length) {
+                                    ht = hiddenTriggers[i];
+                                    i++;
                                     var roomAt28: Room;
                                     if (ht._level == null) {
                                         roomAt28 = null;
@@ -1189,11 +1189,11 @@ class HiddenTrigger extends en.Interactive {
                                 } else {
                                     new EnterGiantRoom((cast by : en.Hero));
                                 }
-                                var n27: Int = 0;
+                                var i: Int = 0;
                                 var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this._level.entitiesByClass.get(60264);
-                                while (n27 < hiddenTriggers.length) {
-                                    ht = hiddenTriggers[n27];
-                                    n27++;
+                                while (i < hiddenTriggers.length) {
+                                    ht = hiddenTriggers[i];
+                                    i++;
                                     var roomAt32: Room;
                                     if (ht._level == null) {
                                         roomAt32 = null;
@@ -1223,11 +1223,11 @@ class HiddenTrigger extends en.Interactive {
                                 } else {
                                     if (!hero.hasSkin("king", null)) {
                                         new EnterThroneRoom(hero);
-                                        var n28: Int = 0;
+                                        var i: Int = 0;
                                         var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this._level.entitiesByClass.get(60264);
-                                        while (n28 < hiddenTriggers.length) {
-                                            ht = hiddenTriggers[n28];
-                                            n28++;
+                                        while (i < hiddenTriggers.length) {
+                                            ht = hiddenTriggers[i];
+                                            i++;
                                             if (ht.genericEventId == this.genericEventId) {
                                                 ht.used = true;
                                             }
@@ -1242,11 +1242,11 @@ class HiddenTrigger extends en.Interactive {
                                 var hero: en.Hero = (cast by : en.Hero);
                                 if (hero.hasSkin("king", null)) {
                                     new EnterThroneRoomAsKing(hero);
-                                    var n29: Int = 0;
+                                    var i: Int = 0;
                                     var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this._level.entitiesByClass.get(60264);
-                                    while (n29 < hiddenTriggers.length) {
-                                        ht = hiddenTriggers[n29];
-                                        n29++;
+                                    while (i < hiddenTriggers.length) {
+                                        ht = hiddenTriggers[i];
+                                        i++;
                                         if (ht.genericEventId == this.genericEventId) {
                                             ht.used = true;
                                         }
@@ -1286,11 +1286,11 @@ class HiddenTrigger extends en.Interactive {
                                 } else {
                                     new EnterRoomBoss((cast by : en.Hero));
                                 }
-                                var n30: Int = 0;
+                                var i: Int = 0;
                                 var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this._level.entitiesByClass.get(60264);
-                                while (n30 < hiddenTriggers.length) {
-                                    ht = hiddenTriggers[n30];
-                                    n30++;
+                                while (i < hiddenTriggers.length) {
+                                    ht = hiddenTriggers[i];
+                                    i++;
                                     var roomAt36: Room;
                                     if (ht._level == null) {
                                         roomAt36 = null;
@@ -1315,11 +1315,11 @@ class HiddenTrigger extends en.Interactive {
                         case "roomMedusa":
                             if (Std.is(by, en.Hero)) {
                                 var medusa: en.mob.Medusa = null;
-                                var n31: Int = 0;
+                                var i: Int = 0;
                                 var medusas: Array<en.mob.Medusa> = cast this._level.entitiesByClass.get(13726);
-                                while (n31 < medusas.length) {
-                                    var e: en.mob.Medusa = medusas[n31];
-                                    n31++;
+                                while (i < medusas.length) {
+                                    var e: en.mob.Medusa = medusas[i];
+                                    i++;
                                     var roomAt38: Room;
                                     if (e._level == null) {
                                         roomAt38 = null;
@@ -1369,11 +1369,11 @@ class HiddenTrigger extends en.Interactive {
                             }
                             if (flag20) {
                                 new EnterRoomQueenBoss();
-                                var n32: Int = 0;
+                                var i: Int = 0;
                                 var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this._level.entitiesByClass.get(60264);
-                                while (n32 < hiddenTriggers.length) {
-                                    ht = hiddenTriggers[n32];
-                                    n32++;
+                                while (i < hiddenTriggers.length) {
+                                    ht = hiddenTriggers[i];
+                                    i++;
                                     var roomAt42: Room;
                                     if (ht._level == null) {
                                         roomAt42 = null;
@@ -1392,11 +1392,11 @@ class HiddenTrigger extends en.Interactive {
                                         ht.used = true;
                                     }
                                 }
-                                var n33: Int = 0;
+                                var i2: Int = 0;
                                 var trainingKnightBosses: Array<en.inter.npc.TrainingKnightBoss> = cast this._level.entitiesByClass.get(63310);
-                                while (n33 < trainingKnightBosses.length) {
-                                    var trainingKnight: en.inter.npc.TrainingKnightBoss = trainingKnightBosses[n33];
-                                    n33++;
+                                while (i2 < trainingKnightBosses.length) {
+                                    var trainingKnight: en.inter.npc.TrainingKnightBoss = trainingKnightBosses[i2];
+                                    i2++;
                                     trainingKnight.destroy();
                                 }
                             } else {
@@ -1419,11 +1419,11 @@ class HiddenTrigger extends en.Interactive {
                             var brutal: en.mob.AmazonBrutal = (cast this._level.entitiesByClass.get(38651) : Array<en.mob.AmazonBrutal>)[0];
                             if (Std.is(by, en.Hero) && (survival != null && survival.life > 0 && !survival.destroyed || tactic != null && tactic.life > 0 && !tactic.destroyed || brutal != null && brutal.life > 0 && !brutal.destroyed)) {
                                 new cine.StartAmazonBrutalBossFight((cast by : en.Hero));
-                                var n34: Int = 0;
+                                var i: Int = 0;
                                 var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this._level.entitiesByClass.get(60264);
-                                while (n34 < hiddenTriggers.length) {
-                                    ht = hiddenTriggers[n34];
-                                    n34++;
+                                while (i < hiddenTriggers.length) {
+                                    ht = hiddenTriggers[i];
+                                    i++;
                                     var roomAt44: Room;
                                     if (ht._level == null) {
                                         roomAt44 = null;
@@ -1449,11 +1449,11 @@ class HiddenTrigger extends en.Interactive {
                             survival = (cast this._level.entitiesByClass.get(17814) : Array<en.mob.AmazonSurvival>)[0];
                             if (Std.is(by, en.Hero) && survival != null && survival.life > 0 && !survival.destroyed) {
                                 new cine.StartAmazonSurvivalBossFight((cast by : en.Hero));
-                                var n35: Int = 0;
+                                var i: Int = 0;
                                 var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this._level.entitiesByClass.get(60264);
-                                while (n35 < hiddenTriggers.length) {
-                                    ht = hiddenTriggers[n35];
-                                    n35++;
+                                while (i < hiddenTriggers.length) {
+                                    ht = hiddenTriggers[i];
+                                    i++;
                                     var roomAt46: Room;
                                     if (ht._level == null) {
                                         roomAt46 = null;
@@ -1480,11 +1480,11 @@ class HiddenTrigger extends en.Interactive {
                             tactic = (cast this._level.entitiesByClass.get(52880) : Array<en.mob.AmazonTactic>)[0];
                             if (Std.is(by, en.Hero) && (survival != null && survival.life > 0 && !survival.destroyed || tactic != null && tactic.life > 0 && !tactic.destroyed)) {
                                 new cine.StartAmazonTacticBossFight((cast by : en.Hero));
-                                var n36: Int = 0;
+                                var i: Int = 0;
                                 var hiddenTriggers: Array<en.inter.HiddenTrigger> = cast this._level.entitiesByClass.get(60264);
-                                while (n36 < hiddenTriggers.length) {
-                                    ht = hiddenTriggers[n36];
-                                    n36++;
+                                while (i < hiddenTriggers.length) {
+                                    ht = hiddenTriggers[i];
+                                    i++;
                                     var roomAt48: Room;
                                     if (ht._level == null) {
                                         roomAt48 = null;
@@ -1533,11 +1533,11 @@ class HiddenTrigger extends en.Interactive {
                             if (installMaskCacheDirty2) {
                                 var installMask2: Int = 0;
                                 var n37: Int = 1;
-                                var n38: Int = 0;
+                                var i: Int = 0;
                                 var allEnums3: Array<tool.DLCId> = Type.allEnums(tool.DLCId);
-                                while (n38 < allEnums3.length) {
-                                    var allEnum2: tool.DLCId = allEnums3[n38];
-                                    n38++;
+                                while (i < allEnums3.length) {
+                                    var allEnum2: tool.DLCId = allEnums3[i];
+                                    i++;
                                     var steamId2: Int = tool.DLC.getSteamId(allEnum2);
                                     var isDlcInstalled3: Bool = Api.isDlcInstalled(steamId2);
                                     if (isDlcInstalled3) {
@@ -1572,11 +1572,11 @@ class HiddenTrigger extends en.Interactive {
                                 new TentacleDLC3Cine(this._level.game.hero, tentacle, note, bringKey);
                             }
                         case "triggerPressurePlate":
-                            var n39: Int = 0;
+                            var i7: Int = 0;
                             var pressurePlates: Array<en.inter.PressurePlate> = cast this._level.entitiesByClass.get(35861);
-                            while (n39 < pressurePlates.length) {
-                                var pressurePlate: en.inter.PressurePlate = pressurePlates[n39];
-                                n39++;
+                            while (i7 < pressurePlates.length) {
+                                var pressurePlate: en.inter.PressurePlate = pressurePlates[i7];
+                                i7++;
                                 var roomAt50: Room;
                                 if (pressurePlate._level == null) {
                                     roomAt50 = null;
@@ -1603,11 +1603,11 @@ class HiddenTrigger extends en.Interactive {
                             if (installMaskCacheDirty3) {
                                 var installMask3: Int = 0;
                                 var n40: Int = 1;
-                                var n41: Int = 0;
+                                var i: Int = 0;
                                 var allEnums4: Array<tool.DLCId> = Type.allEnums(tool.DLCId);
-                                while (n41 < allEnums4.length) {
-                                    var allEnum3: tool.DLCId = allEnums4[n41];
-                                    n41++;
+                                while (i < allEnums4.length) {
+                                    var allEnum3: tool.DLCId = allEnums4[i];
+                                    i++;
                                     var steamId3: Int = tool.DLC.getSteamId(allEnum3);
                                     var isDlcInstalled4: Bool = Api.isDlcInstalled(steamId3);
                                     if (isDlcInstalled4) {

@@ -193,11 +193,11 @@ class FakeHeroDeath extends GameCinematic {
                 if (levelMap != null) {
                     var levelMap2: LevelMap = (corpse3._level == null ? null : corpse3._level.map);
                     var cx2: Int = corpse3.cx;
-                    var n3: Int = corpse3.cy + 1;
+                    var belowCorpseCy: Int = corpse3.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if (levelMap2.hasColl(cx2, n3) && corpse3.yr >= (corpse3._level == null ? null : corpse3._level.map).getGroundYr(corpse3.cx, corpse3.cy, corpse3.xr, corpse3.yr) && corpse3.dy == 0.0) {
+                    if (levelMap2.hasColl(cx2, belowCorpseCy) && corpse3.yr >= (corpse3._level == null ? null : corpse3._level.map).getGroundYr(corpse3.cx, corpse3.cy, corpse3.xr, corpse3.yr) && corpse3.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!corpse3.ignoreSlopes && Math.abs(corpse3.dy) < 0.1) {
@@ -547,20 +547,20 @@ class FakeHeroDeath extends GameCinematic {
         pr.Game.ME.curLevel.fx.customMask(this.baseColor, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         var level2: pr.Level = this.hero._level;
         var hero7: en.Hero = this.hero;
-        var value3: Float = (hero7.cx + hero7.xr) * 24.0 + (10.0 + Math.random() * 90.0) * (Std.random(2) * 2 - 1);
+        var x: Float = (hero7.cx + hero7.xr) * 24.0 + (10.0 + Math.random() * 90.0) * (Std.random(2) * 2 - 1);
         var hero2: en.Hero = this.hero;
         var hero3: en.Hero = this.hero;
-        FlashLight.create(level2, value3, (hero2.cy + hero2.yr) * 24.0 - ((hero3.cy + hero3.yr) * 24.0 - this.hero.get_headY()) * r, this.baseColor, 144.0, 0.35, 0.2, null);
+        FlashLight.create(level2, x, (hero2.cy + hero2.yr) * 24.0 - ((hero3.cy + hero3.yr) * 24.0 - this.hero.get_headY()) * r, this.baseColor, 144.0, 0.35, 0.2, null);
         var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
         var hero8: en.Hero = this.hero;
         var hero4: en.Hero = this.hero;
-        var value4: Float = (hero4.cx + hero4.xr) * 24.0 + (40.0 + Math.random() * (40.0 + 150.0 * (1.0 - r) - 40.0)) * (Std.random(2) * 2 - 1);
+        var fx: Float = (hero4.cx + hero4.xr) * 24.0 + (40.0 + Math.random() * (40.0 + 150.0 * (1.0 - r) - 40.0)) * (Std.random(2) * 2 - 1);
         var hero5: en.Hero = this.hero;
-        var value5: Float = hero5.cy + hero5.yr;
+        var heroCellY: Float = hero5.cy + hero5.yr;
         var headX: Float = this.hero.get_headX();
         var hero9: en.Hero = this.hero;
         var hero6: en.Hero = this.hero;
-        curLevelFx.heroHeadLightnings(hero8, value4, value5 * 24.0, headX, (hero9.cy + hero9.yr) * 24.0 - ((hero6.cy + hero6.yr) * 24.0 - this.hero.get_headY()) * r, this.baseColor);
+        curLevelFx.heroHeadLightnings(hero8, fx, heroCellY * 24.0, headX, (hero9.cy + hero9.yr) * 24.0 - ((hero6.cy + hero6.yr) * 24.0 - this.hero.get_headY()) * r, this.baseColor);
     }
 
     public function holdHeroFx(r: Float): Void {
@@ -621,16 +621,16 @@ class FakeHeroDeath extends GameCinematic {
             p.animXr = 0.5;
             p.animYr = 0.5;
             var rtRgbMix: Float = 1.0;
-            var value: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var value2: Float = ((((0 : UInt) >>> 16) : UInt) - value) * rtRgbMix;
-            var value3: Float = value + value2;
+            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var value2: Float = ((((0 : UInt) >>> 16) : UInt) - red) * rtRgbMix;
+            var value3: Float = red + value2;
             p.r = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) / 255.0;
-            var value4: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var value5: Float = value4 + ((((0 : UInt) >>> 8 & 255) : UInt) - value4) * rtRgbMix;
-            p.g = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) / 255.0;
-            var value6: Float = (((16777215 : UInt) & 255) : UInt);
-            var value7: Float = ((((0 : UInt) & 255) : UInt) - value6) * rtRgbMix;
-            var value8: Float = value6 + value7;
+            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var mixedGreen: Float = green + ((((0 : UInt) >>> 8 & 255) : UInt) - green) * rtRgbMix;
+            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+            var blue: Float = (((16777215 : UInt) & 255) : UInt);
+            var value7: Float = ((((0 : UInt) & 255) : UInt) - blue) * rtRgbMix;
+            var value8: Float = blue + value7;
             p.b = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
             p.rotation = rnd(0.0, PI, true);
             p.setFadeS(1.0, 0.0, lifeS);
@@ -692,18 +692,18 @@ class FakeHeroDeath extends GameCinematic {
         this.hom.setPosPixel(this.corpse.spr.x - this.corpse.dir * 22, this.corpse.spr.y - 8.0);
         for (cx in this.hom.cx - 2...this.hom.cx + 3) {
             var cy: Int = this.hom.cy - 1;
-            var n: Int = this.hom.cy + 1;
-            while (cy < n) {
+            var belowHomCy: Int = this.hom.cy + 1;
+            while (cy < belowHomCy) {
                 cy++;
-                var map2: LevelMap = this.hom._level.map;
+                var levelMap: LevelMap = this.hom._level.map;
                 var homCy: Int = this.hom.cy;
-                var wid2: Int = map2.wid;
-                var c: Int = map2.collisions[cx + homCy * wid2];
+                var wid2: Int = levelMap.wid;
+                var c: Int = levelMap.collisions[cx + homCy * wid2];
                 c = c & -3 & -2 | 4;
-                var map3: LevelMap = this.hom._level.map;
-                var collisions = map3.collisions;
+                var levelMap2: LevelMap = this.hom._level.map;
+                var collisions = levelMap2.collisions;
                 var homCy2: Int = this.hom.cy;
-                var wid3: Int = map3.wid;
+                var wid3: Int = levelMap2.wid;
                 collisions[cx + homCy2 * wid3] = c;
             }
         }
@@ -712,11 +712,11 @@ class FakeHeroDeath extends GameCinematic {
         this.tw.createMs(this.hom.bodyScale, 0.1>0.8, TType.TEaseIn, 1100.0);
         super.repeat(function(_arg: Float) {
         var arg0Corpse: en.HeroDeadCorpse = this.corpse;
-        var value: Float = (arg0Corpse.cx + arg0Corpse.xr) * 24.0 - this.corpse.dir * 22;
+        var x: Float = (arg0Corpse.cx + arg0Corpse.xr) * 24.0 - this.corpse.dir * 22;
         var arg0Corpse3: en.HeroDeadCorpse = this.corpse;
-        var value2: Float = arg0Corpse3.cy + arg0Corpse3.yr;
+        var arg0CorpseCellY: Float = arg0Corpse3.cy + arg0Corpse3.yr;
         var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
-        this.fxHomunculusExit(value, value2 * 24.0 - 6.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0, this.hom.dir, Color.brightnessInt(this.hom.color, -0.3));
+        this.fxHomunculusExit(x, arg0CorpseCellY * 24.0 - 6.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0, this.hom.dir, Color.brightnessInt(this.hom.color, -0.3));
     }, 0.9, 0.1);
     }
 
@@ -728,8 +728,8 @@ class FakeHeroDeath extends GameCinematic {
 
     public function fxHomunculusExit(x: Float, y: Float, groundY: Float, dir: Int, c: Int): Void {
         var i: Int = 0;
-        var n: Int = 2 + Std.random(9);
-        while (i < n) {
+        var rand: Int = 2 + Std.random(9);
+        while (i < rand) {
             i++;
             var pool: ParticlePool = this.pool;
             var fxSb: HSpriteBatch = this.fxSb;
@@ -737,26 +737,26 @@ class FakeHeroDeath extends GameCinematic {
             var curLevel: pr.Level = me.curLevel;
             var p: HParticle = pool.alloc(fxSb, (me.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxDirt", (null : ((Int) -> Int)), null), null)), x + Math.random() * 8.0 * (Std.random(2) * 2 - 1), y - Math.random() * 3.0, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
             var value: Float = Math.random() * 0.5;
-            var value2: Float = ((c >>> 16) : UInt);
-            var value3: Float = value2 + ((((0 : UInt) >>> 16) : UInt) - value2) * value;
-            var value4: Float = ((c >>> 8 & 255) : UInt);
-            var value5: Float = value4 + ((((0 : UInt) >>> 8 & 255) : UInt) - value4) * value;
-            var value6: Float = ((c & 255) : UInt);
-            var value7: Float = value6 + ((((0 : UInt) & 255) : UInt) - value6) * value;
-            var n2: Int = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) << 16 | Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0)));
-            p.colorize(n2);
+            var red: Float = ((c >>> 16) : UInt);
+            var mixedRed: Float = red + ((((0 : UInt) >>> 16) : UInt) - red) * value;
+            var green: Float = ((c >>> 8 & 255) : UInt);
+            var mixedGreen: Float = green + ((((0 : UInt) >>> 8 & 255) : UInt) - green) * value;
+            var blue: Float = ((c & 255) : UInt);
+            var mixedBlue: Float = blue + ((((0 : UInt) & 255) : UInt) - blue) * value;
+            var color: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0)));
+            p.colorize(color);
             p.setFadeS(1.0, 0.1, 1.5);
             p.scaleX = p.scaleY = 0.35 + (Math.random() * 0.4);
             p.rotation = Math.random() * 6.28;
-            var value8: Float = 0.6 + Math.random() * 1.4;
+            var rand: Float = 0.6 + Math.random() * 1.4;
             var pY: Float = p.y;
-            var value9: Float = y - p.y;
+            var dy: Float = y - p.y;
             var pX: Float = p.x;
-            var value10: Float = Math.atan2(value9, x - p.x);
-            var value11: Float = Math.cos(value10);
-            p.dx = -value11 * value8;
-            var value12: Float = Math.sin(value10);
-            p.dy = -value12 * value8;
+            var ang: Float = Math.atan2(dy, x - p.x);
+            var cosVal: Float = Math.cos(ang);
+            p.dx = -cosVal * rand;
+            var sinVal: Float = Math.sin(ang);
+            p.dy = -sinVal * rand;
             p.dx = dir * (0.5 + Math.random() * 2.5);
             p.dy = -(0.5 + Math.random() * 2.0);
             p.gy = 0.3;
@@ -765,8 +765,8 @@ class FakeHeroDeath extends GameCinematic {
             p.scaleMul = 0.985;
             p.set_lifeS(1.0 + Math.random() * 2.0);
             p.groundY = groundY;
-            var value13: Float = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-            p.set_delayS(value13);
+            var rand2: Float = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+            p.set_delayS(rand2);
             p.onBounce = this._fxHomunculusExit.bind(p);
         }
         var p: HParticle = this.pool.alloc(this.fxSb, pr.Game.ME.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxSmokeWhite", (null : ((Int) -> Int)), null), null), x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));

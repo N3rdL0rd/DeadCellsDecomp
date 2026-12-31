@@ -338,14 +338,14 @@ class HeroWeaponsManager extends tool.HeroManager {
                     } else {
                         flag = weaponItem.getKindId() != null;
                     }
-                    var flag2: Bool;
+                    var hasAmmo: Bool;
                     if (flag) {
-                        flag2 = weaponItem.getItemData().commonProps.ammo != null;
+                        hasAmmo = weaponItem.getItemData().commonProps.ammo != null;
                     } else {
-                        flag2 = false;
+                        hasAmmo = false;
                     }
                     var maxAmmo3: Int;
-                    if (flag2) {
+                    if (hasAmmo) {
                         var maxAmmo2: Int;
                         maxAmmo2 = weaponItem.getMaxAmmo();
                         var maxAmmo4: Int;
@@ -761,23 +761,23 @@ class HeroWeaponsManager extends tool.HeroManager {
                 this.hero.removeAllAffects(0);
             }
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
-            var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = heroController2.getMovementSticks(null);
             var leftDeadZone3: Null<Float> = heroController2.leftDeadZone;
-            var axisValue: Float = heroController2.axisValue(11, 13, movementSticks, leftDeadZone3, n2);
+            var axisValue: Float = heroController2.axisValue(11, 13, movementSticks, leftDeadZone3, scale);
             var flag4: Bool;
             if (axisValue < 0.0 && this.hero.dir == 1) {
                 flag4 = true;
             } else {
                 var heroController3: tool.Controller.ControllerAccess;
                 heroController3 = this.hero.controller;
-                var n3: Int;
-                n3 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var scale: Int;
+                scale = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks2: Array<Int>;
                 movementSticks2 = heroController3.getMovementSticks(null);
                 var leftDeadZone4: Null<Float>;
                 leftDeadZone4 = heroController3.leftDeadZone;
-                var axisValue2: Float = heroController3.axisValue(11, 13, movementSticks2, leftDeadZone4, n3);
+                var axisValue2: Float = heroController3.axisValue(11, 13, movementSticks2, leftDeadZone4, scale);
                 flag4 = axisValue2 > 0.0 && this.hero.dir == -1;
             }
             if (flag4 && w.allowTurnDuringCharge()) {

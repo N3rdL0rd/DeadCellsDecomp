@@ -95,12 +95,12 @@ class MoreMobs extends pr.InfectionRule {
             var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(hero.cx, hero.cy, 20) : Array<h2d.col.IPoint>));
             dh.keepOnly(function(element1) {
                 var levelMap: LevelMap = (hero._level == null ? null : hero._level.map);
-                var n: Int = element1.x + element1.y * levelMap.wid;
+                var cellIdx: Int = element1.x + element1.y * levelMap.wid;
                 var result: Bool;
-                if (n >= levelMap.fastSpots.length) {
+                if (cellIdx >= levelMap.fastSpots.length) {
                     result = false;
                 } else {
-                    var fastSpot: SpotFlags = levelMap.fastSpots[n];
+                    var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
                     var spotK: Int = 11;
                     if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { result = true; } else { result = false; }
                 }
@@ -108,12 +108,12 @@ class MoreMobs extends pr.InfectionRule {
             });
             dh.keepOnly(function(element2) {
                 var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
-                var n2: Int = element2.x + element2.y * levelMap2.wid;
+                var cellIdx: Int = element2.x + element2.y * levelMap2.wid;
                 var flag2: Bool;
-                if (n2 >= levelMap2.fastSpots.length) {
+                if (cellIdx >= levelMap2.fastSpots.length) {
                     flag2 = false;
                 } else {
-                    var fastSpot2: SpotFlags = levelMap2.fastSpots[n2];
+                    var fastSpot2: SpotFlags = levelMap2.fastSpots[cellIdx];
                     var spotK2: Int = 26;
                     if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag2 = true; } else { flag2 = false; }
                 }
@@ -121,12 +121,12 @@ class MoreMobs extends pr.InfectionRule {
             });
             dh.keepOnly(function(element3) {
                 var levelMap3: LevelMap = (hero._level == null ? null : hero._level.map);
-                var n3: Int = element3.x + element3.y * levelMap3.wid;
+                var cellIdx: Int = element3.x + element3.y * levelMap3.wid;
                 var flag3: Bool;
-                if (n3 >= levelMap3.fastSpots.length) {
+                if (cellIdx >= levelMap3.fastSpots.length) {
                     flag3 = false;
                 } else {
-                    var fastSpot3: SpotFlags = levelMap3.fastSpots[n3];
+                    var fastSpot3: SpotFlags = levelMap3.fastSpots[cellIdx];
                     var spotK3: Int = 17;
                     if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag3 = true; } else { flag3 = false; }
                 }
@@ -149,18 +149,18 @@ class MoreMobs extends pr.InfectionRule {
                 return roomAt != null && (roomAt.rType == "Combat" || roomAt.rType == "Corridor");
             });
             dh.score(function(element6) {
-                var value3: Float = hero.cx + hero.xr;
-                var value4: Float = hero.cy + hero.yr - 0.020833333333333332 * hero.hei;
+                var heroCellX: Float = hero.cx + hero.xr;
+                var heroCenterY: Float = hero.cy + hero.yr - 0.020833333333333332 * hero.hei;
                 var value5: Float = element6.x + 0.5;
                 var value6: Float = element6.y + 0.5;
-                return Math.sqrt((value3 - value5) * (value3 - value5) + (value4 - value6) * (value4 - value6));
+                return Math.sqrt((heroCellX - value5) * (heroCellX - value5) + (heroCenterY - value6) * (heroCenterY - value6));
             });
             dh.score(function(element7) {
                 var flag4: Bool;
                 if (hero.dx != 0.0) {
                     var heroDx: Float = hero.dx;
-                    var value7: Float = element7.x - hero.cx;
-                    flag4 = (heroDx > 0.0 ? 1 : (heroDx < 0.0 ? -1 : 0)) == (value7 > 0.0 ? 1 : (value7 < 0.0 ? -1 : 0));
+                    var dx: Float = element7.x - hero.cx;
+                    flag4 = (heroDx > 0.0 ? 1 : (heroDx < 0.0 ? -1 : 0)) == (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0));
                 } else {
                     flag4 = false;
                 }
@@ -168,8 +168,8 @@ class MoreMobs extends pr.InfectionRule {
                 if (!flag4) {
                     if (hero.dy != 0.0) {
                         var heroDy: Float = hero.dy;
-                        var value8: Float = element7.y - hero.cy;
-                        flag5 = (heroDy > 0.0 ? 1 : (heroDy < 0.0 ? -1 : 0)) == (value8 > 0.0 ? 1 : (value8 < 0.0 ? -1 : 0));
+                        var dy: Float = element7.y - hero.cy;
+                        flag5 = (heroDy > 0.0 ? 1 : (heroDy < 0.0 ? -1 : 0)) == (dy > 0.0 ? 1 : (dy < 0.0 ? -1 : 0));
                     } else {
                         flag5 = false;
                     }
@@ -178,11 +178,11 @@ class MoreMobs extends pr.InfectionRule {
                 }
                 var result3: Float;
                 if (flag5) {
-                    var value9: Float = hero.cx + hero.xr;
-                    var value10: Float = hero.cy + hero.yr - 0.020833333333333332 * hero.hei;
+                    var heroCellX: Float = hero.cx + hero.xr;
+                    var heroCenterY: Float = hero.cy + hero.yr - 0.020833333333333332 * hero.hei;
                     var value11: Float = element7.x + 0.5;
                     var value12: Float = element7.y + 0.5;
-                    result3 = Math.sqrt((value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12));
+                    result3 = Math.sqrt((heroCellX - value11) * (heroCellX - value11) + (heroCenterY - value12) * (heroCenterY - value12));
                 } else {
                     result3 = 0.0;
                 }
@@ -238,9 +238,9 @@ class MoreMobs extends pr.InfectionRule {
                         mobCd4 = mob.cd;
                         var mobCd5: tool.Cooldown;
                         mobCd5 = mob.cd;
-                        var get5: tool.Cooldown.ToolCdInst;
-                        get5 = mob.cd.fastCheck.get(mob.cd.key("keepSaying"));
-                        var frames: Float = (get5 == null ? 0.0 : get5.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = mob.cd.fastCheck.get(mob.cd.key("keepSaying"));
+                        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         var value: Float;
                         mobCd4.setF("keepSaying", frames / mob.cd.baseFps * 0.7 * mobCd5.baseFps, false);
                         mob.lastSay.hideBg();

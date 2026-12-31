@@ -280,11 +280,11 @@ class Cemetery extends BiomeDisp {
         super.addPixelTile(this.groupBackWallProps, t, px, py, 786432, null, null, null, null, null);
         if (fxLevelCandle != null && frame > 1) {
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
-            var str: String = "fxCandlePillar_" + frame;
+            var group: String = "fxCandlePillar_" + frame;
             if (sbAlcovesTorches.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
                 sbAlcovesTorches.tile.setTexture(fxLevelCandle.pages[0].innerTex);
             }
-            var fx: HSpriteBE = new HSpriteBE(sbAlcovesTorches, fxLevelCandle, str, 0);
+            var fx: HSpriteBE = new HSpriteBE(sbAlcovesTorches, fxLevelCandle, group, 0);
             var fxPivot: SpritePivot = fx.pivot;
             fxPivot.centerFactorX = 0.0;
             fxPivot.centerFactorY = 0.0;
@@ -300,7 +300,7 @@ class Cemetery extends BiomeDisp {
                     fx.onAnimManAlloc(fx._animManager);
                 }
             }
-            fx._animManager.play(str, 99999, null);
+            fx._animManager.play(group, 99999, null);
             var fxPivot2: SpritePivot = fx.pivot;
             fxPivot2.centerFactorX = 0.5;
             fxPivot2.centerFactorY = 1.0;
@@ -800,10 +800,10 @@ class Cemetery extends BiomeDisp {
         var rpKey321 = "bg/" + "bgBot";
         var tile: h2d.Tile = atlas.getTile(rpKey321, 0, cast 0, cast 0, null);
         var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
-        var value3 = Math.ceil(lmapBounds3.xMax - lmapBounds3.xMin);
+        var diff = Math.ceil(lmapBounds3.xMax - lmapBounds3.xMin);
         var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
         var n: Int = Math.ceil(lmapBounds4.yMax - lmapBounds4.yMin - horizonY);
-        p2.parallaxAddScaleTo(0.0, horizonY, tile, value3, n);
+        p2.parallaxAddScaleTo(0.0, horizonY, tile, diff, n);
         }
         addWillos(1.0, 0.9, horizonY - 12.0);
         var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.95, 1.0);

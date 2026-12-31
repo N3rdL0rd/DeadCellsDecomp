@@ -276,15 +276,15 @@ class TriggerTrap extends en.LevelTrap {
             while (e.hasNext()) {
                 var e2: Entity;
                 e2 = e.next();
-                var value: Float;
-                value = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
-                var value2: Float;
-                value2 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
-                var value3: Float;
-                value3 = (e2.cx + e2.xr) * 24.0;
-                var value4: Float;
-                value4 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                if (Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2)) <= this.bRadius + e2.radius && !e2.cd.hasSetS("ballHit", (cast 1), false)) {
+                var offsetX: Float;
+                offsetX = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
+                var offsetY: Float;
+                offsetY = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
+                var eX: Float;
+                eX = (e2.cx + e2.xr) * 24.0;
+                var eCenterY: Float;
+                eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                if (Math.sqrt((eX - offsetX) * (eX - offsetX) + (eCenterY - offsetY) * (eCenterY - offsetY)) <= this.bRadius + e2.radius && !e2.cd.hasSetS("ballHit", (cast 1), false)) {
                     var value5: Float;
                     var a: tool.atk.AttackData;
                     var dir: Int;
@@ -378,12 +378,12 @@ class TriggerTrap extends en.LevelTrap {
     }
 
     public function isBallInCollision(): Bool {
-        var map: LevelMap = this._level.map;
+        var levelMap: LevelMap = this._level.map;
         var n: Int = Std.int(((this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius) * 0.041666666666666664);
         var n2: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius) * 0.041666666666666664);
         var collision: Int;
-        if (n >= 0 && n < map.wid && n2 >= 0 && n2 < map.hei) {
-            collision = map.collisions[n + n2 * map.wid];
+        if (n >= 0 && n < levelMap.wid && n2 >= 0 && n2 < levelMap.hei) {
+            collision = levelMap.collisions[n + n2 * levelMap.wid];
         } else {
             return true;
         }
@@ -422,16 +422,16 @@ class TriggerTrap extends en.LevelTrap {
         for (i in 0...chainsLength) {
             var e: HSprite;
             e = this.chains[i];
-            var value: Float;
-            value = this.cx + this.xr;
+            var cellX: Float;
+            cellX = this.cx + this.xr;
             var value2: Float;
             value2 = Math.cos(this.ang) * i * this.radius / this.chains.length;
-            e.x = value * 24.0 + value2;
-            var value3: Float;
-            value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            e.x = cellX * 24.0 + value2;
+            var centerY: Float;
+            centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var value4: Float;
             value4 = Math.sin(this.ang) * i * this.radius / this.chains.length;
-            e.y = value3 + value4;
+            e.y = centerY + value4;
             e.rotation = this.ang;
         }
         var ball2: HSprite = this.ball;

@@ -18,11 +18,11 @@ class BulletBlade extends tool.Cooldown.Weapon {
 
     public override function get_shootX(): Float {
         var owner: en.Hero = this.owner;
-        var value: Float = (owner.cx + owner.xr) * 24.0;
+        var ownerX: Float = (owner.cx + owner.xr) * 24.0;
         var ownerDir: Float = this.owner.dir;
         var props: Rows.StrikeRowProps = super.get_curSkillInf().props;
         var bump: Null<Float> = (props.bump == null ? cast 0 : super.get_curSkillInf().props.bump);
-        return value + ownerDir * (10.0 + 50.0 * cast(bump, Float));
+        return ownerX + ownerDir * (10.0 + 50.0 * cast(bump, Float));
     }
 
     public override function onExecute(): Bool {
@@ -36,9 +36,9 @@ class BulletBlade extends tool.Cooldown.Weapon {
                     var bumpDir: Int = (value > 0.0 ? 1 : -1);
                     var value2: Float;
                     value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-                    var value3: Float;
+                    var absDiff: Float;
                     if (owner2.get_pf() == null) {
-                        value3 = 0.0;
+                        absDiff = 0.0;
                     } else {
                         var ownerX: Float;
                         ownerX = owner2.cx + owner2.xr;
@@ -50,11 +50,11 @@ class BulletBlade extends tool.Cooldown.Weapon {
                             pf = owner2.get_pf();
                             left = pf.left + pf.wid - 1 + 1;
                         }
-                        var value4: Float;
-                        value4 = ownerX - left;
-                        value3 = (value4 < 0.0 ? -value4 : value4);
+                        var diff: Float;
+                        diff = ownerX - left;
+                        absDiff = (diff < 0.0 ? -diff : diff);
                     }
-                    if (value2 < value3) {
+                    if (value2 < absDiff) {
                         (cast owner2 : Entity).bump(value, 0.0, true);
                     }
                 }
@@ -87,75 +87,75 @@ class BulletBlade extends tool.Cooldown.Weapon {
                 flag2 = false;
             } else {
                 switch (item2.kind) {
-                    case Weapon(enumParam488):
-                        enumParam = enumParam488;
-                    case Active(enumParam489):
-                        enumParam = enumParam489;
-                    case Talisman(enumParam490):
-                        enumParam = enumParam490;
-                    case BagItem(enumParam491):
-                        enumParam = enumParam491;
+                    case Weapon(id):
+                        enumParam = id;
+                    case Active(id):
+                        enumParam = id;
+                    case Talisman(id):
+                        enumParam = id;
+                    case BagItem(id):
+                        enumParam = id;
                     case __D_Passive:
                         enumParam = null;
-                    case Consumable(enumParam492):
-                        enumParam = enumParam492;
-                    case PreciousLoot(enumParam493):
-                        enumParam = enumParam493;
-                    case Meta(enumParam494):
-                        enumParam = enumParam494;
-                    case Perk(enumParam495):
-                        enumParam = enumParam495;
-                    case Skin(enumParam496):
-                        enumParam = enumParam496;
-                    case Head(enumParam497):
-                        enumParam = enumParam497;
-                    case Aspect(enumParam498):
-                        enumParam = enumParam498;
-                    case BossRushStatueUnlock(enumParam499):
-                        enumParam = enumParam499;
+                    case Consumable(id):
+                        enumParam = id;
+                    case PreciousLoot(id):
+                        enumParam = id;
+                    case Meta(id):
+                        enumParam = id;
+                    case Perk(id):
+                        enumParam = id;
+                    case Skin(id):
+                        enumParam = id;
+                    case Head(id):
+                        enumParam = id;
+                    case Aspect(id):
+                        enumParam = id;
+                    case BossRushStatueUnlock(id):
+                        enumParam = id;
                 }
                 flag2 = enumParam != null;
             }
-            var flag3: Bool;
+            var hasAmmo: Bool;
             if (flag2) {
                 if (item2._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataItem = Data.item;
                     switch (item2.kind) {
-                        case Weapon(enumParam500):
-                            enumParam = enumParam500;
-                        case Active(enumParam501):
-                            enumParam = enumParam501;
-                        case Talisman(enumParam502):
-                            enumParam = enumParam502;
-                        case BagItem(enumParam503):
-                            enumParam = enumParam503;
+                        case Weapon(id):
+                            enumParam = id;
+                        case Active(id):
+                            enumParam = id;
+                        case Talisman(id):
+                            enumParam = id;
+                        case BagItem(id):
+                            enumParam = id;
                         case __D_Passive:
                             enumParam = null;
-                        case Consumable(enumParam504):
-                            enumParam = enumParam504;
-                        case PreciousLoot(enumParam505):
-                            enumParam = enumParam505;
-                        case Meta(enumParam506):
-                            enumParam = enumParam506;
-                        case Perk(enumParam507):
-                            enumParam = enumParam507;
-                        case Skin(enumParam508):
-                            enumParam = enumParam508;
-                        case Head(enumParam509):
-                            enumParam = enumParam509;
-                        case Aspect(enumParam510):
-                            enumParam = enumParam510;
-                        case BossRushStatueUnlock(enumParam511):
-                            enumParam = enumParam511;
+                        case Consumable(id):
+                            enumParam = id;
+                        case PreciousLoot(id):
+                            enumParam = id;
+                        case Meta(id):
+                            enumParam = id;
+                        case Perk(id):
+                            enumParam = id;
+                        case Skin(id):
+                            enumParam = id;
+                        case Head(id):
+                            enumParam = id;
+                        case Aspect(id):
+                            enumParam = id;
+                        case BossRushStatueUnlock(id):
+                            enumParam = id;
                     }
                     item2._itemData = dataItem.byId.get(enumParam);
                 }
-                flag3 = item2._itemData.commonProps.ammo != null;
+                hasAmmo = item2._itemData.commonProps.ammo != null;
             } else {
-                flag3 = false;
+                hasAmmo = false;
             }
-            flag = !flag3 || this.item.ammo > 0;
+            flag = !hasAmmo || this.item.ammo > 0;
         } else {
             flag = false;
         }
@@ -230,13 +230,13 @@ class BulletBlade extends tool.Cooldown.Weapon {
                 atk.breachBonus = (super.isLastCycle() ? 0.5 : -0.8);
                 var ang: Float = (((this.owner.dir == 1 ? 0.0 : 3.14)) + ((n == 1 ? 0.0 : this.owner.dir * cast(super.get_curSkillInf().props.range, Float) * (-0.5 + i / (cast(n, Int) - 1)))));
                 var shooter: en.Hero = this.owner;
-                var value5: Null<Float>;
-                value5 = (0.9 + Math.random() * 0.20000000000000007) * cast(spd, Float);
-                if (value5 == null) {
-                    value5 = 1.0;
+                var rand: Null<Float>;
+                rand = (0.9 + Math.random() * 0.20000000000000007) * cast(spd, Float);
+                if (rand == null) {
+                    rand = 1.0;
                 }
                 var b: en.Bullet;
-                b = new en.Bullet(shooter, atk, ang, value5, "smallArrow");
+                b = new en.Bullet(shooter, atk, ang, rand, "smallArrow");
                 b.init();
                 b.shootFromWeapon(this);
                 var item3: tool.InventItem;
@@ -246,75 +246,75 @@ class BulletBlade extends tool.Cooldown.Weapon {
                     flag4 = false;
                 } else {
                     switch (item3.kind) {
-                        case Weapon(enumParam512):
-                            enumParam = enumParam512;
-                        case Active(enumParam513):
-                            enumParam = enumParam513;
-                        case Talisman(enumParam514):
-                            enumParam = enumParam514;
-                        case BagItem(enumParam515):
-                            enumParam = enumParam515;
+                        case Weapon(id):
+                            enumParam = id;
+                        case Active(id):
+                            enumParam = id;
+                        case Talisman(id):
+                            enumParam = id;
+                        case BagItem(id):
+                            enumParam = id;
                         case __D_Passive:
                             enumParam = null;
-                        case Consumable(enumParam516):
-                            enumParam = enumParam516;
-                        case PreciousLoot(enumParam517):
-                            enumParam = enumParam517;
-                        case Meta(enumParam518):
-                            enumParam = enumParam518;
-                        case Perk(enumParam519):
-                            enumParam = enumParam519;
-                        case Skin(enumParam520):
-                            enumParam = enumParam520;
-                        case Head(enumParam521):
-                            enumParam = enumParam521;
-                        case Aspect(enumParam522):
-                            enumParam = enumParam522;
-                        case BossRushStatueUnlock(enumParam523):
-                            enumParam = enumParam523;
+                        case Consumable(id):
+                            enumParam = id;
+                        case PreciousLoot(id):
+                            enumParam = id;
+                        case Meta(id):
+                            enumParam = id;
+                        case Perk(id):
+                            enumParam = id;
+                        case Skin(id):
+                            enumParam = id;
+                        case Head(id):
+                            enumParam = id;
+                        case Aspect(id):
+                            enumParam = id;
+                        case BossRushStatueUnlock(id):
+                            enumParam = id;
                     }
                     flag4 = enumParam != null;
                 }
-                var flag5: Bool;
+                var hasAmmo: Bool;
                 if (flag4) {
                     if (item3._itemData == null) {
                         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataItem2 = Data.item;
                         switch (item3.kind) {
-                            case Weapon(enumParam524):
-                                enumParam = enumParam524;
-                            case Active(enumParam525):
-                                enumParam = enumParam525;
-                            case Talisman(enumParam526):
-                                enumParam = enumParam526;
-                            case BagItem(enumParam527):
-                                enumParam = enumParam527;
+                            case Weapon(id):
+                                enumParam = id;
+                            case Active(id):
+                                enumParam = id;
+                            case Talisman(id):
+                                enumParam = id;
+                            case BagItem(id):
+                                enumParam = id;
                             case __D_Passive:
                                 enumParam = null;
-                            case Consumable(enumParam528):
-                                enumParam = enumParam528;
-                            case PreciousLoot(enumParam529):
-                                enumParam = enumParam529;
-                            case Meta(enumParam530):
-                                enumParam = enumParam530;
-                            case Perk(enumParam531):
-                                enumParam = enumParam531;
-                            case Skin(enumParam532):
-                                enumParam = enumParam532;
-                            case Head(enumParam533):
-                                enumParam = enumParam533;
-                            case Aspect(enumParam534):
-                                enumParam = enumParam534;
-                            case BossRushStatueUnlock(enumParam535):
-                                enumParam = enumParam535;
+                            case Consumable(id):
+                                enumParam = id;
+                            case PreciousLoot(id):
+                                enumParam = id;
+                            case Meta(id):
+                                enumParam = id;
+                            case Perk(id):
+                                enumParam = id;
+                            case Skin(id):
+                                enumParam = id;
+                            case Head(id):
+                                enumParam = id;
+                            case Aspect(id):
+                                enumParam = id;
+                            case BossRushStatueUnlock(id):
+                                enumParam = id;
                         }
                         item3._itemData = dataItem2.byId.get(enumParam);
                     }
-                    flag5 = item3._itemData.commonProps.ammo != null;
+                    hasAmmo = item3._itemData.commonProps.ammo != null;
                 } else {
-                    flag5 = false;
+                    hasAmmo = false;
                 }
-                b.canStickInWall = !flag5;
+                b.canStickInWall = !hasAmmo;
                 var curSkillInf2: Rows.StrikeRow;
                 curSkillInf2 = super.get_curSkillInf();
                 b.tail = en.BulletTail.Line(cast(curSkillInf2.glowColor, Int), 0.7, null);

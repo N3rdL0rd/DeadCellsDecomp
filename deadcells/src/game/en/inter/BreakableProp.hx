@@ -147,8 +147,8 @@ class BreakableProp extends en.Interactive {
             var level2: pr.Level = this._level;
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            var map: level.LevelMap = level2.map;
-            var fastAoeAcces: tool.LevelAreaAffect = (cx2 >= 0 && cx2 < map.wid && cy2 >= 0 && cy2 < map.hei ? level2.fastAoeAccess[cx2 + cy2 * level2.map.wid] : null);
+            var levelMap: level.LevelMap = level2.map;
+            var fastAoeAcces: tool.LevelAreaAffect = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? level2.fastAoeAccess[cx2 + cy2 * level2.map.wid] : null);
             if (fastAoeAcces != null && fastAoeAcces.a == 88) {
                 super.kill();
             }

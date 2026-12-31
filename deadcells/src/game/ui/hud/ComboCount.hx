@@ -169,37 +169,37 @@ class ComboCount extends h2d.Flow {
             var startColor: Int = this.startColor;
             var endColorS12: Int = this.endColorS1;
             var value6: Float = lerpPos * 3.0;
-            var value7: Float = ((startColor >>> 16 : UInt));
-            var value8: Float = value7 + ((((endColorS12 >>> 16 : UInt))) - value7) * value6;
-            var value9: Float = ((startColor >>> 8 & 255 : UInt));
-            var value10: Float = value9 + ((((endColorS12 >>> 8 & 255 : UInt))) - value9) * value6;
-            var value11: Float = (startColor & 255 : UInt);
-            var value12: Float = value11 + (((endColorS12 & 255 : UInt)) - value11) * value6;
-            this.text.set_textColor(Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) << 16 | Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) << 8 | Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))));
+            var red: Float = ((startColor >>> 16 : UInt));
+            var mixedRed: Float = red + ((((endColorS12 >>> 16 : UInt))) - red) * value6;
+            var green: Float = ((startColor >>> 8 & 255 : UInt));
+            var mixedGreen: Float = green + ((((endColorS12 >>> 8 & 255 : UInt))) - green) * value6;
+            var blue: Float = (startColor & 255 : UInt);
+            var mixedBlue: Float = blue + (((endColorS12 & 255 : UInt)) - blue) * value6;
+            this.text.set_textColor(Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))));
         } else {
             if (lerpPos > 0.33 && lerpPos <= 0.66) {
                 var endColorS13: Int = this.endColorS1;
                 var endColorS22: Int = this.endColorS2;
                 var value13: Float = (lerpPos - 0.33) * 3.0;
-                var value14: Float = ((endColorS13 >>> 16 : UInt));
-                var value15: Float = value14 + ((((endColorS22 >>> 16 : UInt))) - value14) * value13;
-                var value16: Float = ((endColorS13 >>> 8 & 255 : UInt));
-                var value17: Float = value16 + ((((endColorS22 >>> 8 & 255 : UInt))) - value16) * value13;
-                var value18: Float = (endColorS13 & 255 : UInt);
-                var value19: Float = value18 + (((endColorS22 & 255 : UInt)) - value18) * value13;
-                this.text.set_textColor(Std.int((value15 > 0.0 ? value15 + 0.5 : (value15 < 0.0 ? value15 - 0.5 : 0.0))) << 16 | Std.int((value17 > 0.0 ? value17 + 0.5 : (value17 < 0.0 ? value17 - 0.5 : 0.0))) << 8 | Std.int((value19 > 0.0 ? value19 + 0.5 : (value19 < 0.0 ? value19 - 0.5 : 0.0))));
+                var red: Float = ((endColorS13 >>> 16 : UInt));
+                var mixedRed: Float = red + ((((endColorS22 >>> 16 : UInt))) - red) * value13;
+                var green: Float = ((endColorS13 >>> 8 & 255 : UInt));
+                var mixedGreen: Float = green + ((((endColorS22 >>> 8 & 255 : UInt))) - green) * value13;
+                var blue: Float = (endColorS13 & 255 : UInt);
+                var mixedBlue: Float = blue + (((endColorS22 & 255 : UInt)) - blue) * value13;
+                this.text.set_textColor(Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))));
             } else {
                 if (lerpPos > 0.66) {
                     var endColorS23: Int = this.endColorS2;
                     var endColorS32: Int = this.endColorS3;
                     var value20: Float = (lerpPos - 0.66) * 3.0;
-                    var value21: Float = ((endColorS23 >>> 16 : UInt));
-                    var value22: Float = value21 + ((((endColorS32 >>> 16 : UInt))) - value21) * value20;
-                    var value23: Float = ((endColorS23 >>> 8 & 255 : UInt));
-                    var value24: Float = value23 + ((((endColorS32 >>> 8 & 255 : UInt))) - value23) * value20;
-                    var value25: Float = (endColorS23 & 255 : UInt);
-                    var value26: Float = value25 + (((endColorS32 & 255 : UInt)) - value25) * value20;
-                    this.text.set_textColor(Std.int((value22 > 0.0 ? value22 + 0.5 : (value22 < 0.0 ? value22 - 0.5 : 0.0))) << 16 | Std.int((value24 > 0.0 ? value24 + 0.5 : (value24 < 0.0 ? value24 - 0.5 : 0.0))) << 8 | Std.int((value26 > 0.0 ? value26 + 0.5 : (value26 < 0.0 ? value26 - 0.5 : 0.0))));
+                    var red: Float = ((endColorS23 >>> 16 : UInt));
+                    var mixedRed: Float = red + ((((endColorS32 >>> 16 : UInt))) - red) * value20;
+                    var green: Float = ((endColorS23 >>> 8 & 255 : UInt));
+                    var mixedGreen: Float = green + ((((endColorS32 >>> 8 & 255 : UInt))) - green) * value20;
+                    var blue: Float = (endColorS23 & 255 : UInt);
+                    var mixedBlue: Float = blue + (((endColorS32 & 255 : UInt)) - blue) * value20;
+                    this.text.set_textColor(Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))));
                 }
             }
         }

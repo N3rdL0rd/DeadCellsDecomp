@@ -114,9 +114,9 @@ class QuadTree {
         this.northEast = new tool.quadTree.QuadTree(ne, this.capacity, this.minimumSquareSize, this.debugGraphic);
         var nw: tool.quadTree.QtRectangle = new tool.quadTree.QtRectangle(x, y, Math.ceil(w / 2.0), Math.ceil(h / 2.0));
         this.northWest = new tool.quadTree.QuadTree(nw, this.capacity, this.minimumSquareSize, this.debugGraphic);
-        var n: Int = Math.ceil(x + w / 2.0);
+        var x2: Int = Math.ceil(x + w / 2.0);
         var value2: Float = h / 2.0;
-        var se: tool.quadTree.QtRectangle = new tool.quadTree.QtRectangle(n, Math.ceil(y + value2), Math.floor(w / 2.0), Math.floor(h / 2.0));
+        var se: tool.quadTree.QtRectangle = new tool.quadTree.QtRectangle(x2, Math.ceil(y + value2), Math.floor(w / 2.0), Math.floor(h / 2.0));
         this.southEast = new tool.quadTree.QuadTree(se, this.capacity, this.minimumSquareSize, this.debugGraphic);
         var value3: Float = h / 2.0;
         var sw: tool.quadTree.QtRectangle = new tool.quadTree.QtRectangle(x, Math.ceil(y + value3), Math.ceil(w / 2.0), Math.floor(h / 2.0));

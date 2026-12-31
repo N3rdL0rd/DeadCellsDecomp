@@ -87,8 +87,8 @@ class Platform {
     }
 
     public function listFreeXs(borderDist: Null<Int> = 0, inRoom: Room, isFreeCond: ((Int, Int) -> Bool)): Array<Int> {
-        var n: Int = this.wid - this.occupiedCount;
-        if ((n < 0 ? 0 : n) == 0) {
+        var diff: Int = this.wid - this.occupiedCount;
+        if ((diff < 0 ? 0 : diff) == 0) {
             return ([] : Array<Int>);
         }
         var a: Array<Int> = ([] : Array<Int>);

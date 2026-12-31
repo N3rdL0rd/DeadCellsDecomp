@@ -140,11 +140,11 @@ class RichterPause extends Pause {
                 if (value == null) {
                     value = 1.0;
                 }
-                var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (n >> 16 & 255) / 255.0;
-                selectionColor.y = (n >> 8 & 255) / 255.0;
-                selectionColor.z = (n & 255) / 255.0;
-                selectionColor.w = (n >>> 24) / 255.0;
+                var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (color >> 16 & 255) / 255.0;
+                selectionColor.y = (color >> 8 & 255) / 255.0;
+                selectionColor.z = (color & 255) / 255.0;
+                selectionColor.w = (color >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
@@ -153,11 +153,11 @@ class RichterPause extends Pause {
                 if (value2 == null) {
                     value2 = 1.0;
                 }
-                var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                color.x = (n2 >> 16 & 255) / 255.0;
-                color.y = (n2 >> 8 & 255) / 255.0;
-                color.z = (n2 & 255) / 255.0;
-                color.w = (n2 >>> 24) / 255.0;
+                var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                color.x = (color2 >> 16 & 255) / 255.0;
+                color.y = (color2 >> 8 & 255) / 255.0;
+                color.z = (color2 & 255) / 255.0;
+                color.w = (color2 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
             selection2.x = x;
@@ -200,11 +200,11 @@ class RichterPause extends Pause {
                 if (value == null) {
                     value = 1.0;
                 }
-                var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (n >> 16 & 255) / 255.0;
-                selectionColor.y = (n >> 8 & 255) / 255.0;
-                selectionColor.z = (n & 255) / 255.0;
-                selectionColor.w = (n >>> 24) / 255.0;
+                var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (color >> 16 & 255) / 255.0;
+                selectionColor.y = (color >> 8 & 255) / 255.0;
+                selectionColor.z = (color & 255) / 255.0;
+                selectionColor.w = (color >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
@@ -213,11 +213,11 @@ class RichterPause extends Pause {
                 if (value2 == null) {
                     value2 = 1.0;
                 }
-                var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                color.x = (n2 >> 16 & 255) / 255.0;
-                color.y = (n2 >> 8 & 255) / 255.0;
-                color.z = (n2 & 255) / 255.0;
-                color.w = (n2 >>> 24) / 255.0;
+                var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                color.x = (color2 >> 16 & 255) / 255.0;
+                color.y = (color2 >> 8 & 255) / 255.0;
+                color.z = (color2 & 255) / 255.0;
+                color.w = (color2 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
             selection2.x = x;
@@ -260,11 +260,11 @@ class RichterPause extends Pause {
                 if (value == null) {
                     value = 1.0;
                 }
-                var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (n >> 16 & 255) / 255.0;
-                selectionColor.y = (n >> 8 & 255) / 255.0;
-                selectionColor.z = (n & 255) / 255.0;
-                selectionColor.w = (n >>> 24) / 255.0;
+                var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (color >> 16 & 255) / 255.0;
+                selectionColor.y = (color >> 8 & 255) / 255.0;
+                selectionColor.z = (color & 255) / 255.0;
+                selectionColor.w = (color >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
@@ -273,11 +273,11 @@ class RichterPause extends Pause {
                 if (value2 == null) {
                     value2 = 1.0;
                 }
-                var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                color.x = (n2 >> 16 & 255) / 255.0;
-                color.y = (n2 >> 8 & 255) / 255.0;
-                color.z = (n2 & 255) / 255.0;
-                color.w = (n2 >>> 24) / 255.0;
+                var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                color.x = (color2 >> 16 & 255) / 255.0;
+                color.y = (color2 >> 8 & 255) / 255.0;
+                color.z = (color2 & 255) / 255.0;
+                color.w = (color2 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
             selection2.x = x;
@@ -321,11 +321,11 @@ class RichterPause extends Pause {
                     if (value == null) {
                         value = 1.0;
                     }
-                    var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                    selectionColor.x = (n >> 16 & 255) / 255.0;
-                    selectionColor.y = (n >> 8 & 255) / 255.0;
-                    selectionColor.z = (n & 255) / 255.0;
-                    selectionColor.w = (n >>> 24) / 255.0;
+                    var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                    selectionColor.x = (color >> 16 & 255) / 255.0;
+                    selectionColor.y = (color >> 8 & 255) / 255.0;
+                    selectionColor.z = (color & 255) / 255.0;
+                    selectionColor.w = (color >>> 24) / 255.0;
                     this.options[this.curOptionId].t.set_textColor(10060031);
                 } else {
                     this.options[this.curOptionId].t.set_textColor(16777215);
@@ -334,11 +334,11 @@ class RichterPause extends Pause {
                     if (value2 == null) {
                         value2 = 1.0;
                     }
-                    var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                    color.x = (n2 >> 16 & 255) / 255.0;
-                    color.y = (n2 >> 8 & 255) / 255.0;
-                    color.z = (n2 & 255) / 255.0;
-                    color.w = (n2 >>> 24) / 255.0;
+                    var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                    color.x = (color2 >> 16 & 255) / 255.0;
+                    color.y = (color2 >> 8 & 255) / 255.0;
+                    color.z = (color2 & 255) / 255.0;
+                    color.w = (color2 >>> 24) / 255.0;
                 }
                 var selection2: HSprite = this.selection;
                 selection2.x = x;
@@ -402,11 +402,11 @@ class RichterPause extends Pause {
                 if (value == null) {
                     value = 1.0;
                 }
-                var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (n >> 16 & 255) / 255.0;
-                selectionColor.y = (n >> 8 & 255) / 255.0;
-                selectionColor.z = (n & 255) / 255.0;
-                selectionColor.w = (n >>> 24) / 255.0;
+                var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (color >> 16 & 255) / 255.0;
+                selectionColor.y = (color >> 8 & 255) / 255.0;
+                selectionColor.z = (color & 255) / 255.0;
+                selectionColor.w = (color >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
@@ -415,11 +415,11 @@ class RichterPause extends Pause {
                 if (value2 == null) {
                     value2 = 1.0;
                 }
-                var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                color.x = (n2 >> 16 & 255) / 255.0;
-                color.y = (n2 >> 8 & 255) / 255.0;
-                color.z = (n2 & 255) / 255.0;
-                color.w = (n2 >>> 24) / 255.0;
+                var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                color.x = (color2 >> 16 & 255) / 255.0;
+                color.y = (color2 >> 8 & 255) / 255.0;
+                color.z = (color2 & 255) / 255.0;
+                color.w = (color2 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
             selection2.x = x;
@@ -469,11 +469,11 @@ class RichterPause extends Pause {
                 if (value == null) {
                     value = 1.0;
                 }
-                var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (n >> 16 & 255) / 255.0;
-                selectionColor.y = (n >> 8 & 255) / 255.0;
-                selectionColor.z = (n & 255) / 255.0;
-                selectionColor.w = (n >>> 24) / 255.0;
+                var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (color >> 16 & 255) / 255.0;
+                selectionColor.y = (color >> 8 & 255) / 255.0;
+                selectionColor.z = (color & 255) / 255.0;
+                selectionColor.w = (color >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
@@ -482,11 +482,11 @@ class RichterPause extends Pause {
                 if (value2 == null) {
                     value2 = 1.0;
                 }
-                var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                color.x = (n2 >> 16 & 255) / 255.0;
-                color.y = (n2 >> 8 & 255) / 255.0;
-                color.z = (n2 & 255) / 255.0;
-                color.w = (n2 >>> 24) / 255.0;
+                var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                color.x = (color2 >> 16 & 255) / 255.0;
+                color.y = (color2 >> 8 & 255) / 255.0;
+                color.z = (color2 & 255) / 255.0;
+                color.w = (color2 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
             selection2.x = x;
@@ -655,9 +655,9 @@ class RichterPause extends Pause {
             var t2: Text = option.t;
             var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var value2: Float = (customStageWidth4 - n2 - this.botMenu.paddingLeft * 2) / this.options.length;
-            var value3: Int = Std.int(value2);
+            var minWidth: Int = Std.int(value2);
             var properties: h2d.Flow.FlowProperties = this.botMenu.getProperties(option.t);
-            var rpWanted: Float = cast((properties.minWidth = value3), Int);
+            var rpWanted: Float = cast((properties.minWidth = minWidth), Int);
             t2.maxWidthWanted = rpWanted;
             t2.onResize();
             var inter: h2d.Interactive = option.inter;
@@ -711,18 +711,18 @@ class RichterPause extends Pause {
         var y2: Float = globalToLocal.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
         var color2: h3d.Vector;
         var value5: Null<Float>;
-        var n4: Int;
+        var color: Int;
         if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
             var selectionColor: h3d.Vector = this.selection.color;
             var value6: Null<Float> = 1.0;
             if (value6 == null) {
                 value6 = 1.0;
             }
-            var n5: Int = Std.int(cast(value6, Float) * 255.0) << 24 | 10060031;
-            selectionColor.x = (n5 >> 16 & 255) / 255.0;
-            selectionColor.y = (n5 >> 8 & 255) / 255.0;
-            selectionColor.z = (n5 & 255) / 255.0;
-            selectionColor.w = (n5 >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value6, Float) * 255.0) << 24 | 10060031;
+            selectionColor.x = (color >> 16 & 255) / 255.0;
+            selectionColor.y = (color >> 8 & 255) / 255.0;
+            selectionColor.z = (color & 255) / 255.0;
+            selectionColor.w = (color >>> 24) / 255.0;
             this.options[this.curOptionId].t.set_textColor(10060031);
         } else {
             this.options[this.curOptionId].t.set_textColor(16777215);
@@ -731,11 +731,11 @@ class RichterPause extends Pause {
             if (value5 == null) {
                 value5 = 1.0;
             }
-            n4 = Std.int(cast(value5, Float) * 255.0) << 24 | 16777215;
-            color2.x = (n4 >> 16 & 255) / 255.0;
-            color2.y = (n4 >> 8 & 255) / 255.0;
-            color2.z = (n4 & 255) / 255.0;
-            color2.w = (n4 >>> 24) / 255.0;
+            color = Std.int(cast(value5, Float) * 255.0) << 24 | 16777215;
+            color2.x = (color >> 16 & 255) / 255.0;
+            color2.y = (color >> 8 & 255) / 255.0;
+            color2.z = (color & 255) / 255.0;
+            color2.w = (color >>> 24) / 255.0;
         }
         var selection3: HSprite = this.selection;
         selection3.x = x2;
@@ -789,11 +789,11 @@ class RichterPause extends Pause {
                     if (value == null) {
                         value = 1.0;
                     }
-                    var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                    selectionColor.x = (n >> 16 & 255) / 255.0;
-                    selectionColor.y = (n >> 8 & 255) / 255.0;
-                    selectionColor.z = (n & 255) / 255.0;
-                    selectionColor.w = (n >>> 24) / 255.0;
+                    var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                    selectionColor.x = (color >> 16 & 255) / 255.0;
+                    selectionColor.y = (color >> 8 & 255) / 255.0;
+                    selectionColor.z = (color & 255) / 255.0;
+                    selectionColor.w = (color >>> 24) / 255.0;
                     this.options[this.curOptionId].t.set_textColor(10060031);
                 } else {
                     this.options[this.curOptionId].t.set_textColor(16777215);
@@ -802,11 +802,11 @@ class RichterPause extends Pause {
                     if (value2 == null) {
                         value2 = 1.0;
                     }
-                    var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                    color.x = (n2 >> 16 & 255) / 255.0;
-                    color.y = (n2 >> 8 & 255) / 255.0;
-                    color.z = (n2 & 255) / 255.0;
-                    color.w = (n2 >>> 24) / 255.0;
+                    var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                    color.x = (color2 >> 16 & 255) / 255.0;
+                    color.y = (color2 >> 8 & 255) / 255.0;
+                    color.z = (color2 & 255) / 255.0;
+                    color.w = (color2 >>> 24) / 255.0;
                 }
                 var selection2: HSprite = this.selection;
                 selection2.x = x;
@@ -849,11 +849,11 @@ class RichterPause extends Pause {
                     if (value3 == null) {
                         value3 = 1.0;
                     }
-                    var n3: Int = Std.int(cast(value3, Float) * 255.0) << 24 | 10060031;
-                    selectionColor2.x = (n3 >> 16 & 255) / 255.0;
-                    selectionColor2.y = (n3 >> 8 & 255) / 255.0;
-                    selectionColor2.z = (n3 & 255) / 255.0;
-                    selectionColor2.w = (n3 >>> 24) / 255.0;
+                    var color: Int = Std.int(cast(value3, Float) * 255.0) << 24 | 10060031;
+                    selectionColor2.x = (color >> 16 & 255) / 255.0;
+                    selectionColor2.y = (color >> 8 & 255) / 255.0;
+                    selectionColor2.z = (color & 255) / 255.0;
+                    selectionColor2.w = (color >>> 24) / 255.0;
                     this.options[this.curOptionId].t.set_textColor(10060031);
                 } else {
                     this.options[this.curOptionId].t.set_textColor(16777215);
@@ -862,11 +862,11 @@ class RichterPause extends Pause {
                     if (value4 == null) {
                         value4 = 1.0;
                     }
-                    var n4: Int = Std.int(cast(value4, Float) * 255.0) << 24 | 16777215;
-                    color2.x = (n4 >> 16 & 255) / 255.0;
-                    color2.y = (n4 >> 8 & 255) / 255.0;
-                    color2.z = (n4 & 255) / 255.0;
-                    color2.w = (n4 >>> 24) / 255.0;
+                    var color: Int = Std.int(cast(value4, Float) * 255.0) << 24 | 16777215;
+                    color2.x = (color >> 16 & 255) / 255.0;
+                    color2.y = (color >> 8 & 255) / 255.0;
+                    color2.z = (color & 255) / 255.0;
+                    color2.w = (color >>> 24) / 255.0;
                 }
                 var selection4: HSprite = this.selection;
                 selection4.x = x2;
@@ -880,14 +880,14 @@ class RichterPause extends Pause {
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
             var isDownDir: Bool = controller11.isDownDir(12);
-            var flag: Bool;
+            var notIsDownDir: Bool;
             if (!isDownDir) {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
-                flag = !((controller2.isDownDir(10)) : Bool);
+                notIsDownDir = !((controller2.isDownDir(10)) : Bool);
             } else {
-                flag = false;
+                notIsDownDir = false;
             }
-            if (flag) {
+            if (notIsDownDir) {
                 var cd6: Cooldown = this.cd;
                 for (item in cd6.cdList) {
                     if (item.k == 218103808) {

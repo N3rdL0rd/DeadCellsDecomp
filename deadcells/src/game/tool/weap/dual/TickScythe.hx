@@ -250,11 +250,11 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                     value10 = (areaBisRelativeTo30.cy + areaBisRelativeTo30.yr) * 24.0 - areaBisRelativeTo30.hei * 0.5 + areaBis.y;
                                 }
                             }
-                            var value11: Float;
-                            value11 = (e.cx + e.xr) * 24.0;
-                            var value12: Float;
-                            value12 = ((e.cy + e.yr) * 24.0) - e.hei * 0.5;
-                            areaHits = (value4 - value11) * (value4 - value11) + (value10 - value12) * (value10 - value12) <= ((areaBis.widPx / 24.0 * 24.0 * 0.5) + e.radius) * ((areaBis.widPx / 24.0) * 24.0 * 0.5 + e.radius);
+                            var eX: Float;
+                            eX = (e.cx + e.xr) * 24.0;
+                            var eCenterY: Float;
+                            eCenterY = ((e.cy + e.yr) * 24.0) - e.hei * 0.5;
+                            areaHits = (value4 - eX) * (value4 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= ((areaBis.widPx / 24.0 * 24.0 * 0.5) + e.radius) * ((areaBis.widPx / 24.0) * 24.0 * 0.5 + e.radius);
                         } else {
                             var value13: Float;
                             if (areaBis.relativeTo == null) {
@@ -294,11 +294,11 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                         value15 = (areaBisRelativeTo38.cy + areaBisRelativeTo38.yr) * 24.0 - areaBisRelativeTo38.hei * 0.5 + areaBis.y;
                                     }
                                 }
-                                var value16: Float;
-                                value16 = ((e.cy + e.yr) * 24.0) - e.hei * 0.5;
+                                var eCenterY: Float;
+                                eCenterY = ((e.cy + e.yr) * 24.0) - e.hei * 0.5;
                                 var value17: Float;
                                 value17 = value15 - areaBis.heiPx * 0.5;
-                                flag9 = value16 >= value17 - e.radius * 0.75;
+                                flag9 = eCenterY >= value17 - e.radius * 0.75;
                             } else {
                                 flag9 = false;
                             }
@@ -354,10 +354,10 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             flag11 = false;
         }
         if (flag11 && areaHits && e.canBeHit()) {
-        var map: LevelMap = this.owner._level.map;
+        var levelMap: LevelMap = this.owner._level.map;
         var eCx15: Int = e.cx;
         var eCy15: Int = e.cy;
-        if (!map.hasColl(eCx15, eCy15)) {
+        if (!levelMap.hasColl(eCx15, eCy15)) {
         var owner3: en.Hero;
         var flag12: Bool;
         var n2: Null<Int>;
@@ -385,30 +385,30 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             }
             return true;
         }
-        var n3: Int = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
-        var n4: Int = Std.int(((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5) / 24.0);
-        var n5: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-        var n6: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+        var ownerCx: Int = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
+        var ownerCenterCy: Int = Std.int(((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5) / 24.0);
+        var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+        var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
         if (n2 != null) {
-            var n7: Int = n3;
-            var n8: Int = n4;
-            var n9: Int = n5;
-            var n: Int = n6;
+            var n7: Int = ownerCx;
+            var n8: Int = ownerCenterCy;
+            var n9: Int = eCx;
+            var n: Int = eCenterCy;
             var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
             var levelMap3: LevelMap;
             var flag5: Bool;
-            if (n3 >= 0 && n3 < levelMap2.wid && n4 >= 0 && n4 < levelMap2.hei) {
-                if (levelMap2.hasColl(n3, n4) && levelMap2.collisions[n3 + n4 * levelMap2.wid] & 4 == 0) {
+            if (ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) {
+                if (levelMap2.hasColl(ownerCx, ownerCenterCy) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0) {
                     if (flag12) {
                         if (owner3._level == null) {
                             levelMap3 = null;
                         } else {
                             levelMap3 = owner3._level.map;
                         }
-                        if (n3 >= 0 && n3 < levelMap3.wid && n4 >= 0 && n4 < levelMap3.hei) {
-                            if (levelMap3.collisions[n3 + n4 * levelMap3.wid] & 8 != 0) {
-                                var rtIndex = n4 - 1;
-                                flag5 = !(levelMap3.hasColl(n3, n4 + 1)) || n3 >= 0 && n3 < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n3 + (rtIndex) * levelMap3.wid] & 512 != 0;
+                        if (ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) {
+                            if (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0) {
+                                var rtIndex = ownerCenterCy - 1;
+                                flag5 = !(levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) || ownerCx >= 0 && ownerCx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[ownerCx + (rtIndex) * levelMap3.wid] & 512 != 0;
                             } else {
                                 flag5 = false;
                             }
@@ -428,11 +428,11 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                     } else {
                         levelMap3 = owner3._level.map;
                     }
-                    if (n3 >= 0 && n3 < levelMap3.wid && n4 >= 0 && n4 < levelMap3.hei) {
-                        if (levelMap3.collisions[n3 + n4 * levelMap3.wid] & 8 != 0) {
-                            if (levelMap3.hasColl(n3, n4 + 1)) {
-                                var rtIndex = n4 - 1;
-                                flag5 = n3 >= 0 && n3 < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n3 + (rtIndex) * levelMap3.wid] & 512 != 0;
+                    if (ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) {
+                        if (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0) {
+                            if (levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) {
+                                var rtIndex = ownerCenterCy - 1;
+                                flag5 = ownerCx >= 0 && ownerCx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[ownerCx + (rtIndex) * levelMap3.wid] & 512 != 0;
                             } else {
                                 flag5 = true;
                             }
@@ -451,13 +451,13 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 var levelMap4: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var n10: Int;
                 n10 = cast(n2, Int);
-                var n11: Int;
-                n11 = n3 + n4 * levelMap4.wid;
-                if (n11 >= levelMap4.fastSpots.length) {
+                var cellIdx: Int;
+                cellIdx = ownerCx + ownerCenterCy * levelMap4.wid;
+                if (cellIdx >= levelMap4.fastSpots.length) {
                     flag6 = false;
                 } else {
                     var fastSpot: SpotFlags;
-                    fastSpot = levelMap4.fastSpots[n11];
+                    fastSpot = levelMap4.fastSpots[cellIdx];
                     if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag6 = true; } else { flag6 = false; }
                 }
             } else {
@@ -468,18 +468,18 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 var levelMap5: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var levelMap6: LevelMap;
                 var flag14: Bool;
-                if (!(n5 >= 0 && n5 < levelMap5.wid && n6 >= 0 && n6 < levelMap5.hei) || levelMap5.hasColl(n5, n6) && levelMap5.collisions[n5 + n6 * levelMap5.wid] & 4 == 0) {
+                if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                     if (flag12) {
                         if (owner3._level == null) {
                             levelMap6 = null;
                         } else {
                             levelMap6 = owner3._level.map;
                         }
-                        if (n5 >= 0 && n5 < levelMap6.wid && n6 >= 0 && n6 < levelMap6.hei) {
-                            if (levelMap6.collisions[n5 + n6 * levelMap6.wid] & 8 != 0) {
-                                if (levelMap6.hasColl(n5, n6 + 1)) {
-                                    var rtIndex = n6 - 1;
-                                    flag14 = n5 >= 0 && n5 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n5 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                        if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                            if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                    var rtIndex = eCenterCy - 1;
+                                    flag14 = eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                 } else {
                                     flag14 = true;
                                 }
@@ -500,13 +500,13 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                     var levelMap7: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var n12: Int;
                     n12 = cast(n2, Int);
-                    var n13: Int;
-                    n13 = n5 + n6 * levelMap7.wid;
-                    if (n13 >= levelMap7.fastSpots.length) {
+                    var cellIdx: Int;
+                    cellIdx = eCx + eCenterCy * levelMap7.wid;
+                    if (cellIdx >= levelMap7.fastSpots.length) {
                         flag8 = false;
                     } else {
                         var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap7.fastSpots[n13];
+                        fastSpot2 = levelMap7.fastSpots[cellIdx];
                         if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag8 = true; } else { flag8 = false; }
                     }
                 } else {
@@ -519,16 +519,16 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             if (flag13) {
                 return false;
             }
-            var n14: Int = n6 - n4;
-            var n15: Int = n5 - n3;
-            var n16: Int = (n14 < 0 ? -n14 : n14);
-            var n17: Int = (n15 < 0 ? -n15 : n15);
-            var flag15: Bool = n16 > n17;
+            var diff: Int = eCenterCy - ownerCenterCy;
+            var diff2: Int = eCx - ownerCx;
+            var absDiff: Int = (diff < 0 ? -diff : diff);
+            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+            var flag15: Bool = absDiff > absDiff2;
             if (flag15) {
-                n7 = n4;
-                n8 = n3;
-                n9 = n6;
-                n = n5;
+                n7 = ownerCenterCy;
+                n8 = ownerCx;
+                n9 = eCenterCy;
+                n = eCx;
             }
             if (n9 < n7) {
                 var n18: Int;
@@ -540,11 +540,11 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 n8 = n;
                 n = n19;
             }
-            var n20: Int = n9 - n7;
-            var n21: Int = n - n8;
-            var n22: Int = (n21 < 0 ? -n21 : n21);
-            var n23: Int = Math.floor(n22);
-            var n24: Int = Math.floor(n20 / 2.0);
+            var diff3: Int = n9 - n7;
+            var diff4: Int = n - n8;
+            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+            var absDiff4: Int = Math.floor(absDiff3);
+            var n24: Int = Math.floor(diff3 / 2.0);
             var n25: Int = n8;
             var n26: Int = (n8 < n ? 1 : -1);
             var result: Bool = true;
@@ -591,14 +591,14 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                         var n29: Int;
                         n29 = cast(n2, Int);
                         var wid4: Int;
-                        var n30: Int;
-                        n30 = n25 + i * levelMap10.wid;
-                        if (n30 >= levelMap10.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = n25 + i * levelMap10.wid;
+                        if (cellIdx >= levelMap10.fastSpots.length) {
                             flag16 = false;
                         } else {
                             var fastSpots2: Array<SpotFlags>;
                             var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap10.fastSpots[n30];
+                            fastSpot3 = levelMap10.fastSpots[cellIdx];
                             if (fastSpot3 != null && (n29 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n29 != 0) { flag16 = true; } else { flag16 = false; }
                         }
                     } else {
@@ -608,12 +608,12 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                         result = false;
                         break;
                     }
-                    var n31: Int;
-                    n31 = n24 - n23;
-                    n24 = n31;
-                    if (n31 < 0) {
+                    var diff: Int;
+                    diff = n24 - absDiff4;
+                    n24 = diff;
+                    if (diff < 0) {
                         n25 += n26;
-                        n24 += n20;
+                        n24 += diff3;
                     }
                 }
             } else {
@@ -659,14 +659,14 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                         var n34: Int;
                         n34 = cast(n2, Int);
                         var wid7: Int;
-                        var n35: Int;
-                        n35 = i2 + n25 * levelMap13.wid;
-                        if (n35 >= levelMap13.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = i2 + n25 * levelMap13.wid;
+                        if (cellIdx >= levelMap13.fastSpots.length) {
                             flag18 = false;
                         } else {
                             var fastSpots3: Array<SpotFlags>;
                             var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap13.fastSpots[n35];
+                            fastSpot4 = levelMap13.fastSpots[cellIdx];
                             if (fastSpot4 != null && (n34 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n34 != 0) { flag18 = true; } else { flag18 = false; }
                         }
                     } else {
@@ -676,38 +676,38 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                         result = false;
                         break;
                     }
-                    var n36: Int;
-                    n36 = n24 - n23;
-                    n24 = n36;
-                    if (n36 < 0) {
+                    var diff: Int;
+                    diff = n24 - absDiff4;
+                    n24 = diff;
+                    if (diff < 0) {
                         n25 += n26;
-                        n24 += n20;
+                        n24 += diff3;
                     }
                 }
             }
             return result;
         }
-        var n37: Int = n3;
-        var n38: Int = n4;
-        var n39: Int = n5;
-        var n40: Int = n6;
+        var n37: Int = ownerCx;
+        var n38: Int = ownerCenterCy;
+        var n39: Int = eCx;
+        var n40: Int = eCenterCy;
         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (flag12 ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
-        var n41: Int;
-        var n42: Int;
-        if (!(isPositionEmptyWithoutOneWay(n3, n4) && isPositionEmptyWithoutOneWay(n5, n6))) {
+        var diff: Int;
+        var absDiff4: Int;
+        if (!(isPositionEmptyWithoutOneWay(ownerCx, ownerCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
             return false;
         } else {
-            var n43: Int = n6 - n4;
-            n41 = n5 - n3;
-            n42 = (n43 < 0 ? -n43 : n43);
+            var diff2: Int = eCenterCy - ownerCenterCy;
+            diff = eCx - ownerCx;
+            absDiff4 = (diff2 < 0 ? -diff2 : diff2);
         }
-        var n44: Int = (n41 < 0 ? -n41 : n41);
-        var flag19: Bool = n42 > n44;
+        var absDiff: Int = (diff < 0 ? -diff : diff);
+        var flag19: Bool = absDiff4 > absDiff;
         if (flag19) {
-            n37 = n4;
-            n38 = n3;
-            n39 = n6;
-            n40 = n5;
+            n37 = ownerCenterCy;
+            n38 = ownerCx;
+            n39 = eCenterCy;
+            n40 = eCx;
         }
         if (n39 < n37) {
             var n45: Int = n37;
@@ -717,44 +717,44 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             n38 = n40;
             n40 = n46;
         }
-        var n47: Int = n39 - n37;
-        var n48: Int = n40 - n38;
-        var n49: Int = (n48 < 0 ? -n48 : n48);
-        var n50: Int = Math.floor(n49);
-        var n51: Int = Math.floor(n47 / 2.0);
+        var diff2: Int = n39 - n37;
+        var diff3: Int = n40 - n38;
+        var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+        var absDiff3: Int = Math.floor(absDiff2);
+        var n51: Int = Math.floor(diff2 / 2.0);
         var n52: Int = n38;
         var n53: Int = (n38 < n40 ? 1 : -1);
         var result2: Bool = true;
         if (flag19) {
             for (i3 in n37...n39 + 1) {
-                var flag20: Bool;
-                flag20 = isPositionEmptyWithoutOneWay(n52, i3);
-                if (!flag20) {
+                var isPositionEmptyWithoutOneWay2: Bool;
+                isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n52, i3);
+                if (!isPositionEmptyWithoutOneWay2) {
                     result2 = false;
                     break;
                 }
-                var n54: Int;
-                n54 = n51 - n50;
-                n51 = n54;
-                if (n54 < 0) {
+                var diff: Int;
+                diff = n51 - absDiff3;
+                n51 = diff;
+                if (diff < 0) {
                     n52 += n53;
-                    n51 += n47;
+                    n51 += diff2;
                 }
             }
         } else {
             for (i4 in n37...n39 + 1) {
-                var flag21: Bool;
-                flag21 = isPositionEmptyWithoutOneWay(i4, n52);
-                if (!flag21) {
+                var isPositionEmptyWithoutOneWay2: Bool;
+                isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n52);
+                if (!isPositionEmptyWithoutOneWay2) {
                     result2 = false;
                     break;
                 }
-                var n55: Int;
-                n55 = n51 - n50;
-                n51 = n55;
-                if (n55 < 0) {
+                var diff: Int;
+                diff = n51 - absDiff3;
+                n51 = diff;
+                if (diff < 0) {
                     n52 += n53;
-                    n51 += n47;
+                    n51 += diff2;
                 }
             }
         }
@@ -774,12 +774,12 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
         if (owner.life > 0 && !owner.destroyed) {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner.dx + owner.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var absDiff: Float;
             if (owner.get_pf() == null) {
-                value3 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value4: Float;
-                value4 = owner.cx + owner.xr;
+                var ownerCellX: Float;
+                ownerCellX = owner.cx + owner.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner.get_pf().left;
@@ -788,11 +788,11 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                     pf = owner.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float;
-                value5 = value4 - left;
-                value3 = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float;
+                diff = ownerCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value2 < value3) {
+            if (value2 < absDiff) {
                 (cast owner : Entity).bump(value, 0.0, true);
             }
         }
@@ -828,36 +828,36 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             }
             var flag2: Bool;
             if (flag) {
-                var value: Float;
+                var dist: Float;
                 if (e2 == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (e2 == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var heiScale: Float = 0.020833333333333332;
-                        var value3: Float;
-                        value3 = (e.cx + e.xr) - (e2.cx + e2.xr);
+                        var dx: Float;
+                        dx = (e.cx + e.xr) - (e2.cx + e2.xr);
                         var dy: Float = ((e.cy + e.yr) - heiScale * e.hei) - ((e2.cy + e2.yr) - heiScale * e2.hei);
-                        value2 = value3 * value3 + dy * dy;
+                        distSq = dx * dx + dy * dy;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
-                flag2 = value <= cast(this.itemInf.props.distance, Float);
+                flag2 = dist <= cast(this.itemInf.props.distance, Float);
             } else {
                 flag2 = false;
             }
-            var flag3: Bool;
+            var inRange: Bool;
             if (flag2) {
-                var value4: Float;
-                value4 = e.cy - e2.cy;
-                flag3 = (value4 < 0.0 ? -value4 : value4) <= 2.0;
+                var dy: Float;
+                dy = e.cy - e2.cy;
+                inRange = (dy < 0.0 ? -dy : dy) <= 2.0;
             } else {
-                flag3 = false;
+                inRange = false;
             }
             var flag4: Bool;
-            if (flag3 && e2.canBeHitBy(this.owner)) {
+            if (inRange && e2.canBeHitBy(this.owner)) {
                 var sightSelf: en.Hero = this.owner;
                 var pickFlag: Bool = false;
                 var pickLimit: Null<Int> = null;
@@ -882,34 +882,34 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                 if (flag5) {
                     flag4 = owner7.sightCheckCase((e2.cx - 1), e2.cy, (null : Null<Int>)) || owner7.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                 } else {
-                    var n: Int;
-                    n = Std.int((owner7.cx + owner7.xr) * 24.0 / 24.0);
-                    var n2: Int;
-                    n2 = Std.int((((owner7.cy + owner7.yr) * 24.0) - owner7.hei * 0.5) / 24.0);
-                    var n3: Int;
-                    n3 = Std.int((e2.cx + e2.xr) * 24.0 / 24.0);
-                    var n4: Int;
-                    n4 = Std.int((((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5) / 24.0);
+                    var ownerCx: Int;
+                    ownerCx = Std.int((owner7.cx + owner7.xr) * 24.0 / 24.0);
+                    var ownerCenterCy: Int;
+                    ownerCenterCy = Std.int((((owner7.cy + owner7.yr) * 24.0) - owner7.hei * 0.5) / 24.0);
+                    var eCx: Int;
+                    eCx = Std.int((e2.cx + e2.xr) * 24.0 / 24.0);
+                    var eCenterCy: Int;
+                    eCenterCy = Std.int((((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n5: Int;
-                        n5 = n;
+                        n5 = ownerCx;
                         var n6: Int;
-                        n6 = n2;
+                        n6 = ownerCenterCy;
                         var n7: Int;
-                        n7 = n3;
+                        n7 = eCx;
                         var n8: Int;
-                        n8 = n4;
+                        n8 = eCenterCy;
                         var levelMap2: LevelMap = (owner7._level == null ? null : owner7._level.map);
                         var levelMap3: LevelMap;
                         var flag6: Bool;
-                        if (!(n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei) || (n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei ? levelMap2.collisions[n + n2 * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[n + n2 * levelMap2.wid] & 4 == 0) {
+                        if (!(ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) || (ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei ? levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0) {
                             if (pickFlag) {
                                 levelMap3 = (owner7._level == null ? null : owner7._level.map);
-                                if (n >= 0 && n < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
-                                    if (levelMap3.collisions[n + n2 * levelMap3.wid] & 8 != 0) {
-                                        if (levelMap3.hasColl(n, n2 + 1)) {
-                                            var rtIndex = n2 - 1;
-                                            flag6 = n >= 0 && n < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n + (rtIndex) * levelMap3.wid] & 512 != 0;
+                                if (ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) {
+                                    if (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0) {
+                                        if (levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) {
+                                            var rtIndex = ownerCenterCy - 1;
+                                            flag6 = ownerCx >= 0 && ownerCx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[ownerCx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                         } else {
                                             flag6 = true;
                                         }
@@ -931,14 +931,14 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                             var pickLimit2: Int;
                             pickLimit2 = cast(pickLimit, Int);
                             var wid6: Int;
-                            var n9: Int;
-                            n9 = n + n2 * levelMap4.wid;
-                            if (n9 >= levelMap4.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = ownerCx + ownerCenterCy * levelMap4.wid;
+                            if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag7 = false;
                             } else {
                                 var fastSpots2: Array<SpotFlags>;
                                 var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[n9];
+                                fastSpot = levelMap4.fastSpots[cellIdx];
                                 if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag7 = true; } else { flag7 = false; }
                             }
                         } else {
@@ -949,14 +949,14 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                             var levelMap5: LevelMap = (owner7._level == null ? null : owner7._level.map);
                             var levelMap6: LevelMap;
                             var flag9: Bool;
-                            if (!(n3 >= 0 && n3 < levelMap5.wid && n4 >= 0 && n4 < levelMap5.hei) || (n3 >= 0 && n3 < levelMap5.wid && n4 >= 0 && n4 < levelMap5.hei ? levelMap5.collisions[n3 + n4 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[n3 + n4 * levelMap5.wid] & 4 == 0) {
+                            if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || (eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei ? levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (pickFlag) {
                                     levelMap6 = (owner7._level == null ? null : owner7._level.map);
-                                    if (n3 >= 0 && n3 < levelMap6.wid && n4 >= 0 && n4 < levelMap6.hei) {
-                                        if (levelMap6.collisions[n3 + n4 * levelMap6.wid] & 8 != 0) {
-                                            if (levelMap6.hasColl(n3, n4 + 1)) {
-                                                var rtIndex = n4 - 1;
-                                                flag9 = n3 >= 0 && n3 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n3 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                                    if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                                        if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                            if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                                var rtIndex = eCenterCy - 1;
+                                                flag9 = eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                             } else {
                                                 flag9 = true;
                                             }
@@ -978,14 +978,14 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 var pickLimit3: Int;
                                 pickLimit3 = cast(pickLimit, Int);
                                 var wid9: Int;
-                                var n10: Int;
-                                n10 = n3 + n4 * levelMap7.wid;
-                                if (n10 >= levelMap7.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = eCx + eCenterCy * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag10 = false;
                                 } else {
                                     var fastSpots3: Array<SpotFlags>;
                                     var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[n10];
+                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
                                     if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag10 = true; } else { flag10 = false; }
                                 }
                             } else {
@@ -998,17 +998,17 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                         if (flag8) {
                             flag4 = false;
                         } else {
-                            var n11: Int;
-                            n11 = n4 - n2;
-                            var n12: Int;
-                            n12 = n3 - n;
+                            var diff: Int;
+                            diff = eCenterCy - ownerCenterCy;
+                            var diff2: Int;
+                            diff2 = eCx - ownerCx;
                             var flag11: Bool;
-                            flag11 = ((n11 < 0 ? -n11 : n11)) > ((n12 < 0 ? -n12 : n12));
+                            flag11 = ((diff < 0 ? -diff : diff)) > ((diff2 < 0 ? -diff2 : diff2));
                             if (flag11) {
-                                n5 = n2;
-                                n6 = n;
-                                n7 = n4;
-                                n8 = n3;
+                                n5 = ownerCenterCy;
+                                n6 = ownerCx;
+                                n7 = eCenterCy;
+                                n8 = eCx;
                             }
                             if (n7 < n5) {
                                 var tmpSwap: Int = n5;
@@ -1018,15 +1018,15 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 n6 = n8;
                                 n8 = tmpSwap;
                             }
-                            var n13: Int;
-                            n13 = n7 - n5;
-                            var n14: Int;
-                            n14 = n8 - n6;
+                            var diff3: Int;
+                            diff3 = n7 - n5;
+                            var diff4: Int;
+                            diff4 = n8 - n6;
                             var absTmp2: Int;
-                            var absTmp: Int = (n14 < 0 ? -n14 : n14);
+                            var absTmp: Int = (diff4 < 0 ? -diff4 : diff4);
                             absTmp2 = Math.floor(absTmp);
                             var n15: Int;
-                            n15 = Math.floor(n13 / 2.0);
+                            n15 = Math.floor(diff3 / 2.0);
                             var n16: Int;
                             n16 = n6;
                             var n17: Int;
@@ -1067,14 +1067,14 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                         var pickLimit4: Int;
                                         pickLimit4 = cast(pickLimit, Int);
                                         var wid11: Int;
-                                        var n18: Int;
-                                        n18 = n16 + i * levelMap10.wid;
-                                        if (n18 >= levelMap10.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = n16 + i * levelMap10.wid;
+                                        if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag14 = false;
                                         } else {
                                             var fastSpots4: Array<SpotFlags>;
                                             var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[n18];
+                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
                                             if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag14 = true; } else { flag14 = false; }
                                         }
                                     } else {
@@ -1084,12 +1084,12 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                         flag12 = false;
                                         break;
                                     }
-                                    var n19: Int;
-                                    n19 = n15 - absTmp2;
-                                    n15 = n19;
-                                    if (n19 < 0) {
+                                    var diff: Int;
+                                    diff = n15 - absTmp2;
+                                    n15 = diff;
+                                    if (diff < 0) {
                                         n16 += n17;
-                                        n15 += n13;
+                                        n15 += diff3;
                                     }
                                 }
                             } else {
@@ -1126,14 +1126,14 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                         var pickLimit5: Int;
                                         pickLimit5 = cast(pickLimit, Int);
                                         var wid14: Int;
-                                        var n20: Int;
-                                        n20 = i2 + n16 * levelMap13.wid;
-                                        if (n20 >= levelMap13.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = i2 + n16 * levelMap13.wid;
+                                        if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag16 = false;
                                         } else {
                                             var fastSpots5: Array<SpotFlags>;
                                             var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[n20];
+                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
                                             if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag16 = true; } else { flag16 = false; }
                                         }
                                     } else {
@@ -1143,12 +1143,12 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                         flag12 = false;
                                         break;
                                     }
-                                    var n21: Int;
-                                    n21 = n15 - absTmp2;
-                                    n15 = n21;
-                                    if (n21 < 0) {
+                                    var diff: Int;
+                                    diff = n15 - absTmp2;
+                                    n15 = diff;
+                                    if (diff < 0) {
                                         n16 += n17;
-                                        n15 += n13;
+                                        n15 += diff3;
                                     }
                                 }
                             }
@@ -1156,28 +1156,28 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                         }
                     } else {
                         var n22: Int;
-                        n22 = n;
+                        n22 = ownerCx;
                         var n23: Int;
-                        n23 = n2;
+                        n23 = ownerCenterCy;
                         var n24: Int;
-                        n24 = n3;
+                        n24 = eCx;
                         var n25: Int;
-                        n25 = n4;
+                        n25 = eCenterCy;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner7.isPositionEmptyWithoutOneWay : owner7.isPositionEmpty);
-                        if (!(isPositionEmptyWithoutOneWay(n, n2) && isPositionEmptyWithoutOneWay(n3, n4))) {
+                        if (!(isPositionEmptyWithoutOneWay(ownerCx, ownerCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                             flag4 = false;
                         } else {
-                            var n26: Int;
-                            n26 = n4 - n2;
-                            var n27: Int;
-                            n27 = n3 - n;
+                            var diff: Int;
+                            diff = eCenterCy - ownerCenterCy;
+                            var diff2: Int;
+                            diff2 = eCx - ownerCx;
                             var flag17: Bool;
-                            flag17 = ((n26 < 0 ? -n26 : n26)) > ((n27 < 0 ? -n27 : n27));
+                            flag17 = ((diff < 0 ? -diff : diff)) > ((diff2 < 0 ? -diff2 : diff2));
                             if (flag17) {
-                                n22 = n2;
-                                n23 = n;
-                                n24 = n4;
-                                n25 = n3;
+                                n22 = ownerCenterCy;
+                                n23 = ownerCx;
+                                n24 = eCenterCy;
+                                n25 = eCx;
                             }
                             if (n24 < n22) {
                                 var tmpSwap: Int = n22;
@@ -1187,15 +1187,15 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                 n23 = n25;
                                 n25 = tmpSwap;
                             }
-                            var n28: Int;
-                            n28 = n24 - n22;
-                            var n29: Int;
-                            n29 = n25 - n23;
+                            var diff3: Int;
+                            diff3 = n24 - n22;
+                            var diff4: Int;
+                            diff4 = n25 - n23;
                             var absTmp3: Int;
-                            var absTmp: Int = (n29 < 0 ? -n29 : n29);
+                            var absTmp: Int = (diff4 < 0 ? -diff4 : diff4);
                             absTmp3 = Math.floor(absTmp);
                             var n30: Int;
-                            n30 = Math.floor(n28 / 2.0);
+                            n30 = Math.floor(diff3 / 2.0);
                             var n31: Int;
                             n31 = n23;
                             var n32: Int;
@@ -1208,12 +1208,12 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                         flag18 = false;
                                         break;
                                     }
-                                    var n33: Int;
-                                    n33 = n30 - absTmp3;
-                                    n30 = n33;
-                                    if (n33 < 0) {
+                                    var diff: Int;
+                                    diff = n30 - absTmp3;
+                                    n30 = diff;
+                                    if (diff < 0) {
                                         n31 += n32;
-                                        n30 += n28;
+                                        n30 += diff3;
                                     }
                                 }
                             } else {
@@ -1222,12 +1222,12 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
                                         flag18 = false;
                                         break;
                                     }
-                                    var n34: Int;
-                                    n34 = n30 - absTmp3;
-                                    n30 = n34;
-                                    if (n34 < 0) {
+                                    var diff: Int;
+                                    diff = n30 - absTmp3;
+                                    n30 = diff;
+                                    if (diff < 0) {
                                         n31 += n32;
-                                        n30 += n28;
+                                        n30 += diff3;
                                     }
                                 }
                             }

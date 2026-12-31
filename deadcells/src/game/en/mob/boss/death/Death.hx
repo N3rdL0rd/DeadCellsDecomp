@@ -160,8 +160,8 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get3: SpriteLib = Assets.lib.get("atlas/Adele.atlas");
-        super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Adele0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/Adele.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Adele0_n));
         super.setColorMap("Adele", "default", null);
         super.set_easeSpritePos(true);
         this.spr.get_anim().registerStateAnim("idle", 0, null, () -> true);
@@ -171,12 +171,12 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var sprLib: SpriteLib;
         var frames: Float;
         if (this.cd.has("goToScythe")) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("goToScythe"));
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("goToScythe"));
             sprLib = this.spr.lib;
-            if (get2 == null) {
+            if (toolCdInst == null) {
                 frames = 0.0;
             } else {
-                frames = get2.frames;
+                frames = toolCdInst.frames;
             }
         } else {
             return false;
@@ -283,17 +283,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             var cd2: tool.Cooldown = this.cd;
             var frames: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("scytheCombo"));
-            if (get2 != null && frames < get2.frames && false) {} else {
-                if (frames <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("scytheCombo"));
+            if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
+                if (frames <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd2.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd2.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(752877568, frames);
                         cd2.fastCheck.set(cd2.key("scytheCombo"), cdInst);
@@ -316,17 +316,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd2: tool.Cooldown = this.cd;
             var dir3: Int = 754974720 | (p.__uid & 2097151);
             var frames2: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(dir3);
-            if (get2 != null && frames2 < get2.frames && false) {} else {
-                if (frames2 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(dir3);
+            if (toolCdInst != null && frames2 < toolCdInst.frames && false) {} else {
+                if (frames2 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd2.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd2.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames2;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames2;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(dir3, frames2);
                         cd2.fastCheck.set(dir3, cdInst);
@@ -347,17 +347,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lockAiAdaptedS(0.5);
             var arg0Cd: tool.Cooldown = this.cd;
             var frames3: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("waitMove"));
-            if (get2 != null && frames3 < get2.frames && false) {} else {
-                if (frames3 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("waitMove"));
+            if (toolCdInst != null && frames3 < toolCdInst.frames && false) {} else {
+                if (frames3 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        arg0Cd.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        arg0Cd.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames3;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames3;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(748683264, frames3);
                         arg0Cd.fastCheck.set(arg0Cd.key("waitMove"), cdInst);
@@ -376,11 +376,11 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.resetMove();
             var arg0Cd2: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.ToolCdInst = arg0Cd2.fastCheck.get(arg0Cd2.key("scytheCombo"));
-            if (get3 != null) {
-                arg0Cd2.cdList.remove(get3);
-                get3.frames = 0.0;
-                arg0Cd2.fastCheck.remove(get3.k);
+            var toolCdInst2: tool.Cooldown.ToolCdInst = arg0Cd2.fastCheck.get(arg0Cd2.key("scytheCombo"));
+            if (toolCdInst2 != null) {
+                arg0Cd2.cdList.remove(toolCdInst2);
+                toolCdInst2.frames = 0.0;
+                arg0Cd2.fastCheck.remove(toolCdInst2.k);
             }
             this.resetAffectResist();
         };
@@ -394,8 +394,8 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.bigScytheAtkDown.playChargeSfx(null, null);
             var invocationAnim: AnimManager = this.spr.get_anim().play("invocation_start", null, null);
             invocationAnim.onEnd(function() {
-                var value2: Float = inf1.charge - this.spr.get_anim().getDurationS(60.0);
-                this.scythePreshotFx_loop(value2, preshotFxOffsetX, preshotFxOffsetY, this.bigScytheAtkDown);
+                var duration: Float = inf1.charge - this.spr.get_anim().getDurationS(60.0);
+                this.scythePreshotFx_loop(duration, preshotFxOffsetX, preshotFxOffsetY, this.bigScytheAtkDown);
             });
             var atkFx: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "fxSytheSummoning", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, this.bigScytheAtkDown.getCastSpeed());
             invocationAnim.play(inf1.chargeAnim, 1, true);
@@ -460,8 +460,8 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.lockAiS(0.3);
             } else {
                 this.currentAction = en.mob.boss.death.DeathAction.None;
-                var value3: Float = 1.2 + Math.random() * 1.3;
-                this.lockAiAdaptedS(value3);
+                var rand: Float = 1.2 + Math.random() * 1.3;
+                this.lockAiAdaptedS(rand);
                 var cd2: tool.Cooldown = this.cd;
                 cd2.setF("waitMove", this.cd.baseFps, false);
             }
@@ -486,17 +486,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lockAiAdaptedS(0.5 + Math.random() * 0.5);
             var arg0Cd: tool.Cooldown = this.cd;
             var frames4: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("waitMove"));
-            if (get2 != null && frames4 < get2.frames && false) {} else {
-                if (frames4 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("waitMove"));
+            if (toolCdInst != null && frames4 < toolCdInst.frames && false) {} else {
+                if (frames4 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        arg0Cd.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        arg0Cd.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames4;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames4;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(748683264, frames4);
                         arg0Cd.fastCheck.set(arg0Cd.key("waitMove"), cdInst);
@@ -531,17 +531,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             var cd2: tool.Cooldown = this.cd;
             var frames5: Float = Math.ffloor((this.spr.get_anim().getDurationF() - 1.0) * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("bsauDeleteScytheFx"));
-            if (get2 != null && frames5 < get2.frames && false) {} else {
-                if (frames5 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("bsauDeleteScytheFx"));
+            if (toolCdInst != null && frames5 < toolCdInst.frames && false) {} else {
+                if (frames5 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd2.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd2.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames5;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames5;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(761266176, frames5);
                         cd2.fastCheck.set(cd2.key("bsauDeleteScytheFx"), cdInst);
@@ -555,17 +555,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd4: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
             var frames6: Float = Math.ffloor((this.spr.get_anim().getDurationS(60.0) + 0.15) * cd3.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.ToolCdInst = cd4.fastCheck.get(cd4.key("waitMove"));
-            if (get3 != null && frames6 < get3.frames && false) {} else {
-                if (frames6 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd4.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd4.fastCheck.remove(get3.k);
+            var toolCdInst2: tool.Cooldown.ToolCdInst = cd4.fastCheck.get(cd4.key("waitMove"));
+            if (toolCdInst2 != null && frames6 < toolCdInst2.frames && false) {} else {
+                if (frames6 <= 0.0 && toolCdInst2 != null) {
+                    if (toolCdInst2 != null) {
+                        cd4.cdList.remove(toolCdInst2);
+                        toolCdInst2.frames = 0.0;
+                        cd4.fastCheck.remove(toolCdInst2.k);
                     }
                 } else {
-                    if (get3 != null) {
-                        get3.frames = frames6;
+                    if (toolCdInst2 != null) {
+                        toolCdInst2.frames = frames6;
                     } else {
                         cdInst2 = new tool.Cooldown.ToolCdInst(748683264, frames6);
                         cd4.fastCheck.set(cd4.key("waitMove"), cdInst2);
@@ -579,8 +579,8 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.bigScytheAtkUp.playReleaseSfx(null, null);
             this.scythePreshotFx_exec(preshotFxOffsetX, preshotFxOffsetY, inf2);
             this.currentAction = en.mob.boss.death.DeathAction.None;
-            var value4: Float = 1.2 + Math.random() * 1.3;
-            this.lockAiAdaptedS(value4);
+            var rand: Float = 1.2 + Math.random() * 1.3;
+            this.lockAiAdaptedS(rand);
             var cd2: tool.Cooldown = this.cd;
             cd2.setF("waitMove", this.cd.baseFps, false);
             var w: Float = inf2.radius * 24.0;
@@ -604,17 +604,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lockAiAdaptedS(0.5 + Math.random() * 0.5);
             var arg0Cd: tool.Cooldown = this.cd;
             var frames4: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("waitMove"));
-            if (get2 != null && frames4 < get2.frames && false) {} else {
-                if (frames4 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("waitMove"));
+            if (toolCdInst != null && frames4 < toolCdInst.frames && false) {} else {
+                if (frames4 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        arg0Cd.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        arg0Cd.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames4;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames4;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(748683264, frames4);
                         arg0Cd.fastCheck.set(arg0Cd.key("waitMove"), cdInst);
@@ -700,17 +700,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lockAiAdaptedS(0.5);
             var arg0Cd: tool.Cooldown = this.cd;
             var frames7: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("waitMove"));
-            if (get2 != null && frames7 < get2.frames && false) {} else {
-                if (frames7 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("waitMove"));
+            if (toolCdInst != null && frames7 < toolCdInst.frames && false) {} else {
+                if (frames7 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        arg0Cd.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        arg0Cd.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames7;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames7;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(748683264, frames7);
                         arg0Cd.fastCheck.set(arg0Cd.key("waitMove"), cdInst);
@@ -746,17 +746,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.soulShot.playReleaseSfx(null, null);
             var arg0Cd: tool.Cooldown = this.cd;
             var frames4: Float = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("shootingSouls"));
-            if (get2 != null && frames4 < get2.frames && false) {} else {
-                if (frames4 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("shootingSouls"));
+            if (toolCdInst != null && frames4 < toolCdInst.frames && false) {} else {
+                if (frames4 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        arg0Cd.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        arg0Cd.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames4;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames4;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(763363328, frames4);
                         arg0Cd.fastCheck.set(arg0Cd.key("shootingSouls"), cdInst);
@@ -772,17 +772,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.currentAction == en.mob.boss.death.DeathAction.ScytheThrow) {
                 var arg0Cd: tool.Cooldown = this.cd;
                 var frames7: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("goToScythe"));
-                if (get2 != null && frames7 < get2.frames && false) {} else {
-                    if (frames7 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            arg0Cd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            arg0Cd.fastCheck.remove(get2.k);
+                var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("goToScythe"));
+                if (toolCdInst != null && frames7 < toolCdInst.frames && false) {} else {
+                    if (frames7 <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            arg0Cd.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            arg0Cd.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get2 != null) {
-                            get2.frames = frames7;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames7;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(184549376, frames7);
                             arg0Cd.fastCheck.set(arg0Cd.key("goToScythe"), cdInst);
@@ -798,17 +798,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.resetAffectResist();
             var arg0Cd2: tool.Cooldown = this.cd;
             var frames8: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.ToolCdInst = arg0Cd2.fastCheck.get(arg0Cd2.key("waitMove"));
-            if (get3 != null && frames8 < get3.frames && false) {} else {
-                if (frames8 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        arg0Cd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        arg0Cd2.fastCheck.remove(get3.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd2.fastCheck.get(arg0Cd2.key("waitMove"));
+            if (toolCdInst != null && frames8 < toolCdInst.frames && false) {} else {
+                if (frames8 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        arg0Cd2.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        arg0Cd2.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get3 != null) {
-                        get3.frames = frames8;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames8;
                     } else {
                         cdInst2 = new tool.Cooldown.ToolCdInst(748683264, frames8);
                         arg0Cd2.fastCheck.set(arg0Cd2.key("waitMove"), cdInst2);
@@ -855,17 +855,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (currentAction == en.mob.boss.death.DeathAction.ScytheThrow) {
                 var cd2: tool.Cooldown = this.cd;
                 var frames9: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("goToScythe"));
-                if (get2 != null && frames9 < get2.frames && false) {} else {
-                    if (frames9 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
+                var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("goToScythe"));
+                if (toolCdInst != null && frames9 < toolCdInst.frames && false) {} else {
+                    if (frames9 <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            cd2.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            cd2.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get2 != null) {
-                            get2.frames = frames9;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames9;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(184549376, frames9);
                             cd2.fastCheck.set(cd2.key("goToScythe"), cdInst);
@@ -875,24 +875,24 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 this.lockAiS(0.6);
             } else {
-                var value5: Float = 0.75 + Math.random() * 0.75;
-                this.lockAiAdaptedS(value5);
+                var rand: Float = 0.75 + Math.random() * 0.75;
+                this.lockAiAdaptedS(rand);
             }
             this.currentAction = en.mob.boss.death.DeathAction.None;
             {
                 var cd2: tool.Cooldown = this.cd;
                 var frames: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("waitMove"));
-                if (get2 != null && frames < get2.frames && false) {} else {
-                    if (frames <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
+                var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("waitMove"));
+                if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
+                    if (frames <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            cd2.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            cd2.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get2 != null) {
-                            get2.frames = frames;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(748683264, frames);
                             cd2.fastCheck.set(cd2.key("waitMove"), cdInst);
@@ -903,19 +903,19 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7625956, inf5.radius * 24.0 * 1.3, 2.5, 1.5, null);
             var fx2: Fx = this._level.fx;
-            var value6: Float = (this.cx+this.xr)*24.0;
-            var value7: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var value9: Float = inf5.radius * 24.0;
+            var xPx: Float = (this.cx+this.xr)*24.0;
+            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var radiusPx: Float = inf5.radius * 24.0;
             if (this._infos == null) {
-                var get4: Rows.MobRow = Data.mob.byId.get(this.type);
-                this._infos = get4;
+                var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                this._infos = mobData;
             }
             var glowInnerColor: Null<Int> = this._infos.glowInnerColor;
             if (this._infos == null) {
-                var get5: Rows.MobRow = Data.mob.byId.get(this.type);
-                this._infos = get5;
+                var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+                this._infos = mobData;
             }
-            fx2.deflagration(value6, value7, value9, cast(glowInnerColor, Int), cast(this._infos.glowOuterColor, Int));
+            fx2.deflagration(xPx, centerY, radiusPx, cast(glowInnerColor, Int), cast(this._infos.glowOuterColor, Int));
             this._level.fx.deathSoulsScatter(this.sbFxBack, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, inf5.radius * 24.0);
             this._level.viewport.shakeS(0.5, 0.5, 1.0);
             return;
@@ -932,17 +932,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.currentAction == en.mob.boss.death.DeathAction.ScytheThrow) {
                 var arg0Cd: tool.Cooldown = this.cd;
                 var frames7: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("goToScythe"));
-                if (get2 != null && frames7 < get2.frames && false) {} else {
-                    if (frames7 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            arg0Cd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            arg0Cd.fastCheck.remove(get2.k);
+                var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("goToScythe"));
+                if (toolCdInst != null && frames7 < toolCdInst.frames && false) {} else {
+                    if (frames7 <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            arg0Cd.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            arg0Cd.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get2 != null) {
-                            get2.frames = frames7;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames7;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(184549376, frames7);
                             arg0Cd.fastCheck.set(arg0Cd.key("goToScythe"), cdInst);
@@ -957,17 +957,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.currentAction = en.mob.boss.death.DeathAction.None;
             var arg0Cd2: tool.Cooldown = this.cd;
             var frames8: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.ToolCdInst = arg0Cd2.fastCheck.get(arg0Cd2.key("waitMove"));
-            if (get3 != null && frames8 < get3.frames && false) {} else {
-                if (frames8 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        arg0Cd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        arg0Cd2.fastCheck.remove(get3.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd2.fastCheck.get(arg0Cd2.key("waitMove"));
+            if (toolCdInst != null && frames8 < toolCdInst.frames && false) {} else {
+                if (frames8 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        arg0Cd2.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        arg0Cd2.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get3 != null) {
-                        get3.frames = frames8;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames8;
                     } else {
                         cdInst2 = new tool.Cooldown.ToolCdInst(748683264, frames8);
                         arg0Cd2.fastCheck.set(arg0Cd2.key("waitMove"), cdInst2);
@@ -999,8 +999,8 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (gameHero == null) {
                 dir5 = this.dir;
             } else {
-                var value10 = (this.cx+this.xr)*24.0;
-                dir5 = ((gameHero.cx + gameHero.xr) * 24.0 < value10 ? -1 : 1);
+                var xPx = (this.cx+this.xr)*24.0;
+                dir5 = ((gameHero.cx + gameHero.xr) * 24.0 < xPx ? -1 : 1);
             }
             dir5 = (dir5 >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != dir5) {
@@ -1051,17 +1051,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             {
                 var cd2: tool.Cooldown = this.cd;
                 var frames: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("waitMove"));
-                if (get2 != null && frames < get2.frames && false) {} else {
-                    if (frames <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
+                var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("waitMove"));
+                if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
+                    if (frames <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            cd2.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            cd2.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get2 != null) {
-                            get2.frames = frames;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(748683264, frames);
                             cd2.fastCheck.set(cd2.key("waitMove"), cdInst);
@@ -1080,12 +1080,12 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.ultiDarkness = null;
             this._level.lDisp.tgSmoke.alpha = 1.0;
             var level2: pr.Level = this._level;
-            var value11: Float = (this.cx+this.xr)*24.0;
-            var value12: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx: Float = (this.cx+this.xr)*24.0;
+            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            FlashLight.create(level2, value11, value12, cast(this._infos.glowOuterColor, Int), 240.0, 5.0, 0.5, null);
+            FlashLight.create(level2, xPx, centerY, cast(this._infos.glowOuterColor, Int), 240.0, 5.0, 0.5, null);
             this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0, 1.0, 0.5);
             this._level.fx.customMask(16711680, 0.5, 0.0, 0.1, 0.15, null);
             this._level.viewport.shakeS(2.0, 2.0, 0.3);
@@ -1115,17 +1115,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             {
                 var cd2: tool.Cooldown = this._level.game.hero.cd;
                 var frames: Float = Math.ffloor(0.5 * this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("suddenDeath"));
-                if (get2 != null && frames < get2.frames && false) {} else {
-                    if (frames <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
+                var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("suddenDeath"));
+                if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
+                    if (frames <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            cd2.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            cd2.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get2 != null) {
-                            get2.frames = frames;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(765460480, frames);
                             cd2.fastCheck.set(cd2.key("suddenDeath"), cdInst);
@@ -1167,17 +1167,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function lockAiS(sec: Float): Void {
         var cd2: tool.Cooldown = this.cd;
         var frames: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ai"));
-        if (get2 == null || !(frames < get2.frames)) {
-            if (frames <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ai"));
+        if (toolCdInst == null || !(frames < toolCdInst.frames)) {
+            if (frames <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    cd2.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    cd2.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(54525952, frames);
@@ -1191,17 +1191,17 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function lockAiAdaptedS(sec: Float): Void {
         var cd2: tool.Cooldown = this.cd;
         var frames: Float = Math.ffloor(this.adaptLockDuration(sec) * cd2.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ai"));
-        if (get2 == null || !(frames < get2.frames)) {
-            if (frames <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ai"));
+        if (toolCdInst == null || !(frames < toolCdInst.frames)) {
+            if (frames <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    cd2.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    cd2.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(54525952, frames);
@@ -1363,13 +1363,13 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.sicklesEnabled) {
             var cd3: tool.Cooldown = this.cd;
             var cd2: tool.Cooldown = this.cd;
-            var value: Float = (this.phases[this.bossLevel] == 0 ? 5.0 + Math.random() * 3.0 : 10.0 + Math.random() * 4.0);
-            var value2: Float = value * cd2.baseFps;
+            var rand: Float = (this.phases[this.bossLevel] == 0 ? 5.0 + Math.random() * 3.0 : 10.0 + Math.random() * 4.0);
+            var frames: Float = rand * cd2.baseFps;
             var flag2: Bool;
             if (cd3.has("sicklesWait")) {
                 flag2 = true;
             } else {
-                cd3.setF("sicklesWait", value2, false);
+                cd3.setF("sicklesWait", frames, false);
                 flag2 = false;
             }
             flag = !flag2;
@@ -1914,16 +1914,16 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function getRandomDest(distMin: Float): tool.CPoint {
         var ar: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         for (c in this.availableDests) {
-            var value: Float;
-            value = this.cx + this.xr;
-            var value2: Float;
-            value2 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+            var cellX: Float;
+            cellX = this.cx + this.xr;
+            var centerY: Float;
+            centerY = this.cy + this.yr - 0.020833333333333332 * this.hei;
             var value3: Float;
             value3 = c.cx + 0.5;
             var value4: Float;
             value4 = c.cy + 0.5;
             var dist: Float;
-            dist = Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4));
+            dist = Math.sqrt((cellX - value3) * (cellX - value3) + (centerY - value4) * (centerY - value4));
             if (dist >= distMin) {
                 ar.push(c);
             }
@@ -1944,15 +1944,15 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var cPoints: Array<tool.CPoint>;
                 cPoints = ([] : Array<tool.CPoint>);
                 for (availableDest in this.availableDests) {
-                    var value: Float;
-                    value = this.cx + this.xr;
-                    var value2: Float;
-                    value2 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                    var cellX: Float;
+                    cellX = this.cx + this.xr;
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei;
                     var value3: Float;
                     value3 = availableDest.cx + 0.5;
                     var value4: Float;
                     value4 = availableDest.cy + 0.5;
-                    if (Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4)) >= 5.0) {
+                    if (Math.sqrt((cellX - value3) * (cellX - value3) + (centerY - value4) * (centerY - value4)) >= 5.0) {
                         cPoints.push(availableDest);
                     }
                 }
@@ -1961,15 +1961,15 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var cPoints2: Array<tool.CPoint>;
                     cPoints2 = ([] : Array<tool.CPoint>);
                     for (availableDest2 in this.availableDests) {
-                        var value5: Float;
-                        value5 = this.cx + this.xr;
-                        var value6: Float;
-                        value6 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                        var cellX: Float;
+                        cellX = this.cx + this.xr;
+                        var centerY: Float;
+                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei;
                         var value7: Float;
                         value7 = availableDest2.cx + 0.5;
                         var value8: Float;
                         value8 = availableDest2.cy + 0.5;
-                        if (Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8)) >= 2.5) {
+                        if (Math.sqrt((cellX - value7) * (cellX - value7) + (centerY - value8) * (centerY - value8)) >= 2.5) {
                             cPoints2.push(availableDest2);
                         }
                     }
@@ -1988,11 +1988,11 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 tx2 = super.get_mvFly().tx;
                 var ty2: Float;
                 ty2 = super.get_mvFly().ty;
-                var value9: Float;
-                value9 = (this.cx + this.xr) * 24.0;
-                var value10: Float;
-                value10 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                distToDest = Math.sqrt((value9 - tx2) * (value9 - tx2) + (value10 - ty2) * (value10 - ty2));
+                var xPx: Float;
+                xPx = (this.cx + this.xr) * 24.0;
+                var centerY: Float;
+                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                distToDest = Math.sqrt((xPx - tx2) * (xPx - tx2) + (centerY - ty2) * (centerY - ty2));
                 var maxDist: Int;
                 maxDist = 240;
                 var distToDest2: Float = (maxDist > distToDest ? distToDest : maxDist);
@@ -2018,11 +2018,11 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     moveDestX = this.moveDest.x;
                     var moveDestY: Float;
                     moveDestY = this.moveDest.y;
-                    var value11: Float;
-                    value11 = (this.cx + this.xr) * 24.0;
-                    var value12: Float;
-                    value12 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    distToDest = Math.sqrt((value11 - moveDestX) * (value11 - moveDestX) + (value12 - moveDestY) * (value12 - moveDestY));
+                    var xPx: Float;
+                    xPx = (this.cx + this.xr) * 24.0;
+                    var centerY: Float;
+                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    distToDest = Math.sqrt((xPx - moveDestX) * (xPx - moveDestX) + (centerY - moveDestY) * (centerY - moveDestY));
                     this.move.speed = Math.max(distToDest * 0.041666666666666664 * this.moveSpeed * this.speedMul, 1.0);
                 }
             }
@@ -2174,21 +2174,21 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this.moveDest == null) {
                     var gameHero6: en.Hero;
                     gameHero6 = this._level.game.hero;
-                    var value: Float;
+                    var dist: Float;
                     if (gameHero6 == null) {
-                        value = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value2: Float;
-                        value2 = (this.cx + this.xr) * 24.0;
-                        var value3: Float;
-                        value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                        var value4: Float;
-                        value4 = (gameHero6.cx + gameHero6.xr) * 24.0;
-                        var value5: Float;
-                        value5 = (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5;
-                        value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
+                        var xPx: Float;
+                        xPx = (this.cx + this.xr) * 24.0;
+                        var centerY: Float;
+                        centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                        var gameHeroX: Float;
+                        gameHeroX = (gameHero6.cx + gameHero6.xr) * 24.0;
+                        var gameHeroCenterY: Float;
+                        gameHeroCenterY = (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5;
+                        dist = Math.sqrt((xPx - gameHeroX) * (xPx - gameHeroX) + (centerY - gameHeroCenterY) * (centerY - gameHeroCenterY));
                     }
-                    if (value < 144.0) {
+                    if (dist < 144.0) {
                         this.soulBlast.prepareOnOwnerTarget(true, null);
                     } else {
                         this.soulShot.prepareOnOwnerTarget(true, null);
@@ -2241,21 +2241,21 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.soulShot.isReady()) {
                 var gameHero: en.Hero;
                 gameHero = this._level.game.hero;
-                var value: Float;
+                var dist: Float;
                 if (gameHero == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
-                    value2 = (this.cx + this.xr) * 24.0;
-                    var value3: Float;
-                    value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var value4: Float;
-                    value4 = (gameHero.cx + gameHero.xr) * 24.0;
-                    var value5: Float;
-                    value5 = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
-                    value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
+                    var xPx: Float;
+                    xPx = (this.cx + this.xr) * 24.0;
+                    var centerY: Float;
+                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var gameHeroX: Float;
+                    gameHeroX = (gameHero.cx + gameHero.xr) * 24.0;
+                    var gameHeroCenterY: Float;
+                    gameHeroCenterY = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
+                    dist = Math.sqrt((xPx - gameHeroX) * (xPx - gameHeroX) + (centerY - gameHeroCenterY) * (centerY - gameHeroCenterY));
                 }
-                flag = value > 144.0;
+                flag = dist > 144.0;
             } else {
                 flag = false;
             }
@@ -2343,34 +2343,34 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function summonUltiChains(): Void {
         var ultiChains2: Array<DeathChain> = cast this.ultiChains;
         var level2: pr.Level = this._level;
-        var value: Float = (this.arenaRight.cx + 15) * 24;
-        var n: Int = (this.arenaRight.cy + 1) * 24;
+        var x: Float = (this.arenaRight.cx + 15) * 24;
+        var belowArenaRightCyPx: Int = (this.arenaRight.cy + 1) * 24;
         var game2: pr.Game = this._level.game;
-        var deathChain: DeathChain = new DeathChain(level2, value, n, this, game2.hero, null);
+        var deathChain: DeathChain = new DeathChain(level2, x, belowArenaRightCyPx, this, game2.hero, null);
         deathChain.init();
         ultiChains2.push(deathChain);
         var ultiChains3: Array<DeathChain> = cast this.ultiChains;
         var level3: pr.Level = this._level;
-        var value2: Float = (this.arenaLeft.cx - 16) * 24;
-        var n2: Int = (this.arenaRight.cy + 1) * 24;
+        var x2: Float = (this.arenaLeft.cx - 16) * 24;
+        var belowArenaRightCyPx2: Int = (this.arenaRight.cy + 1) * 24;
         var game3: pr.Game = this._level.game;
-        var deathChain2: DeathChain = new DeathChain(level3, value2, n2, this, game3.hero, null);
+        var deathChain2: DeathChain = new DeathChain(level3, x2, belowArenaRightCyPx2, this, game3.hero, null);
         deathChain2.init();
         ultiChains3.push(deathChain2);
         var ultiChains4: Array<DeathChain> = cast this.ultiChains;
         var level4: pr.Level = this._level;
-        var value3: Float = (this.arenaRight.cx + 15) * 24;
-        var n3: Int = (this.arenaRight.cy - 18) * 24;
+        var x3: Float = (this.arenaRight.cx + 15) * 24;
+        var y: Int = (this.arenaRight.cy - 18) * 24;
         var game4: pr.Game = this._level.game;
-        var deathChain3: DeathChain = new DeathChain(level4, value3, n3, this, game4.hero, null);
+        var deathChain3: DeathChain = new DeathChain(level4, x3, y, this, game4.hero, null);
         deathChain3.init();
         ultiChains4.push(deathChain3);
         var ultiChains5: Array<DeathChain> = cast this.ultiChains;
         var level5: pr.Level = this._level;
-        var value4: Float = (this.arenaLeft.cx - 16) * 24;
-        var n4: Int = (this.arenaRight.cy - 18) * 24;
+        var x4: Float = (this.arenaLeft.cx - 16) * 24;
+        var y2: Int = (this.arenaRight.cy - 18) * 24;
         var game5: pr.Game = this._level.game;
-        var deathChain4: DeathChain = new DeathChain(level5, value4, n4, this, game5.hero, null);
+        var deathChain4: DeathChain = new DeathChain(level5, x4, y2, this, game5.hero, null);
         deathChain4.init();
         ultiChains5.push(deathChain4);
     }
@@ -2420,9 +2420,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.soulLevel >= 6 || !this.soulUltimate.active) {
             return;
         }
-        var n: Int = this.soulLevel + 1;
+        var nextSoulLevel: Int = this.soulLevel + 1;
         var min: Int = Std.int(Math.min(this.soulLevel + soul + 1, 7.0));
-        for (i in n...min) {
+        for (i in nextSoulLevel...min) {
             var soulOrbs: Array<en.mob.boss.death.SoulOrb>;
             soulOrbs = cast this.soulOrbs;
             var level2: pr.Level;

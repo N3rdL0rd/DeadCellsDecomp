@@ -120,27 +120,27 @@ class Throne extends BiomeDisp {
             tiles.push(atlas.getTile("cloudTile", length, 0.0, 1.0, null));
         }
         l.hfill(tiles, this.horizonY, null, null, null, this.rng.random, null);
-        var n: Null<Int> = 0;
-        if (n == null) {
-            n = 0;
+        var frame: Null<Int> = 0;
+        if (frame == null) {
+            frame = 0;
         }
-        var tl: h2d.Tile = atlas.getTile("cloudL", n, 0.0, 1.0, null);
+        var tl: h2d.Tile = atlas.getTile("cloudL", frame, 0.0, 1.0, null);
         tl.dx += 72;
         var el: ParallaxElement = l.alloc(tl);
         el.setPosition(vpX, this.horizonY);
-        var n2: Null<Int> = 0;
-        if (n2 == null) {
-            n2 = 0;
+        var frame2: Null<Int> = 0;
+        if (frame2 == null) {
+            frame2 = 0;
         }
-        var tr: h2d.Tile = atlas.getTile("cloudR", n2, 1.0, 1.0, null);
+        var tr: h2d.Tile = atlas.getTile("cloudR", frame2, 1.0, 1.0, null);
         var er: ParallaxElement = l.alloc(tr);
         er.setPosition(vpX + vpW, this.horizonY);
         l = p2.createLayer(1, 0.7, 1.0);
-        var n3: Null<Int> = 0;
-        if (n3 == null) {
-            n3 = 0;
+        var frame3: Null<Int> = 0;
+        if (frame3 == null) {
+            frame3 = 0;
         }
-        var e: ParallaxElement = l.alloc(atlas.getTile("observatory", n3, 0.5, 1.0, null));
+        var e: ParallaxElement = l.alloc(atlas.getTile("observatory", frame3, 0.5, 1.0, null));
         e.setPosition(this.centerX - 180, this.horizonY);
         l = p2.createLayer(1, 0.8, 1.0);
         e = l.alloc(atlas.getTile("arc", 0, cast 0, 1.0, null));
@@ -150,11 +150,11 @@ class Throne extends BiomeDisp {
         e = l.alloc(t);
         e.setPosition(vpX + vpW - 72, this.horizonY);
         l = p2.createLayer(1, 0.9, 1.0);
-        var n4: Null<Int> = 1;
-        if (n4 == null) {
-            n4 = 0;
+        var frame4: Null<Int> = 1;
+        if (frame4 == null) {
+            frame4 = 0;
         }
-        t = atlas.getTile("murailleL", n4, 0.2, 1.0, null);
+        t = atlas.getTile("murailleL", frame4, 0.2, 1.0, null);
         e = l.alloc(t);
         e.setPosition(this.centerX, this.horizonY);
         var x: Int = vpX + 96;

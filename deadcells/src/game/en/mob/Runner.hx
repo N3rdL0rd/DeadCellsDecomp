@@ -39,8 +39,8 @@ class Runner extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/heroTracker.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.heroTracker_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/heroTracker.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.heroTracker_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
@@ -320,13 +320,13 @@ class Runner extends en.Mob {
         var anim: AnimManager = this.spr.get_anim();
         var value = ["land"];
         var list: Array<String> = ["idle", "walk"];
-        var value2: Null<Float> = 0.5;
-        if (value2 == null) {
-            value2 = 1.0;
+        var spd: Null<Float> = 0.5;
+        if (spd == null) {
+            spd = 1.0;
         }
         for (item in value) {
             for (item2 in list) {
-                anim.registerTransition(item, item2, "rise", value2, false, null);
+                anim.registerTransition(item, item2, "rise", spd, false, null);
             }
         }
         var anim2: AnimManager = this.spr.get_anim();
@@ -504,8 +504,8 @@ class Runner extends en.Mob {
                             levelMap2 = self._level.map;
                         }
                         var x3: Int = item.x;
-                        var n2: Int = item.y + 1;
-                        hasColl = levelMap2.hasColl(x3, n2);
+                        var belowItemY: Int = item.y + 1;
+                        hasColl = levelMap2.hasColl(x3, belowItemY);
                     } else {
                         hasColl = false;
                     }
@@ -515,11 +515,11 @@ class Runner extends en.Mob {
                         } else {
                             levelMap3 = self._level.map;
                         }
-                        var n3: Int = item.x + item.y * levelMap3.wid;
-                        if (n3 >= levelMap3.fastSpots.length) {
+                        var cellIdx: Int = item.x + item.y * levelMap3.wid;
+                        if (cellIdx >= levelMap3.fastSpots.length) {
                             flag = false;
                         } else {
-                            var fastSpot: SpotFlags = levelMap3.fastSpots[n3];
+                            var fastSpot: SpotFlags = levelMap3.fastSpots[cellIdx];
                             var spotK: Int = 17;
                             if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
                         }
@@ -560,24 +560,24 @@ class Runner extends en.Mob {
                 var h: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast pts : Array<h2d.col.IPoint>));
                 h.score(function(element1) {
                     var aTarget: Entity = this.aTarget;
-                    var value: Float = aTarget.cx + aTarget.xr;
-                    var value2: Float = aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei;
+                    var aTargetCellX: Float = aTarget.cx + aTarget.xr;
+                    var aTargetCenterY: Float = aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei;
                     var value3: Float = element1.x + 0.5;
                     var value4: Float = element1.y + 0.5;
-                    var value5: Float = 1.0 - Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4)) / 10.0;
+                    var value5: Float = 1.0 - Math.sqrt((aTargetCellX - value3) * (aTargetCellX - value3) + (aTargetCenterY - value4) * (aTargetCenterY - value4)) / 10.0;
                     return 4.0 * (value5 < 0.0 ? 0.0 : value5);
                 });
                 h.score(function(element2) {
-                    var value6: Float = this.cx + this.xr;
-                    var value7: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                    var cellX: Float = this.cx + this.xr;
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
                     var value8: Float = element2.x + 0.5;
                     var value9: Float = element2.y + 0.5;
-                    var value10: Float = 1.0 - Math.sqrt((value6 - value8) * (value6 - value8) + (value7 - value9) * (value7 - value9)) / 10.0;
+                    var value10: Float = 1.0 - Math.sqrt((cellX - value8) * (cellX - value8) + (centerY - value9) * (centerY - value9)) / 10.0;
                     return value10 < 0.0 ? 0.0 : value10;
                 });
                 h.score(function(element3) {
-                    var value11: Float = element3.x - this.aTarget.cx;
-                    return (value11 < 0.0 ? -value11 : value11) == 1.0 && element3.y == this.aTarget.cy ? 5.0 : 0.0;
+                    var dx: Float = element3.x - this.aTarget.cx;
+                    return (dx < 0.0 ? -dx : dx) == 1.0 && element3.y == this.aTarget.cy ? 5.0 : 0.0;
                 });
                 h.score(function(element4) return 1.0 - this.getPlatformAge(element4.x, element4.y) / (this.pfHistory.length - 1));
                 h.score(function(element5) {
@@ -627,16 +627,16 @@ class Runner extends en.Mob {
                 if (aTarget2 == null) {
                     dist = 99999.0;
                 } else {
-                    var value: Float;
+                    var distSq: Float;
                     if (aTarget2 == null) {
-                        value = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var k: Float = 0.020833333333333332;
                         var dx: Float = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
                         var dy: Float = this.cy + this.yr - k * this.hei - (aTarget2.cy + aTarget2.yr - k * aTarget2.hei);
-                        value = dx * dx + dy * dy;
+                        distSq = dx * dx + dy * dy;
                     }
-                    dist = Math.sqrt(value);
+                    dist = Math.sqrt(distSq);
                 }
                 if (dist > 2.0) {
                     var aTarget4: Entity = this.aTarget;

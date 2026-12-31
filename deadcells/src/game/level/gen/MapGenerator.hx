@@ -62,26 +62,26 @@ class MapGenerator {
     public function get_levelLeftToRight(): Bool {
         var n: Null<Int> = 0;
         var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.ldat.flagsProps;
-        var flag: Bool;
+        var hasFlag: Bool;
         if (n != null) {
-            flag = ldatFlagsProps.genFlags & 1 << cast(n, Int) != 0;
+            hasFlag = ldatFlagsProps.genFlags & 1 << cast(n, Int) != 0;
         } else {
             if (null != null) {
-                flag = ldatFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = ldatFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    flag = ldatFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = ldatFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        flag = ldatFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = ldatFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                     } else {
-                        flag = null == null || ldatFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || ldatFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                     }
                 }
             }
         }
         var link: RoomTemplateLink;
-        if (flag && this.root.template.links.length <= 1) {
+        if (hasFlag && this.root.template.links.length <= 1) {
             link = this.root.template.links[0];
         } else {
             return true;
@@ -132,10 +132,10 @@ class MapGenerator {
             }
         }
         var score: Int = 0;
-        var n: Int = score - repeat * 25000;
-        score = n;
+        var score2: Int = score - repeat * 25000;
+        score = score2;
         if (this.ldat.id == "ClockTower") {
-            score = n - w * w;
+            score = score2 - w * w;
         } else {
             var n2: Null<Int> = 0;
             var lootFlag: Null<Int> = null;
@@ -143,25 +143,25 @@ class MapGenerator {
             var metaFlag: Null<Int> = null;
             var visualFlag: Null<Int> = null;
             var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.ldat.flagsProps;
-            var flag: Bool;
+            var hasFlag: Bool;
             if (n2 != null) {
-                flag = ldatFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
+                hasFlag = ldatFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
             } else {
                 if (lootFlag != null) {
-                    flag = ldatFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
+                    hasFlag = ldatFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
                 } else {
                     if (gameplayFlag != null) {
-                        flag = ldatFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
+                        hasFlag = ldatFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
                     } else {
                         if (metaFlag != null) {
-                            flag = ldatFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
+                            hasFlag = ldatFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
                         } else {
-                            flag = visualFlag == null || ldatFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
+                            hasFlag = visualFlag == null || ldatFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
                         }
                     }
                 }
             }
-            if (!flag && this.ldat.group != 3) {
+            if (!hasFlag && this.ldat.group != 3) {
                 score -= size;
             }
         }
@@ -393,25 +393,25 @@ class MapGenerator {
             n = 0;
             var ldatFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
             ldatFlagsProps = this.ldat.flagsProps;
-            var flag: Bool;
+            var hasFlag: Bool;
             if (n != null) {
-                flag = ldatFlagsProps.genFlags & 1 << cast(n, Int) != 0;
+                hasFlag = ldatFlagsProps.genFlags & 1 << cast(n, Int) != 0;
             } else {
                 if (null != null) {
-                    flag = ldatFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = ldatFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        flag = ldatFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = ldatFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                     } else {
                         if (null != null) {
-                            flag = ldatFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = ldatFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                         } else {
-                            flag = null == null || ldatFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = null == null || ldatFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
             }
-            if (!flag && this.ldat.group != 3 && this.placedRooms.length > 5) {
+            if (!hasFlag && this.ldat.group != 3 && this.placedRooms.length > 5) {
                 var xMin: Int;
                 xMin = this.xMin;
                 var vtplCx: Int;

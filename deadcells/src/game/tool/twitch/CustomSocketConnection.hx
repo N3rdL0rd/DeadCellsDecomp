@@ -42,29 +42,29 @@ class CustomSocketConnection {
 #if deadcells_no_twitch
         return;
 #end
-        var flag: Bool;
+        var destroyed: Bool;
         var get2: Dynamic;
         if (!this.destroyed) {
             var cd2: tool.Cooldown = this.cd;
             var value: Float = this.exponentialWait * this.cd.baseFps;
             if (cd2.has("exponentialWait")) {
-                flag = true;
+                destroyed = true;
             } else {
                 var frames: Float;
                 frames = Math.ffloor(value * 1000.0) / 1000.0;
                 get2 = cd2.fastCheck.get(cd2.key("exponentialWait"));
-                var get3: tool.Cooldown.ToolCdInst;
-                get3 = get2;
-                if (get3 == null || !(frames < get3.frames) || !false) {
-                    if (frames <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = get2;
+                if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
+                    if (frames <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            cd2.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            cd2.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get3 != null) {
-                            get3.frames = frames;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst;
                             cdInst = new tool.Cooldown.ToolCdInst(822083584, frames);
@@ -73,12 +73,12 @@ class CustomSocketConnection {
                         }
                     }
                 }
-                flag = false;
+                destroyed = false;
             }
         } else {
-            flag = true;
+            destroyed = true;
         }
-        if (flag) {
+        if (destroyed) {
             return;
         }
         var value2: Float = this.exponentialWait * 2.0;

@@ -656,13 +656,13 @@ class StartCollectorFightAlt extends GameCinematic {
         if (this.cd.has("collectorElectric")) {
             var cd3: Cooldown = this.cd;
             var cd4: Cooldown = this.cd;
-            var value3: Float = (0.1 + Math.random() * 0.19999999999999998) * cd4.baseFps;
+            var rand: Float = (0.1 + Math.random() * 0.19999999999999998) * cd4.baseFps;
             var flag4: Bool;
             if (cd3.has("electricFx")) {
                 flag4 = true;
             } else {
                 var value4: Float;
-                cd3.setF("electricFx", value3, true, null);
+                cd3.setF("electricFx", rand, true, null);
                 flag4 = false;
             }
             flag3 = !flag4;
@@ -673,10 +673,10 @@ class StartCollectorFightAlt extends GameCinematic {
             var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
             var boss4: en.mob.boss.Collector = this.boss;
             var bossRadius: Float = this.boss.radius;
-            var value5: Float = (boss4.cx + boss4.xr) * 24.0 + Math.random() * bossRadius * (Std.random(2) * 2 - 1);
+            var x: Float = (boss4.cx + boss4.xr) * 24.0 + Math.random() * bossRadius * (Std.random(2) * 2 - 1);
             var boss5: en.mob.boss.Collector = this.boss;
             var bossHei: Float = this.boss.hei;
-            var p: HParticle = curLevelFx.playAnimOld("collectorElectricA", value5, (boss5.cy + boss5.yr) * 24.0 - Math.random() * bossHei, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.6, null, null);
+            var p: HParticle = curLevelFx.playAnimOld("collectorElectricA", x, (boss5.cy + boss5.yr) * 24.0 - Math.random() * bossHei, Std.random(2) * 2 - 1, 0.4 + Math.random() * 0.6, null, null);
             p.rotation = Math.random() * 6.28;
         }
     }

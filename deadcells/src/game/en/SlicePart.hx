@@ -55,9 +55,9 @@ class SlicePart extends Entity {
     }
 
     public override function get_targetSprPosY(): Float {
-        var value: Float = this.cy + this.yr;
+        var cellY: Float = this.cy + this.yr;
         var hei: Float = (this.inverted ? 0.0 : this.hei);
-        return value * 24.0 + hei;
+        return cellY * 24.0 + hei;
     }
 
     public override function initGfx(): Void {
@@ -115,15 +115,15 @@ class SlicePart extends Entity {
             this.isUnderSliceLine = (y, x) -> y >= x;
         }
         var wid: Int = en.SlicePart.SLICE_MASK_WID;
-        var n: Int = 0;
-        while (n < wid) {
-            var x: Int = n;
-            n++;
-            var n2: Int = 0;
+        var i: Int = 0;
+        while (i < wid) {
+            var x: Int = i;
+            i++;
+            var i: Int = 0;
             var hei: Int = en.SlicePart.SLICE_MASK_HEI;
-            while (n2 < hei) {
-                var y: Int = n2;
-                n2++;
+            while (i < hei) {
+                var y: Int = i;
+                i++;
                 var isUnderSliceLine: Bool = (this.inverted ? !this.isUnderSliceLine(y, x) : this.isUnderSliceLine(y, x));
                 if (isUnderSliceLine) {
                     p.setPixel(x, y, en.SlicePart.VISIBLE_COLOR);
@@ -144,12 +144,12 @@ class SlicePart extends Entity {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
-                var n: Int;
-                n = this.cy + 1;
+                var belowCy: Int;
+                belowCy = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[cx2 + n * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {

@@ -104,8 +104,8 @@ class UserStats implements hxbit.Serializable {
     public function init(): Void {
         var n: Null<Int>;
         var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-        var flag: Bool;
-        var flag2: Bool;
+        var hasFlag: Bool;
+        var noFlag: Bool;
         if (this.bossRushData == null) {
             this.bossRushData = new tool.bossRush.BossRushData();
         }
@@ -121,27 +121,27 @@ class UserStats implements hxbit.Serializable {
                 n = 16;
                 flagsProps = item.flagsProps;
                 if (n != null) {
-                    flag = flagsProps.genFlags & 1 << cast(n, Int) != 0;
+                    hasFlag = flagsProps.genFlags & 1 << cast(n, Int) != 0;
                 } else {
                     if (null != null) {
-                        flag = flagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = flagsProps.lootFlags & 1 << cast(null, Int) != 0;
                     } else {
                         if (null != null) {
-                            flag = flagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = flagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                flag = flagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                                hasFlag = flagsProps.metaFlags & 1 << cast(null, Int) != 0;
                             } else {
-                                flag = null == null || flagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                                hasFlag = null == null || flagsProps.visualFlags & 1 << cast(null, Int) != 0;
                             }
                         }
                     }
                 }
-                flag2 = !flag;
+                noFlag = !hasFlag;
             } else {
-                flag2 = false;
+                noFlag = false;
             }
-            if (flag2) {
+            if (noFlag) {
                 levels.push(item);
             }
         }
@@ -178,9 +178,9 @@ class UserStats implements hxbit.Serializable {
                 byId = dataItem.byId;
                 var get2: Dynamic;
                 get2 = byId.get(m.itemId);
-                var get3: Rows.ItemRow2;
-                get3 = get2;
-                if (get3.group != 4 && get3.group != 5 && get3.group != 6 || !(cast Data.item.byId.get(m.itemId) : Rows.ItemRow2).droppable || (cast Data.item.byId.get(m.itemId) : Rows.ItemRow2).cellCost <= 0) {
+                var item: Rows.ItemRow2;
+                item = get2;
+                if (item.group != 4 && item.group != 5 && item.group != 6 || !(cast Data.item.byId.get(m.itemId) : Rows.ItemRow2).droppable || (cast Data.item.byId.get(m.itemId) : Rows.ItemRow2).cellCost <= 0) {
                     continue;
                 }
                 t++;
@@ -209,14 +209,14 @@ class UserStats implements hxbit.Serializable {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId: haxe.ds.StringMap<Dynamic>;
         var get2: Dynamic;
-        var get3: Rows.ItemRow2;
+        var item: Rows.ItemRow2;
         var t: Int = 0;
         for (m in pr.Game.ME.user.itemMeta.itemProgress) {
             dataItem = Data.item;
             byId = dataItem.byId;
             get2 = dataItem.byId.get(m.itemId);
-            get3 = get2;
-            if (get3.group != 0 && get3.group != 1 && get3.group != 2 && get3.group != 3 || !(cast Data.item.byId.get(m.itemId) : Rows.ItemRow2).droppable || (cast Data.item.byId.get(m.itemId) : Rows.ItemRow2).cellCost <= 0) {
+            item = get2;
+            if (item.group != 0 && item.group != 1 && item.group != 2 && item.group != 3 || !(cast Data.item.byId.get(m.itemId) : Rows.ItemRow2).droppable || (cast Data.item.byId.get(m.itemId) : Rows.ItemRow2).cellCost <= 0) {
                 continue;
             }
             t++;
@@ -262,7 +262,7 @@ class UserStats implements hxbit.Serializable {
 
     public function reachBiome(id: String, lastid: String): Void {
         var value: Float;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var lDat: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: Rows.ItemRowIcon; var id: String; var index: Int; var loreDescriptions: Array<DynElem>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<DynElem>; var parallax: Array<DynElem>; var props: Rows.LevelRowProps; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<DynElem>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
         switch (id) {

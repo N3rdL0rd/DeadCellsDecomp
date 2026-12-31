@@ -67,12 +67,12 @@ class MoneyShooter extends tool.Cooldown.Weapon {
         if (owner3.life > 0 && !owner3.destroyed) {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner3.dx + owner3.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var absDiff: Float;
             if (owner3.get_pf() == null) {
-                value3 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value4: Float;
-                value4 = owner3.cx + owner3.xr;
+                var ownerCellX: Float;
+                ownerCellX = owner3.cx + owner3.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner3.get_pf().left;
@@ -81,11 +81,11 @@ class MoneyShooter extends tool.Cooldown.Weapon {
                     pf = owner3.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float;
-                value5 = value4 - left;
-                value3 = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float;
+                diff = ownerCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value2 < value3) {
+            if (value2 < absDiff) {
                 (cast owner3 : Entity).bump(value, 0.0, true);
             }
         }
@@ -105,8 +105,8 @@ class MoneyShooter extends tool.Cooldown.Weapon {
         b.maxDist = cast(super.get_curSkillInf().props.range, Float) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         var bSpr: HSprite = b.spr;
-        var n2: Int = 1 + Std.random(3);
-                bSpr.set(null, "goldNugget", n2);
+        var rand: Int = 1 + Std.random(3);
+                bSpr.set(null, "goldNugget", rand);
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.removeAllLights(true);
         b.createLight(glowColor, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);

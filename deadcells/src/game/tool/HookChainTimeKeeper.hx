@@ -410,23 +410,23 @@ class HookChainTimeKeeper extends Process {
                     if (e.canBeHitBy(this.owner) && e._team != this.owner._team && e.affects[3].length <= 0) {
                             var owner4: en.Mob;
                             owner4 = this.owner;
-                            var value: Float;
+                            var dist: Float;
                             if (e == null) {
-                                value = 99999.0;
+                                dist = 99999.0;
                             } else {
-                                var value2: Float;
+                                var distSq: Float;
                                 if (e == null) {
-                                    value2 = 99999.0;
+                                    distSq = 99999.0;
                                 } else {
-                                    var value3: Float;
-                                    value3 = owner4.cx + owner4.xr - (e.cx + e.xr);
-                                    var value4: Float;
-                                    value4 = owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                                    value2 = value3 * value3 + value4 * value4;
+                                    var dx: Float;
+                                    dx = owner4.cx + owner4.xr - (e.cx + e.xr);
+                                    var ownerCenterY: Float;
+                                    ownerCenterY = owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                                    distSq = dx * dx + ownerCenterY * ownerCenterY;
                                 }
-                                value = Math.sqrt(value2);
+                                dist = Math.sqrt(distSq);
                             }
-                            flag2 = value >= Std.int(this.maxChainLength / 24.0) + 10;
+                            flag2 = dist >= Std.int(this.maxChainLength / 24.0) + 10;
                         } else {
                             flag2 = true;
                         }
@@ -437,13 +437,13 @@ class HookChainTimeKeeper extends Process {
                     wx2 = this.wx;
                     var wy2: Float;
                     wy2 = this.wy;
-                    var value5: Float;
-                    value5 = (e.cx + e.xr) * 24.0;
-                    var value6: Float;
-                    value6 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    var value7: Float;
-                    value7 = Math.sqrt((value5 - wx2) * (value5 - wx2) + (value6 - wy2) * (value6 - wy2));
-                    if (this.hookRadius + e.radius >= value7) {
+                    var eX: Float;
+                    eX = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float;
+                    eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    var dist: Float;
+                    dist = Math.sqrt((eX - wx2) * (eX - wx2) + (eCenterY - wy2) * (eCenterY - wy2));
+                    if (this.hookRadius + e.radius >= dist) {
                         tool.atk.AttackUtils.hit(this.atkData, e);
                         this.oscil = 1.0;
                         if (e.affects[6].length <= 0 && this.atkData.isSuccess()) {
@@ -480,13 +480,13 @@ class HookChainTimeKeeper extends Process {
             var ctlWy3 = this.wy;
             var hasColl: Bool;
             if (!(Math.sqrt((ownerShootXHook - wx3) * (ownerShootXHook - wx3) + (ownerShootYHook - ctlWy3) * (ownerShootYHook - ctlWy3)) >= this.maxChainLength)) {
-                var map2: LevelMap;
-                map2 = this.owner._level.map;
-                var n: Int;
-                n = Std.int(this.wx / 24.0);
-                var n2: Int;
-                n2 = Std.int(this.wy / 24.0);
-                hasColl = map2.hasColl(n, n2);
+                var levelMap: LevelMap;
+                levelMap = this.owner._level.map;
+                var cx: Int;
+                cx = Std.int(this.wx / 24.0);
+                var cy: Int;
+                cy = Std.int(this.wy / 24.0);
+                hasColl = levelMap.hasColl(cx, cy);
             } else {
                 hasColl = true;
             }
@@ -505,13 +505,13 @@ class HookChainTimeKeeper extends Process {
                     cd4 = this.cd;
                     cd4.setF("maintaining", 0.4 * this.cd.baseFps, true, null);
                 } else {
-                    var map3: LevelMap;
-                    map3 = this.owner._level.map;
-                    var n3: Int;
-                    n3 = Std.int(this.wx / 24.0);
-                    var n4: Int;
-                    n4 = Std.int(this.wy / 24.0);
-                    var flag4: Bool = (!(map3.hasColl(n3, n4)) ? !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), (null:Null<Int>)) : true);
+                    var levelMap: LevelMap;
+                    levelMap = this.owner._level.map;
+                    var cx: Int;
+                    cx = Std.int(this.wx / 24.0);
+                    var cy: Int;
+                    cy = Std.int(this.wy / 24.0);
+                    var flag4: Bool = (!(levelMap.hasColl(cx, cy)) ? !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), (null:Null<Int>)) : true);
                     if (flag4) {
                         this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, this.wx, this.wy, 0.75, null, null);
                         this.oscil = 1.0;
@@ -568,13 +568,13 @@ class HookChainTimeKeeper extends Process {
                     if (this.hooked.affects[15].length > 0) {
                         this.hooked = null;
                     } else {
-                        var map4: LevelMap;
-                        map4 = this.owner._level.map;
-                        var n5: Int;
-                        n5 = Std.int(this.wx / 24.0);
-                        var n6: Int;
-                        n6 = Std.int(this.wy / 24.0);
-                        if (map4.hasColl(n5, n6)) {
+                        var levelMap: LevelMap;
+                        levelMap = this.owner._level.map;
+                        var cx: Int;
+                        cx = Std.int(this.wx / 24.0);
+                        var cy: Int;
+                        cy = Std.int(this.wy / 24.0);
+                        if (levelMap.hasColl(cx, cy)) {
                             this.hooked = null;
                         } else {
                             this.hooked.setPosPixel(this.wx, this.wy + this.hooked.hei * 0.5);
@@ -672,14 +672,14 @@ class HookChainTimeKeeper extends Process {
             r = i / (this.parts.length - 1);
             var value2: Float;
             value2 = r * (this.wx - this.owner.shootXHook()) + this.owner.shootXHook() + Math.cos(i * 0.7 + this.ftime) * 4.0 * this.oscil;
-            var value3: Float;
-            value3 = Math.cos(i * (1.0 - this.cr));
-            cur.x = value2 + value3 * 13.0 * (1.0 - this.cr) * (1.0 - i / this.parts.length);
+            var cosVal: Float;
+            cosVal = Math.cos(i * (1.0 - this.cr));
+            cur.x = value2 + cosVal * 13.0 * (1.0 - this.cr) * (1.0 - i / this.parts.length);
             var value4: Float;
             value4 = r * (this.wy - this.owner.shootYHook()) + this.owner.shootYHook() + Math.sin(i * 0.7 + this.ftime) * 4.0 * this.oscil;
-            var value5: Float;
-            value5 = Math.sin(i * (1.0 - this.cr));
-            cur.y = value4 + value5 * 13.0 * (1.0 - this.cr) * (1.0 - i / this.parts.length);
+            var sinVal: Float;
+            sinVal = Math.sin(i * (1.0 - this.cr));
+            cur.y = value4 + sinVal * 13.0 * (1.0 - this.cr) * (1.0 - i / this.parts.length);
             if (i > 0) {
                 var curX: Float;
                 curX = cur.x;
@@ -689,8 +689,8 @@ class HookChainTimeKeeper extends Process {
                 lastX2 = this.lastX;
                 var lastY2: Float;
                 lastY2 = this.lastY;
-                var value6: Float;
-                value6 = Math.sqrt((curX - lastX2) * (curX - lastX2) + (curY - lastY2) * (curY - lastY2));
+                var dist: Float;
+                dist = Math.sqrt((curX - lastX2) * (curX - lastX2) + (curY - lastY2) * (curY - lastY2));
                 var iPoint: h2d.col.IPoint;
                 if (!cur.destroyed && cur.lib != null && cur.groupName != null && cur.frameData != null) {
                     var curFrameData: FrameData;
@@ -738,7 +738,7 @@ class HookChainTimeKeeper extends Process {
                 cur.rawTile.dx = iPoint.x;
                 cur.rawTile.dy = iPoint.y;
                 var value7: Float;
-                value7 = value6 / cur.rawTile.width;
+                value7 = dist / cur.rawTile.width;
                 cur.scaleX = (value7 < 0.4 ? 0.4 : value7);
                 var rotation2: Float;
                 rotation2 = Math.atan2(cur.y - this.lastY, cur.x - this.lastX);

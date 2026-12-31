@@ -24,8 +24,8 @@ class TickScytheRight extends tool.weap.dual.TickScythe {
                 max = 5;
             }
         }
-        var n: Int = max + 1;
-        for (x in min...n) {
+        var nextMax: Int = max + 1;
+        for (x in min...nextMax) {
             var owner2: en.Hero;
             owner2 = this.owner;
             var flag: Bool;
@@ -35,12 +35,12 @@ class TickScytheRight extends tool.weap.dual.TickScythe {
                     var levelMap2: LevelMap = (owner2._level == null ? null : owner2._level.map);
                     var cx2: Int;
                     cx2 = owner2.cx;
-                    var n2: Int;
-                    n2 = owner2.cy + 1;
+                    var belowOwnerCy: Int;
+                    belowOwnerCy = owner2.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, n2)) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowOwnerCy)) && owner2.yr >= (owner2._level == null ? null : owner2._level.map).getGroundYr(owner2.cx, owner2.cy, owner2.xr, owner2.yr) && owner2.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!owner2.ignoreSlopes && Math.abs(owner2.dy) < 0.1) {
@@ -100,12 +100,12 @@ class TickScytheRight extends tool.weap.dual.TickScythe {
                     n3 = (value > 0.0 ? 1 : -1);
                     var value2: Float;
                     value2 = 0.5 + (e.dx + e.bdx + (value < 0.0 ? -value : value)) * 5.0;
-                    var value3: Float;
+                    var absDiff: Float;
                     if (e.get_pf() == null) {
-                        value3 = 0.0;
+                        absDiff = 0.0;
                     } else {
-                        var value4: Float;
-                        value4 = e.cx + e.xr;
+                        var eCellX: Float;
+                        eCellX = e.cx + e.xr;
                         var left: Int;
                         if (n3 == -1) {
                             left = e.get_pf().left;
@@ -114,11 +114,11 @@ class TickScytheRight extends tool.weap.dual.TickScythe {
                             pf = e.get_pf();
                             left = pf.left + pf.wid - 1 + 1;
                         }
-                        var value5: Float;
-                        value5 = value4 - left;
-                        value3 = (value5 < 0.0 ? -value5 : value5);
+                        var diff: Float;
+                        diff = eCellX - left;
+                        absDiff = (diff < 0.0 ? -diff : diff);
                     }
-                    if (value2 < value3) {
+                    if (value2 < absDiff) {
                         e.bump(value, 0.0, true);
                     }
                 }

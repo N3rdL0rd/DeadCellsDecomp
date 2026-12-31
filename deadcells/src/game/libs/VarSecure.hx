@@ -14,8 +14,8 @@ class VarSecure {
         this.key2 = this.fullRand();
         this.bug = false;
         this.dummies = new Array<Dynamic>();
-        var n: Int = 50 + Std.random(50);
-        for (i in 0...n) {
+        var rand: Int = 50 + Std.random(50);
+        for (i in 0...rand) {
             this.dummies[i] = this.fullRand();
         }
         this.setValue(cast(init, Int));

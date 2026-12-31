@@ -65,10 +65,10 @@ class Screamer extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/hammer.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.hammer_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/hammer.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.hammer_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -76,7 +76,7 @@ class Screamer extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
@@ -88,7 +88,7 @@ class Screamer extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -96,7 +96,7 @@ class Screamer extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -166,18 +166,18 @@ class Screamer extends en.Mob {
             };
             atk.dynOnExecute = (r) -> {
             var levelMap: LevelMap;
-            var n: Int;
+            var cx: Int;
             var cy2: Int;
             var levelMap2: LevelMap;
-            var n2: Int;
-            var n3: Int;
+            var cx2: Int;
+            var belowCy: Int;
             var flag: Bool;
             var levelMap3: LevelMap;
-            var n4: Int;
+            var cx3: Int;
             var cy3: Int;
             var levelMap4: LevelMap;
-            var n5: Int;
-            var n6: Int;
+            var cx4: Int;
+            var belowCy2: Int;
             var flag2: Bool;
             var left: Bool = true;
             var right: Bool = true;
@@ -188,17 +188,17 @@ class Screamer extends en.Mob {
                 } else {
                     levelMap = this._level.map;
                 }
-                n = this.cx + i + 1;
+                cx = this.cx + i + 1;
                 cy2 = this.cy;
-                if (!(levelMap.hasColl(n, cy2))) {
+                if (!(levelMap.hasColl(cx, cy2))) {
                     if (this._level == null) {
                         levelMap2 = null;
                     } else {
                         levelMap2 = this._level.map;
                     }
-                    n2 = this.cx + i + 1;
-                    n3 = this.cy + 1;
-                    flag = !(levelMap2.hasColl(n2, n3));
+                    cx2 = this.cx + i + 1;
+                    belowCy = this.cy + 1;
+                    flag = !(levelMap2.hasColl(cx2, belowCy));
                 } else {
                     flag = true;
                 }
@@ -210,17 +210,17 @@ class Screamer extends en.Mob {
                 } else {
                     levelMap3 = this._level.map;
                 }
-                n4 = this.cx - (i + 1);
+                cx3 = this.cx - (i + 1);
                 cy3 = this.cy;
-                if (!(levelMap3.hasColl(n4, cy3))) {
+                if (!(levelMap3.hasColl(cx3, cy3))) {
                     if (this._level == null) {
                         levelMap4 = null;
                     } else {
                         levelMap4 = this._level.map;
                     }
-                    n5 = this.cx - (i + 1);
-                    n6 = this.cy + 1;
-                    flag2 = !(levelMap4.hasColl(n5, n6));
+                    cx4 = this.cx - (i + 1);
+                    belowCy2 = this.cy + 1;
+                    flag2 = !(levelMap4.hasColl(cx4, belowCy2));
                 } else {
                     flag2 = true;
                 }
@@ -284,17 +284,17 @@ class Screamer extends en.Mob {
             this.lockAiS(2.0);
             var arg0Cd: tool.Cooldown = this.cd;
             var frames: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("isScreaming"));
-            if (get2 == null || !(frames < get2.frames) || !false) {
-                if (frames <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("isScreaming"));
+            if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
+                if (frames <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        arg0Cd.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        arg0Cd.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(654311424, frames);
                         arg0Cd.fastCheck.set(arg0Cd.key("isScreaming"), cdInst);
@@ -392,33 +392,33 @@ class Screamer extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var flag: Bool;
+        var aTargetAlive: Bool;
         if (!super.hasSkillCharging() && this.isAwake && this.aTarget != null) {
             var aTarget2: Entity = this.aTarget;
-            flag = aTarget2.life > 0 && !aTarget2.destroyed;
+            aTargetAlive = aTarget2.life > 0 && !aTarget2.destroyed;
         } else {
-            flag = false;
+            aTargetAlive = false;
         }
-        if (flag) {
+        if (aTargetAlive) {
             if (!this.elite) {
-                var flag2: Bool;
+                var inRange: Bool;
                 if (this.tpCounter == 0 && !this.cd.has("forceStop")) {
                     var aTarget3: Entity;
                     aTarget3 = this.aTarget;
-                    var value: Float;
-                    value = aTarget3.cx + aTarget3.xr - (this.cx + this.xr);
-                    var value2: Float;
-                    value2 = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
-                    var value3: Float;
-                    value3 = Math.sqrt(value * value + value2 * value2);
+                    var dx: Float;
+                    dx = aTarget3.cx + aTarget3.xr - (this.cx + this.xr);
+                    var aTargetCenterY: Float;
+                    aTargetCenterY = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
+                    var dist: Float;
+                    dist = Math.sqrt(dx * dx + aTargetCenterY * aTargetCenterY);
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
-                    flag2 = value3 < cast(this._infos.props.near, Float);
+                    inRange = dist < cast(this._infos.props.near, Float);
                 } else {
-                    flag2 = false;
+                    inRange = false;
                 }
-                if (flag2 && this.aTarget.get_pf() == super.get_pf()) {
+                if (inRange && this.aTarget.get_pf() == super.get_pf()) {
                     this.tpCounter = 3;
                     this.visitedPoint = ([] : Array<{ var cx: Int; var cy: Int; var radius: Float; }>);
                 } else {
@@ -467,9 +467,9 @@ class Screamer extends en.Mob {
                     }
                     var x3: Int;
                     x3 = item2.x;
-                    var n: Int;
-                    n = item2.y + 1;
-                    flag2 = !(levelMap2.hasColl(x3, n));
+                    var belowItemY: Int;
+                    belowItemY = item2.y + 1;
+                    flag2 = !(levelMap2.hasColl(x3, belowItemY));
                 } else {
                     flag2 = true;
                 }
@@ -480,13 +480,13 @@ class Screamer extends en.Mob {
                     } else {
                         levelMap3 = s._level.map;
                     }
-                    var n2: Int;
-                    n2 = item2.x + item2.y * levelMap3.wid;
-                    if (n2 >= levelMap3.fastSpots.length) {
+                    var cellIdx: Int;
+                    cellIdx = item2.x + item2.y * levelMap3.wid;
+                    if (cellIdx >= levelMap3.fastSpots.length) {
                         flag = false;
                     } else {
                         var fastSpot: SpotFlags;
-                        fastSpot = levelMap3.fastSpots[n2];
+                        fastSpot = levelMap3.fastSpots[cellIdx];
                         var flag3: Bool;
                         var spotK: Int = 17;
                         if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag3 = true; } else { flag3 = false; }
@@ -616,17 +616,17 @@ class Screamer extends en.Mob {
         for (i8 in 0...(h.elementsCount)) {
             if (!h.all[i8].out) {
                 var item8: h2d.col.IPoint = untyped h.all[i8].item;
-                var value: Float;
-                value = s.cx + s.xr;
-                var value2: Float;
-                value2 = s.cy + s.yr - 0.020833333333333332 * s.hei;
+                var sCellX: Float;
+                sCellX = s.cx + s.xr;
+                var sCenterY: Float;
+                sCenterY = s.cy + s.yr - 0.020833333333333332 * s.hei;
                 var value3: Float;
                 value3 = item8.x + 0.5;
                 var value4: Float;
                 value4 = item8.y + 0.5;
                 var all4: tool.DecisionHelper.DecisionElement<Dynamic>;
                 all4 = h.all[i8];
-                all4.score += Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4));
+                all4.score += Math.sqrt((sCellX - value3) * (sCellX - value3) + (sCenterY - value4) * (sCenterY - value4));
             }
         }
         for (i9 in 0...(h.elementsCount)) {
@@ -634,17 +634,17 @@ class Screamer extends en.Mob {
                 var item9: h2d.col.IPoint = untyped h.all[i9].item;
                 var aTarget: Entity;
                 aTarget = s.aTarget;
-                var value5: Float;
-                value5 = aTarget.cx + aTarget.xr;
-                var value6: Float;
-                value6 = aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei;
+                var aTargetCellX: Float;
+                aTargetCellX = aTarget.cx + aTarget.xr;
+                var aTargetCenterY: Float;
+                aTargetCenterY = aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei;
                 var value7: Float;
                 value7 = item9.x + 0.5;
                 var value8: Float;
                 value8 = item9.y + 0.5;
                 var all5: tool.DecisionHelper.DecisionElement<Dynamic>;
                 all5 = h.all[i9];
-                all5.score += Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8));
+                all5.score += Math.sqrt((aTargetCellX - value7) * (aTargetCellX - value7) + (aTargetCenterY - value8) * (aTargetCenterY - value8));
             }
         }
         for (dbg in this.dbgs) {

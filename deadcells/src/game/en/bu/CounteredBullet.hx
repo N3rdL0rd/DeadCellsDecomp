@@ -34,11 +34,11 @@ class CounteredBullet extends en.Bullet {
         if (value == null) {
             value = 1.0;
         }
-        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | color2;
-        sprColor.x = (n >> 16 & 255) / 255.0;
-        sprColor.y = (n >> 8 & 255) / 255.0;
-        sprColor.z = (n & 255) / 255.0;
-        sprColor.w = (n >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | color2;
+        sprColor.x = (color >> 16 & 255) / 255.0;
+        sprColor.y = (color >> 8 & 255) / 255.0;
+        sprColor.z = (color & 255) / 255.0;
+        sprColor.w = (color >>> 24) / 255.0;
         this.tail = en.BulletTail.Line(this.color, 1.0, cast 1);
         var color3: Int = this.color;
         var value2: Null<Float> = cast 2;

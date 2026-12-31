@@ -189,9 +189,9 @@ class PerkMaster extends en.inter.Npc {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -232,12 +232,12 @@ class PerkMaster extends en.inter.Npc {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
-        var value: Float = 2.0 * this.cd.baseFps;
+        var frames: Float = 2.0 * this.cd.baseFps;
         var flag: Bool;
         if (cd2.has("doorCheck")) {
             flag = true;
         } else {
-            cd2.setF("doorCheck", value, false);
+            cd2.setF("doorCheck", frames, false);
             flag = false;
         }
         if (!flag && !this.cd.has("talking")) {

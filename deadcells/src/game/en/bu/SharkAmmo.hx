@@ -39,14 +39,14 @@ class SharkAmmo extends en.loot.Ammo {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/Shark_Weapon_Gnaw.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/Shark_Weapon_Gnaw.atlas");
         var dpRoomMain: Int = Const.DP_ROOM_MAIN;
-        super.initSprite(get2, "gnaw", 0.5, 0.5, dpRoomMain, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Shark_Weapon_Gnaw0_n));
+        super.initSprite(lib, "gnaw", 0.5, 0.5, dpRoomMain, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Shark_Weapon_Gnaw0_n));
         this.spr.get_anim().registerStateAnim("gnaw", 0, null, null);
     }
 
     public override function stickToEntity(b: en.Bullet, e: Entity): Void {
-        var value: Float = Math.atan2(b.dy + b.bdy, b.dx + b.bdx);
+        var ang: Float = Math.atan2(b.dy + b.bdy, b.dx + b.bdx);
         var value2: Float = 0.0;
         while (value2 < -3.141592653589793) {
             value2 += 6.283185307179586;
@@ -54,14 +54,14 @@ class SharkAmmo extends en.loot.Ammo {
         while (value2 > 3.141592653589793) {
             value2 -= 6.283185307179586;
         }
-        var value3: Float = value;
-        while (value3 < -3.141592653589793) {
-            value3 += 6.283185307179586;
+        var ang2: Float = ang;
+        while (ang2 < -3.141592653589793) {
+            ang2 += 6.283185307179586;
         }
-        while (value3 > 3.141592653589793) {
-            value3 -= 6.283185307179586;
+        while (ang2 > 3.141592653589793) {
+            ang2 -= 6.283185307179586;
         }
-        var value4: Float = value2 - value3;
+        var value4: Float = value2 - ang2;
         while (value4 < -3.141592653589793) {
             value4 += 6.283185307179586;
         }
@@ -78,9 +78,9 @@ class SharkAmmo extends en.loot.Ammo {
         if (Std.is(e, en.Mob)) {
             super.setPosPixel((e.cx + e.xr) * 24.0 - bDir * e.radius * (Math.random() * 0.2), (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.radius * (0.2 + Math.random() * 0.3) * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5 ? 1 : -1));
         } else {
-            var value: Float = e.cx + e.xr;
+            var eCellX: Float = e.cx + e.xr;
             var value2: Float = Math.random() * 7.0;
-            super.setPosPixel(value * 24.0 - bDir * (8.0 + value2), (this.cy + this.yr) * 24.0);
+            super.setPosPixel(eCellX * 24.0 - bDir * (8.0 + value2), (this.cy + this.yr) * 24.0);
         }
         var sprPivot: SpritePivot = this.spr.pivot;
         sprPivot.centerFactorX = 0.55;
@@ -185,23 +185,23 @@ class SharkAmmo extends en.loot.Ammo {
             if (hasColl) {
                 flag = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
-                var n: Int;
-                n = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var n2: Int;
-                n2 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var n3: Int;
-                n3 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                var n4: Int;
-                n4 = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                var cx: Int;
+                cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int;
+                centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var eCx: Int;
+                eCx = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var eCenterCy: Int;
+                eCenterCy = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                 if (rtLimit != null) {
                     var n5: Int;
-                    n5 = n;
+                    n5 = cx;
                     var n6: Int;
-                    n6 = n2;
+                    n6 = centerCy;
                     var n7: Int;
-                    n7 = n3;
+                    n7 = eCx;
                     var n8: Int;
-                    n8 = n4;
+                    n8 = eCenterCy;
                     var levelMap2: LevelMap;
                     if ((this : Entity)._level == null) {
                         levelMap2 = null;
@@ -210,18 +210,18 @@ class SharkAmmo extends en.loot.Ammo {
                     }
                     var levelMap3: LevelMap;
                     var flag2: Bool;
-                    if (!(n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei) || levelMap2.hasColl(n, n2) && levelMap2.collisions[n + n2 * levelMap2.wid] & 4 == 0) {
+                    if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
                             if ((this : Entity)._level == null) {
                                 levelMap3 = null;
                             } else {
                                 levelMap3 = (this : Entity)._level.map;
                             }
-                            if (n >= 0 && n < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
-                                if (levelMap3.collisions[n + n2 * levelMap3.wid] & 8 != 0) {
-                                    if (levelMap3.hasColl(n, n2 + 1)) {
-                                        var rtIndex = n2 - 1;
-                                        flag2 = n >= 0 && n < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n + (rtIndex) * levelMap3.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                        var rtIndex = centerCy - 1;
+                                        flag2 = cx >= 0 && cx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[cx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         flag2 = true;
                                     }
@@ -247,13 +247,13 @@ class SharkAmmo extends en.loot.Ammo {
                         }
                         var rtLimit2: Int;
                         rtLimit2 = cast(rtLimit, Int);
-                        var n9: Int;
-                        n9 = n + n2 * levelMap4.wid;
-                        if (n9 >= levelMap4.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = cx + centerCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             flag3 = false;
                         } else {
                             var fastSpot: SpotFlags;
-                            fastSpot = levelMap4.fastSpots[n9];
+                            fastSpot = levelMap4.fastSpots[cellIdx];
                             if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag3 = true; } else { flag3 = false; }
                         }
                     } else {
@@ -269,18 +269,18 @@ class SharkAmmo extends en.loot.Ammo {
                         }
                         var levelMap6: LevelMap;
                         var flag5: Bool;
-                        if (!(n3 >= 0 && n3 < levelMap5.wid && n4 >= 0 && n4 < levelMap5.hei) || levelMap5.hasColl(n3, n4) && levelMap5.collisions[n3 + n4 * levelMap5.wid] & 4 == 0) {
+                        if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
                                 if ((this : Entity)._level == null) {
                                     levelMap6 = null;
                                 } else {
                                     levelMap6 = (this : Entity)._level.map;
                                 }
-                                if (n3 >= 0 && n3 < levelMap6.wid && n4 >= 0 && n4 < levelMap6.hei) {
-                                    if (levelMap6.collisions[n3 + n4 * levelMap6.wid] & 8 != 0) {
-                                        if (levelMap6.hasColl(n3, n4 + 1)) {
-                                            var rtIndex = n4 - 1;
-                                            flag5 = n3 >= 0 && n3 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n3 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                                if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                                    if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                            var rtIndex = eCenterCy - 1;
+                                            flag5 = eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             flag5 = true;
                                         }
@@ -306,13 +306,13 @@ class SharkAmmo extends en.loot.Ammo {
                             }
                             var rtLimit3: Int;
                             rtLimit3 = cast(rtLimit, Int);
-                            var n10: Int;
-                            n10 = n3 + n4 * levelMap7.wid;
-                            if (n10 >= levelMap7.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = eCx + eCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag6 = false;
                             } else {
                                 var fastSpot2: SpotFlags;
-                                fastSpot2 = levelMap7.fastSpots[n10];
+                                fastSpot2 = levelMap7.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag6 = true; } else { flag6 = false; }
                             }
                         } else {
@@ -325,21 +325,21 @@ class SharkAmmo extends en.loot.Ammo {
                     if (flag4) {
                         flag = false;
                     } else {
-                        var n11: Int;
-                        n11 = n4 - n2;
-                        var n12: Int;
-                        n12 = n3 - n;
-                        var n13: Int;
-                        n13 = (n11 < 0 ? -n11 : n11);
-                        var n14: Int;
-                        n14 = (n12 < 0 ? -n12 : n12);
+                        var diff: Int;
+                        diff = eCenterCy - centerCy;
+                        var diff2: Int;
+                        diff2 = eCx - cx;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag7: Bool;
-                        flag7 = n13 > n14;
+                        flag7 = absDiff > absDiff2;
                         if (flag7) {
-                            n5 = n2;
-                            n6 = n;
-                            n7 = n4;
-                            n8 = n3;
+                            n5 = centerCy;
+                            n6 = cx;
+                            n7 = eCenterCy;
+                            n8 = eCx;
                         }
                         if (n7 < n5) {
                             var n15: Int;
@@ -351,15 +351,15 @@ class SharkAmmo extends en.loot.Ammo {
                             n6 = n8;
                             n8 = n16;
                         }
-                        var n17: Int;
-                        n17 = n7 - n5;
-                        var n18: Int;
-                        n18 = n8 - n6;
-                        var n19: Int;
-                        var n20: Int = (n18 < 0 ? -n18 : n18);
-                        n19 = Math.floor(n20);
+                        var diff3: Int;
+                        diff3 = n7 - n5;
+                        var diff4: Int;
+                        diff4 = n8 - n6;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n21: Int;
-                        n21 = Math.floor(n17 / 2.0);
+                        n21 = Math.floor(diff3 / 2.0);
                         var n22: Int;
                         n22 = n6;
                         var n23: Int;
@@ -415,13 +415,13 @@ class SharkAmmo extends en.loot.Ammo {
                                     var rtLimit4: Int;
                                     rtLimit4 = cast(rtLimit, Int);
                                     var wid4: Int;
-                                    var n25: Int;
-                                    n25 = n22 + i * levelMap10.wid;
-                                    if (n25 >= levelMap10.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = n22 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag10 = false;
                                     } else {
                                         var fastSpot3: SpotFlags;
-                                        fastSpot3 = levelMap10.fastSpots[n25];
+                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
                                         if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag10 = true; } else { flag10 = false; }
                                     }
                                 } else {
@@ -431,10 +431,10 @@ class SharkAmmo extends en.loot.Ammo {
                                     flag8 = false;
                                     break;
                                 }
-                                n21 -= n19;
+                                n21 -= absDiff4;
                                 if (n21 < 0) {
                                     n22 += n23;
-                                    n21 += n17;
+                                    n21 += diff3;
                                 }
                             }
                         } else {
@@ -486,13 +486,13 @@ class SharkAmmo extends en.loot.Ammo {
                                     var rtLimit5: Int;
                                     rtLimit5 = cast(rtLimit, Int);
                                     var wid7: Int;
-                                    var n27: Int;
-                                    n27 = i2 + n22 * levelMap13.wid;
-                                    if (n27 >= levelMap13.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = i2 + n22 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag12 = false;
                                     } else {
                                         var fastSpot4: SpotFlags;
-                                        fastSpot4 = levelMap13.fastSpots[n27];
+                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
                                         if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag12 = true; } else { flag12 = false; }
                                     }
                                 } else {
@@ -502,10 +502,10 @@ class SharkAmmo extends en.loot.Ammo {
                                     flag8 = false;
                                     break;
                                 }
-                                n21 -= n19;
+                                n21 -= absDiff4;
                                 if (n21 < 0) {
                                     n22 += n23;
-                                    n21 += n17;
+                                    n21 += diff3;
                                 }
                             }
                         }
@@ -513,37 +513,37 @@ class SharkAmmo extends en.loot.Ammo {
                     }
                 } else {
                     var n28: Int;
-                    n28 = n;
+                    n28 = cx;
                     var n29: Int;
-                    n29 = n2;
+                    n29 = centerCy;
                     var n30: Int;
-                    n30 = n3;
+                    n30 = eCx;
                     var n31: Int;
-                    n31 = n4;
+                    n31 = eCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
                     if (rtFlag) {
                         isPositionEmptyWithoutOneWay = this.isPositionEmptyWithoutOneWay;
                     } else {
                         isPositionEmptyWithoutOneWay = this.isPositionEmpty;
                     }
-                    if (!(isPositionEmptyWithoutOneWay(n, n2) && isPositionEmptyWithoutOneWay(n3, n4))) {
+                    if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                         flag = false;
                     } else {
-                        var n32: Int;
-                        n32 = n4 - n2;
-                        var n33: Int;
-                        n33 = n3 - n;
-                        var n34: Int;
-                        n34 = (n32 < 0 ? -n32 : n32);
-                        var n35: Int;
-                        n35 = (n33 < 0 ? -n33 : n33);
+                        var diff: Int;
+                        diff = eCenterCy - centerCy;
+                        var diff2: Int;
+                        diff2 = eCx - cx;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag13: Bool;
-                        flag13 = n34 > n35;
+                        flag13 = absDiff > absDiff2;
                         if (flag13) {
-                            n28 = n2;
-                            n29 = n;
-                            n30 = n4;
-                            n31 = n3;
+                            n28 = centerCy;
+                            n29 = cx;
+                            n30 = eCenterCy;
+                            n31 = eCx;
                         }
                         if (n30 < n28) {
                             var n36: Int;
@@ -555,15 +555,15 @@ class SharkAmmo extends en.loot.Ammo {
                             n29 = n31;
                             n31 = n37;
                         }
-                        var n38: Int;
-                        n38 = n30 - n28;
-                        var n39: Int;
-                        n39 = n31 - n29;
-                        var n40: Int;
-                        var n41: Int = (n39 < 0 ? -n39 : n39);
-                        n40 = Math.floor(n41);
+                        var diff3: Int;
+                        diff3 = n30 - n28;
+                        var diff4: Int;
+                        diff4 = n31 - n29;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n42: Int;
-                        n42 = Math.floor(n38 / 2.0);
+                        n42 = Math.floor(diff3 / 2.0);
                         var n43: Int;
                         n43 = n29;
                         var n44: Int;
@@ -577,10 +577,10 @@ class SharkAmmo extends en.loot.Ammo {
                                     flag14 = false;
                                     break;
                                 }
-                                n42 -= n40;
+                                n42 -= absDiff4;
                                 if (n42 < 0) {
                                     n43 += n44;
-                                    n42 += n38;
+                                    n42 += diff3;
                                 }
                             }
                         } else {
@@ -590,10 +590,10 @@ class SharkAmmo extends en.loot.Ammo {
                                     flag14 = false;
                                     break;
                                 }
-                                n42 -= n40;
+                                n42 -= absDiff4;
                                 if (n42 < 0) {
                                     n43 += n44;
-                                    n42 += n38;
+                                    n42 += diff3;
                                 }
                             }
                         }
@@ -611,13 +611,13 @@ class SharkAmmo extends en.loot.Ammo {
                 this.onDirChange(dir2);
             }
             @:bypassAccessor this.dir = dir2;
-            var value: Float;
+            var ang: Float;
             if (e == null) {
-                value = 0.0;
+                ang = 0.0;
             } else {
-                value = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                ang = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0);
             }
-            this.baseAng = value + Math.random() * 0.15 * (Std.random(2) * 2 - 1);
+            this.baseAng = ang + Math.random() * 0.15 * (Std.random(2) * 2 - 1);
             this.ang = this.baseAng + (0.05 + Math.random() * 0.09999999999999999) * (Std.random(2) * 2 - 1);
             this.snapEntity(e, this.dir);
         }

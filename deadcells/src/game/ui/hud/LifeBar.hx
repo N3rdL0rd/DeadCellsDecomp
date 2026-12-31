@@ -217,12 +217,12 @@ class LifeBar extends h2d.Object {
         this.beHealGrad = hSpriteBE8;
         var beHealGrad: HSpriteBE = this.beHealGrad;
         var rtChannelWeight: Float = 1.0;
-        var value: Float = (((16777215 : UInt) >>> 16) : UInt);
-        beHealGrad.r = libs.MLib.round(value + ((((16776960 : UInt) >>> 16) : UInt) - value) * rtChannelWeight) / 255.0;
-        var value2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        beHealGrad.g = libs.MLib.round(value2 + ((((16776960 : UInt) >>> 8 & 255) : UInt) - value2) * rtChannelWeight) / 255.0;
-        var value3: Float = (((16777215 : UInt) & 255) : UInt);
-        beHealGrad.b = libs.MLib.round(value3 + ((((16776960 : UInt) & 255) : UInt) - value3) * rtChannelWeight) / 255.0;
+        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+        beHealGrad.r = libs.MLib.round(red + ((((16776960 : UInt) >>> 16) : UInt) - red) * rtChannelWeight) / 255.0;
+        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        beHealGrad.g = libs.MLib.round(green + ((((16776960 : UInt) >>> 8 & 255) : UInt) - green) * rtChannelWeight) / 255.0;
+        var blue: Float = (((16777215 : UInt) & 255) : UInt);
+        beHealGrad.b = libs.MLib.round(blue + ((((16776960 : UInt) & 255) : UInt) - blue) * rtChannelWeight) / 255.0;
         this.fInfection = new h2d.Flow(this);
         this.buffFlow = new h2d.Flow(this);
         this.buffFlow.set_visible(false);
@@ -237,23 +237,23 @@ class LifeBar extends h2d.Object {
         }
         if (this.curState.life != 100.0) {
             var oldStateLife: Float = this.oldState.life;
-            var value4: Float = (this.curState.life - oldStateLife) * this.stateFade + oldStateLife;
+            var oldLife: Float = (this.curState.life - oldStateLife) * this.stateFade + oldStateLife;
             this.curState.life = 100.0;
             this.updateContent();
             if (!this.isInit) {
                 var oldStateLife2: Float;
                 oldStateLife2 = this.oldState.life;
-                if (value4 < (this.curState.life - oldStateLife2) * this.stateFade + oldStateLife2) {
+                if (oldLife < (this.curState.life - oldStateLife2) * this.stateFade + oldStateLife2) {
                     var oldStateLife3: Float;
                     oldStateLife3 = this.oldState.life;
-                    this.onHeal(value4, (this.curState.life - oldStateLife3) * this.stateFade + oldStateLife3);
+                    this.onHeal(oldLife, (this.curState.life - oldStateLife3) * this.stateFade + oldStateLife3);
                 }
                 var oldStateLife4: Float;
                 oldStateLife4 = this.oldState.life;
-                if ((this.curState.life - oldStateLife4) * this.stateFade + oldStateLife4 < value4) {
+                if ((this.curState.life - oldStateLife4) * this.stateFade + oldStateLife4 < oldLife) {
                     var oldStateLife5: Float;
                     oldStateLife5 = this.oldState.life;
-                    this.onDamage(value4, (this.curState.life - oldStateLife5) * this.stateFade + oldStateLife5);
+                    this.onDamage(oldLife, (this.curState.life - oldStateLife5) * this.stateFade + oldStateLife5);
                 }
             }
         }
@@ -517,23 +517,23 @@ class LifeBar extends h2d.Object {
         var life2: Float = cast(life, Float);
         if (this.curState.life != life2) {
             var oldStateLife: Float = this.oldState.life;
-            var value: Float = (this.curState.life - oldStateLife) * this.stateFade + oldStateLife;
+            var oldLife: Float = (this.curState.life - oldStateLife) * this.stateFade + oldStateLife;
             this.curState.life = life2;
             this.updateContent();
             if (!this.isInit) {
                 var oldStateLife2: Float;
                 oldStateLife2 = this.oldState.life;
-                if (value < (this.curState.life - oldStateLife2) * this.stateFade + oldStateLife2) {
+                if (oldLife < (this.curState.life - oldStateLife2) * this.stateFade + oldStateLife2) {
                     var oldStateLife3: Float;
                     oldStateLife3 = this.oldState.life;
-                    this.onHeal(value, (this.curState.life - oldStateLife3) * this.stateFade + oldStateLife3);
+                    this.onHeal(oldLife, (this.curState.life - oldStateLife3) * this.stateFade + oldStateLife3);
                 }
                 var oldStateLife4: Float;
                 oldStateLife4 = this.oldState.life;
-                if ((this.curState.life - oldStateLife4) * this.stateFade + oldStateLife4 < value) {
+                if ((this.curState.life - oldStateLife4) * this.stateFade + oldStateLife4 < oldLife) {
                     var oldStateLife5: Float;
                     oldStateLife5 = this.oldState.life;
-                    this.onDamage(value, (this.curState.life - oldStateLife5) * this.stateFade + oldStateLife5);
+                    this.onDamage(oldLife, (this.curState.life - oldStateLife5) * this.stateFade + oldStateLife5);
                 }
             }
         }
@@ -544,21 +544,21 @@ class LifeBar extends h2d.Object {
         }
         if (this.curState.bonusLife != 0.0) {
             var oldStateBonusLife: Float = this.oldState.bonusLife;
-            var value2: Float = (this.curState.bonusLife - oldStateBonusLife) * this.stateFade + oldStateBonusLife;
+            var oldBonusLife: Float = (this.curState.bonusLife - oldStateBonusLife) * this.stateFade + oldStateBonusLife;
             this.curState.bonusLife = 0.0;
             this.updateContent();
             var flag: Bool;
             if (!this.isInit) {
                 var oldStateBonusLife2: Float;
                 oldStateBonusLife2 = this.oldState.bonusLife;
-                flag = (this.curState.bonusLife - oldStateBonusLife2) * this.stateFade + oldStateBonusLife2 < value2;
+                flag = (this.curState.bonusLife - oldStateBonusLife2) * this.stateFade + oldStateBonusLife2 < oldBonusLife;
             } else {
                 flag = false;
             }
             if (flag) {
                 var oldStateBonusLife3: Float;
                 oldStateBonusLife3 = this.oldState.bonusLife;
-                this.onDamageBonus(value2, (this.curState.bonusLife - oldStateBonusLife3) * this.stateFade + oldStateBonusLife3);
+                this.onDamageBonus(oldBonusLife, (this.curState.bonusLife - oldStateBonusLife3) * this.stateFade + oldStateBonusLife3);
             }
         }
         this.healTrail = cast(max, Float);
@@ -709,15 +709,15 @@ class LifeBar extends h2d.Object {
                     beBackground = hSpriteBE;
                     var rtChannelWeight53: Float = 1.0;
                     {
-                    var value: Float = (((16777215 : UInt) >>> 16) : UInt);
-                    var value2: Float = value + ((((3487029 : UInt) >>> 16) : UInt) - value) * rtChannelWeight53;
-                    beBackground.r = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) / 255.0;
+                    var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+                    var mixedRed: Float = red + ((((3487029 : UInt) >>> 16) : UInt) - red) * rtChannelWeight53;
+                    beBackground.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
                     var outerWid: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                    var value3: Float = outerWid + ((((3487029 : UInt) >>> 8 & 255) : UInt) - outerWid) * rtChannelWeight53;
-                    beBackground.g = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) / 255.0;
-                    var value4: Float = (((16777215 : UInt) & 255) : UInt);
-                    var value5: Float = value4 + ((((3487029 : UInt) & 255) : UInt) - value4) * rtChannelWeight53;
-                    beBackground.b = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) / 255.0;
+                    var mixedGreen: Float = outerWid + ((((3487029 : UInt) >>> 8 & 255) : UInt) - outerWid) * rtChannelWeight53;
+                    beBackground.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+                    var blue: Float = (((16777215 : UInt) & 255) : UInt);
+                    var mixedBlue: Float = blue + ((((3487029 : UInt) & 255) : UInt) - blue) * rtChannelWeight53;
+                    beBackground.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
                     }
                     var assetsUi3: SpriteLib = Assets.ui;
                     if (activeBatchStep.tile.isDisposed() && assetsUi3.pages.length == 1) {
@@ -733,15 +733,15 @@ class LifeBar extends h2d.Object {
                     beActiveStep = hSpriteBE2;
                     var rtChannelWeight74: Float = 1.0;
                     {
-                    var value6: Float = (((16777215 : UInt) >>> 16) : UInt);
-                    var value7: Float = value6 + ((((16744448 : UInt) >>> 16) : UInt) - value6) * rtChannelWeight74;
-                    beActiveStep.r = Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) / 255.0;
-                    var value8: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                    var value9: Float = value8 + ((((16744448 : UInt) >>> 8 & 255) : UInt) - value8) * rtChannelWeight74;
-                    beActiveStep.g = Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) / 255.0;
-                    var value10: Float = (((16777215 : UInt) & 255) : UInt);
-                    var value11: Float = value10 + ((((16744448 : UInt) & 255) : UInt) - value10) * rtChannelWeight74;
-                    beActiveStep.b = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) / 255.0;
+                    var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+                    var mixedRed: Float = red + ((((16744448 : UInt) >>> 16) : UInt) - red) * rtChannelWeight74;
+                    beActiveStep.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+                    var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                    var mixedGreen: Float = green + ((((16744448 : UInt) >>> 8 & 255) : UInt) - green) * rtChannelWeight74;
+                    beActiveStep.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+                    var blue: Float = (((16777215 : UInt) & 255) : UInt);
+                    var mixedBlue: Float = blue + ((((16744448 : UInt) & 255) : UInt) - blue) * rtChannelWeight74;
+                    beActiveStep.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
                     }
                     this.fInfection.addChild(activeBatchStep);
                 } else {
@@ -764,11 +764,11 @@ class LifeBar extends h2d.Object {
                     if (value12 == null) {
                         value12 = 1.0;
                     }
-                    var n2: Int = Std.int(cast(value12, Float) * 255.0) << 24 | (i < fullStep ? 16744448 : 3487029);
-                    stepColor.x = (n2 >> 16 & 255) / 255.0;
-                    stepColor.y = (n2 >> 8 & 255) / 255.0;
-                    stepColor.z = (n2 & 255) / 255.0;
-                    stepColor.w = (n2 >>> 24) / 255.0;
+                    var color: Int = Std.int(cast(value12, Float) * 255.0) << 24 | (i < fullStep ? 16744448 : 3487029);
+                    stepColor.x = (color >> 16 & 255) / 255.0;
+                    stepColor.y = (color >> 8 & 255) / 255.0;
+                    stepColor.z = (color & 255) / 255.0;
+                    stepColor.w = (color >>> 24) / 255.0;
                     steps.push(step);
                 }
             }
@@ -786,7 +786,7 @@ class LifeBar extends h2d.Object {
             var n5: Int;
             var outerWid: Float;
             var value13: Float;
-            var value4: h2d.Flow;
+            var flow: h2d.Flow;
             var n6: Null<Int>;
             if (infectionValue > 0.0 || isAlwaysShown) {
                     outerWid2 = this.oldState.outerWid;

@@ -27,8 +27,8 @@ class BackShield extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/goat.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.goat_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/goat.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.goat_n));
         var spr: HSprite = this.spr;
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
@@ -41,7 +41,7 @@ class BackShield extends en.Mob {
             return false;
         });
         this.spr.get_anim().registerStateAnim("fall", 3, null, function(): Bool {
-            var get2: LevelMap;
+            var levelMap4: LevelMap;
             var levelMap: LevelMap;
             var arg0Yr: Float;
             var levelMap2: LevelMap;
@@ -51,11 +51,11 @@ class BackShield extends en.Mob {
             var flag2: Bool;
             if (this._level != null) {
                 if (this._level == null) {
-                    get2 = null;
+                    levelMap4 = null;
                 } else {
-                    get2 = this._level.map;
+                    levelMap4 = this._level.map;
                 }
-                if (get2 != null) {
+                if (levelMap4 != null) {
                     if (this._level == null) {
                         levelMap = null;
                     } else {
@@ -109,7 +109,7 @@ class BackShield extends en.Mob {
             return !flag2;
         });
         this.spr.get_anim().registerStateAnim("land", 2, null, function(): Bool {
-            var get2: LevelMap;
+            var levelMap4: LevelMap;
             var levelMap: LevelMap;
             var arg0Yr: Float;
             var levelMap2: LevelMap;
@@ -118,11 +118,11 @@ class BackShield extends en.Mob {
             var levelMap3: LevelMap;
             if (this._level != null) {
                 if (this._level == null) {
-                    get2 = null;
+                    levelMap4 = null;
                 } else {
-                    get2 = this._level.map;
+                    levelMap4 = this._level.map;
                 }
-                if (get2 != null) {
+                if (levelMap4 != null) {
                     if (this._level == null) {
                         levelMap = null;
                     } else {
@@ -174,7 +174,7 @@ class BackShield extends en.Mob {
             return false;
         });
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
-            var get2: LevelMap;
+            var levelMap4: LevelMap;
             var levelMap: LevelMap;
             var arg0Yr: Float;
             var levelMap2: LevelMap;
@@ -184,11 +184,11 @@ class BackShield extends en.Mob {
             var flag3: Bool;
             if (this._level != null) {
                 if (this._level == null) {
-                    get2 = null;
+                    levelMap4 = null;
                 } else {
-                    get2 = this._level.map;
+                    levelMap4 = this._level.map;
                 }
-                if (get2 != null) {
+                if (levelMap4 != null) {
                     if (this._level == null) {
                         levelMap = null;
                     } else {
@@ -269,27 +269,27 @@ class BackShield extends en.Mob {
         this.spr.get_anim().play("atk", null, null);
         var d: Int = this.dir * 3;
         this._level.fx.entityHorizontalTeleport(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0 + d * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16742656);
-        var value: Float = this.dir * 0.33;
+        var dx: Float = this.dir * 0.33;
         if (this.life > 0 && !this.destroyed) {
-            var n: Int = (value > 0.0 ? 1 : -1);
-            var value2: Float = 0.5 + (this.dx + this.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var signDx: Int = (dx > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
+            var absDiff: Float;
             if (this.get_pf() == null) {
-                value3 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value4: Float = this.cx + this.xr;
+                var cellX: Float = this.cx + this.xr;
                 var left: Int;
-                if (n == -1) {
+                if (signDx == -1) {
                     left = this.get_pf().left;
                 } else {
                     var pf: Platform = this.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float = value4 - left;
-                value3 = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float = cellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value2 < value3) {
-                this.bump(value, 0.0, true);
+            if (value2 < absDiff) {
+                this.bump(dx, 0.0, true);
             }
         }
     };
@@ -395,9 +395,9 @@ class BackShield extends en.Mob {
         } else {
             if (super.lookAtDelayed(this.aTarget)) {
                 if (super.get_pf() != this.aTarget.get_pf()) {
-                    var value: Float;
-                    value = this.cx - this.aTarget.cx;
-                    if ((value < 0.0 ? -value : value) <= 1.0) {
+                    var dx: Float;
+                    dx = this.cx - this.aTarget.cx;
+                    if ((dx < 0.0 ? -dx : dx) <= 1.0) {
                         this.move.stop();
                     } else {
                         var minDist: Int;
@@ -405,12 +405,12 @@ class BackShield extends en.Mob {
                         var aTarget3: Entity;
                         aTarget3 = this.aTarget;
                         var dir: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
-                        var value2: Float;
+                        var absDiff: Float;
                         if (super.get_pf() == null) {
-                            value2 = 0.0;
+                            absDiff = 0.0;
                         } else {
-                            var value3: Float;
-                            value3 = this.cx + this.xr;
+                            var cellX: Float;
+                            cellX = this.cx + this.xr;
                             var left: Int;
                             if (dir == -1) {
                                 left = super.get_pf().left;
@@ -419,12 +419,12 @@ class BackShield extends en.Mob {
                                 pf = super.get_pf();
                                 left = pf.left + pf.wid - 1 + 1;
                             }
-                            var value4: Float;
-                            value4 = value3 - left;
-                            value2 = (value4 < 0.0 ? -value4 : value4);
+                            var diff: Float;
+                            diff = cellX - left;
+                            absDiff = (diff < 0.0 ? -diff : diff);
                         }
                         var d: Int;
-                        d = Std.int(value2);
+                        d = Std.int(absDiff);
                         if (d < minDist && !this.cd.hasSetF("backDash", 1.2 * this.cd.baseFps, false) && !super.hasSkillCharging()) {
                             var mvWalk: tool.mv.MobWalk;
                             mvWalk = super.get_mvWalk();
@@ -451,18 +451,18 @@ class BackShield extends en.Mob {
                 } else {
                     var aTarget5: Entity;
                     aTarget5 = this.aTarget;
-                    var value5: Float;
+                    var distSq: Float;
                     if (aTarget5 == null) {
-                        value5 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var roundtripScale:Float = 0.020833333333333332;
-                        var value6: Float;
-                        value6 = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
-                        var value7: Float;
-                        value7 = this.cy + this.yr - roundtripScale * this.hei - (aTarget5.cy + aTarget5.yr - roundtripScale * aTarget5.hei);
-                        value5 = value6 * value6 + value7 * value7;
+                        var dx: Float;
+                        dx = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
+                        var centerY: Float;
+                        centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget5.cy + aTarget5.yr - roundtripScale * aTarget5.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    if (value5 >= 49.0) {
+                    if (distSq >= 49.0) {
                         this.move.goto(this.aTarget.cx, this.aTarget.cy);
                     } else {
                         this.move.stop();

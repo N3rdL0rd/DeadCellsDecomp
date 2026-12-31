@@ -112,9 +112,9 @@ class Banker extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -141,13 +141,13 @@ class Banker extends en.inter.Npc {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames: Float;
-                        if (get4 == null) {
+                        if (toolCdInst == null) {
                             frames = 0.0;
                         } else {
-                            frames = get4.frames;
+                            frames = toolCdInst.frames;
                         }
                         cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
@@ -163,13 +163,13 @@ class Banker extends en.inter.Npc {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames2: Float;
-                        if (get6 == null) {
+                        if (toolCdInst == null) {
                             frames2 = 0.0;
                         } else {
-                            frames2 = get6.frames;
+                            frames2 = toolCdInst.frames;
                         }
                         cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
@@ -185,13 +185,13 @@ class Banker extends en.inter.Npc {
                         cd8 = this.cd;
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
-                        var get8: tool.Cooldown.ToolCdInst;
-                        get8 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames3: Float;
-                        if (get8 == null) {
+                        if (toolCdInst == null) {
                             frames3 = 0.0;
                         } else {
-                            frames3 = get8.frames;
+                            frames3 = toolCdInst.frames;
                         }
                         cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
@@ -207,13 +207,13 @@ class Banker extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                         var frames4: Float;
-                        if (get2 == null) {
+                        if (toolCdInst == null) {
                             frames4 = 0.0;
                         } else {
-                            frames4 = get2.frames;
+                            frames4 = toolCdInst.frames;
                         }
                         cd2.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();

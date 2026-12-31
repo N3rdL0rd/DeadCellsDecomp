@@ -447,18 +447,18 @@ class QueenArena extends BiomeDisp {
                     var frontInfColor: Int = cast(frontInf.color, Int);
                     {
                         var rtChannelWeight: Float = 1.0;
-                        var value2: Float = (((16777215 : UInt) >>> 16) : UInt);
-                        var value3: Float = ((frontInfColor >>> 16) : UInt);
-                        var value4: Float = value2 + (value3 - value2) * rtChannelWeight;
-                        p.r = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
-                        var value5: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                        var value6: Float = ((frontInfColor >>> 8 & 255) : UInt);
-                        var value7: Float = value5 + (value6 - value5) * rtChannelWeight;
-                        p.g = Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) / 255.0;
-                        var value8: Float = (((16777215 : UInt) & 255) : UInt);
-                        var value9: Float = ((frontInfColor & 255) : UInt);
-                        var value10: Float = value8 + (value9 - value8) * rtChannelWeight;
-                        p.b = Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) / 255.0;
+                        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+                        var red2: Float = ((frontInfColor >>> 16) : UInt);
+                        var mixedRed: Float = red + (red2 - red) * rtChannelWeight;
+                        p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+                        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                        var green2: Float = ((frontInfColor >>> 8 & 255) : UInt);
+                        var mixedGreen: Float = green + (green2 - green) * rtChannelWeight;
+                        p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+                        var blue: Float = (((16777215 : UInt) & 255) : UInt);
+                        var blue2: Float = ((frontInfColor & 255) : UInt);
+                        var mixedBlue: Float = blue + (blue2 - blue) * rtChannelWeight;
+                        p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
                     }
                     p.setFadeS(rnd(0.7, 1.0), 0.0, 1.0);
                     p.dx = rnd(0.0, 0.5, true);
@@ -554,8 +554,8 @@ class QueenArena extends BiomeDisp {
                     p.playAnimAndKill(fxCommon, id, rnd(0.5, 1.5));
                     var value11: Float = i * rnd(0.5, 0.5);
 
-                    var value12: Float = value11 * p.fps;
-                    p.delayF = value12;
+                    var delayF: Float = value11 * p.fps;
+                    p.delayF = delayF;
                 }
             }
             var cd4: Cooldown = this.cd;
@@ -568,14 +568,14 @@ class QueenArena extends BiomeDisp {
 
     public override function update(): Void {
         super.update();
-        var n: Int = this.flameFxBefore.length - 1;
-        for (i in 1...n) {
+        var prevFlameFxBeforeCount: Int = this.flameFxBefore.length - 1;
+        for (i in 1...prevFlameFxBeforeCount) {
             var value: Float;
             value = this.flameFxBefore[i].baseScale + (0.01 + Math.random() * 0.01) * (Std.random(2) * 2 - 1);
             this.flameFxBefore[i].baseScale = (value < 0.5 ? 0.5 : (value > 1.5 ? 1.5 : value));
         }
-        var n2: Int = this.flameFxBehind.length - 1;
-        for (i in 1...n2) {
+        var prevFlameFxBehindCount: Int = this.flameFxBehind.length - 1;
+        for (i in 1...prevFlameFxBehindCount) {
             var value2: Float;
             value2 = this.flameFxBehind[i].baseScale + (0.01 + Math.random() * 0.01) * (Std.random(2) * 2 - 1);
             this.flameFxBehind[i].baseScale = (value2 < 0.5 ? 0.5 : (value2 > 1.5 ? 1.5 : value2));

@@ -44,8 +44,8 @@ class Spiker extends en.Mob {
         this.skewTimer = 0.0;
         this.squash = 0.0;
         this.spikes = ([] : Array<{ var e: HSprite; var s: Float; var t: Float; }>);
-        var get2: SpriteLib = Assets.lib.get("atlas/mushroom.atlas");
-        super.initSprite(get2, "idle", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.mushroom_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/mushroom.atlas");
+        super.initSprite(lib, "idle", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.mushroom_n));
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
@@ -98,7 +98,7 @@ class Spiker extends en.Mob {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(inf.radius);
         atk.canUseOn = (e) -> {
-        var value: Float;
+        var dist: Float;
         var this2: Float;
         var eFrame2: Bool;
         var n2: Int;
@@ -116,87 +116,87 @@ class Spiker extends en.Mob {
         var flag: Bool;
         if (diffLayer >= 1) {
             if (e == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value3: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value3 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var rpHalf = 0.020833333333333332;
                     this2 = this.cx + this.xr - (e.cx + e.xr);
-                    var value4: Float = this.cy + this.yr - rpHalf * this.hei - (e.cy + e.yr - rpHalf * e.hei);
-                    value3 = this2 * this2 + value4 * value4;
+                    var centerY: Float = this.cy + this.yr - rpHalf * this.hei - (e.cy + e.yr - rpHalf * e.hei);
+                    distSq = this2 * this2 + centerY * centerY;
                 }
-                value = Math.sqrt(value3);
+                dist = Math.sqrt(distSq);
             }
-            if (!(ccDist < value)) {
+            if (!(ccDist < dist)) {
                             var flag2: Bool;
                 var tr0_var361_2: Bool;
-                var tr0_var9: level.LevelMap;
-                var tr0_var129: level.LevelMap;
-                var tr0_var16: level.LevelMap;
-                var tr0_var215: level.LevelMap;
-                var tr0_var41: level.LevelTypes.SpotFlags;
-                var tr0_var231: level.LevelMap;
-                var tr0_var35: level.LevelMap;
-                var tr0_var322: level.LevelMap;
-                var tr0_var332: level.LevelTypes.SpotFlags;
+                var levelMap: level.LevelMap;
+                var levelMap2: level.LevelMap;
+                var levelMap3: level.LevelMap;
+                var levelMap4: level.LevelMap;
+                var fastSpot: level.LevelTypes.SpotFlags;
+                var levelMap5: level.LevelMap;
+                var levelMap6: level.LevelMap;
+                var levelMap7: level.LevelMap;
+                var fastSpot2: level.LevelTypes.SpotFlags;
                 var tr0_var354: Int;
-                var tr0_var364: level.LevelMap;
-                var tr0_var397: level.LevelMap;
-                var tr0_var451: level.LevelMap;
-                var tr0_var461: level.LevelTypes.SpotFlags;
-                var tr0_var480: level.LevelMap;
-                var tr0_var516: level.LevelMap;
-                var tr0_var573: level.LevelMap;
-                var tr0_var584: level.LevelTypes.SpotFlags;
+                var levelMap8: level.LevelMap;
+                var levelMap9: level.LevelMap;
+                var levelMap10: level.LevelMap;
+                var fastSpot3: level.LevelTypes.SpotFlags;
+                var levelMap11: level.LevelMap;
+                var levelMap12: level.LevelMap;
+                var levelMap13: level.LevelMap;
+                var fastSpot4: level.LevelTypes.SpotFlags;
                 var tr0_var615: Int;
                 var tr0_rtFlag0:Bool = false;
                 var tr0_rtLimit0:Null<Int> = null;
                 var tr0_rtOwner0:Entity = this;
-                var tr0_var13: Bool;
+                var hasColl: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     if (this._level == null) {
-                        tr0_var9 = null;
+                        levelMap = null;
                     } else {
-                        tr0_var9 = this._level.map;
+                        levelMap = this._level.map;
                     }
                     var tr0_eCx: Int = e.cx;
                     var tr0_eCy: Int = e.cy;
-                    tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                    hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
                 } else {
-                    tr0_var13 = false;
+                    hasColl = false;
                 }
-                if (tr0_var13) {
+                if (hasColl) {
                     tr0_var361_2 = this.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || this.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
-                    var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                    var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                    var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                    var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                    var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                    var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                    var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                     if (tr0_rtLimit0 != null) {
-                        var tr0_var127: Int = tr0_var95;
-                        var tr0_var29: Int = tr0_var106;
-                        var tr0_var30: Int = tr0_var115;
-                        var tr0_var31: Int = tr0_var126;
+                        var tr0_var127: Int = cx;
+                        var tr0_var29: Int = centerCy;
+                        var tr0_var30: Int = eCx;
+                        var tr0_var31: Int = eCenterCy;
                         if (tr0_rtOwner0._level == null) {
-                            tr0_var129 = null;
+                            levelMap2 = null;
                         } else {
-                            tr0_var129 = tr0_rtOwner0._level.map;
+                            levelMap2 = tr0_rtOwner0._level.map;
                         }
                         var tr0_var37: Bool;
-                        if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                        if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                             if (tr0_rtFlag0) {
                                 if (tr0_rtOwner0._level == null) {
-                                    tr0_var16 = null;
+                                    levelMap3 = null;
                                 } else {
-                                    tr0_var16 = tr0_rtOwner0._level.map;
+                                    levelMap3 = tr0_rtOwner0._level.map;
                                 }
-                                if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                    if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                        if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                            var tr0_rtIndex = tr0_var106 - 1;
-                                            tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                                if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                    if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                        if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                            var tr0_rtIndex = centerCy - 1;
+                                            tr0_var37 = cx >= 0 && cx < levelMap3.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap3.hei && levelMap3.collisions[cx + (tr0_rtIndex) * levelMap3.wid] & 512 != 0;
                                         } else {
                                             tr0_var37 = true;
                                         }
@@ -215,17 +215,17 @@ class Spiker extends en.Mob {
                         var tr0_var40: Bool;
                         if (!tr0_var37) {
                             if (tr0_rtOwner0._level == null) {
-                                tr0_var215 = null;
+                                levelMap4 = null;
                             } else {
-                                tr0_var215 = tr0_rtOwner0._level.map;
+                                levelMap4 = tr0_rtOwner0._level.map;
                             }
                             var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                            var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                            if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                            var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                            if (cellIdx >= levelMap4.fastSpots.length) {
                                 tr0_var40 = false;
                             } else {
-                                tr0_var41 = tr0_var215.fastSpots[tr0_var220];
-                                if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                fastSpot = levelMap4.fastSpots[cellIdx];
+                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                             }
                         } else {
                             tr0_var40 = true;
@@ -233,23 +233,23 @@ class Spiker extends en.Mob {
                         var tr0_var341: Bool;
                         if (tr0_var40) {
                             if (tr0_rtOwner0._level == null) {
-                                tr0_var231 = null;
+                                levelMap5 = null;
                             } else {
-                                tr0_var231 = tr0_rtOwner0._level.map;
+                                levelMap5 = tr0_rtOwner0._level.map;
                             }
                             var tr0_var44: Bool;
-                            if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                            if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var35 = null;
+                                        levelMap6 = null;
                                     } else {
-                                        tr0_var35 = tr0_rtOwner0._level.map;
+                                        levelMap6 = tr0_rtOwner0._level.map;
                                     }
-                                    if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                        if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                            if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                                var tr0_rtIndex = tr0_var126 - 1;
-                                                tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                    if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                                        if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                            if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                                var tr0_rtIndex = eCenterCy - 1;
+                                                tr0_var44 = eCx >= 0 && eCx < levelMap6.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (tr0_rtIndex) * levelMap6.wid] & 512 != 0;
                                             } else {
                                                 tr0_var44 = true;
                                             }
@@ -268,17 +268,17 @@ class Spiker extends en.Mob {
                             var tr0_var45: Bool;
                             if (!tr0_var44) {
                                 if (tr0_rtOwner0._level == null) {
-                                    tr0_var322 = null;
+                                    levelMap7 = null;
                                 } else {
-                                    tr0_var322 = tr0_rtOwner0._level.map;
+                                    levelMap7 = tr0_rtOwner0._level.map;
                                 }
                                 var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                                var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                                if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                                var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     tr0_var45 = false;
                                 } else {
-                                    tr0_var332 = tr0_var322.fastSpots[tr0_var327];
-                                    if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
+                                    if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -290,16 +290,16 @@ class Spiker extends en.Mob {
                         if (tr0_var341) {
                             tr0_var361_2 = false;
                         } else {
-                            var tr0_var344: Int = tr0_var126 - tr0_var106;
-                            var tr0_var345: Int = tr0_var115 - tr0_var95;
-                            var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                            var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                            var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                            var diff: Int = eCenterCy - centerCy;
+                            var diff2: Int = eCx - cx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var tr0_var350: Bool = absDiff > absDiff2;
                             if (tr0_var350) {
-                                tr0_var127 = tr0_var106;
-                                tr0_var29 = tr0_var95;
-                                tr0_var30 = tr0_var126;
-                                tr0_var31 = tr0_var115;
+                                tr0_var127 = centerCy;
+                                tr0_var29 = cx;
+                                tr0_var30 = eCenterCy;
+                                tr0_var31 = eCx;
                             }
                             if (tr0_var30 < tr0_var127) {
                                 var tr0_var351: Int = tr0_var127;
@@ -309,34 +309,34 @@ class Spiker extends en.Mob {
                                 tr0_var29 = tr0_var31;
                                 tr0_var31 = tr0_var352;
                             }
-                            var tr0_var353: Int = tr0_var30 - tr0_var127;
-                            var tr0_var354: Int = tr0_var31 - tr0_var29;
-                            var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                            var tr0_var356: Int = Math.floor(tr0_var356T);
-                            var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                            var diff3: Int = tr0_var30 - tr0_var127;
+                            var diff4: Int = tr0_var31 - tr0_var29;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            var absDiff4: Int = Math.floor(absDiff3);
+                            var tr0_var360: Int = Math.floor(diff3 / 2.0);
                             var tr0_var49: Int = tr0_var29;
                             var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                             var tr0_var361: Bool = true;
                             if (tr0_var350) {
-                                for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
+                                for (i in tr0_var127...(tr0_var30 + 1)) {
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var364 = null;
+                                        levelMap8 = null;
                                     } else {
-                                        tr0_var364 = tr0_rtOwner0._level.map;
+                                        levelMap8 = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var58: Bool;
-                                    if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                    if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var397 = null;
+                                                levelMap9 = null;
                                             } else {
-                                                tr0_var397 = tr0_rtOwner0._level.map;
+                                                levelMap9 = tr0_rtOwner0._level.map;
                                             }
-                                            if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                                if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                    if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                        var tr0_rtIndex = tr0_var362 - 1;
-                                                        tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                            if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                                if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
+                                                    if (levelMap9.hasColl(tr0_var49, i + 1)) {
+                                                        var tr0_rtIndex = i - 1;
+                                                        tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap9.hei && levelMap9.collisions[tr0_var49 + (tr0_rtIndex) * levelMap9.wid] & 512 != 0;
                                                     } else {
                                                         tr0_var58 = true;
                                                     }
@@ -355,17 +355,17 @@ class Spiker extends en.Mob {
                                     var tr0_var60: Bool;
                                     if (!tr0_var58) {
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var451 = null;
+                                            levelMap10 = null;
                                         } else {
-                                            tr0_var451 = tr0_rtOwner0._level.map;
+                                            levelMap10 = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                        var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                        if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                        var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
+                                        if (cellIdx >= levelMap10.fastSpots.length) {
                                             tr0_var60 = false;
                                         } else {
-                                            tr0_var461 = tr0_var451.fastSpots[tr0_var456];
-                                            if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
+                                            if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -374,33 +374,33 @@ class Spiker extends en.Mob {
                                         tr0_var361 = false;
                                         break;
                                     }
-                                    var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                    tr0_var360 = tr0_var471;
-                                    if (tr0_var471 < 0) {
+                                    var diff: Int = tr0_var360 - absDiff4;
+                                    tr0_var360 = diff;
+                                    if (diff < 0) {
                                         tr0_var49 += tr0_var50;
-                                        tr0_var360 += tr0_var353;
+                                        tr0_var360 += diff3;
                                     }
                                 }
                             } else {
-                                for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
+                                for (i in tr0_var127...(tr0_var30 + 1)) {
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var480 = null;
+                                        levelMap11 = null;
                                     } else {
-                                        tr0_var480 = tr0_rtOwner0._level.map;
+                                        levelMap11 = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var571: Bool;
-                                    if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                    if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var516 = null;
+                                                levelMap12 = null;
                                             } else {
-                                                tr0_var516 = tr0_rtOwner0._level.map;
+                                                levelMap12 = tr0_rtOwner0._level.map;
                                             }
-                                            if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                                if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                    if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                            if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
+                                                if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
+                                                    if (levelMap12.hasColl(i, tr0_var49 + 1)) {
                                                         var tr0_rtIndex = tr0_var49 - 1;
-                                                        tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                        tr0_var571 = i >= 0 && i < levelMap12.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap12.hei && levelMap12.collisions[i + (tr0_rtIndex) * levelMap12.wid] & 512 != 0;
                                                     } else {
                                                         tr0_var571 = true;
                                                     }
@@ -419,17 +419,17 @@ class Spiker extends en.Mob {
                                     var tr0_var581: Bool;
                                     if (!tr0_var571) {
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var573 = null;
+                                            levelMap13 = null;
                                         } else {
-                                            tr0_var573 = tr0_rtOwner0._level.map;
+                                            levelMap13 = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                        var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                        if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                        var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
+                                        if (cellIdx >= levelMap13.fastSpots.length) {
                                             tr0_var581 = false;
                                         } else {
-                                            tr0_var584 = tr0_var573.fastSpots[tr0_var578];
-                                            if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
+                                            if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                         }
                                     } else {
                                         tr0_var581 = true;
@@ -438,35 +438,35 @@ class Spiker extends en.Mob {
                                         tr0_var361 = false;
                                         break;
                                     }
-                                    var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                    tr0_var360 = tr0_var594;
-                                    if (tr0_var594 < 0) {
+                                    var diff: Int = tr0_var360 - absDiff4;
+                                    tr0_var360 = diff;
+                                    if (diff < 0) {
                                         tr0_var49 += tr0_var50;
-                                        tr0_var360 += tr0_var353;
+                                        tr0_var360 += diff3;
                                     }
                                 }
                             }
                             tr0_var361_2 = tr0_var361;
                         }
                     } else {
-                        var tr0_var598: Int = tr0_var95;
-                        var tr0_var599: Int = tr0_var106;
-                        var tr0_var600: Int = tr0_var115;
-                        var tr0_var601: Int = tr0_var126;
+                        var tr0_var598: Int = cx;
+                        var tr0_var599: Int = centerCy;
+                        var tr0_var600: Int = eCx;
+                        var tr0_var601: Int = eCenterCy;
                         var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                        if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                        if (!(tr0_var61(cx, centerCy) && tr0_var61(eCx, eCenterCy))) {
                             tr0_var361_2 = false;
                         } else {
-                            var tr0_var605: Int = tr0_var126 - tr0_var106;
-                            var tr0_var606: Int = tr0_var115 - tr0_var95;
-                            var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                            var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                            var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                            var diff: Int = eCenterCy - centerCy;
+                            var diff2: Int = eCx - cx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var tr0_var611: Bool = absDiff > absDiff2;
                             if (tr0_var611) {
-                                tr0_var598 = tr0_var106;
-                                tr0_var599 = tr0_var95;
-                                tr0_var600 = tr0_var126;
-                                tr0_var601 = tr0_var115;
+                                tr0_var598 = centerCy;
+                                tr0_var599 = cx;
+                                tr0_var600 = eCenterCy;
+                                tr0_var601 = eCx;
                             }
                             if (tr0_var600 < tr0_var598) {
                                 var tr0_var612: Int = tr0_var598;
@@ -476,38 +476,38 @@ class Spiker extends en.Mob {
                                 tr0_var599 = tr0_var601;
                                 tr0_var601 = tr0_var613;
                             }
-                            var tr0_var614: Int = tr0_var600 - tr0_var598;
-                            var tr0_var615: Int = tr0_var601 - tr0_var599;
-                            var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                            var tr0_var619: Int = Math.floor(tr0_var619T);
-                            var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                            var diff3: Int = tr0_var600 - tr0_var598;
+                            var diff4: Int = tr0_var601 - tr0_var599;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            var absDiff4: Int = Math.floor(absDiff3);
+                            var tr0_var623: Int = Math.floor(diff3 / 2.0);
                             var tr0_var624: Int = tr0_var599;
                             var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                             var tr0_var626: Bool = true;
                             if (tr0_var611) {
-                                for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                    if (!tr0_var61(tr0_var624, tr0_var630)) {
+                                for (i in tr0_var598...(tr0_var600 + 1)) {
+                                    if (!tr0_var61(tr0_var624, i)) {
                                         tr0_var626 = false;
                                         break;
                                     }
-                                    var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                    tr0_var623 = tr0_var633;
-                                    if (tr0_var633 < 0) {
+                                    var diff: Int = tr0_var623 - absDiff4;
+                                    tr0_var623 = diff;
+                                    if (diff < 0) {
                                         tr0_var624 += tr0_var625;
-                                        tr0_var623 += tr0_var614;
+                                        tr0_var623 += diff3;
                                     }
                                 }
                             } else {
-                                for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                    if (!tr0_var61(tr0_var640, tr0_var624)) {
+                                for (i in tr0_var598...(tr0_var600 + 1)) {
+                                    if (!tr0_var61(i, tr0_var624)) {
                                         tr0_var626 = false;
                                         break;
                                     }
-                                    var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                    tr0_var623 = tr0_var643;
-                                    if (tr0_var643 < 0) {
+                                    var diff: Int = tr0_var623 - absDiff4;
+                                    tr0_var623 = diff;
+                                    if (diff < 0) {
                                         tr0_var624 += tr0_var625;
-                                        tr0_var623 += tr0_var614;
+                                        tr0_var623 += diff3;
                                     }
                                 }
                             }
@@ -559,11 +559,11 @@ class Spiker extends en.Mob {
             this.tcy = (this._level == null ? null : this._level.map).getGroundY(baseX, baseY);
         this.left = baseX;
         while (true) {
-            var value6: Float = this.left - baseX;
-            var value5: Float = (value6 < 0.0 ? -value6 : value6);
+            var diff: Float = this.left - baseX;
+            var absDiff: Float = (diff < 0.0 ? -diff : diff);
             var propsDistance: Float = cast(inf.props.distance, Float);
             var hasColl: Bool;
-            if (propsDistance >= value5) {
+            if (propsDistance >= absDiff) {
                 if (this._level == null) {
                     n5 = null;
                 } else {
@@ -596,11 +596,11 @@ class Spiker extends en.Mob {
         }
         this.right = baseX;
         while (true) {
-            var value7: Float = this.right - baseX;
-            var value8: Float = (value7 < 0.0 ? -value7 : value7);
+            var diff: Float = this.right - baseX;
+            var absDiff: Float = (diff < 0.0 ? -diff : diff);
             var propsDistance2: Float = cast(inf.props.distance, Float);
             var hasColl2: Bool;
-            if (propsDistance2 >= value8) {
+            if (propsDistance2 >= absDiff) {
                 var levelMap5: LevelMap;
                 if (this._level == null) {
                     levelMap5 = null;
@@ -646,17 +646,17 @@ class Spiker extends en.Mob {
             value = true;
         } else {
             var frames: Float = Math.ffloor(value2 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("landFx"));
-            if (get2 == null || !(frames < get2.frames) || !false) {
-                if (frames <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("landFx"));
+            if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
+                if (frames <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        arg0Cd.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        arg0Cd.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(473956352, frames);
                         arg0Cd.fastCheck.set(arg0Cd.key("landFx"), cdInst);
@@ -687,7 +687,7 @@ class Spiker extends en.Mob {
         var this2: en.mob.Spiker;
         var tcy2: Int;
         var levelMap4: Int;
-        var get2: LibGroup;
+        var group: LibGroup;
         var eFrame2: Null<Int>;
         var tcy3: Int;
         this.skewTimer = 0.0;
@@ -727,8 +727,8 @@ class Spiker extends en.Mob {
                             if (id == null || eFrame < 0 || !lib.groups.exists(id)) {
                                 flag5 = false;
                             } else {
-                                get2 = lib.groups.get(id);
-                                flag5 = get2.frames.length > eFrame && get2.frames[eFrame] != null;
+                                group = lib.groups.get(id);
+                                flag5 = group.frames.length > eFrame && group.frames[eFrame] != null;
                             }
                         } else {
                             flag5 = false;

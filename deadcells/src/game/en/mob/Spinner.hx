@@ -32,8 +32,8 @@ class Spinner extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/spinner.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.spinner_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/spinner.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.spinner_n));
         var spr: HSprite = this.spr;
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
@@ -45,7 +45,7 @@ class Spinner extends en.Mob {
         return this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15;
     });
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -55,11 +55,11 @@ class Spinner extends en.Mob {
         var flag2: Bool;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                levelMap4 = null;
             } else {
-                get2 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (get2 != null) {
+            if (levelMap4 != null) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -165,7 +165,7 @@ class Spinner extends en.Mob {
         return false;
     });
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -175,11 +175,11 @@ class Spinner extends en.Mob {
         var flag3: Bool;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                levelMap4 = null;
             } else {
-                get2 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (get2 != null) {
+            if (levelMap4 != null) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -260,11 +260,11 @@ class Spinner extends en.Mob {
     };
         atk.dynOnExecute = function(value: Float): Void {
             this.cd.setF("attacking", (cast(inf.props.duration, Float) + 0.01) * this.cd.baseFps, false);
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("attacking"));
-            this.setAffectS(6, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("attacking"));
+            this.setAffectS(6, (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps);
             this.spr.get_anim().play("atk", null, null).loop(null);
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("attacking"));
-            this.lockAiS((get3 == null ? 0.0 : get3.frames) / this.cd.baseFps + 0.2);
+            var toolCdInst2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("attacking"));
+            this.lockAiS((toolCdInst2 == null ? 0.0 : toolCdInst2.frames) / this.cd.baseFps + 0.2);
             this.spinning = true;
             atk.playReleaseSfx(1.0, this.isSpinning, false, 0.5, null);
         };
@@ -328,12 +328,12 @@ class Spinner extends en.Mob {
                 cd2.setF("atkTick", cast(inf.props.tick, Float) * this.cd.baseFps, false);
                 var dir: Int;
                 dir = this.dir;
-                var value: Float;
+                var absDiff: Float;
                 if (super.get_pf() == null) {
-                    value = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value2: Float;
-                    value2 = this.cx + this.xr;
+                    var cellX: Float;
+                    cellX = this.cx + this.xr;
                     var left: Int;
                     if (dir == -1) {
                         left = super.get_pf().left;
@@ -342,11 +342,11 @@ class Spinner extends en.Mob {
                         pf = super.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var value3: Float;
-                    value3 = value2 - left;
-                    value = (value3 < 0.0 ? -value3 : value3);
+                    var diff: Float;
+                    diff = cellX - left;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                if (value <= 2.0) {
+                if (absDiff <= 2.0) {
                     var dir3: Int;
                     dir3 = (self.dir * -1 >= 0 ? 1 : -1);
                     if (self.onDirChange != null && self.dir != dir3) {
@@ -354,33 +354,33 @@ class Spinner extends en.Mob {
                     }
                     @:bypassAccessor self.dir = dir3;
                 }
-                var value4: Float;
-                value4 = this.dir * cast(inf.props.bump, Float) * super.getMoveSpeedMul();
+                var dx: Float;
+                dx = this.dir * cast(inf.props.bump, Float) * super.getMoveSpeedMul();
                 if (this.life > 0 && !this.destroyed) {
-                    var n: Int;
-                    n = (value4 > 0.0 ? 1 : -1);
+                    var signDx: Int;
+                    signDx = (dx > 0.0 ? 1 : -1);
                     var value5: Float;
-                    value5 = 0.5 + (this.dx + this.bdx + (value4 < 0.0 ? -value4 : value4)) * 5.0;
-                    var value6: Float;
+                    value5 = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
+                    var absDiff: Float;
                     if (super.get_pf() == null) {
-                        value6 = 0.0;
+                        absDiff = 0.0;
                     } else {
-                        var value7: Float;
-                        value7 = this.cx + this.xr;
+                        var cellX: Float;
+                        cellX = this.cx + this.xr;
                         var left2: Int;
-                        if (n == -1) {
+                        if (signDx == -1) {
                             left2 = super.get_pf().left;
                         } else {
                             var pf2: Platform;
                             pf2 = super.get_pf();
                             left2 = pf2.left + pf2.wid - 1 + 1;
                         }
-                        var value8: Float;
-                        value8 = value7 - left2;
-                        value6 = (value8 < 0.0 ? -value8 : value8);
+                        var diff: Float;
+                        diff = cellX - left2;
+                        absDiff = (diff < 0.0 ? -diff : diff);
                     }
-                    if (value5 < value6) {
-                        super.bump(value4, 0.0, true);
+                    if (value5 < absDiff) {
+                        super.bump(dx, 0.0, true);
                     }
                 }
                 if (ui.Console.ME.flags.exists("area")) {
@@ -553,11 +553,11 @@ class Spinner extends en.Mob {
                                         value18 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + hitArea.y;
                                     }
                                 }
-                                var value19: Float;
-                                value19 = (e2.cx + e2.xr) * 24.0;
-                                var value20: Float;
-                                value20 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                                flag = (value17 - value19) * (value17 - value19) + (value18 - value20) * (value18 - value20) <= (hitArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (hitArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
+                                var eX: Float;
+                                eX = (e2.cx + e2.xr) * 24.0;
+                                var eCenterY: Float;
+                                eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                                flag = (value17 - eX) * (value17 - eX) + (value18 - eCenterY) * (value18 - eCenterY) <= (hitArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (hitArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value21: Float;
                                 if (hitArea.relativeTo == null) {
@@ -628,9 +628,9 @@ class Spinner extends en.Mob {
                     if (flag) {
                         tool.atk.AttackUtils.hit(atk, e2);
                         if (atk.isSuccess()) {
-                            var value25: Float;
-                            value25 = cast(inf.props.stunTime, Float) * e2.getDiminishingFactor(2, 1, 6, null);
-                            e2.setAffectS(8, value25);
+                            var sec: Float;
+                            sec = cast(inf.props.stunTime, Float) * e2.getDiminishingFactor(2, 1, 6, null);
+                            e2.setAffectS(8, sec);
                             e2.bump(this.dir * 0.03, 0.0, null);
                         }
                     }

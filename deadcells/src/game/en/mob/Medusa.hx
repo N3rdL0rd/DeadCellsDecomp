@@ -213,18 +213,18 @@ class Medusa extends en.mob.Boss {
         headSnakesPivot.isUndefined = false;
         this.headSnakes.set_visible(false);
         this._level.scroller.addChildAt(this.headSnakes, Const.DP_ROOM_MAIN);
-        var get2: SpriteLib = Assets.lib.get("atlas/Medusa.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Medusa0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/Medusa.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Medusa0_n));
         this.spr.get_anim().registerStateAnim("Fall", 11, 1.0, function(): Bool {
         var levelMap: LevelMap;
         var pivot: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
+        var belowCy: Int;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var list: LevelMap;
+        var levelMap3: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
@@ -241,19 +241,19 @@ class Medusa extends en.mob.Boss {
                     pivot = this._level.map;
                 }
                 arg0Cx = this.cx;
-                n = this.cy + 1;
-                if ((pivot.hasColl(arg0Cx, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                belowCy = this.cy + 1;
+                if ((pivot.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            list = null;
+                            levelMap3 = null;
                         } else {
-                            list = this._level.map;
+                            levelMap3 = this._level.map;
                         }
                         cx = this.cx;
                         cy = this.cy;
-                        flag = cx >= 0 && cx < list.wid && cy >= 0 && cy < list.hei && list.collisions[cx + cy * list.wid] & 512 != 0;
+                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
                     }
@@ -276,12 +276,12 @@ class Medusa extends en.mob.Boss {
         var levelMap: LevelMap;
         var pivot: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
+        var belowCy: Int;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var list: LevelMap;
+        var levelMap3: LevelMap;
         var cx: Int;
         var cy: Int;
         if (this._level != null) {
@@ -297,19 +297,19 @@ class Medusa extends en.mob.Boss {
                     pivot = this._level.map;
                 }
                 arg0Cx = this.cx;
-                n = this.cy + 1;
-                if ((pivot.hasColl(arg0Cx, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                belowCy = this.cy + 1;
+                if ((pivot.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         if (this._level == null) {
-                            list = null;
+                            levelMap3 = null;
                         } else {
-                            list = this._level.map;
+                            levelMap3 = this._level.map;
                         }
                         cx = this.cx;
                         cy = this.cy;
-                        flag = cx >= 0 && cx < list.wid && cy >= 0 && cy < list.hei && list.collisions[cx + cy * list.wid] & 512 != 0;
+                        flag = cx >= 0 && cx < levelMap3.wid && cy >= 0 && cy < levelMap3.hei && levelMap3.collisions[cx + cy * levelMap3.wid] & 512 != 0;
                     } else {
                         flag = false;
                     }
@@ -331,13 +331,13 @@ class Medusa extends en.mob.Boss {
         var anim: AnimManager = this.spr.get_anim();
         var value = ["Idle", "IdleLeftToRight"];
         var list: Array<String> = ["Walk"];
-        var value2: Null<Float> = 1.5;
-        if (value2 == null) {
-            value2 = 1.0;
+        var spd: Null<Float> = 1.5;
+        if (spd == null) {
+            spd = 1.0;
         }
         for (item in value) {
             for (item2 in list) {
-                anim.registerTransition(item, item2, "IdleToWalk", value2, false, null);
+                anim.registerTransition(item, item2, "IdleToWalk", spd, false, null);
             }
         }
         this.spr.get_anim().registerTransition("Walk", "Idle", "WalkToIdle", 1.5, null, null);
@@ -481,30 +481,30 @@ class Medusa extends en.mob.Boss {
     };
         atk4.dynOnExecute = (inf) -> {
         var this2: Float;
-        var value5: Float;
+        var cellX: Float;
         var left: Int;
         var pf: Platform;
-        var value6: Float;
-        var value7: Float = this.dir * cast(inf4.props.bump, Float);
+        var diff: Float;
+        var bump: Float = this.dir * cast(inf4.props.bump, Float);
         var life: Int = this.life;
         if (life > 0 && !this.destroyed) {
-            var currentGroup: Int = (value7 > 0.0 ? 1 : -1);
-            var value8: Float = 0.5 + (this.dx + this.bdx + (value7 < 0.0 ? -value7 : value7)) * 5.0;
+            var currentGroup: Int = (bump > 0.0 ? 1 : -1);
+            var value8: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
             if (this.get_pf() == null) {
                 this2 = 0.0;
             } else {
-                value5 = this.cx + this.xr;
+                cellX = this.cx + this.xr;
                 if (currentGroup == -1) {
                     left = this.get_pf().left;
                 } else {
                     pf = this.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                value6 = value5 - left;
-                this2 = {var rpTmp: Float = value6; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                diff = cellX - left;
+                this2 = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
             }
             if (value8 < this2) {
-                this.bump(value7, 0.0, true);
+                this.bump(bump, 0.0, true);
             }
         }
         this.delayer.addS("stopFrenzyAtkAnim", this.tryStopFrenzyAttack, inf4.lockAiAfter);
@@ -570,30 +570,30 @@ class Medusa extends en.mob.Boss {
     };
         atk2.dynOnExecute = (inf) -> {
         var this2: Float;
-        var value5: Float;
+        var cellX: Float;
         var left: Int;
         var pf: Platform;
-        var value6: Float;
-        var value7: Float = this.dir * cast(inf2.props.bump, Float);
+        var diff: Float;
+        var bump: Float = this.dir * cast(inf2.props.bump, Float);
         var life: Int = this.life;
         if (life > 0 && !this.destroyed) {
-            var currentGroup: Int = (value7 > 0.0 ? 1 : -1);
-            var value8: Float = 0.5 + (this.dx + this.bdx + (value7 < 0.0 ? -value7 : value7)) * 5.0;
+            var currentGroup: Int = (bump > 0.0 ? 1 : -1);
+            var value8: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
             if (this.get_pf() == null) {
                 this2 = 0.0;
             } else {
-                value5 = this.cx + this.xr;
+                cellX = this.cx + this.xr;
                 if (currentGroup == -1) {
                     left = this.get_pf().left;
                 } else {
                     pf = this.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                value6 = value5 - left;
-                this2 = {var rpTmp: Float = value6; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                diff = cellX - left;
+                this2 = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
             }
             if (value8 < this2) {
-                this.bump(value7, 0.0, true);
+                this.bump(bump, 0.0, true);
             }
         }
         this.delayer.addS("stopFrenzyAtkAnim", this.tryStopFrenzyAttack, inf2.lockAiAfter);
@@ -686,11 +686,11 @@ class Medusa extends en.mob.Boss {
         var flag: Bool;
         if (this.cd.has("medusaLook")) {
             var cd2: tool.Cooldown = this.cd;
-            var value: Float = 0.5 * this.cd.baseFps;
+            var frames: Float = 0.5 * this.cd.baseFps;
             if (cd2.has("lookShockwave")) {
                 flag = true;
             } else {
-                cd2.setF("lookShockwave", value, false);
+                cd2.setF("lookShockwave", frames, false);
                 flag = false;
             }
         } else {
@@ -743,9 +743,9 @@ class Medusa extends en.mob.Boss {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             if (dir != this.dir) {
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(this.cd.key("medusaLook"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.cd.fastCheck.get(this.cd.key("medusaLook"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 flag = frames / this.cd.baseFps > 0.3;
             } else {
                 flag = false;
@@ -777,9 +777,9 @@ class Medusa extends en.mob.Boss {
                     e2.setAffectS(46, cast(inf.props.duration, Float));
                     if (Std.is(e2, en.Hero)) {
                         this._level.viewport.shakeS(0.0, 0.3, 0.2);
-                        var get5: tool.Cooldown.ToolCdInst;
-                        get5 = this.cd.fastCheck.get(this.cd.key("medusaLook"));
-                        var frames2: Float = (get5 == null ? 0.0 : get5.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("medusaLook"));
+                        var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         if (frames2 / this.cd.baseFps > 0.3) {
                             var cd4: tool.Cooldown;
                             cd4 = this.cd;
@@ -788,20 +788,20 @@ class Medusa extends en.mob.Boss {
                             cd5 = this.cd;
                             var frames3: Float;
                             frames3 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-                            var get7: tool.Cooldown.ToolCdInst;
-                            get7 = cd5.fastCheck.get(cd5.key("medusaLook"));
-                            if (get7 != null && frames3 < get7.frames && false) {
+                            var toolCdInst: tool.Cooldown.ToolCdInst;
+                            toolCdInst = cd5.fastCheck.get(cd5.key("medusaLook"));
+                            if (toolCdInst != null && frames3 < toolCdInst.frames && false) {
                                 continue;
                             }
-                            if (frames3 <= 0.0 && get7 != null) {
-                                if (get7 != null) {
-                                    cd5.cdList.remove(get7);
-                                    get7.frames = 0.0;
-                                    cd5.fastCheck.remove(get7.k);
+                            if (frames3 <= 0.0 && toolCdInst != null) {
+                                if (toolCdInst != null) {
+                                    cd5.cdList.remove(toolCdInst);
+                                    toolCdInst.frames = 0.0;
+                                    cd5.fastCheck.remove(toolCdInst.k);
                                 }
                             } else {
-                                if (get7 != null) {
-                                    get7.frames = frames3;
+                                if (toolCdInst != null) {
+                                    toolCdInst.frames = frames3;
                                 } else {
                                     var cdInst: tool.Cooldown.ToolCdInst;
                                     cdInst = new tool.Cooldown.ToolCdInst(1694498816, frames3);
@@ -953,22 +953,22 @@ class Medusa extends en.mob.Boss {
         }
         Boot.ME.slowMo(1.5, 0.3, true, false);
         var gameHero: en.Hero = this._level.game.hero;
-        var value: Float;
+        var dist: Float;
         if (gameHero == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (gameHero == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
                 var rpHalf = 0.020833333333333332;
-                var value3: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                var value4: Float = this.cy + this.yr - rpHalf * this.hei - (gameHero.cy + gameHero.yr - rpHalf * gameHero.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var centerY: Float = this.cy + this.yr - rpHalf * this.hei - (gameHero.cy + gameHero.yr - rpHalf * gameHero.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        if (value <= 5.0) {
+        if (dist <= 5.0) {
             var gameHero2: Entity = this._level.game.hero;
             var gameHero3: en.Hero = this._level.game.hero;
             gameHero3.bump((gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1)) * (1.0 + Math.random() * 0.19999999999999996), -(0.2 + Math.random() * 0.3), null);

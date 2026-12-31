@@ -729,8 +729,8 @@ class Homunculus extends Entity {
                     var controller3: tool.Controller.ControllerAccess = this.controller;
                     var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
-                    var value3 = ({var neg=11;var pos=13;var zone=controller3.leftDeadZone;if(controller3.isInputLocked()){0.;}else if(controller3.parent.isHeld(neg)){-1.*n2;}else if(controller3.parent.isHeld(pos)){1.*n2;}else if(controller3.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks2){var gp=controller3.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n2;}});
-                    var axis=value3;var axis2 = (axis < 0.0 ? -axis : axis);
+                    var axis3 = ({var neg=11;var pos=13;var zone=controller3.leftDeadZone;if(controller3.isInputLocked()){0.;}else if(controller3.parent.isHeld(neg)){-1.*n2;}else if(controller3.parent.isHeld(pos)){1.*n2;}else if(controller3.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks2){var gp=controller3.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n2;}});
+                    var axis=axis3;var axis2 = (axis < 0.0 ? -axis : axis);
                     this.frameWalkSpd = axis2;
                 }
                 var controller6: tool.Controller.ControllerAccess = this.controller;
@@ -748,8 +748,8 @@ class Homunculus extends Entity {
                         var controller4: tool.Controller.ControllerAccess = this.controller;
                         var n4: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                         var movementSticks4: Array<Int> = controller4.getMovementSticks(null);
-                        var value4=({var neg=11;var pos=13;var zone=controller4.leftDeadZone;if(controller4.isInputLocked()){0.;}else if(controller4.parent.isHeld(neg)){-1.*n4;}else if(controller4.parent.isHeld(pos)){1.*n4;}else if(controller4.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks4){var gp=controller4.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n4;}});
-                        var axis=value4;                this.frameWalkSpd = (axis < 0.0 ? -axis : axis);
+                        var axis2=({var neg=11;var pos=13;var zone=controller4.leftDeadZone;if(controller4.isInputLocked()){0.;}else if(controller4.parent.isHeld(neg)){-1.*n4;}else if(controller4.parent.isHeld(pos)){1.*n4;}else if(controller4.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks4){var gp=controller4.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n4;}});
+                        var axis=axis2;                this.frameWalkSpd = (axis < 0.0 ? -axis : axis);
                     }
                 }}
             var flag2: Bool;
@@ -773,8 +773,8 @@ class Homunculus extends Entity {
             if (isPressed) {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int = this.cx;
-                var n6: Int = this.cy + 1;
-                hasColl = levelMap2.hasColl(cx2, n6);
+                var belowCy: Int = this.cy + 1;
+                hasColl = levelMap2.hasColl(cx2, belowCy);
             } else {
                 hasColl = false;
             }
@@ -782,11 +782,11 @@ class Homunculus extends Entity {
             if (hasColl) {
                 var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int = this.cx;
-                var n7: Int = this.cy + 1;
-                if (cx3 >= 0 && cx3 < levelMap3.wid && n7 >= 0 && n7 < levelMap3.hei) {
-                    if (levelMap3.collisions[cx3 + n7 * levelMap3.wid] & 8 != 0) {
-                        if (levelMap3.hasColl(cx3, n7 + 1)) {
-                            var above=n7-1;                        flag3 = cx3 >= 0 && cx3 < levelMap3.wid && above >= 0 && above < levelMap3.hei && levelMap3.collisions[cx3 + (above) * levelMap3.wid] & 512 != 0;
+                var belowCy: Int = this.cy + 1;
+                if (cx3 >= 0 && cx3 < levelMap3.wid && belowCy >= 0 && belowCy < levelMap3.hei) {
+                    if (levelMap3.collisions[cx3 + belowCy * levelMap3.wid] & 8 != 0) {
+                        if (levelMap3.hasColl(cx3, belowCy + 1)) {
+                            var above=belowCy-1;                        flag3 = cx3 >= 0 && cx3 < levelMap3.wid && above >= 0 && above < levelMap3.hei && levelMap3.collisions[cx3 + (above) * levelMap3.wid] & 512 != 0;
                         } else {
                             flag3 = true;
                         }
@@ -927,17 +927,17 @@ class Homunculus extends Entity {
                 var cd13: tool.Cooldown = this.cd;
                 cd13.unset("dive");
             }
-            var flag15: Bool;
+            var noColl: Bool;
             if (!this.cd.has("comingBack")) {
                 var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                 var cx11: Int = this.cx;
                 var cy2: Int = this.cy;
-                flag15 = !(levelMap4.hasColl(cx11, cy2));
+                noColl = !(levelMap4.hasColl(cx11, cy2));
             } else {
-                flag15 = false;
+                noColl = false;
             }
             var isPressed3: Bool;
-            if (flag15 && this.item != null) {
+            if (noColl && this.item != null) {
                 var controller13: tool.Controller.ControllerAccess = this.controller;
                 var isPressed4: Bool = controller13.isPressed(16);
                 if (!isPressed4) {
@@ -952,17 +952,17 @@ class Homunculus extends Entity {
             if (isPressed3) {
                 this.releaseItem(false);
             }
-            var flag16: Bool;
+            var noColl2: Bool;
             if (!this.cd.has("climbLock") && !this.wallClimbing) {
                 var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
                 var cx12: Int = this.cx;
                 var cy3: Int = this.cy;
-                flag16 = !(levelMap5.hasColl(cx12, cy3));
+                noColl2 = !(levelMap5.hasColl(cx12, cy3));
             } else {
-                flag16 = false;
+                noColl2 = false;
             }
             var flag17: Bool;
-            if (flag16) {
+            if (noColl2) {
                 var flag18: Bool;
                 flag18 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (flag18) {
@@ -985,9 +985,9 @@ class Homunculus extends Entity {
                 var hasColl2: Bool;
                 if (value10 < 0.0) {
                     var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
-                    var n13: Int = this.cx + this.dir;
+                    var cx: Int = this.cx + this.dir;
                     var cy4: Int = this.cy;
-                    hasColl2 = levelMap6.hasColl(n13, cy4);
+                    hasColl2 = levelMap6.hasColl(cx, cy4);
                 } else {
                     hasColl2 = false;
                 }
@@ -1015,9 +1015,9 @@ class Homunculus extends Entity {
                     var hasColl3: Bool;
                     if (value11 > 0.0) {
                         var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
-                        var n16: Int = this.cx + this.dir;
+                        var cx: Int = this.cx + this.dir;
                         var cy6: Int = this.cy;
-                        hasColl3 = levelMap8.hasColl(n16, cy6);
+                        hasColl3 = levelMap8.hasColl(cx, cy6);
                     } else {
                         hasColl3 = false;
                     }
@@ -1052,12 +1052,12 @@ class Homunculus extends Entity {
             }
             if (flag23) {
                 var levelMap10: LevelMap = (this._level == null ? null : this._level.map);                var spotK: Int = 0;
-                var n19: Int = this.cx + -1 + this.cy * levelMap10.wid;
+                var idx: Int = this.cx + -1 + this.cy * levelMap10.wid;
                 var flag24: Bool;
-                if (n19 >= levelMap10.fastSpots.length) {
+                if (idx >= levelMap10.fastSpots.length) {
                     flag24 = false;
                 } else {
-                    var fastSpot: SpotFlags = levelMap10.fastSpots[n19];
+                    var fastSpot: SpotFlags = levelMap10.fastSpots[idx];
                     if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag24 = true; } else { flag24 = false; }
                 }
                 if (flag24) {
@@ -1065,12 +1065,12 @@ class Homunculus extends Entity {
                     this.startClimbing();
                 }
                 var levelMap11: LevelMap = (this._level == null ? null : this._level.map);                var spotK2: Int = 0;
-                var n20: Int = this.cx + this.cy * levelMap11.wid;
+                var cellIdx: Int = this.cx + this.cy * levelMap11.wid;
                 var flag25: Bool;
-                if (n20 >= levelMap11.fastSpots.length) {
+                if (cellIdx >= levelMap11.fastSpots.length) {
                     flag25 = false;
                 } else {
-                    var fastSpot2: SpotFlags = levelMap11.fastSpots[n20];
+                    var fastSpot2: SpotFlags = levelMap11.fastSpots[cellIdx];
                     if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag25 = true; } else { flag25 = false; }
                 }
                 if (flag25) {
@@ -1078,12 +1078,12 @@ class Homunculus extends Entity {
                     this.startClimbing();
                 }
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);                var spotK3: Int = 0;
-                var n21: Int = this.cx + 1 + this.cy * levelMap.wid;
+                var idx2: Int = this.cx + 1 + this.cy * levelMap.wid;
                 var flag26: Bool;
-                if (n21 >= levelMap.fastSpots.length) {
+                if (idx2 >= levelMap.fastSpots.length) {
                     flag26 = false;
                 } else {
-                    var fastSpot3: SpotFlags = levelMap.fastSpots[n21];
+                    var fastSpot3: SpotFlags = levelMap.fastSpots[idx2];
                     if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag26 = true; } else { flag26 = false; }
                 }
                 if (flag26) {
@@ -1103,12 +1103,12 @@ class Homunculus extends Entity {
             }
             if (flag27) {
                 var levelMap12: LevelMap = (this._level == null ? null : this._level.map);                var spotK4: Int = 1;
-                var n23: Int = this.cx + -1 + this.cy * levelMap12.wid;
+                var idx: Int = this.cx + -1 + this.cy * levelMap12.wid;
                 var flag28: Bool;
-                if (n23 >= levelMap12.fastSpots.length) {
+                if (idx >= levelMap12.fastSpots.length) {
                     flag28 = false;
                 } else {
-                    var fastSpot4: SpotFlags = levelMap12.fastSpots[n23];
+                    var fastSpot4: SpotFlags = levelMap12.fastSpots[idx];
                     if (fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0) { flag28 = true; } else { flag28 = false; }
                 }
                 if (flag28) {
@@ -1121,12 +1121,12 @@ class Homunculus extends Entity {
                     this.startClimbing();
                 }
                 var levelMap13: LevelMap = (this._level == null ? null : this._level.map);                var spotK5: Int = 1;
-                var n24: Int = this.cx + this.cy * levelMap13.wid;
+                var cellIdx: Int = this.cx + this.cy * levelMap13.wid;
                 var flag29: Bool;
-                if (n24 >= levelMap13.fastSpots.length) {
+                if (cellIdx >= levelMap13.fastSpots.length) {
                     flag29 = false;
                 } else {
-                    var fastSpot5: SpotFlags = levelMap13.fastSpots[n24];
+                    var fastSpot5: SpotFlags = levelMap13.fastSpots[cellIdx];
                     if (fastSpot5 != null && (spotK5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK5 != 0) { flag29 = true; } else { flag29 = false; }
                 }
                 if (flag29) {
@@ -1139,12 +1139,12 @@ class Homunculus extends Entity {
                     this.startClimbing();
                 }
                 var levelMap14: LevelMap = (this._level == null ? null : this._level.map);                var spotK6: Int = 1;
-                var n25: Int = this.cx + 1 + this.cy * levelMap14.wid;
+                var idx2: Int = this.cx + 1 + this.cy * levelMap14.wid;
                 var flag30: Bool;
-                if (n25 >= levelMap14.fastSpots.length) {
+                if (idx2 >= levelMap14.fastSpots.length) {
                     flag30 = false;
                 } else {
-                    var fastSpot6: SpotFlags = levelMap14.fastSpots[n25];
+                    var fastSpot6: SpotFlags = levelMap14.fastSpots[idx2];
                     if (fastSpot6 != null && (spotK6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK6 != 0) { flag30 = true; } else { flag30 = false; }
                 }
                 if (flag30) {
@@ -1157,21 +1157,21 @@ class Homunculus extends Entity {
                     this.startClimbing();
                 }
             }
-            var flag31: Bool;
+            var wallClimbing: Bool;
             if (this.wallClimbing) {
                 var levelMap15: LevelMap = (this._level == null ? null : this._level.map);                var spotK7: Int = 1;
-                var n26: Int = this.cx + (this.cy - 2) * levelMap15.wid;
-                if (n26 >= levelMap15.fastSpots.length) {
-                    flag31 = false;
+                var cellIdx: Int = this.cx + (this.cy - 2) * levelMap15.wid;
+                if (cellIdx >= levelMap15.fastSpots.length) {
+                    wallClimbing = false;
                 } else {
-                    var fastSpot7: SpotFlags = levelMap15.fastSpots[n26];
-                    if (fastSpot7 != null && (spotK7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << spotK7 != 0) { flag31 = true; } else { flag31 = false; }
+                    var fastSpot7: SpotFlags = levelMap15.fastSpots[cellIdx];
+                    if (fastSpot7 != null && (spotK7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << spotK7 != 0) { wallClimbing = true; } else { wallClimbing = false; }
                 }
             } else {
-                flag31 = false;
+                wallClimbing = false;
             }
             var flag32: Bool;
-            if (flag31) {
+            if (wallClimbing) {
                 var controller20: tool.Controller.ControllerAccess = this.controller;
                 var n27: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks14: Array<Int> = controller20.getMovementSticks(true);
@@ -1186,38 +1186,38 @@ class Homunculus extends Entity {
                 this.yr = 0.4;
                 this.dy = -0.4;
             }
-            var flag33: Bool;
+            var wallClimbing2: Bool;
             if (this.wallClimbing) {
                 var levelMap16: LevelMap = (this._level == null ? null : this._level.map);                var spotK8: Int = 0;
-                var n28: Int = this.cx + this.cy * levelMap16.wid;
-                if (n28 >= levelMap16.fastSpots.length) {
-                    flag33 = false;
+                var cellIdx: Int = this.cx + this.cy * levelMap16.wid;
+                if (cellIdx >= levelMap16.fastSpots.length) {
+                    wallClimbing2 = false;
                 } else {
-                    var fastSpot8: SpotFlags = levelMap16.fastSpots[n28];
-                    if (fastSpot8 != null && (spotK8 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << spotK8 != 0) { flag33 = true; } else { flag33 = false; }
+                    var fastSpot8: SpotFlags = levelMap16.fastSpots[cellIdx];
+                    if (fastSpot8 != null && (spotK8 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << spotK8 != 0) { wallClimbing2 = true; } else { wallClimbing2 = false; }
                 }
             } else {
-                flag33 = false;
+                wallClimbing2 = false;
             }
-            if (flag33) {
+            if (wallClimbing2) {
                 this.xr = 0.5;
             }
             if (this.wallClimbing) {
                 var levelMap17: LevelMap = (this._level == null ? null : this._level.map);
                 var cx16: Int = this.cx;
-                var n29: Int = this.cy - 1;
+                var aboveCy: Int = this.cy - 1;
                 var flag34: Bool;
-                if (!(levelMap17.hasColl(cx16, n29))) {
+                if (!(levelMap17.hasColl(cx16, aboveCy))) {
                     var levelMap18: LevelMap = (this._level == null ? null : this._level.map);
-                    var n30: Int = this.cx + this.dir;
-                    var n31: Int = this.cy - 1;
-                    if (!(levelMap18.hasColl(n30, n31))) {
+                    var cx: Int = this.cx + this.dir;
+                    var aboveCy: Int = this.cy - 1;
+                    if (!(levelMap18.hasColl(cx, aboveCy))) {
                         var levelMap19: LevelMap = (this._level == null ? null : this._level.map);                        var spotK9: Int = 0;
-                        var n32: Int = this.cx + this.cy * levelMap19.wid;
-                        if (n32 >= levelMap19.fastSpots.length) {
+                        var cellIdx: Int = this.cx + this.cy * levelMap19.wid;
+                        if (cellIdx >= levelMap19.fastSpots.length) {
                             flag34 = false;
                         } else {
-                            var fastSpot9: SpotFlags = levelMap19.fastSpots[n32];
+                            var fastSpot9: SpotFlags = levelMap19.fastSpots[cellIdx];
                             if (fastSpot9 != null && (spotK9 > 31 ? fastSpot9.high : fastSpot9.low) & 1 << spotK9 != 0) { flag34 = true; } else { flag34 = false; }
                         }
                     } else {
@@ -1235,8 +1235,8 @@ class Homunculus extends Entity {
                         var controller22: tool.Controller.ControllerAccess = this.controller;
                         var n34: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                         var movementSticks16: Array<Int> = controller22.getMovementSticks(true);
-                        var value11 = ({var neg=12;var pos=10;var zone=controller22.leftDeadZone;if(controller22.isInputLocked()){0.;}else if(controller22.parent.isHeld(neg)){-1.*n34;}else if(controller22.parent.isHeld(pos)){1.*n34;}else if(controller22.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks16){var gp=controller22.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n34;}});
-                        var speed=value11;                    this.frameClimbSpeed = -(speed < 0.0 ? -speed : speed);
+                        var speed2 = ({var neg=12;var pos=10;var zone=controller22.leftDeadZone;if(controller22.isInputLocked()){0.;}else if(controller22.parent.isHeld(neg)){-1.*n34;}else if(controller22.parent.isHeld(pos)){1.*n34;}else if(controller22.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks16){var gp=controller22.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n34;}});
+                        var speed=speed2;                    this.frameClimbSpeed = -(speed < 0.0 ? -speed : speed);
                     } else {
                         var flag35: Bool;
                         if (this.dir == 1) {
@@ -1276,32 +1276,32 @@ class Homunculus extends Entity {
                 var n38: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks20: Array<Int> = controller26.getMovementSticks(true);
                 var value17=({var neg=12;var pos=10;var zone=controller26.leftDeadZone;if(controller26.isInputLocked()){0.;}else if(controller26.parent.isHeld(neg)){-1.*n38;}else if(controller26.parent.isHeld(pos)){1.*n38;}else if(controller26.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks20){var gp=controller26.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n38;}});
-                var flag37: Bool;
+                var hasColl: Bool;
                 if (value17 < 0.0) {
                     var levelMap20: LevelMap = (this._level == null ? null : this._level.map);
-                    var n39: Int = this.cx + this.dir;
-                    var n40: Int = this.cy + 1;
-                    if (!(levelMap20.hasColl(n39, n40))) {
+                    var cx: Int = this.cx + this.dir;
+                    var belowCy: Int = this.cy + 1;
+                    if (!(levelMap20.hasColl(cx, belowCy))) {
                         var levelMap21: LevelMap = (this._level == null ? null : this._level.map);                        var spotK10: Int = 0;
-                        var n41: Int = this.cx + this.cy * levelMap21.wid;
-                        if (n41 >= levelMap21.fastSpots.length) {
-                            flag37 = false;
+                        var cellIdx: Int = this.cx + this.cy * levelMap21.wid;
+                        if (cellIdx >= levelMap21.fastSpots.length) {
+                            hasColl = false;
                         } else {
-                            var fastSpot10: SpotFlags = levelMap21.fastSpots[n41];
-                            if (fastSpot10 != null && (spotK10 > 31 ? fastSpot10.high : fastSpot10.low) & 1 << spotK10 != 0) { flag37 = true; } else { flag37 = false; }
+                            var fastSpot10: SpotFlags = levelMap21.fastSpots[cellIdx];
+                            if (fastSpot10 != null && (spotK10 > 31 ? fastSpot10.high : fastSpot10.low) & 1 << spotK10 != 0) { hasColl = true; } else { hasColl = false; }
                         }
                     } else {
-                        flag37 = true;
+                        hasColl = true;
                     }
                 } else {
-                    flag37 = false;
+                    hasColl = false;
                 }
-                if (flag37) {
+                if (hasColl) {
                     var controller27: tool.Controller.ControllerAccess = this.controller;
                     var n42: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks21: Array<Int> = controller27.getMovementSticks(true);
-                    var value11 = ({var neg=12;var pos=10;var zone=controller27.leftDeadZone;if(controller27.isInputLocked()){0.;}else if(controller27.parent.isHeld(neg)){-1.*n42;}else if(controller27.parent.isHeld(pos)){1.*n42;}else if(controller27.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks21){var gp=controller27.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n42;}});
-                    var speed=value11;                this.frameClimbSpeed = (speed < 0.0 ? -speed : speed);
+                    var speed2 = ({var neg=12;var pos=10;var zone=controller27.leftDeadZone;if(controller27.isInputLocked()){0.;}else if(controller27.parent.isHeld(neg)){-1.*n42;}else if(controller27.parent.isHeld(pos)){1.*n42;}else if(controller27.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks21){var gp=controller27.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*n42;}});
+                    var speed=speed2;                this.frameClimbSpeed = (speed < 0.0 ? -speed : speed);
                 }
             }
             var flag38: Bool;
@@ -1338,27 +1338,27 @@ class Homunculus extends Entity {
         var e: en.Interactive;
         for (e2 in (cast this._level.entitiesByClass.get(47977) : Array<en.Interactive>)) {
             e = e2;
-            var flag: Bool;
+            var inRange: Bool;
             if (e.visible && e.canBeActivatedByHomunculus(this)) {
-                var value: Float = (this.cx + this.xr) * 24.0;
-                var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float = (this.cx + this.xr) * 24.0;
+                var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 var interactX: Float = e.get_interactX();
                 var interactY: Float = e.get_interactY();
-                flag = Math.sqrt((value - interactX) * (value - interactX) + (value2 - interactY) * (value2 - interactY)) < 48.0;
+                inRange = Math.sqrt((xPx - interactX) * (xPx - interactX) + (centerY - interactY) * (centerY - interactY)) < 48.0;
             } else {
-                flag = false;
+                inRange = false;
             }
-            if (flag) {
+            if (inRange) {
                 all.push(e);
             }
         }
         var dh: tool.DecisionHelper<en.Interactive> = new tool.DecisionHelper<en.Interactive>((cast all : Array<en.Interactive>));
         dh.score(function(element1) {
-            var value3: Float = (this.cx + this.xr) * 24.0;
-            var value4: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var interactX2: Float = element1.get_interactX();
             var interactY2: Float = element1.get_interactY();
-            return -Math.sqrt((value3 - interactX2) * (value3 - interactX2) + (value4 - interactY2) * (value4 - interactY2)) / 24.0;
+            return -Math.sqrt((xPx - interactX2) * (xPx - interactX2) + (centerY - interactY2) * (centerY - interactY2)) / 24.0;
         });
         dh.score(function(element2) return element2.activationPriority);
         dh.score(function(element3) return this.cx == element3.cx && this.cy == element3.cy ? 10.0 : 0.0);
@@ -1450,11 +1450,11 @@ class Homunculus extends Entity {
             flag2 = false;
         }
         var value5: Float;
-        var flag3: Bool;
+        var noSetF: Bool;
         if (flag2 && this.dx + this.bdx != 0.0) {
-            flag3=!this.cd.hasSetF("walkFx", 0.05*this.cd.baseFps, false);
+            noSetF=!this.cd.hasSetF("walkFx", 0.05*this.cd.baseFps, false);
         } else {
-            flag3 = false;
+            noSetF = false;
         }
         var value6: Float;
         var value7: Float;
@@ -1464,7 +1464,7 @@ class Homunculus extends Entity {
         var value11: Float;
         var value12: Float;
         var value13: Float;
-        if (flag3) {
+        if (noSetF) {
             var fx2: Fx = this._level.fx;
             var baseColor=this.color;var cr=baseColor>>16&255;var cg=baseColor>>8&255;var cb=baseColor&255;var value14=cr/255.;var value15=cg/255.;var value16=cb/255.;
             var value17: Float;
@@ -1486,14 +1486,14 @@ class Homunculus extends Entity {
                     value8 = value16;
                 }
             }
-            var value18: Float = value8 - value17;
+            var diff: Float = value8 - value17;
             var value9: Float = 0.0;
             var value11=0.0; var value=0.0;
-            if (value18 != 0.0) {
-                value11 = value18 / value8;
-                var value19: Float = ((value8 - value14) / 6.0 + value18 / 2.0) / value18;
-                var value20: Float = ((value8 - value15) / 6.0 + value18 / 2.0) / value18;
-                var value21: Float = ((value8 - value16) / 6.0 + value18 / 2.0) / value18;
+            if (diff != 0.0) {
+                value11 = diff / value8;
+                var value19: Float = ((value8 - value14) / 6.0 + diff / 2.0) / diff;
+                var value20: Float = ((value8 - value15) / 6.0 + diff / 2.0) / diff;
+                var value21: Float = ((value8 - value16) / 6.0 + diff / 2.0) / diff;
                 if (value14 == value8) {
                     value9 = value21 - value20;
                 } else {
@@ -1549,14 +1549,14 @@ class Homunculus extends Entity {
         } else {
             flag5 = false;
         }
-        var flag7: Bool;
+        var noSetF2: Bool;
         if (flag5) {
-            flag7=!this.cd.hasSetF("walkSound", 0.5*this.cd.baseFps, false);
+            noSetF2=!this.cd.hasSetF("walkSound", 0.5*this.cd.baseFps, false);
         } else {
-            flag7 = false;
+            noSetF2 = false;
         }
         var value23: Float;
-        if (flag7) {
+        if (noSetF2) {
             var fx3: Fx = this._level.fx;
             var baseColor=this.color;var cr=baseColor>>16&255;var cg=baseColor>>8&255;var cb=baseColor&255;var value14=cr/255.;var value15=cg/255.;var value16=cb/255.;
             var value17: Float;
@@ -1578,14 +1578,14 @@ class Homunculus extends Entity {
                     value8 = value16;
                 }
             }
-            var value18: Float = value8 - value17;
+            var diff: Float = value8 - value17;
             var value9: Float = 0.0;
             var value11=0.0; var value=0.0;
-            if (value18 != 0.0) {
-                value11 = value18 / value8;
-                var value19: Float = ((value8 - value14) / 6.0 + value18 / 2.0) / value18;
-                var value20: Float = ((value8 - value15) / 6.0 + value18 / 2.0) / value18;
-                var value21: Float = ((value8 - value16) / 6.0 + value18 / 2.0) / value18;
+            if (diff != 0.0) {
+                value11 = diff / value8;
+                var value19: Float = ((value8 - value14) / 6.0 + diff / 2.0) / diff;
+                var value20: Float = ((value8 - value15) / 6.0 + diff / 2.0) / diff;
+                var value21: Float = ((value8 - value16) / 6.0 + diff / 2.0) / diff;
                 if (value14 == value8) {
                     value9 = value21 - value20;
                 } else {
@@ -1658,12 +1658,12 @@ class Homunculus extends Entity {
             e.holdWhile(function(): Bool {
                 var headY: LevelMap;
                 var flag2: Int;
-                var value2: LevelMap;
-                var value23: LevelMap;
+                var levelMap: LevelMap;
+                var levelMap2: LevelMap;
                 var lAudio: Int;
                 var flag6: Bool;
                 if (this.life > 0 && !this.destroyed) {
-                    var value26: LevelMap;
+                    var levelMap: LevelMap;
                     var value26: Float = this.dx + this.bdx;
                     flag6 = (value26 < 0.0 ? -value26 : value26) >= 0.05;
                 } else {
@@ -1689,19 +1689,19 @@ class Homunculus extends Entity {
             @:bypassAccessor this.rotation+=((this.dx+this.bdx)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)+(this.dy+this.bdy)*0.4)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)*(this.forCinematic?(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.))*super.get_tmod();
         }
         var pcx=0;var pcy=0;    for (i in 0...this.parts.length) {
-            var a=this.rotation+6.28*i/this.parts.length;var flag12:Bool;if(this.collisionMode!=CollisionMode.None){var ground=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));flag12=!ground;}else flag12=false;var fallStretch=flag12&&this.bodyScale>=0.9;
+            var a=this.rotation+6.28*i/this.parts.length;var notGround:Bool;if(this.collisionMode!=CollisionMode.None){var ground=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));notGround=!ground;}else notGround=false;var fallStretch=notGround&&this.bodyScale>=0.9;
             var e: HSprite = this.parts[i];
             e.set_visible(this.visible);
             var spr4: HSprite = this.spr;
             var sprX: Float = spr4.x;
-            var value28: Float = Math.cos(a);
-            var value29: Float = value28 * (!fallStretch ? 5 : 3);
+            var cosVal: Float = Math.cos(a);
+            var value29: Float = cosVal * (!fallStretch ? 5 : 3);
             var bodyScale2: Float = this.bodyScale;
             var tx: Float = sprX + value29 * bodyScale2;
             var spr5: HSprite = this.spr;
             var sprY: Float = spr5.y;
-            var value30: Float = Math.sin(a);
-            var value31: Float = value30 * (!fallStretch ? 8 : 12);
+            var sinVal: Float = Math.sin(a);
+            var value31: Float = sinVal * (!fallStretch ? 8 : 12);
             var bodyScale3: Float = this.bodyScale;
             var ty: Float = sprY + value31 * bodyScale3;
             pcx=Std.int(tx/24.);
@@ -1730,13 +1730,13 @@ class Homunculus extends Entity {
             e.posChanged = true;
             var e1X: Float = e.x;
             var e1X2: Float = e.x;
-            var value32: Float = tx - e1X;
-            @:bypassAccessor e.x = e1X + value32 * 0.75;
+            var diff: Float = tx - e1X;
+            @:bypassAccessor e.x = e1X + diff * 0.75;
             e.posChanged = true;
             var e1Y: Float = e.y;
             var e1Y2: Float = e.y;
-            var value33: Float = ty - e1Y;
-            @:bypassAccessor e.y = e1Y + value33 * 0.75;
+            var diff2: Float = ty - e1Y;
+            @:bypassAccessor e.y = e1Y + diff2 * 0.75;
             var bodyScale4: Float = this.bodyScale;
             var scaleFactor=bodyScale4 * (1.0 + 0.3 * Math.cos(pr.Game.ME.ftime * 0.031 + i * 0.9));
             e.posChanged = true;
@@ -1751,14 +1751,14 @@ class Homunculus extends Entity {
             var sprX2: Float = spr3.x;
             var dir: Int = this.dir;
             var value34: Float = sprX2 + -dir;
-            var value35: Float = Math.cos(a);
-            var value36: Float = value35 * (!fallStretch ? 6 : 4);
+            var cosVal2: Float = Math.cos(a);
+            var value36: Float = cosVal2 * (!fallStretch ? 6 : 4);
             var bodyScale6: Float = this.bodyScale;
             var tx2: Float = value34 + value36 * bodyScale6;
             var spr6: HSprite = this.spr;
             var sprY2: Float = spr6.y;
-            var value37: Float = Math.sin(a);
-            var value38: Float = value37 * (!fallStretch ? 9 : 13);
+            var sinVal2: Float = Math.sin(a);
+            var value38: Float = sinVal2 * (!fallStretch ? 9 : 13);
             var bodyScale7: Float = this.bodyScale;
             var ty2: Float = sprY2 + value38 * bodyScale7;
             pcx = Std.int(tx2 / 24.0);
@@ -1787,13 +1787,13 @@ class Homunculus extends Entity {
             e2.posChanged = true;
             var e2X: Float = e2.x;
             var e2X2: Float = e2.x;
-            var value39: Float = tx2 - e2X;
-            @:bypassAccessor e2.x = e2X + value39 * 0.75;
+            var diff3: Float = tx2 - e2X;
+            @:bypassAccessor e2.x = e2X + diff3 * 0.75;
             e2.posChanged = true;
             var e2Y: Float = e2.y;
             var e2Y2: Float = e2.y;
-            var value40: Float = ty2 - e2Y;
-            @:bypassAccessor e2.y = e2Y + value40 * 0.75;
+            var diff4: Float = ty2 - e2Y;
+            @:bypassAccessor e2.y = e2Y + diff4 * 0.75;
             var bodyScale8: Float = this.bodyScale;
             var scaleFactor=bodyScale8 * (1.0 + 0.3 * Math.cos(pr.Game.ME.ftime * 0.031 + i * 1.7));
             e2.posChanged = true;
@@ -1806,15 +1806,15 @@ class Homunculus extends Entity {
         if (this.eye.visible && !this.cd.hasSetF("eyeFx", 0.02*this.cd.baseFps, false)) {
             var p: HParticle = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : { var __alloc: Int; }), null);
             var rtChannelWeight1374: Float = 1.0;
-            var value41: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var value42: Float = value41 + ((((13049661 : UInt) >>> 16) : UInt) - value41) * rtChannelWeight1374;
-            p.r = Std.int((value42 > 0.0 ? value42 + 0.5 : (value42 < 0.0 ? value42 - 0.5 : 0.0))) / 255.0;
-            var value43: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var value44: Float = value43 + ((((13049661 : UInt) >>> 8 & 255) : UInt) - value43) * rtChannelWeight1374;
-            p.g = Std.int((value44 > 0.0 ? value44 + 0.5 : (value44 < 0.0 ? value44 - 0.5 : 0.0))) / 255.0;
-            var value45: Float = (((16777215 : UInt) & 255) : UInt);
-            var value46: Float = value45 + ((((13049661 : UInt) & 255) : UInt) - value45) * rtChannelWeight1374;
-            p.b = Std.int((value46 > 0.0 ? value46 + 0.5 : (value46 < 0.0 ? value46 - 0.5 : 0.0))) / 255.0;
+            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var mixedRed: Float = red + ((((13049661 : UInt) >>> 16) : UInt) - red) * rtChannelWeight1374;
+            p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var mixedGreen: Float = green + ((((13049661 : UInt) >>> 8 & 255) : UInt) - green) * rtChannelWeight1374;
+            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+            var blue: Float = (((16777215 : UInt) & 255) : UInt);
+            var mixedBlue: Float = blue + ((((13049661 : UInt) & 255) : UInt) - blue) * rtChannelWeight1374;
+            p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
             @:bypassAccessor p.scaleX=@:bypassAccessor p.scaleY=1.0+Math.random();
             p.gy = -(0.02 + Math.random() * 0.06999999999999999);
@@ -1825,14 +1825,14 @@ class Homunculus extends Entity {
             p.set_lifeS(0.2 + Math.random() * 0.3);
             p = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : { var __alloc: Int; }), null);
             var rtChannelWeight1393: Float = 1.0;
-            var value47: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var value48: Float = value47 + ((((13049661 : UInt) >>> 16) : UInt) - value47) * rtChannelWeight1393;
-            p.r = Std.int((value48 > 0.0 ? value48 + 0.5 : (value48 < 0.0 ? value48 - 0.5 : 0.0))) / 255.0;
-            var value49: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var value50: Float = value49 + ((((13049661 : UInt) >>> 8 & 255) : UInt) - value49) * rtChannelWeight1393;
-            p.g = Std.int((value50 > 0.0 ? value50 + 0.5 : (value50 < 0.0 ? value50 - 0.5 : 0.0))) / 255.0;
-            var value51: Float = (((16777215 : UInt) & 255) : UInt);
-            var value52: Float = value51 + ((((13049661 : UInt) & 255) : UInt) - value51) * rtChannelWeight1393;
+            var red2: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var mixedRed2: Float = red2 + ((((13049661 : UInt) >>> 16) : UInt) - red2) * rtChannelWeight1393;
+            p.r = Std.int((mixedRed2 > 0.0 ? mixedRed2 + 0.5 : (mixedRed2 < 0.0 ? mixedRed2 - 0.5 : 0.0))) / 255.0;
+            var green2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var mixedGreen2: Float = green2 + ((((13049661 : UInt) >>> 8 & 255) : UInt) - green2) * rtChannelWeight1393;
+            p.g = Std.int((mixedGreen2 > 0.0 ? mixedGreen2 + 0.5 : (mixedGreen2 < 0.0 ? mixedGreen2 - 0.5 : 0.0))) / 255.0;
+            var blue2: Float = (((16777215 : UInt) & 255) : UInt);
+            var value52: Float = blue2 + ((((13049661 : UInt) & 255) : UInt) - blue2) * rtChannelWeight1393;
             p.b = Std.int((value52 > 0.0 ? value52 + 0.5 : (value52 < 0.0 ? value52 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
             @:bypassAccessor p.scaleX=@:bypassAccessor p.scaleY=1.0+Math.random();
@@ -1851,9 +1851,9 @@ class Homunculus extends Entity {
         if (this.attachedToHero) {
             var i: Int = 0;
             for (e in this.ligaments) {
-                var value53=this.spr!=null?this.spr.x:(this.cx+this.xr)*24.;var value54=this.spr!=null?this.spr.y:(this.cy+this.yr)*24.;
+                var fx=this.spr!=null?this.spr.x:(this.cx+this.xr)*24.;var value54=this.spr!=null?this.spr.y:(this.cy+this.yr)*24.;
                 var hei: Float = this.hei;
-                var value55: Float = value54 - hei * 0.5;
+                var fy: Float = value54 - hei * 0.5;
                 var level2: pr.Level = this._level;
                 var game2: pr.Game = level2.game;
                 var hero2: en.Hero = game2.hero;
@@ -1870,22 +1870,22 @@ class Homunculus extends Entity {
                 } else {
                     var level4: pr.Level = this._level;
                     var gameHero2: en.Hero = level4.game.hero;
-                    var value57: Float;
+                    var dist: Float;
                     if (gameHero2 == null) {
-                        value57 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value58: Float;
+                        var distSq: Float;
                         if (gameHero2 == null) {
-                            value58 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var ratio=0.020833333333333332;var dx=(this.cx+this.xr)-(gameHero2.cx+gameHero2.xr);var dy=this.cy+this.yr-ratio*this.hei-(gameHero2.cy+gameHero2.yr-ratio*gameHero2.hei);value58=dx*dx+dy*dy;
+                            var ratio=0.020833333333333332;var dx=(this.cx+this.xr)-(gameHero2.cx+gameHero2.xr);var dy=this.cy+this.yr-ratio*this.hei-(gameHero2.cy+gameHero2.yr-ratio*gameHero2.hei);distSq=dx*dx+dy*dy;
                         }
-                        value57 = Math.sqrt(value58);
+                        dist = Math.sqrt(distSq);
                     }
-                    var value59: Float = value57 / (cast 18);
+                    var value59: Float = dist / (cast 18);
                     value56 = (value59 < 0.0 ? 0.0 : (value59 > 1.0 ? 1.0 : value59));
                 }
-                e.render(value53, value55, headX2, headY2, value56);
+                e.render(fx, fy, headX2, headY2, value56);
                 var visible: Bool = this.visible;
                 e.visible = visible;
                 for (part in (cast e.parts : Array<HSpriteBE>)) {
@@ -1898,24 +1898,24 @@ class Homunculus extends Entity {
 
     public function tryToGrabItem(e: Entity): Bool {
         if (e == this.ignoredItem) {
-            var value: Float;
+            var dist: Float;
             if (e == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (e.cx + e.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            if (value >= 3.0) {
+            if (dist >= 3.0) {
                 this.ignoredItem = null;
             } else {
                 return false;
@@ -1925,24 +1925,24 @@ class Homunculus extends Entity {
         if (Std.is(e, en.inter.ItemDrop) && (cast e : en.inter.ItemDrop).inArmory || e.life <= 0 || e.destroyed) {
             flag = true;
         } else {
-            var value5: Float;
+            var dist: Float;
             if (e == null) {
-                value5 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value6: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value6 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value7: Float;
-                    value7 = this.cx + this.xr - (e.cx + e.xr);
-                    var value8: Float;
-                    value8 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    value6 = value7 * value7 + value8 * value8;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value5 = Math.sqrt(value6);
+                dist = Math.sqrt(distSq);
             }
-            flag = value5 > 2.0;
+            flag = dist > 2.0;
         }
         var flag2: Bool;
         if (!flag) {
@@ -1964,38 +1964,38 @@ class Homunculus extends Entity {
             if (hasColl) {
                 flag4 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
-                var n2: Int;
-                n2 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var n3: Int;
-                n3 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var n4: Int;
-                n4 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                var n5: Int;
-                n5 = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                var cx: Int;
+                cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int;
+                centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var eCx: Int;
+                eCx = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var eCenterCy: Int;
+                eCenterCy = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                 if (n != null) {
                     var n6: Int;
-                    n6 = n2;
+                    n6 = cx;
                     var n7: Int;
-                    n7 = n3;
+                    n7 = centerCy;
                     var n8: Int;
-                    n8 = n4;
+                    n8 = eCx;
                     var n9: Int;
-                    n9 = n5;
+                    n9 = eCenterCy;
                     var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var levelMap3: LevelMap;
                     var flag5: Bool;
-                    if (!(n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) || levelMap2.hasColl(n2, n3) && levelMap2.collisions[n2 + n3 * levelMap2.wid] & 4 == 0) {
+                    if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (flag3) {
                             if ((this : Entity)._level == null) {
                                 levelMap3 = null;
                             } else {
                                 levelMap3 = (this : Entity)._level.map;
                             }
-                            if (n2 >= 0 && n2 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) {
-                                if (levelMap3.collisions[n2 + n3 * levelMap3.wid] & 8 != 0) {
-                                    if (levelMap3.hasColl(n2, n3 + 1)) {
-                                        var roundtripIndex = n3 - 1;
-                                        flag5 = n2 >= 0 && n2 < levelMap3.wid && roundtripIndex >= 0 && roundtripIndex < levelMap3.hei && levelMap3.collisions[n2 + (roundtripIndex) * levelMap3.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                        var roundtripIndex = centerCy - 1;
+                                        flag5 = cx >= 0 && cx < levelMap3.wid && roundtripIndex >= 0 && roundtripIndex < levelMap3.hei && levelMap3.collisions[cx + (roundtripIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         flag5 = true;
                                     }
@@ -2016,13 +2016,13 @@ class Homunculus extends Entity {
                         var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var n10: Int;
                         n10 = cast(n, Int);
-                        var n11: Int;
-                        n11 = n2 + n3 * levelMap4.wid;
-                        if (n11 >= levelMap4.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = cx + centerCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             flag6 = false;
                         } else {
                             var fastSpot: SpotFlags;
-                            fastSpot = levelMap4.fastSpots[n11];
+                            fastSpot = levelMap4.fastSpots[cellIdx];
                             if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag6 = true; } else { flag6 = false; }
                         }
                     } else {
@@ -2033,18 +2033,18 @@ class Homunculus extends Entity {
                         var levelMap6: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var levelMap5: LevelMap;
                         var flag8: Bool;
-                        if (!(n4 >= 0 && n4 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) || levelMap6.hasColl(n4, n5) && levelMap6.collisions[n4 + n5 * levelMap6.wid] & 4 == 0) {
+                        if (!(eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) || levelMap6.hasColl(eCx, eCenterCy) && levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 4 == 0) {
                             if (flag3) {
                                 if ((this : Entity)._level == null) {
                                     levelMap5 = null;
                                 } else {
                                     levelMap5 = (this : Entity)._level.map;
                                 }
-                                if (n4 >= 0 && n4 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) {
-                                    if (levelMap5.collisions[n4 + n5 * levelMap5.wid] & 8 != 0) {
-                                        if (levelMap5.hasColl(n4, n5 + 1)) {
-                                            var roundtripIndex = n5 - 1;
-                                            flag8 = n4 >= 0 && n4 < levelMap5.wid && roundtripIndex >= 0 && roundtripIndex < levelMap5.hei && levelMap5.collisions[n4 + (roundtripIndex) * levelMap5.wid] & 512 != 0;
+                                if (eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) {
+                                    if (levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 8 != 0) {
+                                        if (levelMap5.hasColl(eCx, eCenterCy + 1)) {
+                                            var roundtripIndex = eCenterCy - 1;
+                                            flag8 = eCx >= 0 && eCx < levelMap5.wid && roundtripIndex >= 0 && roundtripIndex < levelMap5.hei && levelMap5.collisions[eCx + (roundtripIndex) * levelMap5.wid] & 512 != 0;
                                         } else {
                                             flag8 = true;
                                         }
@@ -2065,13 +2065,13 @@ class Homunculus extends Entity {
                             var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var n12: Int;
                             n12 = cast(n, Int);
-                            var n13: Int;
-                            n13 = n4 + n5 * levelMap7.wid;
-                            if (n13 >= levelMap7.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = eCx + eCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag9 = false;
                             } else {
                                 var fastSpot2: SpotFlags;
-                                fastSpot2 = levelMap7.fastSpots[n13];
+                                fastSpot2 = levelMap7.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag9 = true; } else { flag9 = false; }
                             }
                         } else {
@@ -2084,21 +2084,21 @@ class Homunculus extends Entity {
                     if (flag7) {
                         flag4 = false;
                     } else {
-                        var n14: Int;
-                        n14 = n5 - n3;
-                        var n15: Int;
-                        n15 = n4 - n2;
-                        var n16: Int;
-                        n16 = (n14 < 0 ? -n14 : n14);
-                        var n17: Int;
-                        n17 = (n15 < 0 ? -n15 : n15);
+                        var diff: Int;
+                        diff = eCenterCy - centerCy;
+                        var diff2: Int;
+                        diff2 = eCx - cx;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag10: Bool;
-                        flag10 = n16 > n17;
+                        flag10 = absDiff > absDiff2;
                         if (flag10) {
-                            n6 = n3;
-                            n7 = n2;
-                            n8 = n5;
-                            n9 = n4;
+                            n6 = centerCy;
+                            n7 = cx;
+                            n8 = eCenterCy;
+                            n9 = eCx;
                         }
                         if (n8 < n6) {
                             var n18: Int;
@@ -2110,15 +2110,15 @@ class Homunculus extends Entity {
                             n7 = n9;
                             n9 = n19;
                         }
-                        var n20: Int;
-                        n20 = n8 - n6;
-                        var n21: Int;
-                        n21 = n9 - n7;
-                        var n22: Int;
-                        var n23: Int = (n21 < 0 ? -n21 : n21);
-                        n22 = Math.floor(n23);
+                        var diff3: Int;
+                        diff3 = n8 - n6;
+                        var diff4: Int;
+                        diff4 = n9 - n7;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n24: Int;
-                        n24 = Math.floor(n20 / 2.0);
+                        n24 = Math.floor(diff3 / 2.0);
                         var n25: Int;
                         n25 = n7;
                         var n26: Int;
@@ -2162,13 +2162,13 @@ class Homunculus extends Entity {
                                     var levelMap10: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var n27: Int;
                                     n27 = cast(n, Int);
-                                    var n28: Int;
-                                    n28 = n25 + i * levelMap10.wid;
-                                    if (n28 >= levelMap10.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = n25 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag13 = false;
                                     } else {
                                         var fastSpot3: SpotFlags;
-                                        fastSpot3 = levelMap10.fastSpots[n28];
+                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
                                         if (fastSpot3 != null && (n27 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n27 != 0) { flag13 = true; } else { flag13 = false; }
                                     }
                                 } else {
@@ -2178,12 +2178,12 @@ class Homunculus extends Entity {
                                     flag11 = false;
                                     break;
                                 }
-                                var n29: Int;
-                                n29 = n24 - n22;
-                                n24 = n29;
-                                if (n29 < 0) {
+                                var diff: Int;
+                                diff = n24 - absDiff4;
+                                n24 = diff;
+                                if (diff < 0) {
                                     n25 += n26;
-                                    n24 += n20;
+                                    n24 += diff3;
                                 }
                             }
                         } else {
@@ -2223,13 +2223,13 @@ class Homunculus extends Entity {
                                     var levelMap13: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var n30: Int;
                                     n30 = cast(n, Int);
-                                    var n31: Int;
-                                    n31 = i2 + n25 * levelMap13.wid;
-                                    if (n31 >= levelMap13.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = i2 + n25 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag15 = false;
                                     } else {
                                         var fastSpot4: SpotFlags;
-                                        fastSpot4 = levelMap13.fastSpots[n31];
+                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
                                         if (fastSpot4 != null && (n30 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n30 != 0) { flag15 = true; } else { flag15 = false; }
                                     }
                                 } else {
@@ -2239,12 +2239,12 @@ class Homunculus extends Entity {
                                     flag11 = false;
                                     break;
                                 }
-                                var n32: Int;
-                                n32 = n24 - n22;
-                                n24 = n32;
-                                if (n32 < 0) {
+                                var diff: Int;
+                                diff = n24 - absDiff4;
+                                n24 = diff;
+                                if (diff < 0) {
                                     n25 += n26;
-                                    n24 += n20;
+                                    n24 += diff3;
                                 }
                             }
                         }
@@ -2252,32 +2252,32 @@ class Homunculus extends Entity {
                     }
                 } else {
                     var n33: Int;
-                    n33 = n2;
+                    n33 = cx;
                     var n34: Int;
-                    n34 = n3;
+                    n34 = centerCy;
                     var n35: Int;
-                    n35 = n4;
+                    n35 = eCx;
                     var n36: Int;
-                    n36 = n5;
+                    n36 = eCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (flag3 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (!(isPositionEmptyWithoutOneWay(n2, n3) && isPositionEmptyWithoutOneWay(n4, n5))) {
+                    if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                         flag4 = false;
                     } else {
-                        var n37: Int;
-                        n37 = n5 - n3;
-                        var n38: Int;
-                        n38 = n4 - n2;
-                        var n39: Int;
-                        n39 = (n37 < 0 ? -n37 : n37);
-                        var n40: Int;
-                        n40 = (n38 < 0 ? -n38 : n38);
+                        var diff: Int;
+                        diff = eCenterCy - centerCy;
+                        var diff2: Int;
+                        diff2 = eCx - cx;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag16: Bool;
-                        flag16 = n39 > n40;
+                        flag16 = absDiff > absDiff2;
                         if (flag16) {
-                            n33 = n3;
-                            n34 = n2;
-                            n35 = n5;
-                            n36 = n4;
+                            n33 = centerCy;
+                            n34 = cx;
+                            n35 = eCenterCy;
+                            n36 = eCx;
                         }
                         if (n35 < n33) {
                             var n41: Int;
@@ -2289,15 +2289,15 @@ class Homunculus extends Entity {
                             n34 = n36;
                             n36 = n42;
                         }
-                        var n43: Int;
-                        n43 = n35 - n33;
-                        var n44: Int;
-                        n44 = n36 - n34;
-                        var n45: Int;
-                        var n46: Int = (n44 < 0 ? -n44 : n44);
-                        n45 = Math.floor(n46);
+                        var diff3: Int;
+                        diff3 = n35 - n33;
+                        var diff4: Int;
+                        diff4 = n36 - n34;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n47: Int;
-                        n47 = Math.floor(n43 / 2.0);
+                        n47 = Math.floor(diff3 / 2.0);
                         var n48: Int;
                         n48 = n34;
                         var n49: Int;
@@ -2310,12 +2310,12 @@ class Homunculus extends Entity {
                                     flag17 = false;
                                     break;
                                 }
-                                var n50: Int;
-                                n50 = n47 - n45;
-                                n47 = n50;
-                                if (n50 < 0) {
+                                var diff: Int;
+                                diff = n47 - absDiff4;
+                                n47 = diff;
+                                if (diff < 0) {
                                     n48 += n49;
-                                    n47 += n43;
+                                    n47 += diff3;
                                 }
                             }
                         } else {
@@ -2324,12 +2324,12 @@ class Homunculus extends Entity {
                                     flag17 = false;
                                     break;
                                 }
-                                var n51: Int;
-                                n51 = n47 - n45;
-                                n47 = n51;
-                                if (n51 < 0) {
+                                var diff: Int;
+                                diff = n47 - absDiff4;
+                                n47 = diff;
+                                if (diff < 0) {
                                     n48 += n49;
-                                    n47 += n43;
+                                    n47 += diff3;
                                 }
                             }
                         }
@@ -2381,7 +2381,7 @@ class Homunculus extends Entity {
             var a:Float=(gameHero==null?0.:Math.atan2(gameHero.get_headY()-4.-((this.cy+this.yr)*24.-this.hei*0.5),gameHero.get_headX()-(this.cx+this.xr)*24.));
             this.dx += Math.cos(a) * 0.45;
             this.dy += Math.sin(a) * 0.45;
-            var target=a;        var value: Float = Math.atan2(this.dy, this.dx);
+            var target=a;        var ang: Float = Math.atan2(this.dy, this.dx);
             var target2=target;
             while (target2 < -3.141592653589793) {
                 target2 += 6.283185307179586;
@@ -2389,14 +2389,14 @@ class Homunculus extends Entity {
             while (target2 > 3.141592653589793) {
                 target2 -= 6.283185307179586;
             }
-            target=target2;        var value2: Float = value;
-            while (value2 < -3.141592653589793) {
-                value2 += 6.283185307179586;
+            target=target2;        var ang2: Float = ang;
+            while (ang2 < -3.141592653589793) {
+                ang2 += 6.283185307179586;
             }
-            while (value2 > 3.141592653589793) {
-                value2 -= 6.283185307179586;
+            while (ang2 > 3.141592653589793) {
+                ang2 -= 6.283185307179586;
             }
-            var value3: Float = target - value2;
+            var value3: Float = target - ang2;
             while (value3 < -3.141592653589793) {
                 value3 += 6.283185307179586;
             }
@@ -2493,20 +2493,20 @@ class Homunculus extends Entity {
             var flag6: Bool;
             if (this.wallClimbing) {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                var n: Int = this.cx + this.dir;
-                flag6 = !(levelMap2.hasColl(n, ((this.cy + 1) : Int)));
+                var cx: Int = this.cx + this.dir;
+                flag6 = !(levelMap2.hasColl(cx, ((this.cy + 1) : Int)));
             } else {
                 flag6 = false;
             }
             var flag7: Bool;
             if (flag6) {
                 var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
-                var spotK11: Int = 0;            var n2: Int = this.cx + this.cy * levelMap3.wid;
+                var spotK11: Int = 0;            var cellIdx: Int = this.cx + this.cy * levelMap3.wid;
                 var flag8: Bool;
-                if (n2 >= levelMap3.fastSpots.length) {
+                if (cellIdx >= levelMap3.fastSpots.length) {
                     flag8 = false;
                 } else {
-                    var fastSpot: SpotFlags = levelMap3.fastSpots[n2];
+                    var fastSpot: SpotFlags = levelMap3.fastSpots[cellIdx];
                     if (fastSpot != null && (spotK11 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK11 != 0) { flag8 = true; } else { flag8 = false; }
                 }
                 flag7 = !flag8;
@@ -2520,21 +2520,21 @@ class Homunculus extends Entity {
             var flag9: Bool;
             if (this.wallClimbing) {
                 var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
-                var n3: Int = this.cx + this.dir;
+                var cx: Int = this.cx + this.dir;
                 var cy2: Int = this.cy;
-                flag9 = !(levelMap4.hasColl(n3, cy2));
+                flag9 = !(levelMap4.hasColl(cx, cy2));
             } else {
                 flag9 = false;
             }
             var flag10: Bool;
             if (flag9) {
                 var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
-                var spotK12: Int = 0;            var n4: Int = this.cx + this.cy * levelMap5.wid;
+                var spotK12: Int = 0;            var cellIdx: Int = this.cx + this.cy * levelMap5.wid;
                 var flag11: Bool;
-                if (n4 >= levelMap5.fastSpots.length) {
+                if (cellIdx >= levelMap5.fastSpots.length) {
                     flag11 = false;
                 } else {
-                    var fastSpot2: SpotFlags = levelMap5.fastSpots[n4];
+                    var fastSpot2: SpotFlags = levelMap5.fastSpots[cellIdx];
                     if (fastSpot2 != null && (spotK12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK12 != 0) { flag11 = true; } else { flag11 = false; }
                 }
                 flag10 = !flag11;
@@ -2545,12 +2545,12 @@ class Homunculus extends Entity {
                 this.stopClimbing();
             }
             var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
-            var spotK13: Int = 0;        var n5: Int = this.cx + this.cy * levelMap6.wid;
+            var spotK13: Int = 0;        var cellIdx: Int = this.cx + this.cy * levelMap6.wid;
             var flag12: Bool;
-            if (n5 >= levelMap6.fastSpots.length) {
+            if (cellIdx >= levelMap6.fastSpots.length) {
                 flag12 = false;
             } else {
-                var fastSpot3: SpotFlags = levelMap6.fastSpots[n5];
+                var fastSpot3: SpotFlags = levelMap6.fastSpots[cellIdx];
                 if (fastSpot3 != null && (spotK13 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK13 != 0) { flag12 = true; } else { flag12 = false; }
             }
             var hasColl: Bool;
@@ -2563,11 +2563,11 @@ class Homunculus extends Entity {
             if (hasColl) {
                 var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
                 var cx9: Int = this.cx;
-                var n6: Int = this.cy - 1;
-                if (cx9 >= 0 && cx9 < levelMap8.wid && n6 >= 0 && n6 < levelMap8.hei) {
-                    if (levelMap8.collisions[cx9 + n6 * levelMap8.wid] & 8 != 0) {
-                        if (levelMap8.hasColl(cx9, n6 + 1)) {
-                            var rpAbove = n6 - 1;
+                var aboveCy: Int = this.cy - 1;
+                if (cx9 >= 0 && cx9 < levelMap8.wid && aboveCy >= 0 && aboveCy < levelMap8.hei) {
+                    if (levelMap8.collisions[cx9 + aboveCy * levelMap8.wid] & 8 != 0) {
+                        if (levelMap8.hasColl(cx9, aboveCy + 1)) {
+                            var rpAbove = aboveCy - 1;
                             flag13 = cx9 >= 0 && cx9 < levelMap8.wid && rpAbove >= 0 && rpAbove < levelMap8.hei && levelMap8.collisions[cx9 + rpAbove * levelMap8.wid] & 512 != 0;
                         } else {
                             flag13 = true;
@@ -2595,24 +2595,24 @@ class Homunculus extends Entity {
                 var n7: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks: Array<Int> = controller5.getMovementSticks(null);
                 var value6: Float = ({var neg=11;var pos=13;var zone=controller5.leftDeadZone;if(controller5.isInputLocked()){0.;}else if(controller5.parent.isHeld(neg)){-1.*n7;}else if(controller5.parent.isHeld(pos)){1.*n7;}else if(controller5.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks)total+=controller5.parent.gc.stickValue(stick,zone);total*n7;}});
-                var flag15: Bool;
+                var tileTest: Bool;
                 if (value6 < 0.0) {
                     var levelMap9: LevelMap = (this._level == null ? null : this._level.map);
-                    var n8: Int = this.cx - 1;
+                    var leftCx: Int = this.cx - 1;
                     var cy3: Int = this.cy;
-                    flag15 = n8 >= 0 && n8 < levelMap9.wid && cy3 >= 0 && cy3 < levelMap9.hei && levelMap9.collisions[n8 + cy3 * levelMap9.wid] & 64 != 0;
+                    tileTest = leftCx >= 0 && leftCx < levelMap9.wid && cy3 >= 0 && cy3 < levelMap9.hei && levelMap9.collisions[leftCx + cy3 * levelMap9.wid] & 64 != 0;
                 } else {
-                    flag15 = false;
+                    tileTest = false;
                 }
-                if (!flag15) {
+                if (!tileTest) {
                     var controller3 = this.controller;
                     var n9: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
                     if (((({var neg=11;var pos=13;var zone=controller3.leftDeadZone;if(controller3.isInputLocked()){0.;}else if(controller3.parent.isHeld(neg)){-1.*n9;}else if(controller3.parent.isHeld(pos)){1.*n9;}else if(controller3.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks2)total+=controller3.parent.gc.stickValue(stick,zone);total*n9;}})) : Float) > 0.0) {
                         var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
-                        var n10: Int = this.cx + 1;
+                        var rightCx: Int = this.cx + 1;
                         var cy4: Int = this.cy;
-                        flag14 = n10 >= 0 && n10 < levelMap10.wid && cy4 >= 0 && cy4 < levelMap10.hei && levelMap10.collisions[n10 + cy4 * levelMap10.wid] & 64 != 0;
+                        flag14 = rightCx >= 0 && rightCx < levelMap10.wid && cy4 >= 0 && cy4 < levelMap10.hei && levelMap10.collisions[rightCx + cy4 * levelMap10.wid] & 64 != 0;
                     } else {
                         flag14 = false;
                     }
@@ -2630,20 +2630,20 @@ class Homunculus extends Entity {
             }
             var levelMap11: LevelMap = (this._level == null ? null : this._level.map);
             var cx10: Int = this.cx;
-            var n11: Int = this.cy - 1;
+            var aboveCy: Int = this.cy - 1;
             var flag16: Bool;
-            if (levelMap11.hasColl(cx10, n11)) {
+            if (levelMap11.hasColl(cx10, aboveCy)) {
                 levelMap = (this._level == null ? null : this._level.map);
-                var n12: Int = this.cx + this.dir;
-                flag16 = !(levelMap.hasColl(n12, ((this.cy - 1) : Int)));
+                var cx: Int = this.cx + this.dir;
+                flag16 = !(levelMap.hasColl(cx, ((this.cy - 1) : Int)));
             } else {
                 flag16 = false;
             }
             var hasColl2: Bool;
             if (flag16) {
                 var levelMap12: LevelMap = (this._level == null ? null : this._level.map);
-                var n13: Int = this.cx + this.dir * 2;
-                hasColl2 = levelMap12.hasColl(n13, ((this.cy - 1) : Int));
+                var cx: Int = this.cx + this.dir * 2;
+                hasColl2 = levelMap12.hasColl(cx, ((this.cy - 1) : Int));
             } else {
                 hasColl2 = false;
             }
@@ -2656,22 +2656,22 @@ class Homunculus extends Entity {
             var flag17: Bool;
             if (this.wallClimbing) {
                 var levelMap13: LevelMap = (this._level == null ? null : this._level.map);
-                var spotK14: Int = 15;            var n14: Int = this.cx + this.cy * levelMap13.wid;
+                var spotK14: Int = 15;            var cellIdx: Int = this.cx + this.cy * levelMap13.wid;
                 var flag18: Bool;
-                if (n14 >= levelMap13.fastSpots.length) {
+                if (cellIdx >= levelMap13.fastSpots.length) {
                     flag18 = false;
                 } else {
-                    var fastSpot4: SpotFlags = levelMap13.fastSpots[n14];
+                    var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
                     if (fastSpot4 != null && (spotK14 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK14 != 0) { flag18 = true; } else { flag18 = false; }
                 }
                 var flag19: Bool;
                 if (flag18) {
                     var levelMap14: LevelMap = (this._level == null ? null : this._level.map);
-                    var spotK15: Int = 7;                var n15: Int = this.cx + this.dir + (this.cy - 1) * levelMap14.wid;
-                    if (n15 >= levelMap14.fastSpots.length) {
+                    var spotK15: Int = 7;                var idx: Int = this.cx + this.dir + (this.cy - 1) * levelMap14.wid;
+                    if (idx >= levelMap14.fastSpots.length) {
                         flag19 = false;
                     } else {
-                        var fastSpot5: SpotFlags = levelMap14.fastSpots[n15];
+                        var fastSpot5: SpotFlags = levelMap14.fastSpots[idx];
                         if (fastSpot5 != null && (spotK15 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK15 != 0) { flag19 = true; } else { flag19 = false; }
                     }
                 } else {
@@ -2679,20 +2679,20 @@ class Homunculus extends Entity {
                 }
                 if (!flag19) {
                     var levelMap15: LevelMap = (this._level == null ? null : this._level.map);
-                    var spotK16: Int = 14;                var n16: Int = this.cx + this.cy * levelMap15.wid;
-                    if (n16 >= levelMap15.fastSpots.length) {
+                    var spotK16: Int = 14;                var cellIdx: Int = this.cx + this.cy * levelMap15.wid;
+                    if (cellIdx >= levelMap15.fastSpots.length) {
                         value5 = false;
                     } else {
-                        var fastSpot6: SpotFlags = levelMap15.fastSpots[n16];
+                        var fastSpot6: SpotFlags = levelMap15.fastSpots[cellIdx];
                         if (fastSpot6 != null && (spotK16 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK16 != 0) { value5 = true; } else { value5 = false; }
                     }
                     if (value5) {
                         var levelMap16: LevelMap = (this._level == null ? null : this._level.map);
-                        var spotK17: Int = 8;                    var n17: Int = this.cx + this.dir + (this.cy - 1) * levelMap16.wid;
-                        if (n17 >= levelMap16.fastSpots.length) {
+                        var spotK17: Int = 8;                    var idx: Int = this.cx + this.dir + (this.cy - 1) * levelMap16.wid;
+                        if (idx >= levelMap16.fastSpots.length) {
                             flag17 = false;
                         } else {
-                            var fastSpot7: SpotFlags = levelMap16.fastSpots[n17];
+                            var fastSpot7: SpotFlags = levelMap16.fastSpots[idx];
                             var flag20: Bool;
                             if (fastSpot7 != null && (spotK17 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << spotK17 != 0) { flag20 = true; } else { flag20 = false; }
                             flag17 = flag20;
@@ -2724,11 +2724,11 @@ class Homunculus extends Entity {
                 var flag21: Bool;
                 if (value7 > 0.0 && this.dir == 1 && this.xr >= 0.55 && this.yr >= 0.6) {
                     var levelMap17: LevelMap = (this._level == null ? null : this._level.map);
-                    var spotK18: Int = 7;                var n19: Int = this.cx + this.dir + this.cy * levelMap17.wid;
-                    if (n19 >= levelMap17.fastSpots.length) {
+                    var spotK18: Int = 7;                var idx: Int = this.cx + this.dir + this.cy * levelMap17.wid;
+                    if (idx >= levelMap17.fastSpots.length) {
                         flag21 = false;
                     } else {
-                        var fastSpot8: SpotFlags = levelMap17.fastSpots[n19];
+                        var fastSpot8: SpotFlags = levelMap17.fastSpots[idx];
                         if (fastSpot8 != null && (spotK18 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << spotK18 != 0) { flag21 = true; } else { flag21 = false; }
                     }
                 } else {
@@ -2748,11 +2748,11 @@ class Homunculus extends Entity {
                 var flag22: Bool;
                 if (value8 < 0.0 && this.dir == -1 && this.xr <= 0.45 && this.yr >= 0.6) {
                     var levelMap18: LevelMap = (this._level == null ? null : this._level.map);
-                    var spotK19: Int = 8;                var n21: Int = this.cx + this.dir + this.cy * levelMap18.wid;
-                    if (n21 >= levelMap18.fastSpots.length) {
+                    var spotK19: Int = 8;                var idx: Int = this.cx + this.dir + this.cy * levelMap18.wid;
+                    if (idx >= levelMap18.fastSpots.length) {
                         flag22 = false;
                     } else {
-                        var fastSpot9: SpotFlags = levelMap18.fastSpots[n21];
+                        var fastSpot9: SpotFlags = levelMap18.fastSpots[idx];
                         if (fastSpot9 != null && (spotK19 > 31 ? fastSpot9.high : fastSpot9.low) & 1 << spotK19 != 0) { flag22 = true; } else { flag22 = false; }
                     }
                 } else {
@@ -2769,22 +2769,22 @@ class Homunculus extends Entity {
             var flag23: Bool;
             if (this.attachedToHero) {
                 var gameHero3: en.Hero = this._level.game.hero;
-                var value9: Float;
+                var dist: Float;
                 if (gameHero3 == null) {
-                    value9 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value10: Float;
+                    var distSq: Float;
                     if (gameHero3 == null) {
-                        value10 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var rpHalf = 0.020833333333333332;
-                        var value11: Float = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
-                        var value12: Float = this.cy + this.yr - rpHalf * this.hei - (gameHero3.cy + gameHero3.yr - rpHalf * gameHero3.hei);
-                        value10 = value11 * value11 + value12 * value12;
+                        var dx: Float = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
+                        var centerY: Float = this.cy + this.yr - rpHalf * this.hei - (gameHero3.cy + gameHero3.yr - rpHalf * gameHero3.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value9 = Math.sqrt(value10);
+                    dist = Math.sqrt(distSq);
                 }
-                flag23 = value9 >= (cast 18) * 0.8;
+                flag23 = dist >= (cast 18) * 0.8;
             } else {
                 flag23 = false;
             }
@@ -2792,22 +2792,22 @@ class Homunculus extends Entity {
                 var gameHero4: en.Hero = this._level.game.hero;
                 var a=gameHero4==null?0.:Math.atan2((gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (gameHero4.cx + gameHero4.xr) * 24.0 - (this.cx + this.xr) * 24.0);
                 var gameHero5: en.Hero = this._level.game.hero;
-                var value13: Float;
+                var dist: Float;
                 if (gameHero5 == null) {
-                    value13 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value14: Float;
+                    var distSq: Float;
                     if (gameHero5 == null) {
-                        value14 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var rpHalf2 = 0.020833333333333332;
-                        var value15: Float = this.cx + this.xr - (gameHero5.cx + gameHero5.xr);
-                        var value16: Float = this.cy + this.yr - rpHalf2 * this.hei - (gameHero5.cy + gameHero5.yr - rpHalf2 * gameHero5.hei);
-                        value14 = value15 * value15 + value16 * value16;
+                        var dx: Float = this.cx + this.xr - (gameHero5.cx + gameHero5.xr);
+                        var centerY: Float = this.cy + this.yr - rpHalf2 * this.hei - (gameHero5.cy + gameHero5.yr - rpHalf2 * gameHero5.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value13 = Math.sqrt(value14);
+                    dist = Math.sqrt(distSq);
                 }
-                var t: Float = (value13 - (cast 18) * 0.8) / ((cast 22) - (cast 18) * 0.8);
+                var t: Float = (dist - (cast 18) * 0.8) / ((cast 22) - (cast 18) * 0.8);
                 if (!this.wallClimbing) {
                     this.dx += Math.cos(a) * (this.forCinematic ? 0.2 : 0.25) * 0.9 * t;
                 } else {
@@ -2818,17 +2818,17 @@ class Homunculus extends Entity {
         if (this.attachedToHero && !this.cd.has("comingBack") && this._level.game.hasCinematic()) {
             this.comeBack();
         }
-        var flag24: Bool;
+        var inRange: Bool;
         if (this.cd.has("comingBack")) {
-            var value17: Float = (this.cx + this.xr) * 24.0;
-            var value18: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var headX: Float = this._level.game.hero.get_headX();
             var headY: Float = this._level.game.hero.get_headY();
-            flag24 = Math.sqrt((value17 - headX) * (value17 - headX) + (value18 - headY) * (value18 - headY)) <= 36.0;
+            inRange = Math.sqrt((xPx - headX) * (xPx - headX) + (centerY - headY) * (centerY - headY)) <= 36.0;
         } else {
-            flag24 = false;
+            inRange = false;
         }
-        if (flag24 && !this.cd.has("reincarnateComeBack")) {
+        if (inRange && !this.cd.has("reincarnateComeBack")) {
             this.releaseItem(true);
             super.kill();
         }
@@ -2876,19 +2876,19 @@ class Homunculus extends Entity {
                     var item5: en.Mob = item4;
                     var flag28: Bool;
                     if (item5.life > 0 && !item5.destroyed && item5.canBeHitBy(this)) {
-                        var value20: Float;
+                        var dist: Float;
                         if (item5 == null) {
-                            value20 = 99999.0;
+                            dist = 99999.0;
                         } else {
-                            var value21: Float;
+                            var distSq: Float;
                             if (item5 == null) {
-                                value21 = 99999.0;
+                                distSq = 99999.0;
                             } else {
-                                var hh=0.020833333333333332;var offX=(self.cx+self.xr)-(item5.cx+item5.xr);var offY=(self.cy+self.yr-hh*self.hei)-(item5.cy+item5.yr-hh*item5.hei);value21=offX*offX+offY*offY;
+                                var hh=0.020833333333333332;var offX=(self.cx+self.xr)-(item5.cx+item5.xr);var offY=(self.cy+self.yr-hh*self.hei)-(item5.cy+item5.yr-hh*item5.hei);distSq=offX*offX+offY*offY;
                             }
-                            value20 = Math.sqrt(value21);
+                            dist = Math.sqrt(distSq);
                         }
-                        flag28 = value20 > 4.0;
+                        flag28 = dist > 4.0;
                     } else {
                         flag28 = true;
                     }
@@ -2902,39 +2902,39 @@ class Homunculus extends Entity {
                             var cx17: Int = self.cx;
                             var cx18: Float = cx17;
                             var xr4: Float = self.xr;
-                            var n22: Int = Std.int((cx18 + xr4) * 24.0 / 24.0);
+                            var cx: Int = Std.int((cx18 + xr4) * 24.0 / 24.0);
                             var cy11: Int = self.cy;
                             var cy12: Float = cy11;
                             var yr9: Float = self.yr;
                             var value22: Float = (cy12 + yr9) * 24.0;
                             var hei4: Float = self.hei;
-                            var n23: Int = Std.int((value22 - hei4 * 0.5) / 24.0);
+                            var cy: Int = Std.int((value22 - hei4 * 0.5) / 24.0);
                             var cx19: Int = item5.cx;
                             var cx20: Float = cx19;
                             var xr5: Float = item5.xr;
-                            var n24: Int = Std.int((cx20 + xr5) * 24.0 / 24.0);
+                            var cx2: Int = Std.int((cx20 + xr5) * 24.0 / 24.0);
                             var cy13: Int = item5.cy;
                             var cy14: Float = cy13;
                             var yr10: Float = item5.yr;
                             var value23: Float = (cy14 + yr10) * 24.0;
                             var hei5: Float = item5.hei;
-                            var n25: Int = Std.int((value23 - hei5 * 0.5) / 24.0);
+                            var cy2: Int = Std.int((value23 - hei5 * 0.5) / 24.0);
                             if(spot!=null){
-                                var n26: Int = n22;
-                                var n27: Int = n23;
-                                var n28: Int = n24;
-                                var n29: Int = n25;
-                                var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value24 = (n22 >= 0 && n22 < cellMap.wid && n23 >= 0 && n23 < cellMap.hei) && (!(cellMap.hasColl(n22, n23) && cellMap.collisions[n22 + n23 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); n22 >= 0 && n22 < extraMap.wid && n23 >= 0 && n23 < extraMap.hei && (extraMap.collisions[n22 + n23 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(n22, n23 + 1)) || ({ var probeY: Int = n23 - 1; n22 >= 0 && n22 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[n22 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                                var n26: Int = cx;
+                                var n27: Int = cy;
+                                var n28: Int = cx2;
+                                var n29: Int = cy2;
+                                var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value24 = (cx >= 0 && cx < cellMap.wid && cy >= 0 && cy < cellMap.hei) && (!(cellMap.hasColl(cx, cy) && cellMap.collisions[cx + cy * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); cx >= 0 && cx < extraMap.wid && cy >= 0 && cy < extraMap.hei && (extraMap.collisions[cx + cy * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[cx + probeY * extraMap.wid] & 512 != 0; }))); }));
                                 var flag29: Bool;
                                 if (!value24) {
                                     var levelMap19: LevelMap = (host._level == null ? null : host._level.map);
                                     var spot2: Int = cast(spot, Int);
                                     var wid12: Int = levelMap19.wid;
-                                    var n30: Int = n22 + n23 * wid12;
-                                    if (n30 >= levelMap19.fastSpots.length) {
+                                    var idx: Int = cx + cy * wid12;
+                                    if (idx >= levelMap19.fastSpots.length) {
                                         flag29 = false;
                                     } else {
-                                        var fastSpot10: SpotFlags = levelMap19.fastSpots[n30];
+                                        var fastSpot10: SpotFlags = levelMap19.fastSpots[idx];
                                         if (fastSpot10 != null && (spot2 > 31 ? fastSpot10.high : fastSpot10.low) & 1 << spot2 != 0) { flag29 = true; } else { flag29 = false; }
                                     }
                                 } else {
@@ -2942,17 +2942,17 @@ class Homunculus extends Entity {
                                 }
                                 var flag30: Bool;
                                 if (flag29) {
-                                    var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value25 = (n24 >= 0 && n24 < cellMap.wid && n25 >= 0 && n25 < cellMap.hei) && (!(cellMap.hasColl(n24, n25) && cellMap.collisions[n24 + n25 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); n24 >= 0 && n24 < extraMap.wid && n25 >= 0 && n25 < extraMap.hei && (extraMap.collisions[n24 + n25 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(n24, n25 + 1)) || ({ var probeY: Int = n25 - 1; n24 >= 0 && n24 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[n24 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                                    var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value25 = (cx2 >= 0 && cx2 < cellMap.wid && cy2 >= 0 && cy2 < cellMap.hei) && (!(cellMap.hasColl(cx2, cy2) && cellMap.collisions[cx2 + cy2 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); cx2 >= 0 && cx2 < extraMap.wid && cy2 >= 0 && cy2 < extraMap.hei && (extraMap.collisions[cx2 + cy2 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(cx2, cy2 + 1)) || ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[cx2 + probeY * extraMap.wid] & 512 != 0; }))); }));
                                     var flag31: Bool;
                                     if (!value25) {
                                         var levelMap20: LevelMap = (host._level == null ? null : host._level.map);
                                         var spot3: Int = cast(spot, Int);
                                         var wid15: Int = levelMap20.wid;
-                                        var n31: Int = n24 + n25 * wid15;
-                                        if (n31 >= levelMap20.fastSpots.length) {
+                                        var idx: Int = cx2 + cy2 * wid15;
+                                        if (idx >= levelMap20.fastSpots.length) {
                                             flag31 = false;
                                         } else {
-                                            var fastSpot11: SpotFlags = levelMap20.fastSpots[n31];
+                                            var fastSpot11: SpotFlags = levelMap20.fastSpots[idx];
                                             if (fastSpot11 != null && (spot3 > 31 ? fastSpot11.high : fastSpot11.low) & 1 << spot3 != 0) { flag31 = true; } else { flag31 = false; }
                                         }
                                     } else {
@@ -2965,16 +2965,16 @@ class Homunculus extends Entity {
                                 if (flag30) {
                                     sightCheckCase = false;
                                 } else {
-                                    var n32: Int = n25 - n23;
-                                    var n33: Int = n24 - n22;
-                                    var n34: Int = (n32 < 0 ? -n32 : n32);
-                                    var n35: Int = (n33 < 0 ? -n33 : n33);
-                                    var flag32: Bool = n34 > n35;
-                                    if(flag32){
-                                        n26 = n23;
-                                        n27 = n22;
-                                        n28 = n25;
-                                        n29 = n24;
+                                    var dy: Int = cy2 - cy;
+                                    var dx: Int = cx2 - cx;
+                                    var absDy: Int = (dy < 0 ? -dy : dy);
+                                    var absDx: Int = (dx < 0 ? -dx : dx);
+                                    var steep: Bool = absDy > absDx;
+                                    if(steep){
+                                        n26 = cy;
+                                        n27 = cx;
+                                        n28 = cy2;
+                                        n29 = cx2;
                                     }
                                     if (n28 < n26) {
                                         var n36: Int = n26;
@@ -2984,15 +2984,15 @@ class Homunculus extends Entity {
                                         n27 = n29;
                                         n29 = n37;
                                     }
-                                    var n38: Int = n28 - n26;
-                                    var n39: Int = n29 - n27;
-                                    var n40: Int = (n39 < 0 ? -n39 : n39);
-                                    var n41: Int = Math.floor(n40);
-                                    var n42: Int = Math.floor(n38 / 2.0);
+                                    var diff: Int = n28 - n26;
+                                    var diff2: Int = n29 - n27;
+                                    var absDiff: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var absDiff2: Int = Math.floor(absDiff);
+                                    var n42: Int = Math.floor(diff / 2.0);
                                     var n43: Int = n27;
                                     var n44: Int = (n27 < n29 ? 1 : -1);
-                                    var flag33: Bool = true;
-                                    if (flag32) {
+                                    var sightCheckCase2: Bool = true;
+                                    if (steep) {
                                         var value19=n28+1;
                                         for (i2 in n26...value19) {
                                             var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value26 = (n43 >= 0 && n43 < cellMap.wid && i2 >= 0 && i2 < cellMap.hei) && (!(cellMap.hasColl(n43, i2) && cellMap.collisions[n43 + i2 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); n43 >= 0 && n43 < extraMap.wid && i2 >= 0 && i2 < extraMap.hei && (extraMap.collisions[n43 + i2 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(n43, i2 + 1)) || ({ var probeY: Int = i2 - 1; n43 >= 0 && n43 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[n43 + probeY * extraMap.wid] & 512 != 0; }))); }));
@@ -3001,25 +3001,25 @@ class Homunculus extends Entity {
                                                 var levelMap21: LevelMap = (host._level == null ? null : host._level.map);
                                                 var spot4: Int = cast(spot, Int);
                                                 var wid17: Int = levelMap21.wid;
-                                                var n45: Int = n43 + i2 * wid17;
-                                                if (n45 >= levelMap21.fastSpots.length) {
+                                                var idx: Int = n43 + i2 * wid17;
+                                                if (idx >= levelMap21.fastSpots.length) {
                                                     flag34 = false;
                                                 } else {
-                                                    var fastSpot12: SpotFlags = levelMap21.fastSpots[n45];
+                                                    var fastSpot12: SpotFlags = levelMap21.fastSpots[idx];
                                                     if (fastSpot12 != null && (spot4 > 31 ? fastSpot12.high : fastSpot12.low) & 1 << spot4 != 0) { flag34 = true; } else { flag34 = false; }
                                                 }
                                             } else {
                                                 flag34 = true;
                                             }
                                             if (!flag34) {
-                                                flag33 = false;
+                                                sightCheckCase2 = false;
                                                 break;
                                             }
-                                            var n46: Int = n42 - n41;
-                                            n42 = n46;
-                                            if (n46 < 0) {
+                                            var diff2: Int = n42 - absDiff2;
+                                            n42 = diff2;
+                                            if (diff2 < 0) {
                                                 n43 += n44;
-                                                n42 += n38;
+                                                n42 += diff;
                                             }
                                         }
                                     } else {
@@ -3030,47 +3030,47 @@ class Homunculus extends Entity {
                                                 var levelMap22: LevelMap = (host._level == null ? null : host._level.map);
                                                 var spot5: Int = cast(spot, Int);
                                                 var wid20: Int = levelMap22.wid;
-                                                var n47: Int = i3 + n43 * wid20;
-                                                if (n47 >= levelMap22.fastSpots.length) {
+                                                var idx: Int = i3 + n43 * wid20;
+                                                if (idx >= levelMap22.fastSpots.length) {
                                                     flag35 = false;
                                                 } else {
-                                                    var fastSpot13: SpotFlags = levelMap22.fastSpots[n47];
+                                                    var fastSpot13: SpotFlags = levelMap22.fastSpots[idx];
                                                     if (fastSpot13 != null && (spot5 > 31 ? fastSpot13.high : fastSpot13.low) & 1 << spot5 != 0) { flag35 = true; } else { flag35 = false; }
                                                 }
                                             } else {
                                                 flag35 = true;
                                             }
                                             if (!flag35) {
-                                                flag33 = false;
+                                                sightCheckCase2 = false;
                                                 break;
                                             }
-                                            var n48: Int = n42 - n41;
-                                            n42 = n48;
-                                            if (n48 < 0) {
+                                            var diff2: Int = n42 - absDiff2;
+                                            n42 = diff2;
+                                            if (diff2 < 0) {
                                                 n43 += n44;
-                                                n42 += n38;
+                                                n42 += diff;
                                             }
                                         }
                                     }
-                                    sightCheckCase = flag33;
+                                    sightCheckCase = sightCheckCase2;
                                 }
                             } else {
-                                var n49: Int = n22;
-                                var n50: Int = n23;
-                                var n51: Int = n24;
-                                var n52: Int = n25;
+                                var n49: Int = cx;
+                                var n50: Int = cy;
+                                var n51: Int = cx2;
+                                var n52: Int = cy2;
                                 var isPositionEmpty=checkPlatforms?host.isPositionEmptyWithoutOneWay:host.isPositionEmpty;
-                                if (!(isPositionEmpty(n22, n23) && isPositionEmpty(n24, n25))) {sightCheckCase=false;}else{
-                                    var n53: Int = n25 - n23;
-                                    var n54: Int = n24 - n22;
-                                    var n55: Int = (n53 < 0 ? -n53 : n53);
-                                    var n56: Int = (n54 < 0 ? -n54 : n54);
-                                    var flag36: Bool = n55 > n56;
-                                    if(flag36){
-                                        n49 = n23;
-                                        n50 = n22;
-                                        n51 = n25;
-                                        n52 = n24;
+                                if (!(isPositionEmpty(cx, cy) && isPositionEmpty(cx2, cy2))) {sightCheckCase=false;}else{
+                                    var dy: Int = cy2 - cy;
+                                    var dx: Int = cx2 - cx;
+                                    var absDy: Int = (dy < 0 ? -dy : dy);
+                                    var absDx: Int = (dx < 0 ? -dx : dx);
+                                    var steep: Bool = absDy > absDx;
+                                    if(steep){
+                                        n49 = cy;
+                                        n50 = cx;
+                                        n51 = cy2;
+                                        n52 = cx2;
                                     }
                                     if (n51 < n49) {
                                         var n57: Int = n49;
@@ -3080,42 +3080,42 @@ class Homunculus extends Entity {
                                         n50 = n52;
                                         n52 = n58;
                                     }
-                                    var n59: Int = n51 - n49;
-                                    var n60: Int = n52 - n50;
-                                    var n61: Int = (n60 < 0 ? -n60 : n60);
-                                    var n62: Int = Math.floor(n61);
-                                    var n63: Int = Math.floor(n59 / 2.0);
+                                    var diff: Int = n51 - n49;
+                                    var diff2: Int = n52 - n50;
+                                    var absDiff: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var absDiff2: Int = Math.floor(absDiff);
+                                    var n63: Int = Math.floor(diff / 2.0);
                                     var n64: Int = n50;
                                     var n65: Int = (n50 < n52 ? 1 : -1);
-                                    var flag37: Bool = true;
-                                    if (flag36) {
+                                    var sightCheckCase2: Bool = true;
+                                    if (steep) {
                                         for (i4 in n49...(n51 + 1)) {
                                             if (!((isPositionEmpty(n64, i4)) : Bool)) {
-                                                flag37 = false;
+                                                sightCheckCase2 = false;
                                                 break;
                                             }
-                                            var n66: Int = n63 - n62;
-                                            n63 = n66;
-                                            if (n66 < 0) {
+                                            var diff2: Int = n63 - absDiff2;
+                                            n63 = diff2;
+                                            if (diff2 < 0) {
                                                 n64 += n65;
-                                                n63 += n59;
+                                                n63 += diff;
                                             }
                                         }
                                     } else {
                                         for (i5 in n49...(n51 + 1)) {
                                             if (!((isPositionEmpty(i5, n64)) : Bool)) {
-                                                flag37 = false;
+                                                sightCheckCase2 = false;
                                                 break;
                                             }
-                                            var n67: Int = n63 - n62;
-                                            n63 = n67;
-                                            if (n67 < 0) {
+                                            var diff2: Int = n63 - absDiff2;
+                                            n63 = diff2;
+                                            if (diff2 < 0) {
                                                 n64 += n65;
-                                                n63 += n59;
+                                                n63 += diff;
                                             }
                                         }
                                     }
-                                    sightCheckCase = flag37;
+                                    sightCheckCase = sightCheckCase2;
                                 }
                             }
                         }
@@ -3159,19 +3159,19 @@ class Homunculus extends Entity {
                     var all4: tool.DecisionHelper.DecisionElement<en.Mob> = dh.all[i7];
                     var item8: en.Mob = all4.item;
                     var item9: en.Mob = item8;
-                    var value30: Float;
+                    var dist: Float;
                     if (item9 == null) {
-                        value30 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value31: Float;
+                        var distSq: Float;
                         if (item9 == null) {
-                            value31 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var hh=0.020833333333333332;var offX=(self.cx+self.xr)-(item9.cx+item9.xr);var offY=(self.cy+self.yr-hh*self.hei)-(item9.cy+item9.yr-hh*item9.hei);value31=offX*offX+offY*offY;
+                            var hh=0.020833333333333332;var offX=(self.cx+self.xr)-(item9.cx+item9.xr);var offY=(self.cy+self.yr-hh*self.hei)-(item9.cy+item9.yr-hh*item9.hei);distSq=offX*offX+offY*offY;
                         }
-                        value30 = Math.sqrt(value31);
+                        dist = Math.sqrt(distSq);
                     }
-                    all3.score = score + -value30 * 0.5;
+                    all3.score = score + -dist * 0.5;
                 }
             }
             var e: en.Mob = dh.getBest();
@@ -3208,39 +3208,39 @@ class Homunculus extends Entity {
                         var cx17: Int = this.cx;
                         var cx18: Float = cx17;
                         var xr4: Float = this.xr;
-                        var n22: Int = Std.int((cx18 + xr4) * 24.0 / 24.0);
+                        var cx: Int = Std.int((cx18 + xr4) * 24.0 / 24.0);
                         var cy11: Int = this.cy;
                         var cy12: Float = cy11;
                         var yr9: Float = this.yr;
                         var value22: Float = (cy12 + yr9) * 24.0;
                         var hei4: Float = this.hei;
-                        var n23: Int = Std.int((value22 - hei4 * 0.5) / 24.0);
+                        var cy: Int = Std.int((value22 - hei4 * 0.5) / 24.0);
                         var cx19: Int = e.cx;
                         var cx20: Float = cx19;
                         var xr5: Float = e.xr;
-                        var n24: Int = Std.int((cx20 + xr5) * 24.0 / 24.0);
+                        var cx2: Int = Std.int((cx20 + xr5) * 24.0 / 24.0);
                         var cy13: Int = e.cy;
                         var cy14: Float = cy13;
                         var yr10: Float = e.yr;
                         var value23: Float = (cy14 + yr10) * 24.0;
                         var hei5: Float = e.hei;
-                        var n25: Int = Std.int((value23 - hei5 * 0.5) / 24.0);
+                        var cy2: Int = Std.int((value23 - hei5 * 0.5) / 24.0);
                         if(spot!=null){
-                            var n26: Int = n22;
-                            var n27: Int = n23;
-                            var n28: Int = n24;
-                            var n29: Int = n25;
-                            var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value24 = (n22 >= 0 && n22 < cellMap.wid && n23 >= 0 && n23 < cellMap.hei) && (!(cellMap.hasColl(n22, n23) && cellMap.collisions[n22 + n23 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); n22 >= 0 && n22 < extraMap.wid && n23 >= 0 && n23 < extraMap.hei && (extraMap.collisions[n22 + n23 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(n22, n23 + 1)) || ({ var probeY: Int = n23 - 1; n22 >= 0 && n22 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[n22 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                            var n26: Int = cx;
+                            var n27: Int = cy;
+                            var n28: Int = cx2;
+                            var n29: Int = cy2;
+                            var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value24 = (cx >= 0 && cx < cellMap.wid && cy >= 0 && cy < cellMap.hei) && (!(cellMap.hasColl(cx, cy) && cellMap.collisions[cx + cy * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); cx >= 0 && cx < extraMap.wid && cy >= 0 && cy < extraMap.hei && (extraMap.collisions[cx + cy * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[cx + probeY * extraMap.wid] & 512 != 0; }))); }));
                             var flag29: Bool;
                             if (!value24) {
                                 var levelMap19: LevelMap = (host._level == null ? null : host._level.map);
                                 var spot2: Int = cast(spot, Int);
                                 var wid12: Int = levelMap19.wid;
-                                var n30: Int = n22 + n23 * wid12;
-                                if (n30 >= levelMap19.fastSpots.length) {
+                                var idx: Int = cx + cy * wid12;
+                                if (idx >= levelMap19.fastSpots.length) {
                                     flag29 = false;
                                 } else {
-                                    var fastSpot10: SpotFlags = levelMap19.fastSpots[n30];
+                                    var fastSpot10: SpotFlags = levelMap19.fastSpots[idx];
                                     if (fastSpot10 != null && (spot2 > 31 ? fastSpot10.high : fastSpot10.low) & 1 << spot2 != 0) { flag29 = true; } else { flag29 = false; }
                                 }
                             } else {
@@ -3248,17 +3248,17 @@ class Homunculus extends Entity {
                             }
                             var flag30: Bool;
                             if (flag29) {
-                                var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value25 = (n24 >= 0 && n24 < cellMap.wid && n25 >= 0 && n25 < cellMap.hei) && (!(cellMap.hasColl(n24, n25) && cellMap.collisions[n24 + n25 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); n24 >= 0 && n24 < extraMap.wid && n25 >= 0 && n25 < extraMap.hei && (extraMap.collisions[n24 + n25 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(n24, n25 + 1)) || ({ var probeY: Int = n25 - 1; n24 >= 0 && n24 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[n24 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                                var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value25 = (cx2 >= 0 && cx2 < cellMap.wid && cy2 >= 0 && cy2 < cellMap.hei) && (!(cellMap.hasColl(cx2, cy2) && cellMap.collisions[cx2 + cy2 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); cx2 >= 0 && cx2 < extraMap.wid && cy2 >= 0 && cy2 < extraMap.hei && (extraMap.collisions[cx2 + cy2 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(cx2, cy2 + 1)) || ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[cx2 + probeY * extraMap.wid] & 512 != 0; }))); }));
                                 var flag31: Bool;
                                 if (!value25) {
                                     var levelMap20: LevelMap = (host._level == null ? null : host._level.map);
                                     var spot3: Int = cast(spot, Int);
                                     var wid15: Int = levelMap20.wid;
-                                    var n31: Int = n24 + n25 * wid15;
-                                    if (n31 >= levelMap20.fastSpots.length) {
+                                    var idx: Int = cx2 + cy2 * wid15;
+                                    if (idx >= levelMap20.fastSpots.length) {
                                         flag31 = false;
                                     } else {
-                                        var fastSpot11: SpotFlags = levelMap20.fastSpots[n31];
+                                        var fastSpot11: SpotFlags = levelMap20.fastSpots[idx];
                                         if (fastSpot11 != null && (spot3 > 31 ? fastSpot11.high : fastSpot11.low) & 1 << spot3 != 0) { flag31 = true; } else { flag31 = false; }
                                     }
                                 } else {
@@ -3271,16 +3271,16 @@ class Homunculus extends Entity {
                             if (flag30) {
                                 sightCheckCase = false;
                             } else {
-                                var n32: Int = n25 - n23;
-                                var n33: Int = n24 - n22;
-                                var n34: Int = (n32 < 0 ? -n32 : n32);
-                                var n35: Int = (n33 < 0 ? -n33 : n33);
-                                var flag32: Bool = n34 > n35;
-                                if(flag32){
-                                    n26 = n23;
-                                    n27 = n22;
-                                    n28 = n25;
-                                    n29 = n24;
+                                var dy: Int = cy2 - cy;
+                                var dx: Int = cx2 - cx;
+                                var absDy: Int = (dy < 0 ? -dy : dy);
+                                var absDx: Int = (dx < 0 ? -dx : dx);
+                                var steep: Bool = absDy > absDx;
+                                if(steep){
+                                    n26 = cy;
+                                    n27 = cx;
+                                    n28 = cy2;
+                                    n29 = cx2;
                                 }
                                 if (n28 < n26) {
                                     var n36: Int = n26;
@@ -3290,15 +3290,15 @@ class Homunculus extends Entity {
                                     n27 = n29;
                                     n29 = n37;
                                 }
-                                var n38: Int = n28 - n26;
-                                var n39: Int = n29 - n27;
-                                var n40: Int = (n39 < 0 ? -n39 : n39);
-                                var n41: Int = Math.floor(n40);
-                                var n42: Int = Math.floor(n38 / 2.0);
+                                var diff: Int = n28 - n26;
+                                var diff2: Int = n29 - n27;
+                                var absDiff: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var absDiff2: Int = Math.floor(absDiff);
+                                var n42: Int = Math.floor(diff / 2.0);
                                 var n43: Int = n27;
                                 var n44: Int = (n27 < n29 ? 1 : -1);
-                                var flag33: Bool = true;
-                                if (flag32) {
+                                var sightCheckCase2: Bool = true;
+                                if (steep) {
                                     var value19=n28+1;
                                     for (i2 in n26...value19) {
                                         var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var value26 = (n43 >= 0 && n43 < cellMap.wid && i2 >= 0 && i2 < cellMap.hei) && (!(cellMap.hasColl(n43, i2) && cellMap.collisions[n43 + i2 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); n43 >= 0 && n43 < extraMap.wid && i2 >= 0 && i2 < extraMap.hei && (extraMap.collisions[n43 + i2 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(n43, i2 + 1)) || ({ var probeY: Int = i2 - 1; n43 >= 0 && n43 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[n43 + probeY * extraMap.wid] & 512 != 0; }))); }));
@@ -3307,25 +3307,25 @@ class Homunculus extends Entity {
                                             var levelMap21: LevelMap = (host._level == null ? null : host._level.map);
                                             var spot4: Int = cast(spot, Int);
                                             var wid17: Int = levelMap21.wid;
-                                            var n45: Int = n43 + i2 * wid17;
-                                            if (n45 >= levelMap21.fastSpots.length) {
+                                            var idx: Int = n43 + i2 * wid17;
+                                            if (idx >= levelMap21.fastSpots.length) {
                                                 flag34 = false;
                                             } else {
-                                                var fastSpot12: SpotFlags = levelMap21.fastSpots[n45];
+                                                var fastSpot12: SpotFlags = levelMap21.fastSpots[idx];
                                                 if (fastSpot12 != null && (spot4 > 31 ? fastSpot12.high : fastSpot12.low) & 1 << spot4 != 0) { flag34 = true; } else { flag34 = false; }
                                             }
                                         } else {
                                             flag34 = true;
                                         }
                                         if (!flag34) {
-                                            flag33 = false;
+                                            sightCheckCase2 = false;
                                             break;
                                         }
-                                        var n46: Int = n42 - n41;
-                                        n42 = n46;
-                                        if (n46 < 0) {
+                                        var diff2: Int = n42 - absDiff2;
+                                        n42 = diff2;
+                                        if (diff2 < 0) {
                                             n43 += n44;
-                                            n42 += n38;
+                                            n42 += diff;
                                         }
                                     }
                                 } else {
@@ -3336,47 +3336,47 @@ class Homunculus extends Entity {
                                             var levelMap22: LevelMap = (host._level == null ? null : host._level.map);
                                             var spot5: Int = cast(spot, Int);
                                             var wid20: Int = levelMap22.wid;
-                                            var n47: Int = i3 + n43 * wid20;
-                                            if (n47 >= levelMap22.fastSpots.length) {
+                                            var idx: Int = i3 + n43 * wid20;
+                                            if (idx >= levelMap22.fastSpots.length) {
                                                 flag35 = false;
                                             } else {
-                                                var fastSpot13: SpotFlags = levelMap22.fastSpots[n47];
+                                                var fastSpot13: SpotFlags = levelMap22.fastSpots[idx];
                                                 if (fastSpot13 != null && (spot5 > 31 ? fastSpot13.high : fastSpot13.low) & 1 << spot5 != 0) { flag35 = true; } else { flag35 = false; }
                                             }
                                         } else {
                                             flag35 = true;
                                         }
                                         if (!flag35) {
-                                            flag33 = false;
+                                            sightCheckCase2 = false;
                                             break;
                                         }
-                                        var n48: Int = n42 - n41;
-                                        n42 = n48;
-                                        if (n48 < 0) {
+                                        var diff2: Int = n42 - absDiff2;
+                                        n42 = diff2;
+                                        if (diff2 < 0) {
                                             n43 += n44;
-                                            n42 += n38;
+                                            n42 += diff;
                                         }
                                     }
                                 }
-                                sightCheckCase = flag33;
+                                sightCheckCase = sightCheckCase2;
                             }
                         } else {
-                            var n49: Int = n22;
-                            var n50: Int = n23;
-                            var n51: Int = n24;
-                            var n52: Int = n25;
+                            var n49: Int = cx;
+                            var n50: Int = cy;
+                            var n51: Int = cx2;
+                            var n52: Int = cy2;
                             var isPositionEmpty=checkPlatforms?host.isPositionEmptyWithoutOneWay:host.isPositionEmpty;
-                            if (!(isPositionEmpty(n22, n23) && isPositionEmpty(n24, n25))) {sightCheckCase=false;}else{
-                                var n53: Int = n25 - n23;
-                                var n54: Int = n24 - n22;
-                                var n55: Int = (n53 < 0 ? -n53 : n53);
-                                var n56: Int = (n54 < 0 ? -n54 : n54);
-                                var flag36: Bool = n55 > n56;
-                                if(flag36){
-                                    n49 = n23;
-                                    n50 = n22;
-                                    n51 = n25;
-                                    n52 = n24;
+                            if (!(isPositionEmpty(cx, cy) && isPositionEmpty(cx2, cy2))) {sightCheckCase=false;}else{
+                                var dy: Int = cy2 - cy;
+                                var dx: Int = cx2 - cx;
+                                var absDy: Int = (dy < 0 ? -dy : dy);
+                                var absDx: Int = (dx < 0 ? -dx : dx);
+                                var steep: Bool = absDy > absDx;
+                                if(steep){
+                                    n49 = cy;
+                                    n50 = cx;
+                                    n51 = cy2;
+                                    n52 = cx2;
                                 }
                                 if (n51 < n49) {
                                     var n57: Int = n49;
@@ -3386,46 +3386,46 @@ class Homunculus extends Entity {
                                     n50 = n52;
                                     n52 = n58;
                                 }
-                                var n59: Int = n51 - n49;
-                                var n60: Int = n52 - n50;
-                                var n61: Int = (n60 < 0 ? -n60 : n60);
-                                var n62: Int = Math.floor(n61);
-                                var n63: Int = Math.floor(n59 / 2.0);
+                                var diff: Int = n51 - n49;
+                                var diff2: Int = n52 - n50;
+                                var absDiff: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var absDiff2: Int = Math.floor(absDiff);
+                                var n63: Int = Math.floor(diff / 2.0);
                                 var n64: Int = n50;
                                 var n65: Int = (n50 < n52 ? 1 : -1);
-                                var flag37: Bool = true;
-                                if (flag36) {
+                                var sightCheckCase2: Bool = true;
+                                if (steep) {
                                     for (i4 in n49...(n51 + 1)) {
                                         if (!((isPositionEmpty(n64, i4)) : Bool)) {
-                                            flag37 = false;
+                                            sightCheckCase2 = false;
                                             break;
                                         }
-                                        var n66: Int = n63 - n62;
-                                        n63 = n66;
-                                        if (n66 < 0) {
+                                        var diff2: Int = n63 - absDiff2;
+                                        n63 = diff2;
+                                        if (diff2 < 0) {
                                             n64 += n65;
-                                            n63 += n59;
+                                            n63 += diff;
                                         }
                                     }
                                 } else {
                                     for (i5 in n49...(n51 + 1)) {
                                         if (!((isPositionEmpty(i5, n64)) : Bool)) {
-                                            flag37 = false;
+                                            sightCheckCase2 = false;
                                             break;
                                         }
-                                        var n67: Int = n63 - n62;
-                                        n63 = n67;
-                                        if (n67 < 0) {
+                                        var diff2: Int = n63 - absDiff2;
+                                        n63 = diff2;
+                                        if (diff2 < 0) {
                                             n64 += n65;
-                                            n63 += n59;
+                                            n63 += diff;
                                         }
                                     }
                                 }
-                                sightCheckCase = flag37;
+                                sightCheckCase = sightCheckCase2;
                             }
                         }
-                    }var value5=sightCheckCase;
-                    flag39 = !value5;
+                    }var sightCheckCase2=sightCheckCase;
+                    flag39 = !sightCheckCase2;
                 } else {
                     flag39 = true;
                 }
@@ -3435,8 +3435,8 @@ class Homunculus extends Entity {
             if (flag39) {
                 return false;
             }
-            var value32: Float = (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0;
-            if ((value32 < 0.0 ? -value32 : value32) > 48.0 || (this.cy + this.yr) * 24.0 - this.hei * 0.5 < e.get_headY() - 36.0 - this.radius || (this.cy + this.yr) * 24.0 - this.hei * 0.5 > (this.cy + this.yr) * 24.0 + 15.0) {
+            var dx: Float = (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0;
+            if ((dx < 0.0 ? -dx : dx) > 48.0 || (this.cy + this.yr) * 24.0 - this.hei * 0.5 < e.get_headY() - 36.0 - this.radius || (this.cy + this.yr) * 24.0 - this.hei * 0.5 > (this.cy + this.yr) * 24.0 + 15.0) {
                 return false;
             }
             var arg0Cd: tool.Cooldown = this.cd;
@@ -3478,29 +3478,29 @@ class Homunculus extends Entity {
         if ((this.victim != null || this.grabbed != null) && !this.cd.has("comingBack") && !this.cd.has("grabLimit")) {
             this.comeBack();
         }
-        var flag40: Bool;
+        var tooFar: Bool;
         if (this.attachedToHero && !this.cd.has("comingBack")) {
             var gameHero6: en.Hero = this._level.game.hero;
-            var value33: Float;
+            var dist: Float;
             if (gameHero6 == null) {
-                value33 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value34: Float;
+                var distSq: Float;
                 if (gameHero6 == null) {
-                    value34 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var rpHalf3 = 0.020833333333333332;
-                    var value35: Float = this.cx + this.xr - (gameHero6.cx + gameHero6.xr);
-                    var value36: Float = this.cy + this.yr - rpHalf3 * this.hei - (gameHero6.cy + gameHero6.yr - rpHalf3 * gameHero6.hei);
-                    value34 = value35 * value35 + value36 * value36;
+                    var dx: Float = this.cx + this.xr - (gameHero6.cx + gameHero6.xr);
+                    var centerY: Float = this.cy + this.yr - rpHalf3 * this.hei - (gameHero6.cy + gameHero6.yr - rpHalf3 * gameHero6.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value33 = Math.sqrt(value34);
+                dist = Math.sqrt(distSq);
             }
-            flag40 = value33 >= (cast 22);
+            tooFar = dist >= (cast 22);
         } else {
-            flag40 = false;
+            tooFar = false;
         }
-        if (flag40) {
+        if (tooFar) {
             this.comeBack();
         }
         if (this.victim != null) {

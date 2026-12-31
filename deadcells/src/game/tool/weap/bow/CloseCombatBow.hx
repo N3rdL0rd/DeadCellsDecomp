@@ -17,11 +17,11 @@ class CloseCombatBow extends tool.weap.BaseBow {
         super.shoot(bulletsOut);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var ang: Float = super.getBowTargetAng(cast 11, null, null);
-        var value: Null<Float> = 1.2;
-        if (value == null) {
-            value = 1.0;
+        var spd: Null<Float> = 1.2;
+        if (spd == null) {
+            spd = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(this.owner, atk, ang, value, "smallArrow");
+        var b: en.Bullet = new en.Bullet(this.owner, atk, ang, spd, "smallArrow");
         b.init();
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);
@@ -34,8 +34,8 @@ class CloseCombatBow extends tool.weap.BaseBow {
         bSpr2.scaleY *= 0.5;
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.removeAllLights(true);
-        var value2: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(glowColor, 1.2, 5.0 * value2, 0.35);
+        var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
+        b.createLight(glowColor, 1.2, 5.0 * rand, 0.35);
         var atk2 = atk;
         var b2 = b;
         b.beforeHit = (e: Entity, a: tool.atk.AttackData) -> {

@@ -71,23 +71,23 @@ class RoofJail extends en.deco.Pendulum {
 
     public override function postUpdate(): Void {
         var gameHero: en.Hero = this._level.game.hero;
-        var value: Float;
+        var dist: Float;
         if (gameHero == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (gameHero == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float;
-                value3 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                var value4: Float;
-                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float;
+                dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var centerY: Float;
+                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        if (value < 2.5 && !this.cd.hasSetS("tingle", 0.75, false)) {
+        if (dist < 2.5 && !this.cd.hasSetS("tingle", 0.75, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.initTingle(dir, true);

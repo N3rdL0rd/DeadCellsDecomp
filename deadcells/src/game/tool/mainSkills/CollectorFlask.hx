@@ -138,36 +138,36 @@ class CollectorFlask extends tool.mainSkills.Heal {
     public override function onPickItem(from: Entity, i: tool.InventItem): Void {
         super.onPickItem(from, i);
         var iKind: tool.InventItemKind = i.kind;
-        var enumParam: String;
+        var kindId: String;
         switch (iKind) {
-            case Weapon(enumParam45):
-                enumParam = enumParam45;
-            case Active(enumParam46):
-                enumParam = enumParam46;
-            case Talisman(enumParam47):
-                enumParam = enumParam47;
-            case BagItem(enumParam48):
-                enumParam = enumParam48;
+            case Weapon(id):
+                kindId = id;
+            case Active(id):
+                kindId = id;
+            case Talisman(id):
+                kindId = id;
+            case BagItem(id):
+                kindId = id;
             case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam49):
-                enumParam = enumParam49;
-            case PreciousLoot(enumParam50):
-                enumParam = enumParam50;
-            case Meta(enumParam51):
-                enumParam = enumParam51;
-            case Perk(enumParam52):
-                enumParam = enumParam52;
-            case Skin(enumParam53):
-                enumParam = enumParam53;
-            case Head(enumParam54):
-                enumParam = enumParam54;
-            case Aspect(enumParam55):
-                enumParam = enumParam55;
-            case BossRushStatueUnlock(enumParam56):
-                enumParam = enumParam56;
+                kindId = null;
+            case Consumable(id):
+                kindId = id;
+            case PreciousLoot(id):
+                kindId = id;
+            case Meta(id):
+                kindId = id;
+            case Perk(id):
+                kindId = id;
+            case Skin(id):
+                kindId = id;
+            case Head(id):
+                kindId = id;
+            case Aspect(id):
+                kindId = id;
+            case BossRushStatueUnlock(id):
+                kindId = id;
         }
-        if (enumParam != null && enumParam == "SpecialFlask") {
+        if (kindId != null && kindId == "SpecialFlask") {
             var maxHealings: Float = super.get_maxHealings();
             var maxHealings2: Float = (maxHealings > 1.0 ? maxHealings : 1.0);
             var trueMaxHealing: Int = Std.int((maxHealings2 > 0.0 ? maxHealings2 + 0.5 : (maxHealings2 < 0.0 ? maxHealings2 - 0.5 : 0.0)));

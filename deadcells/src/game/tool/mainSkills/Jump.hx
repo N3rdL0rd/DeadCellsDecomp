@@ -36,12 +36,12 @@ class Jump extends tool.Cooldown.HeroMainSkill {
                     var levelMap2:LevelMap = (hero2._level == null ? null : hero2._level.map);
                     var cx2:Int;
                     cx2 = hero2.cx;
-                    var n:Int;
-                    n = hero2.cy + 1;
+                    var belowHeroCy:Int;
+                    belowHeroCy = hero2.cy + 1;
                     var levelMap3:LevelMap;
                     var cx:Int;
                     var cy:Int;
-                    if (levelMap2.hasColl(cx2, n) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                    if (levelMap2.hasColl(cx2, belowHeroCy) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
                         flag = true;
                     } else if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
                         if (hero2._level == null) {
@@ -149,12 +149,12 @@ class Jump extends tool.Cooldown.HeroMainSkill {
         var n: Int;
         var heroCd: tool.Cooldown;
         super.onStart();
-        var map: LevelMap = this.hero._level.map;
-        var n2: Int = this.hero.cx + (this.hero.cy - 3) * map.wid;
-        if (n2 >= map.fastSpots.length) {
+        var levelMap: LevelMap = this.hero._level.map;
+        var cellIdx: Int = this.hero.cx + (this.hero.cy - 3) * levelMap.wid;
+        if (cellIdx >= levelMap.fastSpots.length) {
             flag = false;
         } else {
-            var fastSpot: SpotFlags = map.fastSpots[n2];
+            var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
             var spotK: Int = 1;
             if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
         }

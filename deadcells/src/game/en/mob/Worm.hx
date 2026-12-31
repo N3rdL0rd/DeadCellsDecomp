@@ -35,8 +35,8 @@ class Worm extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/unstableWorm.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.unstableWorm_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/unstableWorm.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.unstableWorm_n));
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
     }
 
@@ -78,9 +78,9 @@ class Worm extends en.Mob {
             var g: en.Grenade = new en.Grenade(this, 3.0);
             g.init();
             this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_leech_egg_charge, g, null, null, null);
-            var value: Float = 0.05 + Math.random() * 0.3;
-            var value2: Float = 0.1 + Math.random() * 0.5;
-            g.throwFree(value * (i % 2 == 0 ? -1 : 1), -value2);
+            var rand: Float = 0.05 + Math.random() * 0.3;
+            var rand2: Float = 0.1 + Math.random() * 0.5;
+            g.throwFree(rand * (i % 2 == 0 ? -1 : 1), -rand2);
             var gSpr: HSprite = g.spr;
             var rtVisualLibrary:SpriteLib = null;
             var rtVisualFrame:Int = 0;
@@ -140,12 +140,12 @@ class Worm extends en.Mob {
             gCd.setF("gTimer", (value3 + value4) * g.cd.baseFps, false);
             g.onTrigger = function(): Void {
         var e: tool.Team.TeamIterator;
-        var value5: Float;
-        var value6: Float;
+        var dist: Float;
+        var distSq: Float;
         var power3: Float;
         var value7: Float;
         var value8: Float;
-        var value9: Float;
+        var distSq2: Float;
         var r: Float = inf.radius;
         g._level.fx.minorDeflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r * 24.0, 16711680, null);
         g._level.viewport.shakeS(0.15, 0.25, 0.25);
@@ -161,18 +161,18 @@ class Worm extends en.Mob {
         while (e.hasNext()) {
             var e: Entity = e.next();
             if (e == null) {
-                value5 = 99999.0;
+                dist = 99999.0;
             } else {
                 if (e == null) {
-                    value6 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value10: Float = g.cx + g.xr - (e.cx + e.xr);
-                    var value11: Float = g.cy + g.yr - 0.020833333333333332 * g.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    value6 = value10 * value10 + value11 * value11;
+                    var dx: Float = g.cx + g.xr - (e.cx + e.xr);
+                    var gCenterY: Float = g.cy + g.yr - 0.020833333333333332 * g.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    distSq = dx * dx + gCenterY * gCenterY;
                 }
-                value5 = Math.sqrt(value6);
+                dist = Math.sqrt(distSq);
             }
-            if (r >= value5) {
+            if (r >= dist) {
                 tool.atk.AttackUtils.hit(a, e);
             }
         }
@@ -210,8 +210,8 @@ class Worm extends en.Mob {
                                     value7 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var value12: Float = power6 * value7;
-                                var value13: Float = (Type.typeof(power5[0]) == Type.ValueType.TInt ? Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) : value12);
-                                power3 = value13;
+                                var power: Float = (Type.typeof(power5[0]) == Type.ValueType.TInt ? Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) : value12);
+                                power3 = power;
                             } else {
                                 power3 = power5[0];
                             }
@@ -246,17 +246,17 @@ class Worm extends en.Mob {
                         value8 = 99999.0;
                     } else {
                         if (listCurrentQuadElement == null) {
-                            value9 = 99999.0;
+                            distSq2 = 99999.0;
                         } else {
-                            var value14: Float = g.cx + g.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
-                            var value15: Float = g.cy + g.yr - 0.020833333333333332 * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - 0.020833333333333332 * listCurrentQuadElement.hei);
-                            value9 = value14 * value14 + value15 * value15;
+                            var dx: Float = g.cx + g.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
+                            var gCenterY: Float = g.cy + g.yr - 0.020833333333333332 * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - 0.020833333333333332 * listCurrentQuadElement.hei);
+                            distSq2 = dx * dx + gCenterY * gCenterY;
                         }
-                        value8 = Math.sqrt(value9);
+                        value8 = Math.sqrt(distSq2);
                     }
                     if (value8 < radius) {
-                        var value16: Float = power3 * g.getIntensityFromDist(listCurrentQuadElement, radius);
-                        if (value16 <= 0.0) {
+                        var baseDmg: Float = power3 * g.getIntensityFromDist(listCurrentQuadElement, radius);
+                        if (baseDmg <= 0.0) {
                             continue;
                         }
                         var is2: Bool = true;
@@ -264,9 +264,9 @@ class Worm extends en.Mob {
                             is2 = Std.is(g.parent, en.Hero);
                         }
                         if (is2) {
-                            tool.atk.AttackUtils.createFromHeroAndHit(g.parent, value16, null, listCurrentQuadElement);
+                            tool.atk.AttackUtils.createFromHeroAndHit(g.parent, baseDmg, null, listCurrentQuadElement);
                         } else {
-                            tool.atk.AttackUtils.createFromMobAndHit(g.parent, value16, null, listCurrentQuadElement);
+                            tool.atk.AttackUtils.createFromMobAndHit(g.parent, baseDmg, null, listCurrentQuadElement);
                         }
                     }
                 }
@@ -376,30 +376,30 @@ class Worm extends en.Mob {
                     } else {
                         flag = false;
                     }
-                    var flag2: Bool;
+                    var inRange: Bool;
                     if (flag) {
                         var aTarget3: Entity = this.aTarget;
-                        var value: Float;
+                        var dist: Float;
                         if (aTarget3 == null) {
-                            value = 99999.0;
+                            dist = 99999.0;
                         } else {
-                            var value2: Float;
+                            var distSq: Float;
                             if (aTarget3 == null) {
-                                value2 = 99999.0;
+                                distSq = 99999.0;
                             } else {
                                 var roundtripScale:Float = 0.020833333333333332;
-                                var value3: Float = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                                var value4: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget3.cy + aTarget3.yr - roundtripScale * aTarget3.hei);
-                                value2 = value3 * value3 + value4 * value4;
+                                var dx: Float = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget3.cy + aTarget3.yr - roundtripScale * aTarget3.hei);
+                                distSq = dx * dx + centerY * centerY;
                             }
-                            value = Math.sqrt(value2);
+                            dist = Math.sqrt(distSq);
                         }
-                        flag2 = value <= dJump;
+                        inRange = dist <= dJump;
                     } else {
-                        flag2 = false;
+                        inRange = false;
                     }
                     var flag3: Bool;
-                    if (flag2) {
+                    if (inRange) {
                         var aTarget4: Entity = this.aTarget;
                         var hasColl: Bool;
                         var rtFlag0:Bool = false;
@@ -416,30 +416,30 @@ class Worm extends en.Mob {
                         if (hasColl) {
                             flag3 = super.sightCheckCase(aTarget4.cx - 1, aTarget4.cy, (null : Null<Int>)) || super.sightCheckCase(aTarget4.cx + 1, aTarget4.cy, (null : Null<Int>));
                         } else {
-                            var n2: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                            var n3: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                            var n4: Int = Std.int((aTarget4.cx + aTarget4.xr) * 24.0 / 24.0);
-                            var n5: Int = Std.int(((aTarget4.cy + aTarget4.yr) * 24.0 - aTarget4.hei * 0.5) / 24.0);
+                            var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                            var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                            var aTargetCx: Int = Std.int((aTarget4.cx + aTarget4.xr) * 24.0 / 24.0);
+                            var aTargetCenterCy: Int = Std.int(((aTarget4.cy + aTarget4.yr) * 24.0 - aTarget4.hei * 0.5) / 24.0);
                             if (rtLimit0 != null) {
-                                var n6: Int = n2;
-                                var n7: Int = n3;
-                                var n8: Int = n4;
-                                var n9: Int = n5;
+                                var n6: Int = cx;
+                                var n7: Int = centerCy;
+                                var n8: Int = aTargetCx;
+                                var n9: Int = aTargetCenterCy;
                                 var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                 var levelMap3: LevelMap;
                                 var flag4: Bool;
-                                if (!(n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) || levelMap2.hasColl(n2, n3) && levelMap2.collisions[n2 + n3 * levelMap2.wid] & 4 == 0) {
+                                if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                     if (rtFlag0) {
                                         if ((this : Entity)._level == null) {
                                             levelMap3 = null;
                                         } else {
                                             levelMap3 = (this : Entity)._level.map;
                                         }
-                                        if (n2 >= 0 && n2 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) {
-                                            if (levelMap3.collisions[n2 + n3 * levelMap3.wid] & 8 != 0) {
-                                                if (levelMap3.hasColl(n2, n3 + 1)) {
-                                                    var rtIndex = n3 - 1;
-                                                    flag4 = n2 >= 0 && n2 < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n2 + (rtIndex) * levelMap3.wid] & 512 != 0;
+                                        if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                            if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                                if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                                    var rtIndex = centerCy - 1;
+                                                    flag4 = cx >= 0 && cx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[cx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                                 } else {
                                                     flag4 = true;
                                                 }
@@ -459,11 +459,11 @@ class Worm extends en.Mob {
                                 if (!flag4) {
                                     var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                     var rtLimit: Int = cast(rtLimit0, Int);
-                                    var n10: Int = n2 + n3 * levelMap4.wid;
-                                    if (n10 >= levelMap4.fastSpots.length) {
+                                    var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                                    if (cellIdx >= levelMap4.fastSpots.length) {
                                         flag5 = false;
                                     } else {
-                                        var fastSpot: SpotFlags = levelMap4.fastSpots[n10];
+                                        var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
                                         if (fastSpot != null && (rtLimit > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit != 0) { flag5 = true; } else { flag5 = false; }
                                     }
                                 } else {
@@ -474,18 +474,18 @@ class Worm extends en.Mob {
                                     var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                     var levelMap6: LevelMap;
                                     var flag7: Bool;
-                                    if (!(n4 >= 0 && n4 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) || levelMap5.hasColl(n4, n5) && levelMap5.collisions[n4 + n5 * levelMap5.wid] & 4 == 0) {
+                                    if (!(aTargetCx >= 0 && aTargetCx < levelMap5.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap5.hei) || levelMap5.hasColl(aTargetCx, aTargetCenterCy) && levelMap5.collisions[aTargetCx + aTargetCenterCy * levelMap5.wid] & 4 == 0) {
                                         if (rtFlag0) {
                                             if ((this : Entity)._level == null) {
                                                 levelMap6 = null;
                                             } else {
                                                 levelMap6 = (this : Entity)._level.map;
                                             }
-                                            if (n4 >= 0 && n4 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) {
-                                                if (levelMap6.collisions[n4 + n5 * levelMap6.wid] & 8 != 0) {
-                                                    if (levelMap6.hasColl(n4, n5 + 1)) {
-                                                        var rtIndex = n5 - 1;
-                                                        flag7 = n4 >= 0 && n4 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n4 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                                            if (aTargetCx >= 0 && aTargetCx < levelMap6.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap6.hei) {
+                                                if (levelMap6.collisions[aTargetCx + aTargetCenterCy * levelMap6.wid] & 8 != 0) {
+                                                    if (levelMap6.hasColl(aTargetCx, aTargetCenterCy + 1)) {
+                                                        var rtIndex = aTargetCenterCy - 1;
+                                                        flag7 = aTargetCx >= 0 && aTargetCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[aTargetCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                                     } else {
                                                         flag7 = true;
                                                     }
@@ -505,11 +505,11 @@ class Worm extends en.Mob {
                                     if (!flag7) {
                                         var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                         var rtLimit2: Int = cast(rtLimit0, Int);
-                                        var n11: Int = n4 + n5 * levelMap7.wid;
-                                        if (n11 >= levelMap7.fastSpots.length) {
+                                        var cellIdx: Int = aTargetCx + aTargetCenterCy * levelMap7.wid;
+                                        if (cellIdx >= levelMap7.fastSpots.length) {
                                             flag8 = false;
                                         } else {
-                                            var fastSpot2: SpotFlags = levelMap7.fastSpots[n11];
+                                            var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
                                             if (fastSpot2 != null && (rtLimit2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit2 != 0) { flag8 = true; } else { flag8 = false; }
                                         }
                                     } else {
@@ -522,16 +522,16 @@ class Worm extends en.Mob {
                                 if (flag6) {
                                     flag3 = false;
                                 } else {
-                                    var n12: Int = n5 - n3;
-                                    var n13: Int = n4 - n2;
-                                    var n14: Int = (n12 < 0 ? -n12 : n12);
-                                    var n15: Int = (n13 < 0 ? -n13 : n13);
-                                    var flag9: Bool = n14 > n15;
+                                    var diff: Int = aTargetCenterCy - centerCy;
+                                    var diff2: Int = aTargetCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var flag9: Bool = absDiff > absDiff2;
                                     if (flag9) {
-                                        n6 = n3;
-                                        n7 = n2;
-                                        n8 = n5;
-                                        n9 = n4;
+                                        n6 = centerCy;
+                                        n7 = cx;
+                                        n8 = aTargetCenterCy;
+                                        n9 = aTargetCx;
                                     }
                                     if (n8 < n6) {
                                         var n16: Int = n6;
@@ -541,11 +541,11 @@ class Worm extends en.Mob {
                                         n7 = n9;
                                         n9 = n17;
                                     }
-                                    var n18: Int = n8 - n6;
-                                    var n19: Int = n9 - n7;
-                                    var n20: Int = (n19 < 0 ? -n19 : n19);
-                                    var n21: Int = Math.floor(n20);
-                                    var n22: Int = Math.floor(n18 / 2.0);
+                                    var diff3: Int = n8 - n6;
+                                    var diff4: Int = n9 - n7;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var n22: Int = Math.floor(diff3 / 2.0);
                                     var n23: Int = n7;
                                     var n24: Int = (n7 < n9 ? 1 : -1);
                                     var flag10: Bool = true;
@@ -582,12 +582,12 @@ class Worm extends en.Mob {
                                             if (!flag11) {
                                                 var levelMap10: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                                 var rtLimit3: Int = cast(rtLimit0, Int);
-                                                var n25: Int = n23 + i * levelMap10.wid;
-                                                if (n25 >= levelMap10.fastSpots.length) {
+                                                var cellIdx: Int = n23 + i * levelMap10.wid;
+                                                if (cellIdx >= levelMap10.fastSpots.length) {
                                                     flag12 = false;
                                                 } else {
                                                     var fastSpots2: Array<SpotFlags>;
-                                                    var fastSpot3: SpotFlags = levelMap10.fastSpots[n25];
+                                                    var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
                                                     if (fastSpot3 != null && (rtLimit3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit3 != 0) { flag12 = true; } else { flag12 = false; }
                                                 }
                                             } else {
@@ -597,10 +597,10 @@ class Worm extends en.Mob {
                                                 flag10 = false;
                                                 break;
                                             }
-                                            n22 -= n21;
+                                            n22 -= absDiff4;
                                             if (n22 < 0) {
                                                 n23 += n24;
-                                                n22 += n18;
+                                                n22 += diff3;
                                             }
                                         }
                                     } else {
@@ -636,12 +636,12 @@ class Worm extends en.Mob {
                                             if (!flag13) {
                                                 var levelMap13: LevelMap = (rtOwner0._level == null ? null : rtOwner0._level.map);
                                                 var rtLimit4: Int = cast(rtLimit0, Int);
-                                                var n26: Int = i2 + n23 * levelMap13.wid;
-                                                if (n26 >= levelMap13.fastSpots.length) {
+                                                var cellIdx: Int = i2 + n23 * levelMap13.wid;
+                                                if (cellIdx >= levelMap13.fastSpots.length) {
                                                     flag14 = false;
                                                 } else {
                                                     var fastSpots3: Array<SpotFlags>;
-                                                    var fastSpot4: SpotFlags = levelMap13.fastSpots[n26];
+                                                    var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
                                                     if (fastSpot4 != null && (rtLimit4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit4 != 0) { flag14 = true; } else { flag14 = false; }
                                                 }
                                             } else {
@@ -651,34 +651,34 @@ class Worm extends en.Mob {
                                                 flag10 = false;
                                                 break;
                                             }
-                                            n22 -= n21;
+                                            n22 -= absDiff4;
                                             if (n22 < 0) {
                                                 n23 += n24;
-                                                n22 += n18;
+                                                n22 += diff3;
                                             }
                                         }
                                     }
                                     flag3 = flag10;
                                 }
                             } else {
-                                var n27: Int = n2;
-                                var n28: Int = n3;
-                                var n29: Int = n4;
-                                var n30: Int = n5;
+                                var n27: Int = cx;
+                                var n28: Int = centerCy;
+                                var n29: Int = aTargetCx;
+                                var n30: Int = aTargetCenterCy;
                                 var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                                if (!(isPositionEmptyWithoutOneWay(n2, n3) && isPositionEmptyWithoutOneWay(n4, n5))) {
+                                if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(aTargetCx, aTargetCenterCy))) {
                                     flag3 = false;
                                 } else {
-                                    var n31: Int = n5 - n3;
-                                    var n32: Int = n4 - n2;
-                                    var n33: Int = (n31 < 0 ? -n31 : n31);
-                                    var n34: Int = (n32 < 0 ? -n32 : n32);
-                                    var flag15: Bool = n33 > n34;
+                                    var diff: Int = aTargetCenterCy - centerCy;
+                                    var diff2: Int = aTargetCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var flag15: Bool = absDiff > absDiff2;
                                     if (flag15) {
-                                        n27 = n3;
-                                        n28 = n2;
-                                        n29 = n5;
-                                        n30 = n4;
+                                        n27 = centerCy;
+                                        n28 = cx;
+                                        n29 = aTargetCenterCy;
+                                        n30 = aTargetCx;
                                     }
                                     if (n29 < n27) {
                                         var n35: Int = n27;
@@ -688,38 +688,38 @@ class Worm extends en.Mob {
                                         n28 = n30;
                                         n30 = n36;
                                     }
-                                    var n37: Int = n29 - n27;
-                                    var n38: Int = n30 - n28;
-                                    var n39: Int = (n38 < 0 ? -n38 : n38);
-                                    var n40: Int = Math.floor(n39);
-                                    var n41: Int = Math.floor(n37 / 2.0);
+                                    var diff3: Int = n29 - n27;
+                                    var diff4: Int = n30 - n28;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var n41: Int = Math.floor(diff3 / 2.0);
                                     var n42: Int = n28;
                                     var n43: Int = (n28 < n30 ? 1 : -1);
                                     var flag16: Bool = true;
                                     if (flag15) {
                                         for (i3 in n27...(n29 + 1)) {
-                                            var flag17: Bool = isPositionEmptyWithoutOneWay(n42, i3);
-                                            if (!flag17) {
+                                            var isPositionEmptyWithoutOneWay: Bool = isPositionEmptyWithoutOneWay(n42, i3);
+                                            if (!isPositionEmptyWithoutOneWay) {
                                                 flag16 = false;
                                                 break;
                                             }
-                                            n41 -= n40;
+                                            n41 -= absDiff4;
                                             if (n41 < 0) {
                                                 n42 += n43;
-                                                n41 += n37;
+                                                n41 += diff3;
                                             }
                                         }
                                     } else {
                                         for (i4 in n27...(n29 + 1)) {
-                                            var flag18: Bool = isPositionEmptyWithoutOneWay(i4, n42);
-                                            if (!flag18) {
+                                            var isPositionEmptyWithoutOneWay: Bool = isPositionEmptyWithoutOneWay(i4, n42);
+                                            if (!isPositionEmptyWithoutOneWay) {
                                                 flag16 = false;
                                                 break;
                                             }
-                                            n41 -= n40;
+                                            n41 -= absDiff4;
                                             if (n41 < 0) {
                                                 n42 += n43;
-                                                n41 += n37;
+                                                n41 += diff3;
                                             }
                                         }
                                     }
@@ -766,30 +766,30 @@ class Worm extends en.Mob {
                     } else {
                         flag19 = false;
                     }
-                    var flag20: Bool;
+                    var inRange: Bool;
                     if (flag19) {
                         var aTarget6: Entity = this.aTarget;
-                        var value5: Float;
+                        var dist: Float;
                         if (aTarget6 == null) {
-                            value5 = 99999.0;
+                            dist = 99999.0;
                         } else {
-                            var value6: Float;
+                            var distSq: Float;
                             if (aTarget6 == null) {
-                                value6 = 99999.0;
+                                distSq = 99999.0;
                             } else {
                                 var roundtripScale:Float = 0.020833333333333332;
-                                var value7: Float = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                                var value8: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
-                                value6 = value7 * value7 + value8 * value8;
+                                var dx: Float = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
+                                distSq = dx * dx + centerY * centerY;
                             }
-                            value5 = Math.sqrt(value6);
+                            dist = Math.sqrt(distSq);
                         }
-                        flag20 = value5 <= dJump;
+                        inRange = dist <= dJump;
                     } else {
-                        flag20 = false;
+                        inRange = false;
                     }
                     var flag21: Bool;
-                    if (flag20) {
+                    if (inRange) {
                         var aTarget7: Entity = this.aTarget;
                         var hasColl2: Bool;
                         var rtFlag1:Bool = false;
@@ -806,30 +806,30 @@ class Worm extends en.Mob {
                         if (hasColl2) {
                             flag21 = super.sightCheckCase(aTarget7.cx - 1, aTarget7.cy, (null : Null<Int>)) || super.sightCheckCase(aTarget7.cx + 1, aTarget7.cy, (null : Null<Int>));
                         } else {
-                            var n44: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                            var n45: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                            var n46: Int = Std.int((aTarget7.cx + aTarget7.xr) * 24.0 / 24.0);
-                            var n47: Int = Std.int(((aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5) / 24.0);
+                            var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                            var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                            var aTargetCx: Int = Std.int((aTarget7.cx + aTarget7.xr) * 24.0 / 24.0);
+                            var aTargetCenterCy: Int = Std.int(((aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5) / 24.0);
                             if (rtLimit1 != null) {
-                                var n48: Int = n44;
-                                var n49: Int = n45;
-                                var n50: Int = n46;
-                                var n51: Int = n47;
+                                var n48: Int = cx;
+                                var n49: Int = centerCy;
+                                var n50: Int = aTargetCx;
+                                var n51: Int = aTargetCenterCy;
                                 var levelMap15: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                 var levelMap16: LevelMap;
                                 var flag22: Bool;
-                                if (!(n44 >= 0 && n44 < levelMap15.wid && n45 >= 0 && n45 < levelMap15.hei) || levelMap15.hasColl(n44, n45) && levelMap15.collisions[n44 + n45 * levelMap15.wid] & 4 == 0) {
+                                if (!(cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) || levelMap15.hasColl(cx, centerCy) && levelMap15.collisions[cx + centerCy * levelMap15.wid] & 4 == 0) {
                                     if (rtFlag1) {
                                         if ((this : Entity)._level == null) {
                                             levelMap16 = null;
                                         } else {
                                             levelMap16 = (this : Entity)._level.map;
                                         }
-                                        if (n44 >= 0 && n44 < levelMap16.wid && n45 >= 0 && n45 < levelMap16.hei) {
-                                            if (levelMap16.collisions[n44 + n45 * levelMap16.wid] & 8 != 0) {
-                                                if (levelMap16.hasColl(n44, n45 + 1)) {
-                                                    var rtIndex = n45 - 1;
-                                                    flag22 = n44 >= 0 && n44 < levelMap16.wid && rtIndex >= 0 && rtIndex < levelMap16.hei && levelMap16.collisions[n44 + (rtIndex) * levelMap16.wid] & 512 != 0;
+                                        if (cx >= 0 && cx < levelMap16.wid && centerCy >= 0 && centerCy < levelMap16.hei) {
+                                            if (levelMap16.collisions[cx + centerCy * levelMap16.wid] & 8 != 0) {
+                                                if (levelMap16.hasColl(cx, centerCy + 1)) {
+                                                    var rtIndex = centerCy - 1;
+                                                    flag22 = cx >= 0 && cx < levelMap16.wid && rtIndex >= 0 && rtIndex < levelMap16.hei && levelMap16.collisions[cx + (rtIndex) * levelMap16.wid] & 512 != 0;
                                                 } else {
                                                     flag22 = true;
                                                 }
@@ -849,11 +849,11 @@ class Worm extends en.Mob {
                                 if (!flag22) {
                                     var levelMap17: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                     var rtLimit5: Int = cast(rtLimit1, Int);
-                                    var n52: Int = n44 + n45 * levelMap17.wid;
-                                    if (n52 >= levelMap17.fastSpots.length) {
+                                    var cellIdx: Int = cx + centerCy * levelMap17.wid;
+                                    if (cellIdx >= levelMap17.fastSpots.length) {
                                         flag23 = false;
                                     } else {
-                                        var fastSpot5: SpotFlags = levelMap17.fastSpots[n52];
+                                        var fastSpot5: SpotFlags = levelMap17.fastSpots[cellIdx];
                                         if (fastSpot5 != null && (rtLimit5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << rtLimit5 != 0) { flag23 = true; } else { flag23 = false; }
                                     }
                                 } else {
@@ -864,18 +864,18 @@ class Worm extends en.Mob {
                                     var levelMap18: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                     var levelMap19: LevelMap;
                                     var flag25: Bool;
-                                    if (!(n46 >= 0 && n46 < levelMap18.wid && n47 >= 0 && n47 < levelMap18.hei) || levelMap18.hasColl(n46, n47) && levelMap18.collisions[n46 + n47 * levelMap18.wid] & 4 == 0) {
+                                    if (!(aTargetCx >= 0 && aTargetCx < levelMap18.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap18.hei) || levelMap18.hasColl(aTargetCx, aTargetCenterCy) && levelMap18.collisions[aTargetCx + aTargetCenterCy * levelMap18.wid] & 4 == 0) {
                                         if (rtFlag1) {
                                             if ((this : Entity)._level == null) {
                                                 levelMap19 = null;
                                             } else {
                                                 levelMap19 = (this : Entity)._level.map;
                                             }
-                                            if (n46 >= 0 && n46 < levelMap19.wid && n47 >= 0 && n47 < levelMap19.hei) {
-                                                if (levelMap19.collisions[n46 + n47 * levelMap19.wid] & 8 != 0) {
-                                                    if (levelMap19.hasColl(n46, n47 + 1)) {
-                                                        var rtIndex = n47 - 1;
-                                                        flag25 = n46 >= 0 && n46 < levelMap19.wid && rtIndex >= 0 && rtIndex < levelMap19.hei && levelMap19.collisions[n46 + (rtIndex) * levelMap19.wid] & 512 != 0;
+                                            if (aTargetCx >= 0 && aTargetCx < levelMap19.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap19.hei) {
+                                                if (levelMap19.collisions[aTargetCx + aTargetCenterCy * levelMap19.wid] & 8 != 0) {
+                                                    if (levelMap19.hasColl(aTargetCx, aTargetCenterCy + 1)) {
+                                                        var rtIndex = aTargetCenterCy - 1;
+                                                        flag25 = aTargetCx >= 0 && aTargetCx < levelMap19.wid && rtIndex >= 0 && rtIndex < levelMap19.hei && levelMap19.collisions[aTargetCx + (rtIndex) * levelMap19.wid] & 512 != 0;
                                                     } else {
                                                         flag25 = true;
                                                     }
@@ -895,11 +895,11 @@ class Worm extends en.Mob {
                                     if (!flag25) {
                                         var levelMap20: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                         var rtLimit6: Int = cast(rtLimit1, Int);
-                                        var n53: Int = n46 + n47 * levelMap20.wid;
-                                        if (n53 >= levelMap20.fastSpots.length) {
+                                        var cellIdx: Int = aTargetCx + aTargetCenterCy * levelMap20.wid;
+                                        if (cellIdx >= levelMap20.fastSpots.length) {
                                             flag26 = false;
                                         } else {
-                                            var fastSpot6: SpotFlags = levelMap20.fastSpots[n53];
+                                            var fastSpot6: SpotFlags = levelMap20.fastSpots[cellIdx];
                                             if (fastSpot6 != null && (rtLimit6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << rtLimit6 != 0) { flag26 = true; } else { flag26 = false; }
                                         }
                                     } else {
@@ -912,16 +912,16 @@ class Worm extends en.Mob {
                                 if (flag24) {
                                     flag21 = false;
                                 } else {
-                                    var n54: Int = n47 - n45;
-                                    var n55: Int = n46 - n44;
-                                    var n56: Int = (n54 < 0 ? -n54 : n54);
-                                    var n57: Int = (n55 < 0 ? -n55 : n55);
-                                    var flag27: Bool = n56 > n57;
+                                    var diff: Int = aTargetCenterCy - centerCy;
+                                    var diff2: Int = aTargetCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var flag27: Bool = absDiff > absDiff2;
                                     if (flag27) {
-                                        n48 = n45;
-                                        n49 = n44;
-                                        n50 = n47;
-                                        n51 = n46;
+                                        n48 = centerCy;
+                                        n49 = cx;
+                                        n50 = aTargetCenterCy;
+                                        n51 = aTargetCx;
                                     }
                                     if (n50 < n48) {
                                         var n58: Int = n48;
@@ -931,11 +931,11 @@ class Worm extends en.Mob {
                                         n49 = n51;
                                         n51 = n59;
                                     }
-                                    var n60: Int = n50 - n48;
-                                    var n61: Int = n51 - n49;
-                                    var n62: Int = (n61 < 0 ? -n61 : n61);
-                                    var n63: Int = Math.floor(n62);
-                                    var n64: Int = Math.floor(n60 / 2.0);
+                                    var diff3: Int = n50 - n48;
+                                    var diff4: Int = n51 - n49;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var n64: Int = Math.floor(diff3 / 2.0);
                                     var n65: Int = n49;
                                     var n66: Int = (n49 < n51 ? 1 : -1);
                                     var flag28: Bool = true;
@@ -972,12 +972,12 @@ class Worm extends en.Mob {
                                             if (!flag29) {
                                                 var levelMap23: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
                                                 var rtLimit7: Int = cast(rtLimit1, Int);
-                                                var n67: Int = n65 + i5 * levelMap23.wid;
-                                                if (n67 >= levelMap23.fastSpots.length) {
+                                                var cellIdx: Int = n65 + i5 * levelMap23.wid;
+                                                if (cellIdx >= levelMap23.fastSpots.length) {
                                                     flag30 = false;
                                                 } else {
                                                     var fastSpots4: Array<SpotFlags>;
-                                                    var fastSpot7: SpotFlags = levelMap23.fastSpots[n67];
+                                                    var fastSpot7: SpotFlags = levelMap23.fastSpots[cellIdx];
                                                     if (fastSpot7 != null && (rtLimit7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << rtLimit7 != 0) { flag30 = true; } else { flag30 = false; }
                                                 }
                                             } else {
@@ -987,10 +987,10 @@ class Worm extends en.Mob {
                                                 flag28 = false;
                                                 break;
                                             }
-                                            n64 -= n63;
+                                            n64 -= absDiff4;
                                             if (n64 < 0) {
                                                 n65 += n66;
-                                                n64 += n60;
+                                                n64 += diff3;
                                             }
                                         }
                                     } else {
@@ -1026,12 +1026,12 @@ class Worm extends en.Mob {
                                             if (!flag31) {
                                                 var levelMap26: LevelMap = (rtOwner1._level == null ? null : rtOwner1._level.map);
                                                 var rtLimit8: Int = cast(rtLimit1, Int);
-                                                var n68: Int = i6 + n65 * levelMap26.wid;
-                                                if (n68 >= levelMap26.fastSpots.length) {
+                                                var cellIdx: Int = i6 + n65 * levelMap26.wid;
+                                                if (cellIdx >= levelMap26.fastSpots.length) {
                                                     flag32 = false;
                                                 } else {
                                                     var fastSpots5: Array<SpotFlags>;
-                                                    var fastSpot8: SpotFlags = levelMap26.fastSpots[n68];
+                                                    var fastSpot8: SpotFlags = levelMap26.fastSpots[cellIdx];
                                                     if (fastSpot8 != null && (rtLimit8 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << rtLimit8 != 0) { flag32 = true; } else { flag32 = false; }
                                                 }
                                             } else {
@@ -1041,34 +1041,34 @@ class Worm extends en.Mob {
                                                 flag28 = false;
                                                 break;
                                             }
-                                            n64 -= n63;
+                                            n64 -= absDiff4;
                                             if (n64 < 0) {
                                                 n65 += n66;
-                                                n64 += n60;
+                                                n64 += diff3;
                                             }
                                         }
                                     }
                                     flag21 = flag28;
                                 }
                             } else {
-                                var n69: Int = n44;
-                                var n70: Int = n45;
-                                var n71: Int = n46;
-                                var n72: Int = n47;
+                                var n69: Int = cx;
+                                var n70: Int = centerCy;
+                                var n71: Int = aTargetCx;
+                                var n72: Int = aTargetCenterCy;
                                 var isPositionEmptyWithoutOneWay2: ((Int, Int) -> Bool) = (rtFlag1 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                                if (!(isPositionEmptyWithoutOneWay2(n44, n45) && isPositionEmptyWithoutOneWay2(n46, n47))) {
+                                if (!(isPositionEmptyWithoutOneWay2(cx, centerCy) && isPositionEmptyWithoutOneWay2(aTargetCx, aTargetCenterCy))) {
                                     flag21 = false;
                                 } else {
-                                    var n73: Int = n47 - n45;
-                                    var n74: Int = n46 - n44;
-                                    var n75: Int = (n73 < 0 ? -n73 : n73);
-                                    var n76: Int = (n74 < 0 ? -n74 : n74);
-                                    var flag33: Bool = n75 > n76;
+                                    var diff: Int = aTargetCenterCy - centerCy;
+                                    var diff2: Int = aTargetCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var flag33: Bool = absDiff > absDiff2;
                                     if (flag33) {
-                                        n69 = n45;
-                                        n70 = n44;
-                                        n71 = n47;
-                                        n72 = n46;
+                                        n69 = centerCy;
+                                        n70 = cx;
+                                        n71 = aTargetCenterCy;
+                                        n72 = aTargetCx;
                                     }
                                     if (n71 < n69) {
                                         var n77: Int = n69;
@@ -1078,11 +1078,11 @@ class Worm extends en.Mob {
                                         n70 = n72;
                                         n72 = n78;
                                     }
-                                    var n79: Int = n71 - n69;
-                                    var n80: Int = n72 - n70;
-                                    var n81: Int = (n80 < 0 ? -n80 : n80);
-                                    var n82: Int = Math.floor(n81);
-                                    var n83: Int = Math.floor(n79 / 2.0);
+                                    var diff3: Int = n71 - n69;
+                                    var diff4: Int = n72 - n70;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var n83: Int = Math.floor(diff3 / 2.0);
                                     var n84: Int = n70;
                                     var n85: Int = (n70 < n72 ? 1 : -1);
                                     var flag34: Bool = true;
@@ -1093,10 +1093,10 @@ class Worm extends en.Mob {
                                                 flag34 = false;
                                                 break;
                                             }
-                                            n83 -= n82;
+                                            n83 -= absDiff4;
                                             if (n83 < 0) {
                                                 n84 += n85;
-                                                n83 += n79;
+                                                n83 += diff3;
                                             }
                                         }
                                     } else {
@@ -1106,10 +1106,10 @@ class Worm extends en.Mob {
                                                 flag34 = false;
                                                 break;
                                             }
-                                            n83 -= n82;
+                                            n83 -= absDiff4;
                                             if (n83 < 0) {
                                                 n84 += n85;
-                                                n83 += n79;
+                                                n83 += diff3;
                                             }
                                         }
                                     }

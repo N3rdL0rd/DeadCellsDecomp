@@ -53,9 +53,9 @@ class CliffCraneCage extends en.deco.Pendulum {
             if (!(str2 != null && dcFrame >= 0 && slib3.groups.exists(str2))) {
                 flag = false;
             } else {
-                var get2: LibGroup;
-                get2 = slib3.groups.get(str2);
-                flag = dcFrame < get2.frames.length && get2.frames[dcFrame] != null;
+                var group: LibGroup;
+                group = slib3.groups.get(str2);
+                flag = dcFrame < group.frames.length && group.frames[dcFrame] != null;
             }
         } else {
             flag = false;

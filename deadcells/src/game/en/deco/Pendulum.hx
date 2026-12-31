@@ -146,32 +146,32 @@ class Pendulum extends en.Deco {
     public override function postUpdate(): Void {
         super.postUpdate();
         var gameHero: en.Hero = this._level.game.hero;
-        var value: Float;
+        var distSq: Float;
         if (gameHero == null) {
-            value = 99999.0;
+            distSq = 99999.0;
         } else {
-            var value2: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-            var value3: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-            value = value2 * value2 + value3 * value3;
+            var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+            var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+            distSq = dx * dx + centerY * centerY;
         }
-        if (value < 2.25 && !this.cd.hasSetS("tingle", 0.75, false)) {
+        if (distSq < 2.25 && !this.cd.hasSetS("tingle", 0.75, false)) {
             var gameHero2: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero2 == null ? this.dir : ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.initTingle(dir, true);
         }
         if (!this.isTingling) {
             for (e in (cast this._level.entitiesByClass.get(1428) : Array<en.Bullet>)) {
-                var value4: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value4 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value5: Float;
-                    value5 = this.cx + this.xr - (e.cx + e.xr);
-                    var value6: Float;
-                    value6 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    value4 = value5 * value5 + value6 * value6;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                if (value4 < 2.25 && !this.cd.hasSetS("tingle", 0.75, false)) {
+                if (distSq < 2.25 && !this.cd.hasSetS("tingle", 0.75, false)) {
                     var dir2: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     this.initTingle(dir2, true);
                     break;

@@ -146,21 +146,21 @@ class DebugHud extends Pkg_libs_Process {
         if (g != null && g.hero != null && g.hero.controller != null) {
             var hc: tool.Controller.ControllerAccess = g.hero.controller;
             var joystick: h2d.Text = this.joystick;
-            var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = hc.getMovementSticks(null);
-            var axisValue = hc.axisValue(11,13,movementSticks,hc.leftDeadZone,n);
+            var axisValue = hc.axisValue(11,13,movementSticks,hc.leftDeadZone,scale);
             var str: String = "lx: " + axisValue + ", ly: ";
-            var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var scale2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = hc.getMovementSticks(true);
-            var axisValue2 = hc.axisValue(12,10,movementSticks2,hc.leftDeadZone,n2);
+            var axisValue2 = hc.axisValue(12,10,movementSticks2,hc.leftDeadZone,scale2);
             var str2: String = str + axisValue2 + "\nrx: ";
-            var n3: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+            var scale3: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks: Array<Int> = hc.getCameraSticks(null);
-            var axisValue3 = hc.axisValue(30,32,cameraSticks,hc.rightDeadZone,n3);
+            var axisValue3 = hc.axisValue(30,32,cameraSticks,hc.rightDeadZone,scale3);
             var str3: String = str2 + axisValue3 + ", ry: ";
-            var n4: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+            var scale4: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks2: Array<Int> = hc.getCameraSticks(true);
-            joystick.set_text(str3 + ((hc.axisValue(31, 29, cameraSticks2, hc.rightDeadZone, n4)) : Float));
+            joystick.set_text(str3 + ((hc.axisValue(31, 29, cameraSticks2, hc.rightDeadZone, scale4)) : Float));
         } else {
             this.joystick.set_text("-");
         }

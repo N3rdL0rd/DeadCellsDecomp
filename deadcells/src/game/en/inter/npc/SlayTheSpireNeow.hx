@@ -154,12 +154,12 @@ class SlayTheSpireNeow extends en.inter.Npc {
         var flag: Bool;
         if (!this._level.game.hasCinematic()) {
             var gameHero: en.Hero = this._level.game.hero;
-            var value: Float = (gameHero.cx + gameHero.xr) * 24.0;
+            var gameHeroX: Float = (gameHero.cx + gameHero.xr) * 24.0;
             var gameHero2: en.Hero = this._level.game.hero;
-            var value2: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
+            var gameHeroCenterY: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
             var interactX: Float = this.get_interactX();
             var interactY: Float = this.get_interactY();
-            flag = Math.sqrt((value - interactX) * (value - interactX) + (value2 - interactY) * (value2 - interactY)) <= this.greetDistance * 24;
+            flag = Math.sqrt((gameHeroX - interactX) * (gameHeroX - interactX) + (gameHeroCenterY - interactY) * (gameHeroCenterY - interactY)) <= this.greetDistance * 24;
         } else {
             flag = false;
         }

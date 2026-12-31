@@ -17,23 +17,23 @@ class Signal1 extends BaseSignal {
             this.requiresSort = false;
         }
         this.value = value1;
-        var n: Int = 0;
-        while (n < this.callbacks.length) {
-            var callback: CrashlinkStructs.Rec149 = this.callbacks[n];
+        var i: Int = 0;
+        while (i < this.callbacks.length) {
+            var callback: CrashlinkStructs.Rec149 = this.callbacks[i];
             if (callback.repeat < 0 || callback.callCount <= callback.repeat) {
                 this.toTrigger.push(callback);
             } else {
                 callback.remove = true;
             }
             callback.callCount++;
-            n++;
+            i++;
         }
-        var n2: Int = this.callbacks.length - 1;
-        while (n2 >= 0) {
-            if (this.callbacks[n2].remove == true) {
-                this.callbacks.splice(n2, 1);
+        var prevCallbackCount: Int = this.callbacks.length - 1;
+        while (prevCallbackCount >= 0) {
+            if (this.callbacks[prevCallbackCount].remove == true) {
+                this.callbacks.splice(prevCallbackCount, 1);
             }
-            n2--;
+            prevCallbackCount--;
         }
         for (i in 0...this.toTrigger.length) {
             if (this.toTrigger[i] != null) {

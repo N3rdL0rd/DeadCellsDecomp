@@ -66,11 +66,11 @@ class LavaGiant extends en.LevelTrap {
         if (value == null) {
             value = 1.0;
         }
-        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | cast(lavaBg, Int);
-        sprColor.x = (n >> 16 & 255) / 255.0;
-        sprColor.y = (n >> 8 & 255) / 255.0;
-        sprColor.z = (n & 255) / 255.0;
-        sprColor.w = (n >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | cast(lavaBg, Int);
+        sprColor.x = (color >> 16 & 255) / 255.0;
+        sprColor.y = (color >> 8 & 255) / 255.0;
+        sprColor.z = (color & 255) / 255.0;
+        sprColor.w = (color >>> 24) / 255.0;
         var hSprite: HSprite = new HSprite(Assets.gameElements, "lavaSurface", 0, null);
         if (null != null) {
             null.addChild(hSprite);
@@ -108,11 +108,11 @@ class LavaGiant extends en.LevelTrap {
         if (value2 == null) {
             value2 = 1.0;
         }
-        var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | cast(lavaSurface, Int);
-        surfaceColor.x = (n2 >> 16 & 255) / 255.0;
-        surfaceColor.y = (n2 >> 8 & 255) / 255.0;
-        surfaceColor.z = (n2 & 255) / 255.0;
-        surfaceColor.w = (n2 >>> 24) / 255.0;
+        var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | cast(lavaSurface, Int);
+        surfaceColor.x = (color2 >> 16 & 255) / 255.0;
+        surfaceColor.y = (color2 >> 8 & 255) / 255.0;
+        surfaceColor.z = (color2 & 255) / 255.0;
+        surfaceColor.w = (color2 >>> 24) / 255.0;
         this.surface.blendMode = h2d.BlendMode.Add;
     }
 
@@ -131,7 +131,7 @@ class LavaGiant extends en.LevelTrap {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        var n: Int = this.cwid * 24;
+        var cwidPx: Int = this.cwid * 24;
         var spr3: HSprite = this.spr;
         var iPoint: h2d.col.IPoint;
         if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
@@ -168,7 +168,7 @@ class LavaGiant extends en.LevelTrap {
         }
         spr3.rawTile.dx = iPoint.x;
         spr3.rawTile.dy = iPoint.y;
-        spr2.scaleX = n / spr3.rawTile.width;
+        spr2.scaleX = cwidPx / spr3.rawTile.width;
         var spr4: HSprite = this.spr;
         var value: Float = (this.chei + this.overflowTarget * this.overflowCoeff) * 24.0;
         var spr5: HSprite = this.spr;
@@ -214,7 +214,7 @@ class LavaGiant extends en.LevelTrap {
         surface2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         surface2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var surface3: HSprite = this.surface;
-        var n2: Int = this.cwid * 24;
+        var cwidPx2: Int = this.cwid * 24;
         var surface4: HSprite = this.surface;
         if (!surface4.destroyed && surface4.lib != null && surface4.groupName != null && surface4.frameData != null) {
             var frameData4: FrameData = surface4.frameData;
@@ -250,7 +250,7 @@ class LavaGiant extends en.LevelTrap {
         }
         surface4.rawTile.dx = iPoint.x;
         surface4.rawTile.dy = iPoint.y;
-        surface3.scaleX = n2 / surface4.rawTile.width;
+        surface3.scaleX = cwidPx2 / surface4.rawTile.width;
         if (!this.cd.hasSetS("lavaFx", 0.06, false)) {
             var fx2: Fx = this._level.fx;
             fx2.lavaGiant((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), this.cwid * 24, this.chei * 24);
@@ -262,14 +262,14 @@ class LavaGiant extends en.LevelTrap {
             if (this._level.viewport != null) {
                 var viewport: Viewport;
                 viewport = this._level.viewport;
-                var value: Float;
-                value = (this.cx + this.xr) * 24.0;
-                var value2: Float;
-                value2 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float;
+                xPx = (this.cx + this.xr) * 24.0;
+                var centerY: Float;
+                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 var onScreenPadding: Int;
                 onScreenPadding = this.onScreenPadding;
-                if (!(viewport.x + (viewport.wid >> 1) + onScreenPadding < value) && !(value + this.cwid * 24 < viewport.x - (viewport.wid >> 1) - onScreenPadding)) {
-                    if (!(viewport.y + (viewport.hei >> 1) + onScreenPadding < value2) && !(value2 + this.chei * 24 < viewport.y - (viewport.hei >> 1) - onScreenPadding)) {
+                if (!(viewport.x + (viewport.wid >> 1) + onScreenPadding < xPx) && !(xPx + this.cwid * 24 < viewport.x - (viewport.wid >> 1) - onScreenPadding)) {
+                    if (!(viewport.y + (viewport.hei >> 1) + onScreenPadding < centerY) && !(centerY + this.chei * 24 < viewport.y - (viewport.hei >> 1) - onScreenPadding)) {
                         return true;
                     }
                     return false;

@@ -9,23 +9,23 @@ class AfterZDoor extends GameCinematic {
     public function new(hero: en.Hero) {
         super();
         var curLevelMap: LevelMap = pr.Game.ME.curLevel.map;
-        var n: Int = hero.cx + hero.dir;
+        var cx: Int = hero.cx + hero.dir;
         var heroCy: Int = hero.cy;
         var hasColl: Bool;
-        if (!(curLevelMap.hasColl(n, heroCy))) {
+        if (!(curLevelMap.hasColl(cx, heroCy))) {
             var curLevelMap2: LevelMap = pr.Game.ME.curLevel.map;
-            var n2: Int = hero.cx + hero.dir * 2;
+            var cx: Int = hero.cx + hero.dir * 2;
             var heroCy2: Int = hero.cy;
-            hasColl = curLevelMap2.hasColl(n2, heroCy2);
+            hasColl = curLevelMap2.hasColl(cx, heroCy2);
         } else {
             hasColl = true;
         }
         var hasColl2: Bool;
         if (!hasColl) {
             var curLevelMap3: LevelMap = pr.Game.ME.curLevel.map;
-            var n3: Int = hero.cx + hero.dir * 3;
+            var cx: Int = hero.cx + hero.dir * 3;
             var heroCy3: Int = hero.cy;
-            hasColl2 = curLevelMap3.hasColl(n3, heroCy3);
+            hasColl2 = curLevelMap3.hasColl(cx, heroCy3);
         } else {
             hasColl2 = true;
         }

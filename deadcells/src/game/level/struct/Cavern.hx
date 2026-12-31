@@ -99,8 +99,8 @@ class Cavern extends level.LevelStruct {
             super.createNode("Combat", null, 63, null).addBefore(t, null);
         }
         var i: Int = 0;
-        var n: Int = 2 + this.rng.random(2);
-        while (i < n) {
+        var rand: Int = 2 + this.rng.random(2);
+        while (i < rand) {
             i++;
             var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
             for (i3 in 0...dh.elementsCount) {

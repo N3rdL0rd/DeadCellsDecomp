@@ -119,8 +119,8 @@ class HeavyBow extends tool.weap.BaseBow {
         bSpr2.scaleY *= 0.5;
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.removeAllLights(true);
-        var value: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(glowColor, 1.2, 5.0 * value, 0.35);
+        var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
+        b.createLight(glowColor, 1.2, 5.0 * rand, 0.35);
         var attachedEntity:en.Mob = null;
         function onSecondHit(target:Entity, shareDamage:Bool=false):Void {
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -134,18 +134,18 @@ class HeavyBow extends tool.weap.BaseBow {
                 if (e == null) {
                     dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var half = 0.020833333333333332;
-                        var value3: Float;
-                        value3 = b.cx + b.xr - (e.cx + e.xr);
-                        var value4: Float;
-                        value4 = b.cy + b.yr - half * b.hei - (e.cy + e.yr - half * e.hei);
-                        value2 = value3 * value3 + value4 * value4;
+                        var dx: Float;
+                        dx = b.cx + b.xr - (e.cx + e.xr);
+                        var bCenterY: Float;
+                        bCenterY = b.cy + b.yr - half * b.hei - (e.cy + e.yr - half * e.hei);
+                        distSq = dx * dx + bCenterY * bCenterY;
                     }
-                    dist = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
                 var range = this.get_curSkillInf().props.range;
                 if (dist < cast(range,Float) && e.life > 0 && !e.cd.has("noYumiGrab")) {
@@ -241,18 +241,18 @@ class HeavyBow extends tool.weap.BaseBow {
                     cd3 = b.cd;
                     var frames: Float;
                     frames = Math.ffloor(attachTimer * 1000.0) / 1000.0;
-                    var get3: tool.Cooldown.ToolCdInst;
-                    get3 = cd3.fastCheck.get(cd3.key("detachEntity"));
-                    if (!(get3 != null && frames < get3.frames && false)) {
-                        if (frames <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = cd3.fastCheck.get(cd3.key("detachEntity"));
+                    if (!(toolCdInst != null && frames < toolCdInst.frames && false)) {
+                        if (frames <= 0.0 && toolCdInst != null) {
+                            if (toolCdInst != null) {
+                                cd3.cdList.remove(toolCdInst);
+                                toolCdInst.frames = 0.0;
+                                cd3.fastCheck.remove(toolCdInst.k);
                             }
                         } else {
-                            if (get3 != null) {
-                                get3.frames = frames;
+                            if (toolCdInst != null) {
+                                toolCdInst.frames = frames;
                             } else {
                                 var cdInst: tool.Cooldown.ToolCdInst;
                                 cdInst = new tool.Cooldown.ToolCdInst(1396703232, frames);
@@ -277,9 +277,9 @@ class HeavyBow extends tool.weap.BaseBow {
         };
         b.onReachMaxDist = () -> {
             var cd2: tool.Cooldown;
-            var get2: tool.Cooldown.ToolCdInst;
+            var toolCdInst: tool.Cooldown.ToolCdInst;
             var cd3: tool.Cooldown;
-            var get3: tool.Cooldown.ToolCdInst;
+            var toolCdInst2: tool.Cooldown.ToolCdInst;
             var atk: tool.atk.AttackData;
             var bSpr: Array<Dynamic>;
             var attachedEntity2: en.Mob = attachedEntity;
@@ -289,18 +289,18 @@ class HeavyBow extends tool.weap.BaseBow {
                     var attachedEntity11: en.Mob = attachedEntity;
                     if (!attachedEntity11.destroyed) {
                         cd2 = attachedEntity.cd;
-                        get2 = cd2.fastCheck.get(cd2.key("preventDeath"));
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
+                        toolCdInst = cd2.fastCheck.get(cd2.key("preventDeath"));
+                        if (toolCdInst != null) {
+                            cd2.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            cd2.fastCheck.remove(toolCdInst.k);
                         }
                         cd3 = attachedEntity.cd;
-                        get3 = cd3.fastCheck.get(cd3.key("detachEntity"));
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
+                        toolCdInst2 = cd3.fastCheck.get(cd3.key("detachEntity"));
+                        if (toolCdInst2 != null) {
+                            cd3.cdList.remove(toolCdInst2);
+                            toolCdInst2.frames = 0.0;
+                            cd3.fastCheck.remove(toolCdInst2.k);
                         }
                         attachedEntity.bump(2 * b.dir, -0.25, null);
                         atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -319,9 +319,9 @@ class HeavyBow extends tool.weap.BaseBow {
         };
         b.onFixedUpdate = () -> {
             var cd2: tool.Cooldown;
-            var get2: tool.Cooldown.ToolCdInst;
+            var toolCdInst: tool.Cooldown.ToolCdInst;
             var cd3: tool.Cooldown;
-            var get3: tool.Cooldown.ToolCdInst;
+            var toolCdInst2: tool.Cooldown.ToolCdInst;
             var attachedEntity2: en.Mob = attachedEntity;
             if (attachedEntity2 == null) {
                 return;
@@ -330,11 +330,11 @@ class HeavyBow extends tool.weap.BaseBow {
             var targetY: Float = (b.cy + b.yr) * 24.0 - b.hei * 0.5 + attachedEntity.hei * 0.5;
             var cx: Int = Std.int(targetX / 24.0);
             var cy: Int = Std.int(targetY / 24.0);
-            var map2: LevelMap = this.owner._level.map;
+            var levelMap: LevelMap = this.owner._level.map;
             var flag: Bool;
-            if (map2.hasColl(cx, cy)) {
-                var map3: LevelMap = this.owner._level.map;
-                flag = !(map3.hasColl(cx, cy - 1));
+            if (levelMap.hasColl(cx, cy)) {
+                var levelMap: LevelMap = this.owner._level.map;
+                flag = !(levelMap.hasColl(cx, cy - 1));
             } else {
                 flag = false;
             }
@@ -342,8 +342,8 @@ class HeavyBow extends tool.weap.BaseBow {
                 targetY = (cy - 0.1) * 24.0;
                 cy = Std.int(targetY / 24.0);
             }
-            var map4: LevelMap = this.owner._level.map;
-            if (!(map4.hasColl(cx, cy - 1))) {
+            var levelMap2: LevelMap = this.owner._level.map;
+            if (!(levelMap2.hasColl(cx, cy - 1))) {
                 setPosFluid(attachedEntity, targetX, targetY);
             }
             attachedEntity.setAffectS(9, 0.016666666666666666);

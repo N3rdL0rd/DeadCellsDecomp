@@ -42,8 +42,8 @@ class MessengerTtcl extends Entity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/FishermanTentacle.atlas");
-        super.initSprite(get2, "idle", 0.5, 1.0, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.FishermanTentacle0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/FishermanTentacle.atlas");
+        super.initSprite(lib, "idle", 0.5, 1.0, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.FishermanTentacle0_n));
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
     }
 

@@ -194,15 +194,15 @@ class DoubleHero extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 60, null);
         this.cm.__add(function() {
-        var n: Null<Int> = 1;
+        var plays: Null<Int> = 1;
         var flag: Null<Bool> = true;
         var __dcNs: Null<Bool> = null;
         var __dcNp: Null<h2d.Object> = null;
         if (flag == null) {
             flag = false;
         }
-        if (n == null) {
-            n = 99999;
+        if (plays == null) {
+            plays = 99999;
         }
         var hSprite: HSprite = new HSprite(Assets.fx, "spit", 0);
         if (__dcNp != null) {
@@ -216,7 +216,7 @@ class DoubleHero extends GameCinematic {
         if (__dcNs != null) {
             hSprite.smooth = __dcNs;
         }
-        hSprite.get_anim().play("spit", n, null);
+        hSprite.get_anim().play("spit", plays, null);
         if (cast(flag, Bool)) {
             hSprite.get_anim().killAfterPlay();
         }
@@ -646,12 +646,12 @@ class DoubleHero extends GameCinematic {
             if (!flag) {
                 var curLevelFx2: Fx = pr.Game.ME.curLevel.fx;
                 var hero6: en.Hero = this.hero;
-                var value2: Float = (hero6.cx + hero6.xr) * 24.0 - offX;
-                value2 += Math.random() * 50.0 * (Std.random(2) * 2 - 1);
+                var dx: Float = (hero6.cx + hero6.xr) * 24.0 - offX;
+                dx += Math.random() * 50.0 * (Std.random(2) * 2 - 1);
                 var hero7: en.Hero = this.hero;
                 var hero8: en.Hero = this.hero;
                 var hero9: en.Hero = this.hero;
-                curLevelFx2.lightningBolt(value2, (hero7.cy + hero7.yr) * 24.0, (hero8.cx + hero8.xr) * 24.0 - offX, (hero9.cy + hero9.yr) * 24.0 - hero9.hei * 0.5, 5.0, 16777215, 16711680, cast 1, true, false);
+                curLevelFx2.lightningBolt(dx, (hero7.cy + hero7.yr) * 24.0, (hero8.cx + hero8.xr) * 24.0 - offX, (hero9.cy + hero9.yr) * 24.0 - hero9.hei * 0.5, 5.0, 16777215, 16711680, cast 1, true, false);
                 var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
                 var king6: en.KingSkin = this.king;
                 var kingBoltX: Float = (king6.cx + king6.xr) * 24.0 + offX + Math.random() * 50.0 * (Std.random(2) * 2 - 1);
@@ -690,21 +690,21 @@ class DoubleHero extends GameCinematic {
                 var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                 var random: Float = Std.random(customStageWidth);
                 var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-                var value3: Float = 0.9 + Math.random() * 0.4999999999999999;
-                var p: HParticle = this.fxPool.alloc(this.fxSbAdd, fxDotLarge, random, customStageHeight * value3, (null : { var __alloc: Int; }), null);
+                var rand: Float = 0.9 + Math.random() * 0.4999999999999999;
+                var p: HParticle = this.fxPool.alloc(this.fxSbAdd, fxDotLarge, random, customStageHeight * rand, (null : { var __alloc: Int; }), null);
                 var c1_2: Int = (Std.random(2) == 0 ? c1 : c2);
                 p.colorize(c1_2);
                 p.setFadeS((0.6 + Math.random() * 0.4) * (0.2 + 0.8 * (1.0 - z)), 0.9, 1.0);
                 p.alphaFlicker = 0.1;
                                 p.scaleX = p.scaleY = (1.0 + z) * Main.ME.pixelScale;
-                var value4: Float = Math.random() * (Std.random(2) * 2 - 1);
-                                p.dx = value4 * Main.ME.pixelScale;
-                var value5: Float = 3.0 + Math.random() * 4.0;
-                                p.dy = -value5 * Main.ME.pixelScale;
-                var value6: Float = Math.random() * 0.04 * (Std.random(2) * 2 - 1);
-                                p.gx = value6 * Main.ME.pixelScale;
-                var value7: Float = 0.03 + Math.random() * 0.04000000000000001;
-                                p.gy = -value7 * Main.ME.pixelScale;
+                var rand2: Float = Math.random() * (Std.random(2) * 2 - 1);
+                                p.dx = rand2 * Main.ME.pixelScale;
+                var rand3: Float = 3.0 + Math.random() * 4.0;
+                                p.dy = -rand3 * Main.ME.pixelScale;
+                var rand4: Float = Math.random() * 0.04 * (Std.random(2) * 2 - 1);
+                                p.gx = rand4 * Main.ME.pixelScale;
+                var rand5: Float = 0.03 + Math.random() * 0.04000000000000001;
+                                p.gy = -rand5 * Main.ME.pixelScale;
                 p.frictX = p.frictY = 0.94;
                 var rotation: Float = Math.atan2(p.dy, p.dx);
                 p.rotation = rotation;

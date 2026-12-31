@@ -551,11 +551,11 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         if (value == null) {
             value = 1.0;
         }
-        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | col;
-        eColor.x = (n >> 16 & 255) / 255.0;
-        eColor.y = (n >> 8 & 255) / 255.0;
-        eColor.z = (n & 255) / 255.0;
-        eColor.w = (n >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | col;
+        eColor.x = (color >> 16 & 255) / 255.0;
+        eColor.y = (color >> 8 & 255) / 255.0;
+        eColor.z = (color & 255) / 255.0;
+        eColor.w = (color >>> 24) / 255.0;
         var scaleX: Float = (0.5 + Math.random() * 0.19999999999999996) * (1.0 - z);
         e.scaleX = scaleX;
         e.scaleY = scaleX;
@@ -642,8 +642,8 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         while (i < 4) {
             i++;
             z = Math.random();
-            var value: Float = 470.0 + Math.random() * 140.0;
-            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), value, 431.0 + (1.0 - z) * 66.0, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+            var rand: Float = 470.0 + Math.random() * 140.0;
+            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), rand, 431.0 + (1.0 - z) * 66.0, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
             var pT: h2d.Tile = p.t;
             var width2: Int = pT.width;
             pT.dx = -Std.int(0.8 * pT.width);
@@ -681,9 +681,9 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             p.animXr = 0.8;
             p.animYr = 1.0;
             p.colorize(16239982);
-            var value4: Float = (0.7 + Math.random() * 0.20000000000000007) * (1.0 - z * 0.75);
-            var value5: Float = value4 * Math.sin(3.14 * xr);
-            p.setFadeS(value5, 0.5 + Math.random() * 0.19999999999999996, 0.4 + Math.random() * 0.29999999999999993);
+            var rand: Float = (0.7 + Math.random() * 0.20000000000000007) * (1.0 - z * 0.75);
+            var dy: Float = rand * Math.sin(3.14 * xr);
+            p.setFadeS(dy, 0.5 + Math.random() * 0.19999999999999996, 0.4 + Math.random() * 0.29999999999999993);
             p.dx = (-2.0 + Math.random() * 2.5) * (1.0 - z);
             var dy2: Float = (1.0 - z) * (0.2 + Math.random() * 0.14999999999999997);
             p.dy = dy2;
@@ -698,9 +698,9 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             var value6: Float = Math.random() * 0.5;
             p.set_delayS(value6);
         }
-        var value7: Float = 260.0 + Math.random() * 476.0;
+        var rand: Float = 260.0 + Math.random() * 476.0;
         var random2: Float = Math.random();
-        p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), value7, 431.0 + random2, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), rand, 431.0 + random2, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
         var pT3: h2d.Tile = p.t;
         pT3.dx = -Std.int(0.8 * pT3.width);
         pT3.dy = -Std.int(0.5 * pT3.height);
@@ -716,11 +716,11 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         p.scaleMul = 0.98 + Math.random() * 0.015000000000000013;
         p.frictX = p.frictY = 0.98;
         p.set_lifeS(0.7 + Math.random() * 0.30000000000000004);
-        var value8: Float = Math.random() * 0.5 * p.fps;
-        p.delayF = value8;
-        var value10: Float = 260.0 + Math.random() * 476.0;
+        var rand2: Float = Math.random() * 0.5 * p.fps;
+        p.delayF = rand2;
+        var rand3: Float = 260.0 + Math.random() * 476.0;
         var random3: Float = Math.random();
-        p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), value10, 431.0 + random3, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), rand3, 431.0 + random3, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
         var pT4: h2d.Tile = p.t;
         pT4.dx = -Std.int(0.8 * pT4.width);
         pT4.dy = -Std.int(0.5 * pT4.height);
@@ -736,8 +736,8 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         p.scaleMul = 0.98 + Math.random() * 0.015000000000000013;
         p.frictX = p.frictY = 0.98;
         p.set_lifeS(0.7 + Math.random() * 0.30000000000000004);
-        var value11: Float = Math.random() * 0.5 * p.fps;
-        p.delayF = value11;
+        var rand4: Float = Math.random() * 0.5 * p.fps;
+        p.delayF = rand4;
     }
 
     public function leavesFx(): Void {
@@ -746,9 +746,9 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         }
         var cd2: Cooldown = this.cd;
         cd2.setF("leaves", ({ var cdFps: Cooldown = this.cd; var sec: Float = 0.3 + Math.random() * 0.3; sec * cdFps.baseFps; }), true, null);
-        var value: Float = 613.0 + Math.random() * 40.0;
-        var value2: Float = 249.0 + Math.random() * 7.0;
-        var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxPixelWhite", (null : ((Int) -> Int)), null)), value, value2, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        var rand: Float = 613.0 + Math.random() * 40.0;
+        var rand2: Float = 249.0 + Math.random() * 7.0;
+        var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxPixelWhite", (null : ((Int) -> Int)), null)), rand, rand2, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
         var animXr: Float = 3.0 * (-1.0 + Math.random() * 2.0);
         var animYr: Float = 3.0 * (-1.0 + Math.random() * 2.0);
         var pT: h2d.Tile = p.t;
@@ -774,11 +774,11 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         p.frictX = p.frictY = 0.94 + (Math.random() * 0.020000000000000018);
         p.dr = (0.03 + Math.random() * 0.05) * (Std.random(2) * 2 - 1);
         p.set_lifeS(1.0 + Math.random());
-        var value3: Float = Math.random() * 0.5 * p.fps;
-        p.delayF = value3;
-        var value5: Float = 613.0 + Math.random() * 10.0;
-        var value6: Float = 222.0 + Math.random() * 3.0;
-        p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxPixelWhite", (null : ((Int) -> Int)), null)), value5, value6, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        var rand3: Float = Math.random() * 0.5 * p.fps;
+        p.delayF = rand3;
+        var rand4: Float = 613.0 + Math.random() * 10.0;
+        var rand5: Float = 222.0 + Math.random() * 3.0;
+        p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxPixelWhite", (null : ((Int) -> Int)), null)), rand4, rand5, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
         p.rotation = Math.random() * 6.28;
         var animXr2: Float = 3.0 * (-1.0 + Math.random() * 2.0);
         var animYr2: Float = 3.0 * (-1.0 + Math.random() * 2.0);
@@ -805,24 +805,24 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         p.frictX = p.frictY = 0.94 + Math.random() * 0.020000000000000018;
         p.dr = (0.02 + Math.random() * 0.039999999999999994) * (Std.random(2) * 2 - 1);
         p.set_lifeS(1.0 + Math.random());
-        var value7: Float = Math.random() * 0.5 * p.fps;
-        p.delayF = value7;
+        var rand6: Float = Math.random() * 0.5 * p.fps;
+        p.delayF = rand6;
     }
 
     public function fogFx(): Void {
-        var value: Float = 233.0 + Math.random() * 546.0;
-        var value2: Float = 417.0 + Math.random() * 33.0 * (Std.random(2) * 2 - 1);
-        var p: HParticle = this.pool.alloc(this.fxSbAdd, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxBlurrySmoke", (null : ((Int) -> Int)), null)), value, value2, false, null, null);
+        var rand: Float = 233.0 + Math.random() * 546.0;
+        var rand2: Float = 417.0 + Math.random() * 33.0 * (Std.random(2) * 2 - 1);
+        var p: HParticle = this.pool.alloc(this.fxSbAdd, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxBlurrySmoke", (null : ((Int) -> Int)), null)), rand, rand2, false, null, null);
         var rtRgbMix: Float = 1.0;
-        var value3: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var value4: Float = value3 + (((11557905 >>> 16) : UInt) - value3) * rtRgbMix;
-        p.r = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
-        var value5: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var value6: Float = value5 + (((11557905 >>> 8 & 255) : UInt) - value5) * rtRgbMix;
-        p.g = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
-        var value7: Float = (((16777215 : UInt) & 255) : UInt);
-        var value8: Float = value7 + (((11557905 & 255) : UInt) - value7) * rtRgbMix;
-        p.b = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
+        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var mixedRed: Float = red + (((11557905 >>> 16) : UInt) - red) * rtRgbMix;
+        p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var mixedGreen: Float = green + (((11557905 >>> 8 & 255) : UInt) - green) * rtRgbMix;
+        p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+        var blue: Float = (((16777215 : UInt) & 255) : UInt);
+        var mixedBlue: Float = blue + (((11557905 & 255) : UInt) - blue) * rtRgbMix;
+        p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
         p.setFadeS(0.05 + Math.random() * 0.09999999999999999, 0.6, 2.0);
         var value9: Float = Math.random() * 1.5;
         p.scaleX = p.scaleY = 2.5 + value9;
@@ -876,9 +876,9 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         }
         bg2.rawTile.dx = iPoint.x;
         bg2.rawTile.dy = iPoint.y;
-        var value2: Float = value + bg2.rawTile.width;
-        var value3: Float = -67.0 + Math.random() * 234.0;
-        var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxWhiteRay", (null : ((Int) -> Int)), null)), value2, value3, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        var x: Float = value + bg2.rawTile.width;
+        var y: Float = -67.0 + Math.random() * 234.0;
+        var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxWhiteRay", (null : ((Int) -> Int)), null)), x, y, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
         p.setFadeS(0.2 + Math.random() * 0.04999999999999999, 0.6, 0.6);
         p.scaleX = 15.0 + Math.random() * 25.0;
         p.scaleY = 4.0 + Math.random() * 2.0;
@@ -947,7 +947,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             bg2.rawTile.dx = iPoint.x;
             bg2.rawTile.dy = iPoint.y;
             var rawTileWidth2: Float = bg2.rawTile.width;
-            var value: Float = Math.random() * rawTileWidth2;
+            var rand: Float = Math.random() * rawTileWidth2;
             var bg3: HSprite = this.bg;
             var iPoint2: h2d.col.IPoint;
             if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
@@ -989,14 +989,14 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             bg3.rawTile.dx = iPoint2.x;
             bg3.rawTile.dy = iPoint2.y;
             var rawTileHeight3: Float = bg3.rawTile.height;
-            var value2: Float = 0.6 + Math.random() * 0.35;
-            var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", (null : ((Int) -> Int)), null)), value, rawTileHeight3 * value2, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+            var rand2: Float = 0.6 + Math.random() * 0.35;
+            var p: HParticle = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", (null : ((Int) -> Int)), null)), rand, rawTileHeight3 * rand2, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
             p.colorize(9849115);
-            var value3: Float = 0.05 + Math.random() * 0.09999999999999999;
-            p.scaleX = p.scaleY = value3 * iz;
+            var rand3: Float = 0.05 + Math.random() * 0.09999999999999999;
+            p.scaleX = p.scaleY = rand3 * iz;
             p.rotation = Math.random() * 6.28;
-            var value4: Float = (0.8 + Math.random() * 0.09999999999999998) * iz;
-            p.setFadeS(value4, 1.0, 1.0);
+            var rand4: Float = (0.8 + Math.random() * 0.09999999999999998) * iz;
+            p.setFadeS(rand4, 1.0, 1.0);
             p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             p.dx = -(0.3 + Math.random() * 0.7) * iz;
             var dy: Float = (-0.15 + Math.random() * 0.25) * iz;
@@ -1014,7 +1014,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         if (bigDustAlpha > 0.0) {
             padding = 100;
             z = 0.5 + Math.random() * 0.5;
-            var value: Float = -padding;
+            var negPadding: Float = -padding;
             var bg2: HSprite = this.bg;
             var iPoint: h2d.col.IPoint;
             if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
@@ -1063,8 +1063,8 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             bg2.rawTile.dx = iPoint.x;
             bg2.rawTile.dy = iPoint.y;
             var value2: Float = (bg2.rawTile.width:Float) + padding;
-            var value3: Float = value + Math.random() * (value2 - value);
-            var value4: Float = -padding;
+            var x: Float = negPadding + Math.random() * (value2 - negPadding);
+            var negPadding2: Float = -padding;
             var bg3: HSprite = this.bg;
             var iPoint2: h2d.col.IPoint;
             if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
@@ -1113,21 +1113,21 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             bg3.rawTile.dx = iPoint2.x;
             bg3.rawTile.dy = iPoint2.y;
             var value5: Float = (bg3.rawTile.height:Float) + padding;
-            var value6: Float = value4 + Math.random() * (value5 - value4);
-            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("dustLensFG", (null:Int->Int), null)), value3, value6, (null:{var __alloc:Int;}), null);
+            var y: Float = negPadding2 + Math.random() * (value5 - negPadding2);
+            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("dustLensFG", (null:Int->Int), null)), x, y, (null:{var __alloc:Int;}), null);
             var rtMix = 1.0;
             var rtWhitevar234 = 16777215;
-            var value7: Float = (rtWhitevar234 >>> 16 : UInt);
-            var value8: Float = value7 + ((((bigDustColor >>> 16 : UInt))) - value7) * rtMix;
-            p.r = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
+            var red: Float = (rtWhitevar234 >>> 16 : UInt);
+            var mixedRed: Float = red + ((((bigDustColor >>> 16 : UInt))) - red) * rtMix;
+            p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
             var rtWhitevar255 = 16777215;
-            var value9: Float = (rtWhitevar255 >>> 8 & 255 : UInt);
-            var value10: Float = value9 + ((((bigDustColor >>> 8 & 255 : UInt))) - value9) * rtMix;
-            p.g = Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) / 255.0;
+            var green: Float = (rtWhitevar255 >>> 8 & 255 : UInt);
+            var mixedGreen: Float = green + ((((bigDustColor >>> 8 & 255 : UInt))) - green) * rtMix;
+            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
             var rtWhitevar274 = 16777215;
             var value11: Float = (rtWhitevar274 & 255 : UInt);
-            var value12: Float = value11 + (((bigDustColor & 255 : UInt)) - value11) * rtMix;
-            p.b = Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) / 255.0;
+            var mixedBlue: Float = value11 + (((bigDustColor & 255 : UInt)) - value11) * rtMix;
+            p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
             p.setFadeS((0.5 + Math.random() * 0.25) * (0.2 + 0.8 * (1.0 - z)) * bigDustAlpha, 0.9, 1.0);
             p.scaleX = p.scaleY = 0.2 + z * (0.4 + Math.random() * 0.19999999999999996);
             p.dx = (-0.02 + Math.random() * 0.22) * (0.3 + 0.7 * z);
@@ -1137,7 +1137,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         if (smallDustAlpha > 0.0) {
             padding = 100;
             z = Math.random() * 0.9;
-            var value13: Float = -padding;
+            var negPadding: Float = -padding;
             var bg4: HSprite = this.bg;
             var iPoint3: h2d.col.IPoint;
             if (!bg4.destroyed && bg4.lib != null && bg4.groupName != null && bg4.frameData != null) {
@@ -1186,8 +1186,8 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             bg4.rawTile.dx = iPoint3.x;
             bg4.rawTile.dy = iPoint3.y;
             var value14: Float = (bg4.rawTile.width:Float) + padding;
-            var value15: Float = value13 + Math.random() * (value14 - value13);
-            var value16: Float = -padding;
+            var x: Float = negPadding + Math.random() * (value14 - negPadding);
+            var negPadding2: Float = -padding;
             var bg5: HSprite = this.bg;
             var iPoint4: h2d.col.IPoint;
             if (!bg5.destroyed && bg5.lib != null && bg5.groupName != null && bg5.frameData != null) {
@@ -1236,21 +1236,21 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             bg5.rawTile.dx = iPoint4.x;
             bg5.rawTile.dy = iPoint4.y;
             var value17: Float = (bg5.rawTile.height:Float) + padding;
-            var value18: Float = value16 + Math.random() * (value17 - value16);
-            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", (null:Int->Int), null)), value15, value18, (null:{var __alloc:Int;}), null);
+            var y: Float = negPadding2 + Math.random() * (value17 - negPadding2);
+            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxParallaxDust", (null:Int->Int), null)), x, y, (null:{var __alloc:Int;}), null);
             var rtMix = 1.0;
             var rtWhitevar557 = 16777215;
-            var value19: Float = (rtWhitevar557 >>> 16 : UInt);
-            var value20: Float = value19 + ((((smallDustColor >>> 16 : UInt))) - value19) * rtMix;
-            p.r = Std.int((value20 > 0.0 ? value20 + 0.5 : (value20 < 0.0 ? value20 - 0.5 : 0.0))) / 255.0;
+            var red: Float = (rtWhitevar557 >>> 16 : UInt);
+            var mixedRed: Float = red + ((((smallDustColor >>> 16 : UInt))) - red) * rtMix;
+            p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
             var rtWhitevar578 = 16777215;
-            var value21: Float = (rtWhitevar578 >>> 8 & 255 : UInt);
-            var value22: Float = value21 + ((((smallDustColor >>> 8 & 255 : UInt))) - value21) * rtMix;
-            p.g = Std.int((value22 > 0.0 ? value22 + 0.5 : (value22 < 0.0 ? value22 - 0.5 : 0.0))) / 255.0;
+            var green: Float = (rtWhitevar578 >>> 8 & 255 : UInt);
+            var mixedGreen: Float = green + ((((smallDustColor >>> 8 & 255 : UInt))) - green) * rtMix;
+            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
             var rtWhitevar599 = 16777215;
             var value23: Float = (rtWhitevar599 & 255 : UInt);
-            var value24: Float = value23 + (((smallDustColor & 255 : UInt)) - value23) * rtMix;
-            p.b = Std.int((value24 > 0.0 ? value24 + 0.5 : (value24 < 0.0 ? value24 - 0.5 : 0.0))) / 255.0;
+            var mixedBlue: Float = value23 + (((smallDustColor & 255 : UInt)) - value23) * rtMix;
+            p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
             p.setFadeS((0.4 + Math.random() * 0.35) * (0.2 + 0.8 * (1.0 - z)) * smallDustAlpha, 0.9, 1.0);
             p.scaleX = p.scaleY = 0.2 + z * (0.2 + Math.random() * 0.2);
             p.dr = (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);

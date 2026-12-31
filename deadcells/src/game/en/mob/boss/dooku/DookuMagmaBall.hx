@@ -223,11 +223,11 @@ class DookuMagmaBall extends Entity {
                                     value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + a2.y;
                                 }
                             }
-                            var value11: Float;
-                            value11 = (e2.cx + e2.xr) * 24.0;
-                            var value12: Float;
-                            value12 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                            flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (a2.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (a2.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
+                            var eX: Float;
+                            eX = (e2.cx + e2.xr) * 24.0;
+                            var eCenterY: Float;
+                            eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                            flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (a2.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (a2.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                         } else {
                             var value13: Float;
                             if (a2.relativeTo == null) {
@@ -308,10 +308,10 @@ class DookuMagmaBall extends Entity {
         }
         var leftX: Float = this.dooku.floatingPlatforms[1].get_leftX();
         var floorY: Float = this.dooku.floatingPlatforms[1].get_floorY();
-        var value17: Float = this.cx + this.xr;
-        var value18: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+        var cellX: Float = this.cx + this.xr;
+        var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
         var value19: Float = leftX + 0.5;
-        if (Math.sqrt((value17 - value19) * (value17 - value19) + (value18 - (floorY + 0.5)) * (value18 - (floorY + 0.5))) < 11.0) {
+        if (Math.sqrt((cellX - value19) * (cellX - value19) + (centerY - (floorY + 0.5)) * (centerY - (floorY + 0.5))) < 11.0) {
             this.dooku.floatingPlatforms[1].killPf(cast 20);
         }
         var cx2: Float = this.cx;

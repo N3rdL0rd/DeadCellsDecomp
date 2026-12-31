@@ -130,10 +130,10 @@ class DeathChain extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
-        var value: Null<Float> = 0.5;
-        var value2: Null<Float> = 0.5;
+        var xr: Null<Float> = 0.5;
+        var yr: Null<Float> = 0.5;
         var dpForegroundFx: Null<Int> = (this.gameCine != null ? Const.DP_FOREGROUND_FX : Const.DP_ROOM_MAIN);
-        super.initSprite(assetsGameElements, "RottingHand", value, value2, dpForegroundFx, null, null, null);
+        super.initSprite(assetsGameElements, "RottingHand", xr, yr, dpForegroundFx, null, null, null);
         this._level.scroller.under(this.spr);
     }
 
@@ -165,23 +165,23 @@ class DeathChain extends Entity {
         }
         if (!this.targetReached) {
             var target3: Entity = this.target;
-            var value: Float;
+            var dist: Float;
             if (target3 == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
-                value2 = (this.cx + this.xr) * 24.0;
-                var value3: Float;
-                value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var value4: Float;
-                value4 = (target3.cx + target3.xr) * 24.0;
-                var value5: Float;
-                value5 = (target3.cy + target3.yr) * 24.0 - target3.hei * 0.5;
-                value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
+                var xPx: Float;
+                xPx = (this.cx + this.xr) * 24.0;
+                var centerY: Float;
+                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var targetX: Float;
+                targetX = (target3.cx + target3.xr) * 24.0;
+                var targetCenterY: Float;
+                targetCenterY = (target3.cy + target3.yr) * 24.0 - target3.hei * 0.5;
+                dist = Math.sqrt((xPx - targetX) * (xPx - targetX) + (centerY - targetCenterY) * (centerY - targetCenterY));
             }
             var a: Float;
             var speed: Float;
-            if (value <= 24.0) {
+            if (dist <= 24.0) {
                 this.targetReached = true;
                 this.dx = 0.0;
                 this.dy = 0.0;
@@ -223,17 +223,17 @@ class DeathChain extends Entity {
                     a = Math.atan2((target4.cy + target4.yr) * 24.0 - target4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target4.cx + target4.xr) * 24.0 - (this.cx + this.xr) * 24.0);
                 }
                 var target5: Entity = this.target;
-                var value6: Float;
+                var dist: Float;
                 if (target5 == null) {
-                    value6 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value7: Float = (this.cx + this.xr) * 24.0;
-                    var value8: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var value9: Float = (target5.cx + target5.xr) * 24.0;
-                    var value10: Float = (target5.cy + target5.yr) * 24.0 - target5.hei * 0.5;
-                    value6 = Math.sqrt((value7 - value9) * (value7 - value9) + (value8 - value10) * (value8 - value10));
+                    var xPx: Float = (this.cx + this.xr) * 24.0;
+                    var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var targetX: Float = (target5.cx + target5.xr) * 24.0;
+                    var targetCenterY: Float = (target5.cy + target5.yr) * 24.0 - target5.hei * 0.5;
+                    dist = Math.sqrt((xPx - targetX) * (xPx - targetX) + (centerY - targetCenterY) * (centerY - targetCenterY));
                 }
-                var value11: Float = value6 / 240.0;
+                var value11: Float = dist / 240.0;
                 speed = (value11 < 0.7 ? 0.7 : (value11 > 1.5 ? 1.5 : value11));
                 this.dx = speed * Math.cos(a);
                 this.dy = speed * Math.sin(a);

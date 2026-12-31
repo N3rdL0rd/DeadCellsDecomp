@@ -60,7 +60,7 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
             }
         }
         this.possibleMobs = possibleMobs;
-        var flag2: Bool;
+        var hasRoomAt: Bool;
         if (super.canTrigger() && this.possibleMobs.length >= cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.min, Float) && this.parent.hero != null) {
             var parentHero: en.Hero = this.parent.hero;
             var roomAt: Room;
@@ -70,11 +70,11 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
                 var levelMap: LevelMap = (parentHero._level == null ? null : parentHero._level.map);
                 roomAt = levelMap.getRoomAt(parentHero.cx, parentHero.cy);
             }
-            flag2 = roomAt != null;
+            hasRoomAt = roomAt != null;
         } else {
-            flag2 = false;
+            hasRoomAt = false;
         }
-        if (!flag2) {
+        if (!hasRoomAt) {
             return false;
         }
         var parentHero2: en.Hero = this.parent.hero;

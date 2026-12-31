@@ -121,8 +121,8 @@ class Count extends h2d.Flow {
         this.lastValue = newValue;
         super.sync(ctx);
         var text: Text = this.text;
-        var value5: Float = Math.cos(HUD.ME.ftime * 0.7);
-        text.y = value5 * 5.0 * (this.lerpTime / this.lerpFrom);
+        var cosVal: Float = Math.cos(HUD.ME.ftime * 0.7);
+        text.y = cosVal * 5.0 * (this.lerpTime / this.lerpFrom);
     }
 
     public function onResize(): Void {

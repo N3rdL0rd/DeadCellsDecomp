@@ -48,7 +48,7 @@ class GuillainMimic extends en.inter.Npc {
         var text: String;
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         super.onActivate(by, lp);
         if (!(this._level.map.id == "Bank")) {
@@ -75,11 +75,11 @@ class GuillainMimic extends en.inter.Npc {
                         if (this.lastSay != null) {
                             cd2 = this.cd;
                             cd3 = this.cd;
-                            get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                            if (get2 == null) {
+                            toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                            if (toolCdInst == null) {
                                 frames = 0.0;
                             } else {
-                                frames = get2.frames;
+                                frames = toolCdInst.frames;
                             }
                             cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                             this.lastSay.hideBg();
@@ -115,9 +115,9 @@ class GuillainMimic extends en.inter.Npc {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);

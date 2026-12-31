@@ -110,12 +110,12 @@ class KingScepter extends tool.Cooldown.Weapon {
         if (Std.is(e, en.Mob) && this.owner.isOpponent(e) && e._targetable && e.canBeHitBy(this.owner) && this.spinning && this.spinCount > 0) {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var n: Int = 1308622848 | (e.__uid & 2097151);
-            var value: Float = 0.2 * this.owner.cd.baseFps;
+            var frames: Float = 0.2 * this.owner.cd.baseFps;
             var flag2: Bool;
             if (ownerCd.fastCheck.exists(n)) {
                 flag2 = true;
             } else {
-                ownerCd._setF(n, value, false);
+                ownerCd._setF(n, frames, false);
                 flag2 = false;
             }
             flag = !flag2;
@@ -145,7 +145,7 @@ class KingScepter extends tool.Cooldown.Weapon {
 
     public function checkHit(e: Entity): Void {
         var flag: Bool;
-        var value: Float;
+        var distSq: Float;
         var levelMap: LevelMap;
         var flag2: Bool;
         var levelMap2: LevelMap;
@@ -189,15 +189,15 @@ class KingScepter extends tool.Cooldown.Weapon {
                 flag = false;
             } else {
                 if (e == null) {
-                    value = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value2: Float = (owner2.cx + owner2.xr) * 24.0;
-                    var value3: Float = (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5;
-                    var value4: Float = (e.cx + e.xr) * 24.0;
-                    var value5: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    value = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5);
+                    var ownerX: Float = (owner2.cx + owner2.xr) * 24.0;
+                    var ownerCenterY: Float = (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5;
+                    var eX: Float = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    distSq = (ownerX - eX) * (ownerX - eX) + (ownerCenterY - eCenterY) * (ownerCenterY - eCenterY);
                 }
-                flag = value <= (owner2.radius + e.radius) * (owner2.radius + e.radius);
+                flag = distSq <= (owner2.radius + e.radius) * (owner2.radius + e.radius);
             }
         } else {
             flag = false;
@@ -223,33 +223,33 @@ class KingScepter extends tool.Cooldown.Weapon {
             if (hasColl) {
                 flag2 = (cast owner3 : Entity).sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || (cast owner3 : Entity).sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
-                var n13: Int = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
-                var n14: Int = Std.int(((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5) / 24.0);
-                var n15: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                var n16: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                var ownerCx: Int = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
+                var ownerCenterCy: Int = Std.int(((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5) / 24.0);
+                var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                 if (rtLimit != null) {
-                    var n17: Int = n13;
-                    var n18: Int = n14;
-                    var n19: Int = n15;
-                    var n20: Int = n16;
+                    var n17: Int = ownerCx;
+                    var n18: Int = ownerCenterCy;
+                    var n19: Int = eCx;
+                    var n20: Int = eCenterCy;
                     if (owner3._level == null) {
                         levelMap2 = null;
                     } else {
                         levelMap2 = owner3._level.map;
                     }
                     var flag3: Bool;
-                    if (!(n13 >= 0 && n13 < levelMap2.wid && n14 >= 0 && n14 < levelMap2.hei) || levelMap2.hasColl(n13, n14) && levelMap2.collisions[n13 + n14 * levelMap2.wid] & 4 == 0) {
+                    if (!(ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) || levelMap2.hasColl(ownerCx, ownerCenterCy) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
                             if (owner3._level == null) {
                                 levelMap3 = null;
                             } else {
                                 levelMap3 = owner3._level.map;
                             }
-                            if (n13 >= 0 && n13 < levelMap3.wid && n14 >= 0 && n14 < levelMap3.hei) {
-                                if (levelMap3.collisions[n13 + n14 * levelMap3.wid] & 8 != 0) {
-                                    if (levelMap3.hasColl(n13, n14 + 1)) {
-                                        var rtIndex = n14 - 1;
-                                        flag3 = n13 >= 0 && n13 < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n13 + (rtIndex) * levelMap3.wid] & 512 != 0;
+                            if (ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) {
+                                if (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) {
+                                        var rtIndex = ownerCenterCy - 1;
+                                        flag3 = ownerCx >= 0 && ownerCx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[ownerCx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         flag3 = true;
                                     }
@@ -273,11 +273,11 @@ class KingScepter extends tool.Cooldown.Weapon {
                             levelMap4 = owner3._level.map;
                         }
                         var rtLimit2: Int = cast(rtLimit, Int);
-                        var n21: Int = n13 + n14 * levelMap4.wid;
-                        if (n21 >= levelMap4.fastSpots.length) {
+                        var cellIdx: Int = ownerCx + ownerCenterCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             flag5 = false;
                         } else {
-                            fastSpot = levelMap4.fastSpots[n21];
+                            fastSpot = levelMap4.fastSpots[cellIdx];
                             if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag5 = true; } else { flag5 = false; }
                         }
                     } else {
@@ -291,18 +291,18 @@ class KingScepter extends tool.Cooldown.Weapon {
                             levelMap5 = owner3._level.map;
                         }
                         var flag9: Bool;
-                        if (!(n15 >= 0 && n15 < levelMap5.wid && n16 >= 0 && n16 < levelMap5.hei) || levelMap5.hasColl(n15, n16) && levelMap5.collisions[n15 + n16 * levelMap5.wid] & 4 == 0) {
+                        if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
                                 if (owner3._level == null) {
                                     levelMap6 = null;
                                 } else {
                                     levelMap6 = owner3._level.map;
                                 }
-                                if (n15 >= 0 && n15 < levelMap6.wid && n16 >= 0 && n16 < levelMap6.hei) {
-                                    if (levelMap6.collisions[n15 + n16 * levelMap6.wid] & 8 != 0) {
-                                        if (levelMap6.hasColl(n15, n16 + 1)) {
-                                            var rtIndex = n16 - 1;
-                                            flag9 = n15 >= 0 && n15 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n15 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                                if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                                    if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                            var rtIndex = eCenterCy - 1;
+                                            flag9 = eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             flag9 = true;
                                         }
@@ -326,11 +326,11 @@ class KingScepter extends tool.Cooldown.Weapon {
                                 levelMap7 = owner3._level.map;
                             }
                             var rtLimit3: Int = cast(rtLimit, Int);
-                            var n22: Int = n15 + n16 * levelMap7.wid;
-                            if (n22 >= levelMap7.fastSpots.length) {
+                            var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag10 = false;
                             } else {
-                                fastSpot2 = levelMap7.fastSpots[n22];
+                                fastSpot2 = levelMap7.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag10 = true; } else { flag10 = false; }
                             }
                         } else {
@@ -343,16 +343,16 @@ class KingScepter extends tool.Cooldown.Weapon {
                     if (flag8) {
                         flag2 = false;
                     } else {
-                        var n23: Int = n16 - n14;
-                        var n24: Int = n15 - n13;
-                        var n25: Int = (n23 < 0 ? -n23 : n23);
-                        var n26: Int = (n24 < 0 ? -n24 : n24);
-                        var flag11: Bool = n25 > n26;
+                        var diff: Int = eCenterCy - ownerCenterCy;
+                        var diff2: Int = eCx - ownerCx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag11: Bool = absDiff > absDiff2;
                         if (flag11) {
-                            n17 = n14;
-                            n18 = n13;
-                            n19 = n16;
-                            n20 = n15;
+                            n17 = ownerCenterCy;
+                            n18 = ownerCx;
+                            n19 = eCenterCy;
+                            n20 = eCx;
                         }
                         if (n19 < n17) {
                             var n27: Int = n17;
@@ -362,11 +362,11 @@ class KingScepter extends tool.Cooldown.Weapon {
                             n18 = n20;
                             n20 = n28;
                         }
-                        var n29: Int = n19 - n17;
-                        var n3: Int = n20 - n18;
-                        var n30: Int = (n3 < 0 ? -n3 : n3);
-                        var n31: Int = Math.floor(n30);
-                        var n32: Int = Math.floor(n29 / 2.0);
+                        var diff3: Int = n19 - n17;
+                        var diff4: Int = n20 - n18;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var n32: Int = Math.floor(diff3 / 2.0);
                         var n7: Int = n18;
                         var n8: Int = (n18 < n20 ? 1 : -1);
                         var flag12: Bool = true;
@@ -413,11 +413,11 @@ class KingScepter extends tool.Cooldown.Weapon {
                                         levelMap10 = rtOwner._level.map;
                                     }
                                     var rtLimit4: Int = cast(rtLimit, Int);
-                                    var n33: Int = n7 + i * levelMap10.wid;
-                                    if (n33 >= levelMap10.fastSpots.length) {
+                                    var cellIdx: Int = n7 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag7 = false;
                                     } else {
-                                        fastSpot3 = levelMap10.fastSpots[n33];
+                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
                                         if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag7 = true; } else { flag7 = false; }
                                     }
                                 } else {
@@ -427,11 +427,11 @@ class KingScepter extends tool.Cooldown.Weapon {
                                     flag12 = false;
                                     break;
                                 }
-                                var n34: Int = n32 - n31;
-                                n32 = n34;
-                                if (n34 < 0) {
+                                var diff: Int = n32 - absDiff4;
+                                n32 = diff;
+                                if (diff < 0) {
                                     n7 += n8;
-                                    n32 += n29;
+                                    n32 += diff3;
                                 }
                             }
                         } else {
@@ -477,11 +477,11 @@ class KingScepter extends tool.Cooldown.Weapon {
                                         levelMap13 = rtOwner._level.map;
                                     }
                                     var rtLimit5: Int = cast(rtLimit, Int);
-                                    var n35: Int = i2 + n7 * levelMap13.wid;
-                                    if (n35 >= levelMap13.fastSpots.length) {
+                                    var cellIdx: Int = i2 + n7 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag15 = false;
                                     } else {
-                                        fastSpot4 = levelMap13.fastSpots[n35];
+                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
                                         if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag15 = true; } else { flag15 = false; }
                                     }
                                 } else {
@@ -491,35 +491,35 @@ class KingScepter extends tool.Cooldown.Weapon {
                                     flag12 = false;
                                     break;
                                 }
-                                var n36: Int = n32 - n31;
-                                n32 = n36;
-                                if (n36 < 0) {
+                                var diff: Int = n32 - absDiff4;
+                                n32 = diff;
+                                if (diff < 0) {
                                     n7 += n8;
-                                    n32 += n29;
+                                    n32 += diff3;
                                 }
                             }
                         }
                         flag2 = flag12;
                     }
                 } else {
-                    var n37: Int = n13;
-                    var n38: Int = n14;
-                    var n39: Int = n15;
-                    var n40: Int = n16;
+                    var n37: Int = ownerCx;
+                    var n38: Int = ownerCenterCy;
+                    var n39: Int = eCx;
+                    var n40: Int = eCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
-                    if (!(isPositionEmptyWithoutOneWay(n13, n14) && isPositionEmptyWithoutOneWay(n15, n16))) {
+                    if (!(isPositionEmptyWithoutOneWay(ownerCx, ownerCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                         flag2 = false;
                     } else {
-                        var n41: Int = n16 - n14;
-                        var n42: Int = n15 - n13;
-                        var n43: Int = (n41 < 0 ? -n41 : n41);
-                        var n44: Int = (n42 < 0 ? -n42 : n42);
-                        var flag16: Bool = n43 > n44;
+                        var diff: Int = eCenterCy - ownerCenterCy;
+                        var diff2: Int = eCx - ownerCx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag16: Bool = absDiff > absDiff2;
                         if (flag16) {
-                            n37 = n14;
-                            n38 = n13;
-                            n39 = n16;
-                            n40 = n15;
+                            n37 = ownerCenterCy;
+                            n38 = ownerCx;
+                            n39 = eCenterCy;
+                            n40 = eCx;
                         }
                         if (n39 < n37) {
                             var n45: Int = n37;
@@ -529,11 +529,11 @@ class KingScepter extends tool.Cooldown.Weapon {
                             n38 = n40;
                             n40 = n46;
                         }
-                        var n47: Int = n39 - n37;
-                        var n10: Int = n40 - n38;
-                        var n48: Int = (n10 < 0 ? -n10 : n10);
-                        var n49: Int = Math.floor(n48);
-                        var n50: Int = Math.floor(n47 / 2.0);
+                        var diff3: Int = n39 - n37;
+                        var diff4: Int = n40 - n38;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var n50: Int = Math.floor(diff3 / 2.0);
                         var n51: Int = n38;
                         var n52: Int = (n38 < n40 ? 1 : -1);
                         var flag17: Bool = true;
@@ -543,11 +543,11 @@ class KingScepter extends tool.Cooldown.Weapon {
                                     flag17 = false;
                                     break;
                                 }
-                                var n53: Int = n50 - n49;
-                                n50 = n53;
-                                if (n53 < 0) {
+                                var diff: Int = n50 - absDiff4;
+                                n50 = diff;
+                                if (diff < 0) {
                                     n51 += n52;
-                                    n50 += n47;
+                                    n50 += diff3;
                                 }
                             }
                         } else {
@@ -556,11 +556,11 @@ class KingScepter extends tool.Cooldown.Weapon {
                                     flag17 = false;
                                     break;
                                 }
-                                var n54: Int = n50 - n49;
-                                n50 = n54;
-                                if (n54 < 0) {
+                                var diff: Int = n50 - absDiff4;
+                                n50 = diff;
+                                if (diff < 0) {
                                     n51 += n52;
-                                    n50 += n47;
+                                    n50 += diff3;
                                 }
                             }
                         }
@@ -579,12 +579,12 @@ class KingScepter extends tool.Cooldown.Weapon {
             } else {
                 var ownerCd: tool.Cooldown = this.owner.cd;
                 var n55: Int = 1371537408 | (e.__uid & 2097151);
-                var value6: Float = 0.2 * this.owner.cd.baseFps;
+                var frames: Float = 0.2 * this.owner.cd.baseFps;
                 var flag18: Bool;
                 if (ownerCd.fastCheck.exists(n55)) {
                     flag18 = true;
                 } else {
-                    ownerCd._setF(n55, value6, false);
+                    ownerCd._setF(n55, frames, false);
                     flag18 = false;
                 }
                 if (!flag18) {

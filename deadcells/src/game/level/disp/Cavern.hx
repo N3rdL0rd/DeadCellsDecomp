@@ -154,9 +154,9 @@ class Cavern extends BiomeDisp {
                 var flag: Bool;
                 if (value) {
                     var lmap6: LevelMap = this.lmap;
-                    var value2 = cx + 1;
-                    if (value2 >= 0 && value2 < lmap6.wid && cy >= 0 && cy < lmap6.hei) {
-                        flag = lmap6.collisions[value2 + cy * lmap6.wid] & 225 == 1;
+                    var rightCx = cx + 1;
+                    if (rightCx >= 0 && rightCx < lmap6.wid && cy >= 0 && cy < lmap6.hei) {
+                        flag = lmap6.collisions[rightCx + cy * lmap6.wid] & 225 == 1;
                     } else {
                         flag = true;
                     }
@@ -166,18 +166,18 @@ class Cavern extends BiomeDisp {
                 var flag2: Bool;
                 if (flag) {
                     var lmap7: LevelMap = this.lmap;
-                    var value2 = cx + 1;
+                    var rightCx = cx + 1;
                     var flag3: Bool;
-                    flag2 = !(value2 >= 0 && value2 < lmap7.wid && cy >= 0 && cy < lmap7.hei && lmap7.collisions[value2 + cy * lmap7.wid] & 64 != 0);
+                    flag2 = !(rightCx >= 0 && rightCx < lmap7.wid && cy >= 0 && cy < lmap7.hei && lmap7.collisions[rightCx + cy * lmap7.wid] & 64 != 0);
                 } else {
                     flag2 = false;
                 }
                 var flag4: Bool;
                 if (flag2) {
                     var lmap8: LevelMap = this.lmap;
-                    var value2 = cy + 1;
-                    if (cx >= 0 && cx < lmap8.wid && value2 >= 0 && value2 < lmap8.hei) {
-                        flag4 = lmap8.collisions[cx + value2 * lmap8.wid] & 225 == 1;
+                    var belowCy = cy + 1;
+                    if (cx >= 0 && cx < lmap8.wid && belowCy >= 0 && belowCy < lmap8.hei) {
+                        flag4 = lmap8.collisions[cx + belowCy * lmap8.wid] & 225 == 1;
                     } else {
                         flag4 = true;
                     }
@@ -187,19 +187,19 @@ class Cavern extends BiomeDisp {
                 var flag5: Bool;
                 if (flag4) {
                     var lmap9: LevelMap = this.lmap;
-                    var value2 = cy + 1;
+                    var belowCy = cy + 1;
                     var flag6: Bool;
-                    flag5 = !(cx >= 0 && cx < lmap9.wid && value2 >= 0 && value2 < lmap9.hei && lmap9.collisions[cx + value2 * lmap9.wid] & 64 != 0);
+                    flag5 = !(cx >= 0 && cx < lmap9.wid && belowCy >= 0 && belowCy < lmap9.hei && lmap9.collisions[cx + belowCy * lmap9.wid] & 64 != 0);
                 } else {
                     flag5 = false;
                 }
                 var flag7: Bool;
                 if (flag5) {
                     var lmap10: LevelMap = this.lmap;
-                    var value2 = cx + 1;
-                    var value3 = cy + 1;
-                    if (value2 >= 0 && value2 < lmap10.wid && value3 >= 0 && value3 < lmap10.hei) {
-                        flag7 = lmap10.collisions[value2 + value3 * lmap10.wid] & 225 == 1;
+                    var rightCx = cx + 1;
+                    var belowCy = cy + 1;
+                    if (rightCx >= 0 && rightCx < lmap10.wid && belowCy >= 0 && belowCy < lmap10.hei) {
+                        flag7 = lmap10.collisions[rightCx + belowCy * lmap10.wid] & 225 == 1;
                     } else {
                         flag7 = true;
                     }
@@ -209,10 +209,10 @@ class Cavern extends BiomeDisp {
                 var flag8: Bool;
                 if (flag7) {
                     var lmap11: LevelMap = this.lmap;
-                    var value2 = cx + 1;
-                    var value3 = cy + 1;
+                    var rightCx = cx + 1;
+                    var belowCy = cy + 1;
                     var flag9: Bool;
-                    flag8 = !(value2 >= 0 && value2 < lmap11.wid && value3 >= 0 && value3 < lmap11.hei && lmap11.collisions[value2 + value3 * lmap11.wid] & 64 != 0);
+                    flag8 = !(rightCx >= 0 && rightCx < lmap11.wid && belowCy >= 0 && belowCy < lmap11.hei && lmap11.collisions[rightCx + belowCy * lmap11.wid] & 64 != 0);
                 } else {
                     flag8 = false;
                 }
@@ -250,11 +250,11 @@ class Cavern extends BiomeDisp {
         }
         for (dp in this.lmap.listDecoPlatforms(2, 520, 2785298, 2048)) {
             var rng4: Rand = this.rng;
-            var value4:Float = dp.cx+1;
+            var rightDpCx:Float = dp.cx+1;
             var value5: Float = dp.cx + dp.wid - 1;
             var seed2: Float = (rng4.seed * 16807.0) % 2147483647.0;
             rng4.seed = seed2;
-            var px = Std.int((value4 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (value5 - value4)) * 24.0);
+            var px = Std.int((rightDpCx + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (value5 - rightDpCx)) * 24.0);
             var py = Std.int((dp.cy + 1) * 24); var onOneWay = dp.flags & 2048 != 0; var ch = this.lmap.getCeilY(Std.int(px/24), Std.int(py/24.0 - 1.0),null,null);
             if (this.checkMinLightDist(px, py, 144.0)) {
                 var flag10: Bool;
@@ -275,11 +275,11 @@ class Cavern extends BiomeDisp {
         }
         for (dp in this.lmap.listDecoPlatforms(2, 4194312, 4114)) {
             var rng5: Rand = this.rng;
-            var value4:Float = dp.cx+1;
+            var rightDpCx:Float = dp.cx+1;
             var value6: Float = dp.cx + dp.wid - 1;
             var seed4: Float = (rng5.seed * 16807.0) % 2147483647.0;
             rng5.seed = seed4;
-            var px = Std.int((value4 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (value6 - value4)) * 24.0);
+            var px = Std.int((rightDpCx + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * (value6 - rightDpCx)) * 24.0);
             var py = Std.int((dp.cy + 1) * 24);
             if (this.checkMinLightDist(px, py, 144.0)) {
                 this.addMushroom(px, py, true);
@@ -296,8 +296,8 @@ class Cavern extends BiomeDisp {
             var validRight: Bool = true;
             for (cy in r.y...(r.y+r.hei)) {
                 var lmap12: LevelMap = this.lmap;
-                var n2: Int = r.x - 1;
-                if ((n2 >= 0 && n2 < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[n2 + cy * lmap12.wid] : 0) & 64 != 0) {
+                var leftRX: Int = r.x - 1;
+                if ((leftRX >= 0 && leftRX < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[leftRX + cy * lmap12.wid] : 0) & 64 != 0) {
                     validLeft = false;
                 }
                 var lmap13: LevelMap = this.lmap;
@@ -312,8 +312,8 @@ class Cavern extends BiomeDisp {
             for (i in 0...4) {
                 var lmap14: LevelMap = this.lmap;
                 var n4: Int = r.x + i;
-                var n5: Int = r.y - 1;
-                if ((n4 >= 0 && n4 < lmap14.wid && n5 >= 0 && n5 < lmap14.hei ? lmap14.decoGrid[n4 + n5 * lmap14.wid] : 0) & 128 != 0) {
+                var aboveRY: Int = r.y - 1;
+                if ((n4 >= 0 && n4 < lmap14.wid && aboveRY >= 0 && aboveRY < lmap14.hei ? lmap14.decoGrid[n4 + aboveRY * lmap14.wid] : 0) & 128 != 0) {
                     validLeft = false;
                 }
                 var lmap15: LevelMap = this.lmap;
@@ -324,8 +324,8 @@ class Cavern extends BiomeDisp {
                 }
                 var lmap3: LevelMap = this.lmap;
                 var n8: Int = r.x + r.wid - i - 1;
-                var n9: Int = r.y - 1;
-                if ((n8 >= 0 && n8 < lmap3.wid && n9 >= 0 && n9 < lmap3.hei ? lmap3.decoGrid[n8 + n9 * lmap3.wid] : 0) & 128 != 0) {
+                var aboveRY2: Int = r.y - 1;
+                if ((n8 >= 0 && n8 < lmap3.wid && aboveRY2 >= 0 && aboveRY2 < lmap3.hei ? lmap3.decoGrid[n8 + aboveRY2 * lmap3.wid] : 0) & 128 != 0) {
                     validRight = false;
                 }
                 var lmap4: LevelMap = this.lmap;
@@ -379,12 +379,12 @@ class Cavern extends BiomeDisp {
             var frame: Null<Int>;
             frame = frameDeck.pop();
             tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
-            var value: Float;
-            value = z.xmin * 24;
+            var xminPx: Float;
+            xminPx = z.xmin * 24;
             var tileWidth: Int;
             tileWidth = tile.width;
             var value2: Float;
-            value2 = value + (margin + tile.width) * (i + 1);
+            value2 = xminPx + (margin + tile.width) * (i + 1);
             var tileWidth2: Int;
             tileWidth2 = tile.width;
             var px: Int;
@@ -417,19 +417,19 @@ class Cavern extends BiomeDisp {
         var wallUsed: DecoFlag = DecoFlag.WallUsed;
         var zXmin: Int = z.xmin;
         var zYmin: Int = z.ymin;
-        var n2: Int = z.xmax - z.xmin;
-        var n3: Int = z.ymax - z.ymin;
-        for (i2 in 0...n3) {
-            for (i3 in 0...n2) {
-                var n4: Int;
-                n4 = zXmin + i3 + (zYmin + i2) * lmap.wid;
+        var diff: Int = z.xmax - z.xmin;
+        var diff2: Int = z.ymax - z.ymin;
+        for (i2 in 0...diff2) {
+            for (i3 in 0...diff) {
+                var idx: Int;
+                idx = zXmin + i3 + (zYmin + i2) * lmap.wid;
                 var decoGrid: Array<Int>;
                 decoGrid = lmap.decoGrid;
                 var n5: Int;
                 n5 = 1 << Type.enumIndex(wallUsed);
                 var varrmw: Int;
-                varrmw = decoGrid[n4];
-                decoGrid[n4] = varrmw | n5;
+                varrmw = decoGrid[idx];
+                decoGrid[idx] = varrmw | n5;
             }
         }
     }

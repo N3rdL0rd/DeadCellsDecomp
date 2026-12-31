@@ -605,15 +605,15 @@ class Options extends OptionsBase {
             }
             var text: String = Lang.t.get("U29_FONT_CHOICE",null);
             var available_fontsLength: Int = available_fonts.length;
-            var list: Array<String> = ([] : Array<String>);
+            var texts: Array<String> = ([] : Array<String>);
             for (f in available_fonts) {
-                list.push(Lang.getFontName(f));
+                texts.push(Lang.getFontName(f));
             }
             super.addListWidget(text, null, function(v: Int): Void {
                 Main.ME.options.font = available_fonts[v];
                 Lang.set(Lang.LANG);
                 rpMenu.onResize();
-            }, index, available_fontsLength, list, this.scrollerFlow).needResize = true;
+            }, index, available_fontsLength, texts, this.scrollerFlow).needResize = true;
         }
         if (Main.ME.options.speedrunMode) {
             this.addForbiddenAlertText(Lang.t.get("U34_OPTIONS_BLOCKED_SPEEDRUN_MODE",null));
@@ -1417,8 +1417,8 @@ class Options extends OptionsBase {
             var untranslated: String;
             untranslated = Lang.t.untranslated(modState.name);
             var text: String = enable || modState.isCompatibleWith(cast this.activatedMods) ? (modState.shouldWarn ? Lang.t.get("Attention, ce mod peut débloquer certains objets automatiquement.",null) : null) : Lang.t.get("Ce mod n'est pas compatible avec ceux déjà activés",null);
-            var fn: (Void -> Bool);
-            fn = () -> {
+            var onVal: (Void -> Bool);
+            onVal = () -> {
         var activatedMods2: Array<haxe.Int64>;
         var flag2: Bool;
         if (enable) {
@@ -1452,7 +1452,7 @@ class Options extends OptionsBase {
         return false;
     };
             var tw: OptionWidget;
-            tw = super.addToggleWidget(untranslated, text, fn, enable, this.scrollerFlow);
+            tw = super.addToggleWidget(untranslated, text, onVal, enable, this.scrollerFlow);
             if (!this.cd.has("firstTimeMod") && modState.activated) {
                 this.curWidgetId = this.widgets.indexOf(tw, null);
             }
@@ -1481,8 +1481,8 @@ class Options extends OptionsBase {
         }
         this.mainFlow.set_verticalSpacing(0);
         var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var value:Float = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) - this.mainFlow.y;
-        var maskHeight:Float = value;
+        var maskHeight2:Float = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) - this.mainFlow.y;
+        var maskHeight:Float = maskHeight2;
         var bg3: BG = this.bg;
         var str2: String = (bg3.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v06: Null<Float> = (cast Data.gui.byId.get(str2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;

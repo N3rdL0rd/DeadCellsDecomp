@@ -35,9 +35,9 @@ class TimeMaster2 extends LoreManager {
             me = pr.Game.ME;
             var ftime: Float;
             ftime = me.ftime;
-            var value: Float;
-            value = Math.cos(me.ftime * 0.02 + i * 2.4);
-            e.y = swordY2 + 2.0 * value;
+            var cosVal: Float;
+            cosVal = Math.cos(me.ftime * 0.02 + i * 2.4);
+            e.y = swordY2 + 2.0 * cosVal;
             i++;
         }
     }

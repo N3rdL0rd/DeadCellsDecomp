@@ -22,12 +22,12 @@ class VampireKiller extends tool.Cooldown.Weapon {
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.6);
         if (super.get_cycle() == 2) {
             this.owner._level.viewport.shakeS(0.5, 1.1, 0.2);
-            var map: LevelMap = this.owner._level.map;
+            var levelMap: LevelMap = this.owner._level.map;
             var owner4: en.Hero = this.owner;
             var n: Int = Std.int((owner4.cx + owner4.xr) * 24.0 / 24.0 + this.owner.dir * 4);
             var owner5: en.Hero = this.owner;
-            var n2: Int = Std.int((owner5.cy + owner5.yr) * 24.0 / 24.0);
-            var outOfBounds: Bool = n < 0 || n >= map.wid || n2 < 0 || n2 >= map.hei || map.collisions[n + n2 * map.wid] & 1 != 0;
+            var ownerCy: Int = Std.int((owner5.cy + owner5.yr) * 24.0 / 24.0);
+            var outOfBounds: Bool = n < 0 || n >= levelMap.wid || ownerCy < 0 || ownerCy >= levelMap.hei || levelMap.collisions[n + ownerCy * levelMap.wid] & 1 != 0;
             if (outOfBounds) {
                 var owner2: en.Hero;
                 owner2 = this.owner;
@@ -41,12 +41,12 @@ class VampireKiller extends tool.Cooldown.Weapon {
         if (owner6.life > 0 && !owner6.destroyed) {
             var n3: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner6.dx + owner6.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var absDiff: Float;
             if (owner6.get_pf() == null) {
-                value3 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value4: Float;
-                value4 = owner6.cx + owner6.xr;
+                var ownerCellX: Float;
+                ownerCellX = owner6.cx + owner6.xr;
                 var left: Int;
                 if (n3 == -1) {
                     left = owner6.get_pf().left;
@@ -55,11 +55,11 @@ class VampireKiller extends tool.Cooldown.Weapon {
                     pf = owner6.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float;
-                value5 = value4 - left;
-                value3 = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float;
+                diff = ownerCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value2 < value3) {
+            if (value2 < absDiff) {
                 (cast owner6 : Entity).bump(value, 0.0, true);
             }
         }
@@ -94,12 +94,12 @@ class VampireKiller extends tool.Cooldown.Weapon {
                 n = (value > 0.0 ? 1 : -1);
                 var value2: Float;
                 value2 = 0.5 + (owner.dx + owner.bdx + (value < 0.0 ? -value : value)) * 5.0;
-                var value3: Float;
+                var absDiff: Float;
                 if (owner.get_pf() == null) {
-                    value3 = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value4: Float;
-                    value4 = owner.cx + owner.xr;
+                    var ownerCellX: Float;
+                    ownerCellX = owner.cx + owner.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner.get_pf().left;
@@ -108,11 +108,11 @@ class VampireKiller extends tool.Cooldown.Weapon {
                         pf = owner.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var value5: Float;
-                    value5 = value4 - left;
-                    value3 = (value5 < 0.0 ? -value5 : value5);
+                    var diff: Float;
+                    diff = ownerCellX - left;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                if (value2 < value3) {
+                if (value2 < absDiff) {
                     (cast owner : Entity).bump(value, 0.0, true);
                 }
             }

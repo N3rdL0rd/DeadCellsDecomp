@@ -113,9 +113,9 @@ class TrainingMobPresetBook extends en.Interactive {
             var chosenMobId: String;
             chosenMobId = chosenMob.mob;
             if (spawnedMobs.exists(chosenMobId)) {
-                var n: Int;
-                n = spawnedMobs.get(chosenMobId) + 1;
-                spawnedMobs.set(chosenMobId, n);
+                var nextSpawnedMob: Int;
+                nextSpawnedMob = spawnedMobs.get(chosenMobId) + 1;
+                spawnedMobs.set(chosenMobId, nextSpawnedMob);
             } else {
                 spawnedMobs.set(chosenMobId, 1);
             }

@@ -51,16 +51,16 @@ class ThrowingKnife extends tool.Cooldown.Weapon {
             ang = (this.owner.dir == 1 ? 0.0 : 3.14);
         } else {
             var owner3: en.Hero = this.owner;
-            var value2: Float = (t == null ? 0.0 : Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - owner3.get_shootY(), (t.cx + t.xr) * 24.0 - owner3.get_shootX()));
-            ang = value2;
+            var ang2: Float = (t == null ? 0.0 : Math.atan2((t.cy + t.yr) * 24.0 - t.hei * 0.5 - owner3.get_shootY(), (t.cx + t.xr) * 24.0 - owner3.get_shootX()));
+            ang = ang2;
         }
         var owner4: en.Hero = this.owner;
         var createFromHeroWeapon: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        var value3: Null<Float> = 1.2;
-        if (value3 == null) {
-            value3 = 1.0;
+        var spd: Null<Float> = 1.2;
+        if (spd == null) {
+            spd = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(owner4, createFromHeroWeapon, ang, value3, "smallArrow");
+        var b: en.Bullet = new en.Bullet(owner4, createFromHeroWeapon, ang, spd, "smallArrow");
         b.init();
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);

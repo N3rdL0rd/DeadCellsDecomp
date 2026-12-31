@@ -42,19 +42,19 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var tpSpot: Marker = (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "bossTPSpot");
         var servanteCd: tool.Cooldown = this.servante.cd;
         var frames: Float = Math.ffloor(99999.0 * this.servante.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.ToolCdInst = servanteCd.fastCheck.get(servanteCd.key("deactivated"));
+        var toolCdInst: tool.Cooldown.ToolCdInst = servanteCd.fastCheck.get(servanteCd.key("deactivated"));
         var cdInst2: tool.Cooldown.ToolCdInst;
-        if (get3 != null && frames < get3.frames && false) {
+        if (toolCdInst != null && frames < toolCdInst.frames && false) {
         } else {
-            if (frames <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    servanteCd.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    servanteCd.fastCheck.remove(get3.k);
+            if (frames <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    servanteCd.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    servanteCd.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get3 != null) {
-                    get3.frames = frames;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames;
                 } else {
                     cdInst2 = new tool.Cooldown.ToolCdInst(1042284544, frames);
                     servanteCd.fastCheck.set(servanteCd.key("deactivated"), cdInst2);
@@ -130,14 +130,14 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.cm.__add(function(): Void {
         this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
         }, 0, null);
-        var flag3: Bool;
+        var servanteAlive: Bool;
         if (bossDoors.length > 0) {
             var servante6: en.mob.AmazonSurvival = this.servante;
-            flag3 = servante6.life > 0 && !servante6.destroyed;
+            servanteAlive = servante6.life > 0 && !servante6.destroyed;
         } else {
-            flag3 = false;
+            servanteAlive = false;
         }
-        if (flag3) {
+        if (servanteAlive) {
             for (e in bossDoors) {
                 var roomAt: Room;
                 roomAt = (e._level == null ? null : ((e._level == null ? null : e._level.map)).getRoomAt(e.cx, e.cy));

@@ -61,8 +61,8 @@ class CaptainChicken extends en.TwitchPet {
         if (this.lastSay != null) {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             cd2.setF("keepSaying", (frames / this.cd.baseFps + 2.0) * cd3.baseFps, false);
             this.lastSay.tf.set_textColor(9883358);
         }
@@ -226,14 +226,14 @@ class CaptainChicken extends en.TwitchPet {
 
     public override function dispose(): Void {
         super.dispose();
-        var flag: Bool;
+        var gameHeroAlive: Bool;
         if (this._level.game != null && this._level.game.hero != null) {
             var gameHero: en.Hero = this._level.game.hero;
-            flag = gameHero.life > 0 && !gameHero.destroyed;
+            gameHeroAlive = gameHero.life > 0 && !gameHero.destroyed;
         } else {
-            flag = false;
+            gameHeroAlive = false;
         }
-        if (flag) {
+        if (gameHeroAlive) {
             this._level.game.hero.mainSkillsManager.updateHealingTimers();
         }
     }
@@ -339,8 +339,8 @@ class CaptainChicken extends en.TwitchPet {
             var rpCd1 = this.cd; var rpCd2 = this.cd; rpCd1.setF("chickPicking", (0.8+Math.random()*0.3999999999999999)*rpCd2.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("chickPicking"));
-            cd3.setF("chickPickLock", ((get3 == null ? 0.0 : get3.frames) / this.cd.baseFps + (0.5 + Math.random() * 1.3)) * cd4.baseFps, false);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("chickPicking"));
+            cd3.setF("chickPickLock", ((toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps + (0.5 + Math.random() * 1.3)) * cd4.baseFps, false);
         }
         if (!this.cd.has("aiLocked")) {
             if (this.cd.has("flying")) {
@@ -355,22 +355,22 @@ class CaptainChicken extends en.TwitchPet {
                         rpDist = 99999.0;
                     } else {
                         var rpHalf = 0.020833333333333332;
-                        var value2: Float = this.cx + this.xr - (parent2.cx + parent2.xr);
-                        var value3: Float = this.cy + this.yr - rpHalf * this.hei - (parent2.cy + parent2.yr - rpHalf * parent2.hei);
-                        rpDist = value2 * value2 + value3 * value3;
+                        var dx: Float = this.cx + this.xr - (parent2.cx + parent2.xr);
+                        var centerY: Float = this.cy + this.yr - rpHalf * this.hei - (parent2.cy + parent2.yr - rpHalf * parent2.hei);
+                        rpDist = dx * dx + centerY * centerY;
                     }
                     value = Math.sqrt(rpDist);
                 }
-                var flag2: Bool;
+                var noColl: Bool;
                 if (value <= 7.0 && bpf != null && bpf == this.parent.get_pf()) {
                     var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                     var cx3: Int = this.cx;
                     var cy2: Int = this.cy;
-                    flag2 = !(levelMap.hasColl(cx3, cy2));
+                    noColl = !(levelMap.hasColl(cx3, cy2));
                 } else {
-                    flag2 = false;
+                    noColl = false;
                 }
-                if (flag2) {
+                if (noColl) {
                     this.stopFlight();
                 } else {
                     if (!this.cd.hasSetS("trackParent", 0.3, false)) {
@@ -382,16 +382,16 @@ class CaptainChicken extends en.TwitchPet {
                             super.bump(0.0, 0.09 * (0.9 + Math.random() * 0.20000000000000007), null);
                         }
                         var parent4: Entity = this.parent;
-                        var value4: Float = (parent4.cx + parent4.xr) * 24.0 + Math.random() * 15.0 * (Std.random(2) * 2 - 1);
+                        var x: Float = (parent4.cx + parent4.xr) * 24.0 + Math.random() * 15.0 * (Std.random(2) * 2 - 1);
                         var parent3: Entity = this.parent;
-                        this.goto(value4, (parent3.cy + parent3.yr) * 24.0 - 48.0);
+                        this.goto(x, (parent3.cy + parent3.yr) * 24.0 - 48.0);
                     }
                 }
                 var             value5 = (this.cx + this.xr) * 24.0;
-                var value6: Float = (this.cy + this.yr) * 24.0;
+                var yPx: Float = (this.cy + this.yr) * 24.0;
                 var tx2: Float = this.tx;
                 var ty2: Float = this.ty;
-                var d: Float = Math.sqrt((value5 - tx2) * (value5 - tx2) + (value6 - ty2) * (value6 - ty2));
+                var d: Float = Math.sqrt((value5 - tx2) * (value5 - tx2) + (yPx - ty2) * (yPx - ty2));
                 if (d > 5.0) {
                     var spd: Float = 0.1 * (d > 144.0 ? 1.5 : 1.0);
                     var a: Float = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
@@ -431,14 +431,14 @@ class CaptainChicken extends en.TwitchPet {
                 dir = (this.tx > (this.cx + this.xr) * 24.0 + 5.0 ? 1 : (this.tx < (this.cx + this.xr) * 24.0 - 5.0 ? -1 : 0));
             }
             this.delayedDir(dir);
-            var flag4: Bool;
+            var gameHeroAlive: Bool;
             if (this._level.game.hasGameplayMod(GameplayMod.ChickenLightning) && !this.cd.hasSetS("atkCheck", 0.2, false) && !this.cd.has("atkLock") && this._level.game.hero != null) {
                 var gameHero3: en.Hero = this._level.game.hero;
-                flag4 = gameHero3.life > 0 && !gameHero3.destroyed;
+                gameHeroAlive = gameHero3.life > 0 && !gameHero3.destroyed;
             } else {
-                flag4 = false;
+                gameHeroAlive = false;
             }
-            if (flag4) {
+            if (gameHeroAlive) {
                 target = null;
                 var gameHero4: en.Hero = this._level.game.hero;
                 var e: tool.Team.TeamIterator;
@@ -456,22 +456,22 @@ class CaptainChicken extends en.TwitchPet {
                     }
                     var flag5: Bool;
                     if (e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
-                        var value8: Float;
+                        var dist: Float;
                         if (e == null) {
-                            value8 = 99999.0;
+                            dist = 99999.0;
                         } else {
-                            var value9: Float;
+                            var distSq: Float;
                             if (e == null) {
-                                value9 = 99999.0;
+                                distSq = 99999.0;
                             } else {
                                 var rpHalf194 = 0.020833333333333332;
                                 var dx194 = this.cx + this.xr - (e.cx + e.xr);
                                 var dy194 = this.cy + this.yr - rpHalf194 * this.hei - (e.cy + e.yr - rpHalf194 * e.hei);
-                                value9 = dx194 * dx194 + dy194 * dy194;
+                                distSq = dx194 * dx194 + dy194 * dy194;
                             }
-                            value8 = Math.sqrt(value9);
+                            dist = Math.sqrt(distSq);
                         }
-                        flag5 = value8 <= (cast 7);
+                        flag5 = dist <= (cast 7);
                     } else {
                         flag5 = false;
                     }
@@ -482,52 +482,52 @@ class CaptainChicken extends en.TwitchPet {
                         var tr0_rtFlag0:Bool = false;
                         var tr0_rtLimit0:Null<Int> = null;
                         var tr0_rtOwner0:Entity = gameHero;
-                        var tr0_var13: Bool;
+                        var hasColl: Bool;
                         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                            var tr0_var9: level.LevelMap;
+                            var levelMap: level.LevelMap;
                             if (gameHero._level == null) {
-                                tr0_var9 = null;
+                                levelMap = null;
                             } else {
-                                tr0_var9 = gameHero._level.map;
+                                levelMap = gameHero._level.map;
                             }
                             var tr0_eCx: Int = e.cx;
                             var tr0_eCy: Int = e.cy;
-                            tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                            hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
                         } else {
-                            tr0_var13 = false;
+                            hasColl = false;
                         }
-                        if (tr0_var13) {
+                        if (hasColl) {
                             tr0_var361_2 = gameHero.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || gameHero.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                         } else {
-                            var tr0_var95: Int = Std.int((gameHero.cx + gameHero.xr) * 24.0 / 24.0);
-                            var tr0_var106: Int = Std.int(((gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5) / 24.0);
-                            var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                            var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                            var gameHeroCx: Int = Std.int((gameHero.cx + gameHero.xr) * 24.0 / 24.0);
+                            var gameHeroCenterCy: Int = Std.int(((gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5) / 24.0);
+                            var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                            var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                             if (tr0_rtLimit0 != null) {
-                                var tr0_var127: Int = tr0_var95;
-                                var tr0_var29: Int = tr0_var106;
-                                var tr0_var30: Int = tr0_var115;
-                                var tr0_var31: Int = tr0_var126;
-                                var tr0_var129: level.LevelMap;
+                                var tr0_var127: Int = gameHeroCx;
+                                var tr0_var29: Int = gameHeroCenterCy;
+                                var tr0_var30: Int = eCx;
+                                var tr0_var31: Int = eCenterCy;
+                                var levelMap: level.LevelMap;
                                 if (gameHero._level == null) {
-                                    tr0_var129 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr0_var129 = gameHero._level.map;
+                                    levelMap = gameHero._level.map;
                                 }
                                 var tr0_var37: Bool;
-                                if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                                if (!(gameHeroCx >= 0 && gameHeroCx < levelMap.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap.hei) || levelMap.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap.collisions[gameHeroCx + gameHeroCenterCy * levelMap.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        var tr0_var16: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if (gameHero._level == null) {
-                                            tr0_var16 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var16 = gameHero._level.map;
+                                            levelMap = gameHero._level.map;
                                         }
-                                        if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                            if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                                if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                                    var tr0_rtIndex = tr0_var106 - 1;
-                                                    tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                                        if (gameHeroCx >= 0 && gameHeroCx < levelMap.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap.hei) {
+                                            if (levelMap.collisions[gameHeroCx + gameHeroCenterCy * levelMap.wid] & 8 != 0) {
+                                                if (levelMap.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
+                                                    var tr0_rtIndex = gameHeroCenterCy - 1;
+                                                    tr0_var37 = gameHeroCx >= 0 && gameHeroCx < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[gameHeroCx + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                 } else {
                                                     tr0_var37 = true;
                                                 }
@@ -545,45 +545,45 @@ class CaptainChicken extends en.TwitchPet {
                                 }
                                 var tr0_var40: Bool;
                                 if (!tr0_var37) {
-                                    var tr0_var215: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if (gameHero._level == null) {
-                                        tr0_var215 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var215 = gameHero._level.map;
+                                        levelMap = gameHero._level.map;
                                     }
                                     var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                                    var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                                    if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                                    var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap.wid;
+                                    if (cellIdx >= levelMap.fastSpots.length) {
                                         tr0_var40 = false;
                                     } else {
-                                        var tr0_var41: level.LevelTypes.SpotFlags = tr0_var215.fastSpots[tr0_var220];
-                                        if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                        var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                        if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                                     }
                                 } else {
                                     tr0_var40 = true;
                                 }
                                 var tr0_var341: Bool;
                                 if (tr0_var40) {
-                                    var tr0_var231: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if (gameHero._level == null) {
-                                        tr0_var231 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var231 = gameHero._level.map;
+                                        levelMap = gameHero._level.map;
                                     }
                                     var tr0_var44: Bool;
-                                    if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                                    if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var tr0_var35: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (gameHero._level == null) {
-                                                tr0_var35 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr0_var35 = gameHero._level.map;
+                                                levelMap = gameHero._level.map;
                                             }
-                                            if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                                if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                                    if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                                        var tr0_rtIndex = tr0_var126 - 1;
-                                                        tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                            if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
+                                                if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
+                                                    if (levelMap.hasColl(eCx, eCenterCy + 1)) {
+                                                        var tr0_rtIndex = eCenterCy - 1;
+                                                        tr0_var44 = eCx >= 0 && eCx < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[eCx + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                     } else {
                                                         tr0_var44 = true;
                                                     }
@@ -601,19 +601,19 @@ class CaptainChicken extends en.TwitchPet {
                                     }
                                     var tr0_var45: Bool;
                                     if (!tr0_var44) {
-                                        var tr0_var322: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if (gameHero._level == null) {
-                                            tr0_var322 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var322 = gameHero._level.map;
+                                            levelMap = gameHero._level.map;
                                         }
                                         var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                                        var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                                        if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                                        var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
+                                        if (cellIdx >= levelMap.fastSpots.length) {
                                             tr0_var45 = false;
                                         } else {
-                                            var tr0_var332: level.LevelTypes.SpotFlags = tr0_var322.fastSpots[tr0_var327];
-                                            if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                            var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                            if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                                         }
                                     } else {
                                         tr0_var45 = true;
@@ -625,16 +625,16 @@ class CaptainChicken extends en.TwitchPet {
                                 if (tr0_var341) {
                                     tr0_var361_2 = false;
                                 } else {
-                                    var tr0_var344: Int = tr0_var126 - tr0_var106;
-                                    var tr0_var345: Int = tr0_var115 - tr0_var95;
-                                    var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                                    var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                                    var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                                    var diff: Int = eCenterCy - gameHeroCenterCy;
+                                    var diff2: Int = eCx - gameHeroCx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var tr0_var350: Bool = absDiff > absDiff2;
                                     if (tr0_var350) {
-                                        tr0_var127 = tr0_var106;
-                                        tr0_var29 = tr0_var95;
-                                        tr0_var30 = tr0_var126;
-                                        tr0_var31 = tr0_var115;
+                                        tr0_var127 = gameHeroCenterCy;
+                                        tr0_var29 = gameHeroCx;
+                                        tr0_var30 = eCenterCy;
+                                        tr0_var31 = eCx;
                                     }
                                     if (tr0_var30 < tr0_var127) {
                                         var tr0_var351: Int = tr0_var127;
@@ -644,37 +644,37 @@ class CaptainChicken extends en.TwitchPet {
                                         tr0_var29 = tr0_var31;
                                         tr0_var31 = tr0_var352;
                                     }
-                                    var tr0_var353: Int = tr0_var30 - tr0_var127;
+                                    var diff3: Int = tr0_var30 - tr0_var127;
                                     var tr0_var354: Int;
-                                    var tr0_var354: Int = tr0_var31 - tr0_var29;
-                                    var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                                    var tr0_var356: Int = Math.floor(tr0_var356T);
-                                    var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                                    var diff4: Int = tr0_var31 - tr0_var29;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var tr0_var360: Int = Math.floor(diff3 / 2.0);
                                     var tr0_var49: Int = tr0_var29;
                                     var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                                     var tr0_var361: Bool = true;
                                     if (tr0_var350) {
-                                        for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
-                                            var tr0_var364: level.LevelMap;
+                                        for (i in tr0_var127...(tr0_var30 + 1)) {
+                                            var levelMap: level.LevelMap;
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var364 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr0_var364 = tr0_rtOwner0._level.map;
+                                                levelMap = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var58: Bool;
-                                            if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                            if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    var tr0_var397: level.LevelMap;
+                                                    var levelMap: level.LevelMap;
                                                     if (tr0_rtOwner0._level == null) {
-                                                        tr0_var397 = null;
+                                                        levelMap = null;
                                                     } else {
-                                                        tr0_var397 = tr0_rtOwner0._level.map;
+                                                        levelMap = tr0_rtOwner0._level.map;
                                                     }
-                                                    if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                                        if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                            if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                                var tr0_rtIndex = tr0_var362 - 1;
-                                                                tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                                    if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
+                                                        if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
+                                                            if (levelMap.hasColl(tr0_var49, i + 1)) {
+                                                                var tr0_rtIndex = i - 1;
+                                                                tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[tr0_var49 + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                             } else {
                                                                 tr0_var58 = true;
                                                             }
@@ -692,19 +692,19 @@ class CaptainChicken extends en.TwitchPet {
                                             }
                                             var tr0_var60: Bool;
                                             if (!tr0_var58) {
-                                                var tr0_var451: level.LevelMap;
+                                                var levelMap: level.LevelMap;
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var451 = null;
+                                                    levelMap = null;
                                                 } else {
-                                                    tr0_var451 = tr0_rtOwner0._level.map;
+                                                    levelMap = tr0_rtOwner0._level.map;
                                                 }
                                                 var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                                var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                                if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                                var cellIdx: Int = tr0_var49 + i * levelMap.wid;
+                                                if (cellIdx >= levelMap.fastSpots.length) {
                                                     tr0_var60 = false;
                                                 } else {
-                                                    var tr0_var461: level.LevelTypes.SpotFlags = tr0_var451.fastSpots[tr0_var456];
-                                                    if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                    var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                                    if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                                 }
                                             } else {
                                                 tr0_var60 = true;
@@ -713,35 +713,35 @@ class CaptainChicken extends en.TwitchPet {
                                                 tr0_var361 = false;
                                                 break;
                                             }
-                                            var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                            tr0_var360 = tr0_var471;
-                                            if (tr0_var471 < 0) {
+                                            var diff: Int = tr0_var360 - absDiff4;
+                                            tr0_var360 = diff;
+                                            if (diff < 0) {
                                                 tr0_var49 += tr0_var50;
-                                                tr0_var360 += tr0_var353;
+                                                tr0_var360 += diff3;
                                             }
                                         }
                                     } else {
-                                        for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
-                                            var tr0_var480: level.LevelMap;
+                                        for (i in tr0_var127...(tr0_var30 + 1)) {
+                                            var levelMap: level.LevelMap;
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var480 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr0_var480 = tr0_rtOwner0._level.map;
+                                                levelMap = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var571: Bool;
-                                            if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                            if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
-                                                    var tr0_var516: level.LevelMap;
+                                                    var levelMap: level.LevelMap;
                                                     if (tr0_rtOwner0._level == null) {
-                                                        tr0_var516 = null;
+                                                        levelMap = null;
                                                     } else {
-                                                        tr0_var516 = tr0_rtOwner0._level.map;
+                                                        levelMap = tr0_rtOwner0._level.map;
                                                     }
-                                                    if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                                        if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                            if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                                    if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
+                                                        if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
+                                                            if (levelMap.hasColl(i, tr0_var49 + 1)) {
                                                                 var tr0_rtIndex = tr0_var49 - 1;
-                                                                tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                                tr0_var571 = i >= 0 && i < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[i + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                             } else {
                                                                 tr0_var571 = true;
                                                             }
@@ -759,19 +759,19 @@ class CaptainChicken extends en.TwitchPet {
                                             }
                                             var tr0_var581: Bool;
                                             if (!tr0_var571) {
-                                                var tr0_var573: level.LevelMap;
+                                                var levelMap: level.LevelMap;
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var573 = null;
+                                                    levelMap = null;
                                                 } else {
-                                                    tr0_var573 = tr0_rtOwner0._level.map;
+                                                    levelMap = tr0_rtOwner0._level.map;
                                                 }
                                                 var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                                var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                                if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                                var cellIdx: Int = i + tr0_var49 * levelMap.wid;
+                                                if (cellIdx >= levelMap.fastSpots.length) {
                                                     tr0_var581 = false;
                                                 } else {
-                                                    var tr0_var584: level.LevelTypes.SpotFlags = tr0_var573.fastSpots[tr0_var578];
-                                                    if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                    var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                                    if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                                 }
                                             } else {
                                                 tr0_var581 = true;
@@ -780,35 +780,35 @@ class CaptainChicken extends en.TwitchPet {
                                                 tr0_var361 = false;
                                                 break;
                                             }
-                                            var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                            tr0_var360 = tr0_var594;
-                                            if (tr0_var594 < 0) {
+                                            var diff: Int = tr0_var360 - absDiff4;
+                                            tr0_var360 = diff;
+                                            if (diff < 0) {
                                                 tr0_var49 += tr0_var50;
-                                                tr0_var360 += tr0_var353;
+                                                tr0_var360 += diff3;
                                             }
                                         }
                                     }
                                     tr0_var361_2 = tr0_var361;
                                 }
                             } else {
-                                var tr0_var598: Int = tr0_var95;
-                                var tr0_var599: Int = tr0_var106;
-                                var tr0_var600: Int = tr0_var115;
-                                var tr0_var601: Int = tr0_var126;
+                                var tr0_var598: Int = gameHeroCx;
+                                var tr0_var599: Int = gameHeroCenterCy;
+                                var tr0_var600: Int = eCx;
+                                var tr0_var601: Int = eCenterCy;
                                 var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? gameHero.isPositionEmptyWithoutOneWay : gameHero.isPositionEmpty);
-                                if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                                if (!(tr0_var61(gameHeroCx, gameHeroCenterCy) && tr0_var61(eCx, eCenterCy))) {
                                     tr0_var361_2 = false;
                                 } else {
-                                    var tr0_var605: Int = tr0_var126 - tr0_var106;
-                                    var tr0_var606: Int = tr0_var115 - tr0_var95;
-                                    var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                                    var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                                    var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                                    var diff: Int = eCenterCy - gameHeroCenterCy;
+                                    var diff2: Int = eCx - gameHeroCx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var tr0_var611: Bool = absDiff > absDiff2;
                                     if (tr0_var611) {
-                                        tr0_var598 = tr0_var106;
-                                        tr0_var599 = tr0_var95;
-                                        tr0_var600 = tr0_var126;
-                                        tr0_var601 = tr0_var115;
+                                        tr0_var598 = gameHeroCenterCy;
+                                        tr0_var599 = gameHeroCx;
+                                        tr0_var600 = eCenterCy;
+                                        tr0_var601 = eCx;
                                     }
                                     if (tr0_var600 < tr0_var598) {
                                         var tr0_var612: Int = tr0_var598;
@@ -818,39 +818,39 @@ class CaptainChicken extends en.TwitchPet {
                                         tr0_var599 = tr0_var601;
                                         tr0_var601 = tr0_var613;
                                     }
-                                    var tr0_var614: Int = tr0_var600 - tr0_var598;
+                                    var diff3: Int = tr0_var600 - tr0_var598;
                                     var tr0_var615: Int;
-                                    var tr0_var615: Int = tr0_var601 - tr0_var599;
-                                    var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                                    var tr0_var619: Int = Math.floor(tr0_var619T);
-                                    var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                                    var diff4: Int = tr0_var601 - tr0_var599;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var tr0_var623: Int = Math.floor(diff3 / 2.0);
                                     var tr0_var624: Int = tr0_var599;
                                     var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                                     var tr0_var626: Bool = true;
                                     if (tr0_var611) {
-                                        for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                            if (!tr0_var61(tr0_var624, tr0_var630)) {
+                                        for (i in tr0_var598...(tr0_var600 + 1)) {
+                                            if (!tr0_var61(tr0_var624, i)) {
                                                 tr0_var626 = false;
                                                 break;
                                             }
-                                            var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                            tr0_var623 = tr0_var633;
-                                            if (tr0_var633 < 0) {
+                                            var diff: Int = tr0_var623 - absDiff4;
+                                            tr0_var623 = diff;
+                                            if (diff < 0) {
                                                 tr0_var624 += tr0_var625;
-                                                tr0_var623 += tr0_var614;
+                                                tr0_var623 += diff3;
                                             }
                                         }
                                     } else {
-                                        for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                            if (!tr0_var61(tr0_var640, tr0_var624)) {
+                                        for (i in tr0_var598...(tr0_var600 + 1)) {
+                                            if (!tr0_var61(i, tr0_var624)) {
                                                 tr0_var626 = false;
                                                 break;
                                             }
-                                            var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                            tr0_var623 = tr0_var643;
-                                            if (tr0_var643 < 0) {
+                                            var diff: Int = tr0_var623 - absDiff4;
+                                            tr0_var623 = diff;
+                                            if (diff < 0) {
                                                 tr0_var624 += tr0_var625;
-                                                tr0_var623 += tr0_var614;
+                                                tr0_var623 += diff3;
                                             }
                                         }
                                     }
@@ -866,39 +866,39 @@ class CaptainChicken extends en.TwitchPet {
                         if (target != null) {
                             var level3: pr.Level = this._level;
                             var gameHero5: en.Hero = level3.game.hero;
-                            var value10: Float;
+                            var dist: Float;
                             if (e == null) {
-                                value10 = 99999.0;
+                                dist = 99999.0;
                             } else {
-                                var value11: Float;
+                                var distSq: Float;
                                 if (e == null) {
-                                    value11 = 99999.0;
+                                    distSq = 99999.0;
                                 } else {
                                     var rpHalf783 = 0.020833333333333332;
                                     var dx783 = gameHero5.cx + gameHero5.xr - (e.cx + e.xr);
                                     var dy783 = gameHero5.cy + gameHero5.yr - rpHalf783 * gameHero5.hei - (e.cy + e.yr - rpHalf783 * e.hei);
-                                    value11 = dx783 * dx783 + dy783 * dy783;
+                                    distSq = dx783 * dx783 + dy783 * dy783;
                                 }
-                                value10 = Math.sqrt(value11);
+                                dist = Math.sqrt(distSq);
                             }
                             var level4: pr.Level = this._level;
                             var gameHero2: en.Hero = level4.game.hero;
-                            var value12: Float;
+                            var dist2: Float;
                             if (target == null) {
-                                value12 = 99999.0;
+                                dist2 = 99999.0;
                             } else {
-                                var value13: Float;
+                                var distSq: Float;
                                 if (target == null) {
-                                    value13 = 99999.0;
+                                    distSq = 99999.0;
                                 } else {
                                     var rpHalf817 = 0.020833333333333332;
                                     var dx817 = gameHero2.cx + gameHero2.xr - (target.cx + target.xr);
                                     var dy817 = gameHero2.cy + gameHero2.yr - rpHalf817 * gameHero2.hei - (target.cy + target.yr - rpHalf817 * target.hei);
-                                    value13 = dx817 * dx817 + dy817 * dy817;
+                                    distSq = dx817 * dx817 + dy817 * dy817;
                                 }
-                                value12 = Math.sqrt(value13);
+                                dist2 = Math.sqrt(distSq);
                             }
-                            flag6 = value10 < value12;
+                            flag6 = dist < dist2;
                         } else {
                             flag6 = true;
                         }
@@ -1012,14 +1012,14 @@ class CaptainChicken extends en.TwitchPet {
                     } else {
                         survivalTier3 = tacticTier;
                     }
-                    var obj: Dynamic = dps3 * tick;
+                    var baseDmg: Dynamic = dps3 * tick;
                     var brutalityTier3: Int;
                     if (survivalTier3 < brutalityTier) {
                         brutalityTier3 = brutalityTier;
                     } else {
                         brutalityTier3 = survivalTier3;
                     }
-                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, obj, brutalityTier3);
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, baseDmg, brutalityTier3);
                     a.addTag(7);
                     a.dmgType = DamageType.Electricity;
                     tool.atk.AttackUtils.hit(a, target);

@@ -45,10 +45,10 @@ class Fisherfish extends en.inter.Npc {
         return false;
     });
         this.spr.get_anim().registerStateAnim("fishermanScavengeFood/fishermanScavFood_idle", 0, 0.2, null);
-        var map: LevelMap = this._level.map;
-        var n: Int = this.cx - 3;
+        var levelMap: LevelMap = this._level.map;
+        var cx: Int = this.cx - 3;
         var cy2: Int = this.cy;
-        if (map.hasColl(n, cy2)) {
+        if (levelMap.hasColl(cx, cy2)) {
             var dir2: Int = -1;
             if (this.onDirChange != null && this.dir != dir2) {
                 this.onDirChange(dir2);
@@ -170,8 +170,8 @@ class Fisherfish extends en.inter.Npc {
         if (this == null) {
             dir = hero.dir;
         } else {
-            var value: Float = hero.cx + hero.xr;
-            dir = ((this.cx + this.xr) * 24.0 < value * 24.0 ? -1 : 1);
+            var heroCellX: Float = hero.cx + hero.xr;
+            dir = ((this.cx + this.xr) * 24.0 < heroCellX * 24.0 ? -1 : 1);
         }
         var dir2: Int = (-dir >= 0 ? 1 : -1);
         if (hero.onDirChange != null && hero.dir != dir2) {
@@ -192,8 +192,8 @@ class Fisherfish extends en.inter.Npc {
         if (this == null) {
             dir = hero.dir;
         } else {
-            var value: Float = hero.cx + hero.xr;
-            dir = ((this.cx + this.xr) * 24.0 < value * 24.0 ? -1 : 1);
+            var heroCellX: Float = hero.cx + hero.xr;
+            dir = ((this.cx + this.xr) * 24.0 < heroCellX * 24.0 ? -1 : 1);
         }
         var dir3: Int = (dir >= 0 ? 1 : -1);
         if (hero.onDirChange != null && hero.dir != dir3) {

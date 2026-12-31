@@ -26,9 +26,9 @@ class LighthouseExitDoor extends en.inter.exit.RockDoor {
         if (this.destLevel == null) {
             dest = null;
         } else {
-            var get2: Rows.LevelRow2 = Data.level.byId.get(this.destLevel);
-            var lvl: Data.Level = cast get2;
-            var transitionTo: Rows.LevelRow2 = (lvl.transitionTo != null ? (cast lvl.transitionTo) : get2);
+            var levelData: Rows.LevelRow2 = Data.level.byId.get(this.destLevel);
+            var lvl: Data.Level = cast levelData;
+            var transitionTo: Rows.LevelRow2 = (lvl.transitionTo != null ? (cast lvl.transitionTo) : levelData);
             dest = transitionTo;
         }
         if (dest != null && this.destColor == null) {

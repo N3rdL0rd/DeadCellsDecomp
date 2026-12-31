@@ -31,32 +31,32 @@ class CemeteryGraveCave extends en.Interactive {
         var keyTile: h2d.Tile;
         var kind: tool.InventItemKind = tool.InventItem.fromItem("CavernKey", null).kind;
         switch (kind) {
-            case Weapon(enumParam48):
-                keyTile = Assets.getItem(enumParam48);
-            case Active(enumParam49):
-                keyTile = Assets.getItem(enumParam49);
-            case Talisman(enumParam50):
-                keyTile = Assets.getItem(enumParam50);
-            case BagItem(enumParam51):
-                keyTile = Assets.getItem(enumParam51);
+            case Weapon(id):
+                keyTile = Assets.getItem(id);
+            case Active(id):
+                keyTile = Assets.getItem(id);
+            case Talisman(id):
+                keyTile = Assets.getItem(id);
+            case BagItem(id):
+                keyTile = Assets.getItem(id);
             case __D_Passive:
                 keyTile = null;
-            case Consumable(enumParam52):
-                keyTile = Assets.getItem(enumParam52);
-            case PreciousLoot(enumParam53):
-                keyTile = Assets.getItem(enumParam53);
-            case Meta(enumParam54):
-                keyTile = Assets.getItem(enumParam54);
-            case Perk(enumParam55):
-                keyTile = Assets.getItem(enumParam55);
-            case Skin(enumParam56):
-                keyTile = Assets.getItem(enumParam56);
-            case Head(enumParam57):
-                keyTile = Assets.getItem(enumParam57);
-            case Aspect(enumParam58):
-                keyTile = Assets.getItem(enumParam58);
-            case BossRushStatueUnlock(enumParam59):
-                keyTile = Assets.getItem(enumParam59);
+            case Consumable(id):
+                keyTile = Assets.getItem(id);
+            case PreciousLoot(id):
+                keyTile = Assets.getItem(id);
+            case Meta(id):
+                keyTile = Assets.getItem(id);
+            case Perk(id):
+                keyTile = Assets.getItem(id);
+            case Skin(id):
+                keyTile = Assets.getItem(id);
+            case Head(id):
+                keyTile = Assets.getItem(id);
+            case Aspect(id):
+                keyTile = Assets.getItem(id);
+            case BossRushStatueUnlock(id):
+                keyTile = Assets.getItem(id);
         }
         keyTile.dx = -Std.int(0.5 * keyTile.width);
         keyTile.dy = -Std.int(0.5 * keyTile.height);
@@ -122,9 +122,9 @@ class CemeteryGraveCave extends en.Interactive {
         var checkedSelf = this;
         var targets: Array<en.inter.door.TriggeredDoor> = ([] : Array<en.inter.door.TriggeredDoor>);
         for (item in (cast this._level.entitiesByClass.get(64804) : Array<en.inter.door.TriggeredDoor>)) {
-            var n: Int;
+            var cellToRoom2: Int;
             if (item._level == null) {
-                n = -1;
+                cellToRoom2 = -1;
             } else {
                 var levelMap: LevelMap;
                 if (item._level == null) {
@@ -142,11 +142,11 @@ class CemeteryGraveCave extends en.Interactive {
                 } else {
                     cellToRoom = -1;
                 }
-                n = cellToRoom;
+                cellToRoom2 = cellToRoom;
             }
-            var n2: Int;
+            var cellToRoom: Int;
             if (checkedSelf._level == null) {
-                n2 = -1;
+                cellToRoom = -1;
             } else {
                 var levelMap2: LevelMap;
                 if (checkedSelf._level == null) {
@@ -164,9 +164,9 @@ class CemeteryGraveCave extends en.Interactive {
                 } else {
                     cellToRoom2 = -1;
                 }
-                n2 = cellToRoom2;
+                cellToRoom = cellToRoom2;
             }
-            if (n == n2) {
+            if (cellToRoom2 == cellToRoom) {
                 targets.push(item);
             }
         }

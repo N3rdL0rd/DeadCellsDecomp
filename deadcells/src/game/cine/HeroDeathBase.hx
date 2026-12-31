@@ -47,17 +47,17 @@ class HeroDeathBase extends GameCinematic {
             } else {
                 flag = false;
             }
-            var flag2: Bool;
+            var hasHighlightOnKill: Bool;
             if (flag) {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }
-                flag2 = mob._infos.props.highlightOnKill != null;
+                hasHighlightOnKill = mob._infos.props.highlightOnKill != null;
             } else {
-                flag2 = false;
+                hasHighlightOnKill = false;
             }
             var flag3: Bool;
-            if (flag2) {
+            if (hasHighlightOnKill) {
                 if (mob._infos == null) {
                     mob._infos = Data.mob.byId.get(mob.type);
                 }

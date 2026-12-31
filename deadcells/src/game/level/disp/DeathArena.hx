@@ -100,13 +100,13 @@ class DeathArena extends BiomeDisp {
                 if (lmap2.hasCollEq(cx - 1, cy, 225, 1)) {
                     var lmap3: LevelMap;
                     lmap3 = this.lmap;
-                    var n2: Int;
-                    n2 = cx - 1;
+                    var leftCx: Int;
+                    leftCx = cx - 1;
                     var flag2: Bool;
                     if (cx - 1 >= 0 && cx - 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                        if (lmap3.collisions[n2 + cy * lmap3.wid] & 8 != 0) {
-                            if (lmap3.hasColl(n2, cy + 1)) {
-                                flag2 = n2 >= 0 && n2 < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei && lmap3.collisions[n2 + (cy - 1) * lmap3.wid] & 512 != 0;
+                        if (lmap3.collisions[leftCx + cy * lmap3.wid] & 8 != 0) {
+                            if (lmap3.hasColl(leftCx, cy + 1)) {
+                                flag2 = leftCx >= 0 && leftCx < lmap3.wid && cy - 1 >= 0 && cy - 1 < lmap3.hei && lmap3.collisions[leftCx + (cy - 1) * lmap3.wid] & 512 != 0;
                             } else {
                                 flag2 = true;
                             }
@@ -126,13 +126,13 @@ class DeathArena extends BiomeDisp {
                 if (lmap13.hasCollEq(cx + 1, cy, 225, 1)) {
                     var lmap4: LevelMap;
                     lmap4 = this.lmap;
-                    var n3: Int;
-                    n3 = cx + 1;
+                    var rightCx: Int;
+                    rightCx = cx + 1;
                     var flag3: Bool;
                     if (cx + 1 >= 0 && cx + 1 < lmap4.wid && cy >= 0 && cy < lmap4.hei) {
-                        if (lmap4.collisions[n3 + cy * lmap4.wid] & 8 != 0) {
-                            if (lmap4.hasColl(n3, cy + 1)) {
-                                flag3 = n3 >= 0 && n3 < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei && lmap4.collisions[n3 + (cy - 1) * lmap4.wid] & 512 != 0;
+                        if (lmap4.collisions[rightCx + cy * lmap4.wid] & 8 != 0) {
+                            if (lmap4.hasColl(rightCx, cy + 1)) {
+                                flag3 = rightCx >= 0 && rightCx < lmap4.wid && cy - 1 >= 0 && cy - 1 < lmap4.hei && lmap4.collisions[rightCx + (cy - 1) * lmap4.wid] & 512 != 0;
                             } else {
                                 flag3 = true;
                             }
@@ -261,8 +261,8 @@ class DeathArena extends BiomeDisp {
         var setFlags = 16777216;
         for (cy in r.y...r.y + 2) {
             for (cx in r.x - 3...r.x + r.wid + 4) {
-                var map = this.lmap;
-                this.lmap.decoGrid[cx + cy * map.wid] = map.decoGrid[cx + cy * map.wid] | setFlags;
+                var lmap = this.lmap;
+                this.lmap.decoGrid[cx + cy * lmap.wid] = lmap.decoGrid[cx + cy * lmap.wid] | setFlags;
             }
         }
     }

@@ -239,9 +239,9 @@ class LevelDisp extends Process {
         var w2_2: Float = w2 < 0.0 ? 0.0 : (w2 > 1.0 ? 1.0 : w2);
         var n5: Int = Std.int(w2_2 * 255.0 + 0.499) << 24;
         var x2_2: Float = x2 < 0.0 ? 0.0 : (x2 > 1.0 ? 1.0 : x2);
-        var n6: Int = n5 | Std.int(x2_2 * 255.0 + 0.499) << 16;
+        var color: Int = n5 | Std.int(x2_2 * 255.0 + 0.499) << 16;
         var y2_2: Float = y2 < 0.0 ? 0.0 : (y2 > 1.0 ? 1.0 : y2);
-        var n7: Int = n6 | Std.int(y2_2 * 255.0 + 0.499) << 8;
+        var n7: Int = color | Std.int(y2_2 * 255.0 + 0.499) << 8;
         var z2_2: Float = z2 < 0.0 ? 0.0 : (z2 > 1.0 ? 1.0 : z2);
         this.biomeFxColor = (n7 | Std.int(z2_2 * 255.0 + 0.499)) & 16777215;
         if (!ui.Console.ME.flags.exists("nofx")) {
@@ -414,25 +414,25 @@ class LevelDisp extends Process {
         this.lmap.initDecoFlags();
         var n: Null<Int> = 0;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lmap.infos.flagsProps;
-        var flag: Bool;
+        var hasFlag: Bool;
         if (n != null) {
-            flag = infosFlagsProps.genFlags & 1 << cast(n, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags & 1 << cast(n, Int) != 0;
         } else {
             if (null != null) {
-                flag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    flag = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                 } else {
                     if (null != null) {
-                        flag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                     } else {
-                        flag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                     }
                 }
             }
         }
-        if (flag) {
+        if (hasFlag) {
             Boot.tryRender();
             this.renderRoofs();
             Boot.tryRender();
@@ -953,12 +953,12 @@ class LevelDisp extends Process {
 
     public function renderFrontCorners(): Void {
         var hei: Int;
-        var n: Int = this.lmap.hei - 1;
-        for (cy in 1...n) {
-            var n2: Int;
+        var prevLmapHei: Int = this.lmap.hei - 1;
+        for (cy in 1...prevLmapHei) {
+            var prevLmapWid: Int;
             var wid: Int;
-            n2 = this.lmap.wid - 1;
-            for (cx in 1...n2) {
+            prevLmapWid = this.lmap.wid - 1;
+            for (cx in 1...prevLmapWid) {
                 var lmap7: LevelMap;
                 lmap7 = this.lmap;
                 if (((cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.collisions[cx + cy * lmap7.wid] & 225 == 1 : true))) {
@@ -990,14 +990,14 @@ class LevelDisp extends Process {
                 if (flag2) {
                     var lmap9: LevelMap;
                     lmap9 = this.lmap;
-                    var n3: Int;
-                    n3 = cy - 1;
+                    var aboveCy: Int;
+                    aboveCy = cy - 1;
                     var flag4: Bool;
                     if (cx >= 0 && cx < lmap9.wid && cy - 1 >= 0 && cy - 1 < lmap9.hei) {
-                        if (lmap9.collisions[cx + n3 * lmap9.wid] & 8 != 0) {
-                            if (((cx >= 0 && cx < lmap9.wid && n3 + 1 >= 0 && n3 + 1 < lmap9.hei ? lmap9.collisions[cx + (n3 + 1) * lmap9.wid] & 1 != 0 : true))) {
-                                if (cx >= 0 && cx < lmap9.wid && n3 - 1 >= 0 && n3 - 1 < lmap9.hei) {
-                                    flag4 = lmap9.collisions[cx + (n3 - 1) * lmap9.wid] & 512 != 0;
+                        if (lmap9.collisions[cx + aboveCy * lmap9.wid] & 8 != 0) {
+                            if (((cx >= 0 && cx < lmap9.wid && aboveCy + 1 >= 0 && aboveCy + 1 < lmap9.hei ? lmap9.collisions[cx + (aboveCy + 1) * lmap9.wid] & 1 != 0 : true))) {
+                                if (cx >= 0 && cx < lmap9.wid && aboveCy - 1 >= 0 && aboveCy - 1 < lmap9.hei) {
+                                    flag4 = lmap9.collisions[cx + (aboveCy - 1) * lmap9.wid] & 512 != 0;
                                 } else {
                                     flag4 = false;
                                 }
@@ -1046,13 +1046,13 @@ class LevelDisp extends Process {
                     if (flag6) {
                         var lmap12: LevelMap;
                         lmap12 = this.lmap;
-                        var n4: Int;
-                        n4 = cy - 1;
+                        var aboveCy: Int;
+                        aboveCy = cy - 1;
                         var flag8: Bool;
                         if (cx >= 0 && cx < lmap12.wid && cy - 1 >= 0 && cy - 1 < lmap12.hei) {
-                            if (lmap12.collisions[cx + n4 * lmap12.wid] & 8 != 0) {
-                                if (((cx >= 0 && cx < lmap12.wid && n4 + 1 >= 0 && n4 + 1 < lmap12.hei ? lmap12.collisions[cx + (n4 + 1) * lmap12.wid] & 1 != 0 : true))) {
-                                    flag8 = cx >= 0 && cx < lmap12.wid && n4 - 1 >= 0 && n4 - 1 < lmap12.hei && lmap12.collisions[cx + (n4 - 1) * lmap12.wid] & 512 != 0;
+                            if (lmap12.collisions[cx + aboveCy * lmap12.wid] & 8 != 0) {
+                                if (((cx >= 0 && cx < lmap12.wid && aboveCy + 1 >= 0 && aboveCy + 1 < lmap12.hei ? lmap12.collisions[cx + (aboveCy + 1) * lmap12.wid] & 1 != 0 : true))) {
+                                    flag8 = cx >= 0 && cx < lmap12.wid && aboveCy - 1 >= 0 && aboveCy - 1 < lmap12.hei && lmap12.collisions[cx + (aboveCy - 1) * lmap12.wid] & 512 != 0;
                                 } else {
                                     flag8 = true;
                                 }
@@ -1162,13 +1162,13 @@ class LevelDisp extends Process {
                     if (flag12) {
                         var lmap19: LevelMap;
                         lmap19 = this.lmap;
-                        var n5: Int;
-                        n5 = cy - dy;
+                        var diff: Int;
+                        diff = cy - dy;
                         var flag14: Bool;
                         if (tx >= 0 && tx < lmap19.wid && cy - dy >= 0 && cy - dy < lmap19.hei) {
-                            if (lmap19.collisions[tx + n5 * lmap19.wid] & 8 != 0) {
-                                if (lmap19.hasColl(tx, n5 + 1)) {
-                                    flag14 = tx >= 0 && tx < lmap19.wid && n5 - 1 >= 0 && n5 - 1 < lmap19.hei && lmap19.collisions[tx + (n5 - 1) * lmap19.wid] & 512 != 0;
+                            if (lmap19.collisions[tx + diff * lmap19.wid] & 8 != 0) {
+                                if (lmap19.hasColl(tx, diff + 1)) {
+                                    flag14 = tx >= 0 && tx < lmap19.wid && diff - 1 >= 0 && diff - 1 < lmap19.hei && lmap19.collisions[tx + (diff - 1) * lmap19.wid] & 512 != 0;
                                 } else {
                                     flag14 = true;
                                 }
@@ -1517,11 +1517,11 @@ class LevelDisp extends Process {
                         decoGrid = lmap4.decoGrid;
                         var wid3: Int;
                         wid3 = lmap4.wid;
-                        var n: Int;
-                        n = cx + cy * lmap4.wid;
+                        var cellIdx: Int;
+                        cellIdx = cx + cy * lmap4.wid;
                         var wid2: Int;
                         wid2 = lmap4.wid;
-                        decoGrid[n] = lmap4.decoGrid[cx + cy * lmap4.wid] | cast(setFlags, Int);
+                        decoGrid[cellIdx] = lmap4.decoGrid[cx + cy * lmap4.wid] | cast(setFlags, Int);
                     }
                 }
             }
@@ -1622,9 +1622,9 @@ class LevelDisp extends Process {
                     var pY3: Int = p.y;
                     var decoGrid: Array<Int> = lmap4.decoGrid;
                     var wid2: Int = lmap4.wid;
-                    var n: Int = pX3 + pY3 * lmap4.wid;
+                    var cellIdx: Int = pX3 + pY3 * lmap4.wid;
                     var wid3: Int = lmap4.wid;
-                    decoGrid[n] = lmap4.decoGrid[pX3 + pY3 * lmap4.wid] | cast(setFlags, Int);
+                    decoGrid[cellIdx] = lmap4.decoGrid[pX3 + pY3 * lmap4.wid] | cast(setFlags, Int);
                 }
             }
         }
@@ -1744,23 +1744,23 @@ class LevelDisp extends Process {
                 lmap2 = this.lmap;
                 var wid2: Int;
                 wid2 = lmap2.wid;
-                var n3: Int;
-                n3 = x + y * lmap2.wid;
+                var cellIdx: Int;
+                cellIdx = x + y * lmap2.wid;
                 var decoGrid2: Array<Int>;
                 decoGrid2 = lmap2.decoGrid;
                 var varrmw: Int;
-                varrmw = decoGrid2[n3];
-                decoGrid2[n3] = varrmw | 2;
+                varrmw = decoGrid2[cellIdx];
+                decoGrid2[cellIdx] = varrmw | 2;
                 if (noStamp) {
                     var lmap3: LevelMap;
                     lmap3 = this.lmap;
-                    var n4: Int;
-                    n4 = x + y * lmap3.wid;
+                    var cellIdx: Int;
+                    cellIdx = x + y * lmap3.wid;
                     var decoGrid3: Array<Int>;
                     decoGrid3 = lmap3.decoGrid;
                     var varrmw: Int;
-                    varrmw = decoGrid3[n4];
-                    decoGrid3[n4] = varrmw | 8388608;
+                    varrmw = decoGrid3[cellIdx];
+                    decoGrid3[cellIdx] = varrmw | 8388608;
                 }
             }
         }
@@ -2690,9 +2690,9 @@ class LevelDisp extends Process {
             while (obj.hasNext()) {
                 var obj2: h2d.Drawable;
                 obj2 = obj.next();
-                var get2: String;
-                get2 = this.layerConfs.get(obj2);
-                this.applyLayerConf(obj2, get2);
+                var layerConf: String;
+                layerConf = this.layerConfs.get(obj2);
+                this.applyLayerConf(obj2, layerConf);
             }
         }
         if (this.lightConfs != null) {
@@ -2700,9 +2700,9 @@ class LevelDisp extends Process {
             while (l.hasNext()) {
                 var l2: PointLight;
                 l2 = l.next();
-                var get3: String;
-                get3 = this.lightConfs.get(l2);
-                this.applyLightConf(l2, get3);
+                var lightConf: String;
+                lightConf = this.lightConfs.get(l2);
+                this.applyLightConf(l2, lightConf);
             }
         }
         if (this.scatterConfs != null) {
@@ -2710,9 +2710,9 @@ class LevelDisp extends Process {
             while (s.hasNext()) {
                 var s2: Scatterer;
                 s2 = s.next();
-                var get4: String;
-                get4 = this.scatterConfs.get(s2);
-                this.applyScatterConf(s2, get4);
+                var scatterConf: String;
+                scatterConf = this.scatterConfs.get(s2);
+                this.applyScatterConf(s2, scatterConf);
             }
         }
     }
@@ -2737,9 +2737,9 @@ class LevelDisp extends Process {
                 if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
                     if (lmap3.collisions[cx + cy * lmap3.wid] & 8 != 0) {
                         if (lmap3.hasColl(cx, cy + 1)) {
-                            var n: Int;
-                            n = cy - 1;
-                            flag = (cx >= 0 && cx < lmap3.wid && n >= 0 && n < lmap3.hei ? lmap3.collisions[cx + n * lmap3.wid] & 512 != 0 : false);
+                            var aboveCy: Int;
+                            aboveCy = cy - 1;
+                            flag = (cx >= 0 && cx < lmap3.wid && aboveCy >= 0 && aboveCy < lmap3.hei ? lmap3.collisions[cx + aboveCy * lmap3.wid] & 512 != 0 : false);
                         } else {
                             flag = true;
                         }
@@ -2907,14 +2907,14 @@ class LevelDisp extends Process {
                             var decorated: DecoFlag = DecoFlag.Decorated;
                             var zXmin: Int = z.xmin;
                             var zYmin: Int = z.ymin;
-                            var n3: Int = z.xmax - z.xmin;
+                            var diff: Int = z.xmax - z.xmin;
                             for (i in 0...z.ymax - z.ymin) {
-                                for (i2 in 0...n3) {
-                                    var n4: Int = zXmin + i2 + (zYmin + i) * lmap16.wid;
+                                for (i2 in 0...diff) {
+                                    var idx: Int = zXmin + i2 + (zYmin + i) * lmap16.wid;
                                     var decoGrid2: Array<Int> = lmap16.decoGrid;
                                     var mask = 1 << Type.enumIndex(decorated);
-                                    var oldFlags = decoGrid2[n4];
-                                    decoGrid2[n4] = oldFlags | mask;
+                                    var oldFlags = decoGrid2[idx];
+                                    decoGrid2[idx] = oldFlags | mask;
                                 }
                             }
                             zones.push(z);
@@ -2980,14 +2980,14 @@ class LevelDisp extends Process {
                         var decorated2: DecoFlag = DecoFlag.Decorated;
                         var xmin2: Int = decoZone.xmin;
                         var ymin3: Int = decoZone.ymin;
-                        var n5: Int = decoZone.xmax - decoZone.xmin;
+                        var diff: Int = decoZone.xmax - decoZone.xmin;
                         for (i4 in 0...decoZone.ymax - decoZone.ymin) {
-                            for (i5 in 0...n5) {
-                                var n6: Int = xmin2 + i5 + (ymin3 + i4) * lmap23.wid;
+                            for (i5 in 0...diff) {
+                                var idx: Int = xmin2 + i5 + (ymin3 + i4) * lmap23.wid;
                                 var decoGrid3: Array<Int> = lmap23.decoGrid;
                                 var mask = 1 << Type.enumIndex(decorated2);
-                                var oldFlags = decoGrid3[n6];
-                                decoGrid3[n6] = oldFlags | mask;
+                                var oldFlags = decoGrid3[idx];
+                                decoGrid3[idx] = oldFlags | mask;
                             }
                         }
                         zones.push(decoZone);
@@ -3037,14 +3037,14 @@ class LevelDisp extends Process {
                         var decorated3: DecoFlag = DecoFlag.Decorated;
                         var xmin4: Int = decoZone2.xmin;
                         var ymin6: Int = decoZone2.ymin;
-                        var n7: Int = decoZone2.xmax - decoZone2.xmin;
+                        var diff: Int = decoZone2.xmax - decoZone2.xmin;
                         for (i7 in 0...decoZone2.ymax - decoZone2.ymin) {
-                            for (i8 in 0...n7) {
-                                var n8: Int = xmin4 + i8 + (ymin6 + i7) * lmap28.wid;
+                            for (i8 in 0...diff) {
+                                var idx: Int = xmin4 + i8 + (ymin6 + i7) * lmap28.wid;
                                 var decoGrid4: Array<Int> = lmap28.decoGrid;
                                 var mask = 1 << Type.enumIndex(decorated3);
-                                var oldFlags = decoGrid4[n8];
-                                decoGrid4[n8] = oldFlags | mask;
+                                var oldFlags = decoGrid4[idx];
+                                decoGrid4[idx] = oldFlags | mask;
                             }
                         }
                         zones.push(decoZone2);
@@ -3122,14 +3122,14 @@ class LevelDisp extends Process {
                         var decorated4: DecoFlag = DecoFlag.Decorated;
                         var xmin6: Int = decoZone3.xmin;
                         var ymin8: Int = decoZone3.ymin;
-                        var n9: Int = decoZone3.xmax - decoZone3.xmin;
+                        var diff: Int = decoZone3.xmax - decoZone3.xmin;
                         for (i10 in 0...decoZone3.ymax - decoZone3.ymin) {
-                            for (i11 in 0...n9) {
-                                var n10: Int = xmin6 + i11 + (ymin8 + i10) * lmap37.wid;
+                            for (i11 in 0...diff) {
+                                var idx: Int = xmin6 + i11 + (ymin8 + i10) * lmap37.wid;
                                 var decoGrid5: Array<Int> = lmap37.decoGrid;
                                 var mask = 1 << Type.enumIndex(decorated4);
-                                var oldFlags = decoGrid5[n10];
-                                decoGrid5[n10] = oldFlags | mask;
+                                var oldFlags = decoGrid5[idx];
+                                decoGrid5[idx] = oldFlags | mask;
                             }
                         }
                         zones.push(decoZone3);
@@ -3195,14 +3195,14 @@ class LevelDisp extends Process {
                         var decorated5: DecoFlag = DecoFlag.Decorated;
                         var xmin8: Int = decoZone4.xmin;
                         var ymin10: Int = decoZone4.ymin;
-                        var n11: Int = decoZone4.xmax - decoZone4.xmin;
+                        var diff: Int = decoZone4.xmax - decoZone4.xmin;
                         for (i13 in 0...decoZone4.ymax - decoZone4.ymin) {
-                            for (i14 in 0...n11) {
-                                var n12: Int = xmin8 + i14 + (ymin10 + i13) * lmap44.wid;
+                            for (i14 in 0...diff) {
+                                var idx: Int = xmin8 + i14 + (ymin10 + i13) * lmap44.wid;
                                 var decoGrid6: Array<Int> = lmap44.decoGrid;
                                 var mask = 1 << Type.enumIndex(decorated5);
-                                var oldFlags = decoGrid6[n12];
-                                decoGrid6[n12] = oldFlags | mask;
+                                var oldFlags = decoGrid6[idx];
+                                decoGrid6[idx] = oldFlags | mask;
                             }
                         }
                         zones.push(decoZone4);
@@ -3221,14 +3221,14 @@ class LevelDisp extends Process {
                 var decorated6: DecoFlag = DecoFlag.Decorated;
                 var zXmin3: Int = z.xmin;
                 var zYmin3: Int = z.ymin;
-                var n13: Int = z.xmax - z.xmin;
+                var diff: Int = z.xmax - z.xmin;
                 for (i15 in 0...z.ymax - z.ymin) {
-                    for (i16 in 0...n13) {
-                        var n14: Int = zXmin3 + i16 + (zYmin3 + i15) * lmap45.wid;
+                    for (i16 in 0...diff) {
+                        var idx: Int = zXmin3 + i16 + (zYmin3 + i15) * lmap45.wid;
                         var decoGrid7: Array<Int> = lmap45.decoGrid;
                         var mask = 1 << Type.enumIndex(decorated6);
-                        var oldFlags = decoGrid7[n14];
-                        decoGrid7[n14] = oldFlags | mask;
+                        var oldFlags = decoGrid7[idx];
+                        decoGrid7[idx] = oldFlags | mask;
                     }
                 }
             }

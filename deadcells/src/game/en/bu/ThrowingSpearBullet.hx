@@ -51,19 +51,19 @@ class ThrowingSpearBullet extends en.Bullet {
         a.cd.setS("manualFx", 0.2, false);
         a.doCustomFx = function() {
         var fx2: Fx = a._level.fx;
-        var value5: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
-        var value2: Float = (a.spr != null ? a.spr.y : (a.cy + a.yr) * 24.0);
-        var value3: Float = a.spr.rotation + 3.14;
+        var x: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
+        var y: Float = (a.spr != null ? a.spr.y : (a.cy + a.yr) * 24.0);
+        var ang: Float = a.spr.rotation + 3.14;
         var aCd: tool.Cooldown = a.cd;
-        var value4: Float = 0.33 * a.cd.baseFps;
+        var frames: Float = 0.33 * a.cd.baseFps;
         var flag: Bool;
         if (aCd.has("blink")) {
             flag = true;
         } else {
-            aCd.setF("blink", value4, false);
+            aCd.setF("blink", frames, false);
             flag = false;
         }
-        fx2.spearShine(value5, value2, value3, 40.0, 5728667, !flag);
+        fx2.spearShine(x, y, ang, 40.0, 5728667, !flag);
     };
         a.onManualPickUp = () -> {
         var fx2: Fx = this._level.fx;
@@ -72,68 +72,68 @@ class ThrowingSpearBullet extends en.Bullet {
         return;
     };
         a.doCustomUpdate = () -> {
-        var value5: LevelMap;
+        var levelMap2: LevelMap;
         var levelMap: LevelMap;
-        var flag2: Bool;
+        var hasColl: Bool;
         var fastSpot: SpotFlags;
-        var flag3: Bool;
+        var hasColl2: Bool;
         var fastSpot2: SpotFlags;
         var flag4: Bool;
         var fastSpot3: SpotFlags;
         var flag5: Bool;
         if (!a.magneting) {
             if (this._level == null) {
-                value5 = null;
+                levelMap2 = null;
             } else {
-                value5 = this._level.map;
+                levelMap2 = this._level.map;
             }
             var cx2: Int = a.cx;
             var cy2: Int = a.cy;
-            if (value5.hasColl(cx2, cy2)) {
+            if (levelMap2.hasColl(cx2, cy2)) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
                     levelMap = this._level.map;
                 }
-                var n: Int = a.cx - a.dir + a.cy * levelMap.wid;
-                if (n >= levelMap.fastSpots.length) {
-                    flag2 = false;
+                var idx: Int = a.cx - a.dir + a.cy * levelMap.wid;
+                if (idx >= levelMap.fastSpots.length) {
+                    hasColl = false;
                 } else {
-                    fastSpot = levelMap.fastSpots[n];
+                    fastSpot = levelMap.fastSpots[idx];
                     var spotK: Int = 17;
-                    if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag2 = true; } else { flag2 = false; }
+                    if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { hasColl = true; } else { hasColl = false; }
                 }
             } else {
-                flag2 = false;
+                hasColl = false;
             }
-            if (!flag2) {
+            if (!hasColl) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
                     levelMap = this._level.map;
                 }
-                var n2: Int = a.cx + a.cy * levelMap.wid;
-                if (n2 >= levelMap.fastSpots.length) {
-                    flag3 = false;
+                var cellIdx: Int = a.cx + a.cy * levelMap.wid;
+                if (cellIdx >= levelMap.fastSpots.length) {
+                    hasColl2 = false;
                 } else {
-                    fastSpot2 = levelMap.fastSpots[n2];
+                    fastSpot2 = levelMap.fastSpots[cellIdx];
                     var spotK2: Int = 17;
-                    if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag3 = true; } else { flag3 = false; }
+                    if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { hasColl2 = true; } else { hasColl2 = false; }
                 }
             } else {
-                flag3 = true;
+                hasColl2 = true;
             }
-            if (!flag3) {
+            if (!hasColl2) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
                     levelMap = this._level.map;
                 }
-                var n3: Int = a.cx + a.cy * levelMap.wid;
-                if (n3 >= levelMap.fastSpots.length) {
+                var cellIdx: Int = a.cx + a.cy * levelMap.wid;
+                if (cellIdx >= levelMap.fastSpots.length) {
                     flag4 = false;
                 } else {
-                    fastSpot3 = levelMap.fastSpots[n3];
+                    fastSpot3 = levelMap.fastSpots[cellIdx];
                     var spotK3: Int = 27;
                     if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag5 = true; } else { flag5 = false; }
                     flag4 = flag5;

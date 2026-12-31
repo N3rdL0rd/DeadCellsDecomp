@@ -52,10 +52,10 @@ class BaseballBat extends tool.Cooldown.Weapon {
                             e1Cx2 = e.cx;
                             var value3: Float;
                             value3 = (e1Cx2 + e.xr) * 24.0;
-                            var value4: Float;
-                            value4 = value3 - e.radius;
+                            var diff: Float;
+                            diff = value3 - e.radius;
                             var flag2: Bool;
-                            if (value >= value4 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= diff - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value5: Float;
                                 if (area.relativeTo == null) {
                                     value5 = area.x;
@@ -166,10 +166,10 @@ class BaseballBat extends tool.Cooldown.Weapon {
                             e1Cx6 = e.cx;
                             var value24: Float;
                             value24 = (e1Cx6 + e.xr) * 24.0;
-                            var value25: Float;
-                            value25 = value24 - e.radius;
+                            var diff: Float;
+                            diff = value24 - e.radius;
                             var flag4: Bool;
-                            if (value22 >= value25 - area.widPx * 0.5) {
+                            if (value22 >= diff - area.widPx * 0.5) {
                                 var value26: Float;
                                 if (area.relativeTo == null) {
                                     value26 = area.x;
@@ -314,9 +314,9 @@ class BaseballBat extends tool.Cooldown.Weapon {
                             value49 = area.widPx / 24.0 * 24.0 * 0.5;
                             var value50: Float;
                             value50 = value49 + e.radius;
-                            var value51: Float;
-                            value51 = area.widPx / 24.0;
-                            flag = (value12 - value46) * (value12 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + e.radius);
+                            var wid: Float;
+                            wid = area.widPx / 24.0;
+                            flag = (value12 - value46) * (value12 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (wid * 24.0 * 0.5 + e.radius);
                         } else {
                             var value52: Float;
                             if (area.relativeTo == null) {
@@ -459,14 +459,14 @@ class BaseballBat extends tool.Cooldown.Weapon {
                     }
                 }
                 if (flag14) {
-                    var n4: Int;
-                    n4 = e.cx - 1;
-                    flag13 = owner4.sightCheckCase(n4, e.cy, (null : Null<Int>)) || owner4.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
+                    var leftECx: Int;
+                    leftECx = e.cx - 1;
+                    flag13 = owner4.sightCheckCase(leftECx, e.cy, (null : Null<Int>)) || owner4.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var cx17: Float;
                     cx17 = owner4.cx;
-                    var n5: Int;
-                    n5 = Std.int((cx17 + owner4.xr) * 24.0 / 24.0);
+                    var cx: Int;
+                    cx = Std.int((cx17 + owner4.xr) * 24.0 / 24.0);
                     var cy31: Float;
                     cy31 = owner4.cy;
                     var value72: Float;
@@ -475,8 +475,8 @@ class BaseballBat extends tool.Cooldown.Weapon {
                     n6 = Std.int((value72 - owner4.hei * 0.5) / 24.0);
                     var e1Cx18: Float;
                     e1Cx18 = e.cx;
-                    var n7: Int;
-                    n7 = Std.int((e1Cx18 + e.xr) * 24.0 / 24.0);
+                    var cx2: Int;
+                    cx2 = Std.int((e1Cx18 + e.xr) * 24.0 / 24.0);
                     var e1Cy18: Float;
                     e1Cy18 = e.cy;
                     var value73: Float;
@@ -485,11 +485,11 @@ class BaseballBat extends tool.Cooldown.Weapon {
                     n8 = Std.int((value73 - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n9: Int;
-                        n9 = n5;
+                        n9 = cx;
                         var n10: Int;
                         n10 = n6;
                         var n: Int;
-                        n = n7;
+                        n = cx2;
                         var n2: Int;
                         n2 = n8;
                         var levelMap4: LevelMap = (owner4._level == null ? null : owner4._level.map);
@@ -499,29 +499,29 @@ class BaseballBat extends tool.Cooldown.Weapon {
                         var n11: Int;
                         var collision: Int;
                         var flag6: Bool;
-                        if (n5 >= 0 && n5 < levelMap4.wid && n6 >= 0 && n6 < levelMap4.hei) {
+                        if (cx >= 0 && cx < levelMap4.wid && n6 >= 0 && n6 < levelMap4.hei) {
                             var flag15: Bool;
-                            if (n5 >= 0 && n5 < levelMap4.wid && n6 >= 0 && n6 < levelMap4.hei) {
-                                flag15 = levelMap4.collisions[n5 + n6 * levelMap4.wid] & 1 != 0;
+                            if (cx >= 0 && cx < levelMap4.wid && n6 >= 0 && n6 < levelMap4.hei) {
+                                flag15 = levelMap4.collisions[cx + n6 * levelMap4.wid] & 1 != 0;
                             } else {
                                 flag15 = true;
                             }
                             if (flag15) {
-                                if (levelMap4.collisions[n5 + n6 * levelMap4.wid] & 4 == 0) {
+                                if (levelMap4.collisions[cx + n6 * levelMap4.wid] & 4 == 0) {
                                     if (pickFlag) {
                                         if (owner4._level == null) {
                                             levelMap2 = null;
                                         } else {
                                             levelMap2 = owner4._level.map;
                                         }
-                                        if (n5 >= 0 && n5 < levelMap2.wid && n6 >= 0 && n6 < levelMap2.hei) {
+                                        if (cx >= 0 && cx < levelMap2.wid && n6 >= 0 && n6 < levelMap2.hei) {
                                             collisions = cast levelMap2.collisions;
                                             wid = levelMap2.wid;
-                                            n11 = n5 + n6 * wid;
+                                            n11 = cx + n6 * wid;
                                             collision = collisions[n11];
                                             if (collision & 8 != 0) {
-                                                if (levelMap2.hasColl(n5, n6 + 1)) {
-                                                    flag6 = n5 >= 0 && n5 < levelMap2.wid && n6 - 1 >= 0 && n6 - 1 < levelMap2.hei && levelMap2.collisions[n5 + (n6 - 1) * levelMap2.wid] & 512 != 0;
+                                                if (levelMap2.hasColl(cx, n6 + 1)) {
+                                                    flag6 = cx >= 0 && cx < levelMap2.wid && n6 - 1 >= 0 && n6 - 1 < levelMap2.hei && levelMap2.collisions[cx + (n6 - 1) * levelMap2.wid] & 512 != 0;
                                                 } else {
                                                     flag6 = true;
                                                 }
@@ -547,14 +547,14 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                 } else {
                                     levelMap2 = owner4._level.map;
                                 }
-                                if (n5 >= 0 && n5 < levelMap2.wid && n6 >= 0 && n6 < levelMap2.hei) {
+                                if (cx >= 0 && cx < levelMap2.wid && n6 >= 0 && n6 < levelMap2.hei) {
                                     collisions = cast levelMap2.collisions;
                                     wid = levelMap2.wid;
-                                    n11 = n5 + n6 * wid;
+                                    n11 = cx + n6 * wid;
                                     collision = collisions[n11];
                                     if (collision & 8 != 0) {
-                                        if (levelMap2.hasColl(n5, n6 + 1)) {
-                                            flag6 = n5 >= 0 && n5 < levelMap2.wid && n6 - 1 >= 0 && n6 - 1 < levelMap2.hei && levelMap2.collisions[n5 + (n6 - 1) * levelMap2.wid] & 512 != 0;
+                                        if (levelMap2.hasColl(cx, n6 + 1)) {
+                                            flag6 = cx >= 0 && cx < levelMap2.wid && n6 - 1 >= 0 && n6 - 1 < levelMap2.hei && levelMap2.collisions[cx + (n6 - 1) * levelMap2.wid] & 512 != 0;
                                         } else {
                                             flag6 = true;
                                         }
@@ -573,15 +573,15 @@ class BaseballBat extends tool.Cooldown.Weapon {
                             var levelMap5: LevelMap = (owner4._level == null ? null : owner4._level.map);
                             var pickLimit2: Int;
                             pickLimit2 = cast(pickLimit, Int);
-                            var n12: Int;
-                            n12 = n5 + n6 * levelMap5.wid;
-                            if (n12 >= levelMap5.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = cx + n6 * levelMap5.wid;
+                            if (cellIdx >= levelMap5.fastSpots.length) {
                                 flag7 = false;
                             } else {
                                 var fastSpots2: Array<SpotFlags>;
                                 fastSpots2 = cast levelMap5.fastSpots;
                                 var fastSpot: SpotFlags;
-                                fastSpot = levelMap5.fastSpots[n12];
+                                fastSpot = levelMap5.fastSpots[cellIdx];
                                 if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag7 = true; } else { flag7 = false; }
                             }
                         } else {
@@ -596,29 +596,29 @@ class BaseballBat extends tool.Cooldown.Weapon {
                             var n13: Int;
                             var collision2: Int;
                             var flag8: Bool;
-                            if (n7 >= 0 && n7 < levelMap6.wid && n8 >= 0 && n8 < levelMap6.hei) {
+                            if (cx2 >= 0 && cx2 < levelMap6.wid && n8 >= 0 && n8 < levelMap6.hei) {
                                 var flag17: Bool;
-                                if (n7 >= 0 && n7 < levelMap6.wid && n8 >= 0 && n8 < levelMap6.hei) {
-                                    flag17 = levelMap6.collisions[n7 + n8 * levelMap6.wid] & 1 != 0;
+                                if (cx2 >= 0 && cx2 < levelMap6.wid && n8 >= 0 && n8 < levelMap6.hei) {
+                                    flag17 = levelMap6.collisions[cx2 + n8 * levelMap6.wid] & 1 != 0;
                                 } else {
                                     flag17 = true;
                                 }
                                 if (flag17) {
-                                    if (levelMap6.collisions[n7 + n8 * levelMap6.wid] & 4 == 0) {
+                                    if (levelMap6.collisions[cx2 + n8 * levelMap6.wid] & 4 == 0) {
                                         if (pickFlag) {
                                             if (owner4._level == null) {
                                                 levelMap3 = null;
                                             } else {
                                                 levelMap3 = owner4._level.map;
                                             }
-                                            if (n7 >= 0 && n7 < levelMap3.wid && n8 >= 0 && n8 < levelMap3.hei) {
+                                            if (cx2 >= 0 && cx2 < levelMap3.wid && n8 >= 0 && n8 < levelMap3.hei) {
                                                 collisions2 = cast levelMap3.collisions;
                                                 wid2 = levelMap3.wid;
-                                                n13 = n7 + n8 * wid2;
+                                                n13 = cx2 + n8 * wid2;
                                                 collision2 = collisions2[n13];
                                                 if (collision2 & 8 != 0) {
-                                                    if (levelMap3.hasColl(n7, n8 + 1)) {
-                                                        flag8 = n7 >= 0 && n7 < levelMap3.wid && n8 - 1 >= 0 && n8 - 1 < levelMap3.hei && levelMap3.collisions[n7 + (n8 - 1) * levelMap3.wid] & 512 != 0;
+                                                    if (levelMap3.hasColl(cx2, n8 + 1)) {
+                                                        flag8 = cx2 >= 0 && cx2 < levelMap3.wid && n8 - 1 >= 0 && n8 - 1 < levelMap3.hei && levelMap3.collisions[cx2 + (n8 - 1) * levelMap3.wid] & 512 != 0;
                                                     } else {
                                                         flag8 = true;
                                                     }
@@ -644,14 +644,14 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                     } else {
                                         levelMap3 = owner4._level.map;
                                     }
-                                    if (n7 >= 0 && n7 < levelMap3.wid && n8 >= 0 && n8 < levelMap3.hei) {
+                                    if (cx2 >= 0 && cx2 < levelMap3.wid && n8 >= 0 && n8 < levelMap3.hei) {
                                         collisions2 = cast levelMap3.collisions;
                                         wid2 = levelMap3.wid;
-                                        n13 = n7 + n8 * wid2;
+                                        n13 = cx2 + n8 * wid2;
                                         collision2 = collisions2[n13];
                                         if (collision2 & 8 != 0) {
-                                            if (levelMap3.hasColl(n7, n8 + 1)) {
-                                                flag8 = n7 >= 0 && n7 < levelMap3.wid && n8 - 1 >= 0 && n8 - 1 < levelMap3.hei && levelMap3.collisions[n7 + (n8 - 1) * levelMap3.wid] & 512 != 0;
+                                            if (levelMap3.hasColl(cx2, n8 + 1)) {
+                                                flag8 = cx2 >= 0 && cx2 < levelMap3.wid && n8 - 1 >= 0 && n8 - 1 < levelMap3.hei && levelMap3.collisions[cx2 + (n8 - 1) * levelMap3.wid] & 512 != 0;
                                             } else {
                                                 flag8 = true;
                                             }
@@ -670,15 +670,15 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                 var levelMap7: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                 var pickLimit3: Int;
                                 pickLimit3 = cast(pickLimit, Int);
-                                var n14: Int;
-                                n14 = n7 + n8 * levelMap7.wid;
-                                if (n14 >= levelMap7.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = cx2 + n8 * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag10 = false;
                                 } else {
                                     var fastSpots3: Array<SpotFlags>;
                                     fastSpots3 = cast levelMap7.fastSpots;
                                     var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[n14];
+                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
                                     if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag10 = true; } else { flag10 = false; }
                                 }
                             } else {
@@ -691,21 +691,21 @@ class BaseballBat extends tool.Cooldown.Weapon {
                         if (flag16) {
                             flag13 = false;
                         } else {
-                            var n15: Int;
-                            n15 = n8 - n6;
-                            var n16: Int;
-                            n16 = n7 - n5;
-                            var n17: Int;
-                            n17 = (n15 < 0 ? -n15 : n15);
-                            var n18: Int;
-                            n18 = (n16 < 0 ? -n16 : n16);
+                            var diff: Int;
+                            diff = n8 - n6;
+                            var dx: Int;
+                            dx = cx2 - cx;
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
+                            var absDx: Int;
+                            absDx = (dx < 0 ? -dx : dx);
                             var flag18: Bool;
-                            flag18 = n17 > n18;
+                            flag18 = absDiff > absDx;
                             if (flag18) {
                                 n9 = n6;
-                                n10 = n5;
+                                n10 = cx;
                                 n = n8;
-                                n2 = n7;
+                                n2 = cx2;
                             }
                             if (n < n9) {
                                 var n19: Int;
@@ -717,15 +717,15 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                 n10 = n2;
                                 n2 = n20;
                             }
-                            var n21: Int;
-                            n21 = n - n9;
-                            var n22: Int;
-                            n22 = n2 - n10;
-                            var n23: Int;
-                            var n24: Int = (n22 < 0 ? -n22 : n22);
-                            n23 = Math.floor(n24);
+                            var diff2: Int;
+                            diff2 = n - n9;
+                            var diff3: Int;
+                            diff3 = n2 - n10;
+                            var absDiff3: Int;
+                            var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                            absDiff3 = Math.floor(absDiff2);
                             var n25: Int;
-                            n25 = Math.floor(n21 / 2.0);
+                            n25 = Math.floor(diff2 / 2.0);
                             var n3: Int;
                             n3 = n10;
                             var n26: Int;
@@ -815,15 +815,15 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                         var levelMap10: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                         var pickLimit4: Int;
                                         pickLimit4 = cast(pickLimit, Int);
-                                        var n28: Int;
-                                        n28 = n3 + i * levelMap10.wid;
-                                        if (n28 >= levelMap10.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = n3 + i * levelMap10.wid;
+                                        if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag21 = false;
                                         } else {
                                             var fastSpots4: Array<SpotFlags>;
                                             fastSpots4 = cast levelMap10.fastSpots;
                                             var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[n28];
+                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
                                             if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag21 = true; } else { flag21 = false; }
                                         }
                                     } else {
@@ -833,12 +833,12 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                         flag19 = false;
                                         break;
                                     }
-                                    var n29: Int;
-                                    n29 = n25 - n23;
-                                    n25 = n29;
-                                    if (n29 < 0) {
+                                    var diff: Int;
+                                    diff = n25 - absDiff3;
+                                    n25 = diff;
+                                    if (diff < 0) {
                                         n3 += n26;
-                                        n25 += n21;
+                                        n25 += diff2;
                                     }
                                 }
                             } else {
@@ -924,15 +924,15 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                         var levelMap13: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                         var pickLimit5: Int;
                                         pickLimit5 = cast(pickLimit, Int);
-                                        var n31: Int;
-                                        n31 = i2 + n3 * levelMap13.wid;
-                                        if (n31 >= levelMap13.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = i2 + n3 * levelMap13.wid;
+                                        if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag24 = false;
                                         } else {
                                             var fastSpots5: Array<SpotFlags>;
                                             fastSpots5 = cast levelMap13.fastSpots;
                                             var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[n31];
+                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
                                             if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag24 = true; } else { flag24 = false; }
                                         }
                                     } else {
@@ -942,12 +942,12 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                         flag19 = false;
                                         break;
                                     }
-                                    var n32: Int;
-                                    n32 = n25 - n23;
-                                    n25 = n32;
-                                    if (n32 < 0) {
+                                    var diff: Int;
+                                    diff = n25 - absDiff3;
+                                    n25 = diff;
+                                    if (diff < 0) {
                                         n3 += n26;
-                                        n25 += n21;
+                                        n25 += diff2;
                                     }
                                 }
                             }
@@ -955,30 +955,30 @@ class BaseballBat extends tool.Cooldown.Weapon {
                         }
                     } else {
                         var n33: Int;
-                        n33 = n5;
+                        n33 = cx;
                         var n34: Int;
                         n34 = n6;
                         var n35: Int;
-                        n35 = n7;
+                        n35 = cx2;
                         var n36: Int;
                         n36 = n8;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner4.isPositionEmptyWithoutOneWay : owner4.isPositionEmpty);
-                        if (isPositionEmptyWithoutOneWay(n5, n6) && isPositionEmptyWithoutOneWay(n7, n8)) {
-                            var n37: Int;
-                            n37 = n8 - n6;
-                            var n38: Int;
-                            n38 = n7 - n5;
-                            var n39: Int;
-                            n39 = (n37 < 0 ? -n37 : n37);
-                            var n40: Int;
-                            n40 = (n38 < 0 ? -n38 : n38);
+                        if (isPositionEmptyWithoutOneWay(cx, n6) && isPositionEmptyWithoutOneWay(cx2, n8)) {
+                            var diff: Int;
+                            diff = n8 - n6;
+                            var dx: Int;
+                            dx = cx2 - cx;
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
+                            var absDx: Int;
+                            absDx = (dx < 0 ? -dx : dx);
                             var flag25: Bool;
-                            flag25 = n39 > n40;
+                            flag25 = absDiff > absDx;
                             if (flag25) {
                                 n33 = n6;
-                                n34 = n5;
+                                n34 = cx;
                                 n35 = n8;
-                                n36 = n7;
+                                n36 = cx2;
                             }
                             if (n35 < n33) {
                                 var n41: Int;
@@ -990,15 +990,15 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                 n34 = n36;
                                 n36 = n42;
                             }
-                            var n43: Int;
-                            n43 = n35 - n33;
-                            var n44: Int;
-                            n44 = n36 - n34;
-                            var n45: Int;
-                            var n46: Int = (n44 < 0 ? -n44 : n44);
-                            n45 = Math.floor(n46);
+                            var diff2: Int;
+                            diff2 = n35 - n33;
+                            var diff3: Int;
+                            diff3 = n36 - n34;
+                            var absDiff3: Int;
+                            var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                            absDiff3 = Math.floor(absDiff2);
                             var n47: Int;
-                            n47 = Math.floor(n43 / 2.0);
+                            n47 = Math.floor(diff2 / 2.0);
                             var n48: Int;
                             n48 = n34;
                             var n49: Int;
@@ -1007,34 +1007,34 @@ class BaseballBat extends tool.Cooldown.Weapon {
                             flag26 = true;
                             if (flag25) {
                                 for (i3 in n33...n35 + 1) {
-                                    var flag27: Bool;
-                                    flag27 = isPositionEmptyWithoutOneWay(n48, i3);
-                                    if (!flag27) {
+                                    var isPositionEmptyWithoutOneWay2: Bool;
+                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n48, i3);
+                                    if (!isPositionEmptyWithoutOneWay2) {
                                         flag26 = false;
                                         break;
                                     }
-                                    var n50: Int;
-                                    n50 = n47 - n45;
-                                    n47 = n50;
-                                    if (n50 < 0) {
+                                    var diff: Int;
+                                    diff = n47 - absDiff3;
+                                    n47 = diff;
+                                    if (diff < 0) {
                                         n48 += n49;
-                                        n47 += n43;
+                                        n47 += diff2;
                                     }
                                 }
                             } else {
                                 for (i4 in n33...n35 + 1) {
-                                    var flag28: Bool;
-                                    flag28 = isPositionEmptyWithoutOneWay(i4, n48);
-                                    if (!flag28) {
+                                    var isPositionEmptyWithoutOneWay2: Bool;
+                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n48);
+                                    if (!isPositionEmptyWithoutOneWay2) {
                                         flag26 = false;
                                         break;
                                     }
-                                    var n51: Int;
-                                    n51 = n47 - n45;
-                                    n47 = n51;
-                                    if (n51 < 0) {
+                                    var diff: Int;
+                                    diff = n47 - absDiff3;
+                                    n47 = diff;
+                                    if (diff < 0) {
                                         n48 += n49;
-                                        n47 += n43;
+                                        n47 += diff2;
                                     }
                                 }
                             }
@@ -1077,11 +1077,11 @@ class BaseballBat extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var absDiff: Float;
             if (owner2.get_pf() == null) {
-                value3 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value4: Float = owner2.cx + owner2.xr;
+                var ownerCellX: Float = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
@@ -1089,10 +1089,10 @@ class BaseballBat extends tool.Cooldown.Weapon {
                     var pf: Platform = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float = value4 - left;
-                value3 = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float = ownerCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value2 < value3) {
+            if (value2 < absDiff) {
                 (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
@@ -1137,9 +1137,9 @@ class BaseballBat extends tool.Cooldown.Weapon {
                 if ((cast e : en.Mob).disableDeathSplatter == false) {
                     var i: Int;
                     i = 0;
-                    var n: Int;
-                    n = 2 + Std.random(3);
-                    while (i < n) {
+                    var rand: Int;
+                    rand = 2 + Std.random(3);
+                    while (i < rand) {
                         i++;
                         Splatter.singleHeavy(e);
                     }
@@ -1149,23 +1149,23 @@ class BaseballBat extends tool.Cooldown.Weapon {
                 for (mob in (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
                     var owner3: en.Hero;
                     owner3 = this.owner;
-                    var value2: Float;
+                    var dist: Float;
                     if (owner3 == null) {
-                        value2 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value3: Float;
+                        var distSq: Float;
                         if (owner3 == null) {
-                            value3 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var value4: Float;
-                            value4 = mob.cx + mob.xr - (owner3.cx + owner3.xr);
-                            var value5: Float;
-                            value5 = mob.cy + mob.yr - 0.020833333333333332 * mob.hei - (owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei);
-                            value3 = value4 * value4 + value5 * value5;
+                            var dx: Float;
+                            dx = mob.cx + mob.xr - (owner3.cx + owner3.xr);
+                            var mobCenterY: Float;
+                            mobCenterY = mob.cy + mob.yr - 0.020833333333333332 * mob.hei - (owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei);
+                            distSq = dx * dx + mobCenterY * mobCenterY;
                         }
-                        value2 = Math.sqrt(value3);
+                        dist = Math.sqrt(distSq);
                     }
-                    if (value2 < this.legRadius && mob.canBeHitBy(this.owner) && this.owner._team != mob._team) {
+                    if (dist < this.legRadius && mob.canBeHitBy(this.owner) && this.owner._team != mob._team) {
                         mob.setAffectS(8, this.legStun);
                     }
                 }

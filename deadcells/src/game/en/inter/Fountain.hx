@@ -25,8 +25,8 @@ class Fountain extends en.Interactive {
 
     public function new(lvl: pr.Level, x: Int, y: Int, broken: Bool) {
         super(lvl, x, y);
-        var value: Null<Float> = (this.get_isADlcPLevel() ? 0.6 : null);
-        super.setPosCase(x, y, value, cast 1);
+        var xr: Null<Float> = (this.get_isADlcPLevel() ? 0.6 : null);
+        super.setPosCase(x, y, xr, cast 1);
         this.broken = broken;
         this.radius = 24.0;
         this.hei = 96.0;
@@ -60,16 +60,16 @@ class Fountain extends en.Interactive {
         super.initGfx();
         super.initSprite(Assets.common, "alambic", 0.5, 1.0, Const.DP_ROOM_BACK, false, null, null);
         var assetsFx2: SpriteLib = Assets.fx;
-        var n: Null<Int>;
+        var prevFrameCount: Null<Int>;
         if (this.used) {
             var assetsFx: SpriteLib = Assets.fx;
             var frame: Int = 0;
             if (frame < 0 || !assetsFx.groups.exists("fxAlambic") || (assetsFx.groups.get("fxAlambic") : LibGroup).frames.length <= frame) {
                 throw "Unknown group " + "fxAlambic";
             }
-            n = (assetsFx.groups.get("fxAlambic") : LibGroup).frames.length - 1;
+            prevFrameCount = (assetsFx.groups.get("fxAlambic") : LibGroup).frames.length - 1;
         } else {
-            n = 0;
+            prevFrameCount = 0;
         }
         var centerFactorX: Null<Float> = 0.238;
         var centerFactorY: Null<Float> = 1.0;
@@ -81,10 +81,10 @@ class Fountain extends en.Interactive {
         if (centerFactorX == null) {
             centerFactorX = 0.0;
         }
-        if (n == null) {
-            n = 0;
+        if (prevFrameCount == null) {
+            prevFrameCount = 0;
         }
-        var hSprite: HSprite = new HSprite(assetsFx2, "fxAlambic", n);
+        var hSprite: HSprite = new HSprite(assetsFx2, "fxAlambic", prevFrameCount);
         if (rtSpriteParent != null) {
             rtSpriteParent.addChild(hSprite);
         }
@@ -131,7 +131,7 @@ class Fountain extends en.Interactive {
                 x2_2 = x2;
             }
         }
-        var n3: Int = n2 | Std.int(x2_2 * 255.0 + 0.499) << 16;
+        var color: Int = n2 | Std.int(x2_2 * 255.0 + 0.499) << 16;
         var y2: Float = scrollerFogColor.y;
         var y2_2: Float;
         if (y2 < 0.0) {
@@ -143,7 +143,7 @@ class Fountain extends en.Interactive {
                 y2_2 = y2;
             }
         }
-        var n4: Int = n3 | Std.int(y2_2 * 255.0 + 0.499) << 8;
+        var n4: Int = color | Std.int(y2_2 * 255.0 + 0.499) << 8;
         var z2: Float = scrollerFogColor.z;
         var z2_2: Float;
         if (z2 < 0.0) {
@@ -179,14 +179,14 @@ class Fountain extends en.Interactive {
                 value5 = value3;
             }
         }
-        var value6: Float = value5 - value4;
+        var diff: Float = value5 - value4;
         var value7: Float = 0.0;
         var value8: Float = 0.0;
-        if (value6 != 0.0) {
-            value8 = value6 / value5;
-            var value9: Float = ((value5 - value) / 6.0 + value6 / 2.0) / value6;
-            var value10: Float = ((value5 - value2) / 6.0 + value6 / 2.0) / value6;
-            var value11: Float = ((value5 - value3) / 6.0 + value6 / 2.0) / value6;
+        if (diff != 0.0) {
+            value8 = diff / value5;
+            var value9: Float = ((value5 - value) / 6.0 + diff / 2.0) / diff;
+            var value10: Float = ((value5 - value2) / 6.0 + diff / 2.0) / diff;
+            var value11: Float = ((value5 - value3) / 6.0 + diff / 2.0) / diff;
             if (value == value5) {
                 value7 = value11 - value10;
             } else {
@@ -312,9 +312,9 @@ class Fountain extends en.Interactive {
                     byCd = by.cd;
                     var byCd2: tool.Cooldown;
                     byCd2 = by.cd;
-                    var get2: tool.Cooldown.ToolCdInst;
-                    get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                    var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
+                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                     byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);

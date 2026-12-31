@@ -47,9 +47,9 @@ class ShaderTool {
         var missingCombinationStringBuf: StringBuf = new StringBuf();
         var shaderLinker: String = "" + ShaderCacheErrorManager.SHADER_LINKER_SYMBOL + "_undefined";
         var shaderInstance: { var bits: Int; var shader: hxsl.SharedShader; } = null;
-        var list: Array<Int> = ([] : Array<Int>);
-        list[29] = cast(null, Int);
-        var bitsArray: Array<Int> = list;
+        var bitsArray2: Array<Int> = ([] : Array<Int>);
+        bitsArray2[29] = cast(null, Int);
+        var bitsArray: Array<Int> = bitsArray2;
         var currentShaderConst: hxsl.SharedShader.ShaderConst;
         var shaderInstancesLength: Int = shaderInstances.length;
         for (i in 0...shaderInstancesLength) {

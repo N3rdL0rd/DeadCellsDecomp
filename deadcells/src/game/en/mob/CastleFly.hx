@@ -25,20 +25,20 @@ class CastleFly extends en.mob.Fly {
     }
 
     public override function behaviourAi(): Void {
-        var flag: Bool;
+        var hasMaster: Bool;
         if (this.master != null) {
             var cd2: tool.Cooldown = this.cd;
-            var value: Float = (1.5 + Math.random() * 0.5) * cd2.baseFps;
+            var rand: Float = (1.5 + Math.random() * 0.5) * cd2.baseFps;
             if (cd2.has("updateMasterAttach")) {
-                flag = true;
+                hasMaster = true;
             } else {
-                cd2.setF("updateMasterAttach", value, false);
-                flag = false;
+                cd2.setF("updateMasterAttach", rand, false);
+                hasMaster = false;
             }
         } else {
-            flag = false;
+            hasMaster = false;
         }
-        if (flag) {
+        if (hasMaster) {
             var master: en.mob.Screamer = this.master;
             this.attach = new tool.FPoint((master.cx + master.xr) * 24.0, (master.cy + master.yr) * 24.0 - master.hei * 0.5);
             var cd3: tool.Cooldown = this.cd;

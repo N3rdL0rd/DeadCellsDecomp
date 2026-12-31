@@ -26,12 +26,12 @@ class HandHook extends tool.Cooldown.Weapon {
                 n = (value > 0.0 ? 1 : -1);
                 var value2: Float;
                 value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-                var value3: Float;
+                var absDiff: Float;
                 if (owner2.get_pf() == null) {
-                    value3 = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value4: Float;
-                    value4 = owner2.cx + owner2.xr;
+                    var ownerCellX: Float;
+                    ownerCellX = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner2.get_pf().left;
@@ -40,11 +40,11 @@ class HandHook extends tool.Cooldown.Weapon {
                         pf = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var value5: Float;
-                    value5 = value4 - left;
-                    value3 = (value5 < 0.0 ? -value5 : value5);
+                    var diff: Float;
+                    diff = ownerCellX - left;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                if (value2 < value3) {
+                if (value2 < absDiff) {
                     (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
@@ -121,20 +121,20 @@ item.getItemData().props.power2; }, this.owner.getRelevantTierFor(this.item)) * 
                     eCd = e.cd;
                     var frames: Float;
                     frames = Math.ffloor(0.5 * e.cd.baseFps * 1000.0) / 1000.0;
-                    var get2: tool.Cooldown.ToolCdInst;
-                    get2 = eCd.fastCheck.get(eCd.key("handHooked"));
-                    if (get2 != null && frames < get2.frames && false) {
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = eCd.fastCheck.get(eCd.key("handHooked"));
+                    if (toolCdInst != null && frames < toolCdInst.frames && false) {
                         continue;
                     }
-                    if (frames <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            eCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            eCd.fastCheck.remove(get2.k);
+                    if (frames <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            eCd.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            eCd.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get2 != null) {
-                            get2.frames = frames;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst;
                             cdInst = new tool.Cooldown.ToolCdInst(593494016, frames);

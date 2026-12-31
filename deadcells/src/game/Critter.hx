@@ -64,11 +64,11 @@ class Critter {
         cd2.fastCheck = new haxe.ds.IntMap<Bool>();
         var levelViewport: Viewport = this.level.viewport;
         var pad: Int = 100;
-        var value: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
+        var dx: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
         var active: Bool;
-        if ((value < 0.0 ? -value : value) <= ((levelViewport.wid >> 1) + pad : Float)) {
-            var value2: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
-            active = (value2 < 0.0 ? -value2 : value2) <= ((levelViewport.hei >> 1) + pad : Float);
+        if ((dx < 0.0 ? -dx : dx) <= ((levelViewport.wid >> 1) + pad : Float)) {
+            var dy: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
+            active = (dy < 0.0 ? -dy : dy) <= ((levelViewport.hei >> 1) + pad : Float);
         } else {
             active = false;
         }
@@ -81,8 +81,8 @@ class Critter {
         this.dx = this.dy = 0.0;
         this.invalidateBounds = true;
         this.radius = 6.0;
-        var n: Int = Std.random(2) * 2 - 1;
-        @:bypassAccessor this.dir = n > 0 ? 1 : (n < 0 ? -1 : this.dir);
+        var randSign: Int = Std.random(2) * 2 - 1;
+        @:bypassAccessor this.dir = randSign > 0 ? 1 : (randSign < 0 ? -1 : this.dir);
         this.scale = 1.0;
         this.frict = 0.7;
         this.onScreenPersistenceS = 0.0;
@@ -232,10 +232,10 @@ class Critter {
         }
         var levelViewport: Viewport = this.level.viewport;
         var marginA: Int = (cast 100);
-        var value: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
-        if ((value < 0.0 ? -value : value) <= ((levelViewport.wid >> 1) + marginA : Float)) {
-            var value2: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
-            flag = (value2 < 0.0 ? -value2 : value2) <= ((levelViewport.hei >> 1) + marginA : Float);
+        var dx: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
+        if ((dx < 0.0 ? -dx : dx) <= ((levelViewport.wid >> 1) + marginA : Float)) {
+            var dy: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
+            flag = (dy < 0.0 ? -dy : dy) <= ((levelViewport.hei >> 1) + marginA : Float);
         } else {
             flag = false;
         }
@@ -245,10 +245,10 @@ class Critter {
         if (this.wasOffScreen) {
             var levelViewport2: Viewport = this.level.viewport;
             var marginB: Int = (cast 100);
-            var value3: Float = (this.cx + this.xr) * 24.0 - levelViewport2.x;
-            if ((value3 < 0.0 ? -value3 : value3) <= ((levelViewport2.wid >> 1) + marginB : Float)) {
-                var value4: Float = (this.cy + this.yr) * 24.0 - levelViewport2.y;
-                flag2 = (value4 < 0.0 ? -value4 : value4) <= ((levelViewport2.hei >> 1) + marginB : Float);
+            var dx: Float = (this.cx + this.xr) * 24.0 - levelViewport2.x;
+            if ((dx < 0.0 ? -dx : dx) <= ((levelViewport2.wid >> 1) + marginB : Float)) {
+                var dy: Float = (this.cy + this.yr) * 24.0 - levelViewport2.y;
+                flag2 = (dy < 0.0 ? -dy : dy) <= ((levelViewport2.hei >> 1) + marginB : Float);
             } else {
                 flag2 = false;
             }
@@ -277,8 +277,8 @@ class Critter {
         if (this.yr == 1.0) {
             var levelMap: LevelMap = this.level.map;
             var cx2: Int = this.cx;
-            var n: Int = this.cy + 1;
-            hasColl = levelMap.hasColl(cx2, n);
+            var belowCy: Int = this.cy + 1;
+            hasColl = levelMap.hasColl(cx2, belowCy);
         } else {
             hasColl = false;
         }
@@ -291,8 +291,8 @@ class Critter {
         if (this.yr == 1.0) {
             var levelMap3: LevelMap = this.level.map;
             var cx3: Int = this.cx;
-            var n2: Int = this.cy + 1;
-            hasColl2 = levelMap3.hasColl(cx3, n2);
+            var belowCy: Int = this.cy + 1;
+            hasColl2 = levelMap3.hasColl(cx3, belowCy);
         } else {
             hasColl2 = false;
         }
@@ -333,17 +333,17 @@ class Critter {
                 this.dy = 0.0;
             }
         }
-        var map: LevelMap = this.level.map;
+        var levelMap: LevelMap = this.level.map;
         var cx4: Int = this.cx;
         var cy4: Int = this.cy;
-        if (cx4 < 0 || cx4 >= map.wid || cy4 < 0 || cy4 >= map.hei) {
+        if (cx4 < 0 || cx4 >= levelMap.wid || cy4 < 0 || cy4 >= levelMap.hei) {
             this.reset();
         } else {
             var levelViewport: Viewport = this.level.viewport;
             var pad: Int = 100;
-            var value: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
-            var value2: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
-            var flag: Bool = ((value < 0.0 ? -value : value) <= ((levelViewport.wid >> 1) + pad : Float)) && ((value2 < 0.0 ? -value2 : value2) <= ((levelViewport.hei >> 1) + pad : Float));
+            var dx: Float = (this.cx + this.xr) * 24.0 - levelViewport.x;
+            var dy: Float = (this.cy + this.yr) * 24.0 - levelViewport.y;
+            var flag: Bool = ((dx < 0.0 ? -dx : dx) <= ((levelViewport.wid >> 1) + pad : Float)) && ((dy < 0.0 ? -dy : dy) <= ((levelViewport.hei >> 1) + pad : Float));
             if (flag) {
                 this.cd.setS("onScreen", this.onScreenPersistenceS, true, null);
             } else {

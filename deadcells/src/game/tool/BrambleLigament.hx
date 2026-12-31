@@ -91,8 +91,8 @@ class BrambleLigament {
     public function render(fx: Float, fy: Float, tx: Float, ty: Float, tension: Float): Void {
         fx += this.offX;
         fy += this.offY;
-        var n: Int = this.parts.length - 1;
-        for (i in 0...n) {
+        var prevPartCount: Int = this.parts.length - 1;
+        for (i in 0...prevPartCount) {
             var e: HSpriteBE;
             e = this.parts[i];
             var me: pr.Game;

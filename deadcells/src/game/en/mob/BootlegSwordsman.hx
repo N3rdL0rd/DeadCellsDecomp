@@ -27,11 +27,11 @@ class BootlegSwordsman extends en.mob.BootlegBase {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedSword.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheadedSword0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedSword.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheadedSword0_n));
         this.spr.get_anim().registerStateAnim("bootlegRaise", 12, 0.0, () -> this.hidden);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -52,7 +52,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -70,7 +70,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         return false;
     });
         this.spr.get_anim().registerStateAnim("rollEnd", 4, 0.6, function(): Bool {
-        var get2: LevelMap;
+        var levelMap: LevelMap;
         var levelMap4: LevelMap;
         var arg0Cx: Int;
         var n4: Int;
@@ -137,8 +137,8 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         };
         atk.dynOnFxFrame = () -> {
         var fx2: Fx = this._level.fx;
-        var value: Float = cast(inf.chargeAnimSpd, Float) * atk.getCastSpeed();
-        fx2.playWeaponFx(this, fxName, value, null, null, null);
+        var speed: Float = cast(inf.chargeAnimSpd, Float) * atk.getCastSpeed();
+        fx2.playWeaponFx(this, fxName, speed, null, null, null);
         return;
         };
         atk.dynOnChargeComplete = () -> {

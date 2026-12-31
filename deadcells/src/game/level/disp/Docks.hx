@@ -193,8 +193,8 @@ class Docks extends BiomeDisp {
             var emitter: libs.heaps.HParticle.Emitter = e;
             var hei2: Float = emitter.hei;
             var hei: Float = y3 + emitter.hei;
-            var value3: Float = Math.random() * (hei - 1.0 - y2);
-            var y: Float = y2 + value3;
+            var rand: Float = Math.random() * (hei - 1.0 - y2);
+            var y: Float = y2 + rand;
             var emitter2: libs.heaps.HParticle.Emitter = e;
             var y4: Float = emitter2.y;
             var hei4: Float = y - emitter2.y;
@@ -348,8 +348,8 @@ class Docks extends BiomeDisp {
         for (x in 0...Math.ceil((value3 - value) / 6.0)) {
             var cx: Int = Std.int(value + x * 6);
             super.addTile(this.groupGameplayProps, "bridgeTileFull", cx, cy, cast 0, cast 0, cast 0, cast 0, null, null, null, null, null, null);
-            var value5: Float = (cx + 3) * 24;
-            super.addDecoLight(value5, (value2 + 1.0) * 24.0, "BridgeArch");
+            var x2: Float = (cx + 3) * 24;
+            super.addDecoLight(x2, (value2 + 1.0) * 24.0, "BridgeArch");
             var levelFx: Fx = this.level.fx;
             var ex: Null<Float> = null;
                 var ey: Null<Float> = null;
@@ -499,9 +499,9 @@ class Docks extends BiomeDisp {
     public override function postUpdate(): Void {
         super.postUpdate();
         for (b in this.boats) {
-            var value: Float;
-            value = Math.cos(this.ftime * b.r + b.s);
-            b.e.scaleX = 1.0 + 0.12 * value;
+            var cosVal: Float;
+            cosVal = Math.cos(this.ftime * b.r + b.s);
+            b.e.scaleX = 1.0 + 0.12 * cosVal;
         }
     }
 
@@ -716,9 +716,9 @@ class Docks extends BiomeDisp {
             var bmpAddShader: hxsl.Shader = bmp.addShader(reflected);
             (cast bmpAddShader : Reflected);
             var bmpTile: h2d.Tile = bmp.tile;
-            var value4: Float = p.x - bmp.tile.width * 0.5;
+            var x: Float = p.x - bmp.tile.width * 0.5;
             var bmpTile2: h2d.Tile = bmp.tile;
-            this.addWaterShore(value4, p.y, bmp.tile.width, p.scrollX);
+            this.addWaterShore(x, p.y, bmp.tile.width, p.scrollX);
         }
         var y: Float = this.horizonY + 72.0;
         p = super.createParallax(Const.DP_FOREGROUND, 1.24, cast 1);

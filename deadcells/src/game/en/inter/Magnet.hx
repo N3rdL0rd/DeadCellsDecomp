@@ -46,17 +46,17 @@ class Magnet extends en.Interactive {
         } else {
             var ffloor: Float = Math.ffloor(value * 1000.0);
             ffloor /= 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ballFx"));
-            if (get2 == null || !(ffloor < get2.frames) || !false) {
-                if (ffloor <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ballFx"));
+            if (toolCdInst == null || !(ffloor < toolCdInst.frames) || !false) {
+                if (ffloor <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd2.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd2.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = ffloor;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = ffloor;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-1866465280, ffloor);
                         cd2.fastCheck.set(cd2.key("ballFx"), cdInst);
@@ -116,17 +116,17 @@ class Magnet extends en.Interactive {
             }
             var flag: Bool;
             if (e.canBeHitBy(this)) {
-                var value: Float;
+                var dist: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
                     var x1: Float = (this.cx + this.xr) * 24.0;
                     var y1: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                     var x2: Float = (e.cx + e.xr) * 24.0;
                     var y2: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    value = Math.sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
+                    dist = Math.sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
                 }
-                flag = value <= this.radius;
+                flag = dist <= this.radius;
             } else {
                 flag = false;
             }
@@ -137,15 +137,15 @@ class Magnet extends en.Interactive {
                 var is2: Bool;
                 is2 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (is2) {
-                    var value2: Float;
-                    value2 = Math.cos(a) * p;
-                    e.bump(value2, 0.0, null);
+                    var dx: Float;
+                    dx = Math.cos(a) * p;
+                    e.bump(dx, 0.0, null);
                 } else {
-                    var value3: Float;
-                    value3 = Math.cos(a) * p;
-                    var value4: Float;
-                    value4 = Math.sin(a) * p;
-                    e.bump(value3, value4, null);
+                    var dx: Float;
+                    dx = Math.cos(a) * p;
+                    var dy: Float;
+                    dy = Math.sin(a) * p;
+                    e.bump(dx, dy, null);
                 }
                 is2 = Std.is(e, en.Grenade);
                 if (is2 && !Std.is(e, en.gr.RepeledGrenade) && e._team == this._level.teamMob) {

@@ -67,11 +67,11 @@ class ExitLevelBarque extends GameCinematic {
     }
 
     public function heroJumpDown(hero: en.Hero): Void {
-        var map2: LevelMap = hero._level.map;
-        var collData: Int = map2.collisions[hero.cx + (hero.cy + 1) * map2.wid];
+        var levelMap: LevelMap = hero._level.map;
+        var collData: Int = levelMap.collisions[hero.cx + (hero.cy + 1) * levelMap.wid];
         collData = collData | 8;
-        var map3: LevelMap = hero._level.map;
-        map3.collisions[hero.cx + (hero.cy + 1) * map3.wid] = collData;
+        var levelMap2: LevelMap = hero._level.map;
+        levelMap2.collisions[hero.cx + (hero.cy + 1) * levelMap2.wid] = collData;
         var heroCd: tool.Cooldown = hero.cd;
         heroCd.unset("wasOnGround");
         hero.dy = -0.1;

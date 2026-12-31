@@ -403,8 +403,8 @@ class HookChainSurvival extends Process {
                 curX = cur.x;
                 var curY: Float;
                 curY = cur.y;
-                var value10: Float;
-                value10 = Math.sqrt((curX - lastX) * (curX - lastX) + (curY - lastY) * (curY - lastY));
+                var dist: Float;
+                dist = Math.sqrt((curX - lastX) * (curX - lastX) + (curY - lastY) * (curY - lastY));
                 var iPoint: h2d.col.IPoint;
                 if (!cur.destroyed && cur.lib != null && cur.groupName != null && cur.frameData != null) {
                     var curFrameData: FrameData;
@@ -452,7 +452,7 @@ class HookChainSurvival extends Process {
                 cur.rawTile.dx = iPoint.x;
                 cur.rawTile.dy = iPoint.y;
                 var value11: Float;
-                value11 = value10 / cur.rawTile.width;
+                value11 = dist / cur.rawTile.width;
                 cur.scaleX = (value11 < 0.75 ? 0.75 : value11);
                 var rotation3: Float;
                 rotation3 = Math.atan2(cur.y - lastY, cur.x - lastX);
@@ -527,23 +527,23 @@ class HookChainSurvival extends Process {
                 if (e.affects[3].length <= 0) {
                     var owner: en.mob.AmazonSurvival;
                     owner = this.owner;
-                    var value: Float;
+                    var dist: Float;
                     if (e == null) {
-                        value = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value2: Float;
+                        var distSq: Float;
                         if (e == null) {
-                            value2 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var value3: Float;
-                            value3 = owner.cx + owner.xr - (e.cx + e.xr);
-                            var value4: Float;
-                            value4 = owner.cy + owner.yr - 0.020833333333333332 * owner.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                            value2 = value3 * value3 + value4 * value4;
+                            var dx: Float;
+                            dx = owner.cx + owner.xr - (e.cx + e.xr);
+                            var ownerCenterY: Float;
+                            ownerCenterY = owner.cy + owner.yr - 0.020833333333333332 * owner.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                            distSq = dx * dx + ownerCenterY * ownerCenterY;
                         }
-                        value = Math.sqrt(value2);
+                        dist = Math.sqrt(distSq);
                     }
-                    flag = value >= Std.int(this.maxChainLength / 24.0) + 10;
+                    flag = dist >= Std.int(this.maxChainLength / 24.0) + 10;
                 } else {
                     flag = true;
                 }
@@ -553,13 +553,13 @@ class HookChainSurvival extends Process {
             if (flag) {
                 continue;
             }
-            var value5: Float;
-            value5 = (e.cx + e.xr) * 24.0;
-            var value6: Float;
-            value6 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            var value7: Float;
-            value7 = Math.sqrt((value5 - x) * (value5 - x) + (value6 - y) * (value6 - y));
-            if (this.hookRadius + e.radius >= value7) {
+            var eX: Float;
+            eX = (e.cx + e.xr) * 24.0;
+            var eCenterY: Float;
+            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var dist: Float;
+            dist = Math.sqrt((eX - x) * (eX - x) + (eCenterY - y) * (eCenterY - y));
+            if (this.hookRadius + e.radius >= dist) {
                 tool.atk.AttackUtils.hit(this.atkData, e);
                 this.oscil = 1.0;
                 if (e.affects[6].length <= 0 && this.atkData.isSuccess()) {
@@ -589,11 +589,11 @@ class HookChainSurvival extends Process {
             }
         }
         for (entity in this.owner._level.listCurrentQuadElements) {
-            var value8: Float;
-            value8 = (entity.cx + entity.xr) * 24.0;
-            var value9: Float;
-            value9 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
-            if (Math.sqrt((x - value8) * (x - value8) + (y - value9) * (y - value9)) < 24.0) {
+            var entityX: Float;
+            entityX = (entity.cx + entity.xr) * 24.0;
+            var entityCenterY: Float;
+            entityCenterY = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
+            if (Math.sqrt((x - entityX) * (x - entityX) + (y - entityCenterY) * (y - entityCenterY)) < 24.0) {
                 tool.atk.AttackUtils.hit(this.atkData, entity);
             }
         }
@@ -692,19 +692,19 @@ class HookChainSurvival extends Process {
                 wx5 = this.wx;
                 var flag3: Bool;
                 if (!(Math.sqrt((shootX2 - wx5) * (shootX2 - wx5) + (shootY2 - this.wy) * (shootY2 - this.wy)) >= this.maxChainLength)) {
-                    var map2: LevelMap;
-                    map2 = this.owner._level.map;
-                    var n: Int;
-                    n = Std.int(this.wx / 24.0);
-                    var n2: Int;
-                    n2 = Std.int(this.wy / 24.0);
-                    if (n >= 0 && n < map2.wid && n2 >= 0 && n2 < map2.hei) {
-                        if (map2.hasCollEq(n, n2, 225, 1)) {
+                    var levelMap: LevelMap;
+                    levelMap = this.owner._level.map;
+                    var cx: Int;
+                    cx = Std.int(this.wx / 24.0);
+                    var cy: Int;
+                    cy = Std.int(this.wy / 24.0);
+                    if (cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
+                        if (levelMap.hasCollEq(cx, cy, 225, 1)) {
                             var flag4: Bool;
-                            if (n >= 0 && n < map2.wid && n2 >= 0 && n2 < map2.hei) {
-                                if (map2.collisions[n + n2 * map2.wid] & 8 != 0) {
-                                    if (map2.hasColl(n, n2 + 1)) {
-                                        flag4 = n >= 0 && n < map2.wid && n2 - 1 >= 0 && n2 - 1 < map2.hei && map2.collisions[n + (n2 - 1) * map2.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
+                                if (levelMap.collisions[cx + cy * levelMap.wid] & 8 != 0) {
+                                    if (levelMap.hasColl(cx, cy + 1)) {
+                                        flag4 = cx >= 0 && cx < levelMap.wid && cy - 1 >= 0 && cy - 1 < levelMap.hei && levelMap.collisions[cx + (cy - 1) * levelMap.wid] & 512 != 0;
                                     } else {
                                         flag4 = true;
                                     }
@@ -725,20 +725,20 @@ class HookChainSurvival extends Process {
                     flag3 = true;
                 }
                 if (flag3) {
-                    var map3: LevelMap;
-                    map3 = this.owner._level.map;
-                    var n3: Int;
-                    n3 = Std.int(this.wx / 24.0);
-                    var n4: Int;
-                    n4 = Std.int(this.wy / 24.0);
+                    var levelMap: LevelMap;
+                    levelMap = this.owner._level.map;
+                    var cx: Int;
+                    cx = Std.int(this.wx / 24.0);
+                    var cy: Int;
+                    cy = Std.int(this.wy / 24.0);
                     var flag5: Bool;
-                    if (n3 >= 0 && n3 < map3.wid && n4 >= 0 && n4 < map3.hei) {
-                        if (map3.hasCollEq(n3, n4, 225, 1)) {
+                    if (cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
+                        if (levelMap.hasCollEq(cx, cy, 225, 1)) {
                             var flag6: Bool;
-                            if (n3 >= 0 && n3 < map3.wid && n4 >= 0 && n4 < map3.hei) {
-                                if (map3.collisions[n3 + n4 * map3.wid] & 8 != 0) {
-                                    if (map3.hasColl(n3, n4 + 1)) {
-                                        flag6 = n3 >= 0 && n3 < map3.wid && n4 - 1 >= 0 && n4 - 1 < map3.hei && map3.collisions[n3 + (n4 - 1) * map3.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
+                                if (levelMap.collisions[cx + cy * levelMap.wid] & 8 != 0) {
+                                    if (levelMap.hasColl(cx, cy + 1)) {
+                                        flag6 = cx >= 0 && cx < levelMap.wid && cy - 1 >= 0 && cy - 1 < levelMap.hei && levelMap.collisions[cx + (cy - 1) * levelMap.wid] & 512 != 0;
                                     } else {
                                         flag6 = true;
                                     }
@@ -788,7 +788,7 @@ class HookChainSurvival extends Process {
                     }
                 }
             } else {
-                var flag7: Bool;
+                var tooFar: Bool;
                 if (!this.cd.has("maintaining")) {
                     var owner3: en.mob.AmazonSurvival;
                     owner3 = this.owner;
@@ -796,15 +796,15 @@ class HookChainSurvival extends Process {
                     wx6 = this.wx;
                     var wy5: Float;
                     wy5 = this.wy;
-                    var value: Float;
-                    value = (owner3.cx + owner3.xr) * 24.0;
-                    var value2: Float;
-                    value2 = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
-                    flag7 = Math.sqrt((value - wx6) * (value - wx6) + (value2 - wy5) * (value2 - wy5)) > this.grapplingWid;
+                    var ownerX: Float;
+                    ownerX = (owner3.cx + owner3.xr) * 24.0;
+                    var ownerCenterY: Float;
+                    ownerCenterY = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
+                    tooFar = Math.sqrt((ownerX - wx6) * (ownerX - wx6) + (ownerCenterY - wy5) * (ownerCenterY - wy5)) > this.grapplingWid;
                 } else {
-                    flag7 = false;
+                    tooFar = false;
                 }
-                if (flag7) {
+                if (tooFar) {
                     var cd5: Pkg_libs_Cooldown;
                     cd5 = this.cd;
                     var value3: Float;
@@ -848,9 +848,9 @@ class HookChainSurvival extends Process {
                     wx7 = this.wx;
                     var wy6: Float;
                     wy6 = this.wy;
-                    var value4: Float;
-                    value4 = Math.sqrt((handRightX - wx7) * (handRightX - wx7) + (handRightY - wy6) * (handRightY - wy6));
-                    if (this.grapplingWid * 4 >= value4) {
+                    var dist: Float;
+                    dist = Math.sqrt((handRightX - wx7) * (handRightX - wx7) + (handRightY - wy6) * (handRightY - wy6));
+                    if (this.grapplingWid * 4 >= dist) {
                         this.isBack = true;
                         this.onRetractComplete();
                     }

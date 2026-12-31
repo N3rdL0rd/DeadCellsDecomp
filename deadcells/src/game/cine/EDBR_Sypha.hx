@@ -131,11 +131,11 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
         if (boss._infos == null) {
             boss._infos = Data.mob.byId.get(boss.type);
         }
-        var get2: hxd.res.Sound = tool.MusicManager.get(boss._infos.props.combatMusic, null);
+        var loop: hxd.res.Sound = tool.MusicManager.get(boss._infos.props.combatMusic, null);
         if (boss._infos == null) {
             boss._infos = Data.mob.byId.get(boss.type);
         }
-        me.overrideMusic(get2, tool.MusicManager.get(boss._infos.props.combatMusicIntro, null), null);
+        me.overrideMusic(loop, tool.MusicManager.get(boss._infos.props.combatMusicIntro, null), null);
     }, 0, null);
             }
             this.cm.__add(function(): Void {

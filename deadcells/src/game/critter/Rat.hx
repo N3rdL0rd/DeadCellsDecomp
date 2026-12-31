@@ -145,12 +145,12 @@ class Rat extends Critter {
         spr9.updateTile();
         var spr11: HSpriteBE = this.spr;
         var rtChannelWeight: Float = 1.0;
-        var value2: Float = (((16777215 : UInt) >>> 16) : UInt);
-        spr11.r = libs.MLib.round(value2 + ((((0 : UInt) >>> 16) : UInt) - value2) * rtChannelWeight) / 255.0;
-        var value3: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        spr11.g = libs.MLib.round(value3 + ((((0 : UInt) >>> 8 & 255) : UInt) - value3) * rtChannelWeight) / 255.0;
-        var value4: Float = (((16777215 : UInt) & 255) : UInt);
-        spr11.b = libs.MLib.round(value4 + ((((0 : UInt) & 255) : UInt) - value4) * rtChannelWeight) / 255.0;
+        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+        spr11.r = libs.MLib.round(red + ((((0 : UInt) >>> 16) : UInt) - red) * rtChannelWeight) / 255.0;
+        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        spr11.g = libs.MLib.round(green + ((((0 : UInt) >>> 8 & 255) : UInt) - green) * rtChannelWeight) / 255.0;
+        var blue: Float = (((16777215 : UInt) & 255) : UInt);
+        spr11.b = libs.MLib.round(blue + ((((0 : UInt) & 255) : UInt) - blue) * rtChannelWeight) / 255.0;
     }
 
     public override function postUpdate(): Void {
@@ -174,8 +174,8 @@ class Rat extends Critter {
         if (this.yr == 1.0) {
             var levelMap: LevelMap = this.level.map;
             var cx2: Int = this.cx;
-            var n: Int = this.cy + 1;
-            hasColl = levelMap.hasColl(cx2, n);
+            var belowCy: Int = this.cy + 1;
+            hasColl = levelMap.hasColl(cx2, belowCy);
         } else {
             hasColl = false;
         }
@@ -232,11 +232,11 @@ class Rat extends Critter {
         }
         if (flag3) {
             for (e in this.level.teamHero.members) {
-                var value3 = this.cx + this.xr;
+                var cellX = this.cx + this.xr;
                 var value4 = this.cy + this.yr - this.radius / 24.0;
-                var value5 = e.cx + e.xr;
-                var value6 = e.cy + e.yr - 0.5 * e.hei / 24.0;
-                if ((value3 - value5) * (value3 - value5) + (value4 - value6) * (value4 - value6) <= this.fleeDist2 && e.canBeDetected()) {
+                var eCellX = e.cx + e.xr;
+                var eCenterY = e.cy + e.yr - 0.5 * e.hei / 24.0;
+                if ((cellX - eCellX) * (cellX - eCellX) + (value4 - eCenterY) * (value4 - eCenterY) <= this.fleeDist2 && e.canBeDetected()) {
                     var d: Float = 0.5 + Math.random() * 0.6000000000000001;
                     this.foe = e;
                     var cd3: Cooldown = this.cd;

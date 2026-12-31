@@ -32,30 +32,30 @@ class EliteShrine extends en.Interactive {
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var n: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = levelMap.infos.flagsProps;
-        var flag: Bool;
+        var hasFlag: Bool;
         if (null != null) {
-            flag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                flag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (n != null) {
-                    flag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
                 } else {
                     if (null != null) {
-                        flag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                     } else {
-                        flag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                     }
                 }
             }
         }
-        if (flag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) {
-            var flag2: Null<Bool> = true;
-            if (flag2 == null) {
-                flag2 = false;
+        if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) {
+            var perma: Null<Bool> = true;
+            if (perma == null) {
+                perma = false;
             }
-            (new en.inter.DarknessRemover(this._level, this.cx + 3, this.cy, cast 7, flag2)).init();
+            (new en.inter.DarknessRemover(this._level, this.cx + 3, this.cy, cast 7, perma)).init();
         }
         super.disableAllPhysics();
     }
@@ -257,13 +257,13 @@ class EliteShrine extends en.Interactive {
         super.fixedUpdate();
         if (!this.used) {
             for (e in this._team.members) {
-                var value: Float;
+                var dist: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var cx2: Int;
                         cx2 = this.cx;
@@ -305,12 +305,12 @@ class EliteShrine extends en.Interactive {
                         eHei = e.hei;
                         var value8: Float;
                         value8 = value6 - (value7 - 0.020833333333333332 * e.hei);
-                        value2 = value4 * value4 + value8 * value8;
+                        distSq = value4 * value4 + value8 * value8;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
                 var tr0Var397_2: Bool;
-                if (value <= 8.0) {
+                if (dist <= 8.0) {
                     var flag: Bool;
                     var tr0Var165: LevelMap;
                     var tr0Var27: LevelMap;
@@ -1012,13 +1012,13 @@ class EliteShrine extends en.Interactive {
                 if (!ray0Var397_2) {
                     continue;
                 }
-                var value: Float;
+                var dist: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var cx4: Int;
                         cx4 = this.cx;
@@ -1060,11 +1060,11 @@ class EliteShrine extends en.Interactive {
                         eHei = e.hei;
                         var value8: Float;
                         value8 = value6 - (value7 - 0.020833333333333332 * e.hei);
-                        value2 = value4 * value4 + value8 * value8;
+                        distSq = value4 * value4 + value8 * value8;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
-                minDist = value - 4.0;
+                minDist = dist - 4.0;
             }
             if (minDist > 10.0) {
                 minDist = 10.0;

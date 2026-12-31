@@ -36,8 +36,8 @@ class Earthquaker extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/earthquaker.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.earthquaker0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/earthquaker.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.earthquaker0_n));
         this.spr.get_anim().registerStateAnim("land", 12, null, function(): Bool {
         var flag: Bool;
         var levelMap: LevelMap;
@@ -207,7 +207,7 @@ class Earthquaker extends en.Mob {
             this._level.fx.playEnmAnim("fxEarthQuakerAtkA/FxEarthQuakerAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk.getCastSpeed(), null);
         };
         atk.dynOnAttackAnim = () -> {
-        var value9: Float;
+        var absDiff: Float;
         var left: Int;
         var pf: Platform;
         var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
@@ -215,24 +215,24 @@ class Earthquaker extends en.Mob {
             play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
         atk.playReleaseSfx(null, null);
-        var value: Float = cast(inf.props.bump, Float) * this.dir;
+        var bump: Float = cast(inf.props.bump, Float) * this.dir;
         if (this.life > 0 && !this.destroyed) {
-            var n: Int = (value > 0.0 ? 1 : -1);
-            var value2: Float = 0.5 + (this.dx + this.bdx + (value < 0.0 ? -value : value)) * 5.0;
+            var signBump: Int = (bump > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
             if (this.get_pf() == null) {
-                value9 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value10: Float = this.cx + this.xr;
-                if (n == -1) {
+                var cellX: Float = this.cx + this.xr;
+                if (signBump == -1) {
                     left = this.get_pf().left;
                 } else {
                     pf = this.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                value9 = hxd.Math.abs((value10 - left : Float));
+                absDiff = hxd.Math.abs((cellX - left : Float));
             }
-            if (value2 < value9) {
-                this.bump(value, 0.0, true);
+            if (value2 < absDiff) {
+                this.bump(bump, 0.0, true);
             }
         }
         return;
@@ -342,71 +342,71 @@ class Earthquaker extends en.Mob {
         var n51: Int;
         var n52: Int;
         var this2: Entity = this;
-        var tr0_var9: level.LevelMap;
-        var tr0_var129: level.LevelMap;
-        var tr0_var16: level.LevelMap;
-        var tr0_var215: level.LevelMap;
-        var tr0_var41: level.LevelTypes.SpotFlags;
-        var tr0_var231: level.LevelMap;
-        var tr0_var35: level.LevelMap;
-        var tr0_var322: level.LevelMap;
-        var tr0_var332: level.LevelTypes.SpotFlags;
+        var levelMap14: level.LevelMap;
+        var levelMap15: level.LevelMap;
+        var levelMap16: level.LevelMap;
+        var levelMap17: level.LevelMap;
+        var fastSpot: level.LevelTypes.SpotFlags;
+        var levelMap18: level.LevelMap;
+        var levelMap19: level.LevelMap;
+        var levelMap20: level.LevelMap;
+        var fastSpot2: level.LevelTypes.SpotFlags;
         var tr0_var354: Int;
-        var tr0_var364: level.LevelMap;
-        var tr0_var397: level.LevelMap;
-        var tr0_var451: level.LevelMap;
-        var tr0_var461: level.LevelTypes.SpotFlags;
-        var tr0_var480: level.LevelMap;
-        var tr0_var516: level.LevelMap;
-        var tr0_var573: level.LevelMap;
-        var tr0_var584: level.LevelTypes.SpotFlags;
+        var levelMap21: level.LevelMap;
+        var levelMap22: level.LevelMap;
+        var levelMap23: level.LevelMap;
+        var fastSpot3: level.LevelTypes.SpotFlags;
+        var levelMap24: level.LevelMap;
+        var levelMap25: level.LevelMap;
+        var levelMap26: level.LevelMap;
+        var fastSpot4: level.LevelTypes.SpotFlags;
         var tr0_var615: Int;
         var tr0_rtFlag0:Bool = false;
         var tr0_rtLimit0:Null<Int> = null;
         var tr0_rtOwner0:Entity = this;
-        var tr0_var13: Bool;
+        var hasColl: Bool;
         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
             if (this._level == null) {
-                tr0_var9 = null;
+                levelMap14 = null;
             } else {
-                tr0_var9 = this._level.map;
+                levelMap14 = this._level.map;
             }
             var tr0_eCx: Int = e.cx;
             var tr0_eCy: Int = e.cy;
-            tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+            hasColl = levelMap14.hasColl(tr0_eCx, tr0_eCy);
         } else {
-            tr0_var13 = false;
+            hasColl = false;
         }
-        if (tr0_var13) {
+        if (hasColl) {
             tr0_var361_2 = this.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || this.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
         } else {
-            var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-            var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-            var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-            var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+            var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+            var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+            var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+            var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
             if (tr0_rtLimit0 != null) {
-                var tr0_var127: Int = tr0_var95;
-                var tr0_var29: Int = tr0_var106;
-                var tr0_var30: Int = tr0_var115;
-                var tr0_var31: Int = tr0_var126;
+                var tr0_var127: Int = cx;
+                var tr0_var29: Int = centerCy;
+                var tr0_var30: Int = eCx;
+                var tr0_var31: Int = eCenterCy;
                 if ((this : Entity)._level == null) {
-                    tr0_var129 = null;
+                    levelMap15 = null;
                 } else {
-                    tr0_var129 = (this : Entity)._level.map;
+                    levelMap15 = (this : Entity)._level.map;
                 }
                 var tr0_var37: Bool;
-                if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                if (!(cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) || levelMap15.hasColl(cx, centerCy) && levelMap15.collisions[cx + centerCy * levelMap15.wid] & 4 == 0) {
                     if (tr0_rtFlag0) {
                         if ((this : Entity)._level == null) {
-                            tr0_var16 = null;
+                            levelMap16 = null;
                         } else {
-                            tr0_var16 = (this : Entity)._level.map;
+                            levelMap16 = (this : Entity)._level.map;
                         }
-                        if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                            if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                    var tr0_rtIndex = tr0_var106 - 1;
-                                    tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                        if (cx >= 0 && cx < levelMap16.wid && centerCy >= 0 && centerCy < levelMap16.hei) {
+                            if (levelMap16.collisions[cx + centerCy * levelMap16.wid] & 8 != 0) {
+                                if (levelMap16.hasColl(cx, centerCy + 1)) {
+                                    var tr0_rtIndex = centerCy - 1;
+                                    tr0_var37 = cx >= 0 && cx < levelMap16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap16.hei && levelMap16.collisions[cx + (tr0_rtIndex) * levelMap16.wid] & 512 != 0;
                                 } else {
                                     tr0_var37 = true;
                                 }
@@ -425,17 +425,17 @@ class Earthquaker extends en.Mob {
                 var tr0_var40: Bool;
                 if (!tr0_var37) {
                     if ((this : Entity)._level == null) {
-                        tr0_var215 = null;
+                        levelMap17 = null;
                     } else {
-                        tr0_var215 = (this : Entity)._level.map;
+                        levelMap17 = (this : Entity)._level.map;
                     }
                     var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                    var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                    if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                    var cellIdx: Int = cx + centerCy * levelMap17.wid;
+                    if (cellIdx >= levelMap17.fastSpots.length) {
                         tr0_var40 = false;
                     } else {
-                        tr0_var41 = tr0_var215.fastSpots[tr0_var220];
-                        if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                        fastSpot = levelMap17.fastSpots[cellIdx];
+                        if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                     }
                 } else {
                     tr0_var40 = true;
@@ -443,23 +443,23 @@ class Earthquaker extends en.Mob {
                 var tr0_var341: Bool;
                 if (tr0_var40) {
                     if ((this : Entity)._level == null) {
-                        tr0_var231 = null;
+                        levelMap18 = null;
                     } else {
-                        tr0_var231 = (this : Entity)._level.map;
+                        levelMap18 = (this : Entity)._level.map;
                     }
                     var tr0_var44: Bool;
-                    if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                    if (!(eCx >= 0 && eCx < levelMap18.wid && eCenterCy >= 0 && eCenterCy < levelMap18.hei) || levelMap18.hasColl(eCx, eCenterCy) && levelMap18.collisions[eCx + eCenterCy * levelMap18.wid] & 4 == 0) {
                         if (tr0_rtFlag0) {
                             if ((this : Entity)._level == null) {
-                                tr0_var35 = null;
+                                levelMap19 = null;
                             } else {
-                                tr0_var35 = (this : Entity)._level.map;
+                                levelMap19 = (this : Entity)._level.map;
                             }
-                            if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                    if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                        var tr0_rtIndex = tr0_var126 - 1;
-                                        tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                            if (eCx >= 0 && eCx < levelMap19.wid && eCenterCy >= 0 && eCenterCy < levelMap19.hei) {
+                                if (levelMap19.collisions[eCx + eCenterCy * levelMap19.wid] & 8 != 0) {
+                                    if (levelMap19.hasColl(eCx, eCenterCy + 1)) {
+                                        var tr0_rtIndex = eCenterCy - 1;
+                                        tr0_var44 = eCx >= 0 && eCx < levelMap19.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap19.hei && levelMap19.collisions[eCx + (tr0_rtIndex) * levelMap19.wid] & 512 != 0;
                                     } else {
                                         tr0_var44 = true;
                                     }
@@ -478,17 +478,17 @@ class Earthquaker extends en.Mob {
                     var tr0_var45: Bool;
                     if (!tr0_var44) {
                         if ((this : Entity)._level == null) {
-                            tr0_var322 = null;
+                            levelMap20 = null;
                         } else {
-                            tr0_var322 = (this : Entity)._level.map;
+                            levelMap20 = (this : Entity)._level.map;
                         }
                         var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                        var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                        if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                        var cellIdx: Int = eCx + eCenterCy * levelMap20.wid;
+                        if (cellIdx >= levelMap20.fastSpots.length) {
                             tr0_var45 = false;
                         } else {
-                            tr0_var332 = tr0_var322.fastSpots[tr0_var327];
-                            if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                            fastSpot2 = levelMap20.fastSpots[cellIdx];
+                            if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                         }
                     } else {
                         tr0_var45 = true;
@@ -500,16 +500,16 @@ class Earthquaker extends en.Mob {
                 if (tr0_var341) {
                     tr0_var361_2 = false;
                 } else {
-                    var tr0_var344: Int = tr0_var126 - tr0_var106;
-                    var tr0_var345: Int = tr0_var115 - tr0_var95;
-                    var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                    var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                    var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                    var diff: Int = eCenterCy - centerCy;
+                    var diff2: Int = eCx - cx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var tr0_var350: Bool = absDiff > absDiff2;
                     if (tr0_var350) {
-                        tr0_var127 = tr0_var106;
-                        tr0_var29 = tr0_var95;
-                        tr0_var30 = tr0_var126;
-                        tr0_var31 = tr0_var115;
+                        tr0_var127 = centerCy;
+                        tr0_var29 = cx;
+                        tr0_var30 = eCenterCy;
+                        tr0_var31 = eCx;
                     }
                     if (tr0_var30 < tr0_var127) {
                         var tr0_var351: Int = tr0_var127;
@@ -519,34 +519,34 @@ class Earthquaker extends en.Mob {
                         tr0_var29 = tr0_var31;
                         tr0_var31 = tr0_var352;
                     }
-                    var tr0_var353: Int = tr0_var30 - tr0_var127;
-                    var tr0_var354: Int = tr0_var31 - tr0_var29;
-                    var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                    var tr0_var356: Int = Math.floor(tr0_var356T);
-                    var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                    var diff3: Int = tr0_var30 - tr0_var127;
+                    var diff4: Int = tr0_var31 - tr0_var29;
+                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                    var absDiff4: Int = Math.floor(absDiff3);
+                    var tr0_var360: Int = Math.floor(diff3 / 2.0);
                     var tr0_var49: Int = tr0_var29;
                     var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                     var tr0_var361: Bool = true;
                     if (tr0_var350) {
-                        for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
+                        for (i in tr0_var127...(tr0_var30 + 1)) {
                             if (tr0_rtOwner0._level == null) {
-                                tr0_var364 = null;
+                                levelMap21 = null;
                             } else {
-                                tr0_var364 = tr0_rtOwner0._level.map;
+                                levelMap21 = tr0_rtOwner0._level.map;
                             }
                             var tr0_var58: Bool;
-                            if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                            if (!(tr0_var49 >= 0 && tr0_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei ? levelMap21.collisions[tr0_var49 + i * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[tr0_var49 + i * levelMap21.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var397 = null;
+                                        levelMap22 = null;
                                     } else {
-                                        tr0_var397 = tr0_rtOwner0._level.map;
+                                        levelMap22 = tr0_rtOwner0._level.map;
                                     }
-                                    if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                        if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                            if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                var tr0_rtIndex = tr0_var362 - 1;
-                                                tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                    if (tr0_var49 >= 0 && tr0_var49 < levelMap22.wid && i >= 0 && i < levelMap22.hei) {
+                                        if (levelMap22.collisions[tr0_var49 + i * levelMap22.wid] & 8 != 0) {
+                                            if (levelMap22.hasColl(tr0_var49, i + 1)) {
+                                                var tr0_rtIndex = i - 1;
+                                                tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap22.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap22.hei && levelMap22.collisions[tr0_var49 + (tr0_rtIndex) * levelMap22.wid] & 512 != 0;
                                             } else {
                                                 tr0_var58 = true;
                                             }
@@ -565,17 +565,17 @@ class Earthquaker extends en.Mob {
                             var tr0_var60: Bool;
                             if (!tr0_var58) {
                                 if (tr0_rtOwner0._level == null) {
-                                    tr0_var451 = null;
+                                    levelMap23 = null;
                                 } else {
-                                    tr0_var451 = tr0_rtOwner0._level.map;
+                                    levelMap23 = tr0_rtOwner0._level.map;
                                 }
                                 var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                var cellIdx: Int = tr0_var49 + i * levelMap23.wid;
+                                if (cellIdx >= levelMap23.fastSpots.length) {
                                     tr0_var60 = false;
                                 } else {
-                                    tr0_var461 = tr0_var451.fastSpots[tr0_var456];
-                                    if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                    fastSpot3 = levelMap23.fastSpots[cellIdx];
+                                    if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                 }
                             } else {
                                 tr0_var60 = true;
@@ -584,33 +584,33 @@ class Earthquaker extends en.Mob {
                                 tr0_var361 = false;
                                 break;
                             }
-                            var tr0_var471: Int = tr0_var360 - tr0_var356;
-                            tr0_var360 = tr0_var471;
-                            if (tr0_var471 < 0) {
+                            var diff: Int = tr0_var360 - absDiff4;
+                            tr0_var360 = diff;
+                            if (diff < 0) {
                                 tr0_var49 += tr0_var50;
-                                tr0_var360 += tr0_var353;
+                                tr0_var360 += diff3;
                             }
                         }
                     } else {
-                        for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
+                        for (i in tr0_var127...(tr0_var30 + 1)) {
                             if (tr0_rtOwner0._level == null) {
-                                tr0_var480 = null;
+                                levelMap24 = null;
                             } else {
-                                tr0_var480 = tr0_rtOwner0._level.map;
+                                levelMap24 = tr0_rtOwner0._level.map;
                             }
                             var tr0_var571: Bool;
-                            if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                            if (!(i >= 0 && i < levelMap24.wid && tr0_var49 >= 0 && tr0_var49 < levelMap24.hei) || (i >= 0 && i < levelMap24.wid && tr0_var49 >= 0 && tr0_var49 < levelMap24.hei ? levelMap24.collisions[i + tr0_var49 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i + tr0_var49 * levelMap24.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var516 = null;
+                                        levelMap25 = null;
                                     } else {
-                                        tr0_var516 = tr0_rtOwner0._level.map;
+                                        levelMap25 = tr0_rtOwner0._level.map;
                                     }
-                                    if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                        if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                            if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                    if (i >= 0 && i < levelMap25.wid && tr0_var49 >= 0 && tr0_var49 < levelMap25.hei) {
+                                        if (levelMap25.collisions[i + tr0_var49 * levelMap25.wid] & 8 != 0) {
+                                            if (levelMap25.hasColl(i, tr0_var49 + 1)) {
                                                 var tr0_rtIndex = tr0_var49 - 1;
-                                                tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                tr0_var571 = i >= 0 && i < levelMap25.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap25.hei && levelMap25.collisions[i + (tr0_rtIndex) * levelMap25.wid] & 512 != 0;
                                             } else {
                                                 tr0_var571 = true;
                                             }
@@ -629,17 +629,17 @@ class Earthquaker extends en.Mob {
                             var tr0_var581: Bool;
                             if (!tr0_var571) {
                                 if (tr0_rtOwner0._level == null) {
-                                    tr0_var573 = null;
+                                    levelMap26 = null;
                                 } else {
-                                    tr0_var573 = tr0_rtOwner0._level.map;
+                                    levelMap26 = tr0_rtOwner0._level.map;
                                 }
                                 var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                var cellIdx: Int = i + tr0_var49 * levelMap26.wid;
+                                if (cellIdx >= levelMap26.fastSpots.length) {
                                     tr0_var581 = false;
                                 } else {
-                                    tr0_var584 = tr0_var573.fastSpots[tr0_var578];
-                                    if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                    fastSpot4 = levelMap26.fastSpots[cellIdx];
+                                    if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                 }
                             } else {
                                 tr0_var581 = true;
@@ -648,35 +648,35 @@ class Earthquaker extends en.Mob {
                                 tr0_var361 = false;
                                 break;
                             }
-                            var tr0_var594: Int = tr0_var360 - tr0_var356;
-                            tr0_var360 = tr0_var594;
-                            if (tr0_var594 < 0) {
+                            var diff: Int = tr0_var360 - absDiff4;
+                            tr0_var360 = diff;
+                            if (diff < 0) {
                                 tr0_var49 += tr0_var50;
-                                tr0_var360 += tr0_var353;
+                                tr0_var360 += diff3;
                             }
                         }
                     }
                     tr0_var361_2 = tr0_var361;
                 }
             } else {
-                var tr0_var598: Int = tr0_var95;
-                var tr0_var599: Int = tr0_var106;
-                var tr0_var600: Int = tr0_var115;
-                var tr0_var601: Int = tr0_var126;
+                var tr0_var598: Int = cx;
+                var tr0_var599: Int = centerCy;
+                var tr0_var600: Int = eCx;
+                var tr0_var601: Int = eCenterCy;
                 var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                if (!(tr0_var61(cx, centerCy) && tr0_var61(eCx, eCenterCy))) {
                     tr0_var361_2 = false;
                 } else {
-                    var tr0_var605: Int = tr0_var126 - tr0_var106;
-                    var tr0_var606: Int = tr0_var115 - tr0_var95;
-                    var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                    var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                    var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                    var diff: Int = eCenterCy - centerCy;
+                    var diff2: Int = eCx - cx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var tr0_var611: Bool = absDiff > absDiff2;
                     if (tr0_var611) {
-                        tr0_var598 = tr0_var106;
-                        tr0_var599 = tr0_var95;
-                        tr0_var600 = tr0_var126;
-                        tr0_var601 = tr0_var115;
+                        tr0_var598 = centerCy;
+                        tr0_var599 = cx;
+                        tr0_var600 = eCenterCy;
+                        tr0_var601 = eCx;
                     }
                     if (tr0_var600 < tr0_var598) {
                         var tr0_var612: Int = tr0_var598;
@@ -686,38 +686,38 @@ class Earthquaker extends en.Mob {
                         tr0_var599 = tr0_var601;
                         tr0_var601 = tr0_var613;
                     }
-                    var tr0_var614: Int = tr0_var600 - tr0_var598;
-                    var tr0_var615: Int = tr0_var601 - tr0_var599;
-                    var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                    var tr0_var619: Int = Math.floor(tr0_var619T);
-                    var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                    var diff3: Int = tr0_var600 - tr0_var598;
+                    var diff4: Int = tr0_var601 - tr0_var599;
+                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                    var absDiff4: Int = Math.floor(absDiff3);
+                    var tr0_var623: Int = Math.floor(diff3 / 2.0);
                     var tr0_var624: Int = tr0_var599;
                     var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                     var tr0_var626: Bool = true;
                     if (tr0_var611) {
-                        for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                            if (!tr0_var61(tr0_var624, tr0_var630)) {
+                        for (i in tr0_var598...(tr0_var600 + 1)) {
+                            if (!tr0_var61(tr0_var624, i)) {
                                 tr0_var626 = false;
                                 break;
                             }
-                            var tr0_var633: Int = tr0_var623 - tr0_var619;
-                            tr0_var623 = tr0_var633;
-                            if (tr0_var633 < 0) {
+                            var diff: Int = tr0_var623 - absDiff4;
+                            tr0_var623 = diff;
+                            if (diff < 0) {
                                 tr0_var624 += tr0_var625;
-                                tr0_var623 += tr0_var614;
+                                tr0_var623 += diff3;
                             }
                         }
                     } else {
-                        for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                            if (!tr0_var61(tr0_var640, tr0_var624)) {
+                        for (i in tr0_var598...(tr0_var600 + 1)) {
+                            if (!tr0_var61(i, tr0_var624)) {
                                 tr0_var626 = false;
                                 break;
                             }
-                            var tr0_var643: Int = tr0_var623 - tr0_var619;
-                            tr0_var623 = tr0_var643;
-                            if (tr0_var643 < 0) {
+                            var diff: Int = tr0_var623 - absDiff4;
+                            tr0_var623 = diff;
+                            if (diff < 0) {
                                 tr0_var624 += tr0_var625;
-                                tr0_var623 += tr0_var614;
+                                tr0_var623 += diff3;
                             }
                         }
                     }
@@ -745,7 +745,7 @@ class Earthquaker extends en.Mob {
             this._level.fx.playEnmAnim("fxEarthQuakerAtkB/fxEarthQuakerAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), null);
         };
         atk1.dynOnAttackAnim = () -> {
-        var value9: Float;
+        var absDiff: Float;
         var left: Int;
         var pf: Platform;
         var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
@@ -753,24 +753,24 @@ class Earthquaker extends en.Mob {
             play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
         atk1.playReleaseSfx(null, null);
-        var value: Float = cast(inf1.props.bump, Float) * this.dir;
+        var bump: Float = cast(inf1.props.bump, Float) * this.dir;
         if (this.life > 0 && !this.destroyed) {
-            var n: Int = (value > 0.0 ? 1 : -1);
-            var value2: Float = 0.5 + (this.dx + this.bdx + (value < 0.0 ? -value : value)) * 5.0;
+            var signBump: Int = (bump > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
             if (this.get_pf() == null) {
-                value9 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value10: Float = this.cx + this.xr;
-                if (n == -1) {
+                var cellX: Float = this.cx + this.xr;
+                if (signBump == -1) {
                     left = this.get_pf().left;
                 } else {
                     pf = this.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                value9 = hxd.Math.abs((value10 - left : Float));
+                absDiff = hxd.Math.abs((cellX - left : Float));
             }
-            if (value2 < value9) {
-                this.bump(value, 0.0, true);
+            if (value2 < absDiff) {
+                this.bump(bump, 0.0, true);
             }
         }
         return;
@@ -882,71 +882,71 @@ class Earthquaker extends en.Mob {
         var n51: Int;
         var n52: Int;
         var this2: Entity = this;
-        var tr1_var9: level.LevelMap;
-        var tr1_var129: level.LevelMap;
-        var tr1_var16: level.LevelMap;
-        var tr1_var215: level.LevelMap;
-        var tr1_var41: level.LevelTypes.SpotFlags;
-        var tr1_var231: level.LevelMap;
-        var tr1_var35: level.LevelMap;
-        var tr1_var322: level.LevelMap;
-        var tr1_var332: level.LevelTypes.SpotFlags;
+        var levelMap14: level.LevelMap;
+        var levelMap15: level.LevelMap;
+        var levelMap16: level.LevelMap;
+        var levelMap17: level.LevelMap;
+        var fastSpot: level.LevelTypes.SpotFlags;
+        var levelMap18: level.LevelMap;
+        var levelMap19: level.LevelMap;
+        var levelMap20: level.LevelMap;
+        var fastSpot2: level.LevelTypes.SpotFlags;
         var tr1_var354: Int;
-        var tr1_var364: level.LevelMap;
-        var tr1_var397: level.LevelMap;
-        var tr1_var451: level.LevelMap;
-        var tr1_var461: level.LevelTypes.SpotFlags;
-        var tr1_var480: level.LevelMap;
-        var tr1_var516: level.LevelMap;
-        var tr1_var573: level.LevelMap;
-        var tr1_var584: level.LevelTypes.SpotFlags;
+        var levelMap21: level.LevelMap;
+        var levelMap22: level.LevelMap;
+        var levelMap23: level.LevelMap;
+        var fastSpot3: level.LevelTypes.SpotFlags;
+        var levelMap24: level.LevelMap;
+        var levelMap25: level.LevelMap;
+        var levelMap26: level.LevelMap;
+        var fastSpot4: level.LevelTypes.SpotFlags;
         var tr1_var615: Int;
         var tr1_rtFlag0:Bool = false;
         var tr1_rtLimit0:Null<Int> = null;
         var tr1_rtOwner0:Entity = this;
-        var tr1_var13: Bool;
+        var hasColl: Bool;
         if (Std.is(inf, en.inter.Door) || Std.is(inf, en.active.EtheralDoorSocle)) {
             if (this._level == null) {
-                tr1_var9 = null;
+                levelMap14 = null;
             } else {
-                tr1_var9 = this._level.map;
+                levelMap14 = this._level.map;
             }
             var tr1_eCx: Int = inf.cx;
             var tr1_eCy: Int = inf.cy;
-            tr1_var13 = tr1_var9.hasColl(tr1_eCx, tr1_eCy);
+            hasColl = levelMap14.hasColl(tr1_eCx, tr1_eCy);
         } else {
-            tr1_var13 = false;
+            hasColl = false;
         }
-        if (tr1_var13) {
+        if (hasColl) {
             tr0_var361_2 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
         } else {
-            var tr1_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-            var tr1_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-            var tr1_var115: Int = Std.int((inf.cx + inf.xr) * 24.0 / 24.0);
-            var tr1_var126: Int = Std.int(((inf.cy + inf.yr) * 24.0 - inf.hei * 0.5) / 24.0);
+            var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+            var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+            var infCx: Int = Std.int((inf.cx + inf.xr) * 24.0 / 24.0);
+            var infCenterCy: Int = Std.int(((inf.cy + inf.yr) * 24.0 - inf.hei * 0.5) / 24.0);
             if (tr1_rtLimit0 != null) {
-                var tr1_var127: Int = tr1_var95;
-                var tr1_var29: Int = tr1_var106;
-                var tr1_var30: Int = tr1_var115;
-                var tr1_var31: Int = tr1_var126;
+                var tr1_var127: Int = cx;
+                var tr1_var29: Int = centerCy;
+                var tr1_var30: Int = infCx;
+                var tr1_var31: Int = infCenterCy;
                 if ((this : Entity)._level == null) {
-                    tr1_var129 = null;
+                    levelMap15 = null;
                 } else {
-                    tr1_var129 = (this : Entity)._level.map;
+                    levelMap15 = (this : Entity)._level.map;
                 }
                 var tr1_var37: Bool;
-                if (!(tr1_var95 >= 0 && tr1_var95 < tr1_var129.wid && tr1_var106 >= 0 && tr1_var106 < tr1_var129.hei) || tr1_var129.hasColl(tr1_var95, tr1_var106) && tr1_var129.collisions[tr1_var95 + tr1_var106 * tr1_var129.wid] & 4 == 0) {
+                if (!(cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) || levelMap15.hasColl(cx, centerCy) && levelMap15.collisions[cx + centerCy * levelMap15.wid] & 4 == 0) {
                     if (tr1_rtFlag0) {
                         if ((this : Entity)._level == null) {
-                            tr1_var16 = null;
+                            levelMap16 = null;
                         } else {
-                            tr1_var16 = (this : Entity)._level.map;
+                            levelMap16 = (this : Entity)._level.map;
                         }
-                        if (tr1_var95 >= 0 && tr1_var95 < tr1_var16.wid && tr1_var106 >= 0 && tr1_var106 < tr1_var16.hei) {
-                            if (tr1_var16.collisions[tr1_var95 + tr1_var106 * tr1_var16.wid] & 8 != 0) {
-                                if (tr1_var16.hasColl(tr1_var95, tr1_var106 + 1)) {
-                                    var tr1_rtIndex = tr1_var106 - 1;
-                                    tr1_var37 = tr1_var95 >= 0 && tr1_var95 < tr1_var16.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var16.hei && tr1_var16.collisions[tr1_var95 + (tr1_rtIndex) * tr1_var16.wid] & 512 != 0;
+                        if (cx >= 0 && cx < levelMap16.wid && centerCy >= 0 && centerCy < levelMap16.hei) {
+                            if (levelMap16.collisions[cx + centerCy * levelMap16.wid] & 8 != 0) {
+                                if (levelMap16.hasColl(cx, centerCy + 1)) {
+                                    var tr1_rtIndex = centerCy - 1;
+                                    tr1_var37 = cx >= 0 && cx < levelMap16.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap16.hei && levelMap16.collisions[cx + (tr1_rtIndex) * levelMap16.wid] & 512 != 0;
                                 } else {
                                     tr1_var37 = true;
                                 }
@@ -965,17 +965,17 @@ class Earthquaker extends en.Mob {
                 var tr1_var40: Bool;
                 if (!tr1_var37) {
                     if ((this : Entity)._level == null) {
-                        tr1_var215 = null;
+                        levelMap17 = null;
                     } else {
-                        tr1_var215 = (this : Entity)._level.map;
+                        levelMap17 = (this : Entity)._level.map;
                     }
                     var tr1_var217: Int = cast(tr1_rtLimit0, Int);
-                    var tr1_var220: Int = tr1_var95 + tr1_var106 * tr1_var215.wid;
-                    if (tr1_var220 >= tr1_var215.fastSpots.length) {
+                    var cellIdx: Int = cx + centerCy * levelMap17.wid;
+                    if (cellIdx >= levelMap17.fastSpots.length) {
                         tr1_var40 = false;
                     } else {
-                        tr1_var41 = tr1_var215.fastSpots[tr1_var220];
-                        if (tr1_var41 != null && (tr1_var217 > 31 ? tr1_var41.high : tr1_var41.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                        fastSpot = levelMap17.fastSpots[cellIdx];
+                        if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
                     }
                 } else {
                     tr1_var40 = true;
@@ -983,23 +983,23 @@ class Earthquaker extends en.Mob {
                 var tr1_var341: Bool;
                 if (tr1_var40) {
                     if ((this : Entity)._level == null) {
-                        tr1_var231 = null;
+                        levelMap18 = null;
                     } else {
-                        tr1_var231 = (this : Entity)._level.map;
+                        levelMap18 = (this : Entity)._level.map;
                     }
                     var tr1_var44: Bool;
-                    if (!(tr1_var115 >= 0 && tr1_var115 < tr1_var231.wid && tr1_var126 >= 0 && tr1_var126 < tr1_var231.hei) || tr1_var231.hasColl(tr1_var115, tr1_var126) && tr1_var231.collisions[tr1_var115 + tr1_var126 * tr1_var231.wid] & 4 == 0) {
+                    if (!(infCx >= 0 && infCx < levelMap18.wid && infCenterCy >= 0 && infCenterCy < levelMap18.hei) || levelMap18.hasColl(infCx, infCenterCy) && levelMap18.collisions[infCx + infCenterCy * levelMap18.wid] & 4 == 0) {
                         if (tr1_rtFlag0) {
                             if ((this : Entity)._level == null) {
-                                tr1_var35 = null;
+                                levelMap19 = null;
                             } else {
-                                tr1_var35 = (this : Entity)._level.map;
+                                levelMap19 = (this : Entity)._level.map;
                             }
-                            if (tr1_var115 >= 0 && tr1_var115 < tr1_var35.wid && tr1_var126 >= 0 && tr1_var126 < tr1_var35.hei) {
-                                if (tr1_var35.collisions[tr1_var115 + tr1_var126 * tr1_var35.wid] & 8 != 0) {
-                                    if (tr1_var35.hasColl(tr1_var115, tr1_var126 + 1)) {
-                                        var tr1_rtIndex = tr1_var126 - 1;
-                                        tr1_var44 = tr1_var115 >= 0 && tr1_var115 < tr1_var35.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var35.hei && tr1_var35.collisions[tr1_var115 + (tr1_rtIndex) * tr1_var35.wid] & 512 != 0;
+                            if (infCx >= 0 && infCx < levelMap19.wid && infCenterCy >= 0 && infCenterCy < levelMap19.hei) {
+                                if (levelMap19.collisions[infCx + infCenterCy * levelMap19.wid] & 8 != 0) {
+                                    if (levelMap19.hasColl(infCx, infCenterCy + 1)) {
+                                        var tr1_rtIndex = infCenterCy - 1;
+                                        tr1_var44 = infCx >= 0 && infCx < levelMap19.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap19.hei && levelMap19.collisions[infCx + (tr1_rtIndex) * levelMap19.wid] & 512 != 0;
                                     } else {
                                         tr1_var44 = true;
                                     }
@@ -1018,17 +1018,17 @@ class Earthquaker extends en.Mob {
                     var tr1_var45: Bool;
                     if (!tr1_var44) {
                         if ((this : Entity)._level == null) {
-                            tr1_var322 = null;
+                            levelMap20 = null;
                         } else {
-                            tr1_var322 = (this : Entity)._level.map;
+                            levelMap20 = (this : Entity)._level.map;
                         }
                         var tr1_var324: Int = cast(tr1_rtLimit0, Int);
-                        var tr1_var327: Int = tr1_var115 + tr1_var126 * tr1_var322.wid;
-                        if (tr1_var327 >= tr1_var322.fastSpots.length) {
+                        var cellIdx: Int = infCx + infCenterCy * levelMap20.wid;
+                        if (cellIdx >= levelMap20.fastSpots.length) {
                             tr1_var45 = false;
                         } else {
-                            tr1_var332 = tr1_var322.fastSpots[tr1_var327];
-                            if (tr1_var332 != null && (tr1_var324 > 31 ? tr1_var332.high : tr1_var332.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                            fastSpot2 = levelMap20.fastSpots[cellIdx];
+                            if (fastSpot2 != null && (tr1_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
                         }
                     } else {
                         tr1_var45 = true;
@@ -1040,16 +1040,16 @@ class Earthquaker extends en.Mob {
                 if (tr1_var341) {
                     tr0_var361_2 = false;
                 } else {
-                    var tr1_var344: Int = tr1_var126 - tr1_var106;
-                    var tr1_var345: Int = tr1_var115 - tr1_var95;
-                    var tr1_var347: Int = (tr1_var344 < 0 ? -tr1_var344 : tr1_var344);
-                    var tr1_var349: Int = (tr1_var345 < 0 ? -tr1_var345 : tr1_var345);
-                    var tr1_var350: Bool = tr1_var347 > tr1_var349;
+                    var diff: Int = infCenterCy - centerCy;
+                    var diff2: Int = infCx - cx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var tr1_var350: Bool = absDiff > absDiff2;
                     if (tr1_var350) {
-                        tr1_var127 = tr1_var106;
-                        tr1_var29 = tr1_var95;
-                        tr1_var30 = tr1_var126;
-                        tr1_var31 = tr1_var115;
+                        tr1_var127 = centerCy;
+                        tr1_var29 = cx;
+                        tr1_var30 = infCenterCy;
+                        tr1_var31 = infCx;
                     }
                     if (tr1_var30 < tr1_var127) {
                         var tr1_var351: Int = tr1_var127;
@@ -1059,34 +1059,34 @@ class Earthquaker extends en.Mob {
                         tr1_var29 = tr1_var31;
                         tr1_var31 = tr1_var352;
                     }
-                    var tr1_var353: Int = tr1_var30 - tr1_var127;
-                    var tr1_var354: Int = tr1_var31 - tr1_var29;
-                    var tr1_var356T: Int = (tr1_var354 < 0 ? -tr1_var354 : tr1_var354);
-                    var tr1_var356: Int = Math.floor(tr1_var356T);
-                    var tr1_var360: Int = Math.floor(tr1_var353 / 2.0);
+                    var diff3: Int = tr1_var30 - tr1_var127;
+                    var diff4: Int = tr1_var31 - tr1_var29;
+                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                    var absDiff4: Int = Math.floor(absDiff3);
+                    var tr1_var360: Int = Math.floor(diff3 / 2.0);
                     var tr1_var49: Int = tr1_var29;
                     var tr1_var50: Int = (tr1_var29 < tr1_var31 ? 1 : -1);
                     var tr1_var361: Bool = true;
                     if (tr1_var350) {
-                        for (tr1_var362 in tr1_var127...(tr1_var30 + 1)) {
+                        for (i in tr1_var127...(tr1_var30 + 1)) {
                             if (tr1_rtOwner0._level == null) {
-                                tr1_var364 = null;
+                                levelMap21 = null;
                             } else {
-                                tr1_var364 = tr1_rtOwner0._level.map;
+                                levelMap21 = tr1_rtOwner0._level.map;
                             }
                             var tr1_var58: Bool;
-                            if (!(tr1_var49 >= 0 && tr1_var49 < tr1_var364.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var364.hei) || (tr1_var49 >= 0 && tr1_var49 < tr1_var364.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var364.hei ? tr1_var364.collisions[tr1_var49 + tr1_var362 * tr1_var364.wid] & 1 != 0 : true) && tr1_var364.collisions[tr1_var49 + tr1_var362 * tr1_var364.wid] & 4 == 0) {
+                            if (!(tr1_var49 >= 0 && tr1_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei ? levelMap21.collisions[tr1_var49 + i * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[tr1_var49 + i * levelMap21.wid] & 4 == 0) {
                                 if (tr1_rtFlag0) {
                                     if (tr1_rtOwner0._level == null) {
-                                        tr1_var397 = null;
+                                        levelMap22 = null;
                                     } else {
-                                        tr1_var397 = tr1_rtOwner0._level.map;
+                                        levelMap22 = tr1_rtOwner0._level.map;
                                     }
-                                    if (tr1_var49 >= 0 && tr1_var49 < tr1_var397.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var397.hei) {
-                                        if (tr1_var397.collisions[tr1_var49 + tr1_var362 * tr1_var397.wid] & 8 != 0) {
-                                            if (tr1_var397.hasColl(tr1_var49, tr1_var362 + 1)) {
-                                                var tr1_rtIndex = tr1_var362 - 1;
-                                                tr1_var58 = tr1_var49 >= 0 && tr1_var49 < tr1_var397.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var397.hei && tr1_var397.collisions[tr1_var49 + (tr1_rtIndex) * tr1_var397.wid] & 512 != 0;
+                                    if (tr1_var49 >= 0 && tr1_var49 < levelMap22.wid && i >= 0 && i < levelMap22.hei) {
+                                        if (levelMap22.collisions[tr1_var49 + i * levelMap22.wid] & 8 != 0) {
+                                            if (levelMap22.hasColl(tr1_var49, i + 1)) {
+                                                var tr1_rtIndex = i - 1;
+                                                tr1_var58 = tr1_var49 >= 0 && tr1_var49 < levelMap22.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap22.hei && levelMap22.collisions[tr1_var49 + (tr1_rtIndex) * levelMap22.wid] & 512 != 0;
                                             } else {
                                                 tr1_var58 = true;
                                             }
@@ -1105,17 +1105,17 @@ class Earthquaker extends en.Mob {
                             var tr1_var60: Bool;
                             if (!tr1_var58) {
                                 if (tr1_rtOwner0._level == null) {
-                                    tr1_var451 = null;
+                                    levelMap23 = null;
                                 } else {
-                                    tr1_var451 = tr1_rtOwner0._level.map;
+                                    levelMap23 = tr1_rtOwner0._level.map;
                                 }
                                 var tr1_var453: Int = cast(tr1_rtLimit0, Int);
-                                var tr1_var456: Int = tr1_var49 + tr1_var362 * tr1_var451.wid;
-                                if (tr1_var456 >= tr1_var451.fastSpots.length) {
+                                var cellIdx: Int = tr1_var49 + i * levelMap23.wid;
+                                if (cellIdx >= levelMap23.fastSpots.length) {
                                     tr1_var60 = false;
                                 } else {
-                                    tr1_var461 = tr1_var451.fastSpots[tr1_var456];
-                                    if (tr1_var461 != null && (tr1_var453 > 31 ? tr1_var461.high : tr1_var461.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                    fastSpot3 = levelMap23.fastSpots[cellIdx];
+                                    if (fastSpot3 != null && (tr1_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
                                 }
                             } else {
                                 tr1_var60 = true;
@@ -1124,33 +1124,33 @@ class Earthquaker extends en.Mob {
                                 tr1_var361 = false;
                                 break;
                             }
-                            var tr1_var471: Int = tr1_var360 - tr1_var356;
-                            tr1_var360 = tr1_var471;
-                            if (tr1_var471 < 0) {
+                            var diff: Int = tr1_var360 - absDiff4;
+                            tr1_var360 = diff;
+                            if (diff < 0) {
                                 tr1_var49 += tr1_var50;
-                                tr1_var360 += tr1_var353;
+                                tr1_var360 += diff3;
                             }
                         }
                     } else {
-                        for (tr1_var478 in tr1_var127...(tr1_var30 + 1)) {
+                        for (i in tr1_var127...(tr1_var30 + 1)) {
                             if (tr1_rtOwner0._level == null) {
-                                tr1_var480 = null;
+                                levelMap24 = null;
                             } else {
-                                tr1_var480 = tr1_rtOwner0._level.map;
+                                levelMap24 = tr1_rtOwner0._level.map;
                             }
                             var tr1_var571: Bool;
-                            if (!(tr1_var478 >= 0 && tr1_var478 < tr1_var480.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var480.hei) || (tr1_var478 >= 0 && tr1_var478 < tr1_var480.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var480.hei ? tr1_var480.collisions[tr1_var478 + tr1_var49 * tr1_var480.wid] & 1 != 0 : true) && tr1_var480.collisions[tr1_var478 + tr1_var49 * tr1_var480.wid] & 4 == 0) {
+                            if (!(i >= 0 && i < levelMap24.wid && tr1_var49 >= 0 && tr1_var49 < levelMap24.hei) || (i >= 0 && i < levelMap24.wid && tr1_var49 >= 0 && tr1_var49 < levelMap24.hei ? levelMap24.collisions[i + tr1_var49 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i + tr1_var49 * levelMap24.wid] & 4 == 0) {
                                 if (tr1_rtFlag0) {
                                     if (tr1_rtOwner0._level == null) {
-                                        tr1_var516 = null;
+                                        levelMap25 = null;
                                     } else {
-                                        tr1_var516 = tr1_rtOwner0._level.map;
+                                        levelMap25 = tr1_rtOwner0._level.map;
                                     }
-                                    if (tr1_var478 >= 0 && tr1_var478 < tr1_var516.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var516.hei) {
-                                        if (tr1_var516.collisions[tr1_var478 + tr1_var49 * tr1_var516.wid] & 8 != 0) {
-                                            if (tr1_var516.hasColl(tr1_var478, tr1_var49 + 1)) {
+                                    if (i >= 0 && i < levelMap25.wid && tr1_var49 >= 0 && tr1_var49 < levelMap25.hei) {
+                                        if (levelMap25.collisions[i + tr1_var49 * levelMap25.wid] & 8 != 0) {
+                                            if (levelMap25.hasColl(i, tr1_var49 + 1)) {
                                                 var tr1_rtIndex = tr1_var49 - 1;
-                                                tr1_var571 = tr1_var478 >= 0 && tr1_var478 < tr1_var516.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var516.hei && tr1_var516.collisions[tr1_var478 + (tr1_rtIndex) * tr1_var516.wid] & 512 != 0;
+                                                tr1_var571 = i >= 0 && i < levelMap25.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap25.hei && levelMap25.collisions[i + (tr1_rtIndex) * levelMap25.wid] & 512 != 0;
                                             } else {
                                                 tr1_var571 = true;
                                             }
@@ -1169,17 +1169,17 @@ class Earthquaker extends en.Mob {
                             var tr1_var581: Bool;
                             if (!tr1_var571) {
                                 if (tr1_rtOwner0._level == null) {
-                                    tr1_var573 = null;
+                                    levelMap26 = null;
                                 } else {
-                                    tr1_var573 = tr1_rtOwner0._level.map;
+                                    levelMap26 = tr1_rtOwner0._level.map;
                                 }
                                 var tr1_var575: Int = cast(tr1_rtLimit0, Int);
-                                var tr1_var578: Int = tr1_var478 + tr1_var49 * tr1_var573.wid;
-                                if (tr1_var578 >= tr1_var573.fastSpots.length) {
+                                var cellIdx: Int = i + tr1_var49 * levelMap26.wid;
+                                if (cellIdx >= levelMap26.fastSpots.length) {
                                     tr1_var581 = false;
                                 } else {
-                                    tr1_var584 = tr1_var573.fastSpots[tr1_var578];
-                                    if (tr1_var584 != null && (tr1_var575 > 31 ? tr1_var584.high : tr1_var584.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                    fastSpot4 = levelMap26.fastSpots[cellIdx];
+                                    if (fastSpot4 != null && (tr1_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
                                 }
                             } else {
                                 tr1_var581 = true;
@@ -1188,35 +1188,35 @@ class Earthquaker extends en.Mob {
                                 tr1_var361 = false;
                                 break;
                             }
-                            var tr1_var594: Int = tr1_var360 - tr1_var356;
-                            tr1_var360 = tr1_var594;
-                            if (tr1_var594 < 0) {
+                            var diff: Int = tr1_var360 - absDiff4;
+                            tr1_var360 = diff;
+                            if (diff < 0) {
                                 tr1_var49 += tr1_var50;
-                                tr1_var360 += tr1_var353;
+                                tr1_var360 += diff3;
                             }
                         }
                     }
                     tr0_var361_2 = tr1_var361;
                 }
             } else {
-                var tr1_var598: Int = tr1_var95;
-                var tr1_var599: Int = tr1_var106;
-                var tr1_var600: Int = tr1_var115;
-                var tr1_var601: Int = tr1_var126;
+                var tr1_var598: Int = cx;
+                var tr1_var599: Int = centerCy;
+                var tr1_var600: Int = infCx;
+                var tr1_var601: Int = infCenterCy;
                 var tr1_var61: ((Int, Int) -> Bool) = (tr1_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                if (!(tr1_var61(tr1_var95, tr1_var106) && tr1_var61(tr1_var115, tr1_var126))) {
+                if (!(tr1_var61(cx, centerCy) && tr1_var61(infCx, infCenterCy))) {
                     tr0_var361_2 = false;
                 } else {
-                    var tr1_var605: Int = tr1_var126 - tr1_var106;
-                    var tr1_var606: Int = tr1_var115 - tr1_var95;
-                    var tr1_var608: Int = (tr1_var605 < 0 ? -tr1_var605 : tr1_var605);
-                    var tr1_var610: Int = (tr1_var606 < 0 ? -tr1_var606 : tr1_var606);
-                    var tr1_var611: Bool = tr1_var608 > tr1_var610;
+                    var diff: Int = infCenterCy - centerCy;
+                    var diff2: Int = infCx - cx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var tr1_var611: Bool = absDiff > absDiff2;
                     if (tr1_var611) {
-                        tr1_var598 = tr1_var106;
-                        tr1_var599 = tr1_var95;
-                        tr1_var600 = tr1_var126;
-                        tr1_var601 = tr1_var115;
+                        tr1_var598 = centerCy;
+                        tr1_var599 = cx;
+                        tr1_var600 = infCenterCy;
+                        tr1_var601 = infCx;
                     }
                     if (tr1_var600 < tr1_var598) {
                         var tr1_var612: Int = tr1_var598;
@@ -1226,38 +1226,38 @@ class Earthquaker extends en.Mob {
                         tr1_var599 = tr1_var601;
                         tr1_var601 = tr1_var613;
                     }
-                    var tr1_var614: Int = tr1_var600 - tr1_var598;
-                    var tr1_var615: Int = tr1_var601 - tr1_var599;
-                    var tr1_var619T: Int = (tr1_var615 < 0 ? -tr1_var615 : tr1_var615);
-                    var tr1_var619: Int = Math.floor(tr1_var619T);
-                    var tr1_var623: Int = Math.floor(tr1_var614 / 2.0);
+                    var diff3: Int = tr1_var600 - tr1_var598;
+                    var diff4: Int = tr1_var601 - tr1_var599;
+                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                    var absDiff4: Int = Math.floor(absDiff3);
+                    var tr1_var623: Int = Math.floor(diff3 / 2.0);
                     var tr1_var624: Int = tr1_var599;
                     var tr1_var625: Int = (tr1_var599 < tr1_var601 ? 1 : -1);
                     var tr1_var626: Bool = true;
                     if (tr1_var611) {
-                        for (tr1_var630 in tr1_var598...(tr1_var600 + 1)) {
-                            if (!tr1_var61(tr1_var624, tr1_var630)) {
+                        for (i in tr1_var598...(tr1_var600 + 1)) {
+                            if (!tr1_var61(tr1_var624, i)) {
                                 tr1_var626 = false;
                                 break;
                             }
-                            var tr1_var633: Int = tr1_var623 - tr1_var619;
-                            tr1_var623 = tr1_var633;
-                            if (tr1_var633 < 0) {
+                            var diff: Int = tr1_var623 - absDiff4;
+                            tr1_var623 = diff;
+                            if (diff < 0) {
                                 tr1_var624 += tr1_var625;
-                                tr1_var623 += tr1_var614;
+                                tr1_var623 += diff3;
                             }
                         }
                     } else {
-                        for (tr1_var640 in tr1_var598...(tr1_var600 + 1)) {
-                            if (!tr1_var61(tr1_var640, tr1_var624)) {
+                        for (i in tr1_var598...(tr1_var600 + 1)) {
+                            if (!tr1_var61(i, tr1_var624)) {
                                 tr1_var626 = false;
                                 break;
                             }
-                            var tr1_var643: Int = tr1_var623 - tr1_var619;
-                            tr1_var623 = tr1_var643;
-                            if (tr1_var643 < 0) {
+                            var diff: Int = tr1_var623 - absDiff4;
+                            tr1_var623 = diff;
+                            if (diff < 0) {
                                 tr1_var624 += tr1_var625;
-                                tr1_var623 += tr1_var614;
+                                tr1_var623 += diff3;
                             }
                         }
                     }
@@ -1285,7 +1285,7 @@ class Earthquaker extends en.Mob {
             this._level.fx.playEnmAnim("fxEarthQuakerAtkA/FxEarthQuakerAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk2.getCastSpeed(), null);
         };
         atk2.dynOnAttackAnim = () -> {
-        var value9: Float;
+        var absDiff: Float;
         var left: Int;
         var pf: Platform;
         var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
@@ -1293,24 +1293,24 @@ class Earthquaker extends en.Mob {
             play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
         atk2.playReleaseSfx(null, null);
-        var value: Float = cast(inf2.props.bump, Float) * this.dir;
+        var bump: Float = cast(inf2.props.bump, Float) * this.dir;
         if (this.life > 0 && !this.destroyed) {
-            var n: Int = (value > 0.0 ? 1 : -1);
-            var value2: Float = 0.5 + (this.dx + this.bdx + (value < 0.0 ? -value : value)) * 5.0;
+            var signBump: Int = (bump > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
             if (this.get_pf() == null) {
-                value9 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value10: Float = this.cx + this.xr;
-                if (n == -1) {
+                var cellX: Float = this.cx + this.xr;
+                if (signBump == -1) {
                     left = this.get_pf().left;
                 } else {
                     pf = this.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                value9 = hxd.Math.abs((value10 - left : Float));
+                absDiff = hxd.Math.abs((cellX - left : Float));
             }
-            if (value2 < value9) {
-                this.bump(value, 0.0, true);
+            if (value2 < absDiff) {
+                this.bump(bump, 0.0, true);
             }
         }
         return;
@@ -1422,71 +1422,71 @@ class Earthquaker extends en.Mob {
         var n51: Int;
         var n52: Int;
         var this2: Entity = this;
-        var tr2_var9: level.LevelMap;
-        var tr2_var129: level.LevelMap;
-        var tr2_var16: level.LevelMap;
-        var tr2_var215: level.LevelMap;
-        var tr2_var41: level.LevelTypes.SpotFlags;
-        var tr2_var231: level.LevelMap;
-        var tr2_var35: level.LevelMap;
-        var tr2_var322: level.LevelMap;
-        var tr2_var332: level.LevelTypes.SpotFlags;
+        var levelMap14: level.LevelMap;
+        var levelMap15: level.LevelMap;
+        var levelMap16: level.LevelMap;
+        var levelMap17: level.LevelMap;
+        var fastSpot: level.LevelTypes.SpotFlags;
+        var levelMap18: level.LevelMap;
+        var levelMap19: level.LevelMap;
+        var levelMap20: level.LevelMap;
+        var fastSpot2: level.LevelTypes.SpotFlags;
         var tr2_var354: Int;
-        var tr2_var364: level.LevelMap;
-        var tr2_var397: level.LevelMap;
-        var tr2_var451: level.LevelMap;
-        var tr2_var461: level.LevelTypes.SpotFlags;
-        var tr2_var480: level.LevelMap;
-        var tr2_var516: level.LevelMap;
-        var tr2_var573: level.LevelMap;
-        var tr2_var584: level.LevelTypes.SpotFlags;
+        var levelMap21: level.LevelMap;
+        var levelMap22: level.LevelMap;
+        var levelMap23: level.LevelMap;
+        var fastSpot3: level.LevelTypes.SpotFlags;
+        var levelMap24: level.LevelMap;
+        var levelMap25: level.LevelMap;
+        var levelMap26: level.LevelMap;
+        var fastSpot4: level.LevelTypes.SpotFlags;
         var tr2_var615: Int;
         var tr2_rtFlag0:Bool = false;
         var tr2_rtLimit0:Null<Int> = null;
         var tr2_rtOwner0:Entity = this;
-        var tr2_var13: Bool;
+        var hasColl: Bool;
         if (Std.is(inf, en.inter.Door) || Std.is(inf, en.active.EtheralDoorSocle)) {
             if (this._level == null) {
-                tr2_var9 = null;
+                levelMap14 = null;
             } else {
-                tr2_var9 = this._level.map;
+                levelMap14 = this._level.map;
             }
             var tr2_eCx: Int = inf.cx;
             var tr2_eCy: Int = inf.cy;
-            tr2_var13 = tr2_var9.hasColl(tr2_eCx, tr2_eCy);
+            hasColl = levelMap14.hasColl(tr2_eCx, tr2_eCy);
         } else {
-            tr2_var13 = false;
+            hasColl = false;
         }
-        if (tr2_var13) {
+        if (hasColl) {
             tr0_var361_2 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
         } else {
-            var tr2_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-            var tr2_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-            var tr2_var115: Int = Std.int((inf.cx + inf.xr) * 24.0 / 24.0);
-            var tr2_var126: Int = Std.int(((inf.cy + inf.yr) * 24.0 - inf.hei * 0.5) / 24.0);
+            var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+            var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+            var infCx: Int = Std.int((inf.cx + inf.xr) * 24.0 / 24.0);
+            var infCenterCy: Int = Std.int(((inf.cy + inf.yr) * 24.0 - inf.hei * 0.5) / 24.0);
             if (tr2_rtLimit0 != null) {
-                var tr2_var127: Int = tr2_var95;
-                var tr2_var29: Int = tr2_var106;
-                var tr2_var30: Int = tr2_var115;
-                var tr2_var31: Int = tr2_var126;
+                var tr2_var127: Int = cx;
+                var tr2_var29: Int = centerCy;
+                var tr2_var30: Int = infCx;
+                var tr2_var31: Int = infCenterCy;
                 if ((this : Entity)._level == null) {
-                    tr2_var129 = null;
+                    levelMap15 = null;
                 } else {
-                    tr2_var129 = (this : Entity)._level.map;
+                    levelMap15 = (this : Entity)._level.map;
                 }
                 var tr2_var37: Bool;
-                if (!(tr2_var95 >= 0 && tr2_var95 < tr2_var129.wid && tr2_var106 >= 0 && tr2_var106 < tr2_var129.hei) || tr2_var129.hasColl(tr2_var95, tr2_var106) && tr2_var129.collisions[tr2_var95 + tr2_var106 * tr2_var129.wid] & 4 == 0) {
+                if (!(cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) || levelMap15.hasColl(cx, centerCy) && levelMap15.collisions[cx + centerCy * levelMap15.wid] & 4 == 0) {
                     if (tr2_rtFlag0) {
                         if ((this : Entity)._level == null) {
-                            tr2_var16 = null;
+                            levelMap16 = null;
                         } else {
-                            tr2_var16 = (this : Entity)._level.map;
+                            levelMap16 = (this : Entity)._level.map;
                         }
-                        if (tr2_var95 >= 0 && tr2_var95 < tr2_var16.wid && tr2_var106 >= 0 && tr2_var106 < tr2_var16.hei) {
-                            if (tr2_var16.collisions[tr2_var95 + tr2_var106 * tr2_var16.wid] & 8 != 0) {
-                                if (tr2_var16.hasColl(tr2_var95, tr2_var106 + 1)) {
-                                    var tr2_rtIndex = tr2_var106 - 1;
-                                    tr2_var37 = tr2_var95 >= 0 && tr2_var95 < tr2_var16.wid && tr2_rtIndex >= 0 && tr2_rtIndex < tr2_var16.hei && tr2_var16.collisions[tr2_var95 + (tr2_rtIndex) * tr2_var16.wid] & 512 != 0;
+                        if (cx >= 0 && cx < levelMap16.wid && centerCy >= 0 && centerCy < levelMap16.hei) {
+                            if (levelMap16.collisions[cx + centerCy * levelMap16.wid] & 8 != 0) {
+                                if (levelMap16.hasColl(cx, centerCy + 1)) {
+                                    var tr2_rtIndex = centerCy - 1;
+                                    tr2_var37 = cx >= 0 && cx < levelMap16.wid && tr2_rtIndex >= 0 && tr2_rtIndex < levelMap16.hei && levelMap16.collisions[cx + (tr2_rtIndex) * levelMap16.wid] & 512 != 0;
                                 } else {
                                     tr2_var37 = true;
                                 }
@@ -1505,17 +1505,17 @@ class Earthquaker extends en.Mob {
                 var tr2_var40: Bool;
                 if (!tr2_var37) {
                     if ((this : Entity)._level == null) {
-                        tr2_var215 = null;
+                        levelMap17 = null;
                     } else {
-                        tr2_var215 = (this : Entity)._level.map;
+                        levelMap17 = (this : Entity)._level.map;
                     }
                     var tr2_var217: Int = cast(tr2_rtLimit0, Int);
-                    var tr2_var220: Int = tr2_var95 + tr2_var106 * tr2_var215.wid;
-                    if (tr2_var220 >= tr2_var215.fastSpots.length) {
+                    var cellIdx: Int = cx + centerCy * levelMap17.wid;
+                    if (cellIdx >= levelMap17.fastSpots.length) {
                         tr2_var40 = false;
                     } else {
-                        tr2_var41 = tr2_var215.fastSpots[tr2_var220];
-                        if (tr2_var41 != null && (tr2_var217 > 31 ? tr2_var41.high : tr2_var41.low) & 1 << tr2_var217 != 0) { tr2_var40 = true; } else { tr2_var40 = false; }
+                        fastSpot = levelMap17.fastSpots[cellIdx];
+                        if (fastSpot != null && (tr2_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var217 != 0) { tr2_var40 = true; } else { tr2_var40 = false; }
                     }
                 } else {
                     tr2_var40 = true;
@@ -1523,23 +1523,23 @@ class Earthquaker extends en.Mob {
                 var tr2_var341: Bool;
                 if (tr2_var40) {
                     if ((this : Entity)._level == null) {
-                        tr2_var231 = null;
+                        levelMap18 = null;
                     } else {
-                        tr2_var231 = (this : Entity)._level.map;
+                        levelMap18 = (this : Entity)._level.map;
                     }
                     var tr2_var44: Bool;
-                    if (!(tr2_var115 >= 0 && tr2_var115 < tr2_var231.wid && tr2_var126 >= 0 && tr2_var126 < tr2_var231.hei) || tr2_var231.hasColl(tr2_var115, tr2_var126) && tr2_var231.collisions[tr2_var115 + tr2_var126 * tr2_var231.wid] & 4 == 0) {
+                    if (!(infCx >= 0 && infCx < levelMap18.wid && infCenterCy >= 0 && infCenterCy < levelMap18.hei) || levelMap18.hasColl(infCx, infCenterCy) && levelMap18.collisions[infCx + infCenterCy * levelMap18.wid] & 4 == 0) {
                         if (tr2_rtFlag0) {
                             if ((this : Entity)._level == null) {
-                                tr2_var35 = null;
+                                levelMap19 = null;
                             } else {
-                                tr2_var35 = (this : Entity)._level.map;
+                                levelMap19 = (this : Entity)._level.map;
                             }
-                            if (tr2_var115 >= 0 && tr2_var115 < tr2_var35.wid && tr2_var126 >= 0 && tr2_var126 < tr2_var35.hei) {
-                                if (tr2_var35.collisions[tr2_var115 + tr2_var126 * tr2_var35.wid] & 8 != 0) {
-                                    if (tr2_var35.hasColl(tr2_var115, tr2_var126 + 1)) {
-                                        var tr2_rtIndex = tr2_var126 - 1;
-                                        tr2_var44 = tr2_var115 >= 0 && tr2_var115 < tr2_var35.wid && tr2_rtIndex >= 0 && tr2_rtIndex < tr2_var35.hei && tr2_var35.collisions[tr2_var115 + (tr2_rtIndex) * tr2_var35.wid] & 512 != 0;
+                            if (infCx >= 0 && infCx < levelMap19.wid && infCenterCy >= 0 && infCenterCy < levelMap19.hei) {
+                                if (levelMap19.collisions[infCx + infCenterCy * levelMap19.wid] & 8 != 0) {
+                                    if (levelMap19.hasColl(infCx, infCenterCy + 1)) {
+                                        var tr2_rtIndex = infCenterCy - 1;
+                                        tr2_var44 = infCx >= 0 && infCx < levelMap19.wid && tr2_rtIndex >= 0 && tr2_rtIndex < levelMap19.hei && levelMap19.collisions[infCx + (tr2_rtIndex) * levelMap19.wid] & 512 != 0;
                                     } else {
                                         tr2_var44 = true;
                                     }
@@ -1558,17 +1558,17 @@ class Earthquaker extends en.Mob {
                     var tr2_var45: Bool;
                     if (!tr2_var44) {
                         if ((this : Entity)._level == null) {
-                            tr2_var322 = null;
+                            levelMap20 = null;
                         } else {
-                            tr2_var322 = (this : Entity)._level.map;
+                            levelMap20 = (this : Entity)._level.map;
                         }
                         var tr2_var324: Int = cast(tr2_rtLimit0, Int);
-                        var tr2_var327: Int = tr2_var115 + tr2_var126 * tr2_var322.wid;
-                        if (tr2_var327 >= tr2_var322.fastSpots.length) {
+                        var cellIdx: Int = infCx + infCenterCy * levelMap20.wid;
+                        if (cellIdx >= levelMap20.fastSpots.length) {
                             tr2_var45 = false;
                         } else {
-                            tr2_var332 = tr2_var322.fastSpots[tr2_var327];
-                            if (tr2_var332 != null && (tr2_var324 > 31 ? tr2_var332.high : tr2_var332.low) & 1 << tr2_var324 != 0) { tr2_var45 = true; } else { tr2_var45 = false; }
+                            fastSpot2 = levelMap20.fastSpots[cellIdx];
+                            if (fastSpot2 != null && (tr2_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr2_var324 != 0) { tr2_var45 = true; } else { tr2_var45 = false; }
                         }
                     } else {
                         tr2_var45 = true;
@@ -1580,16 +1580,16 @@ class Earthquaker extends en.Mob {
                 if (tr2_var341) {
                     tr0_var361_2 = false;
                 } else {
-                    var tr2_var344: Int = tr2_var126 - tr2_var106;
-                    var tr2_var345: Int = tr2_var115 - tr2_var95;
-                    var tr2_var347: Int = (tr2_var344 < 0 ? -tr2_var344 : tr2_var344);
-                    var tr2_var349: Int = (tr2_var345 < 0 ? -tr2_var345 : tr2_var345);
-                    var tr2_var350: Bool = tr2_var347 > tr2_var349;
+                    var diff: Int = infCenterCy - centerCy;
+                    var diff2: Int = infCx - cx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var tr2_var350: Bool = absDiff > absDiff2;
                     if (tr2_var350) {
-                        tr2_var127 = tr2_var106;
-                        tr2_var29 = tr2_var95;
-                        tr2_var30 = tr2_var126;
-                        tr2_var31 = tr2_var115;
+                        tr2_var127 = centerCy;
+                        tr2_var29 = cx;
+                        tr2_var30 = infCenterCy;
+                        tr2_var31 = infCx;
                     }
                     if (tr2_var30 < tr2_var127) {
                         var tr2_var351: Int = tr2_var127;
@@ -1599,34 +1599,34 @@ class Earthquaker extends en.Mob {
                         tr2_var29 = tr2_var31;
                         tr2_var31 = tr2_var352;
                     }
-                    var tr2_var353: Int = tr2_var30 - tr2_var127;
-                    var tr2_var354: Int = tr2_var31 - tr2_var29;
-                    var tr2_var356T: Int = (tr2_var354 < 0 ? -tr2_var354 : tr2_var354);
-                    var tr2_var356: Int = Math.floor(tr2_var356T);
-                    var tr2_var360: Int = Math.floor(tr2_var353 / 2.0);
+                    var diff3: Int = tr2_var30 - tr2_var127;
+                    var diff4: Int = tr2_var31 - tr2_var29;
+                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                    var absDiff4: Int = Math.floor(absDiff3);
+                    var tr2_var360: Int = Math.floor(diff3 / 2.0);
                     var tr2_var49: Int = tr2_var29;
                     var tr2_var50: Int = (tr2_var29 < tr2_var31 ? 1 : -1);
                     var tr2_var361: Bool = true;
                     if (tr2_var350) {
-                        for (tr2_var362 in tr2_var127...(tr2_var30 + 1)) {
+                        for (i in tr2_var127...(tr2_var30 + 1)) {
                             if (tr2_rtOwner0._level == null) {
-                                tr2_var364 = null;
+                                levelMap21 = null;
                             } else {
-                                tr2_var364 = tr2_rtOwner0._level.map;
+                                levelMap21 = tr2_rtOwner0._level.map;
                             }
                             var tr2_var58: Bool;
-                            if (!(tr2_var49 >= 0 && tr2_var49 < tr2_var364.wid && tr2_var362 >= 0 && tr2_var362 < tr2_var364.hei) || (tr2_var49 >= 0 && tr2_var49 < tr2_var364.wid && tr2_var362 >= 0 && tr2_var362 < tr2_var364.hei ? tr2_var364.collisions[tr2_var49 + tr2_var362 * tr2_var364.wid] & 1 != 0 : true) && tr2_var364.collisions[tr2_var49 + tr2_var362 * tr2_var364.wid] & 4 == 0) {
+                            if (!(tr2_var49 >= 0 && tr2_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei) || (tr2_var49 >= 0 && tr2_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei ? levelMap21.collisions[tr2_var49 + i * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[tr2_var49 + i * levelMap21.wid] & 4 == 0) {
                                 if (tr2_rtFlag0) {
                                     if (tr2_rtOwner0._level == null) {
-                                        tr2_var397 = null;
+                                        levelMap22 = null;
                                     } else {
-                                        tr2_var397 = tr2_rtOwner0._level.map;
+                                        levelMap22 = tr2_rtOwner0._level.map;
                                     }
-                                    if (tr2_var49 >= 0 && tr2_var49 < tr2_var397.wid && tr2_var362 >= 0 && tr2_var362 < tr2_var397.hei) {
-                                        if (tr2_var397.collisions[tr2_var49 + tr2_var362 * tr2_var397.wid] & 8 != 0) {
-                                            if (tr2_var397.hasColl(tr2_var49, tr2_var362 + 1)) {
-                                                var tr2_rtIndex = tr2_var362 - 1;
-                                                tr2_var58 = tr2_var49 >= 0 && tr2_var49 < tr2_var397.wid && tr2_rtIndex >= 0 && tr2_rtIndex < tr2_var397.hei && tr2_var397.collisions[tr2_var49 + (tr2_rtIndex) * tr2_var397.wid] & 512 != 0;
+                                    if (tr2_var49 >= 0 && tr2_var49 < levelMap22.wid && i >= 0 && i < levelMap22.hei) {
+                                        if (levelMap22.collisions[tr2_var49 + i * levelMap22.wid] & 8 != 0) {
+                                            if (levelMap22.hasColl(tr2_var49, i + 1)) {
+                                                var tr2_rtIndex = i - 1;
+                                                tr2_var58 = tr2_var49 >= 0 && tr2_var49 < levelMap22.wid && tr2_rtIndex >= 0 && tr2_rtIndex < levelMap22.hei && levelMap22.collisions[tr2_var49 + (tr2_rtIndex) * levelMap22.wid] & 512 != 0;
                                             } else {
                                                 tr2_var58 = true;
                                             }
@@ -1645,17 +1645,17 @@ class Earthquaker extends en.Mob {
                             var tr2_var60: Bool;
                             if (!tr2_var58) {
                                 if (tr2_rtOwner0._level == null) {
-                                    tr2_var451 = null;
+                                    levelMap23 = null;
                                 } else {
-                                    tr2_var451 = tr2_rtOwner0._level.map;
+                                    levelMap23 = tr2_rtOwner0._level.map;
                                 }
                                 var tr2_var453: Int = cast(tr2_rtLimit0, Int);
-                                var tr2_var456: Int = tr2_var49 + tr2_var362 * tr2_var451.wid;
-                                if (tr2_var456 >= tr2_var451.fastSpots.length) {
+                                var cellIdx: Int = tr2_var49 + i * levelMap23.wid;
+                                if (cellIdx >= levelMap23.fastSpots.length) {
                                     tr2_var60 = false;
                                 } else {
-                                    tr2_var461 = tr2_var451.fastSpots[tr2_var456];
-                                    if (tr2_var461 != null && (tr2_var453 > 31 ? tr2_var461.high : tr2_var461.low) & 1 << tr2_var453 != 0) { tr2_var60 = true; } else { tr2_var60 = false; }
+                                    fastSpot3 = levelMap23.fastSpots[cellIdx];
+                                    if (fastSpot3 != null && (tr2_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr2_var453 != 0) { tr2_var60 = true; } else { tr2_var60 = false; }
                                 }
                             } else {
                                 tr2_var60 = true;
@@ -1664,33 +1664,33 @@ class Earthquaker extends en.Mob {
                                 tr2_var361 = false;
                                 break;
                             }
-                            var tr2_var471: Int = tr2_var360 - tr2_var356;
-                            tr2_var360 = tr2_var471;
-                            if (tr2_var471 < 0) {
+                            var diff: Int = tr2_var360 - absDiff4;
+                            tr2_var360 = diff;
+                            if (diff < 0) {
                                 tr2_var49 += tr2_var50;
-                                tr2_var360 += tr2_var353;
+                                tr2_var360 += diff3;
                             }
                         }
                     } else {
-                        for (tr2_var478 in tr2_var127...(tr2_var30 + 1)) {
+                        for (i in tr2_var127...(tr2_var30 + 1)) {
                             if (tr2_rtOwner0._level == null) {
-                                tr2_var480 = null;
+                                levelMap24 = null;
                             } else {
-                                tr2_var480 = tr2_rtOwner0._level.map;
+                                levelMap24 = tr2_rtOwner0._level.map;
                             }
                             var tr2_var571: Bool;
-                            if (!(tr2_var478 >= 0 && tr2_var478 < tr2_var480.wid && tr2_var49 >= 0 && tr2_var49 < tr2_var480.hei) || (tr2_var478 >= 0 && tr2_var478 < tr2_var480.wid && tr2_var49 >= 0 && tr2_var49 < tr2_var480.hei ? tr2_var480.collisions[tr2_var478 + tr2_var49 * tr2_var480.wid] & 1 != 0 : true) && tr2_var480.collisions[tr2_var478 + tr2_var49 * tr2_var480.wid] & 4 == 0) {
+                            if (!(i >= 0 && i < levelMap24.wid && tr2_var49 >= 0 && tr2_var49 < levelMap24.hei) || (i >= 0 && i < levelMap24.wid && tr2_var49 >= 0 && tr2_var49 < levelMap24.hei ? levelMap24.collisions[i + tr2_var49 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i + tr2_var49 * levelMap24.wid] & 4 == 0) {
                                 if (tr2_rtFlag0) {
                                     if (tr2_rtOwner0._level == null) {
-                                        tr2_var516 = null;
+                                        levelMap25 = null;
                                     } else {
-                                        tr2_var516 = tr2_rtOwner0._level.map;
+                                        levelMap25 = tr2_rtOwner0._level.map;
                                     }
-                                    if (tr2_var478 >= 0 && tr2_var478 < tr2_var516.wid && tr2_var49 >= 0 && tr2_var49 < tr2_var516.hei) {
-                                        if (tr2_var516.collisions[tr2_var478 + tr2_var49 * tr2_var516.wid] & 8 != 0) {
-                                            if (tr2_var516.hasColl(tr2_var478, tr2_var49 + 1)) {
+                                    if (i >= 0 && i < levelMap25.wid && tr2_var49 >= 0 && tr2_var49 < levelMap25.hei) {
+                                        if (levelMap25.collisions[i + tr2_var49 * levelMap25.wid] & 8 != 0) {
+                                            if (levelMap25.hasColl(i, tr2_var49 + 1)) {
                                                 var tr2_rtIndex = tr2_var49 - 1;
-                                                tr2_var571 = tr2_var478 >= 0 && tr2_var478 < tr2_var516.wid && tr2_rtIndex >= 0 && tr2_rtIndex < tr2_var516.hei && tr2_var516.collisions[tr2_var478 + (tr2_rtIndex) * tr2_var516.wid] & 512 != 0;
+                                                tr2_var571 = i >= 0 && i < levelMap25.wid && tr2_rtIndex >= 0 && tr2_rtIndex < levelMap25.hei && levelMap25.collisions[i + (tr2_rtIndex) * levelMap25.wid] & 512 != 0;
                                             } else {
                                                 tr2_var571 = true;
                                             }
@@ -1709,17 +1709,17 @@ class Earthquaker extends en.Mob {
                             var tr2_var581: Bool;
                             if (!tr2_var571) {
                                 if (tr2_rtOwner0._level == null) {
-                                    tr2_var573 = null;
+                                    levelMap26 = null;
                                 } else {
-                                    tr2_var573 = tr2_rtOwner0._level.map;
+                                    levelMap26 = tr2_rtOwner0._level.map;
                                 }
                                 var tr2_var575: Int = cast(tr2_rtLimit0, Int);
-                                var tr2_var578: Int = tr2_var478 + tr2_var49 * tr2_var573.wid;
-                                if (tr2_var578 >= tr2_var573.fastSpots.length) {
+                                var cellIdx: Int = i + tr2_var49 * levelMap26.wid;
+                                if (cellIdx >= levelMap26.fastSpots.length) {
                                     tr2_var581 = false;
                                 } else {
-                                    tr2_var584 = tr2_var573.fastSpots[tr2_var578];
-                                    if (tr2_var584 != null && (tr2_var575 > 31 ? tr2_var584.high : tr2_var584.low) & 1 << tr2_var575 != 0) { tr2_var581 = true; } else { tr2_var581 = false; }
+                                    fastSpot4 = levelMap26.fastSpots[cellIdx];
+                                    if (fastSpot4 != null && (tr2_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr2_var575 != 0) { tr2_var581 = true; } else { tr2_var581 = false; }
                                 }
                             } else {
                                 tr2_var581 = true;
@@ -1728,35 +1728,35 @@ class Earthquaker extends en.Mob {
                                 tr2_var361 = false;
                                 break;
                             }
-                            var tr2_var594: Int = tr2_var360 - tr2_var356;
-                            tr2_var360 = tr2_var594;
-                            if (tr2_var594 < 0) {
+                            var diff: Int = tr2_var360 - absDiff4;
+                            tr2_var360 = diff;
+                            if (diff < 0) {
                                 tr2_var49 += tr2_var50;
-                                tr2_var360 += tr2_var353;
+                                tr2_var360 += diff3;
                             }
                         }
                     }
                     tr0_var361_2 = tr2_var361;
                 }
             } else {
-                var tr2_var598: Int = tr2_var95;
-                var tr2_var599: Int = tr2_var106;
-                var tr2_var600: Int = tr2_var115;
-                var tr2_var601: Int = tr2_var126;
+                var tr2_var598: Int = cx;
+                var tr2_var599: Int = centerCy;
+                var tr2_var600: Int = infCx;
+                var tr2_var601: Int = infCenterCy;
                 var tr2_var61: ((Int, Int) -> Bool) = (tr2_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                if (!(tr2_var61(tr2_var95, tr2_var106) && tr2_var61(tr2_var115, tr2_var126))) {
+                if (!(tr2_var61(cx, centerCy) && tr2_var61(infCx, infCenterCy))) {
                     tr0_var361_2 = false;
                 } else {
-                    var tr2_var605: Int = tr2_var126 - tr2_var106;
-                    var tr2_var606: Int = tr2_var115 - tr2_var95;
-                    var tr2_var608: Int = (tr2_var605 < 0 ? -tr2_var605 : tr2_var605);
-                    var tr2_var610: Int = (tr2_var606 < 0 ? -tr2_var606 : tr2_var606);
-                    var tr2_var611: Bool = tr2_var608 > tr2_var610;
+                    var diff: Int = infCenterCy - centerCy;
+                    var diff2: Int = infCx - cx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var tr2_var611: Bool = absDiff > absDiff2;
                     if (tr2_var611) {
-                        tr2_var598 = tr2_var106;
-                        tr2_var599 = tr2_var95;
-                        tr2_var600 = tr2_var126;
-                        tr2_var601 = tr2_var115;
+                        tr2_var598 = centerCy;
+                        tr2_var599 = cx;
+                        tr2_var600 = infCenterCy;
+                        tr2_var601 = infCx;
                     }
                     if (tr2_var600 < tr2_var598) {
                         var tr2_var612: Int = tr2_var598;
@@ -1766,38 +1766,38 @@ class Earthquaker extends en.Mob {
                         tr2_var599 = tr2_var601;
                         tr2_var601 = tr2_var613;
                     }
-                    var tr2_var614: Int = tr2_var600 - tr2_var598;
-                    var tr2_var615: Int = tr2_var601 - tr2_var599;
-                    var tr2_var619T: Int = (tr2_var615 < 0 ? -tr2_var615 : tr2_var615);
-                    var tr2_var619: Int = Math.floor(tr2_var619T);
-                    var tr2_var623: Int = Math.floor(tr2_var614 / 2.0);
+                    var diff3: Int = tr2_var600 - tr2_var598;
+                    var diff4: Int = tr2_var601 - tr2_var599;
+                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                    var absDiff4: Int = Math.floor(absDiff3);
+                    var tr2_var623: Int = Math.floor(diff3 / 2.0);
                     var tr2_var624: Int = tr2_var599;
                     var tr2_var625: Int = (tr2_var599 < tr2_var601 ? 1 : -1);
                     var tr2_var626: Bool = true;
                     if (tr2_var611) {
-                        for (tr2_var630 in tr2_var598...(tr2_var600 + 1)) {
-                            if (!tr2_var61(tr2_var624, tr2_var630)) {
+                        for (i in tr2_var598...(tr2_var600 + 1)) {
+                            if (!tr2_var61(tr2_var624, i)) {
                                 tr2_var626 = false;
                                 break;
                             }
-                            var tr2_var633: Int = tr2_var623 - tr2_var619;
-                            tr2_var623 = tr2_var633;
-                            if (tr2_var633 < 0) {
+                            var diff: Int = tr2_var623 - absDiff4;
+                            tr2_var623 = diff;
+                            if (diff < 0) {
                                 tr2_var624 += tr2_var625;
-                                tr2_var623 += tr2_var614;
+                                tr2_var623 += diff3;
                             }
                         }
                     } else {
-                        for (tr2_var640 in tr2_var598...(tr2_var600 + 1)) {
-                            if (!tr2_var61(tr2_var640, tr2_var624)) {
+                        for (i in tr2_var598...(tr2_var600 + 1)) {
+                            if (!tr2_var61(i, tr2_var624)) {
                                 tr2_var626 = false;
                                 break;
                             }
-                            var tr2_var643: Int = tr2_var623 - tr2_var619;
-                            tr2_var623 = tr2_var643;
-                            if (tr2_var643 < 0) {
+                            var diff: Int = tr2_var623 - absDiff4;
+                            tr2_var623 = diff;
+                            if (diff < 0) {
                                 tr2_var624 += tr2_var625;
-                                tr2_var623 += tr2_var614;
+                                tr2_var623 += diff3;
                             }
                         }
                     }
@@ -1865,29 +1865,29 @@ class Earthquaker extends en.Mob {
         return;
     };
         atk3.dynOnExecute = (inf) -> {
-        var value6: Float;
+        var absDiff: Float;
         var left2: Int;
         var pf: Platform;
         var d: Int;
         atk3.playHitSfx(null, null);
-        var value4: Float = cast(inf3.props.bump, Float) * this.dir;
+        var bump: Float = cast(inf3.props.bump, Float) * this.dir;
         if (this.life > 0 && !this.destroyed) {
-            var n55: Int = (value4 > 0.0 ? 1 : -1);
-            var n: Float = 0.5 + (this.dx + this.bdx + (value4 < 0.0 ? -value4 : value4)) * 5.0;
+            var signBump: Int = (bump > 0.0 ? 1 : -1);
+            var n: Float = 0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0;
             if (this.get_pf() == null) {
-                value6 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value5: Float = this.cx + this.xr;
-                if (n55 == -1) {
+                var cellX: Float = this.cx + this.xr;
+                if (signBump == -1) {
                     left2 = this.get_pf().left;
                 } else {
                     pf = this.get_pf();
                     left2 = pf.left + pf.wid - 1 + 1;
                 }
-                value6 = hxd.Math.abs((value5 - left2 : Float));
+                absDiff = hxd.Math.abs((cellX - left2 : Float));
             }
-            if (n < value6) {
-                this.bump(value4, 0.0, true);
+            if (n < absDiff) {
+                this.bump(bump, 0.0, true);
             }
         }
         this.legHitAt((this.cx + this.xr) * 24.0 + this.dir * 24 * 3, (this.cy + this.yr) * 24.0, true);
@@ -2014,71 +2014,71 @@ class Earthquaker extends en.Mob {
         var n51: Int;
         var n52: Int;
         var this2: Entity = this;
-        var tr3_var9: level.LevelMap;
-        var tr3_var129: level.LevelMap;
-        var tr3_var16: level.LevelMap;
-        var tr3_var215: level.LevelMap;
-        var tr3_var41: level.LevelTypes.SpotFlags;
-        var tr3_var231: level.LevelMap;
-        var tr3_var35: level.LevelMap;
-        var tr3_var322: level.LevelMap;
-        var tr3_var332: level.LevelTypes.SpotFlags;
+        var levelMap14: level.LevelMap;
+        var levelMap15: level.LevelMap;
+        var levelMap16: level.LevelMap;
+        var levelMap17: level.LevelMap;
+        var fastSpot: level.LevelTypes.SpotFlags;
+        var levelMap18: level.LevelMap;
+        var levelMap19: level.LevelMap;
+        var levelMap20: level.LevelMap;
+        var fastSpot2: level.LevelTypes.SpotFlags;
         var tr3_var354: Int;
-        var tr3_var364: level.LevelMap;
-        var tr3_var397: level.LevelMap;
-        var tr3_var451: level.LevelMap;
-        var tr3_var461: level.LevelTypes.SpotFlags;
-        var tr3_var480: level.LevelMap;
-        var tr3_var516: level.LevelMap;
-        var tr3_var573: level.LevelMap;
-        var tr3_var584: level.LevelTypes.SpotFlags;
+        var levelMap21: level.LevelMap;
+        var levelMap22: level.LevelMap;
+        var levelMap23: level.LevelMap;
+        var fastSpot3: level.LevelTypes.SpotFlags;
+        var levelMap24: level.LevelMap;
+        var levelMap25: level.LevelMap;
+        var levelMap26: level.LevelMap;
+        var fastSpot4: level.LevelTypes.SpotFlags;
         var tr3_var615: Int;
         var tr3_rtFlag0:Bool = false;
         var tr3_rtLimit0:Null<Int> = null;
         var tr3_rtOwner0:Entity = this;
-        var tr3_var13: Bool;
+        var hasColl: Bool;
         if (Std.is(inf, en.inter.Door) || Std.is(inf, en.active.EtheralDoorSocle)) {
             if (this._level == null) {
-                tr3_var9 = null;
+                levelMap14 = null;
             } else {
-                tr3_var9 = this._level.map;
+                levelMap14 = this._level.map;
             }
             var tr3_eCx: Int = inf.cx;
             var tr3_eCy: Int = inf.cy;
-            tr3_var13 = tr3_var9.hasColl(tr3_eCx, tr3_eCy);
+            hasColl = levelMap14.hasColl(tr3_eCx, tr3_eCy);
         } else {
-            tr3_var13 = false;
+            hasColl = false;
         }
-        if (tr3_var13) {
+        if (hasColl) {
             tr0_var361_2 = this.sightCheckCase(inf.cx - 1, inf.cy, (null : Null<Int>)) || this.sightCheckCase(inf.cx + 1, inf.cy, (null : Null<Int>));
         } else {
-            var tr3_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-            var tr3_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-            var tr3_var115: Int = Std.int((inf.cx + inf.xr) * 24.0 / 24.0);
-            var tr3_var126: Int = Std.int(((inf.cy + inf.yr) * 24.0 - inf.hei * 0.5) / 24.0);
+            var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+            var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+            var infCx: Int = Std.int((inf.cx + inf.xr) * 24.0 / 24.0);
+            var infCenterCy: Int = Std.int(((inf.cy + inf.yr) * 24.0 - inf.hei * 0.5) / 24.0);
             if (tr3_rtLimit0 != null) {
-                var tr3_var127: Int = tr3_var95;
-                var tr3_var29: Int = tr3_var106;
-                var tr3_var30: Int = tr3_var115;
-                var tr3_var31: Int = tr3_var126;
+                var tr3_var127: Int = cx;
+                var tr3_var29: Int = centerCy;
+                var tr3_var30: Int = infCx;
+                var tr3_var31: Int = infCenterCy;
                 if ((this : Entity)._level == null) {
-                    tr3_var129 = null;
+                    levelMap15 = null;
                 } else {
-                    tr3_var129 = (this : Entity)._level.map;
+                    levelMap15 = (this : Entity)._level.map;
                 }
                 var tr3_var37: Bool;
-                if (!(tr3_var95 >= 0 && tr3_var95 < tr3_var129.wid && tr3_var106 >= 0 && tr3_var106 < tr3_var129.hei) || tr3_var129.hasColl(tr3_var95, tr3_var106) && tr3_var129.collisions[tr3_var95 + tr3_var106 * tr3_var129.wid] & 4 == 0) {
+                if (!(cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) || levelMap15.hasColl(cx, centerCy) && levelMap15.collisions[cx + centerCy * levelMap15.wid] & 4 == 0) {
                     if (tr3_rtFlag0) {
                         if ((this : Entity)._level == null) {
-                            tr3_var16 = null;
+                            levelMap16 = null;
                         } else {
-                            tr3_var16 = (this : Entity)._level.map;
+                            levelMap16 = (this : Entity)._level.map;
                         }
-                        if (tr3_var95 >= 0 && tr3_var95 < tr3_var16.wid && tr3_var106 >= 0 && tr3_var106 < tr3_var16.hei) {
-                            if (tr3_var16.collisions[tr3_var95 + tr3_var106 * tr3_var16.wid] & 8 != 0) {
-                                if (tr3_var16.hasColl(tr3_var95, tr3_var106 + 1)) {
-                                    var tr3_rtIndex = tr3_var106 - 1;
-                                    tr3_var37 = tr3_var95 >= 0 && tr3_var95 < tr3_var16.wid && tr3_rtIndex >= 0 && tr3_rtIndex < tr3_var16.hei && tr3_var16.collisions[tr3_var95 + (tr3_rtIndex) * tr3_var16.wid] & 512 != 0;
+                        if (cx >= 0 && cx < levelMap16.wid && centerCy >= 0 && centerCy < levelMap16.hei) {
+                            if (levelMap16.collisions[cx + centerCy * levelMap16.wid] & 8 != 0) {
+                                if (levelMap16.hasColl(cx, centerCy + 1)) {
+                                    var tr3_rtIndex = centerCy - 1;
+                                    tr3_var37 = cx >= 0 && cx < levelMap16.wid && tr3_rtIndex >= 0 && tr3_rtIndex < levelMap16.hei && levelMap16.collisions[cx + (tr3_rtIndex) * levelMap16.wid] & 512 != 0;
                                 } else {
                                     tr3_var37 = true;
                                 }
@@ -2097,17 +2097,17 @@ class Earthquaker extends en.Mob {
                 var tr3_var40: Bool;
                 if (!tr3_var37) {
                     if ((this : Entity)._level == null) {
-                        tr3_var215 = null;
+                        levelMap17 = null;
                     } else {
-                        tr3_var215 = (this : Entity)._level.map;
+                        levelMap17 = (this : Entity)._level.map;
                     }
                     var tr3_var217: Int = cast(tr3_rtLimit0, Int);
-                    var tr3_var220: Int = tr3_var95 + tr3_var106 * tr3_var215.wid;
-                    if (tr3_var220 >= tr3_var215.fastSpots.length) {
+                    var cellIdx: Int = cx + centerCy * levelMap17.wid;
+                    if (cellIdx >= levelMap17.fastSpots.length) {
                         tr3_var40 = false;
                     } else {
-                        tr3_var41 = tr3_var215.fastSpots[tr3_var220];
-                        if (tr3_var41 != null && (tr3_var217 > 31 ? tr3_var41.high : tr3_var41.low) & 1 << tr3_var217 != 0) { tr3_var40 = true; } else { tr3_var40 = false; }
+                        fastSpot = levelMap17.fastSpots[cellIdx];
+                        if (fastSpot != null && (tr3_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr3_var217 != 0) { tr3_var40 = true; } else { tr3_var40 = false; }
                     }
                 } else {
                     tr3_var40 = true;
@@ -2115,23 +2115,23 @@ class Earthquaker extends en.Mob {
                 var tr3_var341: Bool;
                 if (tr3_var40) {
                     if ((this : Entity)._level == null) {
-                        tr3_var231 = null;
+                        levelMap18 = null;
                     } else {
-                        tr3_var231 = (this : Entity)._level.map;
+                        levelMap18 = (this : Entity)._level.map;
                     }
                     var tr3_var44: Bool;
-                    if (!(tr3_var115 >= 0 && tr3_var115 < tr3_var231.wid && tr3_var126 >= 0 && tr3_var126 < tr3_var231.hei) || tr3_var231.hasColl(tr3_var115, tr3_var126) && tr3_var231.collisions[tr3_var115 + tr3_var126 * tr3_var231.wid] & 4 == 0) {
+                    if (!(infCx >= 0 && infCx < levelMap18.wid && infCenterCy >= 0 && infCenterCy < levelMap18.hei) || levelMap18.hasColl(infCx, infCenterCy) && levelMap18.collisions[infCx + infCenterCy * levelMap18.wid] & 4 == 0) {
                         if (tr3_rtFlag0) {
                             if ((this : Entity)._level == null) {
-                                tr3_var35 = null;
+                                levelMap19 = null;
                             } else {
-                                tr3_var35 = (this : Entity)._level.map;
+                                levelMap19 = (this : Entity)._level.map;
                             }
-                            if (tr3_var115 >= 0 && tr3_var115 < tr3_var35.wid && tr3_var126 >= 0 && tr3_var126 < tr3_var35.hei) {
-                                if (tr3_var35.collisions[tr3_var115 + tr3_var126 * tr3_var35.wid] & 8 != 0) {
-                                    if (tr3_var35.hasColl(tr3_var115, tr3_var126 + 1)) {
-                                        var tr3_rtIndex = tr3_var126 - 1;
-                                        tr3_var44 = tr3_var115 >= 0 && tr3_var115 < tr3_var35.wid && tr3_rtIndex >= 0 && tr3_rtIndex < tr3_var35.hei && tr3_var35.collisions[tr3_var115 + (tr3_rtIndex) * tr3_var35.wid] & 512 != 0;
+                            if (infCx >= 0 && infCx < levelMap19.wid && infCenterCy >= 0 && infCenterCy < levelMap19.hei) {
+                                if (levelMap19.collisions[infCx + infCenterCy * levelMap19.wid] & 8 != 0) {
+                                    if (levelMap19.hasColl(infCx, infCenterCy + 1)) {
+                                        var tr3_rtIndex = infCenterCy - 1;
+                                        tr3_var44 = infCx >= 0 && infCx < levelMap19.wid && tr3_rtIndex >= 0 && tr3_rtIndex < levelMap19.hei && levelMap19.collisions[infCx + (tr3_rtIndex) * levelMap19.wid] & 512 != 0;
                                     } else {
                                         tr3_var44 = true;
                                     }
@@ -2150,17 +2150,17 @@ class Earthquaker extends en.Mob {
                     var tr3_var45: Bool;
                     if (!tr3_var44) {
                         if ((this : Entity)._level == null) {
-                            tr3_var322 = null;
+                            levelMap20 = null;
                         } else {
-                            tr3_var322 = (this : Entity)._level.map;
+                            levelMap20 = (this : Entity)._level.map;
                         }
                         var tr3_var324: Int = cast(tr3_rtLimit0, Int);
-                        var tr3_var327: Int = tr3_var115 + tr3_var126 * tr3_var322.wid;
-                        if (tr3_var327 >= tr3_var322.fastSpots.length) {
+                        var cellIdx: Int = infCx + infCenterCy * levelMap20.wid;
+                        if (cellIdx >= levelMap20.fastSpots.length) {
                             tr3_var45 = false;
                         } else {
-                            tr3_var332 = tr3_var322.fastSpots[tr3_var327];
-                            if (tr3_var332 != null && (tr3_var324 > 31 ? tr3_var332.high : tr3_var332.low) & 1 << tr3_var324 != 0) { tr3_var45 = true; } else { tr3_var45 = false; }
+                            fastSpot2 = levelMap20.fastSpots[cellIdx];
+                            if (fastSpot2 != null && (tr3_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr3_var324 != 0) { tr3_var45 = true; } else { tr3_var45 = false; }
                         }
                     } else {
                         tr3_var45 = true;
@@ -2172,16 +2172,16 @@ class Earthquaker extends en.Mob {
                 if (tr3_var341) {
                     tr0_var361_2 = false;
                 } else {
-                    var tr3_var344: Int = tr3_var126 - tr3_var106;
-                    var tr3_var345: Int = tr3_var115 - tr3_var95;
-                    var tr3_var347: Int = (tr3_var344 < 0 ? -tr3_var344 : tr3_var344);
-                    var tr3_var349: Int = (tr3_var345 < 0 ? -tr3_var345 : tr3_var345);
-                    var tr3_var350: Bool = tr3_var347 > tr3_var349;
+                    var diff: Int = infCenterCy - centerCy;
+                    var diff2: Int = infCx - cx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var tr3_var350: Bool = absDiff > absDiff2;
                     if (tr3_var350) {
-                        tr3_var127 = tr3_var106;
-                        tr3_var29 = tr3_var95;
-                        tr3_var30 = tr3_var126;
-                        tr3_var31 = tr3_var115;
+                        tr3_var127 = centerCy;
+                        tr3_var29 = cx;
+                        tr3_var30 = infCenterCy;
+                        tr3_var31 = infCx;
                     }
                     if (tr3_var30 < tr3_var127) {
                         var tr3_var351: Int = tr3_var127;
@@ -2191,34 +2191,34 @@ class Earthquaker extends en.Mob {
                         tr3_var29 = tr3_var31;
                         tr3_var31 = tr3_var352;
                     }
-                    var tr3_var353: Int = tr3_var30 - tr3_var127;
-                    var tr3_var354: Int = tr3_var31 - tr3_var29;
-                    var tr3_var356T: Int = (tr3_var354 < 0 ? -tr3_var354 : tr3_var354);
-                    var tr3_var356: Int = Math.floor(tr3_var356T);
-                    var tr3_var360: Int = Math.floor(tr3_var353 / 2.0);
+                    var diff3: Int = tr3_var30 - tr3_var127;
+                    var diff4: Int = tr3_var31 - tr3_var29;
+                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                    var absDiff4: Int = Math.floor(absDiff3);
+                    var tr3_var360: Int = Math.floor(diff3 / 2.0);
                     var tr3_var49: Int = tr3_var29;
                     var tr3_var50: Int = (tr3_var29 < tr3_var31 ? 1 : -1);
                     var tr3_var361: Bool = true;
                     if (tr3_var350) {
-                        for (tr3_var362 in tr3_var127...(tr3_var30 + 1)) {
+                        for (i in tr3_var127...(tr3_var30 + 1)) {
                             if (tr3_rtOwner0._level == null) {
-                                tr3_var364 = null;
+                                levelMap21 = null;
                             } else {
-                                tr3_var364 = tr3_rtOwner0._level.map;
+                                levelMap21 = tr3_rtOwner0._level.map;
                             }
                             var tr3_var58: Bool;
-                            if (!(tr3_var49 >= 0 && tr3_var49 < tr3_var364.wid && tr3_var362 >= 0 && tr3_var362 < tr3_var364.hei) || (tr3_var49 >= 0 && tr3_var49 < tr3_var364.wid && tr3_var362 >= 0 && tr3_var362 < tr3_var364.hei ? tr3_var364.collisions[tr3_var49 + tr3_var362 * tr3_var364.wid] & 1 != 0 : true) && tr3_var364.collisions[tr3_var49 + tr3_var362 * tr3_var364.wid] & 4 == 0) {
+                            if (!(tr3_var49 >= 0 && tr3_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei) || (tr3_var49 >= 0 && tr3_var49 < levelMap21.wid && i >= 0 && i < levelMap21.hei ? levelMap21.collisions[tr3_var49 + i * levelMap21.wid] & 1 != 0 : true) && levelMap21.collisions[tr3_var49 + i * levelMap21.wid] & 4 == 0) {
                                 if (tr3_rtFlag0) {
                                     if (tr3_rtOwner0._level == null) {
-                                        tr3_var397 = null;
+                                        levelMap22 = null;
                                     } else {
-                                        tr3_var397 = tr3_rtOwner0._level.map;
+                                        levelMap22 = tr3_rtOwner0._level.map;
                                     }
-                                    if (tr3_var49 >= 0 && tr3_var49 < tr3_var397.wid && tr3_var362 >= 0 && tr3_var362 < tr3_var397.hei) {
-                                        if (tr3_var397.collisions[tr3_var49 + tr3_var362 * tr3_var397.wid] & 8 != 0) {
-                                            if (tr3_var397.hasColl(tr3_var49, tr3_var362 + 1)) {
-                                                var tr3_rtIndex = tr3_var362 - 1;
-                                                tr3_var58 = tr3_var49 >= 0 && tr3_var49 < tr3_var397.wid && tr3_rtIndex >= 0 && tr3_rtIndex < tr3_var397.hei && tr3_var397.collisions[tr3_var49 + (tr3_rtIndex) * tr3_var397.wid] & 512 != 0;
+                                    if (tr3_var49 >= 0 && tr3_var49 < levelMap22.wid && i >= 0 && i < levelMap22.hei) {
+                                        if (levelMap22.collisions[tr3_var49 + i * levelMap22.wid] & 8 != 0) {
+                                            if (levelMap22.hasColl(tr3_var49, i + 1)) {
+                                                var tr3_rtIndex = i - 1;
+                                                tr3_var58 = tr3_var49 >= 0 && tr3_var49 < levelMap22.wid && tr3_rtIndex >= 0 && tr3_rtIndex < levelMap22.hei && levelMap22.collisions[tr3_var49 + (tr3_rtIndex) * levelMap22.wid] & 512 != 0;
                                             } else {
                                                 tr3_var58 = true;
                                             }
@@ -2237,17 +2237,17 @@ class Earthquaker extends en.Mob {
                             var tr3_var60: Bool;
                             if (!tr3_var58) {
                                 if (tr3_rtOwner0._level == null) {
-                                    tr3_var451 = null;
+                                    levelMap23 = null;
                                 } else {
-                                    tr3_var451 = tr3_rtOwner0._level.map;
+                                    levelMap23 = tr3_rtOwner0._level.map;
                                 }
                                 var tr3_var453: Int = cast(tr3_rtLimit0, Int);
-                                var tr3_var456: Int = tr3_var49 + tr3_var362 * tr3_var451.wid;
-                                if (tr3_var456 >= tr3_var451.fastSpots.length) {
+                                var cellIdx: Int = tr3_var49 + i * levelMap23.wid;
+                                if (cellIdx >= levelMap23.fastSpots.length) {
                                     tr3_var60 = false;
                                 } else {
-                                    tr3_var461 = tr3_var451.fastSpots[tr3_var456];
-                                    if (tr3_var461 != null && (tr3_var453 > 31 ? tr3_var461.high : tr3_var461.low) & 1 << tr3_var453 != 0) { tr3_var60 = true; } else { tr3_var60 = false; }
+                                    fastSpot3 = levelMap23.fastSpots[cellIdx];
+                                    if (fastSpot3 != null && (tr3_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr3_var453 != 0) { tr3_var60 = true; } else { tr3_var60 = false; }
                                 }
                             } else {
                                 tr3_var60 = true;
@@ -2256,33 +2256,33 @@ class Earthquaker extends en.Mob {
                                 tr3_var361 = false;
                                 break;
                             }
-                            var tr3_var471: Int = tr3_var360 - tr3_var356;
-                            tr3_var360 = tr3_var471;
-                            if (tr3_var471 < 0) {
+                            var diff: Int = tr3_var360 - absDiff4;
+                            tr3_var360 = diff;
+                            if (diff < 0) {
                                 tr3_var49 += tr3_var50;
-                                tr3_var360 += tr3_var353;
+                                tr3_var360 += diff3;
                             }
                         }
                     } else {
-                        for (tr3_var478 in tr3_var127...(tr3_var30 + 1)) {
+                        for (i in tr3_var127...(tr3_var30 + 1)) {
                             if (tr3_rtOwner0._level == null) {
-                                tr3_var480 = null;
+                                levelMap24 = null;
                             } else {
-                                tr3_var480 = tr3_rtOwner0._level.map;
+                                levelMap24 = tr3_rtOwner0._level.map;
                             }
                             var tr3_var571: Bool;
-                            if (!(tr3_var478 >= 0 && tr3_var478 < tr3_var480.wid && tr3_var49 >= 0 && tr3_var49 < tr3_var480.hei) || (tr3_var478 >= 0 && tr3_var478 < tr3_var480.wid && tr3_var49 >= 0 && tr3_var49 < tr3_var480.hei ? tr3_var480.collisions[tr3_var478 + tr3_var49 * tr3_var480.wid] & 1 != 0 : true) && tr3_var480.collisions[tr3_var478 + tr3_var49 * tr3_var480.wid] & 4 == 0) {
+                            if (!(i >= 0 && i < levelMap24.wid && tr3_var49 >= 0 && tr3_var49 < levelMap24.hei) || (i >= 0 && i < levelMap24.wid && tr3_var49 >= 0 && tr3_var49 < levelMap24.hei ? levelMap24.collisions[i + tr3_var49 * levelMap24.wid] & 1 != 0 : true) && levelMap24.collisions[i + tr3_var49 * levelMap24.wid] & 4 == 0) {
                                 if (tr3_rtFlag0) {
                                     if (tr3_rtOwner0._level == null) {
-                                        tr3_var516 = null;
+                                        levelMap25 = null;
                                     } else {
-                                        tr3_var516 = tr3_rtOwner0._level.map;
+                                        levelMap25 = tr3_rtOwner0._level.map;
                                     }
-                                    if (tr3_var478 >= 0 && tr3_var478 < tr3_var516.wid && tr3_var49 >= 0 && tr3_var49 < tr3_var516.hei) {
-                                        if (tr3_var516.collisions[tr3_var478 + tr3_var49 * tr3_var516.wid] & 8 != 0) {
-                                            if (tr3_var516.hasColl(tr3_var478, tr3_var49 + 1)) {
+                                    if (i >= 0 && i < levelMap25.wid && tr3_var49 >= 0 && tr3_var49 < levelMap25.hei) {
+                                        if (levelMap25.collisions[i + tr3_var49 * levelMap25.wid] & 8 != 0) {
+                                            if (levelMap25.hasColl(i, tr3_var49 + 1)) {
                                                 var tr3_rtIndex = tr3_var49 - 1;
-                                                tr3_var571 = tr3_var478 >= 0 && tr3_var478 < tr3_var516.wid && tr3_rtIndex >= 0 && tr3_rtIndex < tr3_var516.hei && tr3_var516.collisions[tr3_var478 + (tr3_rtIndex) * tr3_var516.wid] & 512 != 0;
+                                                tr3_var571 = i >= 0 && i < levelMap25.wid && tr3_rtIndex >= 0 && tr3_rtIndex < levelMap25.hei && levelMap25.collisions[i + (tr3_rtIndex) * levelMap25.wid] & 512 != 0;
                                             } else {
                                                 tr3_var571 = true;
                                             }
@@ -2301,17 +2301,17 @@ class Earthquaker extends en.Mob {
                             var tr3_var581: Bool;
                             if (!tr3_var571) {
                                 if (tr3_rtOwner0._level == null) {
-                                    tr3_var573 = null;
+                                    levelMap26 = null;
                                 } else {
-                                    tr3_var573 = tr3_rtOwner0._level.map;
+                                    levelMap26 = tr3_rtOwner0._level.map;
                                 }
                                 var tr3_var575: Int = cast(tr3_rtLimit0, Int);
-                                var tr3_var578: Int = tr3_var478 + tr3_var49 * tr3_var573.wid;
-                                if (tr3_var578 >= tr3_var573.fastSpots.length) {
+                                var cellIdx: Int = i + tr3_var49 * levelMap26.wid;
+                                if (cellIdx >= levelMap26.fastSpots.length) {
                                     tr3_var581 = false;
                                 } else {
-                                    tr3_var584 = tr3_var573.fastSpots[tr3_var578];
-                                    if (tr3_var584 != null && (tr3_var575 > 31 ? tr3_var584.high : tr3_var584.low) & 1 << tr3_var575 != 0) { tr3_var581 = true; } else { tr3_var581 = false; }
+                                    fastSpot4 = levelMap26.fastSpots[cellIdx];
+                                    if (fastSpot4 != null && (tr3_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr3_var575 != 0) { tr3_var581 = true; } else { tr3_var581 = false; }
                                 }
                             } else {
                                 tr3_var581 = true;
@@ -2320,35 +2320,35 @@ class Earthquaker extends en.Mob {
                                 tr3_var361 = false;
                                 break;
                             }
-                            var tr3_var594: Int = tr3_var360 - tr3_var356;
-                            tr3_var360 = tr3_var594;
-                            if (tr3_var594 < 0) {
+                            var diff: Int = tr3_var360 - absDiff4;
+                            tr3_var360 = diff;
+                            if (diff < 0) {
                                 tr3_var49 += tr3_var50;
-                                tr3_var360 += tr3_var353;
+                                tr3_var360 += diff3;
                             }
                         }
                     }
                     tr0_var361_2 = tr3_var361;
                 }
             } else {
-                var tr3_var598: Int = tr3_var95;
-                var tr3_var599: Int = tr3_var106;
-                var tr3_var600: Int = tr3_var115;
-                var tr3_var601: Int = tr3_var126;
+                var tr3_var598: Int = cx;
+                var tr3_var599: Int = centerCy;
+                var tr3_var600: Int = infCx;
+                var tr3_var601: Int = infCenterCy;
                 var tr3_var61: ((Int, Int) -> Bool) = (tr3_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                if (!(tr3_var61(tr3_var95, tr3_var106) && tr3_var61(tr3_var115, tr3_var126))) {
+                if (!(tr3_var61(cx, centerCy) && tr3_var61(infCx, infCenterCy))) {
                     tr0_var361_2 = false;
                 } else {
-                    var tr3_var605: Int = tr3_var126 - tr3_var106;
-                    var tr3_var606: Int = tr3_var115 - tr3_var95;
-                    var tr3_var608: Int = (tr3_var605 < 0 ? -tr3_var605 : tr3_var605);
-                    var tr3_var610: Int = (tr3_var606 < 0 ? -tr3_var606 : tr3_var606);
-                    var tr3_var611: Bool = tr3_var608 > tr3_var610;
+                    var diff: Int = infCenterCy - centerCy;
+                    var diff2: Int = infCx - cx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var tr3_var611: Bool = absDiff > absDiff2;
                     if (tr3_var611) {
-                        tr3_var598 = tr3_var106;
-                        tr3_var599 = tr3_var95;
-                        tr3_var600 = tr3_var126;
-                        tr3_var601 = tr3_var115;
+                        tr3_var598 = centerCy;
+                        tr3_var599 = cx;
+                        tr3_var600 = infCenterCy;
+                        tr3_var601 = infCx;
                     }
                     if (tr3_var600 < tr3_var598) {
                         var tr3_var612: Int = tr3_var598;
@@ -2358,38 +2358,38 @@ class Earthquaker extends en.Mob {
                         tr3_var599 = tr3_var601;
                         tr3_var601 = tr3_var613;
                     }
-                    var tr3_var614: Int = tr3_var600 - tr3_var598;
-                    var tr3_var615: Int = tr3_var601 - tr3_var599;
-                    var tr3_var619T: Int = (tr3_var615 < 0 ? -tr3_var615 : tr3_var615);
-                    var tr3_var619: Int = Math.floor(tr3_var619T);
-                    var tr3_var623: Int = Math.floor(tr3_var614 / 2.0);
+                    var diff3: Int = tr3_var600 - tr3_var598;
+                    var diff4: Int = tr3_var601 - tr3_var599;
+                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                    var absDiff4: Int = Math.floor(absDiff3);
+                    var tr3_var623: Int = Math.floor(diff3 / 2.0);
                     var tr3_var624: Int = tr3_var599;
                     var tr3_var625: Int = (tr3_var599 < tr3_var601 ? 1 : -1);
                     var tr3_var626: Bool = true;
                     if (tr3_var611) {
-                        for (tr3_var630 in tr3_var598...(tr3_var600 + 1)) {
-                            if (!tr3_var61(tr3_var624, tr3_var630)) {
+                        for (i in tr3_var598...(tr3_var600 + 1)) {
+                            if (!tr3_var61(tr3_var624, i)) {
                                 tr3_var626 = false;
                                 break;
                             }
-                            var tr3_var633: Int = tr3_var623 - tr3_var619;
-                            tr3_var623 = tr3_var633;
-                            if (tr3_var633 < 0) {
+                            var diff: Int = tr3_var623 - absDiff4;
+                            tr3_var623 = diff;
+                            if (diff < 0) {
                                 tr3_var624 += tr3_var625;
-                                tr3_var623 += tr3_var614;
+                                tr3_var623 += diff3;
                             }
                         }
                     } else {
-                        for (tr3_var640 in tr3_var598...(tr3_var600 + 1)) {
-                            if (!tr3_var61(tr3_var640, tr3_var624)) {
+                        for (i in tr3_var598...(tr3_var600 + 1)) {
+                            if (!tr3_var61(i, tr3_var624)) {
                                 tr3_var626 = false;
                                 break;
                             }
-                            var tr3_var643: Int = tr3_var623 - tr3_var619;
-                            tr3_var623 = tr3_var643;
-                            if (tr3_var643 < 0) {
+                            var diff: Int = tr3_var623 - absDiff4;
+                            tr3_var623 = diff;
+                            if (diff < 0) {
                                 tr3_var624 += tr3_var625;
-                                tr3_var623 += tr3_var614;
+                                tr3_var623 += diff3;
                             }
                         }
                     }
@@ -2458,7 +2458,7 @@ class Earthquaker extends en.Mob {
         return;
     };
         atk4.dynOnExecute = (inf) -> {
-        var value9: en.mob.Earthquaker;
+        var earthquaker2: en.mob.Earthquaker;
         var level2: pr.Level;
         var fx2: Fx;
         var value10: Float;
@@ -2484,11 +2484,11 @@ class Earthquaker extends en.Mob {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
         var flag: Bool;
         if (this.spr.groupName == "walk") {
-            var n: Int = this.spr.frame - en.mob.Earthquaker.FOOT_GROUND_F0;
-            if ((n < 0 ? -n : n) > 1) {
-                var n2: Int;
-                n2 = this.spr.frame - en.mob.Earthquaker.FOOT_GROUND_F1;
-                flag = (n2 < 0 ? -n2 : n2) <= 1;
+            var diff: Int = this.spr.frame - en.mob.Earthquaker.FOOT_GROUND_F0;
+            if ((diff < 0 ? -diff : diff) > 1) {
+                var diff: Int;
+                diff = this.spr.frame - en.mob.Earthquaker.FOOT_GROUND_F1;
+                flag = (diff < 0 ? -diff : diff) <= 1;
             } else {
                 flag = true;
             }
@@ -2527,10 +2527,10 @@ class Earthquaker extends en.Mob {
             var b: en.bu.WallFragment;
             b = new en.bu.WallFragment(this, atk, 1.57, cast(inf.props.speed, Float) * (0.8 + Math.random() * 0.3999999999999999), 4146016);
             b.init();
-            var value: Float;
-            value = (x + (0.3 + Math.random() * 0.5)) * 24.0;
+            var x2: Float;
+            x2 = (x + (0.3 + Math.random() * 0.5)) * 24.0;
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-            b.initOrigin(value, levelMap.getCeilY(x, this.fallCy, null, null) * 24);
+            b.initOrigin(x2, levelMap.getCeilY(x, this.fallCy, null, null) * 24);
             var fx2: Fx;
             fx2 = this._level.fx;
             var bCx: Int;
@@ -2551,8 +2551,8 @@ class Earthquaker extends en.Mob {
             value3 = (bCy2 + b.yr) * 24.0;
             var bHei: Float;
             bHei = b.hei;
-            var value4: Float;
-            value4 = value3 - b.hei * 0.5;
+            var y: Float;
+            y = value3 - b.hei * 0.5;
             var bCy3: Int;
             bCy3 = b.cy;
             var bCy4: Float;
@@ -2563,7 +2563,7 @@ class Earthquaker extends en.Mob {
             value5 = bCy4 + b.yr;
             var bHei2: Float;
             bHei2 = b.hei;
-            fx2.wallFragmentExplosion(value2 * 24.0, value4, value5 * 24.0 - b.hei * 0.5 - 15.0, b.color);
+            fx2.wallFragmentExplosion(value2 * 24.0, y, value5 * 24.0 - b.hei * 0.5 - 15.0, b.color);
         }
     }
 
@@ -2571,23 +2571,23 @@ class Earthquaker extends en.Mob {
         super.postUpdate();
         if (this.spr.groupName == "walk" && this.spr.frame != this.lastFrame && (this.spr.frame == en.mob.Earthquaker.FOOT_GROUND_F0 || this.spr.frame == en.mob.Earthquaker.FOOT_GROUND_F1)) {
             var gameHero: en.Hero = this._level.game.hero;
-            var value: Float;
+            var dist: Float;
             if (gameHero == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (gameHero == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            var value5: Float = 1.0 - value / 20.0;
+            var value5: Float = 1.0 - dist / 20.0;
             var int: Float = (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
             this.legHitAt((this.cx + this.xr) * 24.0 + this.dir * 24 * (this.spr.frame == en.mob.Earthquaker.FOOT_GROUND_F0 ? 2.1 : 1.1), (this.cy + this.yr) * 24.0, false);
             this._level.viewport.bumpAng(-1.57, int);

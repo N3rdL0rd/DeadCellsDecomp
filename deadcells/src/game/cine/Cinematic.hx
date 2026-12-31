@@ -505,11 +505,11 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.leftHand.cineStomp();
     }, 0, null);
                 if (bossDoors.length > 0) {
-                    var n: Int;
-                    n = 0;
-                    while (n < bossDoors.length) {
-                        e = bossDoors[n];
-                        n++;
+                    var i: Int;
+                    i = 0;
+                    while (i < bossDoors.length) {
+                        e = bossDoors[i];
+                        i++;
                         this.cm.__add(function(): Void {
         e.closeAndLock(function(): Void {
         });
@@ -618,12 +618,12 @@ class EnterGiantRoom extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2000, null);
-                var n2: Int;
-                n2 = 0;
-                while (n2 < forceFields.length) {
+                var i: Int;
+                i = 0;
+                while (i < forceFields.length) {
                     var e: en.inter.ForceField;
-                    e = forceFields[n2];
-                    n2++;
+                    e = forceFields[i];
+                    i++;
                     this.cm.__add(function(): Void {
         e.close(null);
     }, 0, null);

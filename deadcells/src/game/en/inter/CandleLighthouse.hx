@@ -36,8 +36,8 @@ class CandleLighthouse extends en.Interactive {
             if (this._level != null && (this._level == null ? null : this._level.map) != null) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int = this.cx;
-                var n: Int = this.cy + 1;
-                if (!(levelMap.hasColl(cx2, n) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                var belowCy: Int = this.cy + 1;
+                if (!(levelMap.hasColl(cx2, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                         var cx: Int = this.cx;

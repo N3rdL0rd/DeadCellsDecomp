@@ -30,12 +30,12 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                     var levelMap2: LevelMap = (hero2._level == null ? null : hero2._level.map);
                     var cx2: Int;
                     cx2 = hero2.cx;
-                    var n: Int;
-                    n = hero2.cy + 1;
+                    var belowHeroCy: Int;
+                    belowHeroCy = hero2.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, n)) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowHeroCy)) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
@@ -59,28 +59,28 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
             }
             var hasColl: Bool;
             if (flag) {
-                var map2: LevelMap;
-                map2 = this.hero._level.map;
+                var levelMap: LevelMap;
+                levelMap = this.hero._level.map;
                 var heroCx: Int;
                 heroCx = this.hero.cx;
-                var n2: Int;
-                n2 = this.hero.cy + 1;
-                hasColl = map2.hasColl(heroCx, n2);
+                var belowHeroCy: Int;
+                belowHeroCy = this.hero.cy + 1;
+                hasColl = levelMap.hasColl(heroCx, belowHeroCy);
             } else {
                 hasColl = false;
             }
             var flag2: Bool;
             if (hasColl) {
-                var map3: LevelMap;
-                map3 = this.hero._level.map;
+                var levelMap: LevelMap;
+                levelMap = this.hero._level.map;
                 var heroCx2: Int;
                 heroCx2 = this.hero.cx;
-                var n3: Int;
-                n3 = this.hero.cy + 1;
-                if (heroCx2 >= 0 && heroCx2 < map3.wid && n3 >= 0 && n3 < map3.hei) {
-                    if (map3.collisions[heroCx2 + n3 * map3.wid] & 8 != 0) {
-                        if (map3.hasColl(heroCx2, n3 + 1)) {
-                            flag2 = heroCx2 >= 0 && heroCx2 < map3.wid && n3 - 1 >= 0 && n3 - 1 < map3.hei && map3.collisions[heroCx2 + (n3 - 1) * map3.wid] & 512 != 0;
+                var belowHeroCy: Int;
+                belowHeroCy = this.hero.cy + 1;
+                if (heroCx2 >= 0 && heroCx2 < levelMap.wid && belowHeroCy >= 0 && belowHeroCy < levelMap.hei) {
+                    if (levelMap.collisions[heroCx2 + belowHeroCy * levelMap.wid] & 8 != 0) {
+                        if (levelMap.hasColl(heroCx2, belowHeroCy + 1)) {
+                            flag2 = heroCx2 >= 0 && heroCx2 < levelMap.wid && belowHeroCy - 1 >= 0 && belowHeroCy - 1 < levelMap.hei && levelMap.collisions[heroCx2 + (belowHeroCy - 1) * levelMap.wid] & 512 != 0;
                         } else {
                             flag2 = true;
                         }
@@ -112,12 +112,12 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                             var levelMap5: LevelMap = (hero3._level == null ? null : hero3._level.map);
                             var cx3: Int;
                             cx3 = hero3.cx;
-                            var n4: Int;
-                            n4 = hero3.cy + 1;
+                            var belowHeroCy: Int;
+                            belowHeroCy = hero3.cy + 1;
                             var levelMap6: LevelMap;
                             var cx4: Int;
                             var cy2: Int;
-                            if ((levelMap5.hasColl(cx3, n4)) && hero3.yr >= (hero3._level == null ? null : hero3._level.map).getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0) {
+                            if ((levelMap5.hasColl(cx3, belowHeroCy)) && hero3.yr >= (hero3._level == null ? null : hero3._level.map).getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0) {
                                 flag4 = true;
                             } else {
                                 if (!hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1) {
@@ -140,24 +140,24 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                         flag4 = false;
                     }
                     if (flag4) {
-                        var map4: LevelMap;
-                        map4 = this.hero._level.map;
+                        var levelMap: LevelMap;
+                        levelMap = this.hero._level.map;
                         var heroCx3: Int;
                         heroCx3 = this.hero.cx;
-                        var n5: Int;
-                        n5 = this.hero.cy + 1;
+                        var belowHeroCy: Int;
+                        belowHeroCy = this.hero.cy + 1;
                         var flag5: Bool;
-                        if (map4.hasColl(heroCx3, n5)) {
-                            var map5: LevelMap;
-                            map5 = this.hero._level.map;
+                        if (levelMap.hasColl(heroCx3, belowHeroCy)) {
+                            var levelMap: LevelMap;
+                            levelMap = this.hero._level.map;
                             var heroCx4: Int;
                             heroCx4 = this.hero.cx;
-                            var n6: Int;
-                            n6 = this.hero.cy + 1;
-                            if (heroCx4 >= 0 && heroCx4 < map5.wid && n6 >= 0 && n6 < map5.hei) {
-                                if (map5.collisions[heroCx4 + n6 * map5.wid] & 8 != 0) {
-                                    if (map5.hasColl(heroCx4, n6 + 1)) {
-                                        flag5 = heroCx4 >= 0 && heroCx4 < map5.wid && n6 - 1 >= 0 && n6 - 1 < map5.hei && map5.collisions[heroCx4 + (n6 - 1) * map5.wid] & 512 != 0;
+                            var belowHeroCy: Int;
+                            belowHeroCy = this.hero.cy + 1;
+                            if (heroCx4 >= 0 && heroCx4 < levelMap.wid && belowHeroCy >= 0 && belowHeroCy < levelMap.hei) {
+                                if (levelMap.collisions[heroCx4 + belowHeroCy * levelMap.wid] & 8 != 0) {
+                                    if (levelMap.hasColl(heroCx4, belowHeroCy + 1)) {
+                                        flag5 = heroCx4 >= 0 && heroCx4 < levelMap.wid && belowHeroCy - 1 >= 0 && belowHeroCy - 1 < levelMap.hei && levelMap.collisions[heroCx4 + (belowHeroCy - 1) * levelMap.wid] & 512 != 0;
                                     } else {
                                         flag5 = true;
                                     }
@@ -240,12 +240,12 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                         if (!this.hero.cd.has("diveAttackOrJumpDownHeld")) {
                             this.hero.cd.setF("diveAttackOrJumpDownHeld", (0.1 + 0.1) * this.hero.cd.baseFps, false);
                         } else {
-                            var get3: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("diveAttackOrJumpDownHeld"));
+                            var toolCdInst: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("diveAttackOrJumpDownHeld"));
                             var frames: Float;
-                            if (get3 == null) {
+                            if (toolCdInst == null) {
                                 frames = 0.0;
                             } else {
-                                frames = get3.frames;
+                                frames = toolCdInst.frames;
                             }
                             if (frames / this.hero.cd.baseFps <= 0.1) {
                                 return true;
@@ -290,12 +290,12 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                     var levelMap2:LevelMap = (hero._level == null ? null : hero._level.map);
                     var cx2:Int;
                     cx2 = hero.cx;
-                    var n:Int;
-                    n = hero.cy + 1;
+                    var belowHeroCy:Int;
+                    belowHeroCy = hero.cy + 1;
                     var levelMap3:LevelMap;
                     var cx:Int;
                     var cy:Int;
-                    if (levelMap2.hasColl(cx2, n) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
+                    if (levelMap2.hasColl(cx2, belowHeroCy) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
                         flag2 = true;
                     } else if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
                         if (hero._level == null) {
@@ -320,22 +320,22 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
             flag = false;
         }
         if (flag) {
-            var map:LevelMap = this.hero._level.map;
+            var levelMap:LevelMap = this.hero._level.map;
             var heroCx:Int = this.hero.cx;
-            var n2:Int = this.hero.cy + 1;
+            var belowHeroCy:Int = this.hero.cy + 1;
             var collision:Int;
-            if (heroCx >= 0 && heroCx < map.wid && n2 >= 0 && n2 < map.hei) {
-                collision = map.collisions[heroCx + n2 * map.wid];
+            if (heroCx >= 0 && heroCx < levelMap.wid && belowHeroCy >= 0 && belowHeroCy < levelMap.hei) {
+                collision = levelMap.collisions[heroCx + belowHeroCy * levelMap.wid];
             } else {
                 return false;
             }
             if (collision & 8 == 0) {
                 return false;
             }
-            if (map.hasColl(heroCx, n2 + 1)) {
+            if (levelMap.hasColl(heroCx, belowHeroCy + 1)) {
                 var collision2:Int;
-                if (heroCx >= 0 && heroCx < map.wid && n2 - 1 >= 0 && n2 - 1 < map.hei) {
-                    collision2 = map.collisions[heroCx + (n2 - 1) * map.wid];
+                if (heroCx >= 0 && heroCx < levelMap.wid && belowHeroCy - 1 >= 0 && belowHeroCy - 1 < levelMap.hei) {
+                    collision2 = levelMap.collisions[heroCx + (belowHeroCy - 1) * levelMap.wid];
                 } else {
                     return false;
                 }

@@ -25,19 +25,19 @@ class GuacameleeChicken extends Entity {
         this.speed = speed;
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var value: Float = (cast(hasItem, Bool) ? 99999.0 : 1.0 + Math.random());
-        var frames: Float = Math.ffloor(value * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("chickenJumpOffScreen"));
-        if (get2 == null || !(frames < get2.frames) || !false) {
-            if (frames <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
+        var rand: Float = (cast(hasItem, Bool) ? 99999.0 : 1.0 + Math.random());
+        var frames: Float = Math.ffloor(rand * cd3.baseFps * 1000.0) / 1000.0;
+        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("chickenJumpOffScreen"));
+        if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
+            if (frames <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    cd2.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    cd2.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(#if deadcells_windows 845152256 #else 843055104 #end, frames);

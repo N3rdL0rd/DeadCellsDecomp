@@ -52,14 +52,14 @@ class RichterCastle extends DookuCastle {
         for (i in 0...ctlLimitvar26) {
             var ctlLimitvar29 = 3;
             for (i2 in 0...ctlLimitvar29) {
-                var n7: Int;
-                n7 = n5 + i2 + (n6 + i) * lmap4.wid;
+                var idx: Int;
+                idx = n5 + i2 + (n6 + i) * lmap4.wid;
                 var decoGrid2: Array<Int>;
                 decoGrid2 = lmap4.decoGrid;
                 var n8: Int;
                 n8 = 1 << Type.enumIndex(wallUsed);
-                var ctlCell1385 = decoGrid2[n7];
-                decoGrid2[n7] = ctlCell1385 | n8;
+                var ctlCell1385 = decoGrid2[idx];
+                decoGrid2[idx] = ctlCell1385 | n8;
             }
         }
         var lmap5: LevelMap = this.lmap;
@@ -70,14 +70,14 @@ class RichterCastle extends DookuCastle {
         for (i3 in 0...ctlLimitvar113) {
             var ctlLimitvar116 = 3;
             for (i4 in 0...ctlLimitvar116) {
-                var n11: Int;
-                n11 = n9 + i4 + (n10 + i3) * lmap5.wid;
+                var idx: Int;
+                idx = n9 + i4 + (n10 + i3) * lmap5.wid;
                 var decoGrid3: Array<Int>;
                 decoGrid3 = lmap5.decoGrid;
                 var n12: Int;
                 n12 = 1 << Type.enumIndex(noDeco);
-                var ctlCell2032 = decoGrid3[n11];
-                decoGrid3[n11] = ctlCell2032 | n12;
+                var ctlCell2032 = decoGrid3[idx];
+                decoGrid3[idx] = ctlCell2032 | n12;
             }
         }
         this.level.lAudio.addAmbientPoint(hxd.Res.sfx.env.torch_loop1, px2, py2, 0.1);
@@ -117,21 +117,21 @@ class RichterCastle extends DookuCastle {
                 zXmin = z.xmin;
                 var zYmin: Int;
                 zYmin = z.ymin;
-                var n: Int;
-                n = z.xmax - z.xmin;
-                var n2: Int;
-                n2 = z.ymax - z.ymin;
-                for (i in 0...n2) {
-                    for (i2 in 0...n) {
-                        var n3: Int;
-                        n3 = zXmin + i2 + (zYmin + i) * lmap2.wid;
+                var diff: Int;
+                diff = z.xmax - z.xmin;
+                var diff2: Int;
+                diff2 = z.ymax - z.ymin;
+                for (i in 0...diff2) {
+                    for (i2 in 0...diff) {
+                        var idx: Int;
+                        idx = zXmin + i2 + (zYmin + i) * lmap2.wid;
                         var decoGrid: Array<Int>;
                         decoGrid = lmap2.decoGrid;
                         var n4: Int;
                         n4 = 1 << Type.enumIndex(decorated);
                         var varrmw: Int;
-                        varrmw = decoGrid[n3];
-                        decoGrid[n3] = varrmw | n4;
+                        varrmw = decoGrid[idx];
+                        decoGrid[idx] = varrmw | n4;
                     }
                 }
                 var lmap3: LevelMap;
@@ -151,30 +151,30 @@ class RichterCastle extends DookuCastle {
         var wallUsed: DecoFlag = DecoFlag.WallUsed;
         for (i in 0...hei) {
             for (i2 in 0...wid) {
-                var n: Int;
-                n = cx + i2 + (cy + i) * lmap2.wid;
+                var idx: Int;
+                idx = cx + i2 + (cy + i) * lmap2.wid;
                 var decoGrid2: Array<Int>;
                 decoGrid2 = lmap2.decoGrid;
                 var n2: Int;
                 n2 = 1 << Type.enumIndex(wallUsed);
                 var varrmw: Int;
-                varrmw = decoGrid2[n];
-                decoGrid2[n] = varrmw | n2;
+                varrmw = decoGrid2[idx];
+                decoGrid2[idx] = varrmw | n2;
             }
         }
         var lmap3: LevelMap = this.lmap;
         var noDeco: DecoFlag = DecoFlag.NoDeco;
         for (i3 in 0...hei) {
             for (i4 in 0...wid) {
-                var n3: Int;
-                n3 = cx + i4 + (cy + i3) * lmap3.wid;
+                var idx: Int;
+                idx = cx + i4 + (cy + i3) * lmap3.wid;
                 var decoGrid3: Array<Int>;
                 decoGrid3 = lmap3.decoGrid;
                 var n4: Int;
                 n4 = 1 << Type.enumIndex(noDeco);
                 var varrmw: Int;
-                varrmw = decoGrid3[n3];
-                decoGrid3[n3] = varrmw | n4;
+                varrmw = decoGrid3[idx];
+                decoGrid3[idx] = varrmw | n4;
             }
         }
     }

@@ -16,14 +16,14 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         } else {
             flag = item.getKindId() != null;
         }
-        var flag2: Bool;
+        var hasAmmo: Bool;
         if (flag) {
-            flag2 = item.getItemData().commonProps.ammo != null;
+            hasAmmo = item.getItemData().commonProps.ammo != null;
         } else {
-            flag2 = false;
+            hasAmmo = false;
         }
         var maxAmmo3: Int;
-        if (flag2) {
+        if (hasAmmo) {
             var maxAmmo2: Int = item.getMaxAmmo();
             var maxAmmo4: Int;
             if (maxAmmo < 0) {
@@ -71,16 +71,16 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         var tcy = targetAmmo.cy;
         var owner3: en.Hero = this.owner;
         var dirToAmmo = (targetAmmo == null ? owner3.dir : ((owner3.cx + owner3.xr) * 24.0 > (targetAmmo.cx + targetAmmo.xr) * 24.0 ? -1 : 1));
-        var map2: LevelMap = this.owner._level.map;
-        if ((map2.hasColl(tcx, tcy))) {
-            var map3: LevelMap = this.owner._level.map;
-            if (!(map3.hasColl(tcx, tcy - 1))) {
+        var levelMap: LevelMap = this.owner._level.map;
+        if ((levelMap.hasColl(tcx, tcy))) {
+            var levelMap: LevelMap = this.owner._level.map;
+            if (!(levelMap.hasColl(tcx, tcy - 1))) {
                 tcy--;
             } else {
-                var map4: LevelMap;
-                map4 = this.owner._level.map;
+                var levelMap: LevelMap;
+                levelMap = this.owner._level.map;
                 var rtProbeX = tcx - dirToAmmo;
-                if (!((rtProbeX >= 0 && rtProbeX < map4.wid && tcy >= 0 && tcy < map4.hei ? map4.collisions[rtProbeX + tcy * map4.wid] & 1 != 0 : true))) {
+                if (!((rtProbeX >= 0 && rtProbeX < levelMap.wid && tcy >= 0 && tcy < levelMap.hei ? levelMap.collisions[rtProbeX + tcy * levelMap.wid] & 1 != 0 : true))) {
                     tcx -= dirToAmmo;
                     txr = 0.5 + 0.4 * dirToAmmo;
                 } else {
@@ -89,8 +89,8 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
                 }
             }
         }
-        var map5: LevelMap = this.owner._level.map;
-        if (!(map5.hasColl(tcx, tcy + 1))) {
+        var levelMap2: LevelMap = this.owner._level.map;
+        if (!(levelMap2.hasColl(tcx, tcy + 1))) {
             tcy++;
         }
         this.owner.cancelVelocities();
@@ -113,8 +113,8 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         if (!this.owner.safeTpTo(tcx, tcy, txr, 1.0, true)) {
             return;
         }
-        var map6: LevelMap = this.owner._level.map;
-        if (!(map6.hasColl(tcx, tcy + 1))) {
+        var levelMap3: LevelMap = this.owner._level.map;
+        if (!(levelMap3.hasColl(tcx, tcy + 1))) {
             this.owner.bump(this.owner.dir * 0.1, -0.2, null);
         }
         Boot.ME.slowMo(0.3, 0.5, null, null);
@@ -146,8 +146,8 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
             value = 1.0;
         }
         b.removeAllLights(true);
-        var value2: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(cast(c, Int), 1.2 * cast(value, Float), 5.0 * value2, 0.35);
+        var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
+        b.createLight(cast(c, Int), 1.2 * cast(value, Float), 5.0 * rand, 0.35);
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData): Void {
             if (a.isSuccess() && Std.is(e, en.Mob)) {
                 b.touchedEnnemy = true;
@@ -202,14 +202,14 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         } else {
             flag = item.getKindId() != null;
         }
-        var flag2: Bool;
+        var hasAmmo: Bool;
         if (flag) {
-            flag2 = item.getItemData().commonProps.ammo != null;
+            hasAmmo = item.getItemData().commonProps.ammo != null;
         } else {
-            flag2 = false;
+            hasAmmo = false;
         }
         var maxAmmo3: Int;
-        if (flag2) {
+        if (hasAmmo) {
             var maxAmmo2: Int = item.getMaxAmmo();
             var maxAmmo4: Int;
             if (maxAmmo < 0) {

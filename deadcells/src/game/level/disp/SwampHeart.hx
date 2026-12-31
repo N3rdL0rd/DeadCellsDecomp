@@ -249,8 +249,8 @@ class SwampHeart extends BiomeDisp {
             var emitter: libs.heaps.HParticle.Emitter = e;
             var hei2: Float = emitter.hei;
             var hei: Float = y3 + emitter.hei;
-            var value3: Float = Math.random() * (hei - 1.0 - y2);
-            var y: Float = y2 + value3;
+            var rand: Float = Math.random() * (hei - 1.0 - y2);
+            var y: Float = y2 + rand;
             var emitter2: libs.heaps.HParticle.Emitter = e;
             var y4: Float = emitter2.y;
             var hei4: Float = y - emitter2.y;
@@ -597,11 +597,11 @@ class SwampHeart extends BiomeDisp {
         var cd2: Cooldown = this.cd;
         var flag: Bool;
         var cd90: Cooldown = this.cd;
-        var value: Float = (0.5 + Math.random() * 0.4) * cd90.baseFps;
+        var rand: Float = (0.5 + Math.random() * 0.4) * cd90.baseFps;
         if (cd2.has("pollen")) {
             flag = true;
         } else {
-            cd2.setF("pollen", value, true, null);
+            cd2.setF("pollen", rand, true, null);
             flag = false;
         }
         if (!flag) {
@@ -662,21 +662,21 @@ class SwampHeart extends BiomeDisp {
                 value7 = this.level.scroller.reflectFarY - 24.0;
                 var value8: Float;
                 value8 = this.level.scroller.reflectNearY - 10.0;
-                var value9: Float;
-                value9 = Math.random() * (value8 - value7);
+                var rand: Float;
+                rand = Math.random() * (value8 - value7);
                 var y: Float;
-                y = value7 + value9;
+                y = value7 + rand;
                 var levelViewport4: Viewport;
                 levelViewport4 = this.level.viewport;
-                var value10: Float;
-                value10 = x - levelViewport4.x;
-                var value11: Float;
-                value11 = (value10 < 0.0 ? -value10 : value10);
+                var dx: Float;
+                dx = x - levelViewport4.x;
+                var absDx: Float;
+                absDx = (dx < 0.0 ? -dx : dx);
                 var flag3: Bool;
-                if ((levelViewport4.wid >> 1) + 240 >= value11) {
-                    var value12: Float;
-                    value12 = y - levelViewport4.y;
-                    flag3 = (value12 < 0.0 ? -value12 : value12) <= ((levelViewport4.hei >> 1) + 240 : Float);
+                if ((levelViewport4.wid >> 1) + 240 >= absDx) {
+                    var dy: Float;
+                    dy = y - levelViewport4.y;
+                    flag3 = (dy < 0.0 ? -dy : dy) <= ((levelViewport4.hei >> 1) + 240 : Float);
                 } else {
                     flag3 = false;
                 }
@@ -727,19 +727,19 @@ class SwampHeart extends BiomeDisp {
                 cx = Std.int((levelViewport6.realX - levelViewport6.wid * 0.5) / 24.0) + i;
                 var cy: Int;
                 cy = Std.int(this.level.scroller.reflectFarY / 24.0) - 1;
-                var flag6: Bool;
+                var noCollEq: Bool;
                 if (!(this.lmap.hasCollEq(cx, cy, 225, 1))) {
-                    flag6 = !(this.lmap.hasCollEq(cx - 1, cy, 225, 1));
+                    noCollEq = !(this.lmap.hasCollEq(cx - 1, cy, 225, 1));
                 } else {
-                    flag6 = false;
+                    noCollEq = false;
                 }
-                var flag7: Bool;
-                if (flag6) {
-                    flag7 = !(this.lmap.hasCollEq(cx + 1, cy, 225, 1));
+                var noCollEq2: Bool;
+                if (noCollEq) {
+                    noCollEq2 = !(this.lmap.hasCollEq(cx + 1, cy, 225, 1));
                 } else {
-                    flag7 = false;
+                    noCollEq2 = false;
                 }
-                if (flag7) {
+                if (noCollEq2) {
                     this.level.fx.dispSwamp((cx + 0.5) * 24.0, cy * 24, this.sbDisplaceFx);
                 }
             }

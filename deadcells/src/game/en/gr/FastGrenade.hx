@@ -52,8 +52,8 @@ class FastGrenade extends en.gr.GrenadeSkill {
         var value: Float;
         var propsPower4: Float;
         var value2: Float;
-        var value3: Float;
-        var value4: Float;
+        var dist: Float;
+        var distSq: Float;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
         th.filterBySight(null, (null : Null<Int>));
@@ -62,32 +62,32 @@ class FastGrenade extends en.gr.GrenadeSkill {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item3.kind;
             switch (kind2) {
-                case Weapon(enumParam749):
-                    enumParam = enumParam749;
-                case Active(enumParam750):
-                    enumParam = enumParam750;
-                case Talisman(enumParam751):
-                    enumParam = enumParam751;
-                case BagItem(enumParam752):
-                    enumParam = enumParam752;
+                case Weapon(id):
+                    enumParam = id;
+                case Active(id):
+                    enumParam = id;
+                case Talisman(id):
+                    enumParam = id;
+                case BagItem(id):
+                    enumParam = id;
                 case __D_Passive:
                     enumParam = null;
-                case Consumable(enumParam753):
-                    enumParam = enumParam753;
-                case PreciousLoot(enumParam754):
-                    enumParam = enumParam754;
-                case Meta(enumParam755):
-                    enumParam = enumParam755;
-                case Perk(enumParam756):
-                    enumParam = enumParam756;
-                case Skin(enumParam757):
-                    enumParam = enumParam757;
-                case Head(enumParam758):
-                    enumParam = enumParam758;
-                case Aspect(enumParam759):
-                    enumParam = enumParam759;
-                case BossRushStatueUnlock(enumParam760):
-                    enumParam = enumParam760;
+                case Consumable(id):
+                    enumParam = id;
+                case PreciousLoot(id):
+                    enumParam = id;
+                case Meta(id):
+                    enumParam = id;
+                case Perk(id):
+                    enumParam = id;
+                case Skin(id):
+                    enumParam = id;
+                case Head(id):
+                    enumParam = id;
+                case Aspect(id):
+                    enumParam = id;
+                case BossRushStatueUnlock(id):
+                    enumParam = id;
             }
             item3._itemData = dataItem.byId.get(enumParam);
         }
@@ -105,32 +105,32 @@ class FastGrenade extends en.gr.GrenadeSkill {
                 var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var kind3: tool.InventItemKind = item4.kind;
                 switch (kind3) {
-                    case Weapon(enumParam761):
-                        enumParam = enumParam761;
-                    case Active(enumParam762):
-                        enumParam = enumParam762;
-                    case Talisman(enumParam763):
-                        enumParam = enumParam763;
-                    case BagItem(enumParam764):
-                        enumParam = enumParam764;
+                    case Weapon(id):
+                        enumParam = id;
+                    case Active(id):
+                        enumParam = id;
+                    case Talisman(id):
+                        enumParam = id;
+                    case BagItem(id):
+                        enumParam = id;
                     case __D_Passive:
                         enumParam = null;
-                    case Consumable(enumParam765):
-                        enumParam = enumParam765;
-                    case PreciousLoot(enumParam766):
-                        enumParam = enumParam766;
-                    case Meta(enumParam767):
-                        enumParam = enumParam767;
-                    case Perk(enumParam768):
-                        enumParam = enumParam768;
-                    case Skin(enumParam769):
-                        enumParam = enumParam769;
-                    case Head(enumParam770):
-                        enumParam = enumParam770;
-                    case Aspect(enumParam771):
-                        enumParam = enumParam771;
-                    case BossRushStatueUnlock(enumParam772):
-                        enumParam = enumParam772;
+                    case Consumable(id):
+                        enumParam = id;
+                    case PreciousLoot(id):
+                        enumParam = id;
+                    case Meta(id):
+                        enumParam = id;
+                    case Perk(id):
+                        enumParam = id;
+                    case Skin(id):
+                        enumParam = id;
+                    case Head(id):
+                        enumParam = id;
+                    case Aspect(id):
+                        enumParam = id;
+                    case BossRushStatueUnlock(id):
+                        enumParam = id;
                 }
                 item4._itemData = dataItem2.byId.get(enumParam);
             }
@@ -140,32 +140,32 @@ class FastGrenade extends en.gr.GrenadeSkill {
                 var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var kind4: tool.InventItemKind = item5.kind;
                 switch (kind4) {
-                    case Weapon(enumParam773):
-                        enumParam = enumParam773;
-                    case Active(enumParam774):
-                        enumParam = enumParam774;
-                    case Talisman(enumParam775):
-                        enumParam = enumParam775;
-                    case BagItem(enumParam776):
-                        enumParam = enumParam776;
+                    case Weapon(id):
+                        enumParam = id;
+                    case Active(id):
+                        enumParam = id;
+                    case Talisman(id):
+                        enumParam = id;
+                    case BagItem(id):
+                        enumParam = id;
                     case __D_Passive:
                         enumParam = null;
-                    case Consumable(enumParam777):
-                        enumParam = enumParam777;
-                    case PreciousLoot(enumParam778):
-                        enumParam = enumParam778;
-                    case Meta(enumParam779):
-                        enumParam = enumParam779;
-                    case Perk(enumParam780):
-                        enumParam = enumParam780;
-                    case Skin(enumParam781):
-                        enumParam = enumParam781;
-                    case Head(enumParam782):
-                        enumParam = enumParam782;
-                    case Aspect(enumParam783):
-                        enumParam = enumParam783;
-                    case BossRushStatueUnlock(enumParam784):
-                        enumParam = enumParam784;
+                    case Consumable(id):
+                        enumParam = id;
+                    case PreciousLoot(id):
+                        enumParam = id;
+                    case Meta(id):
+                        enumParam = id;
+                    case Perk(id):
+                        enumParam = id;
+                    case Skin(id):
+                        enumParam = id;
+                    case Head(id):
+                        enumParam = id;
+                    case Aspect(id):
+                        enumParam = id;
+                    case BossRushStatueUnlock(id):
+                        enumParam = id;
                 }
                 item5._itemData = dataItem3.byId.get(enumParam);
             }
@@ -194,8 +194,8 @@ class FastGrenade extends en.gr.GrenadeSkill {
                                         value = 0.9 + valueRnd1.rand() * 0.20000000000000007;
                                     }
                                     var value5: Float = propsPower6 * value;
-                                    var value6: Float = (Type.typeof(propsPower5[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
-                                    propsPower3 = value6;
+                                    var propsPower: Float = (Type.typeof(propsPower5[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
+                                    propsPower3 = propsPower;
                                 }
                             } else {
                                 if (valueAvg1) {
@@ -230,67 +230,67 @@ class FastGrenade extends en.gr.GrenadeSkill {
             var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind5: tool.InventItemKind = item6.kind;
             switch (kind5) {
-                case Weapon(enumParam785):
-                    enumParam = enumParam785;
-                case Active(enumParam786):
-                    enumParam = enumParam786;
-                case Talisman(enumParam787):
-                    enumParam = enumParam787;
-                case BagItem(enumParam788):
-                    enumParam = enumParam788;
+                case Weapon(id):
+                    enumParam = id;
+                case Active(id):
+                    enumParam = id;
+                case Talisman(id):
+                    enumParam = id;
+                case BagItem(id):
+                    enumParam = id;
                 case __D_Passive:
                     enumParam = null;
-                case Consumable(enumParam789):
-                    enumParam = enumParam789;
-                case PreciousLoot(enumParam790):
-                    enumParam = enumParam790;
-                case Meta(enumParam791):
-                    enumParam = enumParam791;
-                case Perk(enumParam792):
-                    enumParam = enumParam792;
-                case Skin(enumParam793):
-                    enumParam = enumParam793;
-                case Head(enumParam794):
-                    enumParam = enumParam794;
-                case Aspect(enumParam795):
-                    enumParam = enumParam795;
-                case BossRushStatueUnlock(enumParam796):
-                    enumParam = enumParam796;
+                case Consumable(id):
+                    enumParam = id;
+                case PreciousLoot(id):
+                    enumParam = id;
+                case Meta(id):
+                    enumParam = id;
+                case Perk(id):
+                    enumParam = id;
+                case Skin(id):
+                    enumParam = id;
+                case Head(id):
+                    enumParam = id;
+                case Aspect(id):
+                    enumParam = id;
+                case BossRushStatueUnlock(id):
+                    enumParam = id;
             }
             item6._itemData = dataItem4.byId.get(enumParam);
         }
-        var value7: Float = cast(item6._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float);
+        var maxRangeCase: Float = cast(item6._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float);
         var item7: tool.InventItem = this.item;
         if (item7._itemData == null) {
             var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind6: tool.InventItemKind = item7.kind;
             switch (kind6) {
-                case Weapon(enumParam797):
-                    enumParam = enumParam797;
-                case Active(enumParam798):
-                    enumParam = enumParam798;
-                case Talisman(enumParam799):
-                    enumParam = enumParam799;
-                case BagItem(enumParam800):
-                    enumParam = enumParam800;
+                case Weapon(id):
+                    enumParam = id;
+                case Active(id):
+                    enumParam = id;
+                case Talisman(id):
+                    enumParam = id;
+                case BagItem(id):
+                    enumParam = id;
                 case __D_Passive:
                     enumParam = null;
-                case Consumable(enumParam801):
-                    enumParam = enumParam801;
-                case PreciousLoot(enumParam802):
-                    enumParam = enumParam802;
-                case Meta(enumParam803):
-                    enumParam = enumParam803;
-                case Perk(enumParam804):
-                    enumParam = enumParam804;
-                case Skin(enumParam805):
-                    enumParam = enumParam805;
-                case Head(enumParam806):
-                    enumParam = enumParam806;
-                case Aspect(enumParam807):
-                    enumParam = enumParam807;
-                case BossRushStatueUnlock(enumParam808):
-                    enumParam = enumParam808;
+                case Consumable(id):
+                    enumParam = id;
+                case PreciousLoot(id):
+                    enumParam = id;
+                case Meta(id):
+                    enumParam = id;
+                case Perk(id):
+                    enumParam = id;
+                case Skin(id):
+                    enumParam = id;
+                case Head(id):
+                    enumParam = id;
+                case Aspect(id):
+                    enumParam = id;
+                case BossRushStatueUnlock(id):
+                    enumParam = id;
             }
             item7._itemData = dataItem5.byId.get(enumParam);
         }
@@ -319,8 +319,8 @@ class FastGrenade extends en.gr.GrenadeSkill {
                                     value2 = 0.9 + valueRnd2.rand() * 0.20000000000000007;
                                 }
                                 var value8: Float = propsPower11 * value2;
-                                var value9: Float = (Type.typeof(propsPower10[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
-                                propsPower4 = value9;
+                                var propsPower: Float = (Type.typeof(propsPower10[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
+                                propsPower4 = propsPower;
                             }
                         } else {
                             if (valueAvg2) {
@@ -354,20 +354,20 @@ class FastGrenade extends en.gr.GrenadeSkill {
             if (flag) {
                 for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {
-                        value3 = 99999.0;
+                        dist = 99999.0;
                     } else {
                         if (listCurrentQuadElement == null) {
-                            value4 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var value10: Float = this.cx + this.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
-                            var value11: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - 0.020833333333333332 * listCurrentQuadElement.hei);
-                            value4 = value10 * value10 + value11 * value11;
+                            var dx: Float = this.cx + this.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
+                            var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - 0.020833333333333332 * listCurrentQuadElement.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value3 = Math.sqrt(value4);
+                        dist = Math.sqrt(distSq);
                     }
-                    if (value3 < value7) {
-                        var value12: Float = propsPower4 * super.getIntensityFromDist(listCurrentQuadElement, value7);
-                        if (value12 <= 0.0) {
+                    if (dist < maxRangeCase) {
+                        var baseDmg: Float = propsPower4 * super.getIntensityFromDist(listCurrentQuadElement, maxRangeCase);
+                        if (baseDmg <= 0.0) {
                             continue;
                         }
                         var is2: Bool = true;
@@ -375,90 +375,90 @@ class FastGrenade extends en.gr.GrenadeSkill {
                             is2 = Std.is(this.parent, en.Hero);
                         }
                         if (is2) {
-                            tool.atk.AttackUtils.createFromHeroAndHit(this.parent, value12, null, listCurrentQuadElement);
+                            tool.atk.AttackUtils.createFromHeroAndHit(this.parent, baseDmg, null, listCurrentQuadElement);
                         } else {
-                            tool.atk.AttackUtils.createFromMobAndHit(this.parent, value12, null, listCurrentQuadElement);
+                            tool.atk.AttackUtils.createFromMobAndHit(this.parent, baseDmg, null, listCurrentQuadElement);
                         }
                     }
                 }
             }
         }
         var level2: pr.Level = this._level;
-        var value13: Float = (this.cx + this.xr) * 24.0;
-        var value14: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = (this.cx + this.xr) * 24.0;
+        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item8: tool.InventItem = this.item;
         if (item8._itemData == null) {
             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind7: tool.InventItemKind = item8.kind;
             switch (kind7) {
-                case Weapon(enumParam809):
-                    enumParam = enumParam809;
-                case Active(enumParam810):
-                    enumParam = enumParam810;
-                case Talisman(enumParam811):
-                    enumParam = enumParam811;
-                case BagItem(enumParam812):
-                    enumParam = enumParam812;
+                case Weapon(id):
+                    enumParam = id;
+                case Active(id):
+                    enumParam = id;
+                case Talisman(id):
+                    enumParam = id;
+                case BagItem(id):
+                    enumParam = id;
                 case __D_Passive:
                     enumParam = null;
-                case Consumable(enumParam813):
-                    enumParam = enumParam813;
-                case PreciousLoot(enumParam814):
-                    enumParam = enumParam814;
-                case Meta(enumParam815):
-                    enumParam = enumParam815;
-                case Perk(enumParam816):
-                    enumParam = enumParam816;
-                case Skin(enumParam817):
-                    enumParam = enumParam817;
-                case Head(enumParam818):
-                    enumParam = enumParam818;
-                case Aspect(enumParam819):
-                    enumParam = enumParam819;
-                case BossRushStatueUnlock(enumParam820):
-                    enumParam = enumParam820;
+                case Consumable(id):
+                    enumParam = id;
+                case PreciousLoot(id):
+                    enumParam = id;
+                case Meta(id):
+                    enumParam = id;
+                case Perk(id):
+                    enumParam = id;
+                case Skin(id):
+                    enumParam = id;
+                case Head(id):
+                    enumParam = id;
+                case Aspect(id):
+                    enumParam = id;
+                case BossRushStatueUnlock(id):
+                    enumParam = id;
             }
             item8._itemData = dataItem6.byId.get(enumParam);
         }
-        FlashLight.create(level2, value13, value14, 7625956, cast(item8._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float) * 24.0 * 1.3, 2.5, 1.5, null);
+        FlashLight.create(level2, xPx, centerY, 7625956, cast(item8._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float) * 24.0 * 1.3, 2.5, 1.5, null);
         var fx2: Fx = this._level.fx;
-        var value15: Float = (this.cx + this.xr) * 24.0;
-        var value16: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx2: Float = (this.cx + this.xr) * 24.0;
+        var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item9: tool.InventItem = this.item;
         if (item9._itemData == null) {
             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind8: tool.InventItemKind = item9.kind;
             switch (kind8) {
-                case Weapon(enumParam821):
-                    enumParam = enumParam821;
-                case Active(enumParam822):
-                    enumParam = enumParam822;
-                case Talisman(enumParam823):
-                    enumParam = enumParam823;
-                case BagItem(enumParam824):
-                    enumParam = enumParam824;
+                case Weapon(id):
+                    enumParam = id;
+                case Active(id):
+                    enumParam = id;
+                case Talisman(id):
+                    enumParam = id;
+                case BagItem(id):
+                    enumParam = id;
                 case __D_Passive:
                     enumParam = null;
-                case Consumable(enumParam825):
-                    enumParam = enumParam825;
-                case PreciousLoot(enumParam826):
-                    enumParam = enumParam826;
-                case Meta(enumParam827):
-                    enumParam = enumParam827;
-                case Perk(enumParam828):
-                    enumParam = enumParam828;
-                case Skin(enumParam829):
-                    enumParam = enumParam829;
-                case Head(enumParam830):
-                    enumParam = enumParam830;
-                case Aspect(enumParam831):
-                    enumParam = enumParam831;
-                case BossRushStatueUnlock(enumParam832):
-                    enumParam = enumParam832;
+                case Consumable(id):
+                    enumParam = id;
+                case PreciousLoot(id):
+                    enumParam = id;
+                case Meta(id):
+                    enumParam = id;
+                case Perk(id):
+                    enumParam = id;
+                case Skin(id):
+                    enumParam = id;
+                case Head(id):
+                    enumParam = id;
+                case Aspect(id):
+                    enumParam = id;
+                case BossRushStatueUnlock(id):
+                    enumParam = id;
             }
             item9._itemData = dataItem7.byId.get(enumParam);
         }
-        fx2.deflagration(value15, value16, cast(item9._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float) * 24.0, 300543, 4871097);
+        fx2.deflagration(xPx2, centerY2, cast(item9._itemData.commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float) * 24.0, 300543, 4871097);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);
     }
 }

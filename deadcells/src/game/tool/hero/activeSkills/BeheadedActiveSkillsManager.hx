@@ -101,49 +101,49 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             if (item != null) {
                 var itemKind: tool.InventItemKind;
                 itemKind = item.kind;
-                var enumParam: String;
+                var kindId: String;
                 switch (itemKind) {
-                    case Weapon(enumParam137):
-                        enumParam = enumParam137;
-                    case Active(enumParam138):
-                        enumParam = enumParam138;
-                    case Talisman(enumParam139):
-                        enumParam = enumParam139;
-                    case BagItem(enumParam140):
-                        enumParam = enumParam140;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam141):
-                        enumParam = enumParam141;
-                    case PreciousLoot(enumParam142):
-                        enumParam = enumParam142;
-                    case Meta(enumParam143):
-                        enumParam = enumParam143;
-                    case Perk(enumParam144):
-                        enumParam = enumParam144;
-                    case Skin(enumParam145):
-                        enumParam = enumParam145;
-                    case Head(enumParam146):
-                        enumParam = enumParam146;
-                    case Aspect(enumParam147):
-                        enumParam = enumParam147;
-                    case BossRushStatueUnlock(enumParam148):
-                        enumParam = enumParam148;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                flag = enumParam == "BackDash";
+                flag = kindId == "BackDash";
             } else {
                 flag = false;
             }
             if (flag) {
                 var dashDir: Int;
                 dashDir = (this.hero.cd.has("dashedRight" + item.permanentId) ? -1 : 1);
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.hero.cd.fastCheck.get(this.hero.cd.key("autoTransformItem" + item.permanentId));
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.hero.cd.fastCheck.get(this.hero.cd.key("autoTransformItem" + item.permanentId));
                 var frames: Float;
-                if (get2 == null) {
+                if (toolCdInst == null) {
                     frames = 0.0;
                 } else {
-                    frames = get2.frames;
+                    frames = toolCdInst.frames;
                 }
                 var timeLeft: Float;
                 timeLeft = frames / this.hero.cd.baseFps;
@@ -153,13 +153,13 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                     heroCd = this.hero.cd;
                     var n: Int;
                     n = -1862270976 | (item.permanentId & 2097151);
-                    var value: Float;
-                    value = 0.01 * this.hero.cd.baseFps;
+                    var frames: Float;
+                    frames = 0.01 * this.hero.cd.baseFps;
                     var flag3: Bool;
                     if (heroCd.fastCheck.exists(n)) {
                         flag3 = true;
                     } else {
-                        heroCd._setF(n, value, false);
+                        heroCd._setF(n, frames, false);
                         flag3 = false;
                     }
                     flag2 = !flag3;
@@ -267,36 +267,36 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
     public function spawnDeployedTrapSkill(id: Int, i: tool.InventItem, infos: Rows.ItemRow2): Void {
         var decoyExplosion: Bool = false;
         var iKind: tool.InventItemKind = i.kind;
-        var enumParam: String;
+        var kindId: String;
         switch (iKind) {
-            case Weapon(enumParam249):
-                enumParam = enumParam249;
-            case Active(enumParam250):
-                enumParam = enumParam250;
-            case Talisman(enumParam251):
-                enumParam = enumParam251;
-            case BagItem(enumParam252):
-                enumParam = enumParam252;
+            case Weapon(id):
+                kindId = id;
+            case Active(id):
+                kindId = id;
+            case Talisman(id):
+                kindId = id;
+            case BagItem(id):
+                kindId = id;
             case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam253):
-                enumParam = enumParam253;
-            case PreciousLoot(enumParam254):
-                enumParam = enumParam254;
-            case Meta(enumParam255):
-                enumParam = enumParam255;
-            case Perk(enumParam256):
-                enumParam = enumParam256;
-            case Skin(enumParam257):
-                enumParam = enumParam257;
-            case Head(enumParam258):
-                enumParam = enumParam258;
-            case Aspect(enumParam259):
-                enumParam = enumParam259;
-            case BossRushStatueUnlock(enumParam260):
-                enumParam = enumParam260;
+                kindId = null;
+            case Consumable(id):
+                kindId = id;
+            case PreciousLoot(id):
+                kindId = id;
+            case Meta(id):
+                kindId = id;
+            case Perk(id):
+                kindId = id;
+            case Skin(id):
+                kindId = id;
+            case Head(id):
+                kindId = id;
+            case Aspect(id):
+                kindId = id;
+            case BossRushStatueUnlock(id):
+                kindId = id;
         }
-        if (enumParam == "Decoy") {
+        if (kindId == "Decoy") {
             var decoyMobs: Array<en.mob.Decoy> = cast this.hero._level.entitiesByClass.get(7928);
             if (decoyMobs.length > 0) {
                 for (e in decoyMobs) {
@@ -327,41 +327,41 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         var g: en.gr.GrenadeSkill = new en.gr.GrenadeSkill(this.hero, i);
         g.init();
         var iKind2: tool.InventItemKind = i.kind;
-        var enumParam2:String;
+        var kindId2:String;
         switch (iKind2) {
-            case Weapon(enumParam261):
-                enumParam2 = enumParam261;
-            case Active(enumParam262):
-                enumParam2 = enumParam262;
-            case Talisman(enumParam263):
-                enumParam2 = enumParam263;
-            case BagItem(enumParam264):
-                enumParam2 = enumParam264;
+            case Weapon(id):
+                kindId2 = id;
+            case Active(id):
+                kindId2 = id;
+            case Talisman(id):
+                kindId2 = id;
+            case BagItem(id):
+                kindId2 = id;
             case __D_Passive:
-                enumParam2 = null;
-            case Consumable(enumParam265):
-                enumParam2 = enumParam265;
-            case PreciousLoot(enumParam266):
-                enumParam2 = enumParam266;
-            case Meta(enumParam267):
-                enumParam2 = enumParam267;
-            case Perk(enumParam268):
-                enumParam2 = enumParam268;
-            case Skin(enumParam269):
-                enumParam2 = enumParam269;
-            case Head(enumParam270):
-                enumParam2 = enumParam270;
-            case Aspect(enumParam271):
-                enumParam2 = enumParam271;
-            case BossRushStatueUnlock(enumParam272):
-                enumParam2 = enumParam272;
+                kindId2 = null;
+            case Consumable(id):
+                kindId2 = id;
+            case PreciousLoot(id):
+                kindId2 = id;
+            case Meta(id):
+                kindId2 = id;
+            case Perk(id):
+                kindId2 = id;
+            case Skin(id):
+                kindId2 = id;
+            case Head(id):
+                kindId2 = id;
+            case Aspect(id):
+                kindId2 = id;
+            case BossRushStatueUnlock(id):
+                kindId2 = id;
         }
-        if (enumParam2 == "PortableDoor") {
+        if (kindId2 == "PortableDoor") {
             g.explodeSound = hxd.Res.sfx.active.active_etheral_door_deploy;
-            var value: Float = this.hero.dx + this.hero.dir * 0.3;
+            var dx: Float = this.hero.dx + this.hero.dir * 0.3;
             var hero3: en.Hero = this.hero;
             var flag: Bool = hero3._level != null && (hero3._level == null ? null : hero3._level.map) != null && ((hero3._level == null ? null : hero3._level.map).hasColl(hero3.cx, hero3.cy + 1) && hero3.yr >= (hero3._level == null ? null : hero3._level.map).getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0 || !hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero3._level == null ? null : hero3._level.map); var slopeX: Int = hero3.cx; var slopeY: Int = hero3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            g.throwFree(value, (flag ? -0.2 : -0.4));
+            g.throwFree(dx, (flag ? -0.2 : -0.4));
         } else {
             g.throwClassic(false);
         }
@@ -409,17 +409,17 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                     Bresenham.iterateDisc(g.cx, g.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
                         if (grenade.sightCheckCase(inf, var2, (null:Null<Int>))) {
                             var iKind2: pr.Level = grenade._level;
-                            var value10: Float = 0.7 + Math.random() * 0.5;
+                            var rand: Float = 0.7 + Math.random() * 0.5;
                             var value11: Float = (grenade.brutalityTier + grenade.survivalTier + grenade.tacticTier) / 3.0;
-                            iKind2.addAreaAffectS(inf, var2, value10 * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value11)) * grenade.dmgMul, null);
+                            iKind2.addAreaAffectS(inf, var2, rand * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value11)) * grenade.dmgMul, null);
                         }
                         return;
                     });
                 }
                 if (g.hasReceivedAffix("MiracleOfLife") && Math.random() < cast((cast Data.affix.byId.get("MiracleOfLife") : Rows.AffixRow).props.prct, Float)) {
-                    var get4: Rows.MobRow = Data.mob.byId.get("S_HeroChicken");
-                    var get6: Rows.AffixRow = Data.affix.byId.get("MiracleOfLife");
-                    var propsPower: Dynamic = get6.props.power;
+                    var mobData: Rows.MobRow = Data.mob.byId.get("S_HeroChicken");
+                    var affixData: Rows.AffixRow = Data.affix.byId.get("MiracleOfLife");
+                    var propsPower: Dynamic = affixData.props.power;
                     var trR0_var2: libs.Rand = null;
                     var trR0_var3: Bool = false;
                     var propsPower2: Float;
@@ -475,13 +475,13 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                     var n: Int = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
                     var hero2: en.Hero = pr.Game.ME.hero;
                     for (idx in 0...n) {
-                        var create: en.mob.S_HeroChicken = (cast en.Mob.create(get4.id, g._level, g.cx, g.cy, Std.int((g.brutalityTier + g.survivalTier + g.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
+                        var create: en.mob.S_HeroChicken = (cast en.Mob.create(mobData.id, g._level, g.cx, g.cy, Std.int((g.brutalityTier + g.survivalTier + g.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                         hero2.addSideKick(create);
                         create.set_team(hero2._team);
                         create.parent = hero2;
                         create.dx = 0.2 * hero2.dir;
                         create.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);
-                        create.setDurationS(cast(get6.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
+                        create.setDurationS(cast(affixData.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
                     }
                 }
                 if (g.explodeSound != null) {
@@ -496,7 +496,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             var gCx: Int;
             var n2: Int;
             var gYr: Float;
-            var enumParam: LevelMap;
+            var levelMap3: LevelMap;
             var groundYr: Float;
             var levelMap2: LevelMap;
             var n3: Int;
@@ -513,15 +513,15 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         g.onTrigger = function():Void {
             var hero2: en.Hero = this.hero;
             var enumParam4: String;
-            var enumParam3: String;
+            var kindId: String;
             if (hero2.life <= 0 || hero2.destroyed) {
                 g.destroy();
                 return;
             }
             var kind2: tool.InventItemKind = i.kind;
             switch (kind2) {
-                case Weapon(enumParam2):
-                    enumParam4 = enumParam2;
+                case Weapon(id):
+                    enumParam4 = id;
                 case Active(var50):
                     enumParam4 = var50;
                 case Talisman(var51):
@@ -564,43 +564,43 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                             var kind3: tool.InventItemKind;
                             kind3 = i.kind;
                             switch (kind3) {
-                                case Weapon(enumParam256):
-                                    enumParam3 = enumParam256;
-                                case Active(enumParam257):
-                                    enumParam3 = enumParam257;
-                                case Talisman(enumParam258):
-                                    enumParam3 = enumParam258;
-                                case BagItem(enumParam259):
-                                    enumParam3 = enumParam259;
+                                case Weapon(id):
+                                    kindId = id;
+                                case Active(id):
+                                    kindId = id;
+                                case Talisman(id):
+                                    kindId = id;
+                                case BagItem(id):
+                                    kindId = id;
                                 case __D_Passive:
-                                    enumParam3 = null;
-                                case Consumable(enumParam260):
-                                    enumParam3 = enumParam260;
-                                case PreciousLoot(enumParam261):
-                                    enumParam3 = enumParam261;
-                                case Meta(enumParam262):
-                                    enumParam3 = enumParam262;
-                                case Perk(enumParam263):
-                                    enumParam3 = enumParam263;
-                                case Skin(enumParam264):
-                                    enumParam3 = enumParam264;
-                                case Head(enumParam265):
-                                    enumParam3 = enumParam265;
-                                case Aspect(enumParam266):
-                                    enumParam3 = enumParam266;
-                                case BossRushStatueUnlock(enumParam267):
-                                    enumParam3 = enumParam267;
+                                    kindId = null;
+                                case Consumable(id):
+                                    kindId = id;
+                                case PreciousLoot(id):
+                                    kindId = id;
+                                case Meta(id):
+                                    kindId = id;
+                                case Perk(id):
+                                    kindId = id;
+                                case Skin(id):
+                                    kindId = id;
+                                case Head(id):
+                                    kindId = id;
+                                case Aspect(id):
+                                    kindId = id;
+                                case BossRushStatueUnlock(id):
+                                    kindId = id;
                             }
-                            var get2: Rows.ItemRow2;
-                            get2 = dataItem.byId.get(enumParam3);
-                            i._itemData = get2;
+                            var itemData: Rows.ItemRow2;
+                            itemData = dataItem.byId.get(kindId);
+                            i._itemData = itemData;
                         }
                         var inf = i._itemData;
-                        var value11: Null<Bool> = false;
-                        if (value11 == null) {
-                            value11 = false;
+                        var perma: Null<Bool> = false;
+                        if (perma == null) {
+                            perma = false;
                         }
-                        e2 = new en.inter.DarknessRemover(this.hero._level, g.cx, g.cy, inf.props.range, value11);
+                        e2 = new en.inter.DarknessRemover(this.hero._level, g.cx, g.cy, inf.props.range, perma);
                         e2.init();
                         e2.turnOn();
                         this.hero._level.fx.activeDeployed((e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0, 16777088);
@@ -930,10 +930,10 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
     }
 
     public override function useSkillItem(id: Int, i: tool.InventItem): Void {
-        var enumParam: String;
-        enumParam = i.getKindId();
+        var kindId: String;
+        kindId = i.getKindId();
         var enumParam2: String = "CollectorSpin";
-        if (enumParam != "CollectorSpin") {
+        if (kindId != "CollectorSpin") {
             super.interruptPowers(pow.CollectorSpin);
         }
         var infos: Rows.ItemRow2 = i.getItemData();
@@ -982,10 +982,10 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             return false;
         }
         var i: tool.InventItem = this.hero.inventory.getActiveOn(id);
-        var enumParam: String;
-        enumParam = i.getKindId();
+        var kindId: String;
+        kindId = i.getKindId();
         var enumParam2: String = "CollectorSpin";
-        if (enumParam == "CollectorSpin" && this.hero._level != null && this.hero._level.getRunningPowers(pow.CollectorSpin, this.hero, i, cast this.__atkRunningPowers).length > 0) {
+        if (kindId == "CollectorSpin" && this.hero._level != null && this.hero._level.getRunningPowers(pow.CollectorSpin, this.hero, i, cast this.__atkRunningPowers).length > 0) {
             if (this.hero.cells <= pow.CollectorSpin.getCellsNeeded()) {
                 var hero3: en.Hero;
                 hero3 = this.hero;

@@ -71,8 +71,8 @@ class DynamicBiomeDisp extends BiomeDisp {
                                 }
                                 var value2: Float;
                                 value2 = baseConfIntensity5 * value;
-                                var value3: Float = (Type.typeof(baseConfIntensity4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                                baseConfIntensity2 = value3;
+                                var baseConfIntensity: Float = (Type.typeof(baseConfIntensity4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
+                                baseConfIntensity2 = baseConfIntensity;
                             } else {
                                 baseConfIntensity2 = baseConfIntensity4[0];
                             }
@@ -140,8 +140,8 @@ class DynamicBiomeDisp extends BiomeDisp {
                                 }
                                 var value5: Float;
                                 value5 = baseConfDecayStart5 * value4;
-                                var value6: Float = (Type.typeof(baseConfDecayStart4[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
-                                baseConfDecayStart2 = value6;
+                                var baseConfDecayStart: Float = (Type.typeof(baseConfDecayStart4[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
+                                baseConfDecayStart2 = baseConfDecayStart;
                             } else {
                                 baseConfDecayStart2 = baseConfDecayStart4[0];
                             }
@@ -208,8 +208,8 @@ class DynamicBiomeDisp extends BiomeDisp {
                                 }
                                 var value8: Float;
                                 value8 = baseConfDecayPower5 * value7;
-                                var value9: Float = (Type.typeof(baseConfDecayPower4[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
-                                baseConfDecayPower2 = value9;
+                                var baseConfDecayPower: Float = (Type.typeof(baseConfDecayPower4[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
+                                baseConfDecayPower2 = baseConfDecayPower;
                             } else {
                                 baseConfDecayPower2 = baseConfDecayPower4[0];
                             }
@@ -276,8 +276,8 @@ class DynamicBiomeDisp extends BiomeDisp {
                                 }
                                 var value11: Float;
                                 value11 = baseConfRadiu * value10;
-                                var value12: Float = (Type.typeof(baseConfRadius4[0]) == Type.ValueType.TInt ? Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) : value11);
-                                baseConfRadius2 = value12;
+                                var baseConfRadius: Float = (Type.typeof(baseConfRadius4[0]) == Type.ValueType.TInt ? Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) : value11);
+                                baseConfRadius2 = baseConfRadius;
                             } else {
                                 baseConfRadius2 = baseConfRadius4[0];
                             }
@@ -345,8 +345,8 @@ class DynamicBiomeDisp extends BiomeDisp {
                                 }
                                 var value14: Float;
                                 value14 = baseConfDepth5 * value13;
-                                var value15: Float = (Type.typeof(baseConfDepth4[0]) == Type.ValueType.TInt ? Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) : value14);
-                                baseConfDepth2 = value15;
+                                var baseConfDepth: Float = (Type.typeof(baseConfDepth4[0]) == Type.ValueType.TInt ? Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) : value14);
+                                baseConfDepth2 = baseConfDepth;
                             } else {
                                 baseConfDepth2 = baseConfDepth4[0];
                             }
@@ -510,9 +510,9 @@ class DynamicBiomeDisp extends BiomeDisp {
             while (light.hasNext()) {
                 var light2: PointLight;
                 light2 = light.next();
-                var get2: String;
-                get2 = this.lightConfs.get(light2);
-                this.applyLightConf(light2, get2);
+                var lightConf: String;
+                lightConf = this.lightConfs.get(light2);
+                this.applyLightConf(light2, lightConf);
             }
         }
     }
@@ -659,13 +659,13 @@ class DynamicBiomeDisp extends BiomeDisp {
         var value5: Float = ((otherCamFogConfTopColor >>> 8 & 255) : UInt) / (255 : UInt);
         var value6: Float = ((otherCamFogConfTopColor & 255) : UInt) / (255 : UInt);
         var min2: Float = Math.min(1.0, Math.max(0.0, blend));
-        var n: Int = Std.int((value + (value4 - value) * min2) * 255.0) << 16 | Std.int((value2 + (value5 - value2) * min2) * 255.0) << 8 | Std.int((value3 + (value6 - value3) * min2) * 255.0);
+        var color: Int = Std.int((value + (value4 - value) * min2) * 255.0) << 16 | Std.int((value2 + (value5 - value2) * min2) * 255.0) << 8 | Std.int((value3 + (value6 - value3) * min2) * 255.0);
         var mainCamFogConfTopAlpha: Float = this.mainCamFogConf.topAlpha;
-        var n2: Int = n & 16777215 | Std.int((mainCamFogConfTopAlpha + (this.otherCamFogConf.topAlpha - mainCamFogConfTopAlpha) * blend) * 255.0) << 24;
-        camFogShaderTopColor__.x = (n2 >> 16 & 255) / 255.0;
-        camFogShaderTopColor__.y = (n2 >> 8 & 255) / 255.0;
-        camFogShaderTopColor__.z = (n2 & 255) / 255.0;
-        camFogShaderTopColor__.w = (n2 >>> 24) / 255.0;
+        var color2: Int = color & 16777215 | Std.int((mainCamFogConfTopAlpha + (this.otherCamFogConf.topAlpha - mainCamFogConfTopAlpha) * blend) * 255.0) << 24;
+        camFogShaderTopColor__.x = (color2 >> 16 & 255) / 255.0;
+        camFogShaderTopColor__.y = (color2 >> 8 & 255) / 255.0;
+        camFogShaderTopColor__.z = (color2 & 255) / 255.0;
+        camFogShaderTopColor__.w = (color2 >>> 24) / 255.0;
         var camFogShaderBotColor__: h3d.Vector = this.camFogShader.botColor;
         var mainCamFogConfBotColor: Int = this.mainCamFogConf.botColor;
         var otherCamFogConfBotColor: Int = this.otherCamFogConf.botColor;
@@ -676,13 +676,13 @@ class DynamicBiomeDisp extends BiomeDisp {
         var value11: Float = ((otherCamFogConfBotColor >>> 8 & 255) : UInt) / (255 : UInt);
         var value12: Float = ((otherCamFogConfBotColor & 255) : UInt) / (255 : UInt);
         var min3: Float = Math.min(1.0, Math.max(0.0, blend));
-        var n3: Int = Std.int((value7 + (value10 - value7) * min3) * 255.0) << 16 | Std.int((value8 + (value11 - value8) * min3) * 255.0) << 8 | Std.int((value9 + (value12 - value9) * min3) * 255.0);
+        var color3: Int = Std.int((value7 + (value10 - value7) * min3) * 255.0) << 16 | Std.int((value8 + (value11 - value8) * min3) * 255.0) << 8 | Std.int((value9 + (value12 - value9) * min3) * 255.0);
         var mainCamFogConfBotAlpha: Float = this.mainCamFogConf.botAlpha;
-        var n4: Int = n3 & 16777215 | Std.int((mainCamFogConfBotAlpha + (this.otherCamFogConf.botAlpha - mainCamFogConfBotAlpha) * blend) * 255.0) << 24;
-        camFogShaderBotColor__.x = (n4 >> 16 & 255) / 255.0;
-        camFogShaderBotColor__.y = (n4 >> 8 & 255) / 255.0;
-        camFogShaderBotColor__.z = (n4 & 255) / 255.0;
-        camFogShaderBotColor__.w = (n4 >>> 24) / 255.0;
+        var color4: Int = color3 & 16777215 | Std.int((mainCamFogConfBotAlpha + (this.otherCamFogConf.botAlpha - mainCamFogConfBotAlpha) * blend) * 255.0) << 24;
+        camFogShaderBotColor__.x = (color4 >> 16 & 255) / 255.0;
+        camFogShaderBotColor__.y = (color4 >> 8 & 255) / 255.0;
+        camFogShaderBotColor__.z = (color4 & 255) / 255.0;
+        camFogShaderBotColor__.w = (color4 >>> 24) / 255.0;
     }
 
     public function updateAmbientLight(): Void {

@@ -18,11 +18,11 @@ class InfiniteBow extends tool.weap.BaseBow {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, super.get_curSkillInf().canCrit);
         var ang: Float = super.getBowTargetAng(cast 11, null, null);
-        var value: Null<Float> = 1.2;
-        if (value == null) {
-            value = 1.0;
+        var spd: Null<Float> = 1.2;
+        if (spd == null) {
+            spd = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(this.owner, atk, ang, value, "smallArrow");
+        var b: en.Bullet = new en.Bullet(this.owner, atk, ang, spd, "smallArrow");
         b.init();
         b.enableHeroFalling(null);
         b.shootFromWeapon(this);

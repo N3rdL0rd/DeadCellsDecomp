@@ -218,12 +218,12 @@ class TrainingKnight extends en.inter.Npc {
                                 if (this.lastSay != null) {
                                     var cd3: tool.Cooldown = this.cd;
                                     var cd4: tool.Cooldown = this.cd;
-                                    var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                                    var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                                     var frames: Float;
-                                    if (get3 == null) {
+                                    if (toolCdInst == null) {
                                         frames = 0.0;
                                     } else {
-                                        frames = get3.frames;
+                                        frames = toolCdInst.frames;
                                     }
                                     cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                                     this.lastSay.hideBg();
@@ -237,12 +237,12 @@ class TrainingKnight extends en.inter.Npc {
                                 if (this.lastSay != null) {
                                     var cd5: tool.Cooldown = this.cd;
                                     var cd6: tool.Cooldown = this.cd;
-                                    var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                                    var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                                     var frames2: Float;
-                                    if (get5 == null) {
+                                    if (toolCdInst == null) {
                                         frames2 = 0.0;
                                     } else {
-                                        frames2 = get5.frames;
+                                        frames2 = toolCdInst.frames;
                                     }
                                     cd5.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
                                     this.lastSay.hideBg();
@@ -256,12 +256,12 @@ class TrainingKnight extends en.inter.Npc {
                                 if (this.lastSay != null) {
                                     var cd7: tool.Cooldown = this.cd;
                                     var cd8: tool.Cooldown = this.cd;
-                                    var get7: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                                    var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
                                     var frames3: Float;
-                                    if (get7 == null) {
+                                    if (toolCdInst == null) {
                                         frames3 = 0.0;
                                     } else {
-                                        frames3 = get7.frames;
+                                        frames3 = toolCdInst.frames;
                                     }
                                     cd7.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
                                     this.lastSay.hideBg();
@@ -293,15 +293,15 @@ class TrainingKnight extends en.inter.Npc {
         if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var flag: Bool;
+            var tooFar: Bool;
             if (dir != this.dir) {
-                var value: Float;
-                value = this._level.game.hero.cx - this.cx;
-                flag = (value < 0.0 ? -value : value) >= 2.0;
+                var dx: Float;
+                dx = this._level.game.hero.cx - this.cx;
+                tooFar = (dx < 0.0 ? -dx : dx) >= 2.0;
             } else {
-                flag = false;
+                tooFar = false;
             }
-            this.setHeadFlip(flag);
+            this.setHeadFlip(tooFar);
         }
     }
 

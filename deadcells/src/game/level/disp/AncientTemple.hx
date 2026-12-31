@@ -144,9 +144,9 @@ class AncientTemple extends BiomeDisp {
                     lmap2 = (this : level.LevelDisp).lmap;
                     var zXmin: Int;
                     zXmin = z.xmin;
-                    var n: Int;
-                    n = z.ymax - thei;
-                    var decoGrid: Int = (zXmin >= 0 && zXmin < lmap2.wid && n >= 0 && n < lmap2.hei ? lmap2.decoGrid[zXmin + n * lmap2.wid] : 0);
+                    var diff: Int;
+                    diff = z.ymax - thei;
+                    var decoGrid: Int = (zXmin >= 0 && zXmin < lmap2.wid && diff >= 0 && diff < lmap2.hei ? lmap2.decoGrid[zXmin + diff * lmap2.wid] : 0);
                     flag = decoGrid & 65536 != 0;
                 } else {
                     flag = false;
@@ -157,9 +157,9 @@ class AncientTemple extends BiomeDisp {
                     lmap3 = (this : level.LevelDisp).lmap;
                     var zXmin2: Int;
                     zXmin2 = z.xmin;
-                    var n2: Int;
-                    n2 = z.ymax - 1;
-                    var decoGrid2: Int = (zXmin2 >= 0 && zXmin2 < lmap3.wid && n2 >= 0 && n2 < lmap3.hei ? lmap3.decoGrid[zXmin2 + n2 * lmap3.wid] : 0);
+                    var prevYmax: Int;
+                    prevYmax = z.ymax - 1;
+                    var decoGrid2: Int = (zXmin2 >= 0 && zXmin2 < lmap3.wid && prevYmax >= 0 && prevYmax < lmap3.hei ? lmap3.decoGrid[zXmin2 + prevYmax * lmap3.wid] : 0);
                     flag2 = decoGrid2 & 65536 != 0;
                 } else {
                     flag2 = false;
@@ -179,11 +179,11 @@ class AncientTemple extends BiomeDisp {
                 if (min3 >= 2) {
                     var lmap4: LevelMap;
                     lmap4 = (this : level.LevelDisp).lmap;
-                    var n3: Int;
-                    n3 = z.xmax - 1;
-                    var n4: Int;
-                    n4 = z.ymax - thei;
-                    var decoGrid3: Int = (n3 >= 0 && n3 < lmap4.wid && n4 >= 0 && n4 < lmap4.hei ? lmap4.decoGrid[n3 + n4 * lmap4.wid] : 0);
+                    var prevXmax: Int;
+                    prevXmax = z.xmax - 1;
+                    var diff: Int;
+                    diff = z.ymax - thei;
+                    var decoGrid3: Int = (prevXmax >= 0 && prevXmax < lmap4.wid && diff >= 0 && diff < lmap4.hei ? lmap4.decoGrid[prevXmax + diff * lmap4.wid] : 0);
                     flag3 = decoGrid3 & 65536 != 0;
                 } else {
                     flag3 = false;
@@ -192,11 +192,11 @@ class AncientTemple extends BiomeDisp {
                 if (flag3) {
                     var lmap5: LevelMap;
                     lmap5 = (this : level.LevelDisp).lmap;
-                    var n5: Int;
-                    n5 = z.xmax - 1;
-                    var n6: Int;
-                    n6 = z.ymax - 1;
-                    var decoGrid4: Int = (n5 >= 0 && n5 < lmap5.wid && n6 >= 0 && n6 < lmap5.hei ? lmap5.decoGrid[n5 + n6 * lmap5.wid] : 0);
+                    var prevXmax: Int;
+                    prevXmax = z.xmax - 1;
+                    var prevYmax: Int;
+                    prevYmax = z.ymax - 1;
+                    var decoGrid4: Int = (prevXmax >= 0 && prevXmax < lmap5.wid && prevYmax >= 0 && prevYmax < lmap5.hei ? lmap5.decoGrid[prevXmax + prevYmax * lmap5.wid] : 0);
                     flag4 = decoGrid4 & 65536 != 0;
                 } else {
                     flag4 = false;
@@ -217,11 +217,11 @@ class AncientTemple extends BiomeDisp {
                 if (min4 >= 2) {
                     var lmap6: LevelMap;
                     lmap6 = (this : level.LevelDisp).lmap;
-                    var n7: Int;
-                    n7 = z.xmax - 1;
-                    var n8: Int;
-                    n8 = z.ymax - thei;
-                    var decoGrid5: Int = (n7 >= 0 && n7 < lmap6.wid && n8 >= 0 && n8 < lmap6.hei ? lmap6.decoGrid[n7 + n8 * lmap6.wid] : 0);
+                    var prevXmax: Int;
+                    prevXmax = z.xmax - 1;
+                    var diff: Int;
+                    diff = z.ymax - thei;
+                    var decoGrid5: Int = (prevXmax >= 0 && prevXmax < lmap6.wid && diff >= 0 && diff < lmap6.hei ? lmap6.decoGrid[prevXmax + diff * lmap6.wid] : 0);
                     flag5 = decoGrid5 & 65536 != 0;
                 } else {
                     flag5 = false;
@@ -230,11 +230,11 @@ class AncientTemple extends BiomeDisp {
                 if (flag5) {
                     var lmap7: LevelMap;
                     lmap7 = (this : level.LevelDisp).lmap;
-                    var n9: Int;
-                    n9 = z.xmax - 1;
-                    var n10: Int;
-                    n10 = z.ymax - 1;
-                    var decoGrid6: Int = (n9 >= 0 && n9 < lmap7.wid && n10 >= 0 && n10 < lmap7.hei ? lmap7.decoGrid[n9 + n10 * lmap7.wid] : 0);
+                    var prevXmax: Int;
+                    prevXmax = z.xmax - 1;
+                    var prevYmax: Int;
+                    prevYmax = z.ymax - 1;
+                    var decoGrid6: Int = (prevXmax >= 0 && prevXmax < lmap7.wid && prevYmax >= 0 && prevYmax < lmap7.hei ? lmap7.decoGrid[prevXmax + prevYmax * lmap7.wid] : 0);
                     flag6 = decoGrid6 & 65536 != 0;
                 } else {
                     flag6 = false;
@@ -255,9 +255,9 @@ class AncientTemple extends BiomeDisp {
                     lmap8 = (this : level.LevelDisp).lmap;
                     var zXmin3: Int;
                     zXmin3 = z.xmin;
-                    var n11: Int;
-                    n11 = z.ymax - thei;
-                    var decoGrid7: Int = (zXmin3 >= 0 && zXmin3 < lmap8.wid && n11 >= 0 && n11 < lmap8.hei ? lmap8.decoGrid[zXmin3 + n11 * lmap8.wid] : 0);
+                    var diff: Int;
+                    diff = z.ymax - thei;
+                    var decoGrid7: Int = (zXmin3 >= 0 && zXmin3 < lmap8.wid && diff >= 0 && diff < lmap8.hei ? lmap8.decoGrid[zXmin3 + diff * lmap8.wid] : 0);
                     flag7 = decoGrid7 & 65536 != 0;
                 } else {
                     flag7 = false;
@@ -268,9 +268,9 @@ class AncientTemple extends BiomeDisp {
                     lmap9 = (this : level.LevelDisp).lmap;
                     var zXmin4: Int;
                     zXmin4 = z.xmin;
-                    var n12: Int;
-                    n12 = z.ymax - 1;
-                    var decoGrid8: Int = (zXmin4 >= 0 && zXmin4 < lmap9.wid && n12 >= 0 && n12 < lmap9.hei ? lmap9.decoGrid[zXmin4 + n12 * lmap9.wid] : 0);
+                    var prevYmax: Int;
+                    prevYmax = z.ymax - 1;
+                    var decoGrid8: Int = (zXmin4 >= 0 && zXmin4 < lmap9.wid && prevYmax >= 0 && prevYmax < lmap9.hei ? lmap9.decoGrid[zXmin4 + prevYmax * lmap9.wid] : 0);
                     flag8 = decoGrid8 & 65536 != 0;
                 } else {
                     flag8 = false;
@@ -310,12 +310,12 @@ class AncientTemple extends BiomeDisp {
         var lightY: Int = floorY - 72;
         for (i in 0...nalcoves) {
             tile = this.level.slib.getTileRandom("alcove", 0.5, 1.0, this.rng.random, null);
-            var value: Float;
-            value = z.xmin * 24;
+            var xminPx: Float;
+            xminPx = z.xmin * 24;
             var tileWidth: Int;
             tileWidth = tile.width;
             var value2: Float;
-            value2 = value + (margin + tile.width) * (i + 1);
+            value2 = xminPx + (margin + tile.width) * (i + 1);
             var tileWidth2: Int;
             tileWidth2 = tile.width;
             var px: Int;
@@ -342,19 +342,19 @@ class AncientTemple extends BiomeDisp {
         var wallUsed: DecoFlag = DecoFlag.WallUsed;
         var zXmin: Int = z.xmin;
         var zYmin: Int = z.ymin;
-        var n2: Int = z.xmax - z.xmin;
-        var n3: Int = z.ymax - z.ymin;
-        for (i2 in 0...n3) {
-            for (i3 in 0...n2) {
-                var n4: Int;
-                n4 = zXmin + i3 + (zYmin + i2) * lmap.wid;
+        var diff: Int = z.xmax - z.xmin;
+        var diff2: Int = z.ymax - z.ymin;
+        for (i2 in 0...diff2) {
+            for (i3 in 0...diff) {
+                var idx: Int;
+                idx = zXmin + i3 + (zYmin + i2) * lmap.wid;
                 var decoGrid: Array<Int>;
                 decoGrid = lmap.decoGrid;
                 var n5: Int;
                 n5 = 1 << Type.enumIndex(wallUsed);
                 var varrmw: Int;
-                varrmw = decoGrid[n4];
-                decoGrid[n4] = varrmw | n5;
+                varrmw = decoGrid[idx];
+                decoGrid[idx] = varrmw | n5;
             }
         }
     }
@@ -486,12 +486,12 @@ class AncientTemple extends BiomeDisp {
         be.scaleX = (xmax - xmin) * 24 / be.t.width;
         be.scaleY = (ymax - ymin) * 24 / be.t.height * 1.5;
         var rtChannelWeight71: Float = 1.0;
-        var value: Float = (((16777215 : UInt) >>> 16) : UInt);
-        be.r = libs.MLib.round(value + (((addColor >>> 16) : UInt) - value) * rtChannelWeight71) / 255.0;
-        var value2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        be.g = libs.MLib.round(value2 + (((addColor >>> 8 & 255) : UInt) - value2) * rtChannelWeight71) / 255.0;
-        var value3: Float = (((16777215 : UInt) & 255) : UInt);
-        be.b = libs.MLib.round(value3 + (((addColor & 255) : UInt) - value3) * rtChannelWeight71) / 255.0;
+        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+        be.r = libs.MLib.round(red + (((addColor >>> 16) : UInt) - red) * rtChannelWeight71) / 255.0;
+        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        be.g = libs.MLib.round(green + (((addColor >>> 8 & 255) : UInt) - green) * rtChannelWeight71) / 255.0;
+        var blue: Float = (((16777215 : UInt) & 255) : UInt);
+        be.b = libs.MLib.round(blue + (((addColor & 255) : UInt) - blue) * rtChannelWeight71) / 255.0;
         var nrays: Int = (xmax - xmin) * 4;
         var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }> = ([] : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>);
         for (i in 0...nrays) {
@@ -526,17 +526,17 @@ class AncientTemple extends BiomeDisp {
             var rng5: Rand = this.rng;
             var seed: Float = (rng5.seed * 16807.0) % 2147483647.0;
             rng5.seed = seed;
-            var value4: Float = (ymax - cy) * 24.0;
-            be.scaleY = value4 / be.t.height * (0.5 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.25);
+            var diffPx: Float = (ymax - cy) * 24.0;
+            be.scaleY = diffPx / be.t.height * (0.5 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.25);
             var rtChannelWeight129: Float = 1.0;
-            var value5: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var value6: Float = (((addColor >>> 16) : UInt) - value5) * rtChannelWeight129;
-            be.r = libs.MLib.round(value5 + value6) / 255.0;
-            var value7: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            be.g = libs.MLib.round(value7 + (((addColor >>> 8 & 255) : UInt) - value7) * rtChannelWeight129) / 255.0;
-            var value8: Float = (((16777215 : UInt) & 255) : UInt);
-            var value9: Float = (((addColor & 255) : UInt) - value8) * rtChannelWeight129;
-            be.b = libs.MLib.round(value8 + value9) / 255.0;
+            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var value6: Float = (((addColor >>> 16) : UInt) - red) * rtChannelWeight129;
+            be.r = libs.MLib.round(red + value6) / 255.0;
+            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            be.g = libs.MLib.round(green + (((addColor >>> 8 & 255) : UInt) - green) * rtChannelWeight129) / 255.0;
+            var blue: Float = (((16777215 : UInt) & 255) : UInt);
+            var value9: Float = (((addColor & 255) : UInt) - blue) * rtChannelWeight129;
+            be.b = libs.MLib.round(blue + value9) / 255.0;
             var rng6: Rand = this.rng;
             var rand: Float = rng6.rand();
             var rng7: Rand = this.rng;
@@ -553,13 +553,13 @@ class AncientTemple extends BiomeDisp {
         for (gr in this.godRays) {
             var levelViewport: Viewport;
             levelViewport = this.level.viewport;
-            var value: Float;
-            value = (gr.room.x : Int) * 24;
-            var value2: Float;
-            value2 = (gr.room.y : Int) * 24;
+            var roomX: Float;
+            roomX = (gr.room.x : Int) * 24;
+            var roomY: Float;
+            roomY = (gr.room.y : Int) * 24;
             var wid: Int;
             wid = levelViewport.wid;
-            gr.mask.set_visible(!(levelViewport.x + (levelViewport.wid >> 1) + (cast 100) < value) && !(value + (gr.room.wid : Int) * 24 < levelViewport.x - (levelViewport.wid >> 1) - (cast 100)) && !(levelViewport.y + (levelViewport.hei >> 1) + (cast 100) < value2) && !(value2 + (gr.room.hei : Int) * 24 < levelViewport.y - (levelViewport.hei >> 1) - (cast 100)));
+            gr.mask.set_visible(!(levelViewport.x + (levelViewport.wid >> 1) + (cast 100) < roomX) && !(roomX + (gr.room.wid : Int) * 24 < levelViewport.x - (levelViewport.wid >> 1) - (cast 100)) && !(levelViewport.y + (levelViewport.hei >> 1) + (cast 100) < roomY) && !(roomY + (gr.room.hei : Int) * 24 < levelViewport.y - (levelViewport.hei >> 1) - (cast 100)));
             if (gr.mask.visible) {
                 var grRoom: Room;
                 grRoom = gr.room;
@@ -570,9 +570,9 @@ class AncientTemple extends BiomeDisp {
                 var ymid: Float;
                 ymid = (gr.room.y + grRoom2.y + grRoom2.hei) * 24 * 0.5;
                 for (e in (cast gr.rays : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>)) {
-                    var value3: Float;
-                    value3 = Math.cos(e.t + this.ftime / 60.0 * e.speed);
-                    e.be.a = (value3 + 1.0) * 0.5 * 0.1;
+                    var cosVal: Float;
+                    cosVal = Math.cos(e.t + this.ftime / 60.0 * e.speed);
+                    e.be.a = (cosVal + 1.0) * 0.5 * 0.1;
                     var dx: Float;
                     dx = (vp.x - xmid) * (1.0 - e.z);
                     var dy: Float;
@@ -608,11 +608,11 @@ class AncientTemple extends BiomeDisp {
             pT.dy = -Std.int(animYr * pT.height);
             p.animXr = 0.5;
             p.animYr = animYr;
-            var value5: Float = 0.7 + Math.random() * 0.20000000000000007;
+            var rand: Float = 0.7 + Math.random() * 0.20000000000000007;
             var levelFx9: Fx = this.level.fx;
-            var value6: Float = 0.2 + Math.random() * 0.09999999999999998;
+            var rand2: Float = 0.2 + Math.random() * 0.09999999999999998;
             var levelFx10: Fx = this.level.fx;
-            p.setFadeS(value5, value6, 0.4 + Math.random() * 0.29999999999999993);
+            p.setFadeS(rand, rand2, 0.4 + Math.random() * 0.29999999999999993);
             var levelFx2: Fx = this.level.fx;
             p.dx = (1.0 + Math.random()) * -1.0;
             var levelFx3: Fx = this.level.fx;
@@ -645,11 +645,11 @@ class AncientTemple extends BiomeDisp {
             pT2.dy = -Std.int(animYr2 * pT2.height);
             p.animXr = 0.5;
             p.animYr = animYr2;
-            var value11: Float = 0.7 + Math.random() * 0.20000000000000007;
+            var rand3: Float = 0.7 + Math.random() * 0.20000000000000007;
             var levelFx14: Fx = this.level.fx;
-            var value12: Float = 0.2 + Math.random() * 0.09999999999999998;
+            var rand4: Float = 0.2 + Math.random() * 0.09999999999999998;
             var levelFx15: Fx = this.level.fx;
-            p.setFadeS(value11, value12, 0.4 + Math.random() * 0.29999999999999993);
+            p.setFadeS(rand3, rand4, 0.4 + Math.random() * 0.29999999999999993);
             var levelFx16: Fx = this.level.fx;
             p.dx = (1.0 + Math.random()) * -1.0;
             var levelFx17: Fx = this.level.fx;

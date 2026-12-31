@@ -553,11 +553,11 @@ class MiniMap extends Process {
             if (value == null) {
                 value = 1.0;
             }
-            var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-            @:bypassAccessor blackBGColor.x = (n >> 16 & 255) / 255.0;
-            @:bypassAccessor blackBGColor.y = (n >> 8 & 255) / 255.0;
-            blackBGColor.z = (n & 255) / 255.0;
-            blackBGColor.w = (n >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+            @:bypassAccessor blackBGColor.x = (color >> 16 & 255) / 255.0;
+            @:bypassAccessor blackBGColor.y = (color >> 8 & 255) / 255.0;
+            blackBGColor.z = (color & 255) / 255.0;
+            blackBGColor.w = (color >>> 24) / 255.0;
             var blackBG3: HSprite = this.blackBG;
             var bgBorders3: UIBox = this.bgBorders;
             setScaleX(blackBG3, bgBorders3.wid + Std.int(bgBorders3.padH * bgBorders3.get_pixelScale()) * 2 - Std.int(this.get_pixelScale() * 2.0) * 2);
@@ -633,12 +633,12 @@ class MiniMap extends Process {
             var tdDot2: h2d.SpriteBatch.BatchElement = td.dot;
             var col2: Int = cast(col, Int);
             var rtChannelWeight27: Float = 1.0;
-            var value: Float = (((16777215 : UInt) >>> 16) : UInt);
-            tdDot2.r = libs.MLib.round(value + (((col2 >>> 16) : UInt) - value) * rtChannelWeight27) / 255.0;
-            var value2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            tdDot2.g = libs.MLib.round(value2 + (((col2 >>> 8 & 255) : UInt) - value2) * rtChannelWeight27) / 255.0;
-            var value3: Float = (((16777215 : UInt) & 255) : UInt);
-            tdDot2.b = libs.MLib.round(value3 + (((col2 & 255) : UInt) - value3) * rtChannelWeight27) / 255.0;
+            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+            tdDot2.r = libs.MLib.round(red + (((col2 >>> 16) : UInt) - red) * rtChannelWeight27) / 255.0;
+            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            tdDot2.g = libs.MLib.round(green + (((col2 >>> 8 & 255) : UInt) - green) * rtChannelWeight27) / 255.0;
+            var blue: Float = (((16777215 : UInt) & 255) : UInt);
+            tdDot2.b = libs.MLib.round(blue + (((col2 & 255) : UInt) - blue) * rtChannelWeight27) / 255.0;
         }
         var icon: h2d.SpriteBatch.BatchElement;
         if (iconId != null) {
@@ -656,16 +656,16 @@ class MiniMap extends Process {
             if (hasIconColor) {
                 var forcedIconColor2: Int;
                 forcedIconColor2 = cast(forcedIconColor, Int);
-                var value4: Float;
+                var red: Float;
                 var rtChannelWeight53: Float = 1.0;
-                value4 = (((16777215 : UInt) >>> 16) : UInt);
-                icon.r = libs.MLib.round(value4 + (((forcedIconColor2 >>> 16) : UInt) - value4) * rtChannelWeight53) / 255.0;
-                var value5: Float;
-                value5 = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                icon.g = libs.MLib.round(value5 + (((forcedIconColor2 >>> 8 & 255) : UInt) - value5) * rtChannelWeight53) / 255.0;
-                var value6: Float;
-                value6 = (((16777215 : UInt) & 255) : UInt);
-                icon.b = libs.MLib.round(value6 + (((forcedIconColor2 & 255) : UInt) - value6) * rtChannelWeight53) / 255.0;
+                red = (((16777215 : UInt) >>> 16) : UInt);
+                icon.r = libs.MLib.round(red + (((forcedIconColor2 >>> 16) : UInt) - red) * rtChannelWeight53) / 255.0;
+                var green: Float;
+                green = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                icon.g = libs.MLib.round(green + (((forcedIconColor2 >>> 8 & 255) : UInt) - green) * rtChannelWeight53) / 255.0;
+                var blue: Float;
+                blue = (((16777215 : UInt) & 255) : UInt);
+                icon.b = libs.MLib.round(blue + (((forcedIconColor2 & 255) : UInt) - blue) * rtChannelWeight53) / 255.0;
             }
             td.icons.push(icon);
         }
@@ -828,52 +828,52 @@ class MiniMap extends Process {
         var xMax: Int = lMap.wid;
         var yMax: Int = lMap.hei;
         if (refreshMinimapLocaly) {
-            var n3: Int = this.level.game.hero.cx - MiniMap.REFRESH_RANGE;
+            var diff: Int = this.level.game.hero.cx - MiniMap.REFRESH_RANGE;
             var lMapWid: Int = lMap.wid;
-            if (n3 < 0) {
+            if (diff < 0) {
                 lMapWid3 = 0;
             } else {
-                if (lMapWid < n3) {
+                if (lMapWid < diff) {
                     lMapWid3 = lMapWid;
                 } else {
-                    lMapWid3 = n3;
+                    lMapWid3 = diff;
                 }
             }
             xMin = lMapWid3;
-            var n4: Int = this.level.game.hero.cy - MiniMap.REFRESH_RANGE;
+            var diff2: Int = this.level.game.hero.cy - MiniMap.REFRESH_RANGE;
             var lMapHei: Int = lMap.hei;
-            if (n4 < 0) {
+            if (diff2 < 0) {
                 lMapHei3 = 0;
             } else {
-                if (lMapHei < n4) {
+                if (lMapHei < diff2) {
                     lMapHei3 = lMapHei;
                 } else {
-                    lMapHei3 = n4;
+                    lMapHei3 = diff2;
                 }
             }
             yMin = lMapHei3;
-            var n5: Int = this.level.game.hero.cx + MiniMap.REFRESH_RANGE;
+            var lMapWid3: Int = this.level.game.hero.cx + MiniMap.REFRESH_RANGE;
             var lMapWid2: Int = lMap.wid;
-            if (n5 < 0) {
+            if (lMapWid3 < 0) {
                 lMapWid4 = 0;
             } else {
-                if (lMapWid2 < n5) {
+                if (lMapWid2 < lMapWid3) {
                     lMapWid4 = lMapWid2;
                 } else {
-                    lMapWid4 = n5;
+                    lMapWid4 = lMapWid3;
                 }
             }
             xMax = lMapWid4;
-            var n6: Int = this.level.game.hero.cy + MiniMap.REFRESH_RANGE;
+            var lMapHei3: Int = this.level.game.hero.cy + MiniMap.REFRESH_RANGE;
             var lMapHei2: Int = lMap.hei;
             var lMapHei4: Int;
-            if (n6 < 0) {
+            if (lMapHei3 < 0) {
                 lMapHei4 = 0;
             } else {
-                if (lMapHei2 < n6) {
+                if (lMapHei2 < lMapHei3) {
                     lMapHei4 = lMapHei2;
                 } else {
-                    lMapHei4 = n6;
+                    lMapHei4 = lMapHei3;
                 }
             }
             yMax = lMapHei4;
@@ -885,22 +885,22 @@ class MiniMap extends Process {
                     var colorGrid2: Int = colorGrid[x][y];
                     rpOwner.cells.content.add(x * cellsScale, y * cellsScale, (colorGrid2 >> 16) / 255.0, (colorGrid2 >> 8 & 255) / 255.0, (colorGrid2 & 255) / 255.0, 1.0, rpOwner.cells.tile);
                 }
-                var flag: Bool;
+                var notRpFlag: Bool;
                 if (x >= 0 && x < lMap.wid && y >= 0 && y < lMap.hei) {
                     var rpFlag: Bool;
                     var spotK: Int = 24;
-                        var n7: Int = x + y * lMap.wid;
-                    if (n7 >= lMap.fastSpots.length) {
+                        var cellIdx: Int = x + y * lMap.wid;
+                    if (cellIdx >= lMap.fastSpots.length) {
                         rpFlag = false;
                     } else {
-                        var fastSpot: SpotFlags = lMap.fastSpots[n7];
+                        var fastSpot: SpotFlags = lMap.fastSpots[cellIdx];
                         if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { rpFlag = true; } else { rpFlag = false; }
                     }
-                    flag = !rpFlag;
+                    notRpFlag = !rpFlag;
                 } else {
-                    flag = false;
+                    notRpFlag = false;
                 }
-                if (!(flag ? lMap.collisions[x + y * lMap.wid] & 289 == 1 || lMap.collisions[x + y * lMap.wid] & 512 != 0 : true) && x >= 0 && x < lMap.wid && y >= 0 && y < lMap.hei) {
+                if (!(notRpFlag ? lMap.collisions[x + y * lMap.wid] & 289 == 1 || lMap.collisions[x + y * lMap.wid] & 512 != 0 : true) && x >= 0 && x < lMap.wid && y >= 0 && y < lMap.hei) {
                     if (lMap.collisions[x + y * lMap.wid] & 16 != 0) {
                         var cells7: h2d.TileGroup = rpOwner.cells;
                         cells7.content.addTransform(x * cellsScale + 2, y * cellsScale + 2, 0.6, 0.6, 0.0, cells7.curColor, rpOwner.cells.tile);
@@ -909,12 +909,12 @@ class MiniMap extends Process {
                 var flag2: Bool;
                 if (x >= 0 && x < lMap.wid && y >= 0 && y < lMap.hei && lMap.collisions[x + y * lMap.wid] & 512 != 0) {
                         var spotK2: Int = 24;
-                        var n8: Int = x + y * lMap.wid;
+                        var cellIdx: Int = x + y * lMap.wid;
                         var flag3: Bool;
-                        if (n8 >= lMap.fastSpots.length) {
+                        if (cellIdx >= lMap.fastSpots.length) {
                             flag3 = false;
                         } else {
-                            var fastSpot2: SpotFlags = lMap.fastSpots[n8];
+                            var fastSpot2: SpotFlags = lMap.fastSpots[cellIdx];
                             if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag3 = true; } else { flag3 = false; }
                         }
                         flag2 = !flag3;
@@ -955,20 +955,20 @@ class MiniMap extends Process {
             }
             var m: Marker = room.getMarker("BossSpot", null, false);
             if (m != null) {
-                var n9: Null<Int> = 0;
-                var value4: Null<Float> = 0.5;
-                var value5: Null<Float> = 1.0;
+                var frame: Null<Int> = 0;
+                var pivotX: Null<Float> = 0.5;
+                var pivotY: Null<Float> = 1.0;
                 var fgIcons3: h2d.Object = this.fgIcons;
-                if (value5 == null) {
-                    value5 = 0.0;
+                if (pivotY == null) {
+                    pivotY = 0.0;
                 }
-                if (value4 == null) {
-                    value4 = 0.0;
+                if (pivotX == null) {
+                    pivotX = 0.0;
                 }
-                if (n9 == null) {
-                    n9 = 0;
+                if (frame == null) {
+                    frame = 0;
                 }
-                bmp = new h2d.Bitmap(Assets.gameElements.getTile("minimapBoss", n9, value4, value5, null), fgIcons3);
+                bmp = new h2d.Bitmap(Assets.gameElements.getTile("minimapBoss", frame, pivotX, pivotY, null), fgIcons3);
                 var iconScale: Float = MiniMap.ICON_SCALE;
                 bmp.scaleX = iconScale;
                 bmp.scaleY = iconScale;
@@ -1216,7 +1216,7 @@ class MiniMap extends Process {
         var dh: tool.DecisionHelper<Entity> = new tool.DecisionHelper<Entity>((cast this.target.targets : Array<Entity>));
         dh.remove(function(element1) return element1 == this.target.current);
         dh.remove(function(element2) {
-            var value: Float = (element2 == null ? 0.0 : Math.atan2((element2.cy + element2.yr) * 24.0 - element2.hei * 0.5 - ((ref.cy + ref.yr) * 24.0 - ref.hei * 0.5), (element2.cx + element2.xr) * 24.0 - (ref.cx + ref.xr) * 24.0));
+            var ang: Float = (element2 == null ? 0.0 : Math.atan2((element2.cy + element2.yr) * 24.0 - element2.hei * 0.5 - ((ref.cy + ref.yr) * 24.0 - ref.hei * 0.5), (element2.cx + element2.xr) * 24.0 - (ref.cx + ref.xr) * 24.0));
             var ta2: Float = ta;
             while (ta2 < -3.141592653589793) {
                 ta2 += 6.283185307179586;
@@ -1224,14 +1224,14 @@ class MiniMap extends Process {
             while (ta2 > 3.141592653589793) {
                 ta2 -= 6.283185307179586;
             }
-            var value2: Float = value;
-            while (value2 < -3.141592653589793) {
-                value2 += 6.283185307179586;
+            var ang2: Float = ang;
+            while (ang2 < -3.141592653589793) {
+                ang2 += 6.283185307179586;
             }
-            while (value2 > 3.141592653589793) {
-                value2 -= 6.283185307179586;
+            while (ang2 > 3.141592653589793) {
+                ang2 -= 6.283185307179586;
             }
-            var value3: Float = ta2 - value2;
+            var value3: Float = ta2 - ang2;
             while (value3 < -3.141592653589793) {
                 value3 += 6.283185307179586;
             }
@@ -1241,7 +1241,7 @@ class MiniMap extends Process {
             return (value3 < 0.0 ? -value3 : value3) > 1.57;
         });
         dh.score(function(element3) {
-            var value4: Float = (element3 == null ? 0.0 : Math.atan2((element3.cy + element3.yr) * 24.0 - element3.hei * 0.5 - ((ref.cy + ref.yr) * 24.0 - ref.hei * 0.5), (element3.cx + element3.xr) * 24.0 - (ref.cx + ref.xr) * 24.0));
+            var ang: Float = (element3 == null ? 0.0 : Math.atan2((element3.cy + element3.yr) * 24.0 - element3.hei * 0.5 - ((ref.cy + ref.yr) * 24.0 - ref.hei * 0.5), (element3.cx + element3.xr) * 24.0 - (ref.cx + ref.xr) * 24.0));
             var ta3: Float = ta;
             while (ta3 < -3.141592653589793) {
                 ta3 += 6.283185307179586;
@@ -1249,14 +1249,14 @@ class MiniMap extends Process {
             while (ta3 > 3.141592653589793) {
                 ta3 -= 6.283185307179586;
             }
-            var value5: Float = value4;
-            while (value5 < -3.141592653589793) {
-                value5 += 6.283185307179586;
+            var ang2: Float = ang;
+            while (ang2 < -3.141592653589793) {
+                ang2 += 6.283185307179586;
             }
-            while (value5 > 3.141592653589793) {
-                value5 -= 6.283185307179586;
+            while (ang2 > 3.141592653589793) {
+                ang2 -= 6.283185307179586;
             }
-            var value6: Float = ta3 - value5;
+            var value6: Float = ta3 - ang2;
             while (value6 < -3.141592653589793) {
                 value6 += 6.283185307179586;
             }
@@ -1266,21 +1266,21 @@ class MiniMap extends Process {
             return -(value6 < 0.0 ? -value6 : value6) * 20.0;
         });
         dh.score(function(element4) {
-            var value7: Float;
+            var dist: Float;
             if (element4 == null) {
-                value7 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value8: Float;
+                var distSq: Float;
                 if (element4 == null) {
-                    value8 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value9: Float = ref.cx + ref.xr - (element4.cx + element4.xr);
-                    var value10: Float = ref.cy + ref.yr - 0.020833333333333332 * ref.hei - (element4.cy + element4.yr - 0.020833333333333332 * element4.hei);
-                    value8 = value9 * value9 + value10 * value10;
+                    var dx: Float = ref.cx + ref.xr - (element4.cx + element4.xr);
+                    var refCenterY: Float = ref.cy + ref.yr - 0.020833333333333332 * ref.hei - (element4.cy + element4.yr - 0.020833333333333332 * element4.hei);
+                    distSq = dx * dx + refCenterY * refCenterY;
                 }
-                value7 = Math.sqrt(value8);
+                dist = Math.sqrt(distSq);
             }
-            return -value7 * 0.3;
+            return -dist * 0.3;
         });
         var best: Entity = dh.getBest();
         if (best != null) {
@@ -1325,8 +1325,8 @@ class MiniMap extends Process {
 
     public function clampWorldMapVp(): Void {
         var minX: Int = 0;
-        var value: Float = this.worldMapSize.width - this.innerWid;
-        var maxX: Float = (value > 0.0 ? value : 0.0);
+        var diff: Float = this.worldMapSize.width - this.innerWid;
+        var maxX: Float = (diff > 0.0 ? diff : 0.0);
         var worldMapVpX2: Float = this.worldMapVpX;
         var minX2: Float;
         if (worldMapVpX2 < minX) {
@@ -1568,24 +1568,24 @@ class MiniMap extends Process {
                 } else {
                     var controller15: tool.Controller.ControllerAccess;
                     controller15 = this.controller;
-                    var n: Int;
-                    n = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                    var scale: Int;
+                    scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
                     var cameraSticks: Array<Int>;
                     cameraSticks = controller15.getCameraSticks(null);
                     var rightDeadZone2: Null<Float>;
                     rightDeadZone2 = controller15.rightDeadZone;
-                    var axisValue: Float = controller15.axisValue(30, 32, cameraSticks, rightDeadZone2, n);
+                    var axisValue: Float = controller15.axisValue(30, 32, cameraSticks, rightDeadZone2, scale);
                     var rx: Float;
                     rx = axisValue;
                     var controller6: tool.Controller.ControllerAccess;
                     controller6 = this.controller;
-                    var n2: Int;
-                    n2 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                    var scale2: Int;
+                    scale2 = (Main.ME.options.invertCameraMovements ? -1 : 1);
                     var cameraSticks2: Array<Int>;
                     cameraSticks2 = controller6.getCameraSticks(true);
                     var rightDeadZone3: Null<Float>;
                     rightDeadZone3 = controller6.rightDeadZone;
-                    var axisValue2: Float = controller6.axisValue(31, 29, cameraSticks2, rightDeadZone3, n2);
+                    var axisValue2: Float = controller6.axisValue(31, 29, cameraSticks2, rightDeadZone3, scale2);
                     var ry: Float;
                     ry = axisValue2;
                     var lx: Float;
@@ -1595,23 +1595,23 @@ class MiniMap extends Process {
                     if (this.target.origin == null) {
                         var controller7: tool.Controller.ControllerAccess;
                         controller7 = this.controller;
-                        var n3: Int;
-                        n3 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                        var scale: Int;
+                        scale = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                         var movementSticks: Array<Int>;
                         movementSticks = controller7.getMovementSticks(null);
                         var leftDeadZone2: Null<Float>;
                         leftDeadZone2 = controller7.leftDeadZone;
-                        var axisValue3: Float = controller7.axisValue(11, 13, movementSticks, leftDeadZone2, n3);
+                        var axisValue3: Float = controller7.axisValue(11, 13, movementSticks, leftDeadZone2, scale);
                         lx = axisValue3;
                         var controller8: tool.Controller.ControllerAccess;
                         controller8 = this.controller;
-                        var n4: Int;
-                        n4 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                        var scale2: Int;
+                        scale2 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                         var movementSticks2: Array<Int>;
                         movementSticks2 = controller8.getMovementSticks(true);
                         var leftDeadZone3: Null<Float>;
                         leftDeadZone3 = controller8.leftDeadZone;
-                        var ly2: Float = controller8.axisValue(12, 10, movementSticks2, leftDeadZone3, n4);
+                        var ly2: Float = controller8.axisValue(12, 10, movementSticks2, leftDeadZone3, scale2);
                         ly = ly2;
                     }
                     var isPressed3: Bool;
@@ -1655,26 +1655,26 @@ class MiniMap extends Process {
                     vpX2 = this.vpX;
                     var controller20: tool.Controller.ControllerAccess;
                     controller20 = this.controller;
-                    var n5: Int;
-                    n5 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                    var scale: Int;
+                    scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
                     var cameraSticks3: Array<Int>;
                     cameraSticks3 = controller20.getCameraSticks(null);
                     var rightDeadZone4: Null<Float>;
                     rightDeadZone4 = controller20.rightDeadZone;
-                    var axisValue5: Float = controller20.axisValue(30, 32, cameraSticks3, rightDeadZone4, n5);
+                    var axisValue5: Float = controller20.axisValue(30, 32, cameraSticks3, rightDeadZone4, scale);
                     var value: Float;
                     value = vpX2 + axisValue5 * (25.0 / (this.baseScale * this.get_pixelScale())) * this.tmod;
                     var value2: Float;
                     if (this.target.origin == null) {
                         var controller21: tool.Controller.ControllerAccess;
                         controller21 = this.controller;
-                        var n6: Int;
-                        n6 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                        var scale: Int;
+                        scale = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                         var movementSticks3: Array<Int>;
                         movementSticks3 = controller21.getMovementSticks(null);
                         var leftDeadZone4: Null<Float>;
                         leftDeadZone4 = controller21.leftDeadZone;
-                        var axisValue6: Float = controller21.axisValue(11, 13, movementSticks3, leftDeadZone4, n6);
+                        var axisValue6: Float = controller21.axisValue(11, 13, movementSticks3, leftDeadZone4, scale);
                         value2 = axisValue6 * (25.0 / (this.baseScale * this.get_pixelScale())) * this.tmod;
                     } else {
                         value2 = 0.0;
@@ -1684,26 +1684,26 @@ class MiniMap extends Process {
                     vpY2 = this.vpY;
                     var controller22: tool.Controller.ControllerAccess;
                     controller22 = this.controller;
-                    var n7: Int;
-                    n7 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                    var scale2: Int;
+                    scale2 = (Main.ME.options.invertCameraMovements ? -1 : 1);
                     var cameraSticks4: Array<Int>;
                     cameraSticks4 = controller22.getCameraSticks(true);
                     var rightDeadZone5: Null<Float>;
                     rightDeadZone5 = controller22.rightDeadZone;
-                    var axisValue7: Float = controller22.axisValue(31, 29, cameraSticks4, rightDeadZone5, n7);
+                    var axisValue7: Float = controller22.axisValue(31, 29, cameraSticks4, rightDeadZone5, scale2);
                     var value3: Float;
                     value3 = vpY2 - axisValue7 * (25.0 / (this.baseScale * this.get_pixelScale())) * this.tmod;
                     var value4: Float;
                     if (this.target.origin == null) {
                         var controller23: tool.Controller.ControllerAccess;
                         controller23 = this.controller;
-                        var n8: Int;
-                        n8 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                        var scale: Int;
+                        scale = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                         var movementSticks4: Array<Int>;
                         movementSticks4 = controller23.getMovementSticks(true);
                         var leftDeadZone5: Null<Float>;
                         leftDeadZone5 = controller23.leftDeadZone;
-                        var axisValue8: Float = controller23.axisValue(12, 10, movementSticks4, leftDeadZone5, n8);
+                        var axisValue8: Float = controller23.axisValue(12, 10, movementSticks4, leftDeadZone5, scale);
                         value4 = axisValue8 * (25.0 / (this.baseScale * this.get_pixelScale())) * this.tmod;
                     } else {
                         value4 = 0.0;
@@ -1960,9 +1960,9 @@ class MiniMap extends Process {
             fromCx = l.from.cx;
             var fromCy: Float;
             fromCy = l.from.cy;
-            var value4: Float;
-            value4 = Math.sqrt((toCx - fromCx) * (toCx - fromCx) + (toCy - fromCy) * (toCy - fromCy));
-            @:bypassAccessor l.line.scaleX = value4 / l.line.t.width;
+            var dist: Float;
+            dist = Math.sqrt((toCx - fromCx) * (toCx - fromCx) + (toCy - fromCy) * (toCy - fromCy));
+            @:bypassAccessor l.line.scaleX = dist / l.line.t.width;
             @:bypassAccessor l.line.scaleY = 0.5;
             var lineAlpha: h2d.SpriteBatch.BatchElement;
             lineAlpha = l.line;
@@ -2076,14 +2076,14 @@ class MiniMap extends Process {
             }
         }
         this.vpY = value13;
-        var map2: h2d.Layers = this.map;
+        var layers: h2d.Layers = this.map;
         var x: Int = Std.int(-this.vpX * (this.baseScale * this.get_pixelScale()) + this.innerWid * 0.5);
-        map2.posChanged = true;
-        @:bypassAccessor map2.x = x;
-        var map3: h2d.Layers = this.map;
+        layers.posChanged = true;
+        @:bypassAccessor layers.x = x;
+        var layers2: h2d.Layers = this.map;
         var y: Int = Std.int(-this.vpY * (this.baseScale * this.get_pixelScale()) + this.mask.height * 0.5);
-        map3.posChanged = true;
-        @:bypassAccessor map3.y = y;
+        layers2.posChanged = true;
+        @:bypassAccessor layers2.y = y;
         if (this.worldMapVpX != this.prevWorldMapVpX) {
             var worldMap2: h2d.Layers = this.worldMap;
             var x2: Int = Std.int(-this.worldMapVpX);
@@ -2129,12 +2129,12 @@ class MiniMap extends Process {
         @:bypassAccessor shaderUvDelta__.y = y3;
         shaderUvDelta__.z = 0.0;
         shaderUvDelta__.w = 1.0;
-        var map4: h2d.Layers = this.map;
+        var layers3: h2d.Layers = this.map;
         var scaleX: Float = this.baseScale * this.get_pixelScale();
-        map4.posChanged = true;
-        @:bypassAccessor map4.scaleX = scaleX;
-        map4.posChanged = true;
-        @:bypassAccessor map4.scaleY = scaleX;
+        layers3.posChanged = true;
+        @:bypassAccessor layers3.scaleX = scaleX;
+        layers3.posChanged = true;
+        @:bypassAccessor layers3.scaleY = scaleX;
         var fgContainer4: h2d.Object = this.fgContainer;
         var scaleX2: Float = this.baseScale * this.get_pixelScale();
         fgContainer4.posChanged = true;

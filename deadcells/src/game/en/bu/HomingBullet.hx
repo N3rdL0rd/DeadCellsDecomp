@@ -30,11 +30,11 @@ class HomingBullet extends en.Bullet {
         var target: Entity = this.target;
         var targetAng: Float = (target == null ? 0.0 : Math.atan2((target.cy + target.yr) * 24.0 - target.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (target.cx + target.xr) * 24.0 - (this.cx + this.xr) * 24.0));
         var diffAng: Float = this.normalizeAngle(targetAng - curAng);
-        var value: Float = -Math.PI;
+        var negPi: Float = -Math.PI;
         var pi: Float = Math.PI;
         var value2: Float;
-        if (diffAng < value) {
-            value2 = value;
+        if (diffAng < negPi) {
+            value2 = negPi;
         } else {
             if (pi < diffAng) {
                 value2 = pi;

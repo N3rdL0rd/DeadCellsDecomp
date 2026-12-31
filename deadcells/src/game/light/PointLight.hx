@@ -64,22 +64,22 @@ class PointLight extends Light {
                 if (w.changed && this.visibilityGroup & w.mask != 0) {
                     var lastPos3: h2d.col.Point;
                     lastPos3 = this.lastPos;
-                    var value: Float;
-                    value = lastPos3.x - w.x;
-                    var value2: Float;
-                    value2 = lastPos3.y - w.y;
+                    var dx: Float;
+                    dx = lastPos3.x - w.x;
+                    var dy: Float;
+                    dy = lastPos3.y - w.y;
                     var value3: Float;
-                    value3 = value * w.dx + value2 * w.dy;
-                    var value4: Float;
+                    value3 = dx * w.dx + dy * w.dy;
+                    var distSq: Float;
                     if (value3 < 0.0) {
-                        value4 = value * value + value2 * value2;
+                        distSq = dx * dx + dy * dy;
                     } else {
                         if (w.lenSq < value3) {
                             var value5: Float;
                             value5 = lastPos3.x - (w.x + w.dx);
                             var value6: Float;
                             value6 = lastPos3.y - (w.y + w.dy);
-                            value4 = value5 * value5 + value6 * value6;
+                            distSq = value5 * value5 + value6 * value6;
                         } else {
                             var value7: Float;
                             value7 = value3 * w.invLenSq;
@@ -87,10 +87,10 @@ class PointLight extends Light {
                             value8 = w.x + value7 * w.dx - lastPos3.x;
                             var value9: Float;
                             value9 = w.y + value7 * w.dy - lastPos3.y;
-                            value4 = value8 * value8 + value9 * value9;
+                            distSq = value8 * value8 + value9 * value9;
                         }
                     }
-                    if (this.range * this.range < value4) {
+                    if (this.range * this.range < distSq) {
                         continue;
                     }
                     this.needUpdate = true;

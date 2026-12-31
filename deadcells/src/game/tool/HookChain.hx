@@ -182,23 +182,23 @@ class HookChain extends Process {
             if (value == null) {
                 value = 1.0;
             }
-            var n: Int;
-            n = Std.int(cast(value, Float) * 255.0) << 24 | c;
-            eColor.x = (n >> 16 & 255) / 255.0;
-            eColor.y = (n >> 8 & 255) / 255.0;
-            eColor.z = (n & 255) / 255.0;
-            eColor.w = (n >>> 24) / 255.0;
+            var color: Int;
+            color = Std.int(cast(value, Float) * 255.0) << 24 | c;
+            eColor.x = (color >> 16 & 255) / 255.0;
+            eColor.y = (color >> 8 & 255) / 255.0;
+            eColor.z = (color & 255) / 255.0;
+            eColor.w = (color >>> 24) / 255.0;
         }
         var grapplingColor: h3d.Vector = this.grappling.color;
         var value2: Null<Float> = 1.0;
         if (value2 == null) {
             value2 = 1.0;
         }
-        var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | c;
-        grapplingColor.x = (n2 >> 16 & 255) / 255.0;
-        grapplingColor.y = (n2 >> 8 & 255) / 255.0;
-        grapplingColor.z = (n2 & 255) / 255.0;
-        grapplingColor.w = (n2 >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value2, Float) * 255.0) << 24 | c;
+        grapplingColor.x = (color >> 16 & 255) / 255.0;
+        grapplingColor.y = (color >> 8 & 255) / 255.0;
+        grapplingColor.z = (color & 255) / 255.0;
+        grapplingColor.w = (color >>> 24) / 255.0;
     }
 
     public override function onDispose(): Void {
@@ -335,8 +335,8 @@ class HookChain extends Process {
                 curX = cur.x;
                 var curY: Float;
                 curY = cur.y;
-                var value4: Float;
-                value4 = Math.sqrt((curX - lastX) * (curX - lastX) + (curY - lastY) * (curY - lastY));
+                var dist: Float;
+                dist = Math.sqrt((curX - lastX) * (curX - lastX) + (curY - lastY) * (curY - lastY));
                 var iPoint: h2d.col.IPoint;
                 if (!cur.destroyed && cur.lib != null && cur.groupName != null && cur.frameData != null) {
                     var curFrameData: FrameData;
@@ -384,7 +384,7 @@ class HookChain extends Process {
                 cur.rawTile.dx = iPoint.x;
                 cur.rawTile.dy = iPoint.y;
                 var value5: Float;
-                value5 = value4 / cur.rawTile.width;
+                value5 = dist / cur.rawTile.width;
                 cur.scaleX = (value5 < 0.4 ? 0.4 : value5);
                 var rotation: Float;
                 rotation = Math.atan2(cur.y - lastY, cur.x - lastX);
@@ -467,26 +467,26 @@ class HookChain extends Process {
         }
         var hasColl: Bool;
         if (this.cd.has("extending")) {
-            var map2: LevelMap = this.owner._level.map;
-            var n: Int = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0);
-            var n2: Int = Std.int(this.owner.get_shootY() / 24.0);
-            hasColl = map2.hasColl(n, n2);
+            var levelMap: LevelMap = this.owner._level.map;
+            var cx: Int = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0);
+            var ownerShootCy: Int = Std.int(this.owner.get_shootY() / 24.0);
+            hasColl = levelMap.hasColl(cx, ownerShootCy);
         } else {
             hasColl = false;
         }
         if (hasColl) {
-            var map4: LevelMap = this.owner._level.map;
-            var n3: Int = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0) - 1;
-            var n4: Int = Std.int(this.owner.get_shootY() / 24.0);
-            hasColl = map4.hasColl(n3, n4);
+            var levelMap: LevelMap = this.owner._level.map;
+            var cx: Int = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0) - 1;
+            var ownerShootCy: Int = Std.int(this.owner.get_shootY() / 24.0);
+            hasColl = levelMap.hasColl(cx, ownerShootCy);
             if (!hasColl) {
                 var value: Float = (Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0) + 0.2) * 24.0 - this.owner.get_shootX();
                 this.ratio = (value < 0.0 ? -value : value) / this.maxChainLength;
             } else {
-                var map3: LevelMap = this.owner._level.map;
-                var n5: Int = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0) + 1;
-                var n6: Int = Std.int(this.owner.get_shootY() / 24.0);
-                if (!(map3.hasColl(n5, n6))) {
+                var levelMap: LevelMap = this.owner._level.map;
+                var cx: Int = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0) + 1;
+                var ownerShootCy: Int = Std.int(this.owner.get_shootY() / 24.0);
+                if (!(levelMap.hasColl(cx, ownerShootCy))) {
                     var value2: Float = (Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0) + 0.8) * 24.0 - this.owner.get_shootX();
                     this.ratio = (value2 < 0.0 ? -value2 : value2) / this.maxChainLength;
                 }
@@ -592,15 +592,15 @@ class HookChain extends Process {
             for (e in this.targetGetter()) {
                 var flag7: Bool;
                 if (e.canBeHitBy(this.owner) && e._team != this.owner._team && e.affects[3].length <= 0) {
-                    var value5: Float = e.cx - this.owner.cx;
-                    flag7 = (value5 < 0.0 ? -value5 : value5) >= 15.0;
+                    var dx: Float = e.cx - this.owner.cx;
+                    flag7 = (dx < 0.0 ? -dx : dx) >= 15.0;
                 } else {
                     flag7 = true;
                 }
                 var flag8: Bool;
                 if (!flag7) {
-                    var value6: Float = e.cy - this.owner.cy;
-                    flag8 = (value6 < 0.0 ? -value6 : value6) >= 5.0;
+                    var dy: Float = e.cy - this.owner.cy;
+                    flag8 = (dy < 0.0 ? -dy : dy) >= 5.0;
                 } else {
                     flag8 = true;
                 }
@@ -609,14 +609,14 @@ class HookChain extends Process {
                 }
                 var value7 = this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio;
                 var shootY = this.owner.get_shootY();
-                var value8 = (e.cx + e.xr) * 24.0;
-                var value9 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                var value10: Float = Math.sqrt((value8 - value7) * (value8 - value7) + (value9 - shootY) * (value9 - shootY));
+                var eX = (e.cx + e.xr) * 24.0;
+                var eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                var dist: Float = Math.sqrt((eX - value7) * (eX - value7) + (eCenterY - shootY) * (eCenterY - shootY));
                 var flag9: Bool;
-                if (!(this.hookRadius + e.radius >= value10)) {
+                if (!(this.hookRadius + e.radius >= dist)) {
                     var value11 = (e.cx + e.xr) * 24.0 - (this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio);
-                    var value12 = (e.cx + e.xr) * 24.0 - lastGrapX;
-                    if ((value11 > 0.0 ? 1 : (value11 < 0.0 ? -1 : 0)) != (value12 > 0.0 ? 1 : (value12 < 0.0 ? -1 : 0)) && this.owner.get_shootY() >= (e.cy + e.yr) * 24.0 - e.hei && this.owner.get_shootY() <= (e.cy + e.yr) * 24.0) {
+                    var dx = (e.cx + e.xr) * 24.0 - lastGrapX;
+                    if ((value11 > 0.0 ? 1 : (value11 < 0.0 ? -1 : 0)) != (dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0)) && this.owner.get_shootY() >= (e.cy + e.yr) * 24.0 - e.hei && this.owner.get_shootY() <= (e.cy + e.yr) * 24.0) {
                         flag9 = true;
                     } else {
                         flag9 = false;
@@ -679,29 +679,29 @@ class HookChain extends Process {
             if (!(this.ratio <= 0.0)) {
                 var owner19: Entity = this.owner;
                 var hooked: Entity = this.hooked;
-                var value13: Float;
+                var dist: Float;
                 if (hooked == null) {
-                    value13 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value14: Float;
+                    var distSq: Float;
                     if (hooked == null) {
-                        value14 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var rpHalf = 0.020833333333333332;
-                        var value15: Float = owner19.cx + owner19.xr - (hooked.cx + hooked.xr);
-                        var value16: Float = owner19.cy + owner19.yr - rpHalf * owner19.hei - (hooked.cy + hooked.yr - rpHalf * hooked.hei);
-                        value14 = value15 * value15 + value16 * value16;
+                        var dx: Float = owner19.cx + owner19.xr - (hooked.cx + hooked.xr);
+                        var ownerCenterY: Float = owner19.cy + owner19.yr - rpHalf * owner19.hei - (hooked.cy + hooked.yr - rpHalf * hooked.hei);
+                        distSq = dx * dx + ownerCenterY * ownerCenterY;
                     }
-                    value13 = Math.sqrt(value14);
+                    dist = Math.sqrt(distSq);
                 }
-                flag10 = value13 <= 2.0;
+                flag10 = dist <= 2.0;
             } else {
                 flag10 = true;
             }
             var flag11: Bool;
             if (!flag10) {
-                var value17: Float = this.hooked.cy - this.owner.cy;
-                flag11 = (value17 < 0.0 ? -value17 : value17) >= 2.0;
+                var dy: Float = this.hooked.cy - this.owner.cy;
+                flag11 = (dy < 0.0 ? -dy : dy) >= 2.0;
             } else {
                 flag11 = true;
             }
@@ -711,10 +711,10 @@ class HookChain extends Process {
                 if (this.hooked.affects[15].length > 0) {
                     this.hooked = null;
                 } else {
-                    var map5: LevelMap = this.owner._level.map;
+                    var levelMap: LevelMap = this.owner._level.map;
                     var n7: Int = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0);
                     var hookedCy: Int = this.hooked.cy;
-                    if ((n7 >= 0 && n7 < map5.wid && hookedCy >= 0 && hookedCy < map5.hei ? map5.collisions[n7 + hookedCy * map5.wid] & 1 != 0 : true) && (hookedMob == null || hookedMob != null && !hookedMob.get_flying())) {
+                    if ((n7 >= 0 && n7 < levelMap.wid && hookedCy >= 0 && hookedCy < levelMap.hei ? levelMap.collisions[n7 + hookedCy * levelMap.wid] & 1 != 0 : true) && (hookedMob == null || hookedMob != null && !hookedMob.get_flying())) {
                         this.hooked = null;
                     } else {
                         var flag12: Bool;

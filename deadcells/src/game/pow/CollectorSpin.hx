@@ -39,8 +39,8 @@ class CollectorSpin extends Power {
             return ret;
         }
         var n: Int = 1;
-        var n2: Int = cast((cast Data.item.byId.get("CollectorSpin") : Rows.ItemRow2).props.uses, Int) + 1;
-        for (i in n...n2) {
+        var nextUses: Int = cast((cast Data.item.byId.get("CollectorSpin") : Rows.ItemRow2).props.uses, Int) + 1;
+        for (i in n...nextUses) {
             var me: pr.Game;
             me = pr.Game.ME;
             var hero: en.Hero;
@@ -50,9 +50,9 @@ class CollectorSpin extends Power {
             var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
             fastCheck = heroCd.fastCheck;
             if (heroCd.has("collectorSpinning" + i)) {
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = pr.Game.ME.hero.cd.fastCheck.get(pr.Game.ME.hero.cd.key("collectorSpinning" + i));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = pr.Game.ME.hero.cd.fastCheck.get(pr.Game.ME.hero.cd.key("collectorSpinning" + i));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 ret = frames / pr.Game.ME.hero.cd.baseFps;
             }
         }
@@ -219,11 +219,11 @@ class CollectorSpin extends Power {
         } else {
             (cast this.owner : en.Hero).substractCells(pow.CollectorSpin.getCellsNeeded(), true);
             var ownerCd3: tool.Cooldown = this.owner.cd;
-            var get6: tool.Cooldown.ToolCdInst = ownerCd3.fastCheck.get(ownerCd3.key("collectorSpinning" + tierDamage));
-            if (get6 != null) {
-                ownerCd3.cdList.remove(get6);
-                get6.frames = 0.0;
-                ownerCd3.fastCheck.remove(get6.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = ownerCd3.fastCheck.get(ownerCd3.key("collectorSpinning" + tierDamage));
+            if (toolCdInst != null) {
+                ownerCd3.cdList.remove(toolCdInst);
+                toolCdInst.frames = 0.0;
+                ownerCd3.fastCheck.remove(toolCdInst.k);
             }
             var itemData13: Rows.ItemRow2;
             if (this.item == null) {
@@ -282,9 +282,9 @@ class CollectorSpin extends Power {
             Audio.ME.playUIEvent(hxd.Res.sfx.active.absorb2, null);
             var level2: pr.Level = (cast this.owner : en.Hero)._level;
             var owner7: en.Hero = (cast this.owner : en.Hero);
-            var value: Float = owner7.cx + owner7.xr;
+            var ownerCellX: Float = owner7.cx + owner7.xr;
             var owner8: en.Hero = (cast this.owner : en.Hero);
-            var value2: Float = (owner8.cy + owner8.yr) * 24.0 - owner8.hei * 0.5;
+            var ownerCenterY: Float = (owner8.cy + owner8.yr) * 24.0 - owner8.hei * 0.5;
             var itemData18: Rows.ItemRow2;
             if (this.item == null) {
                 itemData18 = null;
@@ -302,7 +302,7 @@ class CollectorSpin extends Power {
                 item21 = this.item;
                 itemData19 = (cast item21.getItemData());
             }
-            FlashLight.create(level2, value * 24.0, value2, cast(propsColor, Int) * (cast(itemData19.props.uses, Int) : Int), 240.0, cast 2, 0.5, null);
+            FlashLight.create(level2, ownerCellX * 24.0, ownerCenterY, cast(propsColor, Int) * (cast(itemData19.props.uses, Int) : Int), 240.0, cast 2, 0.5, null);
             var anim: AnimManager = (cast this.owner : en.Hero).spr.get_anim();
             var itemData21: Rows.ItemRow2;
             if (this.item == null) {
@@ -424,18 +424,18 @@ class CollectorSpin extends Power {
             var item: tool.InventItem = this.item;
             itemData = (cast item.getItemData());
         }
-        var n: Int = cast(itemData.props.uses, Int) + 1;
-        for (i in 1...n) {
+        var nextUses: Int = cast(itemData.props.uses, Int) + 1;
+        for (i in 1...nextUses) {
             var ownerCd2: tool.Cooldown;
             ownerCd2 = this.owner.cd;
             var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
             fastCheck = ownerCd2.fastCheck;
-            var get4: tool.Cooldown.ToolCdInst;
-            get4 = ownerCd2.fastCheck.get(ownerCd2.key("collectorSpinning" + i));
-            if (get4 != null) {
-                ownerCd2.cdList.remove(get4);
-                get4.frames = 0.0;
-                ownerCd2.fastCheck.remove(get4.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst;
+            toolCdInst = ownerCd2.fastCheck.get(ownerCd2.key("collectorSpinning" + i));
+            if (toolCdInst != null) {
+                ownerCd2.cdList.remove(toolCdInst);
+                toolCdInst.frames = 0.0;
+                ownerCd2.fastCheck.remove(toolCdInst.k);
             }
         }
         (cast this.owner : en.Hero).startCooldownForItem(this.item, null);
@@ -463,7 +463,7 @@ class CollectorSpin extends Power {
                 item3 = this.item;
                 itemData = (cast item3.getItemData());
             }
-            var value: Float = cast(itemData.props.width, Float) * 24.0;
+            var widthPx: Float = cast(itemData.props.width, Float) * 24.0;
             var itemData2: Rows.ItemRow2;
             if (this.item == null) {
                 itemData2 = null;
@@ -472,7 +472,7 @@ class CollectorSpin extends Power {
                 item4 = this.item;
                 itemData2 = (cast item4.getItemData());
             }
-            var hitArea: tool.Area = new tool.Area(value, cast(itemData2.props.height, Float) * 24.0);
+            var hitArea: tool.Area = new tool.Area(widthPx, cast(itemData2.props.height, Float) * 24.0);
             hitArea.setRelativePos(this.owner, 0.0, 0.0);
             var owner3: Entity = this.owner;
             var e: tool.Team.TeamIterator;
@@ -521,12 +521,12 @@ class CollectorSpin extends Power {
                             value4 = (e1Cx2 + e2.xr) * 24.0;
                             var e1Radius: Float;
                             e1Radius = e2.radius;
-                            var value5: Float;
-                            value5 = value4 - e2.radius;
+                            var diff: Float;
+                            diff = value4 - e2.radius;
                             var hitAreaWidPx: Float;
                             hitAreaWidPx = hitArea.widPx;
                             var flag2: Bool;
-                            if (value2 >= value5 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value2 >= diff - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value6: Float;
                                 if (hitArea.relativeTo == null) {
                                     value6 = hitArea.x;
@@ -711,12 +711,12 @@ class CollectorSpin extends Power {
                             value24 = (e1Cx6 + e2.xr) * 24.0;
                             var e1Radius3: Float;
                             e1Radius3 = e2.radius;
-                            var value25: Float;
-                            value25 = value24 - e2.radius;
+                            var diff: Float;
+                            diff = value24 - e2.radius;
                             var hitAreaWidPx5: Float;
                             hitAreaWidPx5 = hitArea.widPx;
                             var flag4: Bool;
-                            if (value22 >= value25 - hitArea.widPx * 0.5) {
+                            if (value22 >= diff - hitArea.widPx * 0.5) {
                                 var value26: Float;
                                 if (hitArea.relativeTo == null) {
                                     value26 = hitArea.x;
@@ -959,11 +959,11 @@ class CollectorSpin extends Power {
                             value51 = value50 + e2.radius;
                             var hitAreaWidPx8: Float;
                             hitAreaWidPx8 = hitArea.widPx;
-                            var value52: Float;
-                            value52 = hitArea.widPx / 24.0;
+                            var wid: Float;
+                            wid = hitArea.widPx / 24.0;
                             var e1Radius6: Float;
                             e1Radius6 = e2.radius;
-                            flag = (value42 - value47) * (value42 - value47) + (value44 - value49) * (value44 - value49) <= value51 * (value52 * 24.0 * 0.5 + e2.radius);
+                            flag = (value42 - value47) * (value42 - value47) + (value44 - value49) * (value44 - value49) <= value51 * (wid * 24.0 * 0.5 + e2.radius);
                         } else {
                             var value53: Float;
                             if (hitArea.relativeTo == null) {
@@ -1200,21 +1200,21 @@ class CollectorSpin extends Power {
                         fastCheck3 = e1Cd2.fastCheck;
                         var get2: Dynamic;
                         get2 = e1Cd2.fastCheck.get(e1Cd2.key("spinnedThrough"));
-                        var get3: tool.Cooldown.ToolCdInst;
-                        get3 = get2;
-                        if (get3 != null && frames < get3.frames && false) {
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = get2;
+                        if (toolCdInst != null && frames < toolCdInst.frames && false) {
                         } else {
-                            if (frames <= 0.0 && get3 != null) {
-                                if (get3 != null) {
+                            if (frames <= 0.0 && toolCdInst != null) {
+                                if (toolCdInst != null) {
                                     var cdList: Array<tool.Cooldown.ToolCdInst>;
                                     cdList = cast e1Cd2.cdList;
-                                    e1Cd2.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    e1Cd2.fastCheck.remove(get3.k);
+                                    e1Cd2.cdList.remove(toolCdInst);
+                                    toolCdInst.frames = 0.0;
+                                    e1Cd2.fastCheck.remove(toolCdInst.k);
                                 }
                             } else {
-                                if (get3 != null) {
-                                    get3.frames = frames;
+                                if (toolCdInst != null) {
+                                    toolCdInst.frames = frames;
                                 } else {
                                     var cdInst: tool.Cooldown.ToolCdInst;
                                     cdInst = new tool.Cooldown.ToolCdInst(-1790967808, frames);
@@ -1264,8 +1264,8 @@ class CollectorSpin extends Power {
                         cx17 = owner4.cx;
                         var xr9: Float;
                         xr9 = owner4.xr;
-                        var n5: Int;
-                        n5 = Std.int((cx17 + owner4.xr) * 24.0 / 24.0);
+                        var cx: Int;
+                        cx = Std.int((cx17 + owner4.xr) * 24.0 / 24.0);
                         var cy30: Int;
                         cy30 = owner4.cy;
                         var cy31: Float;
@@ -1284,8 +1284,8 @@ class CollectorSpin extends Power {
                         e1Cx18 = e2.cx;
                         var e1Xr8: Float;
                         e1Xr8 = e2.xr;
-                        var n7: Int;
-                        n7 = Std.int((e1Cx18 + e2.xr) * 24.0 / 24.0);
+                        var cx2: Int;
+                        cx2 = Std.int((e1Cx18 + e2.xr) * 24.0 / 24.0);
                         var e1Cy17: Int;
                         e1Cy17 = e2.cy;
                         var e1Cy18: Float;
@@ -1300,11 +1300,11 @@ class CollectorSpin extends Power {
                         n8 = Std.int((value75 - e2.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
                             var n9: Int;
-                            n9 = n5;
+                            n9 = cx;
                             var n2: Int;
                             n2 = n6;
                             var n: Int;
-                            n = n7;
+                            n = cx2;
                             var n3: Int;
                             n3 = n8;
                             var levelMap4: LevelMap = (owner4._level == null ? null : owner4._level.map);
@@ -1314,33 +1314,33 @@ class CollectorSpin extends Power {
                             var n10: Int;
                             var collision: Int;
                             var flag14: Bool;
-                            if (n5 >= 0 && n5 < levelMap4.wid && n6 >= 0 && n6 < levelMap4.hei) {
+                            if (cx >= 0 && cx < levelMap4.wid && n6 >= 0 && n6 < levelMap4.hei) {
                                 var flag15: Bool;
-                                if (n5 >= 0 && n5 < levelMap4.wid && n6 >= 0 && n6 < levelMap4.hei) {
+                                if (cx >= 0 && cx < levelMap4.wid && n6 >= 0 && n6 < levelMap4.hei) {
                                     var wid3: Int;
                                     wid3 = levelMap4.wid;
-                                    flag15 = levelMap4.collisions[n5 + n6 * levelMap4.wid] & 1 != 0;
+                                    flag15 = levelMap4.collisions[cx + n6 * levelMap4.wid] & 1 != 0;
                                 } else {
                                     flag15 = true;
                                 }
                                 if (flag15) {
                                     var wid5: Int;
                                     wid5 = levelMap4.wid;
-                                    if (levelMap4.collisions[n5 + n6 * levelMap4.wid] & 4 == 0) {
+                                    if (levelMap4.collisions[cx + n6 * levelMap4.wid] & 4 == 0) {
                                         if (pickFlag) {
                                             if (owner4._level == null) {
                                                 levelMap2 = null;
                                             } else {
                                                 levelMap2 = owner4._level.map;
                                             }
-                                            if (n5 >= 0 && n5 < levelMap2.wid && n6 >= 0 && n6 < levelMap2.hei) {
+                                            if (cx >= 0 && cx < levelMap2.wid && n6 >= 0 && n6 < levelMap2.hei) {
                                                 collisions = cast levelMap2.collisions;
                                                 wid = levelMap2.wid;
-                                                n10 = n5 + n6 * wid;
+                                                n10 = cx + n6 * wid;
                                                 collision = collisions[n10];
                                                 if (collision & 8 != 0) {
-                                                    if (levelMap2.hasColl(n5, n6 + 1)) {
-                                                        flag14 = n5 >= 0 && n5 < levelMap2.wid && n6 - 1 >= 0 && n6 - 1 < levelMap2.hei && levelMap2.collisions[n5 + (n6 - 1) * levelMap2.wid] & 512 != 0;
+                                                    if (levelMap2.hasColl(cx, n6 + 1)) {
+                                                        flag14 = cx >= 0 && cx < levelMap2.wid && n6 - 1 >= 0 && n6 - 1 < levelMap2.hei && levelMap2.collisions[cx + (n6 - 1) * levelMap2.wid] & 512 != 0;
                                                     } else {
                                                         flag14 = true;
                                                     }
@@ -1366,14 +1366,14 @@ class CollectorSpin extends Power {
                                     } else {
                                         levelMap2 = owner4._level.map;
                                     }
-                                    if (n5 >= 0 && n5 < levelMap2.wid && n6 >= 0 && n6 < levelMap2.hei) {
+                                    if (cx >= 0 && cx < levelMap2.wid && n6 >= 0 && n6 < levelMap2.hei) {
                                         collisions = cast levelMap2.collisions;
                                         wid = levelMap2.wid;
-                                        n10 = n5 + n6 * wid;
+                                        n10 = cx + n6 * wid;
                                         collision = collisions[n10];
                                         if (collision & 8 != 0) {
-                                            if (levelMap2.hasColl(n5, n6 + 1)) {
-                                                flag14 = n5 >= 0 && n5 < levelMap2.wid && n6 - 1 >= 0 && n6 - 1 < levelMap2.hei && levelMap2.collisions[n5 + (n6 - 1) * levelMap2.wid] & 512 != 0;
+                                            if (levelMap2.hasColl(cx, n6 + 1)) {
+                                                flag14 = cx >= 0 && cx < levelMap2.wid && n6 - 1 >= 0 && n6 - 1 < levelMap2.hei && levelMap2.collisions[cx + (n6 - 1) * levelMap2.wid] & 512 != 0;
                                             } else {
                                                 flag14 = true;
                                             }
@@ -1394,15 +1394,15 @@ class CollectorSpin extends Power {
                                 pickLimit2 = cast(pickLimit, Int);
                                 var wid6: Int;
                                 wid6 = levelMap5.wid;
-                                var n11: Int;
-                                n11 = n5 + n6 * levelMap5.wid;
-                                if (n11 >= levelMap5.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = cx + n6 * levelMap5.wid;
+                                if (cellIdx >= levelMap5.fastSpots.length) {
                                     flag9 = false;
                                 } else {
                                     var fastSpots2: Array<SpotFlags>;
                                     fastSpots2 = cast levelMap5.fastSpots;
                                     var fastSpot: SpotFlags;
-                                    fastSpot = levelMap5.fastSpots[n11];
+                                    fastSpot = levelMap5.fastSpots[cellIdx];
                                     if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag9 = true; } else { flag9 = false; }
                                 }
                             } else {
@@ -1417,33 +1417,33 @@ class CollectorSpin extends Power {
                                 var n12: Int;
                                 var collision2: Int;
                                 var flag10: Bool;
-                                if (n7 >= 0 && n7 < levelMap6.wid && n8 >= 0 && n8 < levelMap6.hei) {
+                                if (cx2 >= 0 && cx2 < levelMap6.wid && n8 >= 0 && n8 < levelMap6.hei) {
                                     var flag18: Bool;
-                                    if (n7 >= 0 && n7 < levelMap6.wid && n8 >= 0 && n8 < levelMap6.hei) {
+                                    if (cx2 >= 0 && cx2 < levelMap6.wid && n8 >= 0 && n8 < levelMap6.hei) {
                                         var wid7: Int;
                                         wid7 = levelMap6.wid;
-                                        flag18 = levelMap6.collisions[n7 + n8 * levelMap6.wid] & 1 != 0;
+                                        flag18 = levelMap6.collisions[cx2 + n8 * levelMap6.wid] & 1 != 0;
                                     } else {
                                         flag18 = true;
                                     }
                                     if (flag18) {
                                         var wid8: Int;
                                         wid8 = levelMap6.wid;
-                                        if (levelMap6.collisions[n7 + n8 * levelMap6.wid] & 4 == 0) {
+                                        if (levelMap6.collisions[cx2 + n8 * levelMap6.wid] & 4 == 0) {
                                             if (pickFlag) {
                                                 if (owner4._level == null) {
                                                     levelMap3 = null;
                                                 } else {
                                                     levelMap3 = owner4._level.map;
                                                 }
-                                                if (n7 >= 0 && n7 < levelMap3.wid && n8 >= 0 && n8 < levelMap3.hei) {
+                                                if (cx2 >= 0 && cx2 < levelMap3.wid && n8 >= 0 && n8 < levelMap3.hei) {
                                                     collisions2 = cast levelMap3.collisions;
                                                     wid15 = levelMap3.wid;
-                                                    n12 = n7 + n8 * wid15;
+                                                    n12 = cx2 + n8 * wid15;
                                                     collision2 = collisions2[n12];
                                                     if (collision2 & 8 != 0) {
-                                                        if (levelMap3.hasColl(n7, n8 + 1)) {
-                                                            flag10 = n7 >= 0 && n7 < levelMap3.wid && n8 - 1 >= 0 && n8 - 1 < levelMap3.hei && levelMap3.collisions[n7 + (n8 - 1) * levelMap3.wid] & 512 != 0;
+                                                        if (levelMap3.hasColl(cx2, n8 + 1)) {
+                                                            flag10 = cx2 >= 0 && cx2 < levelMap3.wid && n8 - 1 >= 0 && n8 - 1 < levelMap3.hei && levelMap3.collisions[cx2 + (n8 - 1) * levelMap3.wid] & 512 != 0;
                                                         } else {
                                                             flag10 = true;
                                                         }
@@ -1469,14 +1469,14 @@ class CollectorSpin extends Power {
                                         } else {
                                             levelMap3 = owner4._level.map;
                                         }
-                                        if (n7 >= 0 && n7 < levelMap3.wid && n8 >= 0 && n8 < levelMap3.hei) {
+                                        if (cx2 >= 0 && cx2 < levelMap3.wid && n8 >= 0 && n8 < levelMap3.hei) {
                                             collisions2 = cast levelMap3.collisions;
                                             wid15 = levelMap3.wid;
-                                            n12 = n7 + n8 * wid15;
+                                            n12 = cx2 + n8 * wid15;
                                             collision2 = collisions2[n12];
                                             if (collision2 & 8 != 0) {
-                                                if (levelMap3.hasColl(n7, n8 + 1)) {
-                                                    flag10 = n7 >= 0 && n7 < levelMap3.wid && n8 - 1 >= 0 && n8 - 1 < levelMap3.hei && levelMap3.collisions[n7 + (n8 - 1) * levelMap3.wid] & 512 != 0;
+                                                if (levelMap3.hasColl(cx2, n8 + 1)) {
+                                                    flag10 = cx2 >= 0 && cx2 < levelMap3.wid && n8 - 1 >= 0 && n8 - 1 < levelMap3.hei && levelMap3.collisions[cx2 + (n8 - 1) * levelMap3.wid] & 512 != 0;
                                                 } else {
                                                     flag10 = true;
                                                 }
@@ -1497,15 +1497,15 @@ class CollectorSpin extends Power {
                                     pickLimit3 = cast(pickLimit, Int);
                                     var wid9: Int;
                                     wid9 = levelMap7.wid;
-                                    var n13: Int;
-                                    n13 = n7 + n8 * levelMap7.wid;
-                                    if (n13 >= levelMap7.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = cx2 + n8 * levelMap7.wid;
+                                    if (cellIdx >= levelMap7.fastSpots.length) {
                                         flag19 = false;
                                     } else {
                                         var fastSpots3: Array<SpotFlags>;
                                         fastSpots3 = cast levelMap7.fastSpots;
                                         var fastSpot2: SpotFlags;
-                                        fastSpot2 = levelMap7.fastSpots[n13];
+                                        fastSpot2 = levelMap7.fastSpots[cellIdx];
                                         if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag19 = true; } else { flag19 = false; }
                                     }
                                 } else {
@@ -1518,21 +1518,21 @@ class CollectorSpin extends Power {
                             if (flag17) {
                                 flag12 = false;
                             } else {
-                                var n14: Int;
-                                n14 = n8 - n6;
-                                var n15: Int;
-                                n15 = n7 - n5;
-                                var n16: Int;
-                                n16 = (n14 < 0 ? -n14 : n14);
-                                var n17: Int;
-                                n17 = (n15 < 0 ? -n15 : n15);
+                                var diff: Int;
+                                diff = n8 - n6;
+                                var dx: Int;
+                                dx = cx2 - cx;
+                                var absDiff: Int;
+                                absDiff = (diff < 0 ? -diff : diff);
+                                var absDx: Int;
+                                absDx = (dx < 0 ? -dx : dx);
                                 var flag20: Bool;
-                                flag20 = n16 > n17;
+                                flag20 = absDiff > absDx;
                                 if (flag20) {
                                     n9 = n6;
-                                    n2 = n5;
+                                    n2 = cx;
                                     n = n8;
-                                    n3 = n7;
+                                    n3 = cx2;
                                 }
                                 if (n < n9) {
                                     var n18: Int;
@@ -1544,15 +1544,15 @@ class CollectorSpin extends Power {
                                     n2 = n3;
                                     n3 = n19;
                                 }
-                                var n20: Int;
-                                n20 = n - n9;
-                                var n21: Int;
-                                n21 = n3 - n2;
-                                var n22: Int;
-                                var n23: Int = (n21 < 0 ? -n21 : n21);
-                                n22 = Math.floor(n23);
+                                var diff2: Int;
+                                diff2 = n - n9;
+                                var diff3: Int;
+                                diff3 = n3 - n2;
+                                var absDiff3: Int;
+                                var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                                absDiff3 = Math.floor(absDiff2);
                                 var n24: Int;
-                                n24 = Math.floor(n20 / 2.0);
+                                n24 = Math.floor(diff2 / 2.0);
                                 var n4: Int;
                                 n4 = n2;
                                 var n25: Int;
@@ -1650,15 +1650,15 @@ class CollectorSpin extends Power {
                                             pickLimit4 = cast(pickLimit, Int);
                                             var wid11: Int;
                                             wid11 = levelMap10.wid;
-                                            var n28: Int;
-                                            n28 = n4 + i * levelMap10.wid;
-                                            if (n28 >= levelMap10.fastSpots.length) {
+                                            var cellIdx: Int;
+                                            cellIdx = n4 + i * levelMap10.wid;
+                                            if (cellIdx >= levelMap10.fastSpots.length) {
                                                 flag16 = false;
                                             } else {
                                                 var fastSpots4: Array<SpotFlags>;
                                                 fastSpots4 = cast levelMap10.fastSpots;
                                                 var fastSpot3: SpotFlags;
-                                                fastSpot3 = levelMap10.fastSpots[n28];
+                                                fastSpot3 = levelMap10.fastSpots[cellIdx];
                                                 if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag16 = true; } else { flag16 = false; }
                                             }
                                         } else {
@@ -1668,12 +1668,12 @@ class CollectorSpin extends Power {
                                             flag21 = false;
                                             break;
                                         }
-                                        var n29: Int;
-                                        n29 = n24 - n22;
-                                        n24 = n29;
-                                        if (n29 < 0) {
+                                        var diff: Int;
+                                        diff = n24 - absDiff3;
+                                        n24 = diff;
+                                        if (diff < 0) {
                                             n4 += n25;
-                                            n24 += n20;
+                                            n24 += diff2;
                                         }
                                     }
                                 } else {
@@ -1767,15 +1767,15 @@ class CollectorSpin extends Power {
                                             pickLimit5 = cast(pickLimit, Int);
                                             var wid14: Int;
                                             wid14 = levelMap13.wid;
-                                            var n32: Int;
-                                            n32 = i2 + n4 * levelMap13.wid;
-                                            if (n32 >= levelMap13.fastSpots.length) {
+                                            var cellIdx: Int;
+                                            cellIdx = i2 + n4 * levelMap13.wid;
+                                            if (cellIdx >= levelMap13.fastSpots.length) {
                                                 flag25 = false;
                                             } else {
                                                 var fastSpots5: Array<SpotFlags>;
                                                 fastSpots5 = cast levelMap13.fastSpots;
                                                 var fastSpot4: SpotFlags;
-                                                fastSpot4 = levelMap13.fastSpots[n32];
+                                                fastSpot4 = levelMap13.fastSpots[cellIdx];
                                                 if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag25 = true; } else { flag25 = false; }
                                             }
                                         } else {
@@ -1785,12 +1785,12 @@ class CollectorSpin extends Power {
                                             flag21 = false;
                                             break;
                                         }
-                                        var n33: Int;
-                                        n33 = n24 - n22;
-                                        n24 = n33;
-                                        if (n33 < 0) {
+                                        var diff: Int;
+                                        diff = n24 - absDiff3;
+                                        n24 = diff;
+                                        if (diff < 0) {
                                             n4 += n25;
-                                            n24 += n20;
+                                            n24 += diff2;
                                         }
                                     }
                                 }
@@ -1798,32 +1798,32 @@ class CollectorSpin extends Power {
                             }
                         } else {
                             var n34: Int;
-                            n34 = n5;
+                            n34 = cx;
                             var n35: Int;
                             n35 = n6;
                             var n36: Int;
-                            n36 = n7;
+                            n36 = cx2;
                             var n37: Int;
                             n37 = n8;
                             var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner4.isPositionEmptyWithoutOneWay : owner4.isPositionEmpty);
-                            if (!(isPositionEmptyWithoutOneWay(n5, n6) && isPositionEmptyWithoutOneWay(n7, n8))) {
+                            if (!(isPositionEmptyWithoutOneWay(cx, n6) && isPositionEmptyWithoutOneWay(cx2, n8))) {
                                 flag12 = false;
                             } else {
-                                var n38: Int;
-                                n38 = n8 - n6;
-                                var n39: Int;
-                                n39 = n7 - n5;
-                                var n40: Int;
-                                n40 = (n38 < 0 ? -n38 : n38);
-                                var n41: Int;
-                                n41 = (n39 < 0 ? -n39 : n39);
+                                var diff: Int;
+                                diff = n8 - n6;
+                                var dx: Int;
+                                dx = cx2 - cx;
+                                var absDiff: Int;
+                                absDiff = (diff < 0 ? -diff : diff);
+                                var absDx: Int;
+                                absDx = (dx < 0 ? -dx : dx);
                                 var flag26: Bool;
-                                flag26 = n40 > n41;
+                                flag26 = absDiff > absDx;
                                 if (flag26) {
                                     n34 = n6;
-                                    n35 = n5;
+                                    n35 = cx;
                                     n36 = n8;
-                                    n37 = n7;
+                                    n37 = cx2;
                                 }
                                 if (n36 < n34) {
                                     var n42: Int;
@@ -1835,15 +1835,15 @@ class CollectorSpin extends Power {
                                     n35 = n37;
                                     n37 = n43;
                                 }
-                                var n44: Int;
-                                n44 = n36 - n34;
-                                var n45: Int;
-                                n45 = n37 - n35;
-                                var n46: Int;
-                                var n47: Int = (n45 < 0 ? -n45 : n45);
-                                n46 = Math.floor(n47);
+                                var diff2: Int;
+                                diff2 = n36 - n34;
+                                var diff3: Int;
+                                diff3 = n37 - n35;
+                                var absDiff3: Int;
+                                var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                                absDiff3 = Math.floor(absDiff2);
                                 var n48: Int;
-                                n48 = Math.floor(n44 / 2.0);
+                                n48 = Math.floor(diff2 / 2.0);
                                 var n49: Int;
                                 n49 = n35;
                                 var n50: Int;
@@ -1854,36 +1854,36 @@ class CollectorSpin extends Power {
                                     var n51: Int;
                                     n51 = n36 + 1;
                                     for (i3 in n34...n51) {
-                                        var flag28: Bool;
-                                        flag28 = isPositionEmptyWithoutOneWay(n49, i3);
-                                        if (!flag28) {
+                                        var isPositionEmptyWithoutOneWay2: Bool;
+                                        isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n49, i3);
+                                        if (!isPositionEmptyWithoutOneWay2) {
                                             flag27 = false;
                                             break;
                                         }
-                                        var n52: Int;
-                                        n52 = n48 - n46;
-                                        n48 = n52;
-                                        if (n52 < 0) {
+                                        var diff: Int;
+                                        diff = n48 - absDiff3;
+                                        n48 = diff;
+                                        if (diff < 0) {
                                             n49 += n50;
-                                            n48 += n44;
+                                            n48 += diff2;
                                         }
                                     }
                                 } else {
                                     var n53: Int;
                                     n53 = n36 + 1;
                                     for (i4 in n34...n53) {
-                                        var flag29: Bool;
-                                        flag29 = isPositionEmptyWithoutOneWay(i4, n49);
-                                        if (!flag29) {
+                                        var isPositionEmptyWithoutOneWay2: Bool;
+                                        isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n49);
+                                        if (!isPositionEmptyWithoutOneWay2) {
                                             flag27 = false;
                                             break;
                                         }
-                                        var n54: Int;
-                                        n54 = n48 - n46;
-                                        n48 = n54;
-                                        if (n54 < 0) {
+                                        var diff: Int;
+                                        diff = n48 - absDiff3;
+                                        n48 = diff;
+                                        if (diff < 0) {
                                             n49 += n50;
-                                            n48 += n44;
+                                            n48 += diff2;
                                         }
                                     }
                                 }
@@ -1965,8 +1965,8 @@ class CollectorSpin extends Power {
                                             typeof3 = Type.typeof(propsDps3[0]);
                                             var tInt: Type.ValueType;
                                             tInt = Type.ValueType.TInt;
-                                            var value78: Float = (typeof3 == tInt ? Std.int((value77 > 0.0 ? value77 + 0.5 : (value77 < 0.0 ? value77 - 0.5 : 0.0))) : value77);
-                                            propsDps4 = value78;
+                                            var propsDps: Float = (typeof3 == tInt ? Std.int((value77 > 0.0 ? value77 + 0.5 : (value77 < 0.0 ? value77 - 0.5 : 0.0))) : value77);
+                                            propsDps4 = propsDps;
                                         } else {
                                             propsDps4 = propsDps3[0];
                                         }
@@ -2030,13 +2030,13 @@ class CollectorSpin extends Power {
             }
             var flag30: Bool;
             if (this.owner._level != null) {
-                var n55: Null<Int>;
-                n55 = 5;
+                var gameBit2: Null<Int>;
+                gameBit2 = 5;
                 var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                 infosFlagsProps = this.owner._level.map.infos.flagsProps;
                 var genBit: Null<Int> = null;
                 var lootBit: Null<Int> = null;
-                var gameBit: Null<Int> = n55;
+                var gameBit: Null<Int> = gameBit2;
                 var metaBit: Null<Int> = null;
                 var visualBit: Null<Int> = null;
                 if (genBit != null) {
@@ -2095,12 +2095,12 @@ class CollectorSpin extends Power {
                                 value81 = (entityCx2 + entity.xr) * 24.0;
                                 var entityRadius: Float;
                                 entityRadius = entity.radius;
-                                var value82: Float;
-                                value82 = value81 - entity.radius;
+                                var diff: Float;
+                                diff = value81 - entity.radius;
                                 var hitAreaWidPx11: Float;
                                 hitAreaWidPx11 = hitArea.widPx;
                                 var flag32: Bool;
-                                if (value79 >= value82 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (value79 >= diff - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value83: Float;
                                     if (hitArea.relativeTo == null) {
                                         value83 = hitArea.x;
@@ -2285,12 +2285,12 @@ class CollectorSpin extends Power {
                                 value101 = (entityCx6 + entity.xr) * 24.0;
                                 var entityRadius3: Float;
                                 entityRadius3 = entity.radius;
-                                var value102: Float;
-                                value102 = value101 - entity.radius;
+                                var diff: Float;
+                                diff = value101 - entity.radius;
                                 var hitAreaWidPx15: Float;
                                 hitAreaWidPx15 = hitArea.widPx;
                                 var flag34: Bool;
-                                if (value99 >= value102 - hitArea.widPx * 0.5) {
+                                if (value99 >= diff - hitArea.widPx * 0.5) {
                                     var value103: Float;
                                     if (hitArea.relativeTo == null) {
                                         value103 = hitArea.x;
@@ -2533,11 +2533,11 @@ class CollectorSpin extends Power {
                                 value128 = value127 + entity.radius;
                                 var hitAreaWidPx18: Float;
                                 hitAreaWidPx18 = hitArea.widPx;
-                                var value129: Float;
-                                value129 = hitArea.widPx / 24.0;
+                                var wid: Float;
+                                wid = hitArea.widPx / 24.0;
                                 var entityRadius6: Float;
                                 entityRadius6 = entity.radius;
-                                flag31 = (value119 - value124) * (value119 - value124) + (value121 - value126) * (value121 - value126) <= value128 * (value129 * 24.0 * 0.5 + entity.radius);
+                                flag31 = (value119 - value124) * (value119 - value124) + (value121 - value126) * (value121 - value126) <= value128 * (wid * 24.0 * 0.5 + entity.radius);
                             } else {
                                 var value130: Float;
                                 if (hitArea.relativeTo == null) {
@@ -2802,8 +2802,8 @@ class CollectorSpin extends Power {
                                                 typeof5 = Type.typeof(propsDps8[0]);
                                                 var tInt2: Type.ValueType;
                                                 tInt2 = Type.ValueType.TInt;
-                                                var value152: Float = (typeof5 == tInt2 ? Std.int((value151 > 0.0 ? value151 + 0.5 : (value151 < 0.0 ? value151 - 0.5 : 0.0))) : value151);
-                                                propsDps6 = value152;
+                                                var propsDps: Float = (typeof5 == tInt2 ? Std.int((value151 > 0.0 ? value151 + 0.5 : (value151 < 0.0 ? value151 - 0.5 : 0.0))) : value151);
+                                                propsDps6 = propsDps;
                                             } else {
                                                 propsDps6 = propsDps8[0];
                                             }
@@ -2887,12 +2887,12 @@ class CollectorSpin extends Power {
             }
             anim.setStateAnimSpeed("atkSpin", (1.0 + tierDamage / cast(itemData.props.uses, Int)) * 0.75);
             var cd2: tool.Cooldown = this.cd;
-            var value: Float = (timeLeft <= 1.0 ? 0.2 : 0.4) * this.cd.baseFps;
+            var frames: Float = (timeLeft <= 1.0 ? 0.2 : 0.4) * this.cd.baseFps;
             var flag: Bool;
             if (cd2.has("endBlink")) {
                 flag = true;
             } else {
-                cd2.setF("endBlink", value, false);
+                cd2.setF("endBlink", frames, false);
                 flag = false;
             }
             if (!flag) {
@@ -2906,12 +2906,12 @@ class CollectorSpin extends Power {
         var cdFx: Bool = this.owner.cd.has("spinFx");
         var charging: Bool = this.cd.has("chargingCollectorSpin");
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var value3: Float = tick * this.owner.cd.baseFps;
+        var frames: Float = tick * this.owner.cd.baseFps;
         var flag2: Bool;
         if (ownerCd.has("spinFx")) {
             flag2 = true;
         } else {
-            ownerCd.setF("spinFx", value3, false);
+            ownerCd.setF("spinFx", frames, false);
             flag2 = false;
         }
         if (!flag2 && !this.cd.has("chargingCollectorSpin")) {

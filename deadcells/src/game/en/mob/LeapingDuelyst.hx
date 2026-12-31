@@ -38,11 +38,11 @@ class LeapingDuelyst extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/leapingDuelyst.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.leapingDuelyst_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/leapingDuelyst.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.leapingDuelyst_n));
         this.spr.get_anim().registerStateAnim("jumpAtk", 11, null, () -> this.cd.has("jumping"));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -50,7 +50,7 @@ class LeapingDuelyst extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
@@ -62,7 +62,7 @@ class LeapingDuelyst extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -70,7 +70,7 @@ class LeapingDuelyst extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -147,10 +147,10 @@ class LeapingDuelyst extends en.Mob {
         return;
     };
         atk3.dynOnAttackAnim = () -> {
-        var value2: Float;
+        var absDiff: Float;
         var left: Int;
         var value3: Float;
-        var value4: Float;
+        var absDiff2: Float;
         var left2: Int;
         this.cancelVelocities();
         this.spr.get_anim().play("atk", null, null);
@@ -158,36 +158,36 @@ class LeapingDuelyst extends en.Mob {
         var propsBump: Null<Float> = inf4.props.bump;
         var dir2: Int = this.dir;
         if (this.get_pf() == null) {
-            value2 = 0.0;
+            absDiff = 0.0;
         } else {
-            var value5: Float = this.cx + this.xr;
+            var cellX: Float = this.cx + this.xr;
             if (dir2 == -1) {
                 left = this.get_pf().left;
             } else {
                 var pf: Platform = this.get_pf();
                 left = pf.left + pf.wid - 1 + 1;
             }
-            var value6: Float = value5 - left;
-            value2 = (value6 < 0.0 ? -value6 : value6);
+            var diff: Float = cellX - left;
+            absDiff = (diff < 0.0 ? -diff : diff);
         }
-        if (value2 <= 1.0) {
+        if (absDiff <= 1.0) {
             value3 = 0.0;
         } else {
             var dir3: Int = this.dir;
             if (this.get_pf() == null) {
-                value4 = 0.0;
+                absDiff2 = 0.0;
             } else {
-                var value7: Float = this.cx + this.xr;
+                var cellX: Float = this.cx + this.xr;
                 if (dir3 == -1) {
                     left2 = this.get_pf().left;
                 } else {
                     var pf2: Platform = this.get_pf();
                     left2 = pf2.left + pf2.wid - 1 + 1;
                 }
-                var value8: Float = value7 - left2;
-                value4 = (value8 < 0.0 ? -value8 : value8);
+                var diff: Float = cellX - left2;
+                absDiff2 = (diff < 0.0 ? -diff : diff);
             }
-            value3 = (value4 <= 2.0 ? 0.5 : 1.0);
+            value3 = (absDiff2 <= 2.0 ? 0.5 : 1.0);
         }
         var pow: Float = cast(propsBump, Float) * value3;
         this.shortCautiousJump(this.dir, cast(inf4.props.distance, Float), null);
@@ -226,8 +226,8 @@ class LeapingDuelyst extends en.Mob {
                 if (e.canBeHitBy(this2) && atk3.getTouchingAreaFor(e) != null) {
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf4.power, null, e);
                     if (a.isSuccess()) {
-                        var value9: Float = cast(inf4.props.bump, Float) * this.dir;
-                        e.bump(value9, 0.0, null);
+                        var bump: Float = cast(inf4.props.bump, Float) * this.dir;
+                        e.bump(bump, 0.0, null);
                     }
                 }
             }
@@ -272,10 +272,10 @@ class LeapingDuelyst extends en.Mob {
         return;
     };
         atk2.dynOnAttackAnim = () -> {
-        var value2: Float;
+        var absDiff: Float;
         var left: Int;
         var value3: Float;
-        var value4: Float;
+        var absDiff2: Float;
         var left2: Int;
         this.cancelVelocities();
         this.spr.get_anim().play("atk", null, null);
@@ -283,36 +283,36 @@ class LeapingDuelyst extends en.Mob {
         var propsBump: Null<Float> = inf2.props.bump;
         var dir2: Int = this.dir;
         if (this.get_pf() == null) {
-            value2 = 0.0;
+            absDiff = 0.0;
         } else {
-            var value5: Float = this.cx + this.xr;
+            var cellX: Float = this.cx + this.xr;
             if (dir2 == -1) {
                 left = this.get_pf().left;
             } else {
                 var pf: Platform = this.get_pf();
                 left = pf.left + pf.wid - 1 + 1;
             }
-            var value6: Float = value5 - left;
-            value2 = (value6 < 0.0 ? -value6 : value6);
+            var diff: Float = cellX - left;
+            absDiff = (diff < 0.0 ? -diff : diff);
         }
-        if (value2 <= 1.0) {
+        if (absDiff <= 1.0) {
             value3 = 0.0;
         } else {
             var dir3: Int = this.dir;
             if (this.get_pf() == null) {
-                value4 = 0.0;
+                absDiff2 = 0.0;
             } else {
-                var value7: Float = this.cx + this.xr;
+                var cellX: Float = this.cx + this.xr;
                 if (dir3 == -1) {
                     left2 = this.get_pf().left;
                 } else {
                     var pf2: Platform = this.get_pf();
                     left2 = pf2.left + pf2.wid - 1 + 1;
                 }
-                var value8: Float = value7 - left2;
-                value4 = (value8 < 0.0 ? -value8 : value8);
+                var diff: Float = cellX - left2;
+                absDiff2 = (diff < 0.0 ? -diff : diff);
             }
-            value3 = (value4 <= 2.0 ? 0.5 : 1.0);
+            value3 = (absDiff2 <= 2.0 ? 0.5 : 1.0);
         }
         var pow: Float = cast(propsBump, Float) * value3;
         this.shortCautiousJump(this.dir, cast(inf2.props.distance, Float), null);
@@ -341,8 +341,8 @@ class LeapingDuelyst extends en.Mob {
         if (this._team == null) {
             e = null;
         } else {
-            var value8: tool.Team = this._team;
-            e = value8.opponentsIterator.reset(value8);
+            var team: tool.Team = this._team;
+            e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
@@ -351,8 +351,8 @@ class LeapingDuelyst extends en.Mob {
                 if (e.canBeHitBy(this3) && atk2.getTouchingAreaFor(e) != null) {
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, e);
                     if (a.isSuccess()) {
-                        var value10: Float = cast(inf2.props.bump, Float) * this.dir;
-                        e.bump(value10, 0.0, null);
+                        var bump: Float = cast(inf2.props.bump, Float) * this.dir;
+                        e.bump(bump, 0.0, null);
                     }
                 }
             }
@@ -425,7 +425,7 @@ class LeapingDuelyst extends en.Mob {
         var flag13: Bool;
         var n5: Int;
         var groupName: ((Int, Int) -> Bool);
-        var value: Float;
+        var dist: Float;
         var flag14: Bool;
         var inf2: Rows.MobSkillRow;
         var props2: Rows.MobSkillRowProps;
@@ -433,8 +433,8 @@ class LeapingDuelyst extends en.Mob {
         var props3: Rows.MobSkillRowProps;
         var power2: Float;
         var value2: Float;
-        var value3: Float;
-        var value4: Float;
+        var dist2: Float;
+        var distSq: Float;
         this._level.fx.deflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, inf.radius * 24.0, 16711680, 2154421);
         if (this._team == null) {
             e = null;
@@ -460,22 +460,22 @@ class LeapingDuelyst extends en.Mob {
         if (doorBlocked) {
             flag3 = g.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || g.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
         } else {
-        var n6: Int = Std.int((g.cx + g.xr) * 24.0 / 24.0);
-        var n7: Int = Std.int(((g.cy + g.yr) * 24.0 - g.hei * 0.5) / 24.0);
-        var n8: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-        var n9: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+        var gCx: Int = Std.int((g.cx + g.xr) * 24.0 / 24.0);
+        var gCenterCy: Int = Std.int(((g.cy + g.yr) * 24.0 - g.hei * 0.5) / 24.0);
+        var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+        var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
         if (sightSpot != null) {
-            var n10: Int = n6;
-            var n11: Int = n7;
-            var n2: Int = n8;
-            var n12: Int = n9;
+            var n10: Int = gCx;
+            var n11: Int = gCenterCy;
+            var n2: Int = eCx;
+            var n12: Int = eCenterCy;
             var levelMap12: LevelMap = (lib2._level == null ? null : lib2._level.map);
             var levelMap13: LevelMap;
             var flag7: Bool;
-            if (!(n6 >= 0 && n6 < levelMap12.wid && n7 >= 0 && n7 < levelMap12.hei) || levelMap12.hasColl(n6, n7) && levelMap12.collisions[n6 + n7 * levelMap12.wid] & 4 == 0) {
+            if (!(gCx >= 0 && gCx < levelMap12.wid && gCenterCy >= 0 && gCenterCy < levelMap12.hei) || levelMap12.hasColl(gCx, gCenterCy) && levelMap12.collisions[gCx + gCenterCy * levelMap12.wid] & 4 == 0) {
                 if (sightOneWay) {
                     levelMap13 = (lib2._level == null ? null : lib2._level.map);
-                    flag7 = n6 >= 0 && n6 < levelMap13.wid && n7 >= 0 && n7 < levelMap13.hei && (levelMap13.collisions[n6 + n7 * levelMap13.wid] & 8 != 0 && (!(levelMap13.hasColl(n6, n7 + 1)) || ({ var rtIndex = n7 - 1; n6 >= 0 && n6 < levelMap13.wid && rtIndex >= 0 && rtIndex < levelMap13.hei && levelMap13.collisions[n6 + (rtIndex) * levelMap13.wid] & 512 != 0; })));
+                    flag7 = gCx >= 0 && gCx < levelMap13.wid && gCenterCy >= 0 && gCenterCy < levelMap13.hei && (levelMap13.collisions[gCx + gCenterCy * levelMap13.wid] & 8 != 0 && (!(levelMap13.hasColl(gCx, gCenterCy + 1)) || ({ var rtIndex = gCenterCy - 1; gCx >= 0 && gCx < levelMap13.wid && rtIndex >= 0 && rtIndex < levelMap13.hei && levelMap13.collisions[gCx + (rtIndex) * levelMap13.wid] & 512 != 0; })));
                 } else {
                     flag7 = false;
                 }
@@ -487,13 +487,13 @@ class LeapingDuelyst extends en.Mob {
                 var levelMap14: LevelMap = (lib2._level == null ? null : lib2._level.map);
                 var sightSpot2: Int;
                 sightSpot2 = cast(sightSpot, Int);
-                var n13: Int;
-                n13 = n6 + n7 * levelMap14.wid;
-                if (n13 >= levelMap14.fastSpots.length) {
+                var cellIdx: Int;
+                cellIdx = gCx + gCenterCy * levelMap14.wid;
+                if (cellIdx >= levelMap14.fastSpots.length) {
                     flag15 = false;
                 } else {
                     var fastSpot: SpotFlags;
-                    fastSpot = levelMap14.fastSpots[n13];
+                    fastSpot = levelMap14.fastSpots[cellIdx];
                     if (fastSpot != null && (sightSpot2 > 31 ? fastSpot.high : fastSpot.low) & 1 << sightSpot2 != 0) { flag15 = true; } else { flag15 = false; }
                 }
             } else {
@@ -504,10 +504,10 @@ class LeapingDuelyst extends en.Mob {
                 var levelMap15: LevelMap = (lib2._level == null ? null : lib2._level.map);
                 var levelMap16: LevelMap;
                 var flag11: Bool;
-                if (!(n8 >= 0 && n8 < levelMap15.wid && n9 >= 0 && n9 < levelMap15.hei) || levelMap15.hasColl(n8, n9) && levelMap15.collisions[n8 + n9 * levelMap15.wid] & 4 == 0) {
+                if (!(eCx >= 0 && eCx < levelMap15.wid && eCenterCy >= 0 && eCenterCy < levelMap15.hei) || levelMap15.hasColl(eCx, eCenterCy) && levelMap15.collisions[eCx + eCenterCy * levelMap15.wid] & 4 == 0) {
                     if (sightOneWay) {
                         levelMap16 = (lib2._level == null ? null : lib2._level.map);
-                        flag11 = n8 >= 0 && n8 < levelMap16.wid && n9 >= 0 && n9 < levelMap16.hei && (levelMap16.collisions[n8 + n9 * levelMap16.wid] & 8 != 0 && (!(levelMap16.hasColl(n8, n9 + 1)) || ({ var rtIndex = n9 - 1; n8 >= 0 && n8 < levelMap16.wid && rtIndex >= 0 && rtIndex < levelMap16.hei && levelMap16.collisions[n8 + (rtIndex) * levelMap16.wid] & 512 != 0; })));
+                        flag11 = eCx >= 0 && eCx < levelMap16.wid && eCenterCy >= 0 && eCenterCy < levelMap16.hei && (levelMap16.collisions[eCx + eCenterCy * levelMap16.wid] & 8 != 0 && (!(levelMap16.hasColl(eCx, eCenterCy + 1)) || ({ var rtIndex = eCenterCy - 1; eCx >= 0 && eCx < levelMap16.wid && rtIndex >= 0 && rtIndex < levelMap16.hei && levelMap16.collisions[eCx + (rtIndex) * levelMap16.wid] & 512 != 0; })));
                     } else {
                         flag11 = false;
                     }
@@ -519,13 +519,13 @@ class LeapingDuelyst extends en.Mob {
                     var levelMap17: LevelMap = (lib2._level == null ? null : lib2._level.map);
                     var sightSpot3: Int;
                     sightSpot3 = cast(sightSpot, Int);
-                    var n14: Int;
-                    n14 = n8 + n9 * levelMap17.wid;
-                    if (n14 >= levelMap17.fastSpots.length) {
+                    var cellIdx: Int;
+                    cellIdx = eCx + eCenterCy * levelMap17.wid;
+                    if (cellIdx >= levelMap17.fastSpots.length) {
                         flag17 = false;
                     } else {
                         var fastSpot3: SpotFlags;
-                        fastSpot3 = levelMap17.fastSpots[n14];
+                        fastSpot3 = levelMap17.fastSpots[cellIdx];
                         if (fastSpot3 != null && (sightSpot3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << sightSpot3 != 0) { flag17 = true; } else { flag17 = false; }
                     }
                 } else {
@@ -538,16 +538,16 @@ class LeapingDuelyst extends en.Mob {
             if (flag16) {
                 flag3 = false;
             } else {
-            var n15: Int = n9 - n7;
-            var n16: Int = n8 - n6;
-            var n17: Int = (n15 < 0 ? -n15 : n15);
-            var n18: Int = (n16 < 0 ? -n16 : n16);
-            var flag18: Bool = n17 > n18;
+            var diff: Int = eCenterCy - gCenterCy;
+            var diff2: Int = eCx - gCx;
+            var absDiff: Int = (diff < 0 ? -diff : diff);
+            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+            var flag18: Bool = absDiff > absDiff2;
             if (flag18) {
-                n10 = n7;
-                n11 = n6;
-                n2 = n9;
-                n12 = n8;
+                n10 = gCenterCy;
+                n11 = gCx;
+                n2 = eCenterCy;
+                n12 = eCx;
             }
             if (n2 < n10) {
                 var n19: Int;
@@ -559,10 +559,10 @@ class LeapingDuelyst extends en.Mob {
                 n11 = n12;
                 n12 = n20;
             }
-            var n21: Int = n2 - n10;
-            var n22: Int = n12 - n11;
-            var n23: Int = Math.floor(((n22 < 0 ? -n22 : n22) : Int));
-            var n24: Int = Math.floor(n21 / 2.0);
+            var diff3: Int = n2 - n10;
+            var diff4: Int = n12 - n11;
+            var absDiff3: Int = Math.floor(((diff4 < 0 ? -diff4 : diff4) : Int));
+            var n24: Int = Math.floor(diff3 / 2.0);
             var n25: Int = n11;
             var n26: Int = (n11 < n12 ? 1 : -1);
             var flag19: Bool = true;
@@ -587,13 +587,13 @@ class LeapingDuelyst extends en.Mob {
                         var sightSpot4: Int;
                         sightSpot4 = cast(sightSpot, Int);
                         var wid4: Int;
-                        var n27: Int;
-                        n27 = n25 + i * levelMap20.wid;
-                        if (n27 >= levelMap20.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = n25 + i * levelMap20.wid;
+                        if (cellIdx >= levelMap20.fastSpots.length) {
                             flag21 = false;
                         } else {
                             var fastSpot2: SpotFlags;
-                            fastSpot2 = levelMap20.fastSpots[n27];
+                            fastSpot2 = levelMap20.fastSpots[cellIdx];
                             if (fastSpot2 != null && (sightSpot4 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << sightSpot4 != 0) { flag21 = true; } else { flag21 = false; }
                         }
                     } else {
@@ -603,12 +603,12 @@ class LeapingDuelyst extends en.Mob {
                         flag19 = false;
                         break;
                     }
-                    var n28: Int;
-                    n28 = n24 - n23;
-                    n24 = n28;
-                    if (n28 < 0) {
+                    var diff: Int;
+                    diff = n24 - absDiff3;
+                    n24 = diff;
+                    if (diff < 0) {
                         n25 += n26;
-                        n24 += n21;
+                        n24 += diff3;
                     }
                 }
             } else {
@@ -632,13 +632,13 @@ class LeapingDuelyst extends en.Mob {
                         var sightSpot5: Int;
                         sightSpot5 = cast(sightSpot, Int);
                         var wid7: Int;
-                        var n29: Int;
-                        n29 = i2 + n25 * levelMap23.wid;
-                        if (n29 >= levelMap23.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = i2 + n25 * levelMap23.wid;
+                        if (cellIdx >= levelMap23.fastSpots.length) {
                             flag23 = false;
                         } else {
                             var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap23.fastSpots[n29];
+                            fastSpot4 = levelMap23.fastSpots[cellIdx];
                             if (fastSpot4 != null && (sightSpot5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << sightSpot5 != 0) { flag23 = true; } else { flag23 = false; }
                         }
                     } else {
@@ -648,36 +648,36 @@ class LeapingDuelyst extends en.Mob {
                         flag19 = false;
                         break;
                     }
-                    var n30: Int;
-                    n30 = n24 - n23;
-                    n24 = n30;
-                    if (n30 < 0) {
+                    var diff: Int;
+                    diff = n24 - absDiff3;
+                    n24 = diff;
+                    if (diff < 0) {
                         n25 += n26;
-                        n24 += n21;
+                        n24 += diff3;
                     }
                 }
             }
             flag3 = flag19;
             }
         } else {
-        var n31: Int = n6;
-        var n32: Int = n7;
-        var n33: Int = n8;
-        var n34: Int = n9;
+        var n31: Int = gCx;
+        var n32: Int = gCenterCy;
+        var n33: Int = eCx;
+        var n34: Int = eCenterCy;
         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (sightOneWay ? g.isPositionEmptyWithoutOneWay : g.isPositionEmpty);
-        if (!(isPositionEmptyWithoutOneWay(n6, n7) && isPositionEmptyWithoutOneWay(n8, n9))) {
+        if (!(isPositionEmptyWithoutOneWay(gCx, gCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
             flag3 = false;
         } else {
-        var n35: Int = n9 - n7;
-        var n36: Int = n8 - n6;
-        var n37: Int = (n35 < 0 ? -n35 : n35);
-        var n38: Int = (n36 < 0 ? -n36 : n36);
-        var flag24: Bool = n37 > n38;
+        var diff: Int = eCenterCy - gCenterCy;
+        var diff2: Int = eCx - gCx;
+        var absDiff: Int = (diff < 0 ? -diff : diff);
+        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+        var flag24: Bool = absDiff > absDiff2;
         if (flag24) {
-            n31 = n7;
-            n32 = n6;
-            n33 = n9;
-            n34 = n8;
+            n31 = gCenterCy;
+            n32 = gCx;
+            n33 = eCenterCy;
+            n34 = eCx;
         }
         if (n33 < n31) {
             var n39: Int = n31;
@@ -687,10 +687,10 @@ class LeapingDuelyst extends en.Mob {
             n32 = n34;
             n34 = n40;
         }
-        var n41: Int = n33 - n31;
-        var n42: Int = n34 - n32;
-        var n43: Int = Math.floor(((n42 < 0 ? -n42 : n42) : Int));
-        var n44: Int = Math.floor(n41 / 2.0);
+        var diff3: Int = n33 - n31;
+        var diff4: Int = n34 - n32;
+        var absDiff3: Int = Math.floor(((diff4 < 0 ? -diff4 : diff4) : Int));
+        var n44: Int = Math.floor(diff3 / 2.0);
         var n45: Int = n32;
         var n46: Int = (n32 < n34 ? 1 : -1);
         var flag25: Bool = true;
@@ -700,12 +700,12 @@ class LeapingDuelyst extends en.Mob {
                     flag25 = false;
                     break;
                 }
-                var n47: Int;
-                n47 = n44 - n43;
-                n44 = n47;
-                if (n47 < 0) {
+                var diff: Int;
+                diff = n44 - absDiff3;
+                n44 = diff;
+                if (diff < 0) {
                     n45 += n46;
-                    n44 += n41;
+                    n44 += diff3;
                 }
             }
         } else {
@@ -714,12 +714,12 @@ class LeapingDuelyst extends en.Mob {
                     flag25 = false;
                     break;
                 }
-                var n48: Int;
-                n48 = n44 - n43;
-                n44 = n48;
-                if (n48 < 0) {
+                var diff: Int;
+                diff = n44 - absDiff3;
+                n44 = diff;
+                if (diff < 0) {
                     n45 += n46;
-                    n44 += n41;
+                    n44 += diff3;
                 }
             }
         }
@@ -732,7 +732,7 @@ class LeapingDuelyst extends en.Mob {
             }
             if (flag3) {
                 if (e == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
                     var enemyGrenade: en.gr.EnemyGrenade = g;
                     var cx5: Float = enemyGrenade.cx;
@@ -749,11 +749,11 @@ class LeapingDuelyst extends en.Mob {
                     var e1Cy7: Float = e.cy;
                     var value9: Float = (e1Cy7 + e.yr) * 24.0;
                     var value10: Float = e.hei * 0.5;
-                    value = Math.sqrt((value5 - value8) * (value5 - value8) + (value7 - (value9 - value10)) * (value7 - (value9 - value10)));
+                    dist = Math.sqrt((value5 - value8) * (value5 - value8) + (value7 - (value9 - value10)) * (value7 - (value9 - value10)));
                 }
                 var e1Radius: Float = e.radius;
                 var inf4: Rows.MobSkillRow = inf;
-                flag14 = value <= e1Radius + inf4.radius * 24.0;
+                flag14 = dist <= e1Radius + inf4.radius * 24.0;
             } else {
                 flag14 = false;
             }
@@ -785,14 +785,14 @@ class LeapingDuelyst extends en.Mob {
                 case TBool:
                     power2 = (cast(power, Bool) == true ? 1.0 : 0.0);
                 case TClass(Array):
-                    var arr: Array<Float> = power;
+                    var power3: Array<Float> = power;
                     var rng: libs.Rand = rangeRng;
                     var det: Bool = rangeDeterministic;
-                    if (arr.length == 1) {
+                    if (power3.length == 1) {
                         if (det || Cdb.NO_RANDOM) {
-                            power2 = arr[0];
+                            power2 = power3[0];
                         } else {
-                            var first: Float = arr[0];
+                            var first: Float = power3[0];
                             var spread: Float;
                             if (rng == null) {
                                 spread = 0.9 + Math.random() * 0.20000000000000007;
@@ -802,19 +802,19 @@ class LeapingDuelyst extends en.Mob {
                                 spread = 0.9 + ((Std.int(nextSeed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
                             var rolled: Float = first * spread;
-                            power2 = (Type.typeof(arr[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled);
+                            power2 = (Type.typeof(power3[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled);
                         }
                     } else if (det) {
-                        power2 = (arr[0] + arr[1]) * 0.5;
+                        power2 = (power3[0] + power3[1]) * 0.5;
                     } else if (rng == null) {
-                        var low: Float = arr[0];
-                        var high: Float = arr[1];
+                        var low: Float = power3[0];
+                        var high: Float = power3[1];
                         power2 = low + Math.random() * (high - low);
                     } else {
-                        var base: Float = arr[0];
+                        var base: Float = power3[0];
                         var rolledSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
                         rng.seed = rolledSeed;
-                        power2 = base + ((Std.int(rolledSeed) & 1073741823) : Int) % 10007 / 10007.0 * (arr[1] - base);
+                        power2 = base + ((Std.int(rolledSeed) & 1073741823) : Int) % 10007 / 10007.0 * (power3[1] - base);
                     }
                 case TClass(String):
                     power2 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
@@ -825,10 +825,10 @@ class LeapingDuelyst extends en.Mob {
         if (!(0.0 >= power2) && g._level != null) {
             for (listCurrentQuadElement in g._level.listCurrentQuadElements) {
                 if (listCurrentQuadElement == null) {
-                    value3 = 99999.0;
+                    dist2 = 99999.0;
                 } else {
                     if (listCurrentQuadElement == null) {
-                        value4 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var enemyGrenade6: en.gr.EnemyGrenade = g;
                         var cx7: Float = enemyGrenade6.cx;
@@ -845,13 +845,13 @@ class LeapingDuelyst extends en.Mob {
                         var cy9: Float = listCurrentQuadElement.cy;
                         var value15: Float = cy9 + listCurrentQuadElement.yr;
                         var value16: Float = value15 - 0.020833333333333332 * listCurrentQuadElement.hei;
-                        value4 = value12 * value12 + (value14 - value16) * (value14 - value16);
+                        distSq = value12 * value12 + (value14 - value16) * (value14 - value16);
                     }
-                    value3 = Math.sqrt(value4);
+                    dist2 = Math.sqrt(distSq);
                 }
-                if (value3 < radius) {
+                if (dist2 < radius) {
                     var intensityFromDist: Float = g.getIntensityFromDist(listCurrentQuadElement, radius);
-                    var value17: Float = power2 * intensityFromDist;
+                    var baseDmg: Float = power2 * intensityFromDist;
                     if (power2 * intensityFromDist <= 0.0) {
                         continue;
                     }
@@ -861,9 +861,9 @@ class LeapingDuelyst extends en.Mob {
                         is2 = Std.is(enemyGrenade11.parent, en.Hero);
                     }
                     if (is2) {
-                        tool.atk.AttackUtils.createFromHeroAndHit(g.parent, value17, null, listCurrentQuadElement);
+                        tool.atk.AttackUtils.createFromHeroAndHit(g.parent, baseDmg, null, listCurrentQuadElement);
                     } else {
-                        tool.atk.AttackUtils.createFromMobAndHit(g.parent, value17, null, listCurrentQuadElement);
+                        tool.atk.AttackUtils.createFromMobAndHit(g.parent, baseDmg, null, listCurrentQuadElement);
                     }
                 }
             }
@@ -900,20 +900,20 @@ class LeapingDuelyst extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var value: Float;
+        var absDiff: Float;
         var left: Int;
         var flag: Bool;
-        var value2: Float;
-        var value3: Float;
+        var dist: Float;
+        var distSq: Float;
         var flag2: Bool;
-        var value4: Float;
+        var absDiff2: Float;
         var left2: Int;
         var flag3: Bool;
-        var value5: Float;
+        var absDiff3: Float;
         var left3: Int;
-        var flag4: Bool;
+        var tooFar: Bool;
         var value6: Float;
-        var value7: Float;
+        var distSq2: Float;
         var flag5: Bool;
         super.behaviourAi();
         var unavailableSkill: tool.skill.OldMobSkill = null;
@@ -923,38 +923,38 @@ class LeapingDuelyst extends en.Mob {
                 var aTarget2: Entity = this.aTarget;
                 var dir: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
                 if (super.get_pf() == null) {
-                    value = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value8: Float = this.cx + this.xr;
+                    var cellX: Float = this.cx + this.xr;
                     if (-dir == -1) {
                         left = super.get_pf().left;
                     } else {
                         var pf: Platform = super.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var value9: Float = value8 - left;
-                    value = (value9 < 0.0 ? -value9 : value9);
+                    var diff: Float = cellX - left;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                flag = value >= 3.0;
+                flag = absDiff >= 3.0;
             } else {
                 flag = false;
             }
             if (flag) {
                 var aTarget3: Entity = this.aTarget;
                 if (aTarget3 == null) {
-                    value2 = 99999.0;
+                    dist = 99999.0;
                 } else {
                     if (aTarget3 == null) {
-                        value3 = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        var value10: Float = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                        var dx: Float = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
                         var roundtripScale:Float = 0.020833333333333332;
-                        var value11: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget3.cy + aTarget3.yr - roundtripScale * aTarget3.hei);
-                        value3 = value10 * value10 + value11 * value11;
+                        var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget3.cy + aTarget3.yr - roundtripScale * aTarget3.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value2 = Math.sqrt(value3);
+                    dist = Math.sqrt(distSq);
                 }
-                flag2 = value2 <= this.dodgeDist * 0.4;
+                flag2 = dist <= this.dodgeDist * 0.4;
             } else {
                 flag2 = false;
             }
@@ -967,19 +967,19 @@ class LeapingDuelyst extends en.Mob {
                 var aTarget5: Entity = this.aTarget;
                 var dir2: Int = (aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1));
                 if (super.get_pf() == null) {
-                    value4 = 0.0;
+                    absDiff2 = 0.0;
                 } else {
-                    var value12: Float = this.cx + this.xr;
+                    var cellX: Float = this.cx + this.xr;
                     if (-dir2 == -1) {
                         left2 = super.get_pf().left;
                     } else {
                         var pf2: Platform = super.get_pf();
                         left2 = pf2.left + pf2.wid - 1 + 1;
                     }
-                    var value13: Float = value12 - left2;
-                    value4 = (value13 < 0.0 ? -value13 : value13);
+                    var diff: Float = cellX - left2;
+                    absDiff2 = (diff < 0.0 ? -diff : diff);
                 }
-                flag3 = value4 <= 3.0;
+                flag3 = absDiff2 <= 3.0;
             } else {
                 flag3 = false;
             }
@@ -987,36 +987,36 @@ class LeapingDuelyst extends en.Mob {
                 var aTarget6: Entity = this.aTarget;
                 var dir3: Int = (aTarget6 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget6.cx + aTarget6.xr) * 24.0 ? -1 : 1));
                 if (super.get_pf() == null) {
-                    value5 = 0.0;
+                    absDiff3 = 0.0;
                 } else {
-                    var value14: Float = this.cx + this.xr;
+                    var cellX: Float = this.cx + this.xr;
                     if (dir3 == -1) {
                         left3 = super.get_pf().left;
                     } else {
                         var pf3: Platform = super.get_pf();
                         left3 = pf3.left + pf3.wid - 1 + 1;
                     }
-                    var value15: Float = value14 - left3;
-                    value5 = (value15 < 0.0 ? -value15 : value15);
+                    var diff: Float = cellX - left3;
+                    absDiff3 = (diff < 0.0 ? -diff : diff);
                 }
-                flag4 = value5 >= this.dodgeDist;
+                tooFar = absDiff3 >= this.dodgeDist;
             } else {
-                flag4 = false;
+                tooFar = false;
             }
-            if (flag4) {
+            if (tooFar) {
                 var aTarget7: Entity = this.aTarget;
                 if (aTarget7 == null) {
                     value6 = 99999.0;
                 } else {
                     if (aTarget7 == null) {
-                        value7 = 99999.0;
+                        distSq2 = 99999.0;
                     } else {
-                        var value16: Float = this.cx + this.xr - (aTarget7.cx + aTarget7.xr);
+                        var dx: Float = this.cx + this.xr - (aTarget7.cx + aTarget7.xr);
                         var roundtripScale:Float = 0.020833333333333332;
-                        var value17: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget7.cy + aTarget7.yr - roundtripScale * aTarget7.hei);
-                        value7 = value16 * value16 + value17 * value17;
+                        var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget7.cy + aTarget7.yr - roundtripScale * aTarget7.hei);
+                        distSq2 = dx * dx + centerY * centerY;
                     }
-                    value6 = Math.sqrt(value7);
+                    value6 = Math.sqrt(distSq2);
                 }
                 flag5 = value6 <= this.dodgeDist * 0.4;
             } else {
@@ -1223,11 +1223,11 @@ class LeapingDuelyst extends en.Mob {
                                         value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + longJumpHitArea.y;
                                     }
                                 }
-                                var value11: Float;
-                                value11 = (e2.cx + e2.xr) * 24.0;
-                                var value12: Float;
-                                value12 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                                flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (longJumpHitArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (longJumpHitArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
+                                var eX: Float;
+                                eX = (e2.cx + e2.xr) * 24.0;
+                                var eCenterY: Float;
+                                eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                                flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (longJumpHitArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (longJumpHitArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value13: Float;
                                 if (longJumpHitArea.relativeTo == null) {
@@ -1324,9 +1324,9 @@ class LeapingDuelyst extends en.Mob {
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
                         cd5.unset("jumping");
-                        var value17: Float;
-                        value17 = this.dir * cast(super.getOldSkillInfos("jump1").props.bump, Float);
-                        e2.bump(value17, -0.04, null);
+                        var bump: Float;
+                        bump = this.dir * cast(super.getOldSkillInfos("jump1").props.bump, Float);
+                        e2.bump(bump, -0.04, null);
                     } else {
                         if (a.hitResult == HitResult.Block) {
                             var cd6: tool.Cooldown;

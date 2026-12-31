@@ -116,11 +116,11 @@ class Tooltip extends Window {
             if (value == null) {
                 value = 1.0;
             }
-            var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | bgColor;
-            pointerColor.x = (n2 >> 16 & 255) / 255.0;
-            pointerColor.y = (n2 >> 8 & 255) / 255.0;
-            pointerColor.z = (n2 & 255) / 255.0;
-            pointerColor.w = (n2 >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | bgColor;
+            pointerColor.x = (color >> 16 & 255) / 255.0;
+            pointerColor.y = (color >> 8 & 255) / 255.0;
+            pointerColor.z = (color & 255) / 255.0;
+            pointerColor.w = (color >>> 24) / 255.0;
         }
         this.invalidated = true;
     }

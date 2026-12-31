@@ -220,27 +220,27 @@ class OldMobSkill extends OldSkill {
             if (hasColl) {
                 flag3 = owner4.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || owner4.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
-                var n: Int;
-                n = Std.int((owner4.cx + owner4.xr) * 24.0 / 24.0);
-                var n2: Int;
-                n2 = Std.int(((owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5) / 24.0);
-                var n3: Int;
-                n3 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                var n4: Int;
-                n4 = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                var ownerCx: Int;
+                ownerCx = Std.int((owner4.cx + owner4.xr) * 24.0 / 24.0);
+                var ownerCenterCy: Int;
+                ownerCenterCy = Std.int(((owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5) / 24.0);
+                var eCx: Int;
+                eCx = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var eCenterCy: Int;
+                eCenterCy = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                 if (pickLimit != null) {
                     var n5: Int;
-                    n5 = n;
+                    n5 = ownerCx;
                     var n6: Int;
-                    n6 = n2;
+                    n6 = ownerCenterCy;
                     var n7: Int;
-                    n7 = n3;
+                    n7 = eCx;
                     var n8: Int;
-                    n8 = n4;
+                    n8 = eCenterCy;
                     var levelMap2: LevelMap = (owner4._level == null ? null : owner4._level.map);
                     var levelMap3: LevelMap;
                     var flag4: Bool;
-                    if ((n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei) && (!(levelMap2.hasColl(n, n2) && levelMap2.collisions[n + n2 * levelMap2.wid] & 4 == 0))) {
+                    if ((ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) && (!(levelMap2.hasColl(ownerCx, ownerCenterCy) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0))) {
                         flag4 = true;
                     } else {
                         if (pickFlag) {
@@ -249,9 +249,9 @@ class OldMobSkill extends OldSkill {
                             } else {
                                 levelMap3 = owner4._level.map;
                             }
-                            if ((n >= 0 && n < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) && (levelMap3.collisions[n + n2 * levelMap3.wid] & 8 != 0)) {
-                                if (levelMap3.hasColl(n, n2 + 1)) {
-                                    flag4 = ({ var probeY: Int = n2 - 1; n >= 0 && n < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n + probeY * levelMap3.wid] & 512 != 0; });
+                            if ((ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) && (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0)) {
+                                if (levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) {
+                                    flag4 = ({ var probeY: Int = ownerCenterCy - 1; ownerCx >= 0 && ownerCx < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[ownerCx + probeY * levelMap3.wid] & 512 != 0; });
                                 } else {
                                     flag4 = true;
                                 }
@@ -267,13 +267,13 @@ class OldMobSkill extends OldSkill {
                         var levelMap4: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var pickLimit2: Int;
                         pickLimit2 = cast(pickLimit, Int);
-                        var n9: Int;
-                        n9 = n + n2 * levelMap4.wid;
-                        if (n9 >= levelMap4.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = ownerCx + ownerCenterCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             flag5 = false;
                         } else {
                             var fastSpot: SpotFlags;
-                            fastSpot = levelMap4.fastSpots[n9];
+                            fastSpot = levelMap4.fastSpots[cellIdx];
                             if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag5 = true; } else { flag5 = false; }
                         }
                     } else {
@@ -284,7 +284,7 @@ class OldMobSkill extends OldSkill {
                         var levelMap5: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var levelMap6: LevelMap;
                         var flag7: Bool;
-                        if ((n3 >= 0 && n3 < levelMap5.wid && n4 >= 0 && n4 < levelMap5.hei) && (!(levelMap5.hasColl(n3, n4) && levelMap5.collisions[n3 + n4 * levelMap5.wid] & 4 == 0))) {
+                        if ((eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) && (!(levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0))) {
                             flag7 = true;
                         } else {
                             if (pickFlag) {
@@ -293,9 +293,9 @@ class OldMobSkill extends OldSkill {
                                 } else {
                                     levelMap6 = owner4._level.map;
                                 }
-                                if ((n3 >= 0 && n3 < levelMap6.wid && n4 >= 0 && n4 < levelMap6.hei) && (levelMap6.collisions[n3 + n4 * levelMap6.wid] & 8 != 0)) {
-                                    if (levelMap6.hasColl(n3, n4 + 1)) {
-                                        flag7 = ({ var probeY: Int = n4 - 1; n3 >= 0 && n3 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n3 + probeY * levelMap6.wid] & 512 != 0; });
+                                if ((eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) && (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0)) {
+                                    if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                        flag7 = ({ var probeY: Int = eCenterCy - 1; eCx >= 0 && eCx < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[eCx + probeY * levelMap6.wid] & 512 != 0; });
                                     } else {
                                         flag7 = true;
                                     }
@@ -311,13 +311,13 @@ class OldMobSkill extends OldSkill {
                             var levelMap7: LevelMap = (owner4._level == null ? null : owner4._level.map);
                             var pickLimit3: Int;
                             pickLimit3 = cast(pickLimit, Int);
-                            var n10: Int;
-                            n10 = n3 + n4 * levelMap7.wid;
-                            if (n10 >= levelMap7.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = eCx + eCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag8 = false;
                             } else {
                                 var fastSpot2: SpotFlags;
-                                fastSpot2 = levelMap7.fastSpots[n10];
+                                fastSpot2 = levelMap7.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag8 = true; } else { flag8 = false; }
                             }
                         } else {
@@ -330,21 +330,21 @@ class OldMobSkill extends OldSkill {
                     if (flag6) {
                         flag3 = false;
                     } else {
-                        var n11: Int;
-                        n11 = n4 - n2;
-                        var n12: Int;
-                        n12 = n3 - n;
-                        var n13: Int;
-                        n13 = (n11 < 0 ? -n11 : n11);
-                        var n14: Int;
-                        n14 = (n12 < 0 ? -n12 : n12);
+                        var diff: Int;
+                        diff = eCenterCy - ownerCenterCy;
+                        var diff2: Int;
+                        diff2 = eCx - ownerCx;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag9: Bool;
-                        flag9 = n13 > n14;
+                        flag9 = absDiff > absDiff2;
                         if (flag9) {
-                            n5 = n2;
-                            n6 = n;
-                            n7 = n4;
-                            n8 = n3;
+                            n5 = ownerCenterCy;
+                            n6 = ownerCx;
+                            n7 = eCenterCy;
+                            n8 = eCx;
                         }
                         if (n7 < n5) {
                             var n15: Int;
@@ -356,15 +356,15 @@ class OldMobSkill extends OldSkill {
                             n6 = n8;
                             n8 = n16;
                         }
-                        var n17: Int;
-                        n17 = n7 - n5;
-                        var n18: Int;
-                        n18 = n8 - n6;
-                        var n19: Int;
-                        var n20: Int = (n18 < 0 ? -n18 : n18);
-                        n19 = Math.floor(n20);
+                        var diff3: Int;
+                        diff3 = n7 - n5;
+                        var diff4: Int;
+                        diff4 = n8 - n6;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n21: Int;
-                        n21 = Math.floor(n17 / 2.0);
+                        n21 = Math.floor(diff3 / 2.0);
                         var n22: Int;
                         n22 = n6;
                         var n23: Int;
@@ -462,15 +462,15 @@ class OldMobSkill extends OldSkill {
                                     pickLimit4 = cast(pickLimit, Int);
                                     var wid4: Int;
                                     wid4 = levelMap10.wid;
-                                    var n26: Int;
-                                    n26 = n22 + i * levelMap10.wid;
-                                    if (n26 >= levelMap10.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = n22 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag13 = false;
                                     } else {
                                         var fastSpots2: Array<SpotFlags>;
                                         fastSpots2 = cast levelMap10.fastSpots;
                                         var fastSpot3: SpotFlags;
-                                        fastSpot3 = levelMap10.fastSpots[n26];
+                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
                                         if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag13 = true; } else { flag13 = false; }
                                     }
                                 } else {
@@ -480,12 +480,12 @@ class OldMobSkill extends OldSkill {
                                     flag10 = false;
                                     break;
                                 }
-                                var n27: Int;
-                                n27 = n21 - n19;
-                                n21 = n27;
-                                if (n27 < 0) {
+                                var diff: Int;
+                                diff = n21 - absDiff4;
+                                n21 = diff;
+                                if (diff < 0) {
                                     n22 += n23;
-                                    n21 += n17;
+                                    n21 += diff3;
                                 }
                             }
                         } else {
@@ -579,15 +579,15 @@ class OldMobSkill extends OldSkill {
                                     pickLimit5 = cast(pickLimit, Int);
                                     var wid7: Int;
                                     wid7 = levelMap13.wid;
-                                    var n30: Int;
-                                    n30 = i2 + n22 * levelMap13.wid;
-                                    if (n30 >= levelMap13.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = i2 + n22 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag16 = false;
                                     } else {
                                         var fastSpots3: Array<SpotFlags>;
                                         fastSpots3 = cast levelMap13.fastSpots;
                                         var fastSpot4: SpotFlags;
-                                        fastSpot4 = levelMap13.fastSpots[n30];
+                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
                                         if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag16 = true; } else { flag16 = false; }
                                     }
                                 } else {
@@ -597,12 +597,12 @@ class OldMobSkill extends OldSkill {
                                     flag10 = false;
                                     break;
                                 }
-                                var n31: Int;
-                                n31 = n21 - n19;
-                                n21 = n31;
-                                if (n31 < 0) {
+                                var diff: Int;
+                                diff = n21 - absDiff4;
+                                n21 = diff;
+                                if (diff < 0) {
                                     n22 += n23;
-                                    n21 += n17;
+                                    n21 += diff3;
                                 }
                             }
                         }
@@ -610,30 +610,30 @@ class OldMobSkill extends OldSkill {
                     }
                 } else {
                     var n32: Int;
-                    n32 = n;
+                    n32 = ownerCx;
                     var n33: Int;
-                    n33 = n2;
+                    n33 = ownerCenterCy;
                     var n34: Int;
-                    n34 = n3;
+                    n34 = eCx;
                     var n35: Int;
-                    n35 = n4;
+                    n35 = eCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner4.isPositionEmptyWithoutOneWay : owner4.isPositionEmpty);
-                    if (isPositionEmptyWithoutOneWay(n, n2) && isPositionEmptyWithoutOneWay(n3, n4)) {
-                        var n36: Int;
-                        n36 = n4 - n2;
-                        var n37: Int;
-                        n37 = n3 - n;
-                        var n38: Int;
-                        n38 = (n36 < 0 ? -n36 : n36);
-                        var n39: Int;
-                        n39 = (n37 < 0 ? -n37 : n37);
+                    if (isPositionEmptyWithoutOneWay(ownerCx, ownerCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy)) {
+                        var diff: Int;
+                        diff = eCenterCy - ownerCenterCy;
+                        var diff2: Int;
+                        diff2 = eCx - ownerCx;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag17: Bool;
-                        flag17 = n38 > n39;
+                        flag17 = absDiff > absDiff2;
                         if (flag17) {
-                            n32 = n2;
-                            n33 = n;
-                            n34 = n4;
-                            n35 = n3;
+                            n32 = ownerCenterCy;
+                            n33 = ownerCx;
+                            n34 = eCenterCy;
+                            n35 = eCx;
                         }
                         if (n34 < n32) {
                             var n40: Int;
@@ -645,15 +645,15 @@ class OldMobSkill extends OldSkill {
                             n33 = n35;
                             n35 = n41;
                         }
-                        var n42: Int;
-                        n42 = n34 - n32;
-                        var n43: Int;
-                        n43 = n35 - n33;
-                        var n44: Int;
-                        var n45: Int = (n43 < 0 ? -n43 : n43);
-                        n44 = Math.floor(n45);
+                        var diff3: Int;
+                        diff3 = n34 - n32;
+                        var diff4: Int;
+                        diff4 = n35 - n33;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n46: Int;
-                        n46 = Math.floor(n42 / 2.0);
+                        n46 = Math.floor(diff3 / 2.0);
                         var n47: Int;
                         n47 = n33;
                         var n48: Int;
@@ -664,36 +664,36 @@ class OldMobSkill extends OldSkill {
                             var n49: Int;
                             n49 = n34 + 1;
                             for (i3 in n32...n49) {
-                                var flag19: Bool;
-                                flag19 = isPositionEmptyWithoutOneWay(n47, i3);
-                                if (!flag19) {
+                                var isPositionEmptyWithoutOneWay2: Bool;
+                                isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n47, i3);
+                                if (!isPositionEmptyWithoutOneWay2) {
                                     flag18 = false;
                                     break;
                                 }
-                                var n50: Int;
-                                n50 = n46 - n44;
-                                n46 = n50;
-                                if (n50 < 0) {
+                                var diff: Int;
+                                diff = n46 - absDiff4;
+                                n46 = diff;
+                                if (diff < 0) {
                                     n47 += n48;
-                                    n46 += n42;
+                                    n46 += diff3;
                                 }
                             }
                         } else {
                             var n51: Int;
                             n51 = n34 + 1;
                             for (i4 in n32...n51) {
-                                var flag20: Bool;
-                                flag20 = isPositionEmptyWithoutOneWay(i4, n47);
-                                if (!flag20) {
+                                var isPositionEmptyWithoutOneWay2: Bool;
+                                isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n47);
+                                if (!isPositionEmptyWithoutOneWay2) {
                                     flag18 = false;
                                     break;
                                 }
-                                var n52: Int;
-                                n52 = n46 - n44;
-                                n46 = n52;
-                                if (n52 < 0) {
+                                var diff: Int;
+                                diff = n46 - absDiff4;
+                                n46 = diff;
+                                if (diff < 0) {
                                     n47 += n48;
-                                    n46 += n42;
+                                    n46 += diff3;
                                 }
                             }
                         }
@@ -743,12 +743,12 @@ class OldMobSkill extends OldSkill {
                         value3 = (eCx3 + e.xr) * 24.0;
                         var eRadius: Float;
                         eRadius = e.radius;
-                        var value4: Float;
-                        value4 = value3 - e.radius;
+                        var diff: Float;
+                        diff = value3 - e.radius;
                         var aWidPx: Float;
                         aWidPx = a.widPx;
                         var flag22: Bool;
-                        if (value >= value4 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value >= diff - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value5: Float;
                             if (a.relativeTo == null) {
                                 value5 = a.x;
@@ -933,12 +933,12 @@ class OldMobSkill extends OldSkill {
                         value23 = (eCx7 + e.xr) * 24.0;
                         var eRadius3: Float;
                         eRadius3 = e.radius;
-                        var value24: Float;
-                        value24 = value23 - e.radius;
+                        var diff: Float;
+                        diff = value23 - e.radius;
                         var aWidPx5: Float;
                         aWidPx5 = a.widPx;
                         var flag24: Bool;
-                        if (value21 >= value24 - a.widPx * 0.5) {
+                        if (value21 >= diff - a.widPx * 0.5) {
                             var value25: Float;
                             if (a.relativeTo == null) {
                                 value25 = a.x;
@@ -1181,11 +1181,11 @@ class OldMobSkill extends OldSkill {
                         value50 = value49 + e.radius;
                         var aWidPx8: Float;
                         aWidPx8 = a.widPx;
-                        var value51: Float;
-                        value51 = a.widPx / 24.0;
+                        var wid: Float;
+                        wid = a.widPx / 24.0;
                         var eRadius6: Float;
                         eRadius6 = e.radius;
-                        flag21 = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + e.radius);
+                        flag21 = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (wid * 24.0 * 0.5 + e.radius);
                     } else {
                         var value52: Float;
                         if (a.relativeTo == null) {
@@ -1443,17 +1443,17 @@ class OldMobSkill extends OldSkill {
                 if (e != this.owner && e.type == (cast this.owner : en.Mob).type && e.life > 0) {
                     var owner3: Entity;
                     owner3 = this.owner;
-                    var value: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        var value2: Float;
-                        value2 = owner3.cx + owner3.xr - (e.cx + e.xr);
-                        var value3: Float;
-                        value3 = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                        value = value2 * value2 + value3 * value3;
+                        var dx: Float;
+                        dx = owner3.cx + owner3.xr - (e.cx + e.xr);
+                        var ownerCenterY: Float;
+                        ownerCenterY = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                        distSq = dx * dx + ownerCenterY * ownerCenterY;
                     }
-                    flag2 = value <= 25.0;
+                    flag2 = distSq <= 25.0;
                 } else {
                     flag2 = false;
                 }
@@ -1632,11 +1632,11 @@ class OldMobSkill extends OldSkill {
                                         value13 = (a1RelativeTo15.cy + a1RelativeTo15.yr) * 24.0 - a1RelativeTo15.hei * 0.5 + a.y;
                                     }
                                 }
-                                var value14: Float;
-                                value14 = (aTarget.cx + aTarget.xr) * 24.0;
-                                var value15: Float;
-                                value15 = (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5;
-                                flag3 = (value12 - value14) * (value12 - value14) + (value13 - value15) * (value13 - value15) <= (a.widPx / 24.0 * 24.0 * 0.5 + aTarget.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + aTarget.radius);
+                                var aTargetX: Float;
+                                aTargetX = (aTarget.cx + aTarget.xr) * 24.0;
+                                var aTargetCenterY: Float;
+                                aTargetCenterY = (aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5;
+                                flag3 = (value12 - aTargetX) * (value12 - aTargetX) + (value13 - aTargetCenterY) * (value13 - aTargetCenterY) <= (a.widPx / 24.0 * 24.0 * 0.5 + aTarget.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + aTarget.radius);
                             } else {
                                 var value16: Float;
                                 if (a.relativeTo == null) {
@@ -1779,12 +1779,12 @@ class OldMobSkill extends OldSkill {
                             value3 = (e1Cx2 + e2.xr) * 24.0;
                             var e1Radius: Float;
                             e1Radius = e2.radius;
-                            var value4: Float;
-                            value4 = value3 - e2.radius;
+                            var diff: Float;
+                            diff = value3 - e2.radius;
                             var aWidPx: Float;
                             aWidPx = a.widPx;
                             var flag2: Bool;
-                            if (value >= value4 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= diff - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value5: Float;
                                 if (a.relativeTo == null) {
                                     value5 = a.x;
@@ -1969,12 +1969,12 @@ class OldMobSkill extends OldSkill {
                             value24 = (e1Cx6 + e2.xr) * 24.0;
                             var e1Radius3: Float;
                             e1Radius3 = e2.radius;
-                            var value25: Float;
-                            value25 = value24 - e2.radius;
+                            var diff: Float;
+                            diff = value24 - e2.radius;
                             var aWidPx5: Float;
                             aWidPx5 = a.widPx;
                             var flag4: Bool;
-                            if (value21 >= value25 - a.widPx * 0.5) {
+                            if (value21 >= diff - a.widPx * 0.5) {
                                 var value26: Float;
                                 if (a.relativeTo == null) {
                                     value26 = a.x;
@@ -2217,11 +2217,11 @@ class OldMobSkill extends OldSkill {
                             value50 = value49 + e2.radius;
                             var aWidPx8: Float;
                             aWidPx8 = a.widPx;
-                            var value51: Float;
-                            value51 = a.widPx / 24.0;
+                            var wid: Float;
+                            wid = a.widPx / 24.0;
                             var e1Radius6: Float;
                             e1Radius6 = e2.radius;
-                            flag = (value22 - value46) * (value22 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + e2.radius);
+                            flag = (value22 - value46) * (value22 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (wid * 24.0 * 0.5 + e2.radius);
                         } else {
                             var value52: Float;
                             if (a.relativeTo == null) {
@@ -2426,25 +2426,25 @@ class OldMobSkill extends OldSkill {
         }
         var n: Null<Int> = 5;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
-        var flag8: Bool;
+        var hasFlag: Bool;
         if (null != null) {
-            flag8 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                flag8 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (n != null) {
-                    flag8 = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
                 } else {
                     if (null != null) {
-                        flag8 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                     } else {
-                        flag8 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                     }
                 }
             }
         }
-        if (flag8) {
+        if (hasFlag) {
             var ownerMob: en.Mob = (cast this.owner : en.Mob);
             for (entity in ownerMob._level.listCurrentQuadElements) {
                 var flag9: Bool;
@@ -2480,12 +2480,12 @@ class OldMobSkill extends OldSkill {
                                 value74 = (entityCx2 + entity.xr) * 24.0;
                                 var entityRadius: Float;
                                 entityRadius = entity.radius;
-                                var value75: Float;
-                                value75 = value74 - entity.radius;
+                                var diff: Float;
+                                diff = value74 - entity.radius;
                                 var aWidPx11: Float;
                                 aWidPx11 = a.widPx;
                                 var flag10: Bool;
-                                if (value72 >= value75 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (value72 >= diff - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value76: Float;
                                     if (a.relativeTo == null) {
                                         value76 = a.x;
@@ -2670,12 +2670,12 @@ class OldMobSkill extends OldSkill {
                                 value94 = (entityCx6 + entity.xr) * 24.0;
                                 var entityRadius3: Float;
                                 entityRadius3 = entity.radius;
-                                var value95: Float;
-                                value95 = value94 - entity.radius;
+                                var diff: Float;
+                                diff = value94 - entity.radius;
                                 var aWidPx15: Float;
                                 aWidPx15 = a.widPx;
                                 var flag12: Bool;
-                                if (value92 >= value95 - a.widPx * 0.5) {
+                                if (value92 >= diff - a.widPx * 0.5) {
                                     var value96: Float;
                                     if (a.relativeTo == null) {
                                         value96 = a.x;
@@ -2918,11 +2918,11 @@ class OldMobSkill extends OldSkill {
                                 value121 = value120 + entity.radius;
                                 var aWidPx18: Float;
                                 aWidPx18 = a.widPx;
-                                var value122: Float;
-                                value122 = a.widPx / 24.0;
+                                var wid: Float;
+                                wid = a.widPx / 24.0;
                                 var entityRadius6: Float;
                                 entityRadius6 = entity.radius;
-                                flag9 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (value122 * 24.0 * 0.5 + entity.radius);
+                                flag9 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (wid * 24.0 * 0.5 + entity.radius);
                             } else {
                                 var value123: Float;
                                 if (a.relativeTo == null) {
@@ -3164,12 +3164,12 @@ class OldMobSkill extends OldSkill {
                                     value145 = (e1Cx16 + e2.xr) * 24.0;
                                     var e1Radius11: Float;
                                     e1Radius11 = e2.radius;
-                                    var value146: Float;
-                                    value146 = value145 - e2.radius;
+                                    var diff: Float;
+                                    diff = value145 - e2.radius;
                                     var aWidPx21: Float;
                                     aWidPx21 = a.widPx;
                                     var flag17: Bool;
-                                    if (value143 >= value146 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                    if (value143 >= diff - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                         var value147: Float;
                                         if (a.relativeTo == null) {
                                             value147 = a.x;
@@ -3354,12 +3354,12 @@ class OldMobSkill extends OldSkill {
                                     value165 = (e1Cx20 + e2.xr) * 24.0;
                                     var e1Radius13: Float;
                                     e1Radius13 = e2.radius;
-                                    var value166: Float;
-                                    value166 = value165 - e2.radius;
+                                    var diff: Float;
+                                    diff = value165 - e2.radius;
                                     var aWidPx25: Float;
                                     aWidPx25 = a.widPx;
                                     var flag19: Bool;
-                                    if (value163 >= value166 - a.widPx * 0.5) {
+                                    if (value163 >= diff - a.widPx * 0.5) {
                                         var value167: Float;
                                         if (a.relativeTo == null) {
                                             value167 = a.x;
@@ -3602,11 +3602,11 @@ class OldMobSkill extends OldSkill {
                                     value192 = value191 + e2.radius;
                                     var aWidPx28: Float;
                                     aWidPx28 = a.widPx;
-                                    var value193: Float;
-                                    value193 = a.widPx / 24.0;
+                                    var wid: Float;
+                                    wid = a.widPx / 24.0;
                                     var e1Radius16: Float;
                                     e1Radius16 = e2.radius;
-                                    flag16 = (value183 - value188) * (value183 - value188) + (value185 - value190) * (value185 - value190) <= value192 * (value193 * 24.0 * 0.5 + e2.radius);
+                                    flag16 = (value183 - value188) * (value183 - value188) + (value185 - value190) * (value185 - value190) <= value192 * (wid * 24.0 * 0.5 + e2.radius);
                                 } else {
                                     var value194: Float;
                                     if (a.relativeTo == null) {
@@ -3839,12 +3839,12 @@ class OldMobSkill extends OldSkill {
                 headX = this.owner.get_headX();
                 var headY: Float;
                 headY = this.owner.get_headY();
-                var value: Float;
-                value = headX - viewport.x;
-                if (((viewport.wid >> 1) + -25 : Float) >= (value < 0.0 ? -value : value)) {
-                    var value2: Float;
-                    value2 = headY - viewport.y;
-                    flag = (value2 < 0.0 ? -value2 : value2) <= ((viewport.hei >> 1) + -25 : Float);
+                var dx: Float;
+                dx = headX - viewport.x;
+                if (((viewport.wid >> 1) + -25 : Float) >= (dx < 0.0 ? -dx : dx)) {
+                    var dy: Float;
+                    dy = headY - viewport.y;
+                    flag = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + -25 : Float);
                 } else {
                     flag = false;
                 }

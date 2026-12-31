@@ -47,12 +47,12 @@ class Encourage extends tool.Cooldown.TwitchVote {
         var log: LogManager = pr.Game.ME.log;
         var mDisplayName: String = m.displayName;
         var random: Float = Math.random();
-        var value2: Float = 8453888 >>> 16;
-        var value3: Float = value2 + ((65529 >>> 16) - value2) * random;
-        var value4: Float = 8453888 >>> 8 & 255;
-        var value5: Float = value4 + ((65529 >>> 8 & 255) - value4) * random;
+        var red: Float = 8453888 >>> 16;
+        var mixedRed: Float = red + ((65529 >>> 16) - red) * random;
+        var green: Float = 8453888 >>> 8 & 255;
+        var mixedGreen: Float = green + ((65529 >>> 8 & 255) - green) * random;
         var value6: Float = 8453888 & 255;
         var value7: Float = value6 + ((65529 & 255) - value6) * random;
-        log.twitchTaunt(mDisplayName, w, Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) << 16 | Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))));
+        log.twitchTaunt(mDisplayName, w, Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))));
     }
 }

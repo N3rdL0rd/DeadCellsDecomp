@@ -129,8 +129,8 @@ class ForgeUnderground extends Process {
         this.count.setValue(pr.Game.ME.data.money, false);
         this.subText.set_text(Lang.t.get("Reforgez un objet équipé pour tenter d'obtenir de meilleurs {modificateurs@AF} ou pour augmenter sa puissance.",null));
         var count: Count = this.count;
-        var get2: Int = cast(Text.COLORS.get("GO"), Int);
-        count.text.set_textColor(get2);
+        var color: Int = cast(Text.COLORS.get("GO"), Int);
+        count.text.set_textColor(color);
         this.initUndergroundForge();
         if (this.choices[this.currentIdx] != null) {
             if (this.choices[this.currentIdx].onSelect != null) {
@@ -865,9 +865,9 @@ class ForgeUnderground extends Process {
             if (!this.cd.has("nopeEffect")) {
                 this.cBaseX = this.choices[this.currentIdx].f.x;
                 this.cd.setS("nopeEffect", 0.4, true, function(): Float {
-        var f2: FlowBox = this.choices[this.currentIdx].f;
+        var flowBox: FlowBox = this.choices[this.currentIdx].f;
         var arg0CBaseX: Float = this.cBaseX;
-        f2.x = arg0CBaseX;
+        flowBox.x = arg0CBaseX;
         return arg0CBaseX;
     });
             }
@@ -1127,9 +1127,9 @@ class ForgeUnderground extends Process {
                                 break;
                             }
                         }
-                        var f2: FlowBox;
-                        f2 = this.choices[this.currentIdx].f;
-                        f2.x = this.cBaseX;
+                        var flowBox: FlowBox;
+                        flowBox = this.choices[this.currentIdx].f;
+                        flowBox.x = this.cBaseX;
                         this.cBaseX = Math.NaN;
                     }
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
@@ -1179,9 +1179,9 @@ class ForgeUnderground extends Process {
                                 break;
                             }
                         }
-                        var f3: FlowBox;
-                        f3 = this.choices[this.currentIdx].f;
-                        f3.x = this.cBaseX;
+                        var flowBox: FlowBox;
+                        flowBox = this.choices[this.currentIdx].f;
+                        flowBox.x = this.cBaseX;
                         this.cBaseX = Math.NaN;
                     }
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
@@ -1252,13 +1252,13 @@ class ForgeUnderground extends Process {
                 if (!isDown) {
                     var controller3: tool.Controller.ControllerAccess;
                     controller3 = this.controller;
-                    var n: Int;
-                    n = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                    var scale: Int;
+                    scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
                     var cameraSticks: Array<Int>;
                     cameraSticks = controller3.getCameraSticks(true);
                     var rightDeadZone2: Null<Float>;
                     rightDeadZone2 = controller3.rightDeadZone;
-                    var axisValue: Float = controller3.axisValue(31, 29, cameraSticks, rightDeadZone2, n);
+                    var axisValue: Float = controller3.axisValue(31, 29, cameraSticks, rightDeadZone2, scale);
                     flag3 = axisValue < 0.0;
                 } else {
                     flag3 = true;
@@ -1291,13 +1291,13 @@ class ForgeUnderground extends Process {
                 if (!isDown2) {
                     var controller4: tool.Controller.ControllerAccess;
                     controller4 = this.controller;
-                    var n2: Int;
-                    n2 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                    var scale: Int;
+                    scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
                     var cameraSticks2: Array<Int>;
                     cameraSticks2 = controller4.getCameraSticks(true);
                     var rightDeadZone3: Null<Float>;
                     rightDeadZone3 = controller4.rightDeadZone;
-                    var axisValue2: Float = controller4.axisValue(31, 29, cameraSticks2, rightDeadZone3, n2);
+                    var axisValue2: Float = controller4.axisValue(31, 29, cameraSticks2, rightDeadZone3, scale);
                     flag4 = axisValue2 > 0.0;
                 } else {
                     flag4 = true;
@@ -1351,9 +1351,9 @@ class ForgeUnderground extends Process {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.cd.has("nopeEffect")) {
-            var f2: FlowBox = this.choices[this.currentIdx].f;
+            var flowBox: FlowBox = this.choices[this.currentIdx].f;
             var x: Float = this.cBaseX + Math.cos(this.ftime / 1.25) * 10.0;
-            f2.x = x;
+            flowBox.x = x;
         }
         var value: Float = this.ftime * 0.1;
         var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;

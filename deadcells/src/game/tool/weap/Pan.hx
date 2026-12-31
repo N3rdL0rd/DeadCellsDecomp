@@ -50,9 +50,9 @@ class Pan extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var bumpSign: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var absDiff: Float;
             if (owner2.get_pf() == null) {
-                value3 = 0.0;
+                absDiff = 0.0;
             } else {
                 var pfX: Float = owner2.cx + owner2.xr;
                 var left: Int;
@@ -63,11 +63,11 @@ class Pan extends tool.Cooldown.Weapon {
                     pf = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value4: Float;
-                value4 = pfX - left;
-                value3 = (value4 < 0.0 ? -value4 : value4);
+                var diff: Float;
+                diff = pfX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value2 < value3) {
+            if (value2 < absDiff) {
                 (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }

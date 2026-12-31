@@ -101,8 +101,8 @@ class Mirror extends en.Interactive {
         } catch (var5:Dynamic) {
         }
         if (this.mobSprite != null) {
-            var get4: LibGroup = Assets.gameElements.groups.get("miroir_a");
-            var frame: FrameData = (get4 == null ? null : get4.frames[0]);
+            var group: LibGroup = Assets.gameElements.groups.get("miroir_a");
+            var frame: FrameData = (group == null ? null : group.frames[0]);
             this.fdAlpha = frame;
             this.fdSprite = this.mobSprite.frameData;
             var assetsGameElements: SpriteLib = Assets.gameElements;
@@ -116,11 +116,11 @@ class Mirror extends en.Interactive {
             if (value == null) {
                 value = 1.0;
             }
-            var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 8702694;
-            mobSpriteColor.x = (n >> 16 & 255) / 255.0;
-            mobSpriteColor.y = (n >> 8 & 255) / 255.0;
-            mobSpriteColor.z = (n & 255) / 255.0;
-            mobSpriteColor.w = (n >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 8702694;
+            mobSpriteColor.x = (color >> 16 & 255) / 255.0;
+            mobSpriteColor.y = (color >> 8 & 255) / 255.0;
+            mobSpriteColor.z = (color & 255) / 255.0;
+            mobSpriteColor.w = (color >>> 24) / 255.0;
             if (instant) {
                 this.mobSprite.alpha = 1.0;
             } else {
@@ -130,7 +130,7 @@ class Mirror extends en.Interactive {
                 tw2.createMs(this.mobSprite.alpha, 0>1.0, 1000).onEnd = function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         var value2: Float;
         var gameHero: en.Hero = this._level.game.hero;
@@ -140,11 +140,11 @@ class Mirror extends en.Interactive {
             if (gameHero.lastSay != null) {
                 cd2 = gameHero.cd;
                 cd3 = gameHero.cd;
-                get2 = gameHero.cd.fastCheck.get(gameHero.cd.key("keepSaying"));
-                if (get2 == null) {
+                toolCdInst = gameHero.cd.fastCheck.get(gameHero.cd.key("keepSaying"));
+                if (toolCdInst == null) {
                     frames = 0.0;
                 } else {
-                    frames = get2.frames;
+                    frames = toolCdInst.frames;
                 }
                 cd2.setF("keepSaying", frames / gameHero.cd.baseFps * 0.7 * cd3.baseFps, false);
                 gameHero.lastSay.hideBg();
@@ -248,8 +248,8 @@ class Mirror extends en.Interactive {
                 if (by.lastSay != null) {
                     var byCd: tool.Cooldown = by.cd;
                     var byCd2: tool.Cooldown = by.cd;
-                    var get2: tool.Cooldown.ToolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                    var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                    var toolCdInst: tool.Cooldown.ToolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
+                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                     byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);

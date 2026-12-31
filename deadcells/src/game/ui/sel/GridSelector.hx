@@ -450,9 +450,9 @@ class GridSelector extends Process {
             var allActualSectionSize: Int = i * this.sections[0].f.get_outerHeight();
             var entriesLineCount: Int = this.sections[i].cy - i;
             var posY: Int = entriesLineCount * (this.entries[this.sections[i].firstIndex].f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0)) + allActualSectionSize;
-            var f2: h2d.Flow = this.sections[i].f;
-            f2.x = 0.0;
-            f2.y = posY;
+            var flow: h2d.Flow = this.sections[i].f;
+            flow.x = 0.0;
+            flow.y = posY;
             this.sections[i].f.reflow();
         }
         this.mask.width = 0;
@@ -508,8 +508,8 @@ class GridSelector extends Process {
         this.fbItems.reflow();
         var value3: Float = this.mask.height - Std.int(this.get_pixelScale() * 20.0);
         var bounds: h2d.col.Bounds = this.wrapperItem.getBounds(null, null);
-        var value4: Float = bounds.yMax - bounds.yMin;
-        var scrollerHeight: Float = (value3 < value4 ? value3 : value4);
+        var diff: Float = bounds.yMax - bounds.yMin;
+        var scrollerHeight: Float = (value3 < diff ? value3 : diff);
         this.boxScroller.onResize(Std.int(this.get_pixelScale() * 10.0), scrollerHeight);
         var boxScroller2: UIBox = this.boxScroller;
         var x3: Float = Std.int(this.get_pixelScale() * 5.0);

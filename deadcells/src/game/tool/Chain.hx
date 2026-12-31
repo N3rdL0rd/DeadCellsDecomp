@@ -159,8 +159,8 @@ class Chain {
         firstSegment.attachTo(this.getStartX(), this.getStartY());
         firstSegment.angle = ang;
         firstSegment.updateEndPosition();
-        var n: Int = this.lastSegmentIndex + 1;
-        for (i in 1...n) {
+        var nextLastSegmentIndex: Int = this.lastSegmentIndex + 1;
+        for (i in 1...nextLastSegmentIndex) {
             var prevIndex: Int;
             prevIndex = i - 1;
             var segment: tool.Chain.ChainSegment;
@@ -260,8 +260,8 @@ class Chain {
             firstSegment.attachTo(this.getStartX(), this.getStartY());
             firstSegment.updateEndPosition();
             firstSegment.updatePhysics();
-            var n: Int = this.lastSegmentIndex + 1;
-            for (i in 1...n) {
+            var nextLastSegmentIndex: Int = this.lastSegmentIndex + 1;
+            for (i in 1...nextLastSegmentIndex) {
                 var prevIndex: Int;
                 prevIndex = i - 1;
                 segment = this.chainSegments[i];
@@ -274,8 +274,8 @@ class Chain {
                 segment.updatePhysics();
             }
         }
-        var n2: Int = this.lastSegmentIndex + 1;
-        for (i in 0...n2) {
+        var nextLastSegmentIndex: Int = this.lastSegmentIndex + 1;
+        for (i in 0...nextLastSegmentIndex) {
             this.chainSegments[i].updateSprite();
         }
     }
@@ -295,8 +295,8 @@ class Chain {
     }
 
     public function setWidth(ratio: Float): Void {
-        var n: Int = this.lastSegmentIndex + 1;
-        for (index in 0...n) {
+        var nextLastSegmentIndex: Int = this.lastSegmentIndex + 1;
+        for (index in 0...nextLastSegmentIndex) {
             var sprite: HSpriteBE;
             sprite = this.chainSegments[index].sprite;
             sprite.scaleY *= ratio;

@@ -202,8 +202,8 @@ class PurpleBridge extends en.Interactive {
         }
         endBridge.x = -endPosX;
         var bridgeSpr3: HSprite = this.bridgeSpr;
-        var value2: Float = this.cx + this.xr;
-        var value3: Float = this.cy + this.yr;
+        var cellX: Float = this.cx + this.xr;
+        var cellY: Float = this.cy + this.yr;
         var bridgeSpr4: HSprite = this.bridgeSpr;
         var iPoint4: h2d.col.IPoint;
         if (!bridgeSpr4.destroyed && bridgeSpr4.lib != null && bridgeSpr4.groupName != null && bridgeSpr4.frameData != null) {
@@ -240,8 +240,8 @@ class PurpleBridge extends en.Interactive {
         }
         bridgeSpr4.rawTile.dx = iPoint4.x;
         bridgeSpr4.rawTile.dy = iPoint4.y;
-        bridgeSpr3.x = value2 * 24.0 + 12.0;
-        bridgeSpr3.y = value3 * 24.0 + bridgeSpr4.rawTile.height * 0.4;
+        bridgeSpr3.x = cellX * 24.0 + 12.0;
+        bridgeSpr3.y = cellY * 24.0 + bridgeSpr4.rawTile.height * 0.4;
         var bridgeSpr5: HSprite = this.bridgeSpr;
         bridgeSpr5.scaleX = -this.dir;
         var bridgeSpr6: HSprite = this.bridgeSpr;

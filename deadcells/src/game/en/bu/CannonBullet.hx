@@ -91,9 +91,9 @@ class CannonBullet extends en.Bullet {
             if (e2 == null) {
                 distCase = 99999.0;
             } else {
-                var value: Float;
+                var distSq: Float;
                 if (e2 == null) {
-                    value = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var bombCx2: Float;
                     bombCx2 = bomb.cx;
@@ -115,9 +115,9 @@ class CannonBullet extends en.Bullet {
                     value6 = e1Cy2 + e2.yr;
                     var value7: Float;
                     value7 = value6 - 0.020833333333333332 * e2.hei;
-                    value = value3 * value3 + (value5 - value7) * (value5 - value7);
+                    distSq = value3 * value3 + (value5 - value7) * (value5 - value7);
                 }
-                distCase = Math.sqrt(value);
+                distCase = Math.sqrt(distSq);
             }
             var canBeHitByThis: Bool;
             canBeHitByThis = e2.canBeHitBy(bomb.parent);
@@ -137,9 +137,9 @@ class CannonBullet extends en.Bullet {
                     hasColl = false;
                 }
                 if (hasColl) {
-                    var n: Int;
-                    n = e2.cx - 1;
-                    flag = bomb.sightCheckCase(n, e2.cy, (null : Null<Int>)) || bomb.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
+                    var leftECx: Int;
+                    leftECx = e2.cx - 1;
+                    flag = bomb.sightCheckCase(leftECx, e2.cy, (null : Null<Int>)) || bomb.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                 } else {
                     var bombCx4: Float;
                     bombCx4 = bomb.cx;
@@ -149,8 +149,8 @@ class CannonBullet extends en.Bullet {
                     bombCy4 = bomb.cy;
                     var value8: Float;
                     value8 = (bombCy4 + bomb.yr) * 24.0;
-                    var n3: Int;
-                    n3 = Std.int((value8 - bomb.hei * 0.5) / 24.0);
+                    var y: Int;
+                    y = Std.int((value8 - bomb.hei * 0.5) / 24.0);
                     var e1Cx6: Float;
                     e1Cx6 = e2.cx;
                     var n4: Int;
@@ -159,31 +159,31 @@ class CannonBullet extends en.Bullet {
                     e1Cy6 = e2.cy;
                     var value9: Float;
                     value9 = (e1Cy6 + e2.yr) * 24.0;
-                    var n5: Int;
-                    n5 = Std.int((value9 - e2.hei * 0.5) / 24.0);
+                    var y2: Int;
+                    y2 = Std.int((value9 - e2.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n6: Int;
                         n6 = n2;
                         var n7: Int;
-                        n7 = n3;
+                        n7 = y;
                         var n8: Int;
                         n8 = n4;
                         var n9: Int;
-                        n9 = n5;
+                        n9 = y2;
                         var levelMap2: LevelMap = (bomb._level == null ? null : bomb._level.map);
                         var levelMap3: LevelMap;
                         var flag2: Bool;
-                        if (!(n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) || (n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei ? levelMap2.collisions[n2 + n3 * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[n2 + n3 * levelMap2.wid] & 4 == 0) {
+                        if (!(n2 >= 0 && n2 < levelMap2.wid && y >= 0 && y < levelMap2.hei) || (n2 >= 0 && n2 < levelMap2.wid && y >= 0 && y < levelMap2.hei ? levelMap2.collisions[n2 + y * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[n2 + y * levelMap2.wid] & 4 == 0) {
                             if (pickFlag) {
                                 if (bomb._level == null) {
                                     levelMap3 = null;
                                 } else {
                                     levelMap3 = bomb._level.map;
                                 }
-                                if (n2 >= 0 && n2 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) {
-                                    if (levelMap3.collisions[n2 + n3 * levelMap3.wid] & 8 != 0) {
-                                        if (levelMap3.hasColl(n2, n3 + 1)) {
-                                            var rtIndex = n3 - 1;
+                                if (n2 >= 0 && n2 < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
+                                    if (levelMap3.collisions[n2 + y * levelMap3.wid] & 8 != 0) {
+                                        if (levelMap3.hasColl(n2, y + 1)) {
+                                            var rtIndex = y - 1;
                                             flag2 = n2 >= 0 && n2 < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n2 + (rtIndex) * levelMap3.wid] & 512 != 0;
                                         } else {
                                             flag2 = true;
@@ -206,14 +206,14 @@ class CannonBullet extends en.Bullet {
                             var pickLimit2: Int;
                             pickLimit2 = cast(pickLimit, Int);
                             var wid6: Int;
-                            var n10: Int;
-                            n10 = n2 + n3 * levelMap4.wid;
-                            if (n10 >= levelMap4.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = n2 + y * levelMap4.wid;
+                            if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag3 = false;
                             } else {
                                 var fastSpots2: Array<SpotFlags>;
                                 var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[n10];
+                                fastSpot = levelMap4.fastSpots[cellIdx];
                                 if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag3 = true; } else { flag3 = false; }
                             }
                         } else {
@@ -224,17 +224,17 @@ class CannonBullet extends en.Bullet {
                             var levelMap5: LevelMap = (bomb._level == null ? null : bomb._level.map);
                             var levelMap6: LevelMap;
                             var flag5: Bool;
-                            if (!(n4 >= 0 && n4 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) || (n4 >= 0 && n4 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei ? levelMap5.collisions[n4 + n5 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[n4 + n5 * levelMap5.wid] & 4 == 0) {
+                            if (!(n4 >= 0 && n4 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei) || (n4 >= 0 && n4 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei ? levelMap5.collisions[n4 + y2 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[n4 + y2 * levelMap5.wid] & 4 == 0) {
                                 if (pickFlag) {
                                     if (bomb._level == null) {
                                         levelMap6 = null;
                                     } else {
                                         levelMap6 = bomb._level.map;
                                     }
-                                    if (n4 >= 0 && n4 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) {
-                                        if (levelMap6.collisions[n4 + n5 * levelMap6.wid] & 8 != 0) {
-                                            if (levelMap6.hasColl(n4, n5 + 1)) {
-                                                var rtIndex = n5 - 1;
+                                    if (n4 >= 0 && n4 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
+                                        if (levelMap6.collisions[n4 + y2 * levelMap6.wid] & 8 != 0) {
+                                            if (levelMap6.hasColl(n4, y2 + 1)) {
+                                                var rtIndex = y2 - 1;
                                                 flag5 = n4 >= 0 && n4 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n4 + (rtIndex) * levelMap6.wid] & 512 != 0;
                                             } else {
                                                 flag5 = true;
@@ -257,14 +257,14 @@ class CannonBullet extends en.Bullet {
                                 var pickLimit3: Int;
                                 pickLimit3 = cast(pickLimit, Int);
                                 var wid9: Int;
-                                var n11: Int;
-                                n11 = n4 + n5 * levelMap7.wid;
-                                if (n11 >= levelMap7.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = n4 + y2 * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag6 = false;
                                 } else {
                                     var fastSpots3: Array<SpotFlags>;
                                     var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[n11];
+                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
                                     if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag6 = true; } else { flag6 = false; }
                                 }
                             } else {
@@ -277,20 +277,20 @@ class CannonBullet extends en.Bullet {
                         if (flag4) {
                             flag = false;
                         } else {
-                            var n12: Int;
-                            n12 = n5 - n3;
-                            var n13: Int;
-                            n13 = n4 - n2;
-                            var n14: Int;
-                            n14 = (n12 < 0 ? -n12 : n12);
-                            var n15: Int;
-                            n15 = (n13 < 0 ? -n13 : n13);
+                            var dy: Int;
+                            dy = y2 - y;
+                            var diff: Int;
+                            diff = n4 - n2;
+                            var absDy: Int;
+                            absDy = (dy < 0 ? -dy : dy);
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
                             var flag7: Bool;
-                            flag7 = n14 > n15;
+                            flag7 = absDy > absDiff;
                             if (flag7) {
-                                n6 = n3;
+                                n6 = y;
                                 n7 = n2;
-                                n8 = n5;
+                                n8 = y2;
                                 n9 = n4;
                             }
                             if (n8 < n6) {
@@ -303,15 +303,15 @@ class CannonBullet extends en.Bullet {
                                 n7 = n9;
                                 n9 = n17;
                             }
-                            var n18: Int;
-                            n18 = n8 - n6;
-                            var n19: Int;
-                            n19 = n9 - n7;
-                            var n20: Int;
-                            var n21: Int = (n19 < 0 ? -n19 : n19);
-                            n20 = Math.floor(n21);
+                            var diff2: Int;
+                            diff2 = n8 - n6;
+                            var diff3: Int;
+                            diff3 = n9 - n7;
+                            var absDiff3: Int;
+                            var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                            absDiff3 = Math.floor(absDiff2);
                             var n22: Int;
-                            n22 = Math.floor(n18 / 2.0);
+                            n22 = Math.floor(diff2 / 2.0);
                             var n23: Int;
                             n23 = n7;
                             var n24: Int;
@@ -357,14 +357,14 @@ class CannonBullet extends en.Bullet {
                                         var pickLimit4: Int;
                                         pickLimit4 = cast(pickLimit, Int);
                                         var wid11: Int;
-                                        var n26: Int;
-                                        n26 = n23 + i * levelMap10.wid;
-                                        if (n26 >= levelMap10.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = n23 + i * levelMap10.wid;
+                                        if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag10 = false;
                                         } else {
                                             var fastSpots4: Array<SpotFlags>;
                                             var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[n26];
+                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
                                             if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag10 = true; } else { flag10 = false; }
                                         }
                                     } else {
@@ -374,12 +374,12 @@ class CannonBullet extends en.Bullet {
                                         flag8 = false;
                                         break;
                                     }
-                                    var n27: Int;
-                                    n27 = n22 - n20;
-                                    n22 = n27;
-                                    if (n27 < 0) {
+                                    var diff: Int;
+                                    diff = n22 - absDiff3;
+                                    n22 = diff;
+                                    if (diff < 0) {
                                         n23 += n24;
-                                        n22 += n18;
+                                        n22 += diff2;
                                     }
                                 }
                             } else {
@@ -421,14 +421,14 @@ class CannonBullet extends en.Bullet {
                                         var pickLimit5: Int;
                                         pickLimit5 = cast(pickLimit, Int);
                                         var wid14: Int;
-                                        var n29: Int;
-                                        n29 = i2 + n23 * levelMap13.wid;
-                                        if (n29 >= levelMap13.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = i2 + n23 * levelMap13.wid;
+                                        if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag12 = false;
                                         } else {
                                             var fastSpots5: Array<SpotFlags>;
                                             var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[n29];
+                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
                                             if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag12 = true; } else { flag12 = false; }
                                         }
                                     } else {
@@ -438,12 +438,12 @@ class CannonBullet extends en.Bullet {
                                         flag8 = false;
                                         break;
                                     }
-                                    var n30: Int;
-                                    n30 = n22 - n20;
-                                    n22 = n30;
-                                    if (n30 < 0) {
+                                    var diff: Int;
+                                    diff = n22 - absDiff3;
+                                    n22 = diff;
+                                    if (diff < 0) {
                                         n23 += n24;
-                                        n22 += n18;
+                                        n22 += diff2;
                                     }
                                 }
                             }
@@ -453,29 +453,29 @@ class CannonBullet extends en.Bullet {
                         var n31: Int;
                         n31 = n2;
                         var n32: Int;
-                        n32 = n3;
+                        n32 = y;
                         var n33: Int;
                         n33 = n4;
                         var n34: Int;
-                        n34 = n5;
+                        n34 = y2;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? bomb.isPositionEmptyWithoutOneWay : bomb.isPositionEmpty);
-                        if (!(isPositionEmptyWithoutOneWay(n2, n3) && isPositionEmptyWithoutOneWay(n4, n5))) {
+                        if (!(isPositionEmptyWithoutOneWay(n2, y) && isPositionEmptyWithoutOneWay(n4, y2))) {
                             flag = false;
                         } else {
-                            var n35: Int;
-                            n35 = n5 - n3;
-                            var n36: Int;
-                            n36 = n4 - n2;
-                            var n37: Int;
-                            n37 = (n35 < 0 ? -n35 : n35);
-                            var n38: Int;
-                            n38 = (n36 < 0 ? -n36 : n36);
+                            var dy: Int;
+                            dy = y2 - y;
+                            var diff: Int;
+                            diff = n4 - n2;
+                            var absDy: Int;
+                            absDy = (dy < 0 ? -dy : dy);
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
                             var flag13: Bool;
-                            flag13 = n37 > n38;
+                            flag13 = absDy > absDiff;
                             if (flag13) {
-                                n31 = n3;
+                                n31 = y;
                                 n32 = n2;
-                                n33 = n5;
+                                n33 = y2;
                                 n34 = n4;
                             }
                             if (n33 < n31) {
@@ -488,15 +488,15 @@ class CannonBullet extends en.Bullet {
                                 n32 = n34;
                                 n34 = n40;
                             }
-                            var n41: Int;
-                            n41 = n33 - n31;
-                            var n42: Int;
-                            n42 = n34 - n32;
-                            var n43: Int;
-                            var n44: Int = (n42 < 0 ? -n42 : n42);
-                            n43 = Math.floor(n44);
+                            var diff2: Int;
+                            diff2 = n33 - n31;
+                            var diff3: Int;
+                            diff3 = n34 - n32;
+                            var absDiff3: Int;
+                            var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                            absDiff3 = Math.floor(absDiff2);
                             var n45: Int;
-                            n45 = Math.floor(n41 / 2.0);
+                            n45 = Math.floor(diff2 / 2.0);
                             var n46: Int;
                             n46 = n32;
                             var n47: Int;
@@ -510,12 +510,12 @@ class CannonBullet extends en.Bullet {
                                         flag14 = false;
                                         break;
                                     }
-                                    var n49: Int;
-                                    n49 = n45 - n43;
-                                    n45 = n49;
-                                    if (n49 < 0) {
+                                    var diff: Int;
+                                    diff = n45 - absDiff3;
+                                    n45 = diff;
+                                    if (diff < 0) {
                                         n46 += n47;
-                                        n45 += n41;
+                                        n45 += diff2;
                                     }
                                 }
                             } else {
@@ -525,12 +525,12 @@ class CannonBullet extends en.Bullet {
                                         flag14 = false;
                                         break;
                                     }
-                                    var n51: Int;
-                                    n51 = n45 - n43;
-                                    n45 = n51;
-                                    if (n51 < 0) {
+                                    var diff: Int;
+                                    diff = n45 - absDiff3;
+                                    n45 = diff;
+                                    if (diff < 0) {
                                         n46 += n47;
-                                        n45 += n41;
+                                        n45 += diff2;
                                     }
                                 }
                             }
@@ -581,35 +581,35 @@ class CannonBullet extends en.Bullet {
         }
         if (flag15) {
             for (entity in this._level.listCurrentQuadElements) {
-                var value10: Float;
+                var dist: Float;
                 if (entity == null) {
-                    value10 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value11: Float;
+                    var distSq: Float;
                     if (entity == null) {
-                        value11 = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        var value12: Float;
-                        value12 = this.cx + this.xr;
+                        var cellX: Float;
+                        cellX = this.cx + this.xr;
                         var entityCx: Float;
                         entityCx = entity.cx;
                         var value13: Float;
-                        value13 = value12 - (entityCx + entity.xr);
-                        var value14: Float;
-                        value14 = this.cy + this.yr;
+                        value13 = cellX - (entityCx + entity.xr);
+                        var cellY: Float;
+                        cellY = this.cy + this.yr;
                         var value15: Float;
-                        value15 = value14 - 0.020833333333333332 * this.hei;
+                        value15 = cellY - 0.020833333333333332 * this.hei;
                         var entityCy: Float;
                         entityCy = entity.cy;
                         var value16: Float;
                         value16 = entityCy + entity.yr;
                         var value17: Float;
                         value17 = value16 - 0.020833333333333332 * entity.hei;
-                        value11 = value13 * value13 + (value15 - value17) * (value15 - value17);
+                        distSq = value13 * value13 + (value15 - value17) * (value15 - value17);
                     }
-                    value10 = Math.sqrt(value11);
+                    dist = Math.sqrt(distSq);
                 }
-                if (value10 < cast(this.weaponProps.distance, Float)) {
+                if (dist < cast(this.weaponProps.distance, Float)) {
                     tool.atk.AttackUtils.createFromHeroAndHit(this._level.game.hero, a.baseDmg, null, entity);
                 }
             }
@@ -617,7 +617,7 @@ class CannonBullet extends en.Bullet {
     }
 
     public function transitionToGrenade(): Void {
-        var flag: Null<Bool> = true;
+        var isFromHero: Null<Bool> = true;
         var dx: Null<Float> = this.dx;
         var frict: Null<Float> = this.weaponProps.frict;
         if (frict == null) {
@@ -626,10 +626,10 @@ class CannonBullet extends en.Bullet {
         if (dx == null) {
             dx = 0.25;
         }
-        if (flag == null) {
-            flag = false;
+        if (isFromHero == null) {
+            isFromHero = false;
         }
-        var g: en.gr.RollingBomb = new en.gr.RollingBomb(this.parent, cast(this.weaponProps.duration2, Float), flag, dx, frict);
+        var g: en.gr.RollingBomb = new en.gr.RollingBomb(this.parent, cast(this.weaponProps.duration2, Float), isFromHero, dx, frict);
         g.init();
         var dir: Int = (this.dir >= 0 ? 1 : -1);
         if (g.onDirChange != null && g.dir != dir) {
@@ -658,8 +658,8 @@ class CannonBullet extends en.Bullet {
         if (this.yr > 0.45) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
-            var n: Int = this.cy + 1;
-            hasColl = levelMap.hasColl(cx2, n);
+            var belowCy: Int = this.cy + 1;
+            hasColl = levelMap.hasColl(cx2, belowCy);
         } else {
             hasColl = false;
         }

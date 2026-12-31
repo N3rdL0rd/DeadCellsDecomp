@@ -50,9 +50,9 @@ class MultiCrossBow extends tool.weap.BaseBow {
         var propsBump: Float = cast(this.get_curSkillInf().props.bump, Float);
         if (propsBump > 0.0) {
             var value2: Float = b.dir * cast(this.get_curSkillInf().props.bump, Float);
-            var value3: Float = 0.9 + Math.random() * 0.20000000000000007;
+            var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
             flag = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            var value4: Float = value2 * value3 * (flag ? 1.0 : 1.4) * e.getDiminishingFactor(31, 30, 90, null);
+            var value4: Float = value2 * rand * (flag ? 1.0 : 1.4) * e.getDiminishingFactor(31, 30, 90, null);
             e.bump(value4, 0.0, null);
         }
     };
@@ -60,11 +60,11 @@ class MultiCrossBow extends tool.weap.BaseBow {
         var angDir: Int = this.angDir;
         var propsBump2: Float = cast(super.get_curSkillInf().props.bump, Float);
         var a: Float = value + angDir * (Math.random() * propsBump2);
-        var value5: Null<Float> = cast 1;
-        if (value5 == null) {
-            value5 = 1.0;
+        var spd: Null<Float> = cast 1;
+        if (spd == null) {
+            spd = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(this.owner, atk, a, value5, "smallArrow");
+        var b: en.Bullet = new en.Bullet(this.owner, atk, a, spd, "smallArrow");
         b.init();
         b.shootFromWeapon(this, 0, -2);
         b.maxDist = (cast 11) * 24.0;

@@ -102,12 +102,12 @@ class Skull extends en.Mob {
             }
         }
         var cd3: tool.Cooldown = this.cd;
-        var value: Float = 0.06 * this.cd.baseFps;
+        var frames: Float = 0.06 * this.cd.baseFps;
         var flag: Bool;
         if (cd3.has("tail")) {
             flag = true;
         } else {
-            cd3.setF("tail", value, false);
+            cd3.setF("tail", frames, false);
             flag = false;
         }
         if (!flag && !ui.Console.ME.flags.exists("test")) {
@@ -120,31 +120,31 @@ class Skull extends en.Mob {
                 this._level.fx.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0, this.groundY, this.dx * 24.0, 0.0, c1, c2, null, null);
                 var fx2: Fx;
                 fx2 = this._level.fx;
-                var value2: Float;
-                value2 = this.cx + this.xr;
+                var cellX: Float;
+                cellX = this.cx + this.xr;
                 var groundY2: Float;
                 groundY2 = this.groundY;
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
-                var n: Int;
-                n = Std.int(this.groundY / 24.0);
-                fx2.lightningWallBase(value2 * 24.0, groundY2, c1, c2, levelMap.hasColl(cx2, n));
+                var cellY: Int;
+                cellY = Std.int(this.groundY / 24.0);
+                fx2.lightningWallBase(cellX * 24.0, groundY2, c1, c2, levelMap.hasColl(cx2, cellY));
             }
             if (this.ceilY >= 0.0) {
                 this._level.fx.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.cx + this.xr) * 24.0, this.ceilY, this.dx * 24.0, 0.0, c1, c2, null, null);
                 var fx3: Fx;
                 fx3 = this._level.fx;
-                var value3: Float;
-                value3 = this.cx + this.xr;
+                var cellX: Float;
+                cellX = this.cx + this.xr;
                 var ceilY2: Float;
                 ceilY2 = this.ceilY;
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var cx3: Int;
                 cx3 = this.cx;
-                var n2: Int;
-                n2 = Std.int((this.ceilY - 1.0) / 24.0);
-                fx3.lightningWallBase(value3 * 24.0, ceilY2, c1, c2, levelMap2.hasColl(cx3, n2));
+                var cy: Int;
+                cy = Std.int((this.ceilY - 1.0) / 24.0);
+                fx3.lightningWallBase(cellX * 24.0, ceilY2, c1, c2, levelMap2.hasColl(cx3, cy));
             }
         }
         if (this.cd.has("charging")) {
@@ -232,7 +232,7 @@ class Skull extends en.Mob {
                 this.groundY = (this.cy + this.yr) * 24.0 + cast(this.wallSkill.props.distance, Float) * 24.0;
             }
         }
-        var flag: Bool;
+        var noColl: Bool;
         if (!this.cd.has("charging")) {
             var levelMap6: LevelMap;
             if (this._level == null) {
@@ -240,11 +240,11 @@ class Skull extends en.Mob {
             } else {
                 levelMap6 = this._level.map;
             }
-            flag = !(levelMap6.hasColl(this.cx, this.cy));
+            noColl = !(levelMap6.hasColl(this.cx, this.cy));
         } else {
-            flag = false;
+            noColl = false;
         }
-        if (flag) {
+        if (noColl) {
             var e: tool.Team.TeamIterator;
             if (this._team == null) {
                 e = null;

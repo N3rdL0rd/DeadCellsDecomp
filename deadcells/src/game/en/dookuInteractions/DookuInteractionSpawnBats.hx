@@ -71,9 +71,9 @@ class DookuInteractionSpawnBats extends en.dookuInteractions.DookuInteraction {
         var bat: en.Mob = en.Mob.create("BatDasherPurple", this.parent._level, cx, cy, dmgTier, lifeTier);
         bat.setPosCase(cx, cy, null, null);
         var value: Float = cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.bumpX, Float) * this.parent.dir;
-        var value2: Float = -cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.bumpY, Float);
+        var negBumpY: Float = -cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.bumpY, Float);
         var propsBumpY: Float = cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.bumpY, Float);
-        bat.bump(value, value2 + Math.random() * (propsBumpY - value2), null);
+        bat.bump(value, negBumpY + Math.random() * (propsBumpY - negBumpY), null);
     }, cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.delay, Float) * i);
         }
     }

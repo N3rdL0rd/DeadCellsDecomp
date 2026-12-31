@@ -200,10 +200,10 @@ class OptionsBase extends Process {
         if (oldFlow != null && oldFlow.parent != null) {
             oldFlow.parent.removeChild(oldFlow);
         }
-        var n: Int = 0;
-            while (n < oldWidgets.length) {
-            ow = oldWidgets[n];
-            n++;
+        var i: Int = 0;
+            while (i < oldWidgets.length) {
+            ow = oldWidgets[i];
+            i++;
             if (ow != null && ow.parent != null) {
                 ow.parent.removeChild(ow);
             }
@@ -561,7 +561,7 @@ class OptionsBase extends Process {
     public function createScroller(numberOfElementOutsideTheScroller: Float): h2d.Graphics {
         var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var value: Float = customStageHeight - this.mainFlow.y;
+        var diff: Float = customStageHeight - this.mainFlow.y;
         var bg2: BG = this.bg;
         var str: String = (bg2.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v02: Null<Float> = (cast Data.gui.byId.get(str) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -572,7 +572,7 @@ class OptionsBase extends Process {
         var customStageHeight2: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var n: Int = Std.int(this.get_pixelScale() * 20.0);
         var value2: Float = this.get_pixelScale() * 12.0;
-        this.cbmpScroller = new h2d.Mask(customStageWidth, Std.int(value - cast(v02, Float) * 0.01 * customStageHeight2 - numberOfElementOutsideTheScroller * (n + Std.int(value2))), null);
+        this.cbmpScroller = new h2d.Mask(customStageWidth, Std.int(diff - cast(v02, Float) * 0.01 * customStageHeight2 - numberOfElementOutsideTheScroller * (n + Std.int(value2))), null);
         this.mainFlow.addChild(this.cbmpScroller);
         var interactive: h2d.Interactive = new h2d.Interactive(this.cbmpScroller.width, this.cbmpScroller.height, this.cbmpScroller, null);
         var localBG: h2d.Graphics = new h2d.Graphics(this.cbmpScroller);
@@ -822,7 +822,7 @@ class OptionsBase extends Process {
         } else {
             customStageWidth2 = hxd.Window.getInstance().get_width();
         }
-        var n: Int = customStageWidth2 - ow.paddingLeft;
+        var diff: Int = customStageWidth2 - ow.paddingLeft;
         if (!bmp.destroyed && bmp.lib != null && bmp.groupName != null && bmp.frameData != null) {
             var bmpFrameData: FrameData = bmp.frameData;
             bmp.rawTile.setPosition(bmpFrameData.x, bmpFrameData.y);
@@ -861,7 +861,7 @@ class OptionsBase extends Process {
         }
         bmp.rawTile.dx = iPoint.x;
         bmp.rawTile.dy = iPoint.y;
-        var rtSize = Std.int((n : Float) - bmp.rawTile.width * this.get_pixelScale() - ow.horizontalSpacing);
+        var rtSize = Std.int((diff : Float) - bmp.rawTile.width * this.get_pixelScale() - ow.horizontalSpacing);
         subFlow.set_maxWidth(rtSize);
         subFlow.reflow();
         ow.reflow();
@@ -1395,10 +1395,10 @@ class OptionsBase extends Process {
         }
         var value: Float = (customStageWidth : Float) * 0.5;
         var value2: Float = 10.0 * this.get_pixelScale();
-        var n: Null<Int> = 0;
-        var n2: Null<Int> = 0;
-        var n3: Null<Int> = 2372199;
-        var box: UIBox = UIBox.drawBoxMain(value, value2, n, n2, n3, null);
+        var padH: Null<Int> = 0;
+        var padV: Null<Int> = 0;
+        var col: Null<Int> = 2372199;
+        var box: UIBox = UIBox.drawBoxMain(value, value2, padH, padV, col, null);
         subFlow.addChild(box);
         var centerFactorX: Null<Float> = 0.5;
         var centerFactorY: Null<Float> = 0.5;
@@ -1632,14 +1632,14 @@ class OptionsBase extends Process {
         var value3: Float = blue / 255.0;
         var value4: Float = (value2 >= value && value3 >= value ? value : (value3 >= value2 ? value2 : value3));
         var value5: Float = (value >= value2 && value >= value3 ? value : (value2 >= value3 ? value2 : value3));
-        var value6: Float = value5 - value4;
+        var diff: Float = value5 - value4;
         var colorHSV: { var h: Float; var l: Float; var s: Float; } = { h: 0.0, s: 0.0, l: 0.0 };
         colorHSV.l = value5;
-        if (value6 != 0.0) {
-            colorHSV.s = value6 / value5;
-            var value7: Float = ((value5 - value) / 6.0 + value6 / 2.0) / value6;
-            var value8: Float = ((value5 - value2) / 6.0 + value6 / 2.0) / value6;
-            var value9: Float = ((value5 - value3) / 6.0 + value6 / 2.0) / value6;
+        if (diff != 0.0) {
+            colorHSV.s = diff / value5;
+            var value7: Float = ((value5 - value) / 6.0 + diff / 2.0) / diff;
+            var value8: Float = ((value5 - value2) / 6.0 + diff / 2.0) / diff;
+            var value9: Float = ((value5 - value3) / 6.0 + diff / 2.0) / diff;
             if (value == value5) {
                 colorHSV.h = value9 - value8;
             } else {

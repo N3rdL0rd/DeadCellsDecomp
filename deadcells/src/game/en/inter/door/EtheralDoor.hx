@@ -52,18 +52,18 @@ class EtheralDoor extends en.inter.Door {
                 d.onDie();
             }
         }
-        var map2: LevelMap = this._level.map;
-        var n: Int = this.cx + 1;
+        var levelMap: LevelMap = this._level.map;
+        var rightCx: Int = this.cx + 1;
         var cy2: Int = this.cy;
-        if (!(map2.hasColl(n, cy2))) {
+        if (!(levelMap.hasColl(rightCx, cy2))) {
             var etheralDoorSocle: en.active.EtheralDoorSocle = new en.active.EtheralDoorSocle(pr.Game.ME.hero, this.cx + 1, this.cy, this.item, this);
             etheralDoorSocle.init();
             this.socleRight = etheralDoorSocle;
         }
-        var map3: LevelMap = this._level.map;
-        var n2: Int = this.cx - 1;
+        var levelMap2: LevelMap = this._level.map;
+        var leftCx: Int = this.cx - 1;
         var cy3: Int = this.cy;
-        if (!(map3.hasColl(n2, cy3))) {
+        if (!(levelMap2.hasColl(leftCx, cy3))) {
             var etheralDoorSocle2: en.active.EtheralDoorSocle = new en.active.EtheralDoorSocle(pr.Game.ME.hero, this.cx - 1, this.cy, this.item, this);
             etheralDoorSocle2.init();
             this.socleLeft = etheralDoorSocle2;
@@ -84,28 +84,28 @@ class EtheralDoor extends en.inter.Door {
             cd2 = this.cd;
             var cd3: tool.Cooldown;
             cd3 = this.cd;
-            var value: Float;
-            value = 1.0 + Math.random() * 2.0;
+            var rand: Float;
+            rand = 1.0 + Math.random() * 2.0;
             var baseFps: Float;
             baseFps = cd3.baseFps;
             var frames: Float;
-            frames = Math.ffloor(value * cd3.baseFps * 1000.0) / 1000.0;
+            frames = Math.ffloor(rand * cd3.baseFps * 1000.0) / 1000.0;
             var fastCheck: haxe.ds.IntMap<Dynamic>;
             fastCheck = cd2.fastCheck;
-            var get2: tool.Cooldown.ToolCdInst;
-            get2 = cd2.fastCheck.get(cd2.key("destructionByQueen"));
-            if (get2 != null && frames < get2.frames && false) {
+            var toolCdInst: tool.Cooldown.ToolCdInst;
+            toolCdInst = cd2.fastCheck.get(cd2.key("destructionByQueen"));
+            if (toolCdInst != null && frames < toolCdInst.frames && false) {
                 continue;
             }
-            if (frames <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
+            if (frames <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    cd2.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    cd2.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(-1983905792, frames);
@@ -147,10 +147,10 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public function cancelMobsPlannedMove(mobs: Array<en.Mob>): Void {
-        var map2: LevelMap = this._level.map;
-        var pfRight: Platform = map2.platformGrid[this.cx + 1 + this.cy * map2.wid];
-        var map3: LevelMap = this._level.map;
-        var pfLeft: Platform = map3.platformGrid[this.cx - 1 + this.cy * map3.wid];
+        var levelMap: LevelMap = this._level.map;
+        var pfRight: Platform = levelMap.platformGrid[this.cx + 1 + this.cy * levelMap.wid];
+        var levelMap2: LevelMap = this._level.map;
+        var pfLeft: Platform = levelMap2.platformGrid[this.cx - 1 + this.cy * levelMap2.wid];
         for (e in mobs) {
             var mpf: Platform;
             mpf = e.get_pf();
@@ -191,11 +191,11 @@ class EtheralDoor extends en.inter.Door {
             } else {
                 levelMap = this._level.map;
             }
-            var n: Int;
-            n = e.cx + e.dir;
+            var cx: Int;
+            cx = e.cx + e.dir;
             var eCy: Int;
             eCy = e.cy;
-            if (!(levelMap.hasColl(n, eCy))) {
+            if (!(levelMap.hasColl(cx, eCy))) {
                 e.cx += e.dir;
                 e.xr = (e.dir == 1 ? 0.1 : 0.9);
             } else {
@@ -205,11 +205,11 @@ class EtheralDoor extends en.inter.Door {
                 } else {
                     levelMap2 = this._level.map;
                 }
-                var n2: Int;
-                n2 = (e.cx : Int) - (e.dir : Int);
+                var diff: Int;
+                diff = (e.cx : Int) - (e.dir : Int);
                 var eCy2: Int;
                 eCy2 = e.cy;
-                if (!(levelMap2.hasColl(n2, eCy2))) {
+                if (!(levelMap2.hasColl(diff, eCy2))) {
                     e.cx -= e.dir;
                     e.xr = (e.dir == 1 ? 0.9 : 0.1);
                 } else {
@@ -371,29 +371,29 @@ class EtheralDoor extends en.inter.Door {
             var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             var flag: Bool;
             if (dir == this.lastHitDir) {
-                var value: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value2: Float;
-                    value2 = this.cx + this.xr - (e.cx + e.xr);
-                    var value3: Float;
-                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    value = value2 * value2 + value3 * value3;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                flag = value <= 49.0;
+                flag = distSq <= 49.0;
             } else {
                 flag = false;
             }
-            var flag2: Bool;
+            var inRange: Bool;
             if (flag) {
-                var value4: Float;
-                value4 = this.cy - e.cy;
-                flag2 = (value4 < 0.0 ? -value4 : value4) <= 2.0;
+                var dy: Float;
+                dy = this.cy - e.cy;
+                inRange = (dy < 0.0 ? -dy : dy) <= 2.0;
             } else {
-                flag2 = false;
+                inRange = false;
             }
-            if (flag2 && e.canBeHitBy(this) && e._team == this._level.teamMob) {
+            if (inRange && e.canBeHitBy(this) && e._team == this._level.teamMob) {
                 e.bump(this.lastHitDir * 0.4, 0.0, null);
                 e.setAffectS(8, 3.0);
                 if (active != null && this.item != null && active.item != null) {
@@ -439,37 +439,37 @@ class EtheralDoor extends en.inter.Door {
         var c2: Int;
         var levelMap2: LevelMap;
         var flag: Bool;
-        var map3: LevelMap;
-        var n: Int;
+        var levelMap3: LevelMap;
+        var idx: Int;
         var flag2: Bool;
         var fastSpot: SpotFlags;
         var n2: Int;
         var flag3: Bool;
-        var map4: LevelMap;
-        var n3: Int;
-        var flag4: Bool;
+        var levelMap4: LevelMap;
+        var idx2: Int;
+        var notClosed: Bool;
         var fastSpot2: SpotFlags;
         var n4: Int;
-        var map5: LevelMap;
-        var n5: Int;
+        var levelMap5: LevelMap;
+        var idx3: Int;
         var flag5: Bool;
         var fastSpot3: SpotFlags;
         var n6: Int;
         var flag6: Bool;
-        var map6: LevelMap;
-        var n7: Int;
-        var flag7: Bool;
+        var levelMap6: LevelMap;
+        var idx4: Int;
+        var notClosed2: Bool;
         var fastSpot4: SpotFlags;
         var n8: Int;
-        var map7: LevelMap;
-        var n9: Int;
+        var levelMap7: LevelMap;
+        var cellIdx: Int;
         var flag8: Bool;
         var fastSpot5: SpotFlags;
         var n10: Int;
         var flag9: Bool;
-        var map8: LevelMap;
-        var n11: Int;
-        var flag10: Bool;
+        var levelMap8: LevelMap;
+        var cellIdx2: Int;
+        var notClosed3: Bool;
         var fastSpot6: SpotFlags;
         var n12: Int;
         var n13: Int = Std.int(this.hei / 24.0);
@@ -492,22 +492,22 @@ class EtheralDoor extends en.inter.Door {
             }
             levelMap2.collisions[this.cx + (this.cy - d) * levelMap2.wid] = c2;
         }
-        var map2: LevelMap = this._level.map;
+        var levelMap9: LevelMap = this._level.map;
         var cx2: Int = this.cx;
         var n14: Int = this.cy - Std.int(this.hei / 24.0);
-        if (cx2 >= 0 && cx2 < map2.wid && n14 >= 0 && n14 < map2.hei) {
-            flag = map2.collisions[cx2 + n14 * map2.wid] & 1 != 0;
+        if (cx2 >= 0 && cx2 < levelMap9.wid && n14 >= 0 && n14 < levelMap9.hei) {
+            flag = levelMap9.collisions[cx2 + n14 * levelMap9.wid] & 1 != 0;
         } else {
             flag = true;
         }
         if (flag) {
             if (this._closed) {
-                map3 = this._level.map;
-                n = this.cx + 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map3.wid;
-                if (n >= map3.fastSpots.length) {
+                levelMap3 = this._level.map;
+                idx = this.cx + 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * levelMap3.wid;
+                if (idx >= levelMap3.fastSpots.length) {
                     flag2 = false;
                 } else {
-                    fastSpot = map3.fastSpots[n];
+                    fastSpot = levelMap3.fastSpots[idx];
                     var spotK: Int = 19;
                     if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag2 = true; } else { flag2 = false; }
                 }
@@ -519,29 +519,29 @@ class EtheralDoor extends en.inter.Door {
                 this._level.map.addSpot(19, this.cx + 1, this.cy - Std.int(this.hei / 24.0) + 1);
             } else {
                 if (!this._closed) {
-                    map4 = this._level.map;
-                    n3 = this.cx + 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map4.wid;
-                    if (n3 >= map4.fastSpots.length) {
-                        flag4 = false;
+                    levelMap4 = this._level.map;
+                    idx2 = this.cx + 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * levelMap4.wid;
+                    if (idx2 >= levelMap4.fastSpots.length) {
+                        notClosed = false;
                     } else {
-                        fastSpot2 = map4.fastSpots[n3];
+                        fastSpot2 = levelMap4.fastSpots[idx2];
                         var spotK2: Int = 19;
-                        if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag4 = true; } else { flag4 = false; }
+                        if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { notClosed = true; } else { notClosed = false; }
                     }
                 } else {
-                    flag4 = false;
+                    notClosed = false;
                 }
-                if (flag4) {
+                if (notClosed) {
                     this._level.map.removeSpot(19, this.cx + 1, this.cy - Std.int(this.hei / 24.0) + 1);
                 }
             }
             if (this._closed) {
-                map5 = this._level.map;
-                n5 = this.cx - 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map5.wid;
-                if (n5 >= map5.fastSpots.length) {
+                levelMap5 = this._level.map;
+                idx3 = this.cx - 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * levelMap5.wid;
+                if (idx3 >= levelMap5.fastSpots.length) {
                     flag5 = false;
                 } else {
-                    fastSpot3 = map5.fastSpots[n5];
+                    fastSpot3 = levelMap5.fastSpots[idx3];
                     var spotK3: Int = 20;
                     if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag5 = true; } else { flag5 = false; }
                 }
@@ -553,19 +553,19 @@ class EtheralDoor extends en.inter.Door {
                 this._level.map.addSpot(20, this.cx - 1, this.cy - Std.int(this.hei / 24.0) + 1);
             } else {
                 if (!this._closed) {
-                    map6 = this._level.map;
-                    n7 = this.cx - 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * map6.wid;
-                    if (n7 >= map6.fastSpots.length) {
-                        flag7 = false;
+                    levelMap6 = this._level.map;
+                    idx4 = this.cx - 1 + (this.cy - Std.int(this.hei / 24.0) + 1) * levelMap6.wid;
+                    if (idx4 >= levelMap6.fastSpots.length) {
+                        notClosed2 = false;
                     } else {
-                        fastSpot4 = map6.fastSpots[n7];
+                        fastSpot4 = levelMap6.fastSpots[idx4];
                         var spotK4: Int = 20;
-                        if (fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0) { flag7 = true; } else { flag7 = false; }
+                        if (fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0) { notClosed2 = true; } else { notClosed2 = false; }
                     }
                 } else {
-                    flag7 = false;
+                    notClosed2 = false;
                 }
-                if (flag7) {
+                if (notClosed2) {
                     this._level.map.removeSpot(20, this.cx - 1, this.cy - Std.int(this.hei / 24.0) + 1);
                 }
             }
@@ -573,12 +573,12 @@ class EtheralDoor extends en.inter.Door {
         var n15: Int = Std.int(this.hei / 24.0);
         for (d in 0...n15) {
             if (this._closed) {
-                map7 = this._level.map;
-                n9 = this.cx + (this.cy - d) * map7.wid;
-                if (n9 >= map7.fastSpots.length) {
+                levelMap7 = this._level.map;
+                cellIdx = this.cx + (this.cy - d) * levelMap7.wid;
+                if (cellIdx >= levelMap7.fastSpots.length) {
                     flag8 = false;
                 } else {
-                    fastSpot5 = map7.fastSpots[n9];
+                    fastSpot5 = levelMap7.fastSpots[cellIdx];
                     var spotK5: Int = 23;
                     if (fastSpot5 != null && (spotK5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK5 != 0) { flag8 = true; } else { flag8 = false; }
                 }
@@ -590,19 +590,19 @@ class EtheralDoor extends en.inter.Door {
                 this._level.map.addSpot(23, this.cx, this.cy - d);
             } else {
                 if (!this._closed) {
-                    map8 = this._level.map;
-                    n11 = this.cx + (this.cy - d) * map8.wid;
-                    if (n11 >= map8.fastSpots.length) {
-                        flag10 = false;
+                    levelMap8 = this._level.map;
+                    cellIdx2 = this.cx + (this.cy - d) * levelMap8.wid;
+                    if (cellIdx2 >= levelMap8.fastSpots.length) {
+                        notClosed3 = false;
                     } else {
-                        fastSpot6 = map8.fastSpots[n11];
+                        fastSpot6 = levelMap8.fastSpots[cellIdx2];
                         var spotK6: Int = 23;
-                        if (fastSpot6 != null && (spotK6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK6 != 0) { flag10 = true; } else { flag10 = false; }
+                        if (fastSpot6 != null && (spotK6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK6 != 0) { notClosed3 = true; } else { notClosed3 = false; }
                     }
                 } else {
-                    flag10 = false;
+                    notClosed3 = false;
                 }
-                if (flag10) {
+                if (notClosed3) {
                     this._level.map.removeSpot(23, this.cx, this.cy - d);
                 }
             }
@@ -627,20 +627,20 @@ class EtheralDoor extends en.inter.Door {
                 var tDir: Int;
                 tDir = (e.dx == 0.0 ? (e.xr >= 0.5 ? 1 : -1) : (e.dx > 0.0 ? 1 : -1));
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                var n: Int;
-                n = e.cx + tDir;
+                var cx: Int;
+                cx = e.cx + tDir;
                 var eCy: Int;
                 eCy = e.cy;
-                if (!(levelMap.hasColl(n, eCy))) {
+                if (!(levelMap.hasColl(cx, eCy))) {
                     e.cx += tDir;
                     e.xr = (tDir == 1 ? 0.1 : 0.9);
                 } else {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                    var n2: Int;
-                    n2 = e.cx - tDir;
+                    var diff: Int;
+                    diff = e.cx - tDir;
                     var eCy2: Int;
                     eCy2 = e.cy;
-                    if (!(levelMap2.hasColl(n2, eCy2))) {
+                    if (!(levelMap2.hasColl(diff, eCy2))) {
                         e.cx -= tDir;
                         e.xr = (tDir == 1 ? 0.9 : 0.1);
                     } else {

@@ -123,11 +123,11 @@ class SaveWindow extends h2d.Layers {
                     if (value2 == null) {
                         value2 = 1.0;
                     }
-                    var n3: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 2075850;
-                    gbBotColor.x = (n3 >> 16 & 255) / 255.0;
-                    gbBotColor.y = (n3 >> 8 & 255) / 255.0;
-                    gbBotColor.z = (n3 & 255) / 255.0;
-                    gbBotColor.w = (n3 >>> 24) / 255.0;
+                    var color: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 2075850;
+                    gbBotColor.x = (color >> 16 & 255) / 255.0;
+                    gbBotColor.y = (color >> 8 & 255) / 255.0;
+                    gbBotColor.z = (color & 255) / 255.0;
+                    gbBotColor.w = (color >>> 24) / 255.0;
                 }
                 var x: Float = wid - pixel(1.0);
                 var botY:Float = hei - pixel(1.0);
@@ -168,11 +168,11 @@ class SaveWindow extends h2d.Layers {
                     if (value3 == null) {
                         value3 = 1.0;
                     }
-                    var value = Std.int(cast(value3, Float) * 255.0) << 24 | 2075850;
-                    gbTopColor.x = (value >> 16 & 255) / 255.0;
-                    gbTopColor.y = (value >> 8 & 255) / 255.0;
-                    gbTopColor.z = (value & 255) / 255.0;
-                    gbTopColor.w = (value >>> 24) / 255.0;
+                    var color = Std.int(cast(value3, Float) * 255.0) << 24 | 2075850;
+                    gbTopColor.x = (color >> 16 & 255) / 255.0;
+                    gbTopColor.y = (color >> 8 & 255) / 255.0;
+                    gbTopColor.z = (color & 255) / 255.0;
+                    gbTopColor.w = (color >>> 24) / 255.0;
                 }
                 var pixel2: Float = pixel(1.0);
                 var topY: Float = pixel(1.0);

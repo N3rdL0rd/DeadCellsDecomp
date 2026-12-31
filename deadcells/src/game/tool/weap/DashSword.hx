@@ -29,12 +29,12 @@ class DashSword extends tool.Cooldown.Weapon {
                 n = (value > 0.0 ? 1 : -1);
                 var value2: Float;
                 value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-                var value3: Float;
+                var absDiff: Float;
                 if (owner2.get_pf() == null) {
-                    value3 = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value4: Float;
-                    value4 = owner2.cx + owner2.xr;
+                    var ownerCellX: Float;
+                    ownerCellX = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner2.get_pf().left;
@@ -43,11 +43,11 @@ class DashSword extends tool.Cooldown.Weapon {
                         pf = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var value5: Float;
-                    value5 = value4 - left;
-                    value3 = (value5 < 0.0 ? -value5 : value5);
+                    var diff: Float;
+                    diff = ownerCellX - left;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                if (value2 < value3) {
+                if (value2 < absDiff) {
                     (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
@@ -73,10 +73,10 @@ class DashSword extends tool.Cooldown.Weapon {
     }
 
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
-        var value: Float;
-        var value2: Float;
-        var value3: Float;
-        var value4: Float;
+        var dist: Float;
+        var distSq: Float;
+        var dx: Float;
+        var ownerCenterY: Float;
         super.hitFromWeapon(e, _cycle);
         var dashing: Bool = cast(super.get_curSkillInf().props.threshold, Float) < 0.0;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -85,18 +85,18 @@ class DashSword extends tool.Cooldown.Weapon {
         if (atk.isSuccess() && dashing) {
             var owner: en.Hero = this.owner;
             if (e == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
                 if (e == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    value3 = owner.cx + owner.xr - (e.cx + e.xr);
-                    value4 = owner.cy + owner.yr - 0.020833333333333332 * owner.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    dx = owner.cx + owner.xr - (e.cx + e.xr);
+                    ownerCenterY = owner.cy + owner.yr - 0.020833333333333332 * owner.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    distSq = dx * dx + ownerCenterY * ownerCenterY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            if (value >= super.get_curSkillInf().area.width * 0.5) {
+            if (dist >= super.get_curSkillInf().area.width * 0.5) {
                 e.bump(-this.owner.dir * 0.2, -0.1, null);
             }
             var eCd: tool.Cooldown = e.cd;

@@ -62,8 +62,8 @@ class Sewer extends BiomeDisp {
             if (this.lmap.getRoomAt(listDecoPlatform.cx, listDecoPlatform.cy) == r && this.lmap.getRoomAt(listDecoPlatform.cx, listDecoPlatform.cy) == this.lmap.getRoomAt(listDecoPlatform.cx + listDecoPlatform.wid - 1, listDecoPlatform.cy) && this.lmap.getRoomAt(listDecoPlatform.cx, listDecoPlatform.cy) == this.lmap.getRoomAt(listDecoPlatform.cx, listDecoPlatform.cy - 5)) {
                 var n: Int;
                 n = listDecoPlatform.cx - r.x + (listDecoPlatform.wid >> 1) - 2;
-                var n2: Int;
-                n2 = listDecoPlatform.cy - r.y;
+                var dy: Int;
+                dy = listDecoPlatform.cy - r.y;
                 var flag: Bool;
                 flag = true;
                 for (i2 in 0...5) {
@@ -73,7 +73,7 @@ class Sewer extends BiomeDisp {
                         var n3: Int;
                         n3 = r.x + n + i2;
                         var n4: Int;
-                        n4 = r.y + n2 - i3;
+                        n4 = r.y + dy - i3;
                         var decoGrid: Int = (n3 >= 0 && n3 < lmap.wid && n4 >= 0 && n4 < lmap.hei ? lmap.decoGrid[n3 + n4 * lmap.wid] : 0);
                         if (decoGrid & 2 == 0 && this.lmap.toCeilY(n + r.x + i2, listDecoPlatform.cy, null) + 1 >= 5) {
                             continue;
@@ -82,7 +82,7 @@ class Sewer extends BiomeDisp {
                     }
                 }
                 if (flag) {
-                    this.arDPforParalax.push({ cx: n, cy: n2, wid: 5, hei: 5, dp: listDecoPlatform });
+                    this.arDPforParalax.push({ cx: n, cy: dy, wid: 5, hei: 5, dp: listDecoPlatform });
                 }
             }
         }
@@ -175,18 +175,18 @@ class Sewer extends BiomeDisp {
         this.groupBackWallProps.add(cx * 24, cy * 24, this.level.slib.getTileRandom("alcove", cast 0, cast 1, this.rng.random, null));
         var lmap6: LevelMap = this.lmap;
         var wallUsed: DecoFlag = DecoFlag.WallUsed;
-        var n9: Int = cy - hei;
+        var diff: Int = cy - hei;
         for (i in 0...hei) {
             for (i2 in 0...wid) {
-                var n10: Int;
-                n10 = cx + i2 + (n9 + i) * lmap6.wid;
+                var idx: Int;
+                idx = cx + i2 + (diff + i) * lmap6.wid;
                 var decoGrid: Array<Int>;
                 decoGrid = lmap6.decoGrid;
                 var n11: Int;
                 n11 = 1 << Type.enumIndex(wallUsed);
                 var decoGrid7: Int;
-                decoGrid7 = decoGrid[n10];
-                decoGrid[n10] = decoGrid7 | n11;
+                decoGrid7 = decoGrid[idx];
+                decoGrid[idx] = decoGrid7 | n11;
             }
         }
     }
@@ -211,18 +211,18 @@ class Sewer extends BiomeDisp {
         var lmap2: LevelMap = this.lmap;
         var noDeco: DecoFlag = DecoFlag.NoDeco;
         var n: Int = cx + r.x;
-        var n2: Int = dp.cy - hei + 1;
+        var nextDiff: Int = dp.cy - hei + 1;
         for (i2 in 0...hei) {
             for (i3 in 0...wid) {
-                var n3: Int;
-                n3 = n + i3 + (n2 + i2) * lmap2.wid;
+                var idx: Int;
+                idx = n + i3 + (nextDiff + i2) * lmap2.wid;
                 var decoGrid: Array<Int>;
                 decoGrid = lmap2.decoGrid;
                 var n4: Int;
                 n4 = 1 << Type.enumIndex(noDeco);
                 var varrmw: Int;
-                varrmw = decoGrid[n3];
-                decoGrid[n3] = varrmw | n4;
+                varrmw = decoGrid[idx];
+                decoGrid[idx] = varrmw | n4;
             }
         }
         if (dp.wid == 6) {
@@ -486,9 +486,9 @@ class Sewer extends BiomeDisp {
                     }
                     if (decoGrid6 & 4194304 != 0) {
                         var lmap2: LevelMap = this.lmap;
-                        var n3: Int = i + (j - 1) * lmap2.wid;
+                        var cellIdx: Int = i + (j - 1) * lmap2.wid;
                         var decoGrid2: Array<Int> = lmap2.decoGrid;
-                        decoGrid2[n3] = (decoGrid2[n3] : Int) | 33554432;
+                        decoGrid2[cellIdx] = (decoGrid2[cellIdx] : Int) | 33554432;
                     }
                     var lmap6: LevelMap = this.lmap;
                     if (i >= 0 && i < lmap6.wid && j >= 0 && j < lmap6.hei) {
@@ -498,9 +498,9 @@ class Sewer extends BiomeDisp {
                     }
                     if (decoGrid7 & 512 != 0) {
                         var lmap3: LevelMap = this.lmap;
-                        var n4: Int = i + (j + 1) * lmap3.wid;
+                        var cellIdx: Int = i + (j + 1) * lmap3.wid;
                         var decoGrid3: Array<Int> = lmap3.decoGrid;
-                        decoGrid3[n4] = (decoGrid3[n4] : Int) | 16777216;
+                        decoGrid3[cellIdx] = (decoGrid3[cellIdx] : Int) | 16777216;
                     }
                 }
             }
@@ -517,9 +517,9 @@ class Sewer extends BiomeDisp {
                     }
                     if (decoGrid8 & 4194304 != 0) {
                         var lmap8: LevelMap = this.lmap;
-                        var n5: Int = i + (j - 1) * lmap8.wid;
+                        var cellIdx: Int = i + (j - 1) * lmap8.wid;
                         var decoGrid4: Array<Int> = lmap8.decoGrid;
-                        decoGrid4[n5] = (decoGrid4[n5] : Int) & -33554433;
+                        decoGrid4[cellIdx] = (decoGrid4[cellIdx] : Int) & -33554433;
                     }
                     var lmap9: LevelMap = this.lmap;
                     if (i >= 0 && i < lmap9.wid && j >= 0 && j < lmap9.hei) {
@@ -529,9 +529,9 @@ class Sewer extends BiomeDisp {
                     }
                     if (decoGrid9 & 512 != 0) {
                         var lmap10: LevelMap = this.lmap;
-                        var n6: Int = i + (j + 1) * lmap10.wid;
+                        var cellIdx: Int = i + (j + 1) * lmap10.wid;
                         var decoGrid5: Array<Int> = lmap10.decoGrid;
-                        decoGrid5[n6] = (decoGrid5[n6] : Int) & -16777217;
+                        decoGrid5[cellIdx] = (decoGrid5[cellIdx] : Int) & -16777217;
                     }
                 }
             }
@@ -569,11 +569,11 @@ class Sewer extends BiomeDisp {
         var rows: Int = 2;
         for (i2 in 0...rows) {
             for (i3 in 0...widGF) {
-                var n: Int = cx + i3 + (y0 + i2) * lmap.wid;
+                var idx: Int = cx + i3 + (y0 + i2) * lmap.wid;
                 var decoGrid: Array<Int> = lmap.decoGrid;
                 var n2: Int = 1 << Type.enumIndex(wallUsed);
-                var merged: Int = decoGrid[n] | n2;
-                decoGrid[n] = merged;
+                var merged: Int = decoGrid[idx] | n2;
+                decoGrid[idx] = merged;
             }
         }
     }
@@ -581,7 +581,7 @@ class Sewer extends BiomeDisp {
     public function addPipeFall(z: DecoZone): Void {
         var lmap: LevelMap;
         var wid: Int;
-        var n: Int;
+        var cellIdx: Int;
         var flag: Bool;
         var fastSpot: SpotFlags;
         var n2: Int;
@@ -596,11 +596,11 @@ class Sewer extends BiomeDisp {
         for (y in z.ymin...zYmax) {
             lmap = this.lmap;
             wid = lmap.wid;
-            n = cx + y * lmap.wid;
-            if (n >= lmap.fastSpots.length) {
+            cellIdx = cx + y * lmap.wid;
+            if (cellIdx >= lmap.fastSpots.length) {
                 flag = false;
             } else {
-                fastSpot = lmap.fastSpots[n];
+                fastSpot = lmap.fastSpots[cellIdx];
                 var spotK: Int = 5;
                 if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
             }
@@ -674,32 +674,32 @@ class Sewer extends BiomeDisp {
                 var flag6:Bool;
                 if (flag5 && cx >= 0 && cx < this.lmap.wid && cy >= 0 && cy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
-                    var n3: Int = cx - 1;
-                    flag6 = (n3 >= 0 && n3 < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[n3 + cy * lmap11.wid] : 0) & 65536 == 0;
+                    var leftCx: Int = cx - 1;
+                    flag6 = (leftCx >= 0 && leftCx < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[leftCx + cy * lmap11.wid] : 0) & 65536 == 0;
                 } else {
                     flag6 = false;
                 }
                 var flag7:Bool;
                 if (flag6) {
                     var lmap12: LevelMap = this.lmap;
-                    var n4: Int = cx + 1;
-                    flag7 = (n4 >= 0 && n4 < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[n4 + cy * lmap12.wid] : 0) & 65536 == 0;
+                    var rightCx: Int = cx + 1;
+                    flag7 = (rightCx >= 0 && rightCx < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[rightCx + cy * lmap12.wid] : 0) & 65536 == 0;
                 } else {
                     flag7 = false;
                 }
                 var flag8:Bool;
                 if (flag7) {
                     var lmap13: LevelMap = this.lmap;
-                    var n5: Int = cy + 1;
-                    flag8 = (cx >= 0 && cx < lmap13.wid && n5 >= 0 && n5 < lmap13.hei ? lmap13.decoGrid[cx + n5 * lmap13.wid] : 0) & 4194304 == 0;
+                    var belowCy: Int = cy + 1;
+                    flag8 = (cx >= 0 && cx < lmap13.wid && belowCy >= 0 && belowCy < lmap13.hei ? lmap13.decoGrid[cx + belowCy * lmap13.wid] : 0) & 4194304 == 0;
                 } else {
                     flag8 = false;
                 }
                 if (flag8) {
                     var lmap14: LevelMap = this.lmap;
-                    var n6: Int = cx + 1;
-                    var n7: Int = cy - 1;
-                    flag2 = (n6 >= 0 && n6 < lmap14.wid && n7 >= 0 && n7 < lmap14.hei ? lmap14.decoGrid[n6 + n7 * lmap14.wid] : 0) & 512 == 0;
+                    var rightCx: Int = cx + 1;
+                    var aboveCy: Int = cy - 1;
+                    flag2 = (rightCx >= 0 && rightCx < lmap14.wid && aboveCy >= 0 && aboveCy < lmap14.hei ? lmap14.decoGrid[rightCx + aboveCy * lmap14.wid] : 0) & 512 == 0;
                 } else {
                     flag2 = false;
                 }
@@ -745,32 +745,32 @@ class Sewer extends BiomeDisp {
                 var flag6:Bool;
                 if (flag5 && cx >= 0 && cx < this.lmap.wid && cy >= 0 && cy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
-                    var n3: Int = cx - 1;
-                    flag6 = (n3 >= 0 && n3 < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[n3 + cy * lmap11.wid] : 0) & 65536 == 0;
+                    var leftCx: Int = cx - 1;
+                    flag6 = (leftCx >= 0 && leftCx < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[leftCx + cy * lmap11.wid] : 0) & 65536 == 0;
                 } else {
                     flag6 = false;
                 }
                 var flag7:Bool;
                 if (flag6) {
                     var lmap12: LevelMap = this.lmap;
-                    var n4: Int = cx + 1;
-                    flag7 = (n4 >= 0 && n4 < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[n4 + cy * lmap12.wid] : 0) & 65536 == 0;
+                    var rightCx: Int = cx + 1;
+                    flag7 = (rightCx >= 0 && rightCx < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[rightCx + cy * lmap12.wid] : 0) & 65536 == 0;
                 } else {
                     flag7 = false;
                 }
                 var flag8:Bool;
                 if (flag7) {
                     var lmap13: LevelMap = this.lmap;
-                    var n5: Int = cy + 1;
-                    flag8 = (cx >= 0 && cx < lmap13.wid && n5 >= 0 && n5 < lmap13.hei ? lmap13.decoGrid[cx + n5 * lmap13.wid] : 0) & 4194304 == 0;
+                    var belowCy: Int = cy + 1;
+                    flag8 = (cx >= 0 && cx < lmap13.wid && belowCy >= 0 && belowCy < lmap13.hei ? lmap13.decoGrid[cx + belowCy * lmap13.wid] : 0) & 4194304 == 0;
                 } else {
                     flag8 = false;
                 }
                 if (flag8) {
                     var lmap14: LevelMap = this.lmap;
-                    var n6: Int = cx + 1;
-                    var n8: Int = cy - 1;
-                    flag9 = (n6 >= 0 && n6 < lmap14.wid && n8 >= 0 && n8 < lmap14.hei ? lmap14.decoGrid[n6 + n8 * lmap14.wid] : 0) & 512 == 0;
+                    var rightCx: Int = cx + 1;
+                    var aboveCy: Int = cy - 1;
+                    flag9 = (rightCx >= 0 && rightCx < lmap14.wid && aboveCy >= 0 && aboveCy < lmap14.hei ? lmap14.decoGrid[rightCx + aboveCy * lmap14.wid] : 0) & 512 == 0;
                 } else {
                     flag9 = false;
                 }
@@ -782,232 +782,232 @@ class Sewer extends BiomeDisp {
                 origin = this.drawPipe(cx, cy, (cast ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>) : Array<DynElem>));
                 var off: Array<{ var x: Int; var y: Int; }>;
                 off = ([] : Array<{ var x: Int; var y: Int; }>);
-                var n9: Int = cy + 1;
+                var belowCy: Int = cy + 1;
                 var rpOkD:Bool;
                 var lmap8: LevelMap = this.lmap;
                 var flag3: Bool;
-                if (cx >= 0 && cx < lmap8.wid && n9 >= 0 && n9 < lmap8.hei) {
-                    flag3 = lmap8.collisions[cx + n9 * lmap8.wid] & 225 == 1;
+                if (cx >= 0 && cx < lmap8.wid && belowCy >= 0 && belowCy < lmap8.hei) {
+                    flag3 = lmap8.collisions[cx + belowCy * lmap8.wid] & 225 == 1;
                 } else {
                     flag3 = true;
                 }
                 var flag4:Bool;
                 if (flag3) {
                     var lmap9: LevelMap = this.lmap;
-                    flag4 = (cx >= 0 && cx < lmap9.wid && n9 >= 0 && n9 < lmap9.hei ? lmap9.decoGrid[cx + n9 * lmap9.wid] : 0) & 262144 == 0;
+                    flag4 = (cx >= 0 && cx < lmap9.wid && belowCy >= 0 && belowCy < lmap9.hei ? lmap9.decoGrid[cx + belowCy * lmap9.wid] : 0) & 262144 == 0;
                 } else {
                     flag4 = false;
                 }
                 var flag5:Bool;
                 if (flag4) {
                     var lmap10: LevelMap = this.lmap;
-                    flag5 = (cx >= 0 && cx < lmap10.wid && n9 >= 0 && n9 < lmap10.hei ? lmap10.decoGrid[cx + n9 * lmap10.wid] : 0) & 2 == 0;
+                    flag5 = (cx >= 0 && cx < lmap10.wid && belowCy >= 0 && belowCy < lmap10.hei ? lmap10.decoGrid[cx + belowCy * lmap10.wid] : 0) & 2 == 0;
                 } else {
                     flag5 = false;
                 }
                 var flag6:Bool;
-                if (flag5 && cx >= 0 && cx < this.lmap.wid && n9 >= 0 && n9 < this.lmap.hei) {
+                if (flag5 && cx >= 0 && cx < this.lmap.wid && belowCy >= 0 && belowCy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
-                    var n3: Int = cx - 1;
-                    flag6 = (n3 >= 0 && n3 < lmap11.wid && n9 >= 0 && n9 < lmap11.hei ? lmap11.decoGrid[n3 + n9 * lmap11.wid] : 0) & 65536 == 0;
+                    var leftCx: Int = cx - 1;
+                    flag6 = (leftCx >= 0 && leftCx < lmap11.wid && belowCy >= 0 && belowCy < lmap11.hei ? lmap11.decoGrid[leftCx + belowCy * lmap11.wid] : 0) & 65536 == 0;
                 } else {
                     flag6 = false;
                 }
                 var flag7:Bool;
                 if (flag6) {
                     var lmap12: LevelMap = this.lmap;
-                    var n4: Int = cx + 1;
-                    flag7 = (n4 >= 0 && n4 < lmap12.wid && n9 >= 0 && n9 < lmap12.hei ? lmap12.decoGrid[n4 + n9 * lmap12.wid] : 0) & 65536 == 0;
+                    var rightCx: Int = cx + 1;
+                    flag7 = (rightCx >= 0 && rightCx < lmap12.wid && belowCy >= 0 && belowCy < lmap12.hei ? lmap12.decoGrid[rightCx + belowCy * lmap12.wid] : 0) & 65536 == 0;
                 } else {
                     flag7 = false;
                 }
                 var flag8:Bool;
                 if (flag7) {
                     var lmap13: LevelMap = this.lmap;
-                    var n5: Int = n9 + 1;
-                    flag8 = (cx >= 0 && cx < lmap13.wid && n5 >= 0 && n5 < lmap13.hei ? lmap13.decoGrid[cx + n5 * lmap13.wid] : 0) & 4194304 == 0;
+                    var belowBelowCy: Int = belowCy + 1;
+                    flag8 = (cx >= 0 && cx < lmap13.wid && belowBelowCy >= 0 && belowBelowCy < lmap13.hei ? lmap13.decoGrid[cx + belowBelowCy * lmap13.wid] : 0) & 4194304 == 0;
                 } else {
                     flag8 = false;
                 }
                 if (flag8) {
                     var lmap14: LevelMap = this.lmap;
-                    var n6: Int = cx + 1;
-                    var rpOkD1: Int = n9 - 1;
-                    rpOkD = (n6 >= 0 && n6 < lmap14.wid && rpOkD1 >= 0 && rpOkD1 < lmap14.hei ? lmap14.decoGrid[n6 + rpOkD1 * lmap14.wid] : 0) & 512 == 0;
+                    var rightCx: Int = cx + 1;
+                    var rpOkD1: Int = belowCy - 1;
+                    rpOkD = (rightCx >= 0 && rightCx < lmap14.wid && rpOkD1 >= 0 && rpOkD1 < lmap14.hei ? lmap14.decoGrid[rightCx + rpOkD1 * lmap14.wid] : 0) & 512 == 0;
                 } else {
                     rpOkD = false;
                 }
                 if (rpOkD) {
                     off.push({ x: 0, y: 1 });
                 }
-                var n10: Int = cy - 1;
+                var aboveCy: Int = cy - 1;
                 var rpOkU:Bool;
                 var lmap8: LevelMap = this.lmap;
                 var flag3: Bool;
-                if (cx >= 0 && cx < lmap8.wid && n10 >= 0 && n10 < lmap8.hei) {
-                    flag3 = lmap8.collisions[cx + n10 * lmap8.wid] & 225 == 1;
+                if (cx >= 0 && cx < lmap8.wid && aboveCy >= 0 && aboveCy < lmap8.hei) {
+                    flag3 = lmap8.collisions[cx + aboveCy * lmap8.wid] & 225 == 1;
                 } else {
                     flag3 = true;
                 }
                 var flag4:Bool;
                 if (flag3) {
                     var lmap9: LevelMap = this.lmap;
-                    flag4 = (cx >= 0 && cx < lmap9.wid && n10 >= 0 && n10 < lmap9.hei ? lmap9.decoGrid[cx + n10 * lmap9.wid] : 0) & 262144 == 0;
+                    flag4 = (cx >= 0 && cx < lmap9.wid && aboveCy >= 0 && aboveCy < lmap9.hei ? lmap9.decoGrid[cx + aboveCy * lmap9.wid] : 0) & 262144 == 0;
                 } else {
                     flag4 = false;
                 }
                 var flag5:Bool;
                 if (flag4) {
                     var lmap10: LevelMap = this.lmap;
-                    flag5 = (cx >= 0 && cx < lmap10.wid && n10 >= 0 && n10 < lmap10.hei ? lmap10.decoGrid[cx + n10 * lmap10.wid] : 0) & 2 == 0;
+                    flag5 = (cx >= 0 && cx < lmap10.wid && aboveCy >= 0 && aboveCy < lmap10.hei ? lmap10.decoGrid[cx + aboveCy * lmap10.wid] : 0) & 2 == 0;
                 } else {
                     flag5 = false;
                 }
                 var flag6:Bool;
-                if (flag5 && cx >= 0 && cx < this.lmap.wid && n10 >= 0 && n10 < this.lmap.hei) {
+                if (flag5 && cx >= 0 && cx < this.lmap.wid && aboveCy >= 0 && aboveCy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
-                    var n3: Int = cx - 1;
-                    flag6 = (n3 >= 0 && n3 < lmap11.wid && n10 >= 0 && n10 < lmap11.hei ? lmap11.decoGrid[n3 + n10 * lmap11.wid] : 0) & 65536 == 0;
+                    var leftCx: Int = cx - 1;
+                    flag6 = (leftCx >= 0 && leftCx < lmap11.wid && aboveCy >= 0 && aboveCy < lmap11.hei ? lmap11.decoGrid[leftCx + aboveCy * lmap11.wid] : 0) & 65536 == 0;
                 } else {
                     flag6 = false;
                 }
                 var flag7:Bool;
                 if (flag6) {
                     var lmap12: LevelMap = this.lmap;
-                    var n4: Int = cx + 1;
-                    flag7 = (n4 >= 0 && n4 < lmap12.wid && n10 >= 0 && n10 < lmap12.hei ? lmap12.decoGrid[n4 + n10 * lmap12.wid] : 0) & 65536 == 0;
+                    var rightCx: Int = cx + 1;
+                    flag7 = (rightCx >= 0 && rightCx < lmap12.wid && aboveCy >= 0 && aboveCy < lmap12.hei ? lmap12.decoGrid[rightCx + aboveCy * lmap12.wid] : 0) & 65536 == 0;
                 } else {
                     flag7 = false;
                 }
                 var flag8:Bool;
                 if (flag7) {
                     var lmap13: LevelMap = this.lmap;
-                    var n5: Int = n10 + 1;
-                    flag8 = (cx >= 0 && cx < lmap13.wid && n5 >= 0 && n5 < lmap13.hei ? lmap13.decoGrid[cx + n5 * lmap13.wid] : 0) & 4194304 == 0;
+                    var belowAboveCy: Int = aboveCy + 1;
+                    flag8 = (cx >= 0 && cx < lmap13.wid && belowAboveCy >= 0 && belowAboveCy < lmap13.hei ? lmap13.decoGrid[cx + belowAboveCy * lmap13.wid] : 0) & 4194304 == 0;
                 } else {
                     flag8 = false;
                 }
                 if (flag8) {
                     var lmap14: LevelMap = this.lmap;
-                    var n6: Int = cx + 1;
-                    var rpOkU1: Int = n10 - 1;
-                    rpOkU = (n6 >= 0 && n6 < lmap14.wid && rpOkU1 >= 0 && rpOkU1 < lmap14.hei ? lmap14.decoGrid[n6 + rpOkU1 * lmap14.wid] : 0) & 512 == 0;
+                    var rightCx: Int = cx + 1;
+                    var rpOkU1: Int = aboveCy - 1;
+                    rpOkU = (rightCx >= 0 && rightCx < lmap14.wid && rpOkU1 >= 0 && rpOkU1 < lmap14.hei ? lmap14.decoGrid[rightCx + rpOkU1 * lmap14.wid] : 0) & 512 == 0;
                 } else {
                     rpOkU = false;
                 }
                 if (rpOkU) {
                     off.push({ x: 0, y: -1 });
                 }
-                var n11: Int = cx + 1;
+                var rightCx: Int = cx + 1;
                 var rpOkR:Bool;
                 var lmap8: LevelMap = this.lmap;
                 var flag3: Bool;
-                if (n11 >= 0 && n11 < lmap8.wid && cy >= 0 && cy < lmap8.hei) {
-                    flag3 = lmap8.collisions[n11 + cy * lmap8.wid] & 225 == 1;
+                if (rightCx >= 0 && rightCx < lmap8.wid && cy >= 0 && cy < lmap8.hei) {
+                    flag3 = lmap8.collisions[rightCx + cy * lmap8.wid] & 225 == 1;
                 } else {
                     flag3 = true;
                 }
                 var flag4:Bool;
                 if (flag3) {
                     var lmap9: LevelMap = this.lmap;
-                    flag4 = (n11 >= 0 && n11 < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[n11 + cy * lmap9.wid] : 0) & 262144 == 0;
+                    flag4 = (rightCx >= 0 && rightCx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[rightCx + cy * lmap9.wid] : 0) & 262144 == 0;
                 } else {
                     flag4 = false;
                 }
                 var flag5:Bool;
                 if (flag4) {
                     var lmap10: LevelMap = this.lmap;
-                    flag5 = (n11 >= 0 && n11 < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.decoGrid[n11 + cy * lmap10.wid] : 0) & 2 == 0;
+                    flag5 = (rightCx >= 0 && rightCx < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.decoGrid[rightCx + cy * lmap10.wid] : 0) & 2 == 0;
                 } else {
                     flag5 = false;
                 }
                 var flag6:Bool;
-                if (flag5 && n11 >= 0 && n11 < this.lmap.wid && cy >= 0 && cy < this.lmap.hei) {
+                if (flag5 && rightCx >= 0 && rightCx < this.lmap.wid && cy >= 0 && cy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
-                    var n3: Int = n11 - 1;
-                    flag6 = (n3 >= 0 && n3 < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[n3 + cy * lmap11.wid] : 0) & 65536 == 0;
+                    var leftRightCx: Int = rightCx - 1;
+                    flag6 = (leftRightCx >= 0 && leftRightCx < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[leftRightCx + cy * lmap11.wid] : 0) & 65536 == 0;
                 } else {
                     flag6 = false;
                 }
                 var flag7:Bool;
                 if (flag6) {
                     var lmap12: LevelMap = this.lmap;
-                    var n4: Int = n11 + 1;
-                    flag7 = (n4 >= 0 && n4 < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[n4 + cy * lmap12.wid] : 0) & 65536 == 0;
+                    var rightRightCx: Int = rightCx + 1;
+                    flag7 = (rightRightCx >= 0 && rightRightCx < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[rightRightCx + cy * lmap12.wid] : 0) & 65536 == 0;
                 } else {
                     flag7 = false;
                 }
                 var flag8:Bool;
                 if (flag7) {
                     var lmap13: LevelMap = this.lmap;
-                    var n5: Int = cy + 1;
-                    flag8 = (n11 >= 0 && n11 < lmap13.wid && n5 >= 0 && n5 < lmap13.hei ? lmap13.decoGrid[n11 + n5 * lmap13.wid] : 0) & 4194304 == 0;
+                    var belowCy: Int = cy + 1;
+                    flag8 = (rightCx >= 0 && rightCx < lmap13.wid && belowCy >= 0 && belowCy < lmap13.hei ? lmap13.decoGrid[rightCx + belowCy * lmap13.wid] : 0) & 4194304 == 0;
                 } else {
                     flag8 = false;
                 }
                 if (flag8) {
                     var lmap14: LevelMap = this.lmap;
-                    var n6: Int = n11 + 1;
+                    var rightRightCx: Int = rightCx + 1;
                     var rpOkR1: Int = cy - 1;
-                    rpOkR = (n6 >= 0 && n6 < lmap14.wid && rpOkR1 >= 0 && rpOkR1 < lmap14.hei ? lmap14.decoGrid[n6 + rpOkR1 * lmap14.wid] : 0) & 512 == 0;
+                    rpOkR = (rightRightCx >= 0 && rightRightCx < lmap14.wid && rpOkR1 >= 0 && rpOkR1 < lmap14.hei ? lmap14.decoGrid[rightRightCx + rpOkR1 * lmap14.wid] : 0) & 512 == 0;
                 } else {
                     rpOkR = false;
                 }
                 if (rpOkR) {
                     off.push({ x: 1, y: 0 });
                 }
-                var n12: Int = cx - 1;
+                var leftCx: Int = cx - 1;
                 var rpOkL:Bool;
                 var lmap8: LevelMap = this.lmap;
                 var flag3: Bool;
-                if (n12 >= 0 && n12 < lmap8.wid && cy >= 0 && cy < lmap8.hei) {
-                    flag3 = lmap8.collisions[n12 + cy * lmap8.wid] & 225 == 1;
+                if (leftCx >= 0 && leftCx < lmap8.wid && cy >= 0 && cy < lmap8.hei) {
+                    flag3 = lmap8.collisions[leftCx + cy * lmap8.wid] & 225 == 1;
                 } else {
                     flag3 = true;
                 }
                 var flag4:Bool;
                 if (flag3) {
                     var lmap9: LevelMap = this.lmap;
-                    flag4 = (n12 >= 0 && n12 < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[n12 + cy * lmap9.wid] : 0) & 262144 == 0;
+                    flag4 = (leftCx >= 0 && leftCx < lmap9.wid && cy >= 0 && cy < lmap9.hei ? lmap9.decoGrid[leftCx + cy * lmap9.wid] : 0) & 262144 == 0;
                 } else {
                     flag4 = false;
                 }
                 var flag5:Bool;
                 if (flag4) {
                     var lmap10: LevelMap = this.lmap;
-                    flag5 = (n12 >= 0 && n12 < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.decoGrid[n12 + cy * lmap10.wid] : 0) & 2 == 0;
+                    flag5 = (leftCx >= 0 && leftCx < lmap10.wid && cy >= 0 && cy < lmap10.hei ? lmap10.decoGrid[leftCx + cy * lmap10.wid] : 0) & 2 == 0;
                 } else {
                     flag5 = false;
                 }
                 var flag6:Bool;
-                if (flag5 && n12 >= 0 && n12 < this.lmap.wid && cy >= 0 && cy < this.lmap.hei) {
+                if (flag5 && leftCx >= 0 && leftCx < this.lmap.wid && cy >= 0 && cy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
-                    var n3: Int = n12 - 1;
-                    flag6 = (n3 >= 0 && n3 < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[n3 + cy * lmap11.wid] : 0) & 65536 == 0;
+                    var leftLeftCx: Int = leftCx - 1;
+                    flag6 = (leftLeftCx >= 0 && leftLeftCx < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[leftLeftCx + cy * lmap11.wid] : 0) & 65536 == 0;
                 } else {
                     flag6 = false;
                 }
                 var flag7:Bool;
                 if (flag6) {
                     var lmap12: LevelMap = this.lmap;
-                    var n4: Int = n12 + 1;
-                    flag7 = (n4 >= 0 && n4 < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[n4 + cy * lmap12.wid] : 0) & 65536 == 0;
+                    var rightLeftCx: Int = leftCx + 1;
+                    flag7 = (rightLeftCx >= 0 && rightLeftCx < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[rightLeftCx + cy * lmap12.wid] : 0) & 65536 == 0;
                 } else {
                     flag7 = false;
                 }
                 var flag8:Bool;
                 if (flag7) {
                     var lmap13: LevelMap = this.lmap;
-                    var n5: Int = cy + 1;
-                    flag8 = (n12 >= 0 && n12 < lmap13.wid && n5 >= 0 && n5 < lmap13.hei ? lmap13.decoGrid[n12 + n5 * lmap13.wid] : 0) & 4194304 == 0;
+                    var belowCy: Int = cy + 1;
+                    flag8 = (leftCx >= 0 && leftCx < lmap13.wid && belowCy >= 0 && belowCy < lmap13.hei ? lmap13.decoGrid[leftCx + belowCy * lmap13.wid] : 0) & 4194304 == 0;
                 } else {
                     flag8 = false;
                 }
                 if (flag8) {
                     var lmap14: LevelMap = this.lmap;
-                    var n6: Int = n12 + 1;
+                    var rightLeftCx: Int = leftCx + 1;
                     var rpOkL1: Int = cy - 1;
-                    rpOkL = (n6 >= 0 && n6 < lmap14.wid && rpOkL1 >= 0 && rpOkL1 < lmap14.hei ? lmap14.decoGrid[n6 + rpOkL1 * lmap14.wid] : 0) & 512 == 0;
+                    rpOkL = (rightLeftCx >= 0 && rightLeftCx < lmap14.wid && rpOkL1 >= 0 && rpOkL1 < lmap14.hei ? lmap14.decoGrid[rightLeftCx + rpOkL1 * lmap14.wid] : 0) & 512 == 0;
                 } else {
                     rpOkL = false;
                 }
@@ -1187,185 +1187,185 @@ class Sewer extends BiomeDisp {
                 origin = this.drawPipe(cx, cy, (cast ([] : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>) : Array<DynElem>));
                 var off: Array<{ var x: Int; var y: Int; }>;
                 off = ([] : Array<{ var x: Int; var y: Int; }>);
-                var n4: Int = cy + 1;
+                var belowCy: Int = cy + 1;
                 var lmap15: LevelMap = this.lmap;
                 var flag16: Bool;
-                if (cx >= 0 && cx < lmap15.wid && n4 >= 0 && n4 < lmap15.hei) {
-                    flag16 = lmap15.collisions[cx + n4 * lmap15.wid] & 225 == 1;
+                if (cx >= 0 && cx < lmap15.wid && belowCy >= 0 && belowCy < lmap15.hei) {
+                    flag16 = lmap15.collisions[cx + belowCy * lmap15.wid] & 225 == 1;
                 } else {
                     flag16 = true;
                 }
                 var flag17: Bool;
                 if (!flag16) {
                     var lmap16: LevelMap = this.lmap;
-                    flag17 = ((cx >= 0 && cx < lmap16.wid && n4 >= 0 && n4 < lmap16.hei) ? lmap16.decoGrid[cx + n4 * lmap16.wid] : 0) & 262144 == 0;
+                    flag17 = ((cx >= 0 && cx < lmap16.wid && belowCy >= 0 && belowCy < lmap16.hei) ? lmap16.decoGrid[cx + belowCy * lmap16.wid] : 0) & 262144 == 0;
                 } else {
                     flag17 = false;
                 }
                 var flag18: Bool;
                 if (flag17) {
                     var lmap17: LevelMap = this.lmap;
-                    flag18 = ((cx >= 0 && cx < lmap17.wid && n4 >= 0 && n4 < lmap17.hei) ? lmap17.decoGrid[cx + n4 * lmap17.wid] : 0) & 16384 == 0;
+                    flag18 = ((cx >= 0 && cx < lmap17.wid && belowCy >= 0 && belowCy < lmap17.hei) ? lmap17.decoGrid[cx + belowCy * lmap17.wid] : 0) & 16384 == 0;
                 } else {
                     flag18 = false;
                 }
                 var flag19: Bool;
                 if (flag18) {
                     var lmap18: LevelMap = this.lmap;
-                    flag19 = ((cx >= 0 && cx < lmap18.wid && n4 >= 0 && n4 < lmap18.hei) ? lmap18.decoGrid[cx + n4 * lmap18.wid] : 0) & 32768 == 0;
+                    flag19 = ((cx >= 0 && cx < lmap18.wid && belowCy >= 0 && belowCy < lmap18.hei) ? lmap18.decoGrid[cx + belowCy * lmap18.wid] : 0) & 32768 == 0;
                 } else {
                     flag19 = false;
                 }
                 var flag20: Bool;
                 if (flag19) {
                     var lmap19: LevelMap = this.lmap;
-                    flag20 = ((cx >= 0 && cx < lmap19.wid && n4 >= 0 && n4 < lmap19.hei) ? lmap19.decoGrid[cx + n4 * lmap19.wid] : 0) & 2 == 0;
+                    flag20 = ((cx >= 0 && cx < lmap19.wid && belowCy >= 0 && belowCy < lmap19.hei) ? lmap19.decoGrid[cx + belowCy * lmap19.wid] : 0) & 2 == 0;
                 } else {
                     flag20 = false;
                 }
                 var flag21: Bool;
                 if (flag20) {
                     var lmap20: LevelMap = this.lmap;
-                    flag21 = ((cx >= 0 && cx < lmap20.wid && n4 >= 0 && n4 < lmap20.hei) ? lmap20.decoGrid[cx + n4 * lmap20.wid] : 0) & 16 == 0;
+                    flag21 = ((cx >= 0 && cx < lmap20.wid && belowCy >= 0 && belowCy < lmap20.hei) ? lmap20.decoGrid[cx + belowCy * lmap20.wid] : 0) & 16 == 0;
                 } else {
                     flag21 = false;
                 }
-                var flag22: Bool = flag21 && !this.hasTunnelAt(cx, n4);
+                var flag22: Bool = flag21 && !this.hasTunnelAt(cx, belowCy);
                 if (flag22) {
                     off.push({ x: 0, y: 1 });
                 }
-                var n5: Int = cy - 1;
+                var aboveCy: Int = cy - 1;
                 var lmap21: LevelMap = this.lmap;
                 var flag23: Bool;
-                if (!(lmap21.hasCollEq(cx, n5, 225, 1))) {
+                if (!(lmap21.hasCollEq(cx, aboveCy, 225, 1))) {
                     var lmap22: LevelMap = this.lmap;
-                    flag23 = ((cx >= 0 && cx < lmap22.wid && n5 >= 0 && n5 < lmap22.hei ? lmap22.decoGrid[cx + n5 * lmap22.wid] : 0)) & 262144 == 0;
+                    flag23 = ((cx >= 0 && cx < lmap22.wid && aboveCy >= 0 && aboveCy < lmap22.hei ? lmap22.decoGrid[cx + aboveCy * lmap22.wid] : 0)) & 262144 == 0;
                 } else {
                     flag23 = false;
                 }
                 var flag24: Bool;
                 if (flag23) {
                     var lmap23: LevelMap = this.lmap;
-                    flag24 = ((cx >= 0 && cx < lmap23.wid && n5 >= 0 && n5 < lmap23.hei ? lmap23.decoGrid[cx + n5 * lmap23.wid] : 0)) & 16384 == 0;
+                    flag24 = ((cx >= 0 && cx < lmap23.wid && aboveCy >= 0 && aboveCy < lmap23.hei ? lmap23.decoGrid[cx + aboveCy * lmap23.wid] : 0)) & 16384 == 0;
                 } else {
                     flag24 = false;
                 }
                 var flag25: Bool;
                 if (flag24) {
                     var lmap24: LevelMap = this.lmap;
-                    flag25 = ((cx >= 0 && cx < lmap24.wid && n5 >= 0 && n5 < lmap24.hei ? lmap24.decoGrid[cx + n5 * lmap24.wid] : 0)) & 32768 == 0;
+                    flag25 = ((cx >= 0 && cx < lmap24.wid && aboveCy >= 0 && aboveCy < lmap24.hei ? lmap24.decoGrid[cx + aboveCy * lmap24.wid] : 0)) & 32768 == 0;
                 } else {
                     flag25 = false;
                 }
                 var flag26: Bool;
                 if (flag25) {
                     var lmap25: LevelMap = this.lmap;
-                    flag26 = ((cx >= 0 && cx < lmap25.wid && n5 >= 0 && n5 < lmap25.hei ? lmap25.decoGrid[cx + n5 * lmap25.wid] : 0)) & 2 == 0;
+                    flag26 = ((cx >= 0 && cx < lmap25.wid && aboveCy >= 0 && aboveCy < lmap25.hei ? lmap25.decoGrid[cx + aboveCy * lmap25.wid] : 0)) & 2 == 0;
                 } else {
                     flag26 = false;
                 }
                 var flag27: Bool;
                 if (flag26) {
                     var lmap26: LevelMap = this.lmap;
-                    flag27 = ((cx >= 0 && cx < lmap26.wid && n5 >= 0 && n5 < lmap26.hei ? lmap26.decoGrid[cx + n5 * lmap26.wid] : 0)) & 16 == 0;
+                    flag27 = ((cx >= 0 && cx < lmap26.wid && aboveCy >= 0 && aboveCy < lmap26.hei ? lmap26.decoGrid[cx + aboveCy * lmap26.wid] : 0)) & 16 == 0;
                 } else {
                     flag27 = false;
                 }
-                var flag28: Bool = flag27 && !this.hasTunnelAt(cx, n5);
+                var flag28: Bool = flag27 && !this.hasTunnelAt(cx, aboveCy);
                 if (flag28) {
                     off.push({ x: 0, y: -1 });
                 }
-                var n6: Int = cx + 1;
+                var rightCx: Int = cx + 1;
                 var lmap27: LevelMap = this.lmap;
                 var flag29: Bool;
-                if (n6 >= 0 && n6 < lmap27.wid && cy >= 0 && cy < lmap27.hei) {
-                    flag29 = (lmap27.collisions[n6 + cy * lmap27.wid]) & 225 == 1;
+                if (rightCx >= 0 && rightCx < lmap27.wid && cy >= 0 && cy < lmap27.hei) {
+                    flag29 = (lmap27.collisions[rightCx + cy * lmap27.wid]) & 225 == 1;
                 } else {
                     flag29 = true;
                 }
                 var flag30: Bool;
                 if (!flag29) {
                     var lmap28: LevelMap = this.lmap;
-                    flag30 = ((n6 >= 0 && n6 < lmap28.wid && cy >= 0 && cy < lmap28.hei ? lmap28.decoGrid[n6 + cy * lmap28.wid] : 0)) & 262144 == 0;
+                    flag30 = ((rightCx >= 0 && rightCx < lmap28.wid && cy >= 0 && cy < lmap28.hei ? lmap28.decoGrid[rightCx + cy * lmap28.wid] : 0)) & 262144 == 0;
                 } else {
                     flag30 = false;
                 }
                 var flag31: Bool;
                 if (flag30) {
                     var lmap29: LevelMap = this.lmap;
-                    flag31 = ((n6 >= 0 && n6 < lmap29.wid && cy >= 0 && cy < lmap29.hei ? lmap29.decoGrid[n6 + cy * lmap29.wid] : 0)) & 16384 == 0;
+                    flag31 = ((rightCx >= 0 && rightCx < lmap29.wid && cy >= 0 && cy < lmap29.hei ? lmap29.decoGrid[rightCx + cy * lmap29.wid] : 0)) & 16384 == 0;
                 } else {
                     flag31 = false;
                 }
                 var flag32: Bool;
                 if (flag31) {
                     var lmap30: LevelMap = this.lmap;
-                    flag32 = ((n6 >= 0 && n6 < lmap30.wid && cy >= 0 && cy < lmap30.hei ? lmap30.decoGrid[n6 + cy * lmap30.wid] : 0)) & 32768 == 0;
+                    flag32 = ((rightCx >= 0 && rightCx < lmap30.wid && cy >= 0 && cy < lmap30.hei ? lmap30.decoGrid[rightCx + cy * lmap30.wid] : 0)) & 32768 == 0;
                 } else {
                     flag32 = false;
                 }
                 var flag33: Bool;
                 if (flag32) {
                     var lmap31: LevelMap = this.lmap;
-                    flag33 = ((n6 >= 0 && n6 < lmap31.wid && cy >= 0 && cy < lmap31.hei ? lmap31.decoGrid[n6 + cy * lmap31.wid] : 0)) & 2 == 0;
+                    flag33 = ((rightCx >= 0 && rightCx < lmap31.wid && cy >= 0 && cy < lmap31.hei ? lmap31.decoGrid[rightCx + cy * lmap31.wid] : 0)) & 2 == 0;
                 } else {
                     flag33 = false;
                 }
                 var flag34: Bool;
                 if (flag33) {
                     var lmap32: LevelMap = this.lmap;
-                    flag34 = ((n6 >= 0 && n6 < lmap32.wid && cy >= 0 && cy < lmap32.hei ? lmap32.decoGrid[n6 + cy * lmap32.wid] : 0)) & 16 == 0;
+                    flag34 = ((rightCx >= 0 && rightCx < lmap32.wid && cy >= 0 && cy < lmap32.hei ? lmap32.decoGrid[rightCx + cy * lmap32.wid] : 0)) & 16 == 0;
                 } else {
                     flag34 = false;
                 }
-                var flag35: Bool = flag34 && !this.hasTunnelAt(n6, cy);
+                var flag35: Bool = flag34 && !this.hasTunnelAt(rightCx, cy);
                 if (flag35) {
                     off.push({ x: 1, y: 0 });
                 }
-                var n7: Int = cx - 1;
+                var leftCx: Int = cx - 1;
                 var lmap33: LevelMap = this.lmap;
                 var flag36: Bool;
-                if (n7 >= 0 && n7 < lmap33.wid && cy >= 0 && cy < lmap33.hei) {
-                        flag36 = lmap33.collisions[n7 + cy * lmap33.wid] & 225 == 1;
+                if (leftCx >= 0 && leftCx < lmap33.wid && cy >= 0 && cy < lmap33.hei) {
+                        flag36 = lmap33.collisions[leftCx + cy * lmap33.wid] & 225 == 1;
                 } else {
                     flag36 = true;
                 }
                 var flag37: Bool;
                 if (!flag36) {
                     var lmap34: LevelMap = this.lmap;
-                    flag37 = ((n7 >= 0 && n7 < lmap34.wid && cy >= 0 && cy < lmap34.hei) ? lmap34.decoGrid[n7 + cy * lmap34.wid] : 0) & 262144 == 0;
+                    flag37 = ((leftCx >= 0 && leftCx < lmap34.wid && cy >= 0 && cy < lmap34.hei) ? lmap34.decoGrid[leftCx + cy * lmap34.wid] : 0) & 262144 == 0;
                 } else {
                     flag37 = false;
                 }
                 var flag38: Bool;
                 if (flag37) {
                     var lmap35: LevelMap = this.lmap;
-                    flag38 = ((n7 >= 0 && n7 < lmap35.wid && cy >= 0 && cy < lmap35.hei) ? lmap35.decoGrid[n7 + cy * lmap35.wid] : 0) & 16384 == 0;
+                    flag38 = ((leftCx >= 0 && leftCx < lmap35.wid && cy >= 0 && cy < lmap35.hei) ? lmap35.decoGrid[leftCx + cy * lmap35.wid] : 0) & 16384 == 0;
                 } else {
                     flag38 = false;
                 }
                 var flag39: Bool;
                 if (flag38) {
                     var lmap36: LevelMap = this.lmap;
-                    flag39 = ((n7 >= 0 && n7 < lmap36.wid && cy >= 0 && cy < lmap36.hei) ? lmap36.decoGrid[n7 + cy * lmap36.wid] : 0) & 32768 == 0;
+                    flag39 = ((leftCx >= 0 && leftCx < lmap36.wid && cy >= 0 && cy < lmap36.hei) ? lmap36.decoGrid[leftCx + cy * lmap36.wid] : 0) & 32768 == 0;
                 } else {
                     flag39 = false;
                 }
                 var flag40: Bool;
                 if (flag39) {
                     var lmap37: LevelMap = this.lmap;
-                    flag40 = ((n7 >= 0 && n7 < lmap37.wid && cy >= 0 && cy < lmap37.hei) ? lmap37.decoGrid[n7 + cy * lmap37.wid] : 0) & 2 == 0;
+                    flag40 = ((leftCx >= 0 && leftCx < lmap37.wid && cy >= 0 && cy < lmap37.hei) ? lmap37.decoGrid[leftCx + cy * lmap37.wid] : 0) & 2 == 0;
                 } else {
                     flag40 = false;
                 }
                 var flag41: Bool;
                 if (flag40) {
                     var lmap38: LevelMap = this.lmap;
-                    flag41 = ((n7 >= 0 && n7 < lmap38.wid && cy >= 0 && cy < lmap38.hei) ? lmap38.decoGrid[n7 + cy * lmap38.wid] : 0) & 16 == 0;
+                    flag41 = ((leftCx >= 0 && leftCx < lmap38.wid && cy >= 0 && cy < lmap38.hei) ? lmap38.decoGrid[leftCx + cy * lmap38.wid] : 0) & 16 == 0;
                 } else {
                     flag41 = false;
                 }
-                var flag42: Bool = flag41 && !this.hasTunnelAt(n7, cy);
+                var flag42: Bool = flag41 && !this.hasTunnelAt(leftCx, cy);
                 if (flag42) {
                     off.push({x:-1, y:0});
                 }
@@ -1454,30 +1454,30 @@ class Sewer extends BiomeDisp {
                 }
                 if (flag3 && cx >= 0 && cx < this.lmap.wid && cy >= 0 && cy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
-                    var n: Int = cx - 1;
-                    flag4 = (n >= 0 && n < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[n + cy * lmap11.wid] : 0) & 65536 == 0;
+                    var leftCx: Int = cx - 1;
+                    flag4 = (leftCx >= 0 && leftCx < lmap11.wid && cy >= 0 && cy < lmap11.hei ? lmap11.decoGrid[leftCx + cy * lmap11.wid] : 0) & 65536 == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap12: LevelMap = this.lmap;
-                    var n2: Int = cx + 1;
-                    flag5 = (n2 >= 0 && n2 < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[n2 + cy * lmap12.wid] : 0) & 65536 == 0;
+                    var rightCx: Int = cx + 1;
+                    flag5 = (rightCx >= 0 && rightCx < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.decoGrid[rightCx + cy * lmap12.wid] : 0) & 65536 == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap13: LevelMap = this.lmap;
-                    var n3: Int = cy + 1;
-                    flag = (cx >= 0 && cx < lmap13.wid && n3 >= 0 && n3 < lmap13.hei ? lmap13.decoGrid[cx + n3 * lmap13.wid] : 0) & 4194304 == 0;
+                    var belowCy: Int = cy + 1;
+                    flag = (cx >= 0 && cx < lmap13.wid && belowCy >= 0 && belowCy < lmap13.hei ? lmap13.decoGrid[cx + belowCy * lmap13.wid] : 0) & 4194304 == 0;
                 } else {
                     flag = false;
                 }
                 if (flag) {
                     var lmap14: LevelMap = this.lmap;
-                    var n4: Int = cx + 1;
-                    var n5: Int = cy - 1;
-                    (n4 >= 0 && n4 < lmap14.wid && n5 >= 0 && n5 < lmap14.hei ? lmap14.decoGrid[n4 + n5 * lmap14.wid] : 0) & 512 == 0;
+                    var rightCx: Int = cx + 1;
+                    var aboveCy: Int = cy - 1;
+                    (rightCx >= 0 && rightCx < lmap14.wid && aboveCy >= 0 && aboveCy < lmap14.hei ? lmap14.decoGrid[rightCx + aboveCy * lmap14.wid] : 0) & 512 == 0;
                 } else {
                     false;
                 }
@@ -1517,92 +1517,92 @@ class Sewer extends BiomeDisp {
             var off: Array<Int> = ([] : Array<Int>);
             var dir: Null<Int>;
             if (offX != 0) {
-                var n6: Int = ny + 1;
+                var nextNy: Int = ny + 1;
                         var flag:Bool = if (onBW) {
                 var flag2:Bool;var flag3:Bool;var flag4:Bool;var flag5:Bool;var flag6:Bool;
                 var lmap2: LevelMap = this.lmap;
-                if (nx >= 0 && nx < lmap2.wid && n6 >= 0 && n6 < lmap2.hei) {
-                    rpColl = lmap2.collisions[nx + n6 * lmap2.wid] & 225 == 1;
+                if (nx >= 0 && nx < lmap2.wid && nextNy >= 0 && nextNy < lmap2.hei) {
+                    rpColl = lmap2.collisions[nx + nextNy * lmap2.wid] & 225 == 1;
                 } else {
                     rpColl = true;
                 }
                 if (!rpColl) {
                     var lmap3: LevelMap = this.lmap;
-                    flag2 = (nx >= 0 && nx < lmap3.wid && n6 >= 0 && n6 < lmap3.hei ? lmap3.decoGrid[nx + n6 * lmap3.wid] : 0) & 262144 == 0;
+                    flag2 = (nx >= 0 && nx < lmap3.wid && nextNy >= 0 && nextNy < lmap3.hei ? lmap3.decoGrid[nx + nextNy * lmap3.wid] : 0) & 262144 == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap4: LevelMap = this.lmap;
-                    flag3 = (nx >= 0 && nx < lmap4.wid && n6 >= 0 && n6 < lmap4.hei ? lmap4.decoGrid[nx + n6 * lmap4.wid] : 0) & 16384 == 0;
+                    flag3 = (nx >= 0 && nx < lmap4.wid && nextNy >= 0 && nextNy < lmap4.hei ? lmap4.decoGrid[nx + nextNy * lmap4.wid] : 0) & 16384 == 0;
                 } else {
                     flag3 = false;
                 }
                 if (flag3) {
                     var lmap5: LevelMap = this.lmap;
-                    flag4 = (nx >= 0 && nx < lmap5.wid && n6 >= 0 && n6 < lmap5.hei ? lmap5.decoGrid[nx + n6 * lmap5.wid] : 0) & 32768 == 0;
+                    flag4 = (nx >= 0 && nx < lmap5.wid && nextNy >= 0 && nextNy < lmap5.hei ? lmap5.decoGrid[nx + nextNy * lmap5.wid] : 0) & 32768 == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap6: LevelMap = this.lmap;
-                    flag5 = (nx >= 0 && nx < lmap6.wid && n6 >= 0 && n6 < lmap6.hei ? lmap6.decoGrid[nx + n6 * lmap6.wid] : 0) & 2 == 0;
+                    flag5 = (nx >= 0 && nx < lmap6.wid && nextNy >= 0 && nextNy < lmap6.hei ? lmap6.decoGrid[nx + nextNy * lmap6.wid] : 0) & 2 == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap7: LevelMap = this.lmap;
-                    flag6 = (nx >= 0 && nx < lmap7.wid && n6 >= 0 && n6 < lmap7.hei ? lmap7.decoGrid[nx + n6 * lmap7.wid] : 0) & 16 == 0;
+                    flag6 = (nx >= 0 && nx < lmap7.wid && nextNy >= 0 && nextNy < lmap7.hei ? lmap7.decoGrid[nx + nextNy * lmap7.wid] : 0) & 16 == 0;
                 } else {
                     flag6 = false;
                 }
-                flag6 && !this.hasTunnelAt(nx, n6);
+                flag6 && !this.hasTunnelAt(nx, nextNy);
             } else {
                 var flag2:Bool;var flag3:Bool;var flag4:Bool;var flag5:Bool;var flag6:Bool; var flag:Bool;
                 var lmap8: LevelMap = this.lmap;
-                if (nx >= 0 && nx < lmap8.wid && n6 >= 0 && n6 < lmap8.hei) {
-                    rpColl = lmap8.collisions[nx + n6 * lmap8.wid] & 225 == 1;
+                if (nx >= 0 && nx < lmap8.wid && nextNy >= 0 && nextNy < lmap8.hei) {
+                    rpColl = lmap8.collisions[nx + nextNy * lmap8.wid] & 225 == 1;
                 } else {
                     rpColl = true;
                 }
                 if (rpColl) {
                     var lmap9: LevelMap = this.lmap;
-                    flag2 = (nx >= 0 && nx < lmap9.wid && n6 >= 0 && n6 < lmap9.hei ? lmap9.decoGrid[nx + n6 * lmap9.wid] : 0) & 262144 == 0;
+                    flag2 = (nx >= 0 && nx < lmap9.wid && nextNy >= 0 && nextNy < lmap9.hei ? lmap9.decoGrid[nx + nextNy * lmap9.wid] : 0) & 262144 == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap10: LevelMap = this.lmap;
-                    flag3 = (nx >= 0 && nx < lmap10.wid && n6 >= 0 && n6 < lmap10.hei ? lmap10.decoGrid[nx + n6 * lmap10.wid] : 0) & 2 == 0;
+                    flag3 = (nx >= 0 && nx < lmap10.wid && nextNy >= 0 && nextNy < lmap10.hei ? lmap10.decoGrid[nx + nextNy * lmap10.wid] : 0) & 2 == 0;
                 } else {
                     flag3 = false;
                 }
-                if (flag3 && nx >= 0 && nx < this.lmap.wid && n6 >= 0 && n6 < this.lmap.hei) {
+                if (flag3 && nx >= 0 && nx < this.lmap.wid && nextNy >= 0 && nextNy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
-                    var n: Int = nx - 1;
-                    flag4 = (n >= 0 && n < lmap11.wid && n6 >= 0 && n6 < lmap11.hei ? lmap11.decoGrid[n + n6 * lmap11.wid] : 0) & 65536 == 0;
+                    var prevNx: Int = nx - 1;
+                    flag4 = (prevNx >= 0 && prevNx < lmap11.wid && nextNy >= 0 && nextNy < lmap11.hei ? lmap11.decoGrid[prevNx + nextNy * lmap11.wid] : 0) & 65536 == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap12: LevelMap = this.lmap;
-                    var n2: Int = nx + 1;
-                    flag5 = (n2 >= 0 && n2 < lmap12.wid && n6 >= 0 && n6 < lmap12.hei ? lmap12.decoGrid[n2 + n6 * lmap12.wid] : 0) & 65536 == 0;
+                    var nextNx: Int = nx + 1;
+                    flag5 = (nextNx >= 0 && nextNx < lmap12.wid && nextNy >= 0 && nextNy < lmap12.hei ? lmap12.decoGrid[nextNx + nextNy * lmap12.wid] : 0) & 65536 == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap13: LevelMap = this.lmap;
-                    var n3: Int = n6 + 1;
-                    flag = (nx >= 0 && nx < lmap13.wid && n3 >= 0 && n3 < lmap13.hei ? lmap13.decoGrid[nx + n3 * lmap13.wid] : 0) & 4194304 == 0;
+                    var nextNextNy: Int = nextNy + 1;
+                    flag = (nx >= 0 && nx < lmap13.wid && nextNextNy >= 0 && nextNextNy < lmap13.hei ? lmap13.decoGrid[nx + nextNextNy * lmap13.wid] : 0) & 4194304 == 0;
                 } else {
                     flag = false;
                 }
                 if (flag) {
                     var lmap14: LevelMap = this.lmap;
-                    var n4: Int = nx + 1;
-                    var n5: Int = n6 - 1;
-                    (n4 >= 0 && n4 < lmap14.wid && n5 >= 0 && n5 < lmap14.hei ? lmap14.decoGrid[n4 + n5 * lmap14.wid] : 0) & 512 == 0;
+                    var nextNx: Int = nx + 1;
+                    var prevNextNy: Int = nextNy - 1;
+                    (nextNx >= 0 && nextNx < lmap14.wid && prevNextNy >= 0 && prevNextNy < lmap14.hei ? lmap14.decoGrid[nextNx + prevNextNy * lmap14.wid] : 0) & 512 == 0;
                 } else {
                     false;
                 }
@@ -1610,92 +1610,92 @@ class Sewer extends BiomeDisp {
                 if (flag) {
                     off.push(1);
                 }
-                var n7: Int = ny - 1;
+                var prevNy: Int = ny - 1;
                         var flag:Bool = if (onBW) {
                 var flag2:Bool;var flag3:Bool;var flag4:Bool;var flag5:Bool;var flag6:Bool;
                 var lmap2: LevelMap = this.lmap;
-                if (nx >= 0 && nx < lmap2.wid && n7 >= 0 && n7 < lmap2.hei) {
-                    rpColl = lmap2.collisions[nx + n7 * lmap2.wid] & 225 == 1;
+                if (nx >= 0 && nx < lmap2.wid && prevNy >= 0 && prevNy < lmap2.hei) {
+                    rpColl = lmap2.collisions[nx + prevNy * lmap2.wid] & 225 == 1;
                 } else {
                     rpColl = true;
                 }
                 if (!rpColl) {
                     var lmap3: LevelMap = this.lmap;
-                    flag2 = (nx >= 0 && nx < lmap3.wid && n7 >= 0 && n7 < lmap3.hei ? lmap3.decoGrid[nx + n7 * lmap3.wid] : 0) & 262144 == 0;
+                    flag2 = (nx >= 0 && nx < lmap3.wid && prevNy >= 0 && prevNy < lmap3.hei ? lmap3.decoGrid[nx + prevNy * lmap3.wid] : 0) & 262144 == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap4: LevelMap = this.lmap;
-                    flag3 = (nx >= 0 && nx < lmap4.wid && n7 >= 0 && n7 < lmap4.hei ? lmap4.decoGrid[nx + n7 * lmap4.wid] : 0) & 16384 == 0;
+                    flag3 = (nx >= 0 && nx < lmap4.wid && prevNy >= 0 && prevNy < lmap4.hei ? lmap4.decoGrid[nx + prevNy * lmap4.wid] : 0) & 16384 == 0;
                 } else {
                     flag3 = false;
                 }
                 if (flag3) {
                     var lmap5: LevelMap = this.lmap;
-                    flag4 = (nx >= 0 && nx < lmap5.wid && n7 >= 0 && n7 < lmap5.hei ? lmap5.decoGrid[nx + n7 * lmap5.wid] : 0) & 32768 == 0;
+                    flag4 = (nx >= 0 && nx < lmap5.wid && prevNy >= 0 && prevNy < lmap5.hei ? lmap5.decoGrid[nx + prevNy * lmap5.wid] : 0) & 32768 == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap6: LevelMap = this.lmap;
-                    flag5 = (nx >= 0 && nx < lmap6.wid && n7 >= 0 && n7 < lmap6.hei ? lmap6.decoGrid[nx + n7 * lmap6.wid] : 0) & 2 == 0;
+                    flag5 = (nx >= 0 && nx < lmap6.wid && prevNy >= 0 && prevNy < lmap6.hei ? lmap6.decoGrid[nx + prevNy * lmap6.wid] : 0) & 2 == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap7: LevelMap = this.lmap;
-                    flag6 = (nx >= 0 && nx < lmap7.wid && n7 >= 0 && n7 < lmap7.hei ? lmap7.decoGrid[nx + n7 * lmap7.wid] : 0) & 16 == 0;
+                    flag6 = (nx >= 0 && nx < lmap7.wid && prevNy >= 0 && prevNy < lmap7.hei ? lmap7.decoGrid[nx + prevNy * lmap7.wid] : 0) & 16 == 0;
                 } else {
                     flag6 = false;
                 }
-                flag6 && !this.hasTunnelAt(nx, n7);
+                flag6 && !this.hasTunnelAt(nx, prevNy);
             } else {
                 var flag2:Bool;var flag3:Bool;var flag4:Bool;var flag5:Bool;var flag6:Bool; var flag:Bool;
                 var lmap8: LevelMap = this.lmap;
-                if (nx >= 0 && nx < lmap8.wid && n7 >= 0 && n7 < lmap8.hei) {
-                    rpColl = lmap8.collisions[nx + n7 * lmap8.wid] & 225 == 1;
+                if (nx >= 0 && nx < lmap8.wid && prevNy >= 0 && prevNy < lmap8.hei) {
+                    rpColl = lmap8.collisions[nx + prevNy * lmap8.wid] & 225 == 1;
                 } else {
                     rpColl = true;
                 }
                 if (rpColl) {
                     var lmap9: LevelMap = this.lmap;
-                    flag2 = (nx >= 0 && nx < lmap9.wid && n7 >= 0 && n7 < lmap9.hei ? lmap9.decoGrid[nx + n7 * lmap9.wid] : 0) & 262144 == 0;
+                    flag2 = (nx >= 0 && nx < lmap9.wid && prevNy >= 0 && prevNy < lmap9.hei ? lmap9.decoGrid[nx + prevNy * lmap9.wid] : 0) & 262144 == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap10: LevelMap = this.lmap;
-                    flag3 = (nx >= 0 && nx < lmap10.wid && n7 >= 0 && n7 < lmap10.hei ? lmap10.decoGrid[nx + n7 * lmap10.wid] : 0) & 2 == 0;
+                    flag3 = (nx >= 0 && nx < lmap10.wid && prevNy >= 0 && prevNy < lmap10.hei ? lmap10.decoGrid[nx + prevNy * lmap10.wid] : 0) & 2 == 0;
                 } else {
                     flag3 = false;
                 }
-                if (flag3 && nx >= 0 && nx < this.lmap.wid && n7 >= 0 && n7 < this.lmap.hei) {
+                if (flag3 && nx >= 0 && nx < this.lmap.wid && prevNy >= 0 && prevNy < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
-                    var n: Int = nx - 1;
-                    flag4 = (n >= 0 && n < lmap11.wid && n7 >= 0 && n7 < lmap11.hei ? lmap11.decoGrid[n + n7 * lmap11.wid] : 0) & 65536 == 0;
+                    var prevNx: Int = nx - 1;
+                    flag4 = (prevNx >= 0 && prevNx < lmap11.wid && prevNy >= 0 && prevNy < lmap11.hei ? lmap11.decoGrid[prevNx + prevNy * lmap11.wid] : 0) & 65536 == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap12: LevelMap = this.lmap;
-                    var n2: Int = nx + 1;
-                    flag5 = (n2 >= 0 && n2 < lmap12.wid && n7 >= 0 && n7 < lmap12.hei ? lmap12.decoGrid[n2 + n7 * lmap12.wid] : 0) & 65536 == 0;
+                    var nextNx: Int = nx + 1;
+                    flag5 = (nextNx >= 0 && nextNx < lmap12.wid && prevNy >= 0 && prevNy < lmap12.hei ? lmap12.decoGrid[nextNx + prevNy * lmap12.wid] : 0) & 65536 == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap13: LevelMap = this.lmap;
-                    var n3: Int = n7 + 1;
-                    flag = (nx >= 0 && nx < lmap13.wid && n3 >= 0 && n3 < lmap13.hei ? lmap13.decoGrid[nx + n3 * lmap13.wid] : 0) & 4194304 == 0;
+                    var nextPrevNy: Int = prevNy + 1;
+                    flag = (nx >= 0 && nx < lmap13.wid && nextPrevNy >= 0 && nextPrevNy < lmap13.hei ? lmap13.decoGrid[nx + nextPrevNy * lmap13.wid] : 0) & 4194304 == 0;
                 } else {
                     flag = false;
                 }
                 if (flag) {
                     var lmap14: LevelMap = this.lmap;
-                    var n4: Int = nx + 1;
-                    var n5: Int = n7 - 1;
-                    (n4 >= 0 && n4 < lmap14.wid && n5 >= 0 && n5 < lmap14.hei ? lmap14.decoGrid[n4 + n5 * lmap14.wid] : 0) & 512 == 0;
+                    var nextNx: Int = nx + 1;
+                    var prevPrevNy: Int = prevNy - 1;
+                    (nextNx >= 0 && nextNx < lmap14.wid && prevPrevNy >= 0 && prevPrevNy < lmap14.hei ? lmap14.decoGrid[nextNx + prevPrevNy * lmap14.wid] : 0) & 512 == 0;
                 } else {
                     false;
                 }
@@ -1703,16 +1703,16 @@ class Sewer extends BiomeDisp {
                 if (flag) {
                     off.push(-1);
                 }
-                var flag2:Bool;
+                var rollOk:Bool;
                 if (off.length == 2) {
                     var rng3: Rand = this.rng;
                     var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
                     rng3.seed = seed2;
-                    flag2 = ((Std.int(seed2) & 1073741823) : Int) % 100 < probaDivergence;
+                    rollOk = ((Std.int(seed2) & 1073741823) : Int) % 100 < probaDivergence;
                 } else {
-                    flag2 = false;
+                    rollOk = false;
                 }
-                if (flag2) {
+                if (rollOk) {
                     this.setPipes(last, 0, 1, onBW);
                     this.setPipes(last, 0, -1, onBW);
                 } else {
@@ -1723,92 +1723,92 @@ class Sewer extends BiomeDisp {
                 }
             } else {
                 if (offY != 0) {
-                    var n8: Int = nx + 1;
+                    var nextNx: Int = nx + 1;
                         var flag:Bool = if (onBW) {
                 var flag2:Bool;var flag3:Bool;var flag4:Bool;var flag5:Bool;var flag6:Bool;
                 var lmap2: LevelMap = this.lmap;
-                if (n8 >= 0 && n8 < lmap2.wid && ny >= 0 && ny < lmap2.hei) {
-                    rpColl = lmap2.collisions[n8 + ny * lmap2.wid] & 225 == 1;
+                if (nextNx >= 0 && nextNx < lmap2.wid && ny >= 0 && ny < lmap2.hei) {
+                    rpColl = lmap2.collisions[nextNx + ny * lmap2.wid] & 225 == 1;
                 } else {
                     rpColl = true;
                 }
                 if (!rpColl) {
                     var lmap3: LevelMap = this.lmap;
-                    flag2 = (n8 >= 0 && n8 < lmap3.wid && ny >= 0 && ny < lmap3.hei ? lmap3.decoGrid[n8 + ny * lmap3.wid] : 0) & 262144 == 0;
+                    flag2 = (nextNx >= 0 && nextNx < lmap3.wid && ny >= 0 && ny < lmap3.hei ? lmap3.decoGrid[nextNx + ny * lmap3.wid] : 0) & 262144 == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap4: LevelMap = this.lmap;
-                    flag3 = (n8 >= 0 && n8 < lmap4.wid && ny >= 0 && ny < lmap4.hei ? lmap4.decoGrid[n8 + ny * lmap4.wid] : 0) & 16384 == 0;
+                    flag3 = (nextNx >= 0 && nextNx < lmap4.wid && ny >= 0 && ny < lmap4.hei ? lmap4.decoGrid[nextNx + ny * lmap4.wid] : 0) & 16384 == 0;
                 } else {
                     flag3 = false;
                 }
                 if (flag3) {
                     var lmap5: LevelMap = this.lmap;
-                    flag4 = (n8 >= 0 && n8 < lmap5.wid && ny >= 0 && ny < lmap5.hei ? lmap5.decoGrid[n8 + ny * lmap5.wid] : 0) & 32768 == 0;
+                    flag4 = (nextNx >= 0 && nextNx < lmap5.wid && ny >= 0 && ny < lmap5.hei ? lmap5.decoGrid[nextNx + ny * lmap5.wid] : 0) & 32768 == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap6: LevelMap = this.lmap;
-                    flag5 = (n8 >= 0 && n8 < lmap6.wid && ny >= 0 && ny < lmap6.hei ? lmap6.decoGrid[n8 + ny * lmap6.wid] : 0) & 2 == 0;
+                    flag5 = (nextNx >= 0 && nextNx < lmap6.wid && ny >= 0 && ny < lmap6.hei ? lmap6.decoGrid[nextNx + ny * lmap6.wid] : 0) & 2 == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap7: LevelMap = this.lmap;
-                    flag6 = (n8 >= 0 && n8 < lmap7.wid && ny >= 0 && ny < lmap7.hei ? lmap7.decoGrid[n8 + ny * lmap7.wid] : 0) & 16 == 0;
+                    flag6 = (nextNx >= 0 && nextNx < lmap7.wid && ny >= 0 && ny < lmap7.hei ? lmap7.decoGrid[nextNx + ny * lmap7.wid] : 0) & 16 == 0;
                 } else {
                     flag6 = false;
                 }
-                flag6 && !this.hasTunnelAt(n8, ny);
+                flag6 && !this.hasTunnelAt(nextNx, ny);
             } else {
                 var flag2:Bool;var flag3:Bool;var flag4:Bool;var flag5:Bool;var flag6:Bool; var flag:Bool;
                 var lmap8: LevelMap = this.lmap;
-                if (n8 >= 0 && n8 < lmap8.wid && ny >= 0 && ny < lmap8.hei) {
-                    rpColl = lmap8.collisions[n8 + ny * lmap8.wid] & 225 == 1;
+                if (nextNx >= 0 && nextNx < lmap8.wid && ny >= 0 && ny < lmap8.hei) {
+                    rpColl = lmap8.collisions[nextNx + ny * lmap8.wid] & 225 == 1;
                 } else {
                     rpColl = true;
                 }
                 if (rpColl) {
                     var lmap9: LevelMap = this.lmap;
-                    flag2 = (n8 >= 0 && n8 < lmap9.wid && ny >= 0 && ny < lmap9.hei ? lmap9.decoGrid[n8 + ny * lmap9.wid] : 0) & 262144 == 0;
+                    flag2 = (nextNx >= 0 && nextNx < lmap9.wid && ny >= 0 && ny < lmap9.hei ? lmap9.decoGrid[nextNx + ny * lmap9.wid] : 0) & 262144 == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap10: LevelMap = this.lmap;
-                    flag3 = (n8 >= 0 && n8 < lmap10.wid && ny >= 0 && ny < lmap10.hei ? lmap10.decoGrid[n8 + ny * lmap10.wid] : 0) & 2 == 0;
+                    flag3 = (nextNx >= 0 && nextNx < lmap10.wid && ny >= 0 && ny < lmap10.hei ? lmap10.decoGrid[nextNx + ny * lmap10.wid] : 0) & 2 == 0;
                 } else {
                     flag3 = false;
                 }
-                if (flag3 && n8 >= 0 && n8 < this.lmap.wid && ny >= 0 && ny < this.lmap.hei) {
+                if (flag3 && nextNx >= 0 && nextNx < this.lmap.wid && ny >= 0 && ny < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
-                    var n: Int = n8 - 1;
-                    flag4 = (n >= 0 && n < lmap11.wid && ny >= 0 && ny < lmap11.hei ? lmap11.decoGrid[n + ny * lmap11.wid] : 0) & 65536 == 0;
+                    var prevNextNx: Int = nextNx - 1;
+                    flag4 = (prevNextNx >= 0 && prevNextNx < lmap11.wid && ny >= 0 && ny < lmap11.hei ? lmap11.decoGrid[prevNextNx + ny * lmap11.wid] : 0) & 65536 == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap12: LevelMap = this.lmap;
-                    var n2: Int = n8 + 1;
-                    flag5 = (n2 >= 0 && n2 < lmap12.wid && ny >= 0 && ny < lmap12.hei ? lmap12.decoGrid[n2 + ny * lmap12.wid] : 0) & 65536 == 0;
+                    var nextNextNx: Int = nextNx + 1;
+                    flag5 = (nextNextNx >= 0 && nextNextNx < lmap12.wid && ny >= 0 && ny < lmap12.hei ? lmap12.decoGrid[nextNextNx + ny * lmap12.wid] : 0) & 65536 == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap13: LevelMap = this.lmap;
-                    var n3: Int = ny + 1;
-                    flag = (n8 >= 0 && n8 < lmap13.wid && n3 >= 0 && n3 < lmap13.hei ? lmap13.decoGrid[n8 + n3 * lmap13.wid] : 0) & 4194304 == 0;
+                    var nextNy: Int = ny + 1;
+                    flag = (nextNx >= 0 && nextNx < lmap13.wid && nextNy >= 0 && nextNy < lmap13.hei ? lmap13.decoGrid[nextNx + nextNy * lmap13.wid] : 0) & 4194304 == 0;
                 } else {
                     flag = false;
                 }
                 if (flag) {
                     var lmap14: LevelMap = this.lmap;
-                    var n4: Int = n8 + 1;
-                    var n5: Int = ny - 1;
-                    (n4 >= 0 && n4 < lmap14.wid && n5 >= 0 && n5 < lmap14.hei ? lmap14.decoGrid[n4 + n5 * lmap14.wid] : 0) & 512 == 0;
+                    var nextNextNx: Int = nextNx + 1;
+                    var prevNy: Int = ny - 1;
+                    (nextNextNx >= 0 && nextNextNx < lmap14.wid && prevNy >= 0 && prevNy < lmap14.hei ? lmap14.decoGrid[nextNextNx + prevNy * lmap14.wid] : 0) & 512 == 0;
                 } else {
                     false;
                 }
@@ -1816,92 +1816,92 @@ class Sewer extends BiomeDisp {
                 if (flag) {
                         off.push(1);
                     }
-                    var n9: Int = nx - 1;
+                    var prevNx: Int = nx - 1;
                         var flag:Bool = if (onBW) {
                 var flag2:Bool;var flag3:Bool;var flag4:Bool;var flag5:Bool;var flag6:Bool;
                 var lmap2: LevelMap = this.lmap;
-                if (n9 >= 0 && n9 < lmap2.wid && ny >= 0 && ny < lmap2.hei) {
-                    rpColl = lmap2.collisions[n9 + ny * lmap2.wid] & 225 == 1;
+                if (prevNx >= 0 && prevNx < lmap2.wid && ny >= 0 && ny < lmap2.hei) {
+                    rpColl = lmap2.collisions[prevNx + ny * lmap2.wid] & 225 == 1;
                 } else {
                     rpColl = true;
                 }
                 if (!rpColl) {
                     var lmap3: LevelMap = this.lmap;
-                    flag2 = (n9 >= 0 && n9 < lmap3.wid && ny >= 0 && ny < lmap3.hei ? lmap3.decoGrid[n9 + ny * lmap3.wid] : 0) & 262144 == 0;
+                    flag2 = (prevNx >= 0 && prevNx < lmap3.wid && ny >= 0 && ny < lmap3.hei ? lmap3.decoGrid[prevNx + ny * lmap3.wid] : 0) & 262144 == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap4: LevelMap = this.lmap;
-                    flag3 = (n9 >= 0 && n9 < lmap4.wid && ny >= 0 && ny < lmap4.hei ? lmap4.decoGrid[n9 + ny * lmap4.wid] : 0) & 16384 == 0;
+                    flag3 = (prevNx >= 0 && prevNx < lmap4.wid && ny >= 0 && ny < lmap4.hei ? lmap4.decoGrid[prevNx + ny * lmap4.wid] : 0) & 16384 == 0;
                 } else {
                     flag3 = false;
                 }
                 if (flag3) {
                     var lmap5: LevelMap = this.lmap;
-                    flag4 = (n9 >= 0 && n9 < lmap5.wid && ny >= 0 && ny < lmap5.hei ? lmap5.decoGrid[n9 + ny * lmap5.wid] : 0) & 32768 == 0;
+                    flag4 = (prevNx >= 0 && prevNx < lmap5.wid && ny >= 0 && ny < lmap5.hei ? lmap5.decoGrid[prevNx + ny * lmap5.wid] : 0) & 32768 == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap6: LevelMap = this.lmap;
-                    flag5 = (n9 >= 0 && n9 < lmap6.wid && ny >= 0 && ny < lmap6.hei ? lmap6.decoGrid[n9 + ny * lmap6.wid] : 0) & 2 == 0;
+                    flag5 = (prevNx >= 0 && prevNx < lmap6.wid && ny >= 0 && ny < lmap6.hei ? lmap6.decoGrid[prevNx + ny * lmap6.wid] : 0) & 2 == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap7: LevelMap = this.lmap;
-                    flag6 = (n9 >= 0 && n9 < lmap7.wid && ny >= 0 && ny < lmap7.hei ? lmap7.decoGrid[n9 + ny * lmap7.wid] : 0) & 16 == 0;
+                    flag6 = (prevNx >= 0 && prevNx < lmap7.wid && ny >= 0 && ny < lmap7.hei ? lmap7.decoGrid[prevNx + ny * lmap7.wid] : 0) & 16 == 0;
                 } else {
                     flag6 = false;
                 }
-                flag6 && !this.hasTunnelAt(n9, ny);
+                flag6 && !this.hasTunnelAt(prevNx, ny);
             } else {
                 var flag2:Bool;var flag3:Bool;var flag4:Bool;var flag5:Bool;var flag6:Bool; var flag:Bool;
                 var lmap8: LevelMap = this.lmap;
-                if (n9 >= 0 && n9 < lmap8.wid && ny >= 0 && ny < lmap8.hei) {
-                    rpColl = lmap8.collisions[n9 + ny * lmap8.wid] & 225 == 1;
+                if (prevNx >= 0 && prevNx < lmap8.wid && ny >= 0 && ny < lmap8.hei) {
+                    rpColl = lmap8.collisions[prevNx + ny * lmap8.wid] & 225 == 1;
                 } else {
                     rpColl = true;
                 }
                 if (rpColl) {
                     var lmap9: LevelMap = this.lmap;
-                    flag2 = (n9 >= 0 && n9 < lmap9.wid && ny >= 0 && ny < lmap9.hei ? lmap9.decoGrid[n9 + ny * lmap9.wid] : 0) & 262144 == 0;
+                    flag2 = (prevNx >= 0 && prevNx < lmap9.wid && ny >= 0 && ny < lmap9.hei ? lmap9.decoGrid[prevNx + ny * lmap9.wid] : 0) & 262144 == 0;
                 } else {
                     flag2 = false;
                 }
                 if (flag2) {
                     var lmap10: LevelMap = this.lmap;
-                    flag3 = (n9 >= 0 && n9 < lmap10.wid && ny >= 0 && ny < lmap10.hei ? lmap10.decoGrid[n9 + ny * lmap10.wid] : 0) & 2 == 0;
+                    flag3 = (prevNx >= 0 && prevNx < lmap10.wid && ny >= 0 && ny < lmap10.hei ? lmap10.decoGrid[prevNx + ny * lmap10.wid] : 0) & 2 == 0;
                 } else {
                     flag3 = false;
                 }
-                if (flag3 && n9 >= 0 && n9 < this.lmap.wid && ny >= 0 && ny < this.lmap.hei) {
+                if (flag3 && prevNx >= 0 && prevNx < this.lmap.wid && ny >= 0 && ny < this.lmap.hei) {
                     var lmap11: LevelMap = this.lmap;
-                    var n: Int = n9 - 1;
-                    flag4 = (n >= 0 && n < lmap11.wid && ny >= 0 && ny < lmap11.hei ? lmap11.decoGrid[n + ny * lmap11.wid] : 0) & 65536 == 0;
+                    var prevPrevNx: Int = prevNx - 1;
+                    flag4 = (prevPrevNx >= 0 && prevPrevNx < lmap11.wid && ny >= 0 && ny < lmap11.hei ? lmap11.decoGrid[prevPrevNx + ny * lmap11.wid] : 0) & 65536 == 0;
                 } else {
                     flag4 = false;
                 }
                 if (flag4) {
                     var lmap12: LevelMap = this.lmap;
-                    var n2: Int = n9 + 1;
-                    flag5 = (n2 >= 0 && n2 < lmap12.wid && ny >= 0 && ny < lmap12.hei ? lmap12.decoGrid[n2 + ny * lmap12.wid] : 0) & 65536 == 0;
+                    var nextPrevNx: Int = prevNx + 1;
+                    flag5 = (nextPrevNx >= 0 && nextPrevNx < lmap12.wid && ny >= 0 && ny < lmap12.hei ? lmap12.decoGrid[nextPrevNx + ny * lmap12.wid] : 0) & 65536 == 0;
                 } else {
                     flag5 = false;
                 }
                 if (flag5) {
                     var lmap13: LevelMap = this.lmap;
-                    var n3: Int = ny + 1;
-                    flag = (n9 >= 0 && n9 < lmap13.wid && n3 >= 0 && n3 < lmap13.hei ? lmap13.decoGrid[n9 + n3 * lmap13.wid] : 0) & 4194304 == 0;
+                    var nextNy: Int = ny + 1;
+                    flag = (prevNx >= 0 && prevNx < lmap13.wid && nextNy >= 0 && nextNy < lmap13.hei ? lmap13.decoGrid[prevNx + nextNy * lmap13.wid] : 0) & 4194304 == 0;
                 } else {
                     flag = false;
                 }
                 if (flag) {
                     var lmap14: LevelMap = this.lmap;
-                    var n4: Int = n9 + 1;
-                    var n5: Int = ny - 1;
-                    (n4 >= 0 && n4 < lmap14.wid && n5 >= 0 && n5 < lmap14.hei ? lmap14.decoGrid[n4 + n5 * lmap14.wid] : 0) & 512 == 0;
+                    var nextPrevNx: Int = prevNx + 1;
+                    var prevNy: Int = ny - 1;
+                    (nextPrevNx >= 0 && nextPrevNx < lmap14.wid && prevNy >= 0 && prevNy < lmap14.hei ? lmap14.decoGrid[nextPrevNx + prevNy * lmap14.wid] : 0) & 512 == 0;
                 } else {
                     false;
                 }
@@ -1909,16 +1909,16 @@ class Sewer extends BiomeDisp {
                 if (flag) {
                         off.push(-1);
                     }
-                var flag2:Bool;
+                var rollOk:Bool;
                     if (off.length == 2) {
                         var rng4: Rand = this.rng;
                         var seed3: Float = (rng4.seed * 16807.0) % 2147483647.0;
                         rng4.seed = seed3;
-                        flag2 = ((Std.int(seed3) & 1073741823) : Int) % 100 < probaDivergence;
+                        rollOk = ((Std.int(seed3) & 1073741823) : Int) % 100 < probaDivergence;
                     } else {
-                        flag2 = false;
+                        rollOk = false;
                     }
-                    if (flag2) {
+                    if (rollOk) {
                         this.setPipes(last, 1, 0, onBW);
                         this.setPipes(last, -1, 0, onBW);
                     } else {
@@ -1935,11 +1935,11 @@ class Sewer extends BiomeDisp {
     public function drawPipe(cx: Int, cy: Int, childs: Array<DynElem>): { var childs: Array<DynElem>; var cx: Int; var cy: Int; } {
         var pipe: { var childs: Array<DynElem>; var cx: Int; var cy: Int; } = { cx: cx, cy: cy, childs: childs };
         var lmap: LevelMap = this.lmap;
-        var n: Int = cx + cy * lmap.wid;
+        var cellIdx: Int = cx + cy * lmap.wid;
         var decoGrid: Array<Int> = lmap.decoGrid;
         var varrmw: Int;
-        varrmw = decoGrid[n];
-        decoGrid[n] = varrmw | 262144;
+        varrmw = decoGrid[cellIdx];
+        decoGrid[cellIdx] = varrmw | 262144;
         return pipe;
     }
 
@@ -1970,7 +1970,7 @@ class Sewer extends BiomeDisp {
                 x2_2 = x2;
             }
         }
-        var n2: Int = n | Std.int(x2_2 * 255.0 + 0.499) << 16;
+        var color: Int = n | Std.int(x2_2 * 255.0 + 0.499) << 16;
         var y2: Float = smokeColor.y;
         var y2_2: Float;
         if (y2 < 0.0) {
@@ -1982,7 +1982,7 @@ class Sewer extends BiomeDisp {
                 y2_2 = y2;
             }
         }
-        var n3: Int = n2 | Std.int(y2_2 * 255.0 + 0.499) << 8;
+        var n3: Int = color | Std.int(y2_2 * 255.0 + 0.499) << 8;
         var z2: Float = smokeColor.z;
         var z2_2: Float;
         if (z2 < 0.0) {
@@ -2123,24 +2123,24 @@ class Sewer extends BiomeDisp {
     public override function renderFrontCorner(type: CornerType, cx: Int, cy: Int, wid: Int, hei: Int, stonePF: Bool): Void {
         super.renderFrontCorner(type, cx, cy, wid, hei, stonePF);
         if (this.old) {
-            var flag: Bool;
+            var stonePF2: Bool;
             if (!stonePF) {
                 var lmap: LevelMap;
                 lmap = this.lmap;
-                var n: Int;
-                n = cx + cy * lmap.wid;
-                if (n >= lmap.fastSpots.length) {
-                    flag = false;
+                var cellIdx: Int;
+                cellIdx = cx + cy * lmap.wid;
+                if (cellIdx >= lmap.fastSpots.length) {
+                    stonePF2 = false;
                 } else {
                     var fastSpot: SpotFlags;
-                    fastSpot = lmap.fastSpots[n];
+                    fastSpot = lmap.fastSpots[cellIdx];
                     var spotK2: Int = 5;
-                    if (fastSpot != null && (spotK2 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK2 != 0) { flag = true; } else { flag = false; }
+                    if (fastSpot != null && (spotK2 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK2 != 0) { stonePF2 = true; } else { stonePF2 = false; }
                 }
             } else {
-                flag = true;
+                stonePF2 = true;
             }
-            if (flag) {
+            if (stonePF2) {
                 return;
             }
             var tname: String = "web";

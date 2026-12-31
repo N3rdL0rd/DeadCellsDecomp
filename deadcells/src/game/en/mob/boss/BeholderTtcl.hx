@@ -118,16 +118,16 @@ class BeholderTtcl extends en.Mob {
                     oldSkillInfos = super.getOldSkillInfos("sweep");
                     var n: Int;
                     n = 0;
-                    var get2: Array<en.mob.boss.BeholderTtcl>;
-                    get2 = cast this._level.entitiesByClass.get(31357);
+                    var beholderTtcls: Array<en.mob.boss.BeholderTtcl>;
+                    beholderTtcls = cast this._level.entitiesByClass.get(31357);
                     while (true) {
-                        if (n >= get2.length) {
+                        if (n >= beholderTtcls.length) {
                             break;
                         }
-                        var get4: en.mob.boss.BeholderTtcl;
-                        get4 = get2[n];
+                        var beholderTtcl: en.mob.boss.BeholderTtcl;
+                        beholderTtcl = beholderTtcls[n];
                         n++;
-                        get4.sweepAtk.startCooldown(oldSkillInfos.coolDown * (0.45 + Math.random() * 0.10000000000000003));
+                        beholderTtcl.sweepAtk.startCooldown(oldSkillInfos.coolDown * (0.45 + Math.random() * 0.10000000000000003));
                     }
                 }
             case "levelUp":
@@ -158,9 +158,9 @@ class BeholderTtcl extends en.Mob {
                     default: "A";
                 }
                 this.idLevel = idLevel;
-                var get3: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
-                var str: String = "groundTentacleIdle" + this.idLevel;
-                super.initSprite(get3, str, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
+                var lib: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
+                var group: String = "groundTentacleIdle" + this.idLevel;
+                super.initSprite(lib, group, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.beholder_n));
                 this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
                 this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
                 this.sprScaleY = (this._isInGround ? 0.0 : 1.0);
@@ -189,8 +189,8 @@ class BeholderTtcl extends en.Mob {
                     this.strokeAtk.startCooldown(null);
                     var strokeAtk: tool.skill.OldMobSkill;
                     strokeAtk = this.strokeAtk;
-                    var value: Float;
-                    value = 1.0 + Math.random();
+                    var rand: Float;
+                    rand = 1.0 + Math.random();
                     var value2: Float;
                     switch (this.bLevel) {
                         case 1:
@@ -202,7 +202,7 @@ class BeholderTtcl extends en.Mob {
                         default:
                             throw "this bLevel " + this.bLevel + " is not handled";
                     }
-                    strokeAtk.coolDownF *= value * value2;
+                    strokeAtk.coolDownF *= rand * value2;
                 }
         }
     }
@@ -215,8 +215,8 @@ class BeholderTtcl extends en.Mob {
         }
         if ((x == 23 || x == 8 || x == 15) && this.isStrokeAttk) {
             if (isActive) {
-                var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("offGround"));
-                this.timeLeftOffGround = (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps;
+                var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("offGround"));
+                this.timeLeftOffGround = (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps;
                 this.cd.unset("offGround");
                 this.fxSweep.get_anim().genSpeed = 0.0;
             } else {
@@ -530,7 +530,7 @@ class BeholderTtcl extends en.Mob {
             this.unlockAi();
             this.strokeAtk.startCooldown(null);
             var arg0StrokeAtk: tool.skill.OldMobSkill = this.strokeAtk;
-            var value3: Float = 1.0 + Math.random();
+            var rand: Float = 1.0 + Math.random();
             var arg0BLevel: Int = this.bLevel;
             switch (arg0BLevel) {
                 case 1:
@@ -542,7 +542,7 @@ class BeholderTtcl extends en.Mob {
                 default:
                     throw "this bLevel " + this.bLevel + " is not handled";
             }
-            arg0StrokeAtk.coolDownF *= value3 * value2;
+            arg0StrokeAtk.coolDownF *= rand * value2;
         }
     };
         this.strokeAtk.canUse = function(): Bool {
@@ -569,13 +569,13 @@ class BeholderTtcl extends en.Mob {
         }
         this.sweepBeginX = sweepBeginX;
         var aTarget: Entity = this.aTarget;
-        var value4: Float = aTarget.cx + aTarget.xr;
-        var value5: Float = aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei;
+        var aTargetCellX: Float = aTarget.cx + aTarget.xr;
+        var aTargetCenterY: Float = aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei;
         var value6: Float = this.sweepBeginX + 0.5;
         var value7: Float = this.aTarget.cy + 0.5;
-        var value8: Float = Math.sqrt((value4 - value6) * (value4 - value6) + (value5 - value7) * (value5 - value7));
+        var dist: Float = Math.sqrt((aTargetCellX - value6) * (aTargetCellX - value6) + (aTargetCenterY - value7) * (aTargetCenterY - value7));
         var propsDistance: Float = cast(inf2.props.distance, Float);
-        if (value8 < propsDistance) {
+        if (dist < propsDistance) {
             var sweepBeginX2: Int = this.sweepBeginX;
             if (sweepBeginX2 == this.get_pf().left + 1) {
                 pf2 = this.get_pf();
@@ -816,17 +816,17 @@ class BeholderTtcl extends en.Mob {
             while (reset.hasNext()) {
                 var next: Entity;
                 next = reset.next();
-                var value: Float;
+                var distSq: Float;
                 if (next == null) {
-                    value = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value2: Float;
-                    value2 = this.cx + this.xr - (next.cx + next.xr);
-                    var value3: Float;
-                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (next.cy + next.yr - 0.020833333333333332 * next.hei);
-                    value = value2 * value2 + value3 * value3;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (next.cx + next.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (next.cy + next.yr - 0.020833333333333332 * next.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                if (value <= 9.0) {
+                if (distSq <= 9.0) {
                     var dir2: Int = (next == null ? this.dir : ((next.cx + next.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                     if (dir2 == this.dir) {
                         this.hitSweep(next);
@@ -1001,11 +1001,11 @@ class BeholderTtcl extends en.Mob {
                             value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + sweepArea.y;
                         }
                     }
-                    var value11: Float;
-                    value11 = (e.cx + e.xr) * 24.0;
-                    var value12: Float;
-                    value12 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (sweepArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (sweepArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+                    var eX: Float;
+                    eX = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float;
+                    eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (sweepArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (sweepArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                 } else {
                     var value13: Float;
                     if (sweepArea.relativeTo == null) {
@@ -1080,8 +1080,8 @@ class BeholderTtcl extends en.Mob {
             eCd.setF("recentContact", 0.3 * e.cd.baseFps, false);
             var adjustedWeightFactor: Float = super.getAdjustedWeightFactor(e);
             var pow: Float = (adjustedWeightFactor > 1.0 ? 1.0 : adjustedWeightFactor);
-            var value17: Float = (0.3 + Math.random() * 0.04999999999999999) * ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) * pow;
-            e.bump(value17, 0.0, null);
+            var rand: Float = (0.3 + Math.random() * 0.04999999999999999) * ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) * pow;
+            e.bump(rand, 0.0, null);
             if (Std.is(e, en.Hero)) {
                 Boot.ME.slowMo(0.4, 0.3, true, null);
                 var cd2: tool.Cooldown;

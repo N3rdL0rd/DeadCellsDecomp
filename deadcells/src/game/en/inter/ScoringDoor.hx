@@ -315,7 +315,7 @@ class ScoringDoor extends en.Interactive {
         var user: User;
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         super.onActivate(by, longPress);
         if (this._level == null) {
             user = null;
@@ -432,8 +432,8 @@ class ScoringDoor extends en.Interactive {
                 if (by.lastSay != null) {
                     byCd = by.cd;
                     byCd2 = by.cd;
-                    get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                    byCd.setF("keepSaying", (get2 == null ? 0.0 : get2.frames) / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                    toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
+                    byCd.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }
@@ -462,8 +462,8 @@ class ScoringDoor extends en.Interactive {
         @:bypassAccessor glowDoor.y = y;
         if (!this.isOpening) {
             var value: Float = 1.0 - this.offsetDoorGlowAlpha;
-            var value2: Float = Math.cos(Std.int(pr.Game.ME.ftime) / 20.0) * this.offsetDoorGlowAlpha;
-            this.circleClock.alpha = this.minutesClock.alpha = this.hourClock.alpha = this.glowDoor.alpha = value + value2;
+            var dx: Float = Math.cos(Std.int(pr.Game.ME.ftime) / 20.0) * this.offsetDoorGlowAlpha;
+            this.circleClock.alpha = this.minutesClock.alpha = this.hourClock.alpha = this.glowDoor.alpha = value + dx;
         }
         var bg2: libs.heaps.slib.HSprite = this.bg;
         bg2.posChanged = true;

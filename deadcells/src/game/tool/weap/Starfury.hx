@@ -22,12 +22,12 @@ class Starfury extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var absDiff: Float;
             if (owner2.get_pf() == null) {
-                value3 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value4: Float;
-                value4 = owner2.cx + owner2.xr;
+                var ownerCellX: Float;
+                ownerCellX = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
@@ -36,11 +36,11 @@ class Starfury extends tool.Cooldown.Weapon {
                     pf = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float;
-                value5 = value4 - left;
-                value3 = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float;
+                diff = ownerCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value2 < value3) {
+            if (value2 < absDiff) {
                 (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
@@ -198,20 +198,20 @@ class Starfury extends tool.Cooldown.Weapon {
                 var offsetX: Float;
                 offsetX2 = itemInfProps2.offsetX;
                 offsetX = cast(itemInfProps2.offsetX, Float) * 24.0;
-                var value4: Float;
-                value4 = Math.random() * (offsetX - -offsetX);
+                var rand: Float;
+                rand = Math.random() * (offsetX - -offsetX);
                 var rndOffsetX: Float;
-                rndOffsetX = -offsetX + value4;
+                rndOffsetX = -offsetX + rand;
                 var itemInfProps3: Rows.ItemRowProps;
                 itemInfProps3 = this.itemInf.props;
                 var offsetY2: Null<Float>;
                 var offsetY: Float;
                 offsetY2 = itemInfProps3.offsetY;
                 offsetY = cast(itemInfProps3.offsetY, Float) * 24.0;
-                var value5: Float;
-                value5 = Math.random() * (offsetY - -offsetY);
+                var rand2: Float;
+                rand2 = Math.random() * (offsetY - -offsetY);
                 var rndOffsetY: Float;
-                rndOffsetY = -offsetY + value5;
+                rndOffsetY = -offsetY + rand2;
                 var itemInfProps4: Rows.ItemRowProps;
                 itemInfProps4 = this.itemInf.props;
                 var height: Null<Float>;
@@ -252,13 +252,13 @@ class Starfury extends tool.Cooldown.Weapon {
             var flag: Bool;
             if (e.life > 0 && e.canBeDetected() && e._targetable) {
                 var owner2: en.Hero = this.owner;
-                var value: Float;
+                var dist: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var cx2: Float = owner2.cx;
                         var value3: Float = cx2 + owner2.xr;
@@ -270,11 +270,11 @@ class Starfury extends tool.Cooldown.Weapon {
                         var eCy2: Float = e.cy;
                         var value7: Float = eCy2 + e.yr;
                         var value8: Float = value7 - 0.020833333333333332 * e.hei;
-                        value2 = value4 * value4 + (value6 - value8) * (value6 - value8);
+                        distSq = value4 * value4 + (value6 - value8) * (value6 - value8);
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
-                flag = value > cast(this.itemInf.props.range, Float);
+                flag = dist > cast(this.itemInf.props.range, Float);
             } else {
                 flag = true;
             }
@@ -296,38 +296,38 @@ class Starfury extends tool.Cooldown.Weapon {
                 }
                 var flag4: Bool;
                 if (flag3) {
-                    var n: Int = e.cx - 1;
-                    flag4 = owner3.sightCheckCase(n, e.cy, (null : Null<Int>)) || owner3.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
+                    var leftECx: Int = e.cx - 1;
+                    flag4 = owner3.sightCheckCase(leftECx, e.cy, (null : Null<Int>)) || owner3.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var cx5: Float = owner3.cx;
-                    var n2: Int = Std.int((cx5 + owner3.xr) * 24.0 / 24.0);
+                    var cx: Int = Std.int((cx5 + owner3.xr) * 24.0 / 24.0);
                     var cy5: Float = owner3.cy;
                     var value9: Float = (cy5 + owner3.yr) * 24.0;
                     var n3: Int = Std.int((value9 - owner3.hei * 0.5) / 24.0);
                     var eCx6: Float = e.cx;
-                    var n4: Int = Std.int((eCx6 + e.xr) * 24.0 / 24.0);
+                    var cx2: Int = Std.int((eCx6 + e.xr) * 24.0 / 24.0);
                     var eCy6: Float = e.cy;
                     var value10: Float = (eCy6 + e.yr) * 24.0;
                     var n5: Int = Std.int((value10 - e.hei * 0.5) / 24.0);
                     if (omitted != null) {
-                        var n6: Int = n2;
+                        var n6: Int = cx;
                         var n7: Int = n3;
-                        var n8: Int = n4;
+                        var n8: Int = cx2;
                         var n9: Int = n5;
                         var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var levelMap3: LevelMap;
                         var flag5: Bool;
-                        if (!(n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) || (n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei ? levelMap2.collisions[n2 + n3 * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[n2 + n3 * levelMap2.wid] & 4 == 0) {
+                        if (!(cx >= 0 && cx < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) || (cx >= 0 && cx < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei ? levelMap2.collisions[cx + n3 * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[cx + n3 * levelMap2.wid] & 4 == 0) {
                             if (owner3._level == null) {
                                 levelMap3 = null;
                             } else {
                                 levelMap3 = owner3._level.map;
                             }
-                            if (n2 >= 0 && n2 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) {
-                                if (levelMap3.collisions[n2 + n3 * levelMap3.wid] & 8 != 0) {
-                                    if (levelMap3.hasColl(n2, n3 + 1)) {
+                            if (cx >= 0 && cx < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) {
+                                if (levelMap3.collisions[cx + n3 * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(cx, n3 + 1)) {
                                         var rtIndex = n3 - 1;
-                                        flag5 = n2 >= 0 && n2 < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n2 + (rtIndex) * levelMap3.wid] & 512 != 0;
+                                        flag5 = cx >= 0 && cx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[cx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         flag5 = true;
                                     }
@@ -344,11 +344,11 @@ class Starfury extends tool.Cooldown.Weapon {
                         if (!flag5) {
                             var levelMap4: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var n10: Int = cast(null, Int);
-                            var n11: Int = n2 + n3 * levelMap4.wid;
-                            if (n11 >= levelMap4.fastSpots.length) {
+                            var cellIdx: Int = cx + n3 * levelMap4.wid;
+                            if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag6 = false;
                             } else {
-                                var fastSpot: SpotFlags = levelMap4.fastSpots[n11];
+                                var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
                                 if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag6 = true; } else { flag6 = false; }
                             }
                         } else {
@@ -359,17 +359,17 @@ class Starfury extends tool.Cooldown.Weapon {
                             var levelMap5: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var levelMap6: LevelMap;
                             var flag8: Bool;
-                            if (!(n4 >= 0 && n4 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) || (n4 >= 0 && n4 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei ? levelMap5.collisions[n4 + n5 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[n4 + n5 * levelMap5.wid] & 4 == 0) {
+                            if (!(cx2 >= 0 && cx2 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) || (cx2 >= 0 && cx2 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei ? levelMap5.collisions[cx2 + n5 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[cx2 + n5 * levelMap5.wid] & 4 == 0) {
                                 if (owner3._level == null) {
                                     levelMap6 = null;
                                 } else {
                                     levelMap6 = owner3._level.map;
                                 }
-                                if (n4 >= 0 && n4 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) {
-                                    if (levelMap6.collisions[n4 + n5 * levelMap6.wid] & 8 != 0) {
-                                        if (levelMap6.hasColl(n4, n5 + 1)) {
+                                if (cx2 >= 0 && cx2 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) {
+                                    if (levelMap6.collisions[cx2 + n5 * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(cx2, n5 + 1)) {
                                             var rtIndex = n5 - 1;
-                                            flag8 = n4 >= 0 && n4 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n4 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                                            flag8 = cx2 >= 0 && cx2 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[cx2 + (rtIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             flag8 = true;
                                         }
@@ -386,11 +386,11 @@ class Starfury extends tool.Cooldown.Weapon {
                             if (!flag8) {
                                 var levelMap7: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                 var n12: Int = cast(null, Int);
-                                var n13: Int = n4 + n5 * levelMap7.wid;
-                                if (n13 >= levelMap7.fastSpots.length) {
+                                var cellIdx: Int = cx2 + n5 * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag9 = false;
                                 } else {
-                                    var fastSpot2: SpotFlags = levelMap7.fastSpots[n13];
+                                    var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
                                     if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag9 = true; } else { flag9 = false; }
                                 }
                             } else {
@@ -403,16 +403,16 @@ class Starfury extends tool.Cooldown.Weapon {
                         if (flag7) {
                             flag4 = false;
                         } else {
-                            var n14: Int = n5 - n3;
-                            var n15: Int = n4 - n2;
-                            var n16: Int = (n14 < 0 ? -n14 : n14);
-                            var n17: Int = (n15 < 0 ? -n15 : n15);
-                            var flag10: Bool = n16 > n17;
+                            var diff: Int = n5 - n3;
+                            var dx: Int = cx2 - cx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDx: Int = (dx < 0 ? -dx : dx);
+                            var flag10: Bool = absDiff > absDx;
                             if (flag10) {
                                 n6 = n3;
-                                n7 = n2;
+                                n7 = cx;
                                 n8 = n5;
-                                n9 = n4;
+                                n9 = cx2;
                             }
                             if (n8 < n6) {
                                 var n18: Int = n6;
@@ -422,11 +422,11 @@ class Starfury extends tool.Cooldown.Weapon {
                                 n7 = n9;
                                 n9 = n19;
                             }
-                            var n20: Int = n8 - n6;
-                            var n21: Int = n9 - n7;
-                            var n22: Int = (n21 < 0 ? -n21 : n21);
-                            var n23: Int = Math.floor(n22);
-                            var n24: Int = Math.floor(n20 / 2.0);
+                            var diff2: Int = n8 - n6;
+                            var diff3: Int = n9 - n7;
+                            var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                            var absDiff3: Int = Math.floor(absDiff2);
+                            var n24: Int = Math.floor(diff2 / 2.0);
                             var n25: Int = n7;
                             var n26: Int = (n7 < n9 ? 1 : -1);
                             var flag11: Bool = true;
@@ -462,11 +462,11 @@ class Starfury extends tool.Cooldown.Weapon {
                                     if (!flag12) {
                                         var levelMap10: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                         var n27: Int = cast(null, Int);
-                                        var n28: Int = n25 + i2 * levelMap10.wid;
-                                        if (n28 >= levelMap10.fastSpots.length) {
+                                        var cellIdx: Int = n25 + i2 * levelMap10.wid;
+                                        if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag13 = false;
                                         } else {
-                                            var fastSpot3: SpotFlags = levelMap10.fastSpots[n28];
+                                            var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
                                             if (fastSpot3 != null && (n27 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n27 != 0) { flag13 = true; } else { flag13 = false; }
                                         }
                                     } else {
@@ -476,11 +476,11 @@ class Starfury extends tool.Cooldown.Weapon {
                                         flag11 = false;
                                         break;
                                     }
-                                    var n29: Int = n24 - n23;
-                                    n24 = n29;
-                                    if (n29 < 0) {
+                                    var diff: Int = n24 - absDiff3;
+                                    n24 = diff;
+                                    if (diff < 0) {
                                         n25 += n26;
-                                        n24 += n20;
+                                        n24 += diff2;
                                     }
                                 }
                             } else {
@@ -515,11 +515,11 @@ class Starfury extends tool.Cooldown.Weapon {
                                     if (!flag14) {
                                         var levelMap13: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                         var n30: Int = cast(null, Int);
-                                        var n31: Int = i3 + n25 * levelMap13.wid;
-                                        if (n31 >= levelMap13.fastSpots.length) {
+                                        var cellIdx: Int = i3 + n25 * levelMap13.wid;
+                                        if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag15 = false;
                                         } else {
-                                            var fastSpot4: SpotFlags = levelMap13.fastSpots[n31];
+                                            var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
                                             if (fastSpot4 != null && (n30 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n30 != 0) { flag15 = true; } else { flag15 = false; }
                                         }
                                     } else {
@@ -529,35 +529,35 @@ class Starfury extends tool.Cooldown.Weapon {
                                         flag11 = false;
                                         break;
                                     }
-                                    var n32: Int = n24 - n23;
-                                    n24 = n32;
-                                    if (n32 < 0) {
+                                    var diff: Int = n24 - absDiff3;
+                                    n24 = diff;
+                                    if (diff < 0) {
                                         n25 += n26;
-                                        n24 += n20;
+                                        n24 += diff2;
                                     }
                                 }
                             }
                             flag4 = flag11;
                         }
                     } else {
-                        var n33: Int = n2;
+                        var n33: Int = cx;
                         var n34: Int = n3;
-                        var n35: Int = n4;
+                        var n35: Int = cx2;
                         var n36: Int = n5;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = owner3.isPositionEmptyWithoutOneWay;
-                        if (!(isPositionEmptyWithoutOneWay(n2, n3) && isPositionEmptyWithoutOneWay(n4, n5))) {
+                        if (!(isPositionEmptyWithoutOneWay(cx, n3) && isPositionEmptyWithoutOneWay(cx2, n5))) {
                             flag4 = false;
                         } else {
-                            var n37: Int = n5 - n3;
-                            var n38: Int = n4 - n2;
-                            var n39: Int = (n37 < 0 ? -n37 : n37);
-                            var n40: Int = (n38 < 0 ? -n38 : n38);
-                            var flag16: Bool = n39 > n40;
+                            var diff: Int = n5 - n3;
+                            var dx: Int = cx2 - cx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDx: Int = (dx < 0 ? -dx : dx);
+                            var flag16: Bool = absDiff > absDx;
                             if (flag16) {
                                 n33 = n3;
-                                n34 = n2;
+                                n34 = cx;
                                 n35 = n5;
-                                n36 = n4;
+                                n36 = cx2;
                             }
                             if (n35 < n33) {
                                 var n41: Int = n33;
@@ -567,11 +567,11 @@ class Starfury extends tool.Cooldown.Weapon {
                                 n34 = n36;
                                 n36 = n42;
                             }
-                            var n43: Int = n35 - n33;
-                            var n44: Int = n36 - n34;
-                            var n45: Int = (n44 < 0 ? -n44 : n44);
-                            var n46: Int = Math.floor(n45);
-                            var n47: Int = Math.floor(n43 / 2.0);
+                            var diff2: Int = n35 - n33;
+                            var diff3: Int = n36 - n34;
+                            var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                            var absDiff3: Int = Math.floor(absDiff2);
+                            var n47: Int = Math.floor(diff2 / 2.0);
                             var n48: Int = n34;
                             var n49: Int = (n34 < n36 ? 1 : -1);
                             var flag17: Bool = true;
@@ -581,11 +581,11 @@ class Starfury extends tool.Cooldown.Weapon {
                                         flag17 = false;
                                         break;
                                     }
-                                    var n50: Int = n47 - n46;
-                                    n47 = n50;
-                                    if (n50 < 0) {
+                                    var diff: Int = n47 - absDiff3;
+                                    n47 = diff;
+                                    if (diff < 0) {
                                         n48 += n49;
-                                        n47 += n43;
+                                        n47 += diff2;
                                     }
                                 }
                             } else {
@@ -594,11 +594,11 @@ class Starfury extends tool.Cooldown.Weapon {
                                         flag17 = false;
                                         break;
                                     }
-                                    var n51: Int = n47 - n46;
-                                    n47 = n51;
-                                    if (n51 < 0) {
+                                    var diff: Int = n47 - absDiff3;
+                                    n47 = diff;
+                                    if (diff < 0) {
                                         n48 += n49;
-                                        n47 += n43;
+                                        n47 += diff2;
                                     }
                                 }
                             }
@@ -617,9 +617,9 @@ class Starfury extends tool.Cooldown.Weapon {
         var dh: tool.DecisionHelper<Entity> = new tool.DecisionHelper<Entity>((cast possibleEntities : Array<Entity>));
         dh.score(function(element1) {
             var owner4: en.Hero = self.owner;
-            var value11: Float;
+            var dist: Float;
             if (element1 == null) {
-                value11 = 99999.0;
+                dist = 99999.0;
             } else {
                 var cx7: Float = owner4.cx;
                 var value12: Float = (cx7 + owner4.xr) * 24.0;
@@ -631,9 +631,9 @@ class Starfury extends tool.Cooldown.Weapon {
                 var cy9: Float = element1.cy;
                 var value16: Float = (cy9 + element1.yr) * 24.0;
                 var value17: Float = element1.hei * 0.5;
-                value11 = Math.sqrt((value12 - value15) * (value12 - value15) + (value14 - (value16 - value17)) * (value14 - (value16 - value17)));
+                dist = Math.sqrt((value12 - value15) * (value12 - value15) + (value14 - (value16 - value17)) * (value14 - (value16 - value17)));
             }
-            return -value11;
+            return -dist;
         });
         for (i6 in 0...dh.elementsCount) {
             if (!dh.all[i6].out) {

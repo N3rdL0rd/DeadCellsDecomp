@@ -105,12 +105,12 @@ class HookWhip extends tool.Cooldown.Weapon {
                 }
                 var cx2: Int;
                 cx2 = owner3.cx;
-                var n: Int;
-                n = owner3.cy + 1;
+                var belowOwnerCy: Int;
+                belowOwnerCy = owner3.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((levelMap2.hasColl(cx2, n)) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
+                if ((levelMap2.hasColl(cx2, belowOwnerCy)) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
                     flag2 = true;
                 } else {
                     if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
@@ -135,24 +135,24 @@ class HookWhip extends tool.Cooldown.Weapon {
         var flag3: Bool;
         if (flag2) {
             var owner4: en.Hero = this.owner;
-            var value: Float;
+            var dist: Float;
             if (e == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value3: Float;
-                    value3 = owner4.cx + owner4.xr - (e.cx + e.xr);
-                    var value4: Float;
-                    value4 = owner4.cy + owner4.yr - roundtripScale * owner4.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = owner4.cx + owner4.xr - (e.cx + e.xr);
+                    var ownerCenterY: Float;
+                    ownerCenterY = owner4.cy + owner4.yr - roundtripScale * owner4.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    distSq = dx * dx + ownerCenterY * ownerCenterY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            flag3 = value > cast(super.get_curSkillInf().props.limit, Float);
+            flag3 = dist > cast(super.get_curSkillInf().props.limit, Float);
         } else {
             flag3 = true;
         }

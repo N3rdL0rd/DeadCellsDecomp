@@ -132,23 +132,23 @@ class S_HeroChicken extends en.Mob {
         if (Std.is(source, en.Interactive)) {
             return;
         }
-        var value: Float;
+        var dist: Float;
         if (source == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (source == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float;
-                value3 = this.cx + this.xr - (source.cx + source.xr);
-                var value4: Float;
-                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (source.cy + source.yr - 0.020833333333333332 * source.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float;
+                dx = this.cx + this.xr - (source.cx + source.xr);
+                var centerY: Float;
+                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (source.cy + source.yr - 0.020833333333333332 * source.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        var value5: Float = 1.0 - value / 12.0;
+        var value5: Float = 1.0 - dist / 12.0;
         super.addThreat(source, v * (0.25 + 0.75 * (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5))), max);
     }
 
@@ -173,21 +173,21 @@ class S_HeroChicken extends en.Mob {
             return;
         }
         var t: Entity = (this.aTarget == null ? this.parent : this.aTarget);
-        var value: Float;
+        var dist: Float;
         if (t == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (t == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float = this.cx + this.xr - (t.cx + t.xr);
-                var value4: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (t.cy + t.yr - 0.020833333333333332 * t.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float = this.cx + this.xr - (t.cx + t.xr);
+                var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (t.cy + t.yr - 0.020833333333333332 * t.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        if (value >= 3.0 && !this.cd.has("turboLock")) {
+        if (dist >= 3.0 && !this.cd.has("turboLock")) {
             this.cd.setF("turbo", 2.0 * this.cd.baseFps, false);
             this.cd.setF("turboLock", ({ var cdFps: tool.Cooldown = this.cd; (2.0 + Math.random() * 2.0) * cdFps.baseFps; }), false);
         }
@@ -199,11 +199,11 @@ class S_HeroChicken extends en.Mob {
                 if (t.get_pf() != null && t.get_pf() != super.get_pf() && super.canTeleportNow() && this.teleport.isReady() && !super.moveBlocked()) {
                     var h: tool.DecisionHelper<tool.CPoint> = new tool.DecisionHelper<tool.CPoint>((cast t.get_pf().getPoints() : Array<tool.CPoint>));
                     h.score(function(element1) {
-                        var value5: Float = t.cx + t.xr;
-                        var value6: Float = t.cy + t.yr - 0.020833333333333332 * t.hei;
+                        var tCellX: Float = t.cx + t.xr;
+                        var tCenterY: Float = t.cy + t.yr - 0.020833333333333332 * t.hei;
                         var value7: Float = element1.cx + 0.5;
                         var value8: Float = element1.cy + 0.5;
-                        return -Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8));
+                        return -Math.sqrt((tCellX - value7) * (tCellX - value7) + (tCenterY - value8) * (tCenterY - value8));
                     });
                     h.score(function(element2) {
                         element2;
@@ -226,8 +226,8 @@ class S_HeroChicken extends en.Mob {
                     }
                 }
             } else {
-                var value9: Float = t.cx - this.cx;
-                if ((value9 < 0.0 ? -value9 : value9) > 2.0 && !this.cd.has("jump")) {
+                var dx: Float = t.cx - this.cx;
+                if ((dx < 0.0 ? -dx : dx) > 2.0 && !this.cd.has("jump")) {
                     var inf: Rows.MobSkillRow;
                     inf = super.getOldSkillInfos("jump");
                     var dir: Int = ((t.cx > this.cx ? 1 : -1) >= 0 ? 1 : -1);
@@ -235,13 +235,13 @@ class S_HeroChicken extends en.Mob {
                         this.onDirChange(dir);
                     }
                     @:bypassAccessor this.dir = dir;
-                    var value10: Float = this.dir * cast(inf.props.bump, Float);
+                    var bump: Float = this.dir * cast(inf.props.bump, Float);
                     if (this.life > 0 && !this.destroyed) {
-                        var sgn: Int = (value10 > 0.0 ? 1 : -1);
-                        if ((0.5 + (this.dx + this.bdx + (value10 < 0.0 ? -value10 : value10)) * 5.0) < ({
-                        var value11: Float;
+                        var sgn: Int = (bump > 0.0 ? 1 : -1);
+                        if ((0.5 + (this.dx + this.bdx + (bump < 0.0 ? -bump : bump)) * 5.0) < ({
+                        var absDiff: Float;
                         if (super.get_pf() == null) {
-                            value11 = 0.0;
+                            absDiff = 0.0;
                         } else {
                             var px: Float = this.cx + this.xr;
                             var left: Int;
@@ -251,12 +251,12 @@ class S_HeroChicken extends en.Mob {
                                 var pf3: Platform = super.get_pf();
                                 left = pf3.left + pf3.wid - 1 + 1;
                             }
-                            var value12: Float = px - left;
-                            value11 = (value12 < 0.0 ? -value12 : value12);
+                            var diff: Float = px - left;
+                            absDiff = (diff < 0.0 ? -diff : diff);
                         }
-value11;
+absDiff;
                         })) {
-                            super.bump(value10, -0.3, true);
+                            super.bump(bump, -0.3, true);
                         }
                     }
                     this.frict = cast(inf.props.frict, Float);
@@ -299,30 +299,30 @@ value11;
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var flag: Bool;
+        var tooFar: Bool;
         if (this.maxParentDist > 0.0) {
             var parent: Entity = this.parent;
-            var value: Float;
+            var dist: Float;
             if (parent == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (parent == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (parent.cx + parent.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent.cy + parent.yr - 0.020833333333333332 * parent.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (parent.cx + parent.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent.cy + parent.yr - 0.020833333333333332 * parent.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            flag = value > this.maxParentDist;
+            tooFar = dist > this.maxParentDist;
         } else {
-            flag = false;
+            tooFar = false;
         }
-        if (flag) {
+        if (tooFar) {
             this.depop();
         }
         if (!this.cd.has("alive")) {

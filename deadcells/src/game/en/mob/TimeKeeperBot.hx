@@ -52,10 +52,10 @@ class TimeKeeperBot extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/TimeKeeperBot.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.TimeKeeperBot0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/TimeKeeperBot.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.TimeKeeperBot0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -63,7 +63,7 @@ class TimeKeeperBot extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
@@ -75,7 +75,7 @@ class TimeKeeperBot extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -83,7 +83,7 @@ class TimeKeeperBot extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -179,19 +179,19 @@ class TimeKeeperBot extends en.Mob {
                         if (dir3 == -1) {
                             var lMap4: LevelMap;
                             lMap4 = pf.lMap;
-                            var n3: Int;
-                            n3 = pf.left - 1;
+                            var prevLeft: Int;
+                            prevLeft = pf.left - 1;
                             var walkY4: Int;
                             walkY4 = pf.walkY;
-                            hasColl = lMap4.hasColl(n3, walkY4);
+                            hasColl = lMap4.hasColl(prevLeft, walkY4);
                         } else {
                             var lMap5: LevelMap;
                             lMap5 = pf.lMap;
-                            var n4: Int;
-                            n4 = pf.left + pf.wid - 1 + 1;
+                            var cx: Int;
+                            cx = pf.left + pf.wid - 1 + 1;
                             var walkY5: Int;
                             walkY5 = pf.walkY;
-                            hasColl = lMap5.hasColl(n4, walkY5);
+                            hasColl = lMap5.hasColl(cx, walkY5);
                         }
                         var n5: Int;
                         n5 = (hasColl ? 3 : 0);
@@ -223,8 +223,8 @@ class TimeKeeperBot extends en.Mob {
         var n7: Int;
         var walkY3: Int;
         var fx2: Fx = this._level.fx;
-        var value: Float = (this.cx + this.xr) * 24.0;
-        var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = (this.cx + this.xr) * 24.0;
+        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var distance3: Float = distance;
         if (this.get_pf() != null) {
             var pf: Platform = this.get_pf();
@@ -237,7 +237,7 @@ class TimeKeeperBot extends en.Mob {
         } else {
             hasColl2 = false;
         }
-        fx2.timeKeeperDash(value, value2, (distance3 + (hasColl2 ? 3 : 0)) * 24.0, this.dir, r, 15637265);
+        fx2.timeKeeperDash(xPx, centerY, (distance3 + (hasColl2 ? 3 : 0)) * 24.0, this.dir, r, 15637265);
         return;
     };
         this.dash.dynOnChargeComplete = function(): Void { this.dash.playReleaseSfx(null, null); };
@@ -253,8 +253,8 @@ class TimeKeeperBot extends en.Mob {
         this.smokebomb.setTimers(this.smokebombInf.charge, this.smokebombInf.coolDown, null);
         this.smokebomb.useSoundsFromMob(this.smokebombInf);
         this.smokebomb.dynOnChargeStart = function() {
-        var str: String = (this.wasStunned ? "riseVanish" : "slashStartVanish");
-        var play: AnimManager = this.spr.get_anim().play(str, null, null);
+        var group: String = (this.wasStunned ? "riseVanish" : "slashStartVanish");
+        var play: AnimManager = this.spr.get_anim().play(group, null, null);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = 0.8;
         }
@@ -278,8 +278,8 @@ class TimeKeeperBot extends en.Mob {
                 if (!(x < this.cx + radius / 2.0)) {
                     break;
                 }
-                var map: LevelMap = this._level.map;
-                var pf: Platform = map.platformGrid[x + y * map.wid];
+                var levelMap: LevelMap = this._level.map;
+                var pf: Platform = levelMap.platformGrid[x + y * levelMap.wid];
                 if (pf != null) {
                     pfs.push(pf);
                     x += pf.wid;
@@ -292,8 +292,8 @@ class TimeKeeperBot extends en.Mob {
         dh.remove(function(element1) return element1.wid <= 6 || element1.wid > 20);
         dh.score(function(element2) return !element2.hasRoomType("Combat") ? -40.0 : 0.0);
         dh.score(function(element3) {
-            var value: Float = this.cy - element3.walkY;
-            return value < 0.0 ? -value : value;
+            var dy: Float = this.cy - element3.walkY;
+            return dy < 0.0 ? -dy : dy;
         });
         dh.score(function(element4) return this.aTarget != null && this.aTarget.get_pf() != null && element4.walkY == this.aTarget.get_pf().walkY ? -20.0 : 0.0);
         dh.score(function(element5) return element5.wid - 10);
@@ -319,15 +319,15 @@ class TimeKeeperBot extends en.Mob {
 
     public function getPFDestX(pf: Platform): Int {
         var pfLMap: LevelMap = pf.lMap;
-        var n: Int = pf.left - 1;
+        var prevLeft: Int = pf.left - 1;
         var pfWalkY: Int = pf.walkY;
-        if (pfLMap.hasColl(n, pfWalkY)) {
+        if (pfLMap.hasColl(prevLeft, pfWalkY)) {
             return pf.left + 1;
         }
         var pfLMap2: LevelMap = pf.lMap;
-        var n2: Int = pf.left + pf.wid - 1 + 1;
+        var cx: Int = pf.left + pf.wid - 1 + 1;
         var pfWalkY2: Int = pf.walkY;
-        if (pfLMap2.hasColl(n2, pfWalkY2)) {
+        if (pfLMap2.hasColl(cx, pfWalkY2)) {
             return pf.left + pf.wid - 1 - 1;
         }
         var randomDir: Int = 2 * Std.random(2) - 1;
@@ -510,11 +510,11 @@ class TimeKeeperBot extends en.Mob {
                                 value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + dashArea.y;
                             }
                         }
-                        var value11: Float;
-                        value11 = (e2.cx + e2.xr) * 24.0;
-                        var value12: Float;
-                        value12 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                        flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (dashArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (dashArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
+                        var eX: Float;
+                        eX = (e2.cx + e2.xr) * 24.0;
+                        var eCenterY: Float;
+                        eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                        flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (dashArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (dashArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                     } else {
                         var value13: Float;
                         if (dashArea.relativeTo == null) {
@@ -664,9 +664,9 @@ class TimeKeeperBot extends en.Mob {
         }
         if (super.get_pf() != null && this.hidden) {
             var pf2: Platform = super.get_pf();
-            var n: Int = this.cx - pf2.left;
+            var diff: Int = this.cx - pf2.left;
             var pf: Platform = super.get_pf();
-            var dir: Int = ((pf.left + pf.wid - 1 - this.cx < n ? -1 : 1) >= 0 ? 1 : -1);
+            var dir: Int = ((pf.left + pf.wid - 1 - this.cx < diff ? -1 : 1) >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != dir) {
                 this.onDirChange(dir);
             }
@@ -812,8 +812,8 @@ class TimeKeeperBot extends en.Mob {
         var n14: Int;
         var d: Float = (super.isFacing(e) ? this.dashInf.radius : 0.0);
         if (e.get_pf() == super.get_pf()) {
-            var value: Float = e.cx + e.xr - (this.cx + this.xr);
-            flag = (value < 0.0 ? -value : value) <= d;
+            var dx: Float = e.cx + e.xr - (this.cx + this.xr);
+            flag = (dx < 0.0 ? -dx : dx) <= d;
         } else {
             flag = false;
         }
@@ -837,33 +837,33 @@ class TimeKeeperBot extends en.Mob {
             if (hasColl) {
                 detected = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
-                var n15: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var n16: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var n17: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                var n18: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                 if (rtLimit != null) {
-                    var n19: Int = n15;
-                    var n2: Int = n16;
-                    var n3: Int = n17;
-                    var n5: Int = n18;
+                    var n19: Int = cx;
+                    var n2: Int = centerCy;
+                    var n3: Int = eCx;
+                    var n5: Int = eCenterCy;
                     if ((this : Entity)._level == null) {
                         levelMap2 = null;
                     } else {
                         levelMap2 = (this : Entity)._level.map;
                     }
                     var flag3: Bool;
-                    if (!(n15 >= 0 && n15 < levelMap2.wid && n16 >= 0 && n16 < levelMap2.hei) || levelMap2.hasColl(n15, n16) && levelMap2.collisions[n15 + n16 * levelMap2.wid] & 4 == 0) {
+                    if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
                             if ((this : Entity)._level == null) {
                                 levelMap3 = null;
                             } else {
                                 levelMap3 = (this : Entity)._level.map;
                             }
-                            if (n15 >= 0 && n15 < levelMap3.wid && n16 >= 0 && n16 < levelMap3.hei) {
-                                if (levelMap3.collisions[n15 + n16 * levelMap3.wid] & 8 != 0) {
-                                    if (levelMap3.hasColl(n15, n16 + 1)) {
-                                        var rtIndex = n16 - 1;
-                                        flag3 = n15 >= 0 && n15 < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n15 + (rtIndex) * levelMap3.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                        var rtIndex = centerCy - 1;
+                                        flag3 = cx >= 0 && cx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[cx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         flag3 = true;
                                     }
@@ -887,11 +887,11 @@ class TimeKeeperBot extends en.Mob {
                             levelMap4 = (this : Entity)._level.map;
                         }
                         var rtLimit2: Int = cast(rtLimit, Int);
-                        var n20: Int = n15 + n16 * levelMap4.wid;
-                        if (n20 >= levelMap4.fastSpots.length) {
+                        var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             flag8 = false;
                         } else {
-                            fastSpot = levelMap4.fastSpots[n20];
+                            fastSpot = levelMap4.fastSpots[cellIdx];
                             if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag8 = true; } else { flag8 = false; }
                         }
                     } else {
@@ -905,18 +905,18 @@ class TimeKeeperBot extends en.Mob {
                             levelMap5 = (this : Entity)._level.map;
                         }
                         var flag10: Bool;
-                        if (!(n17 >= 0 && n17 < levelMap5.wid && n18 >= 0 && n18 < levelMap5.hei) || levelMap5.hasColl(n17, n18) && levelMap5.collisions[n17 + n18 * levelMap5.wid] & 4 == 0) {
+                        if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
                                 if ((this : Entity)._level == null) {
                                     levelMap6 = null;
                                 } else {
                                     levelMap6 = (this : Entity)._level.map;
                                 }
-                                if (n17 >= 0 && n17 < levelMap6.wid && n18 >= 0 && n18 < levelMap6.hei) {
-                                    if (levelMap6.collisions[n17 + n18 * levelMap6.wid] & 8 != 0) {
-                                        if (levelMap6.hasColl(n17, n18 + 1)) {
-                                            var rtIndex = n18 - 1;
-                                            flag10 = n17 >= 0 && n17 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n17 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                                if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                                    if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                            var rtIndex = eCenterCy - 1;
+                                            flag10 = eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             flag10 = true;
                                         }
@@ -940,11 +940,11 @@ class TimeKeeperBot extends en.Mob {
                                 levelMap7 = (this : Entity)._level.map;
                             }
                             var rtLimit3: Int = cast(rtLimit, Int);
-                            var n21: Int = n17 + n18 * levelMap7.wid;
-                            if (n21 >= levelMap7.fastSpots.length) {
+                            var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag4 = false;
                             } else {
-                                fastSpot2 = levelMap7.fastSpots[n21];
+                                fastSpot2 = levelMap7.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag4 = true; } else { flag4 = false; }
                             }
                         } else {
@@ -957,16 +957,16 @@ class TimeKeeperBot extends en.Mob {
                     if (flag9) {
                         detected = false;
                     } else {
-                        var n22: Int = n18 - n16;
-                        var n23: Int = n17 - n15;
-                        var n24: Int = (n22 < 0 ? -n22 : n22);
-                        var n25: Int = (n23 < 0 ? -n23 : n23);
-                        var flag11: Bool = n24 > n25;
+                        var diff: Int = eCenterCy - centerCy;
+                        var diff2: Int = eCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag11: Bool = absDiff > absDiff2;
                         if (flag11) {
-                            n19 = n16;
-                            n2 = n15;
-                            n3 = n18;
-                            n5 = n17;
+                            n19 = centerCy;
+                            n2 = cx;
+                            n3 = eCenterCy;
+                            n5 = eCx;
                         }
                         if (n3 < n19) {
                             var n26: Int = n19;
@@ -976,14 +976,14 @@ class TimeKeeperBot extends en.Mob {
                             n2 = n5;
                             n5 = n27;
                         }
-                        var n28: Int = n3 - n19;
-                        var n6: Int = n5 - n2;
-                        var n29: Int = (n6 < 0 ? -n6 : n6);
-                        var n30: Int = Math.floor(n29);
-                        var n31: Int = Math.floor(n28 / 2.0);
+                        var diff3: Int = n3 - n19;
+                        var diff4: Int = n5 - n2;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var n31: Int = Math.floor(diff3 / 2.0);
                         var n10: Int = n2;
                         var n32: Int = (n2 < n5 ? 1 : -1);
-                        var flag12: Bool = true;
+                        var detected2: Bool = true;
                         if (flag11) {
                             for (i in n19...(n3 + 1)) {
                                 if (rtOwner._level == null) {
@@ -1027,25 +1027,25 @@ class TimeKeeperBot extends en.Mob {
                                         levelMap10 = rtOwner._level.map;
                                     }
                                     var rtLimit4: Int = cast(rtLimit, Int);
-                                    var n33: Int = n10 + i * levelMap10.wid;
-                                    if (n33 >= levelMap10.fastSpots.length) {
+                                    var cellIdx: Int = n10 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag7 = false;
                                     } else {
-                                        fastSpot3 = levelMap10.fastSpots[n33];
+                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
                                         if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag7 = true; } else { flag7 = false; }
                                     }
                                 } else {
                                     flag7 = true;
                                 }
                                 if (!flag7) {
-                                    flag12 = false;
+                                    detected2 = false;
                                     break;
                                 }
-                                var n34: Int = n31 - n30;
-                                n31 = n34;
-                                if (n34 < 0) {
+                                var diff: Int = n31 - absDiff4;
+                                n31 = diff;
+                                if (diff < 0) {
                                     n10 += n32;
-                                    n31 += n28;
+                                    n31 += diff3;
                                 }
                             }
                         } else {
@@ -1091,49 +1091,49 @@ class TimeKeeperBot extends en.Mob {
                                         levelMap13 = rtOwner._level.map;
                                     }
                                     var rtLimit5: Int = cast(rtLimit, Int);
-                                    var n35: Int = i2 + n10 * levelMap13.wid;
-                                    if (n35 >= levelMap13.fastSpots.length) {
+                                    var cellIdx: Int = i2 + n10 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag14 = false;
                                     } else {
-                                        fastSpot4 = levelMap13.fastSpots[n35];
+                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
                                         if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag14 = true; } else { flag14 = false; }
                                     }
                                 } else {
                                     flag14 = true;
                                 }
                                 if (!flag14) {
-                                    flag12 = false;
+                                    detected2 = false;
                                     break;
                                 }
-                                var n36: Int = n31 - n30;
-                                n31 = n36;
-                                if (n36 < 0) {
+                                var diff: Int = n31 - absDiff4;
+                                n31 = diff;
+                                if (diff < 0) {
                                     n10 += n32;
-                                    n31 += n28;
+                                    n31 += diff3;
                                 }
                             }
                         }
-                        detected = flag12;
+                        detected = detected2;
                     }
                 } else {
-                    var n37: Int = n15;
-                    var n38: Int = n16;
-                    var n39: Int = n17;
-                    var n40: Int = n18;
+                    var n37: Int = cx;
+                    var n38: Int = centerCy;
+                    var n39: Int = eCx;
+                    var n40: Int = eCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (!(isPositionEmptyWithoutOneWay(n15, n16) && isPositionEmptyWithoutOneWay(n17, n18))) {
+                    if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                         detected = false;
                     } else {
-                        var n41: Int = n18 - n16;
-                        var n42: Int = n17 - n15;
-                        var n43: Int = (n41 < 0 ? -n41 : n41);
-                        var n44: Int = (n42 < 0 ? -n42 : n42);
-                        var flag15: Bool = n43 > n44;
+                        var diff: Int = eCenterCy - centerCy;
+                        var diff2: Int = eCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag15: Bool = absDiff > absDiff2;
                         if (flag15) {
-                            n37 = n16;
-                            n38 = n15;
-                            n39 = n18;
-                            n40 = n17;
+                            n37 = centerCy;
+                            n38 = cx;
+                            n39 = eCenterCy;
+                            n40 = eCx;
                         }
                         if (n39 < n37) {
                             var n45: Int = n37;
@@ -1143,42 +1143,42 @@ class TimeKeeperBot extends en.Mob {
                             n38 = n40;
                             n40 = n46;
                         }
-                        var n47: Int = n39 - n37;
-                        var n12: Int = n40 - n38;
-                        var n48: Int = (n12 < 0 ? -n12 : n12);
-                        var n49: Int = Math.floor(n48);
-                        var n50: Int = Math.floor(n47 / 2.0);
+                        var diff3: Int = n39 - n37;
+                        var diff4: Int = n40 - n38;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var n50: Int = Math.floor(diff3 / 2.0);
                         var n51: Int = n38;
                         var n52: Int = (n38 < n40 ? 1 : -1);
-                        var flag16: Bool = true;
+                        var detected2: Bool = true;
                         if (flag15) {
                             for (i3 in n37...(n39 + 1)) {
                                 if (!isPositionEmptyWithoutOneWay(n51, i3)) {
-                                    flag16 = false;
+                                    detected2 = false;
                                     break;
                                 }
-                                var n53: Int = n50 - n49;
-                                n50 = n53;
-                                if (n53 < 0) {
+                                var diff: Int = n50 - absDiff4;
+                                n50 = diff;
+                                if (diff < 0) {
                                     n51 += n52;
-                                    n50 += n47;
+                                    n50 += diff3;
                                 }
                             }
                         } else {
                             for (i4 in n37...(n39 + 1)) {
                                 if (!isPositionEmptyWithoutOneWay(i4, n51)) {
-                                    flag16 = false;
+                                    detected2 = false;
                                     break;
                                 }
-                                var n54: Int = n50 - n49;
-                                n50 = n54;
-                                if (n54 < 0) {
+                                var diff: Int = n50 - absDiff4;
+                                n50 = diff;
+                                if (diff < 0) {
                                     n51 += n52;
-                                    n50 += n47;
+                                    n50 += diff3;
                                 }
                             }
                         }
-                        detected = flag16;
+                        detected = detected2;
                     }
                 }
             }
@@ -1189,14 +1189,14 @@ class TimeKeeperBot extends en.Mob {
     }
 
     public override function canBeRevealedBy(h: en.Hero): Bool {
-        var value: Float;
+        var absDx: Float;
         if (super.isFacing(h) && h.canBeDetected() && h.get_pf() == super.get_pf()) {
-            var value2: Float = h.cx + h.xr - (this.cx + this.xr);
-            value = (value2 < 0.0 ? -value2 : value2);
+            var dx: Float = h.cx + h.xr - (this.cx + this.xr);
+            absDx = (dx < 0.0 ? -dx : dx);
         } else {
             return false;
         }
-        return value <= cast(this.dashInf.props.distance, Float);
+        return absDx <= cast(this.dashInf.props.distance, Float);
     }
 
     public override function onDetectRevealer(h: en.Hero): Void {

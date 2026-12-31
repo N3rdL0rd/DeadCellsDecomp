@@ -233,11 +233,11 @@ class ScreamerSword extends Entity {
                                 value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
                             }
                         }
-                        var value11: Float;
-                        value11 = (e.cx + e.xr) * 24.0;
-                        var value12: Float;
-                        value12 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                        flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+                        var eX: Float;
+                        eX = (e.cx + e.xr) * 24.0;
+                        var eCenterY: Float;
+                        eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                     } else {
                         var value13: Float;
                         if (area.relativeTo == null) {

@@ -162,41 +162,41 @@ class Javelin extends en.Bullet {
         }
         var a: Float = (value < 0.0 ? -value : value);
         var origin3: tool.FPoint = this.origin;
-        var value2: Null<Float> = (this.cx + this.xr) * 24.0;
-        var value3: Null<Float> = (this.cy + this.yr) * 24.0;
-        var value4: Float;
+        var xPx: Null<Float> = (this.cx + this.xr) * 24.0;
+        var yPx: Null<Float> = (this.cy + this.yr) * 24.0;
+        var dist: Float;
         if (null != null) {
             var x2: Float = origin3.x;
             var y2: Float = origin3.y;
-            var value5: Float = (null.cx + null.xr) * 24.0;
-            var value6: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
-            value4 = Math.sqrt((value5 - x2) * (value5 - x2) + (value6 - y2) * (value6 - y2));
+            var targetX: Float = (null.cx + null.xr) * 24.0;
+            var targetCenterY: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
+            dist = Math.sqrt((targetX - x2) * (targetX - x2) + (targetCenterY - y2) * (targetCenterY - y2));
         } else {
             var x3: Float = origin3.x;
             var y3: Float = origin3.y;
-            var value7: Float = cast(value2, Float);
-            var value8: Float = cast(value3, Float);
-            value4 = Math.sqrt((x3 - value7) * (x3 - value7) + (y3 - value8) * (y3 - value8));
+            var xPx: Float = cast(xPx, Float);
+            var yPx: Float = cast(yPx, Float);
+            dist = Math.sqrt((x3 - xPx) * (x3 - xPx) + (y3 - yPx) * (y3 - yPx));
         }
-        var d: Float = value4 * Math.cos(a);
+        var d: Float = dist * Math.cos(a);
         var origin2: tool.FPoint = this.origin;
         var targetX: Null<Float> = this.target.x;
         var targetY: Null<Float> = this.target.y;
-        var value9: Float;
+        var dist2: Float;
         if (null != null) {
             var x4: Float = origin2.x;
             var y4: Float = origin2.y;
-            var value10: Float = (null.cx + null.xr) * 24.0;
-            var value11: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
-            value9 = Math.sqrt((value10 - x4) * (value10 - x4) + (value11 - y4) * (value11 - y4));
+            var targetX: Float = (null.cx + null.xr) * 24.0;
+            var targetCenterY: Float = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
+            dist2 = Math.sqrt((targetX - x4) * (targetX - x4) + (targetCenterY - y4) * (targetCenterY - y4));
         } else {
             var x5: Float = origin2.x;
             var y5: Float = origin2.y;
             var targetX2: Float = cast(targetX, Float);
             var targetY2: Float = cast(targetY, Float);
-            value9 = Math.sqrt((x5 - targetX2) * (x5 - targetX2) + (y5 - targetY2) * (y5 - targetY2));
+            dist2 = Math.sqrt((x5 - targetX2) * (x5 - targetX2) + (y5 - targetY2) * (y5 - targetY2));
         }
-        var value12: Float = d / value9;
+        var value12: Float = d / dist2;
         if (value12 < 0.0) {
             return 0.0;
         }

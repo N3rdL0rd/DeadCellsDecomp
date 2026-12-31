@@ -44,9 +44,9 @@ class TwitchDoor extends en.inter.Door {
                 byCd = by.cd;
                 var byCd2: tool.Cooldown;
                 byCd2 = by.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                 by.lastSay.hideBg();
                 by.lastSay.tf.set_textColor(16777215);

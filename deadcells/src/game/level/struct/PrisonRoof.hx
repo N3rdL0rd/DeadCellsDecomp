@@ -154,16 +154,16 @@ class PrisonRoof extends level.LevelStruct {
                 cRooms2.push(cRoom);
             }
         }
-        var flag: Bool;
+        var rollOk: Bool;
         if (cRooms2.length > 0) {
             var rng: Rand = this.rng;
             var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
             rng.seed = seed;
-            flag = ((Std.int(seed) & 1073741823) : Int) % 100 < 40;
+            rollOk = ((Std.int(seed) & 1073741823) : Int) % 100 < 40;
         } else {
-            flag = false;
+            rollOk = false;
         }
-        if (flag) {
+        if (rollOk) {
             (this.rng.arrayPick(cast cRooms2) : RoomNode).group = 4;
         }
     }

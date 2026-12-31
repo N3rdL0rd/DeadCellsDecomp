@@ -55,12 +55,12 @@ class BulletKiller extends Power {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
-        var value: Float = 0.2 * this.cd.baseFps;
+        var frames: Float = 0.2 * this.cd.baseFps;
         var flag: Bool;
         if (cd2.has("tick")) {
             flag = true;
         } else {
-            cd2.setF("tick", value, false);
+            cd2.setF("tick", frames, false);
             flag = false;
         }
         if (!flag) {
@@ -69,21 +69,21 @@ class BulletKiller extends Power {
                 if (this.owner.isOpponent(e)) {
                     var owner2: Entity;
                     owner2 = this.owner;
-                    var value2: Float;
+                    var dist: Float;
                     if (e == null) {
-                        value2 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value3: Float;
+                        var distSq: Float;
                         if (e == null) {
-                            value3 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var value4: Float;
-                            value4 = owner2.cx + owner2.xr - (e.cx + e.xr);
-                            var value5: Float;
-                            value5 = owner2.cy + owner2.yr - 0.020833333333333332 * owner2.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                            value3 = value4 * value4 + value5 * value5;
+                            var dx: Float;
+                            dx = owner2.cx + owner2.xr - (e.cx + e.xr);
+                            var ownerCenterY: Float;
+                            ownerCenterY = owner2.cy + owner2.yr - 0.020833333333333332 * owner2.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                            distSq = dx * dx + ownerCenterY * ownerCenterY;
                         }
-                        value2 = Math.sqrt(value3);
+                        dist = Math.sqrt(distSq);
                     }
                     var itemData: Rows.ItemRow2;
                     if (this.item == null) {
@@ -93,7 +93,7 @@ class BulletKiller extends Power {
                         item3 = this.item;
                         itemData = (cast item3.getItemData());
                     }
-                    flag2 = value2 <= cast(itemData.props.range, Float);
+                    flag2 = dist <= cast(itemData.props.range, Float);
                 } else {
                     flag2 = false;
                 }
@@ -110,21 +110,21 @@ class BulletKiller extends Power {
                 if (this.owner.isOpponent(e)) {
                     var owner3: Entity;
                     owner3 = this.owner;
-                    var value6: Float;
+                    var dist: Float;
                     if (e == null) {
-                        value6 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value7: Float;
+                        var distSq: Float;
                         if (e == null) {
-                            value7 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var value8: Float;
-                            value8 = owner3.cx + owner3.xr - (e.cx + e.xr);
-                            var value9: Float;
-                            value9 = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                            value7 = value8 * value8 + value9 * value9;
+                            var dx: Float;
+                            dx = owner3.cx + owner3.xr - (e.cx + e.xr);
+                            var ownerCenterY: Float;
+                            ownerCenterY = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                            distSq = dx * dx + ownerCenterY * ownerCenterY;
                         }
-                        value6 = Math.sqrt(value7);
+                        dist = Math.sqrt(distSq);
                     }
                     var itemData2: Rows.ItemRow2;
                     if (this.item == null) {
@@ -134,7 +134,7 @@ class BulletKiller extends Power {
                         item4 = this.item;
                         itemData2 = (cast item4.getItemData());
                     }
-                    flag3 = value6 <= cast(itemData2.props.range, Float);
+                    flag3 = dist <= cast(itemData2.props.range, Float);
                 } else {
                     flag3 = false;
                 }

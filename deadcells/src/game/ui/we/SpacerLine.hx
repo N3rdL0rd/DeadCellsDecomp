@@ -53,11 +53,11 @@ class SpacerLine extends WindowElement {
         if (value == null) {
             value = 1.0;
         }
-        var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | lineColor;
-        lineColor2.x = (n2 >> 16 & 255) / 255.0;
-        lineColor2.y = (n2 >> 8 & 255) / 255.0;
-        lineColor2.z = (n2 & 255) / 255.0;
-        lineColor2.w = (n2 >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | lineColor;
+        lineColor2.x = (color >> 16 & 255) / 255.0;
+        lineColor2.y = (color >> 8 & 255) / 255.0;
+        lineColor2.z = (color & 255) / 255.0;
+        lineColor2.w = (color >>> 24) / 255.0;
     }
 
     public override function beforeReflow(): Void {

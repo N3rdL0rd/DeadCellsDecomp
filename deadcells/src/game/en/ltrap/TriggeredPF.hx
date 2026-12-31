@@ -59,12 +59,12 @@ class TriggeredPF extends en.LevelTrap {
                 if (value == null) {
                     value = 1.0;
                 }
-                var n: Int;
-                n = Std.int(cast(value, Float) * 255.0) << 24 | 14712863;
-                sprColor.x = (n >> 16 & 255) / 255.0;
-                sprColor.y = (n >> 8 & 255) / 255.0;
-                sprColor.z = (n & 255) / 255.0;
-                sprColor.w = (n >>> 24) / 255.0;
+                var color: Int;
+                color = Std.int(cast(value, Float) * 255.0) << 24 | 14712863;
+                sprColor.x = (color >> 16 & 255) / 255.0;
+                sprColor.y = (color >> 8 & 255) / 255.0;
+                sprColor.z = (color & 255) / 255.0;
+                sprColor.w = (color >>> 24) / 255.0;
             }
         } else {
             var tname: String = "unstablePlatformAlt";

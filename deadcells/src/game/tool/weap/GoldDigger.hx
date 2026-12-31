@@ -45,12 +45,12 @@ class GoldDigger extends tool.Cooldown.Weapon {
             if (owner2.life > 0 && !owner2.destroyed) {
                 var n: Int = (value > 0.0 ? 1 : -1);
                 var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-                var value3: Float;
+                var absDiff: Float;
                 if (owner2.get_pf() == null) {
-                    value3 = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value4: Float;
-                    value4 = owner2.cx + owner2.xr;
+                    var ownerCellX: Float;
+                    ownerCellX = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner2.get_pf().left;
@@ -59,11 +59,11 @@ class GoldDigger extends tool.Cooldown.Weapon {
                         pf = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var value5: Float;
-                    value5 = value4 - left;
-                    value3 = (value5 < 0.0 ? -value5 : value5);
+                    var diff: Float;
+                    diff = ownerCellX - left;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                if (value2 < value3) {
+                if (value2 < absDiff) {
                     (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
@@ -94,11 +94,11 @@ class GoldDigger extends tool.Cooldown.Weapon {
                 owner5 = this.owner;
                 var item3: tool.InventItem;
                 item3 = this.item;
-                var n2: Int;
-                n2 = (Std.int(cast(this.itemInf.props.range, Float)) : Int) * this.owner.dir;
+                var offsetCx: Int;
+                offsetCx = (Std.int(cast(this.itemInf.props.range, Float)) : Int) * this.owner.dir;
                 var assetsFxTile: tool.FxTileCache;
                 assetsFxTile = Assets.fxTile;
-                new pow.SeismicStomp(owner5, item3, false, true, n2, 16777215, null, assetsFxTile._fxBigGoldenRock[Std.random(assetsFxTile._fxBigGoldenRock.length)], null);
+                new pow.SeismicStomp(owner5, item3, false, true, offsetCx, 16777215, null, assetsFxTile._fxBigGoldenRock[Std.random(assetsFxTile._fxBigGoldenRock.length)], null);
             }
             var owner6: en.Hero = this.owner;
             var owner7: en.Hero = this.owner;
@@ -160,8 +160,8 @@ class GoldDigger extends tool.Cooldown.Weapon {
                                         value = 0.9 + rand.rand() * 0.20000000000000007;
                                     }
                                     var value3: Float = propsCount3 * value;
-                                    var value4: Float = (Type.typeof(propsCount2[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
-                                    moneyRef = value4;
+                                    var moneyRef2: Float = (Type.typeof(propsCount2[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
+                                    moneyRef = moneyRef2;
                                 }
                             } else {
                                 if (flag) {
@@ -210,8 +210,8 @@ class GoldDigger extends tool.Cooldown.Weapon {
                                         value2 = 0.9 + rand2.rand() * 0.20000000000000007;
                                     }
                                     var value5: Float = propsPrct4 * value2;
-                                    var value6: Float = (Type.typeof(propsPrct3[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
-                                    propsPrct2 = value6;
+                                    var propsPrct: Float = (Type.typeof(propsPrct3[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
+                                    propsPrct2 = propsPrct;
                                 }
                             } else {
                                 if (flag2) {
@@ -251,8 +251,8 @@ class GoldDigger extends tool.Cooldown.Weapon {
     }
 
     public function drop(amount: Int, from: Entity): Void {
-        var value: Float = ((from.cy + from.yr) * 24.0 - from.hei * 0.5) / 24.0;
-        var droppedGold: en.Loot = en.Loot.create(LootType.MoneyGold(amount), this.owner._level, from.cx, Std.int(value));
+        var fromCenterY: Float = ((from.cy + from.yr) * 24.0 - from.hei * 0.5) / 24.0;
+        var droppedGold: en.Loot = en.Loot.create(LootType.MoneyGold(amount), this.owner._level, from.cx, Std.int(fromCenterY));
         droppedGold.dy = -(0.3 + Math.random() * 0.2);
         var value2: Float = -0.15 + Math.random() * 0.55;
         var owner: en.Hero = this.owner;
@@ -265,8 +265,8 @@ class GoldDigger extends tool.Cooldown.Weapon {
     public function dropGold(goldAmount: Int, dropNumber: Int, from: Entity): Void {
         var totalDropped: Int = 0;
         var i: Int = 0;
-        var n: Int = dropNumber - 1;
-        while (i < n) {
+        var prevDropNumber: Int = dropNumber - 1;
+        while (i < prevDropNumber) {
             i++;
             var droppedAmount: Int = Math.floor(goldAmount / dropNumber);
             totalDropped += droppedAmount;

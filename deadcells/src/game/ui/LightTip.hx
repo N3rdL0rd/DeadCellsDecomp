@@ -176,12 +176,12 @@ class LightTip extends Process {
         super.postUpdate();
         var s: Float = Main.ME.pixelScale;
         this.root.set_visible(this.visible && this.e.isOnScreen && (this.isPermanent || !ui.Console.ME.flags.exists(ui.Console.HIDE_UI)));
-        var f2: h2d.Flow = this.f;
+        var flow: h2d.Flow = this.f;
         var x: Int = Std.int(-this.f.get_innerWidth() * 0.5);
-        f2.x = x;
-        var f3: h2d.Flow = this.f;
+        flow.x = x;
+        var flow2: h2d.Flow = this.f;
         var offY2: Int = Std.int(this.offY);
-        f3.y = offY2;
+        flow2.y = offY2;
         var root2: h2d.Layers = this.root;
         var globalUiX: Float = this.e.get_globalUiX();
         root2.x = globalUiX;
@@ -199,22 +199,22 @@ class LightTip extends Process {
         }
         if (!this.isPermanent) {
             if (this.visible && !this.cd.has("delay")) {
-                var f4: h2d.Flow;
-                f4 = this.f;
+                var flow: h2d.Flow;
+                flow = this.f;
                 var alpha2: Float;
-                alpha2 = f4.alpha;
+                alpha2 = flow.alpha;
                 var value: Float;
                 value = (1.0 - this.f.alpha) * 0.1;
-                f4.alpha = alpha2 + value;
+                flow.alpha = alpha2 + value;
                 this.offY *= Math.pow(0.8, this.tmod);
             } else {
-                var f5: h2d.Flow;
-                f5 = this.f;
+                var flow: h2d.Flow;
+                flow = this.f;
                 var alpha3: Float;
-                alpha3 = f5.alpha;
+                alpha3 = flow.alpha;
                 var value2: Float;
                 value2 = (0.0 - this.f.alpha) * 0.1;
-                f5.alpha = alpha3 + value2;
+                flow.alpha = alpha3 + value2;
                 if (this.f.alpha <= 0.03) {
                     this.root.set_visible(false);
                 }

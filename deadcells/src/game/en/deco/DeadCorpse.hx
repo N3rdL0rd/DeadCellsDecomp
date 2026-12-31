@@ -38,8 +38,8 @@ class DeadCorpse extends en.deco.Pendulum {
             var slib3: SpriteLib = this._level.slib;
             var nobloodName: String = dcName + "_noblood";
             if (nobloodName != null && dcFrame >= 0 && slib3.groups.exists(nobloodName)) {
-                var get2: LibGroup = slib3.groups.get(nobloodName);
-                useNoblood = dcFrame < get2.frames.length && get2.frames[dcFrame] != null;
+                var group: LibGroup = slib3.groups.get(nobloodName);
+                useNoblood = dcFrame < group.frames.length && group.frames[dcFrame] != null;
             } else {
                 useNoblood = false;
             }
@@ -47,11 +47,11 @@ class DeadCorpse extends en.deco.Pendulum {
         if (useNoblood) {
             var dcNp1: Null<h2d.Object> = null;
             var smoothVal1: Null<Bool> = null;
-            var f1: Null<Int> = dcFrame;
-            if (f1 == null) {
-                f1 = 0;
+            var dcFrame: Null<Int> = dcFrame;
+            if (dcFrame == null) {
+                dcFrame = 0;
             }
-            dc = new HSprite(this._level.slib, dcName + "_noblood", f1, dcNp1);
+            dc = new HSprite(this._level.slib, dcName + "_noblood", dcFrame, dcNp1);
             if (dcNp1 != null) {
                 dcNp1.addChild(dc);
             }
@@ -66,11 +66,11 @@ class DeadCorpse extends en.deco.Pendulum {
         } else {
             var dcNp2: Null<h2d.Object> = null;
             var smoothVal2: Null<Bool> = null;
-            var f2: Null<Int> = dcFrame;
-            if (f2 == null) {
-                f2 = 0;
+            var dcFrame: Null<Int> = dcFrame;
+            if (dcFrame == null) {
+                dcFrame = 0;
             }
-            dc = new HSprite(this._level.slib, dcName, f2, dcNp2);
+            dc = new HSprite(this._level.slib, dcName, dcFrame, dcNp2);
             if (dcNp2 != null) {
                 dcNp2.addChild(dc);
             }

@@ -56,9 +56,9 @@ class WreckingBall extends tool.Cooldown.Weapon {
                     var firstImpactDone2: Bool = firstImpactDone;
                     var flag: Bool;
                     if (!firstImpactDone2) {
-                        var value2: Float = s.chargeMaxF - s.chargeF;
+                        var diff: Float = s.chargeMaxF - s.chargeF;
                         var chargeMaxF2: Float = s.chargeMaxF;
-                var chargeMaxF2_2 = (value2 < 0.0 ? 0.0 : chargeMaxF2 < value2 ? chargeMaxF2 : value2);
+                var chargeMaxF2_2 = (diff < 0.0 ? 0.0 : chargeMaxF2 < diff ? chargeMaxF2 : diff);
                         flag = chargeMaxF2_2 >= cast(chainInf.props.fullCharge, Float) * 2.0;
                     } else {
                         flag = false;
@@ -125,8 +125,8 @@ class WreckingBall extends tool.Cooldown.Weapon {
         if (bullet4 == null) {
             dir = owner4.dir;
         } else {
-            var value3: Float = (owner4.cx + owner4.xr) * 24.0;
-            dir = ((bullet[0].cx + bullet[0].xr) * 24.0 < value3 ? -1 : 1);
+            var ownerX: Float = (owner4.cx + owner4.xr) * 24.0;
+            dir = ((bullet[0].cx + bullet[0].xr) * 24.0 < ownerX ? -1 : 1);
         }
         var dir3: Int = (dir >= 0 ? 1 : -1);
         if (owner5.onDirChange != null && owner5.dir != dir3) {
@@ -143,8 +143,8 @@ class WreckingBall extends tool.Cooldown.Weapon {
                     if (bullet2 == null) {
                         dir2 = owner3.dir;
                     } else {
-                        var value4: Float = (owner3.cx + owner3.xr) * 24.0;
-                        dir2 = ((bullet[0].cx + bullet[0].xr) * 24.0 < value4 ? -1 : 1);
+                        var ownerX: Float = (owner3.cx + owner3.xr) * 24.0;
+                        dir2 = ((bullet[0].cx + bullet[0].xr) * 24.0 < ownerX ? -1 : 1);
                     }
                     var dir4: Int = (dir2 >= 0 ? 1 : -1);
                     if (owner2.onDirChange != null && owner2.dir != dir4) {
@@ -273,14 +273,14 @@ class WreckingBall extends tool.Cooldown.Weapon {
             bu.shootFromWeapon(this, true);
             bu.shootAtAngle(x, y, angle, cast(super.get_curSkillInf().props.speed, Float));
             bu.canHit = (e) -> {
-                var flag: Bool;
+                var ownerAlive: Bool;
                 if (!bu.destroyed && e.canBeHitBy(bu)) {
                     var owner2: en.Hero = this.owner;
-                    flag = owner2.life > 0 && !owner2.destroyed;
+                    ownerAlive = owner2.life > 0 && !owner2.destroyed;
                 } else {
-                    flag = false;
+                    ownerAlive = false;
                 }
-                if (flag) {
+                if (ownerAlive) {
                     return !e.cd.has("hitByWreckingBallDirectStrike");
                 }
                 return false;
@@ -402,12 +402,12 @@ class WreckingBall extends tool.Cooldown.Weapon {
                 var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var cx2: Int;
                 cx2 = owner3.cx;
-                var n: Int;
-                n = owner3.cy + 1;
+                var belowOwnerCy: Int;
+                belowOwnerCy = owner3.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if (levelMap2.hasColl(cx2, n) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
+                if (levelMap2.hasColl(cx2, belowOwnerCy) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
                     flag = true;
                 } else if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
                     if (owner3._level == null) {

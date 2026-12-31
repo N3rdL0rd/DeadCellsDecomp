@@ -104,13 +104,13 @@ class Shark extends tool.Cooldown.Weapon {
         var dir: Int = (e == null ? owner4.dir : ((e.cx + e.xr) * 24.0 < (owner4.cx + owner4.xr) * 24.0 ? -1 : 1));
         var base: Float = (dir == 1 ? 0.0 : 3.14);
         var owner3: en.Hero = this.owner;
-        var value2: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner3.cx + owner3.xr) * 24.0));
-        var value3: Float = value2;
-        while (value3 < -3.141592653589793) {
-            value3 += 6.283185307179586;
+        var ang: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner3.cx + owner3.xr) * 24.0));
+        var ang2: Float = ang;
+        while (ang2 < -3.141592653589793) {
+            ang2 += 6.283185307179586;
         }
-        while (value3 > 3.141592653589793) {
-            value3 -= 6.283185307179586;
+        while (ang2 > 3.141592653589793) {
+            ang2 -= 6.283185307179586;
         }
         var base2: Float = base;
         while (base2 < -3.141592653589793) {
@@ -119,18 +119,18 @@ class Shark extends tool.Cooldown.Weapon {
         while (base2 > 3.141592653589793) {
             base2 -= 6.283185307179586;
         }
-        var d: Float = value3 - base2;
+        var d: Float = ang2 - base2;
         while (d < -3.141592653589793) {
             d += 6.283185307179586;
         }
         while (d > 3.141592653589793) {
             d -= 6.283185307179586;
         }
-        var value4: Float = -cast(maxAngDist, Float);
+        var negMaxAngDist: Float = -cast(maxAngDist, Float);
         var maxAngDist2: Float = cast(maxAngDist, Float);
         var value5: Float;
-        if (d < value4) {
-            value5 = value4;
+        if (d < negMaxAngDist) {
+            value5 = negMaxAngDist;
         } else {
             if (maxAngDist2 < d) {
                 value5 = maxAngDist2;
@@ -157,8 +157,8 @@ class Shark extends tool.Cooldown.Weapon {
                 break;
             }
             var owner: en.Hero = this.owner;
-            var value: Float = ang + i * offset;
-            var b: en.bu.Shark = new en.bu.Shark(owner, atk, value, 1.1 + Math.random() * 0.09999999999999987);
+            var ang2: Float = ang + i * offset;
+            var b: en.bu.Shark = new en.bu.Shark(owner, atk, ang2, 1.1 + Math.random() * 0.09999999999999987);
             b.init();
             var curSkillInf: Rows.StrikeRow = super.get_curSkillInf();
             var glowColor2: Null<Int> = curSkillInf.glowColor;

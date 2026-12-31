@@ -65,17 +65,17 @@ class DookuInteractionCurseFood extends en.dookuInteractions.DookuInteraction {
         var dh: tool.DecisionHelper<en.inter.ItemDrop> = new tool.DecisionHelper<en.inter.ItemDrop>((cast this.possibleFoods : Array<en.inter.ItemDrop>));
         dh.score(function(element) {
             var parentHero: en.Hero = this.parent.hero;
-            var value: Float;
+            var dist: Float;
             if (parentHero == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float = (element.cx + element.xr) * 24.0;
-                var value3: Float = (element.cy + element.yr) * 24.0 - element.hei * 0.5;
-                var value4: Float = (parentHero.cx + parentHero.xr) * 24.0;
-                var value5: Float = (parentHero.cy + parentHero.yr) * 24.0 - parentHero.hei * 0.5;
-                value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
+                var elementX: Float = (element.cx + element.xr) * 24.0;
+                var elementCenterY: Float = (element.cy + element.yr) * 24.0 - element.hei * 0.5;
+                var parentHeroX: Float = (parentHero.cx + parentHero.xr) * 24.0;
+                var parentHeroCenterY: Float = (parentHero.cy + parentHero.yr) * 24.0 - parentHero.hei * 0.5;
+                dist = Math.sqrt((elementX - parentHeroX) * (elementX - parentHeroX) + (elementCenterY - parentHeroCenterY) * (elementCenterY - parentHeroCenterY));
             }
-            return -value;
+            return -dist;
         });
         return dh.getBest();
     }

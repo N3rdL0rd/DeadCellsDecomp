@@ -33,14 +33,14 @@ class PrisonBatCine extends Entity {
     public override function initGfx(): Void {
         super.initGfx();
         var assetsFx: SpriteLib = Assets.fx;
-        var value: Null<Float> = 0.5;
-        var value2: Null<Float> = cast 1;
+        var xr: Null<Float> = 0.5;
+        var yr: Null<Float> = cast 1;
         var dpForegroundFx: Null<Int> = (this.big ? Const.DP_FOREGROUND_FX : Const.DP_FOREGROUND);
-        super.initSprite(assetsFx, "batDooku", value, value2, dpForegroundFx, false, null, null);
+        super.initSprite(assetsFx, "batDooku", xr, yr, dpForegroundFx, false, null, null);
         this.spr.get_anim().registerStateAnim("batDooku", 0, 0.5, () -> true, true, null);
         this.sprScaleX = this.sprScaleY = this.speed;
-        var value3: Float = this.speed - 1.0;
-        var lerp: Float = (value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3));
+        var prevSpeed: Float = this.speed - 1.0;
+        var lerp: Float = (prevSpeed < 0.0 ? 0.0 : (prevSpeed > 1.0 ? 1.0 : prevSpeed));
         var spr: HSprite = this.spr;
         var brightnessInt: Int = Color.brightnessInt(16777215, -lerp * 2.0);
         var color: h3d.Vector = spr.color;
@@ -48,11 +48,11 @@ class PrisonBatCine extends Entity {
         if (value4 == null) {
             value4 = 1.0;
         }
-        var n: Int = Std.int(cast(value4, Float) * 255.0) << 24 | brightnessInt;
-        color.x = (n >> 16 & 255) / 255.0;
-        color.y = (n >> 8 & 255) / 255.0;
-        color.z = (n & 255) / 255.0;
-        color.w = (n >>> 24) / 255.0;
+        var color2: Int = Std.int(cast(value4, Float) * 255.0) << 24 | brightnessInt;
+        color.x = (color2 >> 16 & 255) / 255.0;
+        color.y = (color2 >> 8 & 255) / 255.0;
+        color.z = (color2 & 255) / 255.0;
+        color.w = (color2 >>> 24) / 255.0;
     }
 
     public override function postUpdate(): Void {
@@ -67,12 +67,12 @@ class PrisonBatCine extends Entity {
         if (Std.is(e, en.Mob) && e.canBeHitBy(this) && e.isOpponent(this._level.game.hero) && e._targetable) {
             var cd2: tool.Cooldown = this.cd;
             var n: Int = 1113587712 | (e.__uid & 2097151);
-            var value: Float = 0.2 * this.cd.baseFps;
+            var frames: Float = 0.2 * this.cd.baseFps;
             var flag2: Bool;
             if (cd2.fastCheck.exists(n)) {
                 flag2 = true;
             } else {
-                cd2._setF(n, value, false);
+                cd2._setF(n, frames, false);
                 flag2 = false;
             }
             flag = !flag2;

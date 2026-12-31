@@ -61,7 +61,7 @@ class HolyFire extends Entity {
 
     public override function fixedUpdate(): Void {
         var eCd: tool.Cooldown;
-        var value: Float;
+        var frames: Float;
         var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
         var flag: Bool;
         var dotDmg: Float;
@@ -85,12 +85,12 @@ class HolyFire extends Entity {
         var targets: Array<Entity> = entitys;
         for (e in targets) {
             eCd = e.cd;
-            value = cast(itemInf.props.duration2, Float) * e.cd.baseFps;
+            frames = cast(itemInf.props.duration2, Float) * e.cd.baseFps;
             fastCheck = eCd.fastCheck;
             if (eCd.has("holyDot")) {
                 flag = true;
             } else {
-                eCd.setF("holyDot", value, false);
+                eCd.setF("holyDot", frames, false);
                 flag = false;
             }
             if (!flag) {

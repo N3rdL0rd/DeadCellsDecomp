@@ -99,8 +99,8 @@ class ShopStall extends en.Deco {
         var l: tool.EntityLight;
         var offset: Int;
         var intensity: Float;
-        var value: Float;
-        var value2: Float;
+        var intensity2: Float;
+        var intensity3: Float;
         super.postUpdate();
         var enumIndex: Int = Type.enumIndex(this.type);
         switch (enumIndex) {
@@ -118,10 +118,10 @@ class ShopStall extends en.Deco {
                     if (updateFlicker) {
                         (cast this.lightFlickers : Array<Bool>)[i] = Math.random() > 0.5;
                     }
-                    value = intensity * ((cast this.lightFlickers : Array<Bool>)[i] ? 0.95 : 1.0);
-                    intensity = value;
+                    intensity2 = intensity * ((cast this.lightFlickers : Array<Bool>)[i] ? 0.95 : 1.0);
+                    intensity = intensity2;
                     l.invalidateDebug = true;
-                    l.l.shader.intensity = value * l.globalAlpha;
+                    l.l.shader.intensity = intensity2 * l.globalAlpha;
                     l.intensity = intensity;
                 }
             case 2:
@@ -148,10 +148,10 @@ class ShopStall extends en.Deco {
                     if (updateFlicker) {
                         (cast this.lightFlickers : Array<Bool>)[i] = Math.random() > 0.5;
                     }
-                    value2 = intensity * ((cast this.lightFlickers : Array<Bool>)[i] ? 0.95 : 1.0);
-                    intensity = value2;
+                    intensity3 = intensity * ((cast this.lightFlickers : Array<Bool>)[i] ? 0.95 : 1.0);
+                    intensity = intensity3;
                     l.invalidateDebug = true;
-                    l.l.shader.intensity = value2 * l.globalAlpha;
+                    l.l.shader.intensity = intensity3 * l.globalAlpha;
                     l.intensity = intensity;
                 }
         }

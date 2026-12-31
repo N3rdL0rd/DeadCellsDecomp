@@ -134,16 +134,16 @@ class OnionSkin extends h2d.Bitmap {
                 o.maxAlpha = alpha;
                 var n: Int;
                 n = cast(c, Int);
-                var n2: Int;
-                n2 = n >> 16 & 255;
-                var n3: Int;
-                n3 = n >> 8 & 255;
+                var red: Int;
+                red = n >> 16 & 255;
+                var green: Int;
+                green = n >> 8 & 255;
                 var n4: Int;
                 n4 = n & 255;
                 var value: Float;
-                value = n2 / 255.0;
+                value = red / 255.0;
                 var value2: Float;
-                value2 = n3 / 255.0;
+                value2 = green / 255.0;
                 var value3: Float;
                 value3 = n4 / 255.0;
                 var value4: Float;
@@ -166,8 +166,8 @@ class OnionSkin extends h2d.Bitmap {
                         value5 = value3;
                     }
                 }
-                var value6: Float;
-                value6 = value5 - value4;
+                var diff: Float;
+                diff = value5 - value4;
                 var value7: Float;
                 value7 = 0.0;
                 var value8: Float;
@@ -176,14 +176,14 @@ class OnionSkin extends h2d.Bitmap {
                 value9 = 0.0;
                 var value10: Float;
                 value10 = 0.0;
-                if (value6 != 0.0) {
-                    value6 / value5;
+                if (diff != 0.0) {
+                    diff / value5;
                     var value11: Float;
-                    value11 = ((value5 - value) / 6.0 + value6 / 2.0) / value6;
+                    value11 = ((value5 - value) / 6.0 + diff / 2.0) / diff;
                     var value12: Float;
-                    value12 = ((value5 - value2) / 6.0 + value6 / 2.0) / value6;
+                    value12 = ((value5 - value2) / 6.0 + diff / 2.0) / diff;
                     var value13: Float;
-                    value13 = ((value5 - value3) / 6.0 + value6 / 2.0) / value6;
+                    value13 = ((value5 - value3) / 6.0 + diff / 2.0) / diff;
                     if (value == value5) {
                         value7 = value13 - value12;
                     } else {
@@ -224,12 +224,12 @@ class OnionSkin extends h2d.Bitmap {
                 if (alpha2 == null) {
                     alpha2 = 1.0;
                 }
-                var n5: Int;
-                n5 = Std.int(cast(alpha2, Float) * 255.0) << 24 | cast(c, Int);
-                oColor2.x = (n5 >> 16 & 255) / 255.0;
-                oColor2.y = (n5 >> 8 & 255) / 255.0;
-                oColor2.z = (n5 & 255) / 255.0;
-                oColor2.w = (n5 >>> 24) / 255.0;
+                var color: Int;
+                color = Std.int(cast(alpha2, Float) * 255.0) << 24 | cast(c, Int);
+                oColor2.x = (color >> 16 & 255) / 255.0;
+                oColor2.y = (color >> 8 & 255) / 255.0;
+                oColor2.z = (color & 255) / 255.0;
+                oColor2.w = (color >>> 24) / 255.0;
             }
         }
         return o;

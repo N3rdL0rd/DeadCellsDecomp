@@ -29,8 +29,8 @@ class AlucardNpc extends en.inter.Npc {
 
     public function new(lvl: pr.Level, r: Room) {
         super(lvl, NpcId.AlucardNpc);
-        var n: Null<Int> = (lvl.map.id == "RichterCastle" ? 1 : -1);
-        super.autoPlace(r, "alucardnpc", n);
+        var dir: Null<Int> = (lvl.map.id == "RichterCastle" ? 1 : -1);
+        super.autoPlace(r, "alucardnpc", dir);
         this.radius = 24.0;
         this.hei = 72.0;
         if (this.progress == 0) {
@@ -155,9 +155,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -172,9 +172,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -189,9 +189,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd8 = this.cd;
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
-                        var get8: tool.Cooldown.ToolCdInst;
-                        get8 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames3: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -206,9 +206,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd10 = this.cd;
                         var cd11: tool.Cooldown;
                         cd11 = this.cd;
-                        var get10: tool.Cooldown.ToolCdInst;
-                        get10 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames4: Float = (get10 == null ? 0.0 : get10.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames4: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd10.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -223,9 +223,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames5: Float = (get2 == null ? 0.0 : get2.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames5: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd2.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -249,9 +249,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -266,9 +266,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -283,9 +283,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd8 = this.cd;
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
-                        var get8: tool.Cooldown.ToolCdInst;
-                        get8 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames3: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -300,9 +300,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames4: Float = (get2 == null ? 0.0 : get2.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames4: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd2.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -326,9 +326,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -343,9 +343,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -360,9 +360,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd8 = this.cd;
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
-                        var get8: tool.Cooldown.ToolCdInst;
-                        get8 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames3: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -377,9 +377,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames4: Float = (get2 == null ? 0.0 : get2.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames4: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd2.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -403,9 +403,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -420,9 +420,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -437,9 +437,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd8 = this.cd;
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
-                        var get8: tool.Cooldown.ToolCdInst;
-                        get8 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames3: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -454,9 +454,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames4: Float = (get2 == null ? 0.0 : get2.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames4: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd2.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -480,9 +480,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -497,9 +497,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -514,9 +514,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd8 = this.cd;
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
-                        var get8: tool.Cooldown.ToolCdInst;
-                        get8 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames3: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -531,9 +531,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames4: Float = (get2 == null ? 0.0 : get2.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames4: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd2.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -557,9 +557,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames: Float = (get4 == null ? 0.0 : get4.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd4.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -574,9 +574,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd6.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -591,9 +591,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd8 = this.cd;
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
-                        var get8: tool.Cooldown.ToolCdInst;
-                        get8 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames3: Float = (get8 == null ? 0.0 : get8.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames3: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd8.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -608,9 +608,9 @@ class AlucardNpc extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames4: Float = (get2 == null ? 0.0 : get2.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames4: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd2.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -621,9 +621,9 @@ class AlucardNpc extends en.inter.Npc {
 
     public function onEndCine(popup: Bool = false): Void {
         var cd2: tool.Cooldown = this.cd;
-        var value: Float = 99999.0 * this.cd.baseFps;
+        var frames: Float = 99999.0 * this.cd.baseFps;
         if (!cd2.has("greet")) {
-            cd2.setF("greet", value, false);
+            cd2.setF("greet", frames, false);
         }
         var user: User = (this._level == null ? null : this._level.game.user);
         user.story.incNpcProgress(NpcId.AlucardNpc);
@@ -698,21 +698,21 @@ class AlucardNpc extends en.inter.Npc {
         var flag: Bool;
         if (!this.richterTrigger) {
             var gameHero: en.Hero = this._level.game.hero;
-            var value: Float;
+            var dist: Float;
             if (gameHero == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
-                value2 = (this.cx + this.xr) * 24.0;
-                var value3: Float;
-                value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var value4: Float;
-                value4 = (gameHero.cx + gameHero.xr) * 24.0;
-                var value5: Float;
-                value5 = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
-                value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
+                var xPx: Float;
+                xPx = (this.cx + this.xr) * 24.0;
+                var centerY: Float;
+                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var gameHeroX: Float;
+                gameHeroX = (gameHero.cx + gameHero.xr) * 24.0;
+                var gameHeroCenterY: Float;
+                gameHeroCenterY = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
+                dist = Math.sqrt((xPx - gameHeroX) * (xPx - gameHeroX) + (centerY - gameHeroCenterY) * (centerY - gameHeroCenterY));
             }
-            flag = value < 240.0;
+            flag = dist < 240.0;
         } else {
             flag = false;
         }

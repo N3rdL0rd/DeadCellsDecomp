@@ -182,11 +182,11 @@ class GreenhouseDoubleFountain extends en.Deco {
         w.water.alpha = alpha;
         var waterColor: h3d.Vector = w.water.color;
         var level2: pr.Level = this._level;
-        var n: Int = Std.int(255.0) << 24 | color;
-        waterColor.x = (n >> 16 & 255) / 255.0;
-        waterColor.y = (n >> 8 & 255) / 255.0;
-        waterColor.z = (n & 255) / 255.0;
-        waterColor.w = (n >>> 24) / 255.0;
+        var color2: Int = Std.int(255.0) << 24 | color;
+        waterColor.x = (color2 >> 16 & 255) / 255.0;
+        waterColor.y = (color2 >> 8 & 255) / 255.0;
+        waterColor.z = (color2 & 255) / 255.0;
+        waterColor.w = (color2 >>> 24) / 255.0;
         this._level.lDisp.applyLayerConf(w.water, "MainProps", true);
         w.spec.get_anim().play("flatWaterSpec").loop(null);
         w.spec.get_anim().genSpeed = 0.2;
@@ -243,11 +243,11 @@ class GreenhouseDoubleFountain extends en.Deco {
         if (value4 == null) {
             value4 = 1.0;
         }
-        var n2: Int = Std.int(cast(value4, Float) * 255.0) << 24 | color;
-        specColor.x = (n2 >> 16 & 255) / 255.0;
-        specColor.y = (n2 >> 8 & 255) / 255.0;
-        specColor.z = (n2 & 255) / 255.0;
-        specColor.w = (n2 >>> 24) / 255.0;
+        var color3: Int = Std.int(cast(value4, Float) * 255.0) << 24 | color;
+        specColor.x = (color3 >> 16 & 255) / 255.0;
+        specColor.y = (color3 >> 8 & 255) / 255.0;
+        specColor.z = (color3 & 255) / 255.0;
+        specColor.w = (color3 >>> 24) / 255.0;
         this._level.scroller.addChildAt(w.spec, Const.DP_ROOM_MAIN_BACK);
         this.waterfalls.push(w);
     }

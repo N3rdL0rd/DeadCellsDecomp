@@ -242,9 +242,9 @@ class LevelAudio extends Process {
                     closestEvent = e;
                 } else {
                     var ePos: h2d.col.Point = e.pos;
-                    var value2: Float = listenerPosX - ePos.x;
-                    var value3: Float = listenerPosY - ePos.y;
-                    var dist: Float = value2 * value2 + value3 * value3;
+                    var dx: Float = listenerPosX - ePos.x;
+                    var dy: Float = listenerPosY - ePos.y;
+                    var dist: Float = dx * dx + dy * dy;
                     if (dist < closestDist) {
                         closestDist = dist;
                         closestEvent = e;

@@ -171,9 +171,9 @@ class DookuInteraction {
                     cd2 = parent4.cd;
                     var cd3: tool.Cooldown;
                     cd3 = parent4.cd;
-                    var get2: tool.Cooldown.ToolCdInst;
-                    get2 = parent4.cd.fastCheck.get(parent4.cd.key("keepSaying"));
-                    var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = parent4.cd.fastCheck.get(parent4.cd.key("keepSaying"));
+                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                     cd2.setF("keepSaying", frames / parent4.cd.baseFps * 0.7 * cd3.baseFps, false);
                     parent4.lastSay.hideBg();
                     parent4.lastSay.tf.set_textColor(16777215);
@@ -229,14 +229,14 @@ class DookuInteraction {
     public function getPlatformPointNextToTarget(target: Entity): h2d.col.IPoint {
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(target.cx, target.cy, Std.int((cast Data.dookuInteraction.byId.get(this.parent.type) : Rows.DookuInteractionRow).maxDist)) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
-            var flag: Bool;
+            var noColl: Bool;
             if (!(((target._level == null ? null : target._level.map)).hasColl(element1.x, (element1.y - 1)))) {
-                flag = !(((target._level == null ? null : target._level.map)).hasColl(element1.x, element1.y));
+                noColl = !(((target._level == null ? null : target._level.map)).hasColl(element1.x, element1.y));
             } else {
-                flag = false;
+                noColl = false;
             }
             var hasColl: Bool;
-            if (flag) {
+            if (noColl) {
                 hasColl = ((target._level == null ? null : target._level.map)).hasColl(element1.x, (element1.y + 1));
             } else {
                 hasColl = false;
@@ -248,25 +248,25 @@ class DookuInteraction {
             return levelMap.platformGrid[element2.x + element2.y * levelMap.wid] == target.get_pf() ? 10.0 : 0.0;
         });
         dh.score(function(element3) {
-            var value: Float = target.cx + target.xr;
-            var value2: Float = target.cy + target.yr - 0.020833333333333332 * target.hei;
+            var targetCellX: Float = target.cx + target.xr;
+            var targetCenterY: Float = target.cy + target.yr - 0.020833333333333332 * target.hei;
             var value3: Float = element3.x + 0.5;
             var value4: Float = element3.y + 0.5;
-            return -Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4));
+            return -Math.sqrt((targetCellX - value3) * (targetCellX - value3) + (targetCenterY - value4) * (targetCenterY - value4));
         });
         dh.score(function(element4) {
-            var value5: Float = target.cx + target.xr;
-            var value6: Float = target.cy + target.yr - 0.020833333333333332 * target.hei;
+            var targetCellX: Float = target.cx + target.xr;
+            var targetCenterY: Float = target.cy + target.yr - 0.020833333333333332 * target.hei;
             var value7: Float = element4.x + 0.5;
             var value8: Float = element4.y + 0.5;
-            return Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8)) < (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).minDist ? -99.0 : 0.0;
+            return Math.sqrt((targetCellX - value7) * (targetCellX - value7) + (targetCenterY - value8) * (targetCenterY - value8)) < (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).minDist ? -99.0 : 0.0;
         });
         dh.score(function(element5) {
-            var value9: Float = target.cx + target.xr;
-            var value10: Float = target.cy + target.yr - 0.020833333333333332 * target.hei;
+            var targetCellX: Float = target.cx + target.xr;
+            var targetCenterY: Float = target.cy + target.yr - 0.020833333333333332 * target.hei;
             var value11: Float = element5.x + 0.5;
             var value12: Float = element5.y + 0.5;
-            return Math.sqrt((value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12)) > (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).maxDist ? -99.0 : 0.0;
+            return Math.sqrt((targetCellX - value11) * (targetCellX - value11) + (targetCenterY - value12) * (targetCenterY - value12)) > (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).maxDist ? -99.0 : 0.0;
         });
         return dh.getBest();
     }

@@ -66,14 +66,14 @@ class Blowgunner extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get3: SpriteLib = Assets.lib.get("atlas/Blowgunner.atlas");
-        super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Blowgunner0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/Blowgunner.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Blowgunner0_n));
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.atlas.Blowgunner_tracks);
         super.setGlowColor(16744448, 16711680, null, null);
         this.spr.get_anim().registerStateAnim("jump", 20, null, function(): Bool {
             if (this.cd.has("teleJumping")) {
-                var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 return frames / this.cd.baseFps >= 0.1;
             }
             return false;
@@ -151,7 +151,7 @@ class Blowgunner extends en.Mob {
             } else {
                 levelMap = this._level.map;
             }
-            var flag: Bool;
+            var noColl: Bool;
             if (levelMap.platformGrid[element1.x + (element1.y + 1) * levelMap.wid] != this.get_pf()) {
                 var levelMap2: LevelMap;
                 if (this._level == null) {
@@ -159,24 +159,24 @@ class Blowgunner extends en.Mob {
                 } else {
                     levelMap2 = this._level.map;
                 }
-                flag = !(levelMap2.hasColl(element1.x, (element1.y - 1)));
+                noColl = !(levelMap2.hasColl(element1.x, (element1.y - 1)));
             } else {
-                flag = false;
+                noColl = false;
             }
-            var flag2: Bool;
-            if (flag) {
+            var noColl2: Bool;
+            if (noColl) {
                 var levelMap3: LevelMap;
                 if (this._level == null) {
                     levelMap3 = null;
                 } else {
                     levelMap3 = this._level.map;
                 }
-                flag2 = !(levelMap3.hasColl(element1.x, element1.y));
+                noColl2 = !(levelMap3.hasColl(element1.x, element1.y));
             } else {
-                flag2 = false;
+                noColl2 = false;
             }
             var hasColl: Bool;
-            if (flag2) {
+            if (noColl2) {
                 var levelMap4: LevelMap;
                 if (this._level == null) {
                     levelMap4 = null;
@@ -226,20 +226,20 @@ class Blowgunner extends en.Mob {
             });
             dh.score(function(element4) {
                 var aTarget2: Entity = this.aTarget;
-                var value: Float = aTarget2.cx + aTarget2.xr;
-                var value2: Float = aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei;
+                var aTargetCellX: Float = aTarget2.cx + aTarget2.xr;
+                var aTargetCenterY: Float = aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei;
                 var value3: Float = element4.x + 0.5;
                 var value4: Float = element4.y + 0.5;
-                return Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4)) * 2.0;
+                return Math.sqrt((aTargetCellX - value3) * (aTargetCellX - value3) + (aTargetCenterY - value4) * (aTargetCenterY - value4)) * 2.0;
             });
             dh.score(function(element5) return this.aTarget.sightCheckCase(element5.x, element5.y - 1, true, null) ? 5.0 : 0.0);
             dh.score(function(element6) {
                 var aTarget3: Entity = this.aTarget;
-                var value5: Float = aTarget3.cx + aTarget3.xr;
-                var value6: Float = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei;
+                var aTargetCellX: Float = aTarget3.cx + aTarget3.xr;
+                var aTargetCenterY: Float = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei;
                 var value7: Float = element6.x + 0.5;
                 var value8: Float = element6.y + 0.5;
-                return Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8)) <= (cast 11 : Float) ? 5.0 : 0.0;
+                return Math.sqrt((aTargetCellX - value7) * (aTargetCellX - value7) + (aTargetCenterY - value8) * (aTargetCenterY - value8)) <= (cast 11 : Float) ? 5.0 : 0.0;
             });
         }
         dh.score(function(element7) {
@@ -256,11 +256,11 @@ class Blowgunner extends en.Mob {
             return flag3 ? 5.0 : 0.0;
         });
         dh.score(function(element8) {
-            var value11: Float = this.cx + this.xr;
-            var value12: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+            var cellX: Float = this.cx + this.xr;
+            var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
             var value13: Float = element8.x + 0.5;
             var value14: Float = element8.y + 0.5;
-            return Math.sqrt((value11 - value13) * (value11 - value13) + (value12 - value14) * (value12 - value14));
+            return Math.sqrt((cellX - value13) * (cellX - value13) + (centerY - value14) * (centerY - value14));
         });
         dh.score(function(element9) {
             var levelMap8: LevelMap;
@@ -365,16 +365,16 @@ class Blowgunner extends en.Mob {
                 ang = null;
             } else {
                 var aTarget3: Entity = this.aTarget;
-                var value: Float = (aTarget3 == null ? 0.0 : Math.atan2((aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget3.cx + aTarget3.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+                var ang2: Float = (aTarget3 == null ? 0.0 : Math.atan2((aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget3.cx + aTarget3.xr) * 24.0 - (this.cx + this.xr) * 24.0));
                 var aTarget4: Entity = this.aTarget;
                 var dir = aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1);
                 var value2: Float = (dir == 1 ? 0.0 : 3.14);
-                var value3: Float = value;
-                while (value3 < -3.141592653589793) {
-                    value3 += 6.283185307179586;
+                var ang3: Float = ang2;
+                while (ang3 < -3.141592653589793) {
+                    ang3 += 6.283185307179586;
                 }
-                while (value3 > 3.141592653589793) {
-                    value3 -= 6.283185307179586;
+                while (ang3 > 3.141592653589793) {
+                    ang3 -= 6.283185307179586;
                 }
                 var value4: Float = value2;
                 while (value4 < -3.141592653589793) {
@@ -383,7 +383,7 @@ class Blowgunner extends en.Mob {
                 while (value4 > 3.141592653589793) {
                     value4 -= 6.283185307179586;
                 }
-                var value5: Float = value3 - value4;
+                var value5: Float = ang3 - value4;
                 while (value5 < -3.141592653589793) {
                     value5 += 6.283185307179586;
                 }
@@ -391,7 +391,7 @@ class Blowgunner extends en.Mob {
                     value5 -= 6.283185307179586;
                 }
                 if ((value5 < 0.0 ? -value5 : value5) < this.distAngMax) {
-                    ang = value;
+                    ang = ang2;
                 } else {
                     ang = null;
                 }
@@ -424,16 +424,16 @@ class Blowgunner extends en.Mob {
                     ang = null;
                 } else {
                     var aTarget3: Entity = this.aTarget;
-                    var value6: Float = (aTarget3 == null ? 0.0 : Math.atan2((aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget3.cx + aTarget3.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+                    var ang2: Float = (aTarget3 == null ? 0.0 : Math.atan2((aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget3.cx + aTarget3.xr) * 24.0 - (this.cx + this.xr) * 24.0));
                     var aTarget4: Entity = this.aTarget;
                     var dir4 = aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1);
                     var value7: Float = (dir4 == 1 ? 0.0 : 3.14);
-                    var value2: Float = value6;
-                    while (value2 < -3.141592653589793) {
-                        value2 += 6.283185307179586;
+                    var ang3: Float = ang2;
+                    while (ang3 < -3.141592653589793) {
+                        ang3 += 6.283185307179586;
                     }
-                    while (value2 > 3.141592653589793) {
-                        value2 -= 6.283185307179586;
+                    while (ang3 > 3.141592653589793) {
+                        ang3 -= 6.283185307179586;
                     }
                     var value8: Float = value7;
                     while (value8 < -3.141592653589793) {
@@ -442,7 +442,7 @@ class Blowgunner extends en.Mob {
                     while (value8 > 3.141592653589793) {
                         value8 -= 6.283185307179586;
                     }
-                    var value9: Float = value2 - value8;
+                    var value9: Float = ang3 - value8;
                     while (value9 < -3.141592653589793) {
                         value9 += 6.283185307179586;
                     }
@@ -450,7 +450,7 @@ class Blowgunner extends en.Mob {
                         value9 -= 6.283185307179586;
                     }
                     if ((value9 < 0.0 ? -value9 : value9) < this.distAngMax) {
-                        ang = value6;
+                        ang = ang2;
                     } else {
                         ang = null;
                     }
@@ -467,7 +467,7 @@ class Blowgunner extends en.Mob {
         };
         this.shoot.dynOnAnnounce = () -> {
             var ang: Null<Float>;
-            var value10: Float;
+            var centerY: Float;
             announced = true;
             var aTarget2: Entity = this.aTarget;
             var dir5 = aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
@@ -481,21 +481,21 @@ class Blowgunner extends en.Mob {
                 ang = null;
             } else {
                 var aTarget3: Entity = this.aTarget;
-                var value11: Float;
+                var ang2: Float;
                 if (aTarget3 == null) {
-                    value11 = 0.0;
+                    ang2 = 0.0;
                 } else {
-                    value11 = Math.atan2((aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget3.cx + aTarget3.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                    ang2 = Math.atan2((aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget3.cx + aTarget3.xr) * 24.0 - (this.cx + this.xr) * 24.0);
                 }
                 var aTarget4: Entity = this.aTarget;
                 var dir7 = aTarget4 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1);
                 var value12: Float = (dir7 == 1 ? 0.0 : 3.14);
-                var value7: Float = value11;
-                while (value7 < -3.141592653589793) {
-                    value7 += 6.283185307179586;
+                var ang3: Float = ang2;
+                while (ang3 < -3.141592653589793) {
+                    ang3 += 6.283185307179586;
                 }
-                while (value7 > 3.141592653589793) {
-                    value7 -= 6.283185307179586;
+                while (ang3 > 3.141592653589793) {
+                    ang3 -= 6.283185307179586;
                 }
                 var value13: Float = value12;
                 while (value13 < -3.141592653589793) {
@@ -504,7 +504,7 @@ class Blowgunner extends en.Mob {
                 while (value13 > 3.141592653589793) {
                     value13 -= 6.283185307179586;
                 }
-                var value14: Float = value7 - value13;
+                var value14: Float = ang3 - value13;
                 while (value14 < -3.141592653589793) {
                     value14 += 6.283185307179586;
                 }
@@ -512,7 +512,7 @@ class Blowgunner extends en.Mob {
                     value14 -= 6.283185307179586;
                 }
                 if ((value14 < 0.0 ? -value14 : value14) < this.distAngMax) {
-                    ang = value11;
+                    ang = ang2;
                 } else {
                     ang = null;
                 }
@@ -524,22 +524,22 @@ class Blowgunner extends en.Mob {
             var shootY: Float = this.get_shootY();
             var shootAng: Null<Float> = this.shootAng;
             var aTarget6: Entity = this.aTarget;
-            var value15: Float;
+            var dist: Float;
             if (aTarget6 == null) {
-                value15 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value16: Float;
+                var distSq: Float;
                 if (aTarget6 == null) {
-                    value16 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var rpHalf = 0.020833333333333332;
-                    var value17: Float = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                    value10 = this.cy + this.yr - rpHalf * this.hei - (aTarget6.cy + aTarget6.yr - rpHalf * aTarget6.hei);
-                    value16 = value17 * value17 + value10 * value10;
+                    var dx: Float = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                    centerY = this.cy + this.yr - rpHalf * this.hei - (aTarget6.cy + aTarget6.yr - rpHalf * aTarget6.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value15 = Math.sqrt(value16);
+                dist = Math.sqrt(distSq);
             }
-            fx2.linePreview(shootX, shootY, cast(shootAng, Float), 24.0 * (value15 < 10.0 ? value15 : 10.0), 0.3, 16770433, null);
+            fx2.linePreview(shootX, shootY, cast(shootAng, Float), 24.0 * (dist < 10.0 ? dist : 10.0), 0.3, 16770433, null);
             return;
         };
         this.shoot.dynOnAttackAnim = function() {
@@ -589,11 +589,11 @@ class Blowgunner extends en.Mob {
                 shootAng3 = null;
             } else {
                 var arg0ATarget: Entity = this.aTarget;
-                var value19: Float;
+                var ang: Float;
                 if (arg0ATarget == null) {
-                    value19 = 0.0;
+                    ang = 0.0;
                 } else {
-                    value19 = Math.atan2((arg0ATarget.cy + arg0ATarget.yr) * 24.0 - arg0ATarget.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (arg0ATarget.cx + arg0ATarget.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                    ang = Math.atan2((arg0ATarget.cy + arg0ATarget.yr) * 24.0 - arg0ATarget.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (arg0ATarget.cx + arg0ATarget.xr) * 24.0 - (this.cx + this.xr) * 24.0);
                 }
                 var arg0ATarget2: Entity = this.aTarget;
                 var dir8: Int;
@@ -603,12 +603,12 @@ class Blowgunner extends en.Mob {
                     dir8 = (this.cx+this.xr)*24.0 > (arg0ATarget2.cx+arg0ATarget2.xr)*24.0 ? -1 : 1;
                 }
                 var value20: Float = (dir8 == 1 ? 0.0 : 3.14);
-                var value21: Float = value19;
-                while (value21 < -3.141592653589793) {
-                    value21 += 6.283185307179586;
+                var ang2: Float = ang;
+                while (ang2 < -3.141592653589793) {
+                    ang2 += 6.283185307179586;
                 }
-                while (value21 > 3.141592653589793) {
-                    value21 -= 6.283185307179586;
+                while (ang2 > 3.141592653589793) {
+                    ang2 -= 6.283185307179586;
                 }
                 var value3: Float = value20;
                 while (value3 < -3.141592653589793) {
@@ -617,7 +617,7 @@ class Blowgunner extends en.Mob {
                 while (value3 > 3.141592653589793) {
                     value3 -= 6.283185307179586;
                 }
-                var value8: Float = value21 - value3;
+                var value8: Float = ang2 - value3;
                 while (value8 < -3.141592653589793) {
                     value8 += 6.283185307179586;
                 }
@@ -625,7 +625,7 @@ class Blowgunner extends en.Mob {
                     value8 -= 6.283185307179586;
                 }
                 if ((value8 < 0.0 ? -value8 : value8) < this.distAngMax) {
-                    shootAng3 = value19;
+                    shootAng3 = ang;
                 } else {
                     shootAng3 = null;
                 }
@@ -634,52 +634,52 @@ class Blowgunner extends en.Mob {
             if (this.shootAng != null) {
                 var tr0_rtLimit0:Null<Int> = null;
                 var tr0_rtOwner0:Entity = this;
-                var tr0_var13: Bool;
+                var hasColl: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                    var tr0_var9: level.LevelMap;
+                    var levelMap: level.LevelMap;
                     if (this._level == null) {
-                        tr0_var9 = null;
+                        levelMap = null;
                     } else {
-                        tr0_var9 = this._level.map;
+                        levelMap = this._level.map;
                     }
                     var tr0_eCx: Int = e.cx;
                     var tr0_eCy: Int = e.cy;
-                    tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                    hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
                 } else {
-                    tr0_var13 = false;
+                    hasColl = false;
                 }
-                if (tr0_var13) {
+                if (hasColl) {
                     return this.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || this.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
-                    var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                    var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                    var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                    var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                    var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                    var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                    var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                     if (tr0_rtLimit0 != null) {
-                        var tr0_var127: Int = tr0_var95;
-                        var tr0_var29: Int = tr0_var106;
-                        var tr0_var30: Int = tr0_var115;
-                        var tr0_var31: Int = tr0_var126;
-                        var tr0_var129: level.LevelMap;
+                        var tr0_var127: Int = cx;
+                        var tr0_var29: Int = centerCy;
+                        var tr0_var30: Int = eCx;
+                        var tr0_var31: Int = eCenterCy;
+                        var levelMap: level.LevelMap;
                         if ((this : Entity)._level == null) {
-                            tr0_var129 = null;
+                            levelMap = null;
                         } else {
-                            tr0_var129 = (this : Entity)._level.map;
+                            levelMap = (this : Entity)._level.map;
                         }
                         var tr0_var37: Bool;
-                        if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                        if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                             if (true) {
-                                var tr0_var16: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if ((this : Entity)._level == null) {
-                                    tr0_var16 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr0_var16 = (this : Entity)._level.map;
+                                    levelMap = (this : Entity)._level.map;
                                 }
-                                if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                    if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                        if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                            var tr0_rtIndex = tr0_var106 - 1;
-                                            tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                                if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
+                                    if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
+                                        if (levelMap.hasColl(cx, centerCy + 1)) {
+                                            var tr0_rtIndex = centerCy - 1;
+                                            tr0_var37 = cx >= 0 && cx < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[cx + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                         } else {
                                             tr0_var37 = true;
                                         }
@@ -697,45 +697,45 @@ class Blowgunner extends en.Mob {
                         }
                         var tr0_var40: Bool;
                         if (!tr0_var37) {
-                            var tr0_var215: level.LevelMap;
+                            var levelMap: level.LevelMap;
                             if ((this : Entity)._level == null) {
-                                tr0_var215 = null;
+                                levelMap = null;
                             } else {
-                                tr0_var215 = (this : Entity)._level.map;
+                                levelMap = (this : Entity)._level.map;
                             }
                             var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                            var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                            if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                            var cellIdx: Int = cx + centerCy * levelMap.wid;
+                            if (cellIdx >= levelMap.fastSpots.length) {
                                 tr0_var40 = false;
                             } else {
-                                var tr0_var41: level.LevelTypes.SpotFlags = tr0_var215.fastSpots[tr0_var220];
-                                if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                             }
                         } else {
                             tr0_var40 = true;
                         }
                         var tr0_var341: Bool;
                         if (tr0_var40) {
-                            var tr0_var231: level.LevelMap;
+                            var levelMap: level.LevelMap;
                             if ((this : Entity)._level == null) {
-                                tr0_var231 = null;
+                                levelMap = null;
                             } else {
-                                tr0_var231 = (this : Entity)._level.map;
+                                levelMap = (this : Entity)._level.map;
                             }
                             var tr0_var44: Bool;
-                            if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                            if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
                                 if (true) {
-                                    var tr0_var35: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if ((this : Entity)._level == null) {
-                                        tr0_var35 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var35 = (this : Entity)._level.map;
+                                        levelMap = (this : Entity)._level.map;
                                     }
-                                    if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                        if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                            if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                                var tr0_rtIndex = tr0_var126 - 1;
-                                                tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                    if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
+                                        if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
+                                            if (levelMap.hasColl(eCx, eCenterCy + 1)) {
+                                                var tr0_rtIndex = eCenterCy - 1;
+                                                tr0_var44 = eCx >= 0 && eCx < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[eCx + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                             } else {
                                                 tr0_var44 = true;
                                             }
@@ -753,19 +753,19 @@ class Blowgunner extends en.Mob {
                             }
                             var tr0_var45: Bool;
                             if (!tr0_var44) {
-                                var tr0_var322: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if ((this : Entity)._level == null) {
-                                    tr0_var322 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr0_var322 = (this : Entity)._level.map;
+                                    levelMap = (this : Entity)._level.map;
                                 }
                                 var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                                var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                                if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                                var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
+                                if (cellIdx >= levelMap.fastSpots.length) {
                                     tr0_var45 = false;
                                 } else {
-                                    var tr0_var332: level.LevelTypes.SpotFlags = tr0_var322.fastSpots[tr0_var327];
-                                    if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                    if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -777,16 +777,16 @@ class Blowgunner extends en.Mob {
                         if (tr0_var341) {
                             return false;
                         } else {
-                            var tr0_var344: Int = tr0_var126 - tr0_var106;
-                            var tr0_var345: Int = tr0_var115 - tr0_var95;
-                            var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                            var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                            var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                            var diff: Int = eCenterCy - centerCy;
+                            var diff2: Int = eCx - cx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var tr0_var350: Bool = absDiff > absDiff2;
                             if (tr0_var350) {
-                                tr0_var127 = tr0_var106;
-                                tr0_var29 = tr0_var95;
-                                tr0_var30 = tr0_var126;
-                                tr0_var31 = tr0_var115;
+                                tr0_var127 = centerCy;
+                                tr0_var29 = cx;
+                                tr0_var30 = eCenterCy;
+                                tr0_var31 = eCx;
                             }
                             if (tr0_var30 < tr0_var127) {
                                 var tr0_var351: Int = tr0_var127;
@@ -796,37 +796,37 @@ class Blowgunner extends en.Mob {
                                 tr0_var29 = tr0_var31;
                                 tr0_var31 = tr0_var352;
                             }
-                            var tr0_var353: Int = tr0_var30 - tr0_var127;
+                            var diff3: Int = tr0_var30 - tr0_var127;
                             var tr0_var354: Int;
-                            var tr0_var354: Int = tr0_var31 - tr0_var29;
-                            var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                            var tr0_var356: Int = Math.floor(tr0_var356T);
-                            var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                            var diff4: Int = tr0_var31 - tr0_var29;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            var absDiff4: Int = Math.floor(absDiff3);
+                            var tr0_var360: Int = Math.floor(diff3 / 2.0);
                             var tr0_var49: Int = tr0_var29;
                             var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
-                            var tr0_var361: Bool = true;
+                            var result: Bool = true;
                             if (tr0_var350) {
-                                for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
-                                    var tr0_var364: level.LevelMap;
+                                for (i in tr0_var127...(tr0_var30 + 1)) {
+                                    var levelMap: level.LevelMap;
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var364 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var364 = tr0_rtOwner0._level.map;
+                                        levelMap = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var58: Bool;
-                                    if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                    if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                         if (true) {
-                                            var tr0_var397: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var397 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr0_var397 = tr0_rtOwner0._level.map;
+                                                levelMap = tr0_rtOwner0._level.map;
                                             }
-                                            if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                                if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                    if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                        var tr0_rtIndex = tr0_var362 - 1;
-                                                        tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                            if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
+                                                if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
+                                                    if (levelMap.hasColl(tr0_var49, i + 1)) {
+                                                        var tr0_rtIndex = i - 1;
+                                                        tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[tr0_var49 + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                     } else {
                                                         tr0_var58 = true;
                                                     }
@@ -844,56 +844,56 @@ class Blowgunner extends en.Mob {
                                     }
                                     var tr0_var60: Bool;
                                     if (!tr0_var58) {
-                                        var tr0_var451: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var451 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var451 = tr0_rtOwner0._level.map;
+                                            levelMap = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                        var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                        if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                        var cellIdx: Int = tr0_var49 + i * levelMap.wid;
+                                        if (cellIdx >= levelMap.fastSpots.length) {
                                             tr0_var60 = false;
                                         } else {
-                                            var tr0_var461: level.LevelTypes.SpotFlags = tr0_var451.fastSpots[tr0_var456];
-                                            if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                            if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                         }
                                     } else {
                                         tr0_var60 = true;
                                     }
                                     if (!tr0_var60) {
-                                        tr0_var361 = false;
+                                        result = false;
                                         break;
                                     }
-                                    var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                    tr0_var360 = tr0_var471;
-                                    if (tr0_var471 < 0) {
+                                    var diff: Int = tr0_var360 - absDiff4;
+                                    tr0_var360 = diff;
+                                    if (diff < 0) {
                                         tr0_var49 += tr0_var50;
-                                        tr0_var360 += tr0_var353;
+                                        tr0_var360 += diff3;
                                     }
                                 }
                             } else {
-                                for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
-                                    var tr0_var480: level.LevelMap;
+                                for (i in tr0_var127...(tr0_var30 + 1)) {
+                                    var levelMap: level.LevelMap;
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var480 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var480 = tr0_rtOwner0._level.map;
+                                        levelMap = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var571: Bool;
-                                    if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                    if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                         if (true) {
-                                            var tr0_var516: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var516 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr0_var516 = tr0_rtOwner0._level.map;
+                                                levelMap = tr0_rtOwner0._level.map;
                                             }
-                                            if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                                if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                    if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                            if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
+                                                if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
+                                                    if (levelMap.hasColl(i, tr0_var49 + 1)) {
                                                         var tr0_rtIndex = tr0_var49 - 1;
-                                                        tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                        tr0_var571 = i >= 0 && i < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[i + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                     } else {
                                                         tr0_var571 = true;
                                                     }
@@ -911,56 +911,56 @@ class Blowgunner extends en.Mob {
                                     }
                                     var tr0_var581: Bool;
                                     if (!tr0_var571) {
-                                        var tr0_var573: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var573 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var573 = tr0_rtOwner0._level.map;
+                                            levelMap = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                        var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                        if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                        var cellIdx: Int = i + tr0_var49 * levelMap.wid;
+                                        if (cellIdx >= levelMap.fastSpots.length) {
                                             tr0_var581 = false;
                                         } else {
-                                            var tr0_var584: level.LevelTypes.SpotFlags = tr0_var573.fastSpots[tr0_var578];
-                                            if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                            if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                         }
                                     } else {
                                         tr0_var581 = true;
                                     }
                                     if (!tr0_var581) {
-                                        tr0_var361 = false;
+                                        result = false;
                                         break;
                                     }
-                                    var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                    tr0_var360 = tr0_var594;
-                                    if (tr0_var594 < 0) {
+                                    var diff: Int = tr0_var360 - absDiff4;
+                                    tr0_var360 = diff;
+                                    if (diff < 0) {
                                         tr0_var49 += tr0_var50;
-                                        tr0_var360 += tr0_var353;
+                                        tr0_var360 += diff3;
                                     }
                                 }
                             }
-                            return tr0_var361;
+                            return result;
                         }
                     } else {
-                        var tr0_var598: Int = tr0_var95;
-                        var tr0_var599: Int = tr0_var106;
-                        var tr0_var600: Int = tr0_var115;
-                        var tr0_var601: Int = tr0_var126;
+                        var tr0_var598: Int = cx;
+                        var tr0_var599: Int = centerCy;
+                        var tr0_var600: Int = eCx;
+                        var tr0_var601: Int = eCenterCy;
                         var tr0_var61: ((Int, Int) -> Bool) = (true ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                        if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                        if (!(tr0_var61(cx, centerCy) && tr0_var61(eCx, eCenterCy))) {
                             return false;
                         } else {
-                            var tr0_var605: Int = tr0_var126 - tr0_var106;
-                            var tr0_var606: Int = tr0_var115 - tr0_var95;
-                            var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                            var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                            var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                            var diff: Int = eCenterCy - centerCy;
+                            var diff2: Int = eCx - cx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var tr0_var611: Bool = absDiff > absDiff2;
                             if (tr0_var611) {
-                                tr0_var598 = tr0_var106;
-                                tr0_var599 = tr0_var95;
-                                tr0_var600 = tr0_var126;
-                                tr0_var601 = tr0_var115;
+                                tr0_var598 = centerCy;
+                                tr0_var599 = cx;
+                                tr0_var600 = eCenterCy;
+                                tr0_var601 = eCx;
                             }
                             if (tr0_var600 < tr0_var598) {
                                 var tr0_var612: Int = tr0_var598;
@@ -970,43 +970,43 @@ class Blowgunner extends en.Mob {
                                 tr0_var599 = tr0_var601;
                                 tr0_var601 = tr0_var613;
                             }
-                            var tr0_var614: Int = tr0_var600 - tr0_var598;
+                            var diff3: Int = tr0_var600 - tr0_var598;
                             var tr0_var615: Int;
-                            var tr0_var615: Int = tr0_var601 - tr0_var599;
-                            var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                            var tr0_var619: Int = Math.floor(tr0_var619T);
-                            var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                            var diff4: Int = tr0_var601 - tr0_var599;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            var absDiff4: Int = Math.floor(absDiff3);
+                            var tr0_var623: Int = Math.floor(diff3 / 2.0);
                             var tr0_var624: Int = tr0_var599;
                             var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
-                            var tr0_var626: Bool = true;
+                            var result: Bool = true;
                             if (tr0_var611) {
-                                for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                    if (!tr0_var61(tr0_var624, tr0_var630)) {
-                                        tr0_var626 = false;
+                                for (i in tr0_var598...(tr0_var600 + 1)) {
+                                    if (!tr0_var61(tr0_var624, i)) {
+                                        result = false;
                                         break;
                                     }
-                                    var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                    tr0_var623 = tr0_var633;
-                                    if (tr0_var633 < 0) {
+                                    var diff: Int = tr0_var623 - absDiff4;
+                                    tr0_var623 = diff;
+                                    if (diff < 0) {
                                         tr0_var624 += tr0_var625;
-                                        tr0_var623 += tr0_var614;
+                                        tr0_var623 += diff3;
                                     }
                                 }
                             } else {
-                                for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                    if (!tr0_var61(tr0_var640, tr0_var624)) {
-                                        tr0_var626 = false;
+                                for (i in tr0_var598...(tr0_var600 + 1)) {
+                                    if (!tr0_var61(i, tr0_var624)) {
+                                        result = false;
                                         break;
                                     }
-                                    var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                    tr0_var623 = tr0_var643;
-                                    if (tr0_var643 < 0) {
+                                    var diff: Int = tr0_var623 - absDiff4;
+                                    tr0_var623 = diff;
+                                    if (diff < 0) {
                                         tr0_var624 += tr0_var625;
-                                        tr0_var623 += tr0_var614;
+                                        tr0_var623 += diff3;
                                     }
                                 }
                             }
-                            return tr0_var626;
+                            return result;
                         }
                     }
                 }
@@ -1028,9 +1028,9 @@ class Blowgunner extends en.Mob {
         var fn: (Void -> tool.CPoint) = function(): tool.CPoint {
             return this.aimingSpot = null;
         };
-        var fn2: (Void -> Void);
-        fn2 = fn;
-        teleJump.onExecuteSucceed = fn2;
+        var onExecuteSucceed: (Void -> Void);
+        onExecuteSucceed = fn;
+        teleJump.onExecuteSucceed = onExecuteSucceed;
         this.teleJump.onJumpEnd = this.onJumpEnd;
         this.teleJumpInf = super.getOldSkillInfos("teleportJump");
     }
@@ -1040,39 +1040,39 @@ class Blowgunner extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var value: Float;
+        var dist: Float;
         if (e == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (e == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float;
-                value3 = this.cx + this.xr - (e.cx + e.xr);
-                var value4: Float;
-                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float;
+                dx = this.cx + this.xr - (e.cx + e.xr);
+                var centerY: Float;
+                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
         {
-        var flag: Bool;
-        if ((cast 15) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= value) {
+        var noColl: Bool;
+        if ((cast 15) * (this.affects[33].length > 0 ? 0.5 : 1.0) >= dist) {
             var levelMap: LevelMap;
             levelMap = (this._level == null ? null : this._level.map);
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
-            flag = !(levelMap.hasColl(eCx, eCy));
+            noColl = !(levelMap.hasColl(eCx, eCy));
         } else {
-            flag = false;
+            noColl = false;
         }
         var n: Null<Int>;
-        var this2: Entity;
+        var entity: Entity;
         var hasColl: Bool;
-        if (flag) {
+        if (noColl) {
             n = null;
-            this2 = this;
+            entity = this;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 var levelMap2: LevelMap;
                 levelMap2 = (this._level == null ? null : this._level.map);
@@ -1090,22 +1090,22 @@ class Blowgunner extends en.Mob {
             }
             return true;
         }
-        var n2: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-        var n3: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-        var n4: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-        var n5: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+        var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+        var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+        var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+        var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
         if (n != null) {
-            var n6: Int = n2;
-            var n7: Int = n3;
-            var n8: Int = n4;
-            var n9: Int = n5;
+            var n6: Int = cx;
+            var n7: Int = centerCy;
+            var n8: Int = eCx;
+            var n9: Int = eCenterCy;
             var levelMap3: LevelMap;
             levelMap3 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
             var levelMap4: LevelMap;
             var flag2: Bool;
-            if (!(n2 >= 0 && n2 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) || levelMap3.hasColl(n2, n3) && levelMap3.collisions[n2 + n3 * levelMap3.wid] & 4 == 0) {
+            if (!(cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) || levelMap3.hasColl(cx, centerCy) && levelMap3.collisions[cx + centerCy * levelMap3.wid] & 4 == 0) {
                 levelMap4 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                flag2 = n2 >= 0 && n2 < levelMap4.wid && n3 >= 0 && n3 < levelMap4.hei && (levelMap4.collisions[n2 + n3 * levelMap4.wid] & 8 != 0 && (!(levelMap4.hasColl(n2, n3 + 1)) || ({ var probeY: Int = n3 - 1; n2 >= 0 && n2 < levelMap4.wid && probeY >= 0 && probeY < levelMap4.hei && levelMap4.collisions[n2 + probeY * levelMap4.wid] & 512 != 0; })));
+                flag2 = cx >= 0 && cx < levelMap4.wid && centerCy >= 0 && centerCy < levelMap4.hei && (levelMap4.collisions[cx + centerCy * levelMap4.wid] & 8 != 0 && (!(levelMap4.hasColl(cx, centerCy + 1)) || ({ var probeY: Int = centerCy - 1; cx >= 0 && cx < levelMap4.wid && probeY >= 0 && probeY < levelMap4.hei && levelMap4.collisions[cx + probeY * levelMap4.wid] & 512 != 0; })));
             } else {
                 flag2 = true;
             }
@@ -1115,13 +1115,13 @@ class Blowgunner extends en.Mob {
                 levelMap5 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                 var n10: Int;
                 n10 = cast(n, Int);
-                var n11: Int;
-                n11 = n2 + n3 * levelMap5.wid;
-                if (n11 >= levelMap5.fastSpots.length) {
+                var cellIdx: Int;
+                cellIdx = cx + centerCy * levelMap5.wid;
+                if (cellIdx >= levelMap5.fastSpots.length) {
                     flag3 = false;
                 } else {
                     var fastSpot: SpotFlags;
-                    fastSpot = levelMap5.fastSpots[n11];
+                    fastSpot = levelMap5.fastSpots[cellIdx];
                     if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag3 = true; } else { flag3 = false; }
                 }
             } else {
@@ -1133,9 +1133,9 @@ class Blowgunner extends en.Mob {
                 levelMap6 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                 var levelMap7: LevelMap;
                 var flag5: Bool;
-                if (!(n4 >= 0 && n4 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) || levelMap6.hasColl(n4, n5) && levelMap6.collisions[n4 + n5 * levelMap6.wid] & 4 == 0) {
+                if (!(eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) || levelMap6.hasColl(eCx, eCenterCy) && levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 4 == 0) {
                     levelMap7 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                    flag5 = n4 >= 0 && n4 < levelMap7.wid && n5 >= 0 && n5 < levelMap7.hei && (levelMap7.collisions[n4 + n5 * levelMap7.wid] & 8 != 0 && (!(levelMap7.hasColl(n4, n5 + 1)) || ({ var probeY: Int = n5 - 1; n4 >= 0 && n4 < levelMap7.wid && probeY >= 0 && probeY < levelMap7.hei && levelMap7.collisions[n4 + probeY * levelMap7.wid] & 512 != 0; })));
+                    flag5 = eCx >= 0 && eCx < levelMap7.wid && eCenterCy >= 0 && eCenterCy < levelMap7.hei && (levelMap7.collisions[eCx + eCenterCy * levelMap7.wid] & 8 != 0 && (!(levelMap7.hasColl(eCx, eCenterCy + 1)) || ({ var probeY: Int = eCenterCy - 1; eCx >= 0 && eCx < levelMap7.wid && probeY >= 0 && probeY < levelMap7.hei && levelMap7.collisions[eCx + probeY * levelMap7.wid] & 512 != 0; })));
                 } else {
                     flag5 = true;
                 }
@@ -1145,13 +1145,13 @@ class Blowgunner extends en.Mob {
                     levelMap8 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var n12: Int;
                     n12 = cast(n, Int);
-                    var n13: Int;
-                    n13 = n4 + n5 * levelMap8.wid;
-                    if (n13 >= levelMap8.fastSpots.length) {
+                    var cellIdx: Int;
+                    cellIdx = eCx + eCenterCy * levelMap8.wid;
+                    if (cellIdx >= levelMap8.fastSpots.length) {
                         flag6 = false;
                     } else {
                         var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap8.fastSpots[n13];
+                        fastSpot2 = levelMap8.fastSpots[cellIdx];
                         if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag6 = true; } else { flag6 = false; }
                     }
                 } else {
@@ -1164,16 +1164,16 @@ class Blowgunner extends en.Mob {
             if (flag4) {
                 return false;
             }
-            var n14: Int = n5 - n3;
-            var n15: Int = n4 - n2;
-            var n16: Int = (n14 < 0 ? -n14 : n14);
-            var n17: Int = (n15 < 0 ? -n15 : n15);
-            var flag7: Bool = n16 > n17;
+            var diff: Int = eCenterCy - centerCy;
+            var diff2: Int = eCx - cx;
+            var absDiff: Int = (diff < 0 ? -diff : diff);
+            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+            var flag7: Bool = absDiff > absDiff2;
             if (flag7) {
-                n6 = n3;
-                n7 = n2;
-                n8 = n5;
-                n9 = n4;
+                n6 = centerCy;
+                n7 = cx;
+                n8 = eCenterCy;
+                n9 = eCx;
             }
             if (n8 < n6) {
                 var n18: Int;
@@ -1185,22 +1185,22 @@ class Blowgunner extends en.Mob {
                 n7 = n9;
                 n9 = n19;
             }
-            var n20: Int = n8 - n6;
-            var n21: Int = n9 - n7;
-            var n22: Int = (n21 < 0 ? -n21 : n21);
-            var n23: Int = Math.floor(n22);
-            var n24: Int = Math.floor(n20 / 2.0);
+            var diff3: Int = n8 - n6;
+            var diff4: Int = n9 - n7;
+            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+            var absDiff4: Int = Math.floor(absDiff3);
+            var n24: Int = Math.floor(diff3 / 2.0);
             var n25: Int = n7;
             var n26: Int = (n7 < n9 ? 1 : -1);
             var result: Bool = true;
             if (flag7) {
                 for (i in n6...n8 + 1) {
                     var levelMap9: LevelMap;
-                    levelMap9 = (this2._level == null ? null : this2._level.map);
+                    levelMap9 = (entity._level == null ? null : entity._level.map);
                     var levelMap10: LevelMap;
                     var flag8: Bool;
                     if (!(n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) || levelMap9.hasColl(n25, i) && levelMap9.collisions[n25 + i * levelMap9.wid] & 4 == 0) {
-                        levelMap10 = (this2._level == null ? null : this2._level.map);
+                        levelMap10 = (entity._level == null ? null : entity._level.map);
                         flag8 = n25 >= 0 && n25 < levelMap10.wid && i >= 0 && i < levelMap10.hei && (levelMap10.collisions[n25 + i * levelMap10.wid] & 8 != 0 && (!(levelMap10.hasColl(n25, i + 1)) || ({ var probeY: Int = i - 1; n25 >= 0 && n25 < levelMap10.wid && probeY >= 0 && probeY < levelMap10.hei && levelMap10.collisions[n25 + probeY * levelMap10.wid] & 512 != 0; })));
                     } else {
                             flag8 = true;
@@ -1208,17 +1208,17 @@ class Blowgunner extends en.Mob {
                     var flag9: Bool;
                     if (!flag8) {
                         var levelMap11: LevelMap;
-                        levelMap11 = (this2._level == null ? null : this2._level.map);
+                        levelMap11 = (entity._level == null ? null : entity._level.map);
                         var n27: Int;
                         n27 = cast(n, Int);
                         var wid4: Int;
-                        var n28: Int;
-                        n28 = n25 + i * levelMap11.wid;
-                        if (n28 >= levelMap11.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = n25 + i * levelMap11.wid;
+                        if (cellIdx >= levelMap11.fastSpots.length) {
                             flag9 = false;
                         } else {
                             var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap11.fastSpots[n28];
+                            fastSpot3 = levelMap11.fastSpots[cellIdx];
                             if (fastSpot3 != null && (n27 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n27 != 0) { flag9 = true; } else { flag9 = false; }
                         }
                     } else {
@@ -1228,22 +1228,22 @@ class Blowgunner extends en.Mob {
                         result = false;
                         break;
                     }
-                    var n29: Int;
-                    n29 = n24 - n23;
-                    n24 = n29;
-                    if (n29 < 0) {
+                    var diff: Int;
+                    diff = n24 - absDiff4;
+                    n24 = diff;
+                    if (diff < 0) {
                         n25 += n26;
-                        n24 += n20;
+                        n24 += diff3;
                     }
                 }
             } else {
                 for (i2 in n6...n8 + 1) {
                     var levelMap12: LevelMap;
-                    levelMap12 = (this2._level == null ? null : this2._level.map);
+                    levelMap12 = (entity._level == null ? null : entity._level.map);
                     var levelMap13: LevelMap;
                     var flag10: Bool;
                     if (!(i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) || levelMap12.hasColl(i2, n25) && levelMap12.collisions[i2 + n25 * levelMap12.wid] & 4 == 0) {
-                        levelMap13 = (this2._level == null ? null : this2._level.map);
+                        levelMap13 = (entity._level == null ? null : entity._level.map);
                         flag10 = i2 >= 0 && i2 < levelMap13.wid && n25 >= 0 && n25 < levelMap13.hei && (levelMap13.collisions[i2 + n25 * levelMap13.wid] & 8 != 0 && (!(levelMap13.hasColl(i2, n25 + 1)) || ({ var probeY: Int = n25 - 1; i2 >= 0 && i2 < levelMap13.wid && probeY >= 0 && probeY < levelMap13.hei && levelMap13.collisions[i2 + probeY * levelMap13.wid] & 512 != 0; })));
                     } else {
                             flag10 = true;
@@ -1251,21 +1251,21 @@ class Blowgunner extends en.Mob {
                     var flag11: Bool;
                     if (!flag10) {
                         var levelMap14: LevelMap;
-                        if (this2._level == null) {
+                        if (entity._level == null) {
                             levelMap14 = null;
                         } else {
-                            levelMap14 = this2._level.map;
+                            levelMap14 = entity._level.map;
                         }
                         var n30: Int;
                         n30 = cast(n, Int);
                         var wid7: Int;
-                        var n31: Int;
-                        n31 = i2 + n25 * levelMap14.wid;
-                        if (n31 >= levelMap14.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = i2 + n25 * levelMap14.wid;
+                        if (cellIdx >= levelMap14.fastSpots.length) {
                             flag11 = false;
                         } else {
                             var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap14.fastSpots[n31];
+                            fastSpot4 = levelMap14.fastSpots[cellIdx];
                             if (fastSpot4 != null && (n30 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n30 != 0) { flag11 = true; } else { flag11 = false; }
                         }
                     } else {
@@ -1275,38 +1275,38 @@ class Blowgunner extends en.Mob {
                         result = false;
                         break;
                     }
-                    var n32: Int;
-                    n32 = n24 - n23;
-                    n24 = n32;
-                    if (n32 < 0) {
+                    var diff: Int;
+                    diff = n24 - absDiff4;
+                    n24 = diff;
+                    if (diff < 0) {
                         n25 += n26;
-                        n24 += n20;
+                        n24 += diff3;
                     }
                 }
             }
             return result;
         }
-        var n33: Int = n2;
-        var n34: Int = n3;
-        var n35: Int = n4;
-        var n36: Int = n5;
+        var n33: Int = cx;
+        var n34: Int = centerCy;
+        var n35: Int = eCx;
+        var n36: Int = eCenterCy;
         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = this.isPositionEmptyWithoutOneWay;
-        var n37: Int;
-        var n38: Int;
-        if (!(isPositionEmptyWithoutOneWay(n2, n3) && isPositionEmptyWithoutOneWay(n4, n5))) {
+        var diff: Int;
+        var absDiff4: Int;
+        if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
             return false;
         } else {
-            var n39: Int = n5 - n3;
-            n37 = n4 - n2;
-            n38 = (n39 < 0 ? -n39 : n39);
+            var diff2: Int = eCenterCy - centerCy;
+            diff = eCx - cx;
+            absDiff4 = (diff2 < 0 ? -diff2 : diff2);
         }
-        var n40: Int = (n37 < 0 ? -n37 : n37);
-        var flag12: Bool = n38 > n40;
+        var absDiff: Int = (diff < 0 ? -diff : diff);
+        var flag12: Bool = absDiff4 > absDiff;
         if (flag12) {
-            n33 = n3;
-            n34 = n2;
-            n35 = n5;
-            n36 = n4;
+            n33 = centerCy;
+            n34 = cx;
+            n35 = eCenterCy;
+            n36 = eCx;
         }
         if (n35 < n33) {
             var n41: Int = n33;
@@ -1316,11 +1316,11 @@ class Blowgunner extends en.Mob {
             n34 = n36;
             n36 = n42;
         }
-        var n43: Int = n35 - n33;
-        var n44: Int = n36 - n34;
-        var n45: Int = (n44 < 0 ? -n44 : n44);
-        var n46: Int = Math.floor(n45);
-        var n47: Int = Math.floor(n43 / 2.0);
+        var diff2: Int = n35 - n33;
+        var diff3: Int = n36 - n34;
+        var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+        var absDiff3: Int = Math.floor(absDiff2);
+        var n47: Int = Math.floor(diff2 / 2.0);
         var n48: Int = n34;
         var n49: Int = (n34 < n36 ? 1 : -1);
         var result2: Bool = true;
@@ -1330,12 +1330,12 @@ class Blowgunner extends en.Mob {
                     result2 = false;
                     break;
                 }
-                var n50: Int;
-                n50 = n47 - n46;
-                n47 = n50;
-                if (n50 < 0) {
+                var diff: Int;
+                diff = n47 - absDiff3;
+                n47 = diff;
+                if (diff < 0) {
                     n48 += n49;
-                    n47 += n43;
+                    n47 += diff2;
                 }
             }
         } else {
@@ -1344,12 +1344,12 @@ class Blowgunner extends en.Mob {
                     result2 = false;
                     break;
                 }
-                var n51: Int;
-                n51 = n47 - n46;
-                n47 = n51;
-                if (n51 < 0) {
+                var diff: Int;
+                diff = n47 - absDiff3;
+                n47 = diff;
+                if (diff < 0) {
                     n48 += n49;
-                    n47 += n43;
+                    n47 += diff2;
                 }
             }
         }
@@ -1373,30 +1373,30 @@ class Blowgunner extends en.Mob {
         var pickLimit: Null<Int> = null;
         super.setPosPixel(this.jumpData.jumpTo.x, this.jumpData.jumpTo.y);
         this.teleJump.playHitSfx(null, null);
-        var value: Float = 0.15 * this.dir;
+        var dx: Float = 0.15 * this.dir;
         if (this.life > 0 && !this.destroyed) {
-            var n: Int = (value > 0.0 ? 1 : -1);
-            var value2: Float = 0.5 + (this.dx + this.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var signDx: Int = (dx > 0.0 ? 1 : -1);
+            var value2: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
+            var absDiff: Float;
             if (super.get_pf() == null) {
-                value3 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value4: Float;
-                value4 = this.cx + this.xr;
+                var cellX: Float;
+                cellX = this.cx + this.xr;
                 var left: Int;
-                if (n == -1) {
+                if (signDx == -1) {
                     left = super.get_pf().left;
                 } else {
                     var pf: Platform;
                     pf = super.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float;
-                value5 = value4 - left;
-                value3 = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float;
+                diff = cellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value2 < value3) {
-                super.bump(value, 0.0, true);
+            if (value2 < absDiff) {
+                super.bump(dx, 0.0, true);
             }
         }
         this.abortTelejump();
@@ -1413,13 +1413,13 @@ class Blowgunner extends en.Mob {
             var e: Entity = e.next();
             var flag: Bool;
             if (e.canBeHitBy(this)) {
-                var value6: Float;
+                var dist: Float;
                 if (e == null) {
-                    value6 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value7: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value7 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var cx2: Int;
                         cx2 = this.cx;
@@ -1461,11 +1461,11 @@ class Blowgunner extends en.Mob {
                         e1Hei = e.hei;
                         var value13: Float;
                         value13 = value11 - (value12 - 0.020833333333333332 * e.hei);
-                        value7 = value9 * value9 + value13 * value13;
+                        distSq = value9 * value9 + value13 * value13;
                     }
-                    value6 = Math.sqrt(value7);
+                    dist = Math.sqrt(distSq);
                 }
-                flag = value6 <= 4.0;
+                flag = dist <= 4.0;
             } else {
                 flag = false;
             }
@@ -1491,11 +1491,11 @@ class Blowgunner extends en.Mob {
                 if (flag3) {
                     var e1Cx4: Int;
                     e1Cx4 = e.cx;
-                    var n2: Int;
-                    n2 = e.cx - 1;
+                    var leftECx: Int;
+                    leftECx = e.cx - 1;
                     var e1Cy4: Int;
                     e1Cy4 = e.cy;
-                    flag2 = super.sightCheckCase(n2, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
+                    flag2 = super.sightCheckCase(leftECx, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var cx4: Int;
                     cx4 = this.cx;
@@ -1515,8 +1515,8 @@ class Blowgunner extends en.Mob {
                     value14 = (cy5 + this.yr) * 24.0;
                     var hei3: Float;
                     hei3 = this.hei;
-                    var n4: Int;
-                    n4 = Std.int((value14 - this.hei * 0.5) / 24.0);
+                    var y: Int;
+                    y = Std.int((value14 - this.hei * 0.5) / 24.0);
                     var e1Cx5: Int;
                     e1Cx5 = e.cx;
                     var e1Cx6: Float;
@@ -1535,42 +1535,42 @@ class Blowgunner extends en.Mob {
                     value15 = (e1Cy6 + e.yr) * 24.0;
                     var e1Hei2: Float;
                     e1Hei2 = e.hei;
-                    var n6: Int;
-                    n6 = Std.int((value15 - e.hei * 0.5) / 24.0);
+                    var y2: Int;
+                    y2 = Std.int((value15 - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n7: Int;
                         n7 = n3;
                         var n8: Int;
-                        n8 = n4;
+                        n8 = y;
                         var n9: Int;
                         n9 = n5;
                         var n10: Int;
-                        n10 = n6;
+                        n10 = y2;
                         var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                         var levelMap3: LevelMap;
                         var flag4: Bool;
-                        if (n3 >= 0 && n3 < levelMap2.wid && n4 >= 0 && n4 < levelMap2.hei) {
+                        if (n3 >= 0 && n3 < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
                             var flag5: Bool;
-                            if (n3 >= 0 && n3 < levelMap2.wid && n4 >= 0 && n4 < levelMap2.hei) {
+                            if (n3 >= 0 && n3 < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
                                 var wid3: Int;
                                 wid3 = levelMap2.wid;
-                                flag5 = levelMap2.collisions[n3 + n4 * levelMap2.wid] & 1 != 0;
+                                flag5 = levelMap2.collisions[n3 + y * levelMap2.wid] & 1 != 0;
                             } else {
                                 flag5 = true;
                             }
                             if (flag5) {
                                 var wid5: Int;
                                 wid5 = levelMap2.wid;
-                                if (levelMap2.collisions[n3 + n4 * levelMap2.wid] & 4 == 0) {
+                                if (levelMap2.collisions[n3 + y * levelMap2.wid] & 4 == 0) {
                                     if (pickFlag) {
                                         if (this._level == null) {
                                             levelMap3 = null;
                                         } else {
                                             levelMap3 = this._level.map;
                                         }
-                                        if ((n3 >= 0 && n3 < levelMap3.wid && n4 >= 0 && n4 < levelMap3.hei) && (levelMap3.collisions[n3 + n4 * levelMap3.wid] & 8 != 0)) {
-                                            if (levelMap3.hasColl(n3, n4 + 1)) {
-                                                flag4 = ({ var probeY: Int = n4 - 1; n3 >= 0 && n3 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n3 + probeY * levelMap3.wid] & 512 != 0; });
+                                        if ((n3 >= 0 && n3 < levelMap3.wid && y >= 0 && y < levelMap3.hei) && (levelMap3.collisions[n3 + y * levelMap3.wid] & 8 != 0)) {
+                                            if (levelMap3.hasColl(n3, y + 1)) {
+                                                flag4 = ({ var probeY: Int = y - 1; n3 >= 0 && n3 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n3 + probeY * levelMap3.wid] & 512 != 0; });
                                             } else {
                                                 flag4 = true;
                                             }
@@ -1593,9 +1593,9 @@ class Blowgunner extends en.Mob {
                                 } else {
                                     levelMap3 = this._level.map;
                                 }
-                                if ((n3 >= 0 && n3 < levelMap3.wid && n4 >= 0 && n4 < levelMap3.hei) && (levelMap3.collisions[n3 + n4 * levelMap3.wid] & 8 != 0)) {
-                                    if (levelMap3.hasColl(n3, n4 + 1)) {
-                                        flag4 = ({ var probeY: Int = n4 - 1; n3 >= 0 && n3 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n3 + probeY * levelMap3.wid] & 512 != 0; });
+                                if ((n3 >= 0 && n3 < levelMap3.wid && y >= 0 && y < levelMap3.hei) && (levelMap3.collisions[n3 + y * levelMap3.wid] & 8 != 0)) {
+                                    if (levelMap3.hasColl(n3, y + 1)) {
+                                        flag4 = ({ var probeY: Int = y - 1; n3 >= 0 && n3 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n3 + probeY * levelMap3.wid] & 512 != 0; });
                                     } else {
                                         flag4 = true;
                                     }
@@ -1613,13 +1613,13 @@ class Blowgunner extends en.Mob {
                             pickLimit2 = cast(pickLimit, Int);
                             var wid6: Int;
                             wid6 = levelMap4.wid;
-                            var n11: Int;
-                            n11 = n3 + n4 * levelMap4.wid;
-                            if (n11 >= levelMap4.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = n3 + y * levelMap4.wid;
+                            if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag6 = false;
                             } else {
                                 var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[n11];
+                                fastSpot = levelMap4.fastSpots[cellIdx];
                                 if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag6 = true; } else { flag6 = false; }
                             }
                         } else {
@@ -1630,28 +1630,28 @@ class Blowgunner extends en.Mob {
                             var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
                             var levelMap6: LevelMap;
                             var flag8: Bool;
-                            if (n5 >= 0 && n5 < levelMap5.wid && n6 >= 0 && n6 < levelMap5.hei) {
+                            if (n5 >= 0 && n5 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei) {
                                 var flag9: Bool;
-                                if (n5 >= 0 && n5 < levelMap5.wid && n6 >= 0 && n6 < levelMap5.hei) {
+                                if (n5 >= 0 && n5 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei) {
                                     var wid7: Int;
                                     wid7 = levelMap5.wid;
-                                    flag9 = levelMap5.collisions[n5 + n6 * levelMap5.wid] & 1 != 0;
+                                    flag9 = levelMap5.collisions[n5 + y2 * levelMap5.wid] & 1 != 0;
                                 } else {
                                     flag9 = true;
                                 }
                                 if (flag9) {
                                     var wid8: Int;
                                     wid8 = levelMap5.wid;
-                                    if (levelMap5.collisions[n5 + n6 * levelMap5.wid] & 4 == 0) {
+                                    if (levelMap5.collisions[n5 + y2 * levelMap5.wid] & 4 == 0) {
                                         if (pickFlag) {
                                             if (this._level == null) {
                                                 levelMap6 = null;
                                             } else {
                                                 levelMap6 = this._level.map;
                                             }
-                                            if ((n5 >= 0 && n5 < levelMap6.wid && n6 >= 0 && n6 < levelMap6.hei) && (levelMap6.collisions[n5 + n6 * levelMap6.wid] & 8 != 0)) {
-                                                if (levelMap6.hasColl(n5, n6 + 1)) {
-                                                    flag8 = ({ var probeY: Int = n6 - 1; n5 >= 0 && n5 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n5 + probeY * levelMap6.wid] & 512 != 0; });
+                                            if ((n5 >= 0 && n5 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) && (levelMap6.collisions[n5 + y2 * levelMap6.wid] & 8 != 0)) {
+                                                if (levelMap6.hasColl(n5, y2 + 1)) {
+                                                    flag8 = ({ var probeY: Int = y2 - 1; n5 >= 0 && n5 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n5 + probeY * levelMap6.wid] & 512 != 0; });
                                                 } else {
                                                     flag8 = true;
                                                 }
@@ -1674,9 +1674,9 @@ class Blowgunner extends en.Mob {
                                     } else {
                                         levelMap6 = this._level.map;
                                     }
-                                    if ((n5 >= 0 && n5 < levelMap6.wid && n6 >= 0 && n6 < levelMap6.hei) && (levelMap6.collisions[n5 + n6 * levelMap6.wid] & 8 != 0)) {
-                                        if (levelMap6.hasColl(n5, n6 + 1)) {
-                                            flag8 = ({ var probeY: Int = n6 - 1; n5 >= 0 && n5 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n5 + probeY * levelMap6.wid] & 512 != 0; });
+                                    if ((n5 >= 0 && n5 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) && (levelMap6.collisions[n5 + y2 * levelMap6.wid] & 8 != 0)) {
+                                        if (levelMap6.hasColl(n5, y2 + 1)) {
+                                            flag8 = ({ var probeY: Int = y2 - 1; n5 >= 0 && n5 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n5 + probeY * levelMap6.wid] & 512 != 0; });
                                         } else {
                                             flag8 = true;
                                         }
@@ -1694,13 +1694,13 @@ class Blowgunner extends en.Mob {
                                 pickLimit3 = cast(pickLimit, Int);
                                 var wid9: Int;
                                 wid9 = levelMap7.wid;
-                                var n12: Int;
-                                n12 = n5 + n6 * levelMap7.wid;
-                                if (n12 >= levelMap7.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = n5 + y2 * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag10 = false;
                                 } else {
                                     var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[n12];
+                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
                                     if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag10 = true; } else { flag10 = false; }
                                 }
                             } else {
@@ -1713,20 +1713,20 @@ class Blowgunner extends en.Mob {
                         if (flag7) {
                             flag2 = false;
                         } else {
-                            var n13: Int;
-                            n13 = n6 - n4;
-                            var n14: Int;
-                            n14 = n5 - n3;
-                            var n15: Int;
-                            n15 = (n13 < 0 ? -n13 : n13);
-                            var n16: Int;
-                            n16 = (n14 < 0 ? -n14 : n14);
+                            var dy: Int;
+                            dy = y2 - y;
+                            var diff: Int;
+                            diff = n5 - n3;
+                            var absDy: Int;
+                            absDy = (dy < 0 ? -dy : dy);
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
                             var flag11: Bool;
-                            flag11 = n15 > n16;
+                            flag11 = absDy > absDiff;
                             if (flag11) {
-                                n7 = n4;
+                                n7 = y;
                                 n8 = n3;
-                                n9 = n6;
+                                n9 = y2;
                                 n10 = n5;
                             }
                             if (n9 < n7) {
@@ -1739,15 +1739,15 @@ class Blowgunner extends en.Mob {
                                 n8 = n10;
                                 n10 = n18;
                             }
-                            var n19: Int;
-                            n19 = n9 - n7;
-                            var n20: Int;
-                            n20 = n10 - n8;
-                            var n21: Int;
-                            var n22: Int = (n20 < 0 ? -n20 : n20);
-                            n21 = Math.floor(n22);
+                            var diff2: Int;
+                            diff2 = n9 - n7;
+                            var diff3: Int;
+                            diff3 = n10 - n8;
+                            var absDiff3: Int;
+                            var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                            absDiff3 = Math.floor(absDiff2);
                             var n23: Int;
-                            n23 = Math.floor(n19 / 2.0);
+                            n23 = Math.floor(diff2 / 2.0);
                             var n24: Int;
                             n24 = n8;
                             var n25: Int;
@@ -1825,13 +1825,13 @@ class Blowgunner extends en.Mob {
                                         pickLimit4 = cast(pickLimit, Int);
                                         var wid11: Int;
                                         wid11 = levelMap10.wid;
-                                        var n27: Int;
-                                        n27 = n24 + i * levelMap10.wid;
-                                        if (n27 >= levelMap10.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = n24 + i * levelMap10.wid;
+                                        if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag15 = false;
                                         } else {
                                             var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[n27];
+                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
                                             if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag15 = true; } else { flag15 = false; }
                                         }
                                     } else {
@@ -1841,12 +1841,12 @@ class Blowgunner extends en.Mob {
                                         flag12 = false;
                                         break;
                                     }
-                                    var n28: Int;
-                                    n28 = n23 - n21;
-                                    n23 = n28;
-                                    if (n28 < 0) {
+                                    var diff: Int;
+                                    diff = n23 - absDiff3;
+                                    n23 = diff;
+                                    if (diff < 0) {
                                         n24 += n25;
-                                        n23 += n19;
+                                        n23 += diff2;
                                     }
                                 }
                             } else {
@@ -1920,13 +1920,13 @@ class Blowgunner extends en.Mob {
                                         pickLimit5 = cast(pickLimit, Int);
                                         var wid14: Int;
                                         wid14 = levelMap13.wid;
-                                        var n30: Int;
-                                        n30 = i2 + n24 * levelMap13.wid;
-                                        if (n30 >= levelMap13.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = i2 + n24 * levelMap13.wid;
+                                        if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag18 = false;
                                         } else {
                                             var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[n30];
+                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
                                             if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag18 = true; } else { flag18 = false; }
                                         }
                                     } else {
@@ -1936,12 +1936,12 @@ class Blowgunner extends en.Mob {
                                         flag12 = false;
                                         break;
                                     }
-                                    var n31: Int;
-                                    n31 = n23 - n21;
-                                    n23 = n31;
-                                    if (n31 < 0) {
+                                    var diff: Int;
+                                    diff = n23 - absDiff3;
+                                    n23 = diff;
+                                    if (diff < 0) {
                                         n24 += n25;
-                                        n23 += n19;
+                                        n23 += diff2;
                                     }
                                 }
                             }
@@ -1951,27 +1951,27 @@ class Blowgunner extends en.Mob {
                         var n32: Int;
                         n32 = n3;
                         var n33: Int;
-                        n33 = n4;
+                        n33 = y;
                         var n34: Int;
                         n34 = n5;
                         var n35: Int;
-                        n35 = n6;
+                        n35 = y2;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                        if (isPositionEmptyWithoutOneWay(n3, n4) && isPositionEmptyWithoutOneWay(n5, n6)) {
-                            var n36: Int;
-                            n36 = n6 - n4;
-                            var n37: Int;
-                            n37 = n5 - n3;
-                            var n38: Int;
-                            n38 = (n36 < 0 ? -n36 : n36);
-                            var n39: Int;
-                            n39 = (n37 < 0 ? -n37 : n37);
+                        if (isPositionEmptyWithoutOneWay(n3, y) && isPositionEmptyWithoutOneWay(n5, y2)) {
+                            var dy: Int;
+                            dy = y2 - y;
+                            var diff: Int;
+                            diff = n5 - n3;
+                            var absDy: Int;
+                            absDy = (dy < 0 ? -dy : dy);
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
                             var flag19: Bool;
-                            flag19 = n38 > n39;
+                            flag19 = absDy > absDiff;
                             if (flag19) {
-                                n32 = n4;
+                                n32 = y;
                                 n33 = n3;
-                                n34 = n6;
+                                n34 = y2;
                                 n35 = n5;
                             }
                             if (n34 < n32) {
@@ -1984,15 +1984,15 @@ class Blowgunner extends en.Mob {
                                 n33 = n35;
                                 n35 = n41;
                             }
-                            var n42: Int;
-                            n42 = n34 - n32;
-                            var n43: Int;
-                            n43 = n35 - n33;
-                            var n44: Int;
-                            var n45: Int = (n43 < 0 ? -n43 : n43);
-                            n44 = Math.floor(n45);
+                            var diff2: Int;
+                            diff2 = n34 - n32;
+                            var diff3: Int;
+                            diff3 = n35 - n33;
+                            var absDiff3: Int;
+                            var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                            absDiff3 = Math.floor(absDiff2);
                             var n46: Int;
-                            n46 = Math.floor(n42 / 2.0);
+                            n46 = Math.floor(diff2 / 2.0);
                             var n47: Int;
                             n47 = n33;
                             var n48: Int;
@@ -2007,12 +2007,12 @@ class Blowgunner extends en.Mob {
                                         flag20 = false;
                                         break;
                                     }
-                                    var n50: Int;
-                                    n50 = n46 - n44;
-                                    n46 = n50;
-                                    if (n50 < 0) {
+                                    var diff: Int;
+                                    diff = n46 - absDiff3;
+                                    n46 = diff;
+                                    if (diff < 0) {
                                         n47 += n48;
-                                        n46 += n42;
+                                        n46 += diff2;
                                     }
                                 }
                             } else {
@@ -2023,12 +2023,12 @@ class Blowgunner extends en.Mob {
                                         flag20 = false;
                                         break;
                                     }
-                                    var n52: Int;
-                                    n52 = n46 - n44;
-                                    n46 = n52;
-                                    if (n52 < 0) {
+                                    var diff: Int;
+                                    diff = n46 - absDiff3;
+                                    n46 = diff;
+                                    if (diff < 0) {
                                         n47 += n48;
-                                        n46 += n42;
+                                        n46 += diff2;
                                     }
                                 }
                             }
@@ -2110,19 +2110,19 @@ class Blowgunner extends en.Mob {
         });
         dh.score(function(element2) {
             var aTarget2: Entity = this.aTarget;
-            var value: Float = aTarget2.cx + aTarget2.xr;
-            var value2: Float = aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei;
+            var aTargetCellX: Float = aTarget2.cx + aTarget2.xr;
+            var aTargetCenterY: Float = aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei;
             var value3: Float = element2.cx + 0.5;
             var value4: Float = element2.cy + 0.5;
-            return Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4)) <= (cast 11 : Float) ? 5.0 : 0.0;
+            return Math.sqrt((aTargetCellX - value3) * (aTargetCellX - value3) + (aTargetCenterY - value4) * (aTargetCenterY - value4)) <= (cast 11 : Float) ? 5.0 : 0.0;
         });
         dh.score(function(element3) {
             var aTarget3: Entity = this.aTarget;
-            var value5: Float = aTarget3.cx + aTarget3.xr;
-            var value6: Float = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei;
+            var aTargetCellX: Float = aTarget3.cx + aTarget3.xr;
+            var aTargetCenterY: Float = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei;
             var value7: Float = element3.cx + 0.5;
             var value8: Float = element3.cy + 0.5;
-            var value9: Float = Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8));
+            var dist: Float = Math.sqrt((aTargetCellX - value7) * (aTargetCellX - value7) + (aTargetCenterY - value8) * (aTargetCenterY - value8));
             var flag: Bool;
             if (this.aTarget != null) {
                 var aTarget4: Entity = this.aTarget;
@@ -2132,14 +2132,14 @@ class Blowgunner extends en.Mob {
             } else {
                 flag = false;
             }
-            return (cast 11 : Float) * (flag && Math.abs(this.aTarget.cy - this.cy) <= 2.0 ? 0.5 : 0.33) < value9 ? 5.0 : 0.0;
+            return (cast 11 : Float) * (flag && Math.abs(this.aTarget.cy - this.cy) <= 2.0 ? 0.5 : 0.33) < dist ? 5.0 : 0.0;
         });
         dh.score(function(element4) {
             var pf: Platform = this.get_pf();
             var cx2: Int = element4.cx;
-            var n: Int = cx2 - pf.left;
+            var diff: Int = cx2 - pf.left;
             var n2: Int = pf.left + pf.wid - 1 - cx2;
-            var n3: Int = (n < n2 ? n : n2);
+            var n3: Int = (diff < n2 ? diff : n2);
             var flag2: Bool;
             if (n3 == 0) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
@@ -2154,11 +2154,11 @@ class Blowgunner extends en.Mob {
         });
         dh.score(function(element5) {
             var aTarget5: Entity = this.aTarget;
-            var value10: Float = aTarget5.cx + aTarget5.xr;
-            var value11: Float = aTarget5.cy + aTarget5.yr - 0.020833333333333332 * aTarget5.hei;
+            var aTargetCellX: Float = aTarget5.cx + aTarget5.xr;
+            var aTargetCenterY: Float = aTarget5.cy + aTarget5.yr - 0.020833333333333332 * aTarget5.hei;
             var value12: Float = element5.cx + 0.5;
             var value13: Float = element5.cy + 0.5;
-            return -Math.sqrt((value10 - value12) * (value10 - value12) + (value11 - value13) * (value11 - value13)) * 0.1;
+            return -Math.sqrt((aTargetCellX - value12) * (aTargetCellX - value12) + (aTargetCenterY - value13) * (aTargetCenterY - value13)) * 0.1;
         });
         dh.score(function(element6) {
             element6;
@@ -2176,8 +2176,8 @@ class Blowgunner extends en.Mob {
         if (this._level != null && (this._level == null ? null : this._level.map) != null) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
-            var n: Int = this.cy + 1;
-            if (!((cx2 >= 0 && cx2 < levelMap.wid && n >= 0 && n < levelMap.hei ? levelMap.collisions[cx2 + n * levelMap.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            var belowCy: Int = this.cy + 1;
+            if (!((cx2 >= 0 && cx2 < levelMap.wid && belowCy >= 0 && belowCy < levelMap.hei ? levelMap.collisions[cx2 + belowCy * levelMap.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     var cx: Int = this.cx;
@@ -2202,22 +2202,22 @@ class Blowgunner extends en.Mob {
             if (this.aTarget.cy >= this.cy) {
                 var aTarget3: Entity;
                 aTarget3 = this.aTarget;
-                var value: Float;
+                var dist: Float;
                 if (aTarget3 == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (aTarget3 == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        var value3: Float;
-                        value3 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                        var value4: Float;
+                        var dx: Float;
+                        dx = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                        var centerY: Float;
                         var footOffset2: Float = 0.020833333333333332;
-                        value4 = this.cy + this.yr - footOffset2 * this.hei - (aTarget3.cy + aTarget3.yr - footOffset2 * aTarget3.hei);
-                        value2 = value3 * value3 + value4 * value4;
+                        centerY = this.cy + this.yr - footOffset2 * this.hei - (aTarget3.cy + aTarget3.yr - footOffset2 * aTarget3.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
                 var flag3: Bool;
                 if (this.aTarget != null) {
@@ -2229,7 +2229,7 @@ class Blowgunner extends en.Mob {
                 }
                 var value5: Float;
                 value5 = (flag3 && Math.abs(this.aTarget.cy - this.cy) <= 2.0 ? 0.5 : 0.33);
-                flag2 = value <= (cast 11) * value5;
+                flag2 = dist <= (cast 11) * value5;
             } else {
                 flag2 = true;
             }
@@ -2244,9 +2244,9 @@ class Blowgunner extends en.Mob {
                         pf = super.get_pf();
                         var rightCx: Int;
                         rightCx = pf.left + pf.wid - 1;
-                        var value6: Float;
-                        value6 = Math.abs(this.aTarget.cx - leftCx);
-                        var tx: Int = (Math.abs(this.aTarget.cx - rightCx) < value6 ? leftCx : rightCx);
+                        var absDiff: Float;
+                        absDiff = Math.abs(this.aTarget.cx - leftCx);
+                        var tx: Int = (Math.abs(this.aTarget.cx - rightCx) < absDiff ? leftCx : rightCx);
                         if (this.cx != tx) {
                             this.move.goto(tx, super.get_pf().walkY);
                         }
@@ -2255,93 +2255,93 @@ class Blowgunner extends en.Mob {
             } else {
                 var aTarget5: Entity;
                 aTarget5 = this.aTarget;
-                var value7: Float;
+                var dist: Float;
                 if (aTarget5 == null) {
-                    value7 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value8: Float;
+                    var distSq: Float;
                     if (aTarget5 == null) {
-                        value8 = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        var value9: Float;
-                        value9 = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
-                        var value10: Float;
+                        var dx: Float;
+                        dx = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
+                        var centerY: Float;
                         var footOffset: Float = 0.020833333333333332;
-                        value10 = this.cy + this.yr - footOffset * this.hei - (aTarget5.cy + aTarget5.yr - footOffset * aTarget5.hei);
-                        value8 = value9 * value9 + value10 * value10;
+                        centerY = this.cy + this.yr - footOffset * this.hei - (aTarget5.cy + aTarget5.yr - footOffset * aTarget5.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value7 = Math.sqrt(value8);
+                    dist = Math.sqrt(distSq);
                 }
                 var tr0_var361_2: Bool;
-                if ((cast 11) >= value7) {
+                if ((cast 11) >= dist) {
                     var aTarget6: Entity;
                     aTarget6 = this.aTarget;
                     var flag4: Bool;
-                    var tr0_var9: level.LevelMap;
-                    var tr0_var129: level.LevelMap;
-                    var tr0_var16: level.LevelMap;
-                    var tr0_var215: level.LevelMap;
-                    var tr0_var41: level.LevelTypes.SpotFlags;
-                    var tr0_var231: level.LevelMap;
-                    var tr0_var35: level.LevelMap;
-                    var tr0_var322: level.LevelMap;
-                    var tr0_var332: level.LevelTypes.SpotFlags;
+                    var levelMap: level.LevelMap;
+                    var levelMap2: level.LevelMap;
+                    var levelMap3: level.LevelMap;
+                    var levelMap4: level.LevelMap;
+                    var fastSpot: level.LevelTypes.SpotFlags;
+                    var levelMap5: level.LevelMap;
+                    var levelMap6: level.LevelMap;
+                    var levelMap7: level.LevelMap;
+                    var fastSpot2: level.LevelTypes.SpotFlags;
                     var tr0_var354: Int;
-                    var tr0_var364: level.LevelMap;
-                    var tr0_var397: level.LevelMap;
-                    var tr0_var451: level.LevelMap;
-                    var tr0_var461: level.LevelTypes.SpotFlags;
-                    var tr0_var480: level.LevelMap;
-                    var tr0_var516: level.LevelMap;
-                    var tr0_var573: level.LevelMap;
-                    var tr0_var584: level.LevelTypes.SpotFlags;
+                    var levelMap8: level.LevelMap;
+                    var levelMap9: level.LevelMap;
+                    var levelMap10: level.LevelMap;
+                    var fastSpot3: level.LevelTypes.SpotFlags;
+                    var levelMap11: level.LevelMap;
+                    var levelMap12: level.LevelMap;
+                    var levelMap13: level.LevelMap;
+                    var fastSpot4: level.LevelTypes.SpotFlags;
                     var tr0_var615: Int;
 
                     var tr0_rtLimit0:Null<Int> = null;
                     var tr0_rtOwner0:Entity = this;
-                    var tr0_var13: Bool;
+                    var hasColl: Bool;
                     if (Std.is(aTarget6, en.inter.Door) || Std.is(aTarget6, en.active.EtheralDoorSocle)) {
                         if (this._level == null) {
-                            tr0_var9 = null;
+                            levelMap = null;
                         } else {
-                            tr0_var9 = this._level.map;
+                            levelMap = this._level.map;
                         }
                         var tr0_eCx: Int = aTarget6.cx;
                         var tr0_eCy: Int = aTarget6.cy;
-                        tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                        hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
                     } else {
-                        tr0_var13 = false;
+                        hasColl = false;
                     }
-                    if (tr0_var13) {
+                    if (hasColl) {
                         tr0_var361_2 = super.sightCheckCase(aTarget6.cx - 1, aTarget6.cy, (null : Null<Int>)) || super.sightCheckCase(aTarget6.cx + 1, aTarget6.cy, (null : Null<Int>));
                     } else {
-                        var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                        var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                        var tr0_var115: Int = Std.int((aTarget6.cx + aTarget6.xr) * 24.0 / 24.0);
-                        var tr0_var126: Int = Std.int(((aTarget6.cy + aTarget6.yr) * 24.0 - aTarget6.hei * 0.5) / 24.0);
+                        var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                        var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                        var aTargetCx: Int = Std.int((aTarget6.cx + aTarget6.xr) * 24.0 / 24.0);
+                        var aTargetCenterCy: Int = Std.int(((aTarget6.cy + aTarget6.yr) * 24.0 - aTarget6.hei * 0.5) / 24.0);
                         if (tr0_rtLimit0 != null) {
-                            var tr0_var127: Int = tr0_var95;
-                            var tr0_var29: Int = tr0_var106;
-                            var tr0_var30: Int = tr0_var115;
-                            var tr0_var31: Int = tr0_var126;
+                            var tr0_var127: Int = cx;
+                            var tr0_var29: Int = centerCy;
+                            var tr0_var30: Int = aTargetCx;
+                            var tr0_var31: Int = aTargetCenterCy;
                             if ((this : Entity)._level == null) {
-                                tr0_var129 = null;
+                                levelMap2 = null;
                             } else {
-                                tr0_var129 = (this : Entity)._level.map;
+                                levelMap2 = (this : Entity)._level.map;
                             }
                             var tr0_var37: Bool;
-                            if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                            if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                 if (true) {
                                     if ((this : Entity)._level == null) {
-                                        tr0_var16 = null;
+                                        levelMap3 = null;
                                     } else {
-                                        tr0_var16 = (this : Entity)._level.map;
+                                        levelMap3 = (this : Entity)._level.map;
                                     }
-                                    if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                        if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                            if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                                var tr0_rtIndex = tr0_var106 - 1;
-                                                tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                                    if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                        if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                            if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                                var tr0_rtIndex = centerCy - 1;
+                                                tr0_var37 = cx >= 0 && cx < levelMap3.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap3.hei && levelMap3.collisions[cx + (tr0_rtIndex) * levelMap3.wid] & 512 != 0;
                                             } else {
                                                 tr0_var37 = true;
                                             }
@@ -2360,17 +2360,17 @@ class Blowgunner extends en.Mob {
                             var tr0_var40: Bool;
                             if (!tr0_var37) {
                                 if ((this : Entity)._level == null) {
-                                    tr0_var215 = null;
+                                    levelMap4 = null;
                                 } else {
-                                    tr0_var215 = (this : Entity)._level.map;
+                                    levelMap4 = (this : Entity)._level.map;
                                 }
                                 var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                                var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                                if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                                var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                                if (cellIdx >= levelMap4.fastSpots.length) {
                                     tr0_var40 = false;
                                 } else {
-                                    tr0_var41 = tr0_var215.fastSpots[tr0_var220];
-                                    if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                    fastSpot = levelMap4.fastSpots[cellIdx];
+                                    if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                                 }
                             } else {
                                 tr0_var40 = true;
@@ -2378,23 +2378,23 @@ class Blowgunner extends en.Mob {
                             var tr0_var341: Bool;
                             if (tr0_var40) {
                                 if ((this : Entity)._level == null) {
-                                    tr0_var231 = null;
+                                    levelMap5 = null;
                                 } else {
-                                    tr0_var231 = (this : Entity)._level.map;
+                                    levelMap5 = (this : Entity)._level.map;
                                 }
                                 var tr0_var44: Bool;
-                                if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                                if (!(aTargetCx >= 0 && aTargetCx < levelMap5.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap5.hei) || levelMap5.hasColl(aTargetCx, aTargetCenterCy) && levelMap5.collisions[aTargetCx + aTargetCenterCy * levelMap5.wid] & 4 == 0) {
                                     if (true) {
                                         if ((this : Entity)._level == null) {
-                                            tr0_var35 = null;
+                                            levelMap6 = null;
                                         } else {
-                                            tr0_var35 = (this : Entity)._level.map;
+                                            levelMap6 = (this : Entity)._level.map;
                                         }
-                                        if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                            if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                                if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                                    var tr0_rtIndex = tr0_var126 - 1;
-                                                    tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                        if (aTargetCx >= 0 && aTargetCx < levelMap6.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap6.hei) {
+                                            if (levelMap6.collisions[aTargetCx + aTargetCenterCy * levelMap6.wid] & 8 != 0) {
+                                                if (levelMap6.hasColl(aTargetCx, aTargetCenterCy + 1)) {
+                                                    var tr0_rtIndex = aTargetCenterCy - 1;
+                                                    tr0_var44 = aTargetCx >= 0 && aTargetCx < levelMap6.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap6.hei && levelMap6.collisions[aTargetCx + (tr0_rtIndex) * levelMap6.wid] & 512 != 0;
                                                 } else {
                                                     tr0_var44 = true;
                                                 }
@@ -2413,17 +2413,17 @@ class Blowgunner extends en.Mob {
                                 var tr0_var45: Bool;
                                 if (!tr0_var44) {
                                     if ((this : Entity)._level == null) {
-                                        tr0_var322 = null;
+                                        levelMap7 = null;
                                     } else {
-                                        tr0_var322 = (this : Entity)._level.map;
+                                        levelMap7 = (this : Entity)._level.map;
                                     }
                                     var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                                    var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                                    if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                                    var cellIdx: Int = aTargetCx + aTargetCenterCy * levelMap7.wid;
+                                    if (cellIdx >= levelMap7.fastSpots.length) {
                                         tr0_var45 = false;
                                     } else {
-                                        tr0_var332 = tr0_var322.fastSpots[tr0_var327];
-                                        if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                        fastSpot2 = levelMap7.fastSpots[cellIdx];
+                                        if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                                     }
                                 } else {
                                     tr0_var45 = true;
@@ -2435,16 +2435,16 @@ class Blowgunner extends en.Mob {
                             if (tr0_var341) {
                                 tr0_var361_2 = false;
                             } else {
-                                var tr0_var344: Int = tr0_var126 - tr0_var106;
-                                var tr0_var345: Int = tr0_var115 - tr0_var95;
-                                var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                                var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                                var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                                var diff: Int = aTargetCenterCy - centerCy;
+                                var diff2: Int = aTargetCx - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var tr0_var350: Bool = absDiff > absDiff2;
                                 if (tr0_var350) {
-                                    tr0_var127 = tr0_var106;
-                                    tr0_var29 = tr0_var95;
-                                    tr0_var30 = tr0_var126;
-                                    tr0_var31 = tr0_var115;
+                                    tr0_var127 = centerCy;
+                                    tr0_var29 = cx;
+                                    tr0_var30 = aTargetCenterCy;
+                                    tr0_var31 = aTargetCx;
                                 }
                                 if (tr0_var30 < tr0_var127) {
                                     var tr0_var351: Int = tr0_var127;
@@ -2454,34 +2454,34 @@ class Blowgunner extends en.Mob {
                                     tr0_var29 = tr0_var31;
                                     tr0_var31 = tr0_var352;
                                 }
-                                var tr0_var353: Int = tr0_var30 - tr0_var127;
-                                var tr0_var354: Int = tr0_var31 - tr0_var29;
-                                var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                                var tr0_var356: Int = Math.floor(tr0_var356T);
-                                var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                                var diff3: Int = tr0_var30 - tr0_var127;
+                                var diff4: Int = tr0_var31 - tr0_var29;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                var absDiff4: Int = Math.floor(absDiff3);
+                                var tr0_var360: Int = Math.floor(diff3 / 2.0);
                                 var tr0_var49: Int = tr0_var29;
                                 var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                                 var tr0_var361: Bool = true;
                                 if (tr0_var350) {
-                                    for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
+                                    for (i in tr0_var127...(tr0_var30 + 1)) {
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var364 = null;
+                                            levelMap8 = null;
                                         } else {
-                                            tr0_var364 = tr0_rtOwner0._level.map;
+                                            levelMap8 = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var58: Bool;
-                                        if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                        if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                             if (true) {
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var397 = null;
+                                                    levelMap9 = null;
                                                 } else {
-                                                    tr0_var397 = tr0_rtOwner0._level.map;
+                                                    levelMap9 = tr0_rtOwner0._level.map;
                                                 }
-                                                if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                                    if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                        if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                            var tr0_rtIndex = tr0_var362 - 1;
-                                                            tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                                if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                                    if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
+                                                        if (levelMap9.hasColl(tr0_var49, i + 1)) {
+                                                            var tr0_rtIndex = i - 1;
+                                                            tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap9.hei && levelMap9.collisions[tr0_var49 + (tr0_rtIndex) * levelMap9.wid] & 512 != 0;
                                                         } else {
                                                             tr0_var58 = true;
                                                         }
@@ -2500,17 +2500,17 @@ class Blowgunner extends en.Mob {
                                         var tr0_var60: Bool;
                                         if (!tr0_var58) {
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var451 = null;
+                                                levelMap10 = null;
                                             } else {
-                                                tr0_var451 = tr0_rtOwner0._level.map;
+                                                levelMap10 = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                            var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                            if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                            var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
+                                            if (cellIdx >= levelMap10.fastSpots.length) {
                                                 tr0_var60 = false;
                                             } else {
-                                                tr0_var461 = tr0_var451.fastSpots[tr0_var456];
-                                                if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                fastSpot3 = levelMap10.fastSpots[cellIdx];
+                                                if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                             }
                                         } else {
                                             tr0_var60 = true;
@@ -2519,33 +2519,33 @@ class Blowgunner extends en.Mob {
                                             tr0_var361 = false;
                                             break;
                                         }
-                                        var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                        tr0_var360 = tr0_var471;
-                                        if (tr0_var471 < 0) {
+                                        var diff: Int = tr0_var360 - absDiff4;
+                                        tr0_var360 = diff;
+                                        if (diff < 0) {
                                             tr0_var49 += tr0_var50;
-                                            tr0_var360 += tr0_var353;
+                                            tr0_var360 += diff3;
                                         }
                                     }
                                 } else {
-                                    for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
+                                    for (i in tr0_var127...(tr0_var30 + 1)) {
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var480 = null;
+                                            levelMap11 = null;
                                         } else {
-                                            tr0_var480 = tr0_rtOwner0._level.map;
+                                            levelMap11 = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var571: Bool;
-                                        if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                        if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                             if (true) {
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var516 = null;
+                                                    levelMap12 = null;
                                                 } else {
-                                                    tr0_var516 = tr0_rtOwner0._level.map;
+                                                    levelMap12 = tr0_rtOwner0._level.map;
                                                 }
-                                                if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                                    if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                        if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                                if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
+                                                    if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
+                                                        if (levelMap12.hasColl(i, tr0_var49 + 1)) {
                                                             var tr0_rtIndex = tr0_var49 - 1;
-                                                            tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                            tr0_var571 = i >= 0 && i < levelMap12.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap12.hei && levelMap12.collisions[i + (tr0_rtIndex) * levelMap12.wid] & 512 != 0;
                                                         } else {
                                                             tr0_var571 = true;
                                                         }
@@ -2564,17 +2564,17 @@ class Blowgunner extends en.Mob {
                                         var tr0_var581: Bool;
                                         if (!tr0_var571) {
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var573 = null;
+                                                levelMap13 = null;
                                             } else {
-                                                tr0_var573 = tr0_rtOwner0._level.map;
+                                                levelMap13 = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                            var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                            if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                            var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
+                                            if (cellIdx >= levelMap13.fastSpots.length) {
                                                 tr0_var581 = false;
                                             } else {
-                                                tr0_var584 = tr0_var573.fastSpots[tr0_var578];
-                                                if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                fastSpot4 = levelMap13.fastSpots[cellIdx];
+                                                if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                             }
                                         } else {
                                             tr0_var581 = true;
@@ -2583,35 +2583,35 @@ class Blowgunner extends en.Mob {
                                             tr0_var361 = false;
                                             break;
                                         }
-                                        var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                        tr0_var360 = tr0_var594;
-                                        if (tr0_var594 < 0) {
+                                        var diff: Int = tr0_var360 - absDiff4;
+                                        tr0_var360 = diff;
+                                        if (diff < 0) {
                                             tr0_var49 += tr0_var50;
-                                            tr0_var360 += tr0_var353;
+                                            tr0_var360 += diff3;
                                         }
                                     }
                                 }
                                 tr0_var361_2 = tr0_var361;
                             }
                         } else {
-                            var tr0_var598: Int = tr0_var95;
-                            var tr0_var599: Int = tr0_var106;
-                            var tr0_var600: Int = tr0_var115;
-                            var tr0_var601: Int = tr0_var126;
+                            var tr0_var598: Int = cx;
+                            var tr0_var599: Int = centerCy;
+                            var tr0_var600: Int = aTargetCx;
+                            var tr0_var601: Int = aTargetCenterCy;
                             var tr0_var61: ((Int, Int) -> Bool) = (true ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                            if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                            if (!(tr0_var61(cx, centerCy) && tr0_var61(aTargetCx, aTargetCenterCy))) {
                                 tr0_var361_2 = false;
                             } else {
-                                var tr0_var605: Int = tr0_var126 - tr0_var106;
-                                var tr0_var606: Int = tr0_var115 - tr0_var95;
-                                var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                                var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                                var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                                var diff: Int = aTargetCenterCy - centerCy;
+                                var diff2: Int = aTargetCx - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var tr0_var611: Bool = absDiff > absDiff2;
                                 if (tr0_var611) {
-                                    tr0_var598 = tr0_var106;
-                                    tr0_var599 = tr0_var95;
-                                    tr0_var600 = tr0_var126;
-                                    tr0_var601 = tr0_var115;
+                                    tr0_var598 = centerCy;
+                                    tr0_var599 = cx;
+                                    tr0_var600 = aTargetCenterCy;
+                                    tr0_var601 = aTargetCx;
                                 }
                                 if (tr0_var600 < tr0_var598) {
                                     var tr0_var612: Int = tr0_var598;
@@ -2621,38 +2621,38 @@ class Blowgunner extends en.Mob {
                                     tr0_var599 = tr0_var601;
                                     tr0_var601 = tr0_var613;
                                 }
-                                var tr0_var614: Int = tr0_var600 - tr0_var598;
-                                var tr0_var615: Int = tr0_var601 - tr0_var599;
-                                var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                                var tr0_var619: Int = Math.floor(tr0_var619T);
-                                var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                                var diff3: Int = tr0_var600 - tr0_var598;
+                                var diff4: Int = tr0_var601 - tr0_var599;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                var absDiff4: Int = Math.floor(absDiff3);
+                                var tr0_var623: Int = Math.floor(diff3 / 2.0);
                                 var tr0_var624: Int = tr0_var599;
                                 var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                                 var tr0_var626: Bool = true;
                                 if (tr0_var611) {
-                                    for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                        if (!tr0_var61(tr0_var624, tr0_var630)) {
+                                    for (i in tr0_var598...(tr0_var600 + 1)) {
+                                        if (!tr0_var61(tr0_var624, i)) {
                                             tr0_var626 = false;
                                             break;
                                         }
-                                        var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                        tr0_var623 = tr0_var633;
-                                        if (tr0_var633 < 0) {
+                                        var diff: Int = tr0_var623 - absDiff4;
+                                        tr0_var623 = diff;
+                                        if (diff < 0) {
                                             tr0_var624 += tr0_var625;
-                                            tr0_var623 += tr0_var614;
+                                            tr0_var623 += diff3;
                                         }
                                     }
                                 } else {
-                                    for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                        if (!tr0_var61(tr0_var640, tr0_var624)) {
+                                    for (i in tr0_var598...(tr0_var600 + 1)) {
+                                        if (!tr0_var61(i, tr0_var624)) {
                                             tr0_var626 = false;
                                             break;
                                         }
-                                        var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                        tr0_var623 = tr0_var643;
-                                        if (tr0_var643 < 0) {
+                                        var diff: Int = tr0_var623 - absDiff4;
+                                        tr0_var623 = diff;
+                                        if (diff < 0) {
                                             tr0_var624 += tr0_var625;
-                                            tr0_var623 += tr0_var614;
+                                            tr0_var623 += diff3;
                                         }
                                     }
                                 }
@@ -2674,28 +2674,28 @@ class Blowgunner extends en.Mob {
                 } else {
                     flag5 = false;
                 }
-                var flag6: Bool;
+                var hasAng: Bool;
                 if (flag5 && !(0.0 < this.shoot.coolDownF)) {
-                    var value11: Null<Float>;
+                    var ang3: Null<Float>;
                     var trTarget = this.aTarget;
                     if ((trTarget.cy + trTarget.yr) * 24.0 - trTarget.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5) {
-                        value11 = null;
+                        ang3 = null;
                     } else {
                         var aTarget7: Entity;
                         aTarget7 = this.aTarget;
-                        var value12: Float = (aTarget7 == null ? 0.0 : Math.atan2((aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget7.cx + aTarget7.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+                        var ang: Float = (aTarget7 == null ? 0.0 : Math.atan2((aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget7.cx + aTarget7.xr) * 24.0 - (this.cx + this.xr) * 24.0));
                         var aTarget2: Entity;
                         aTarget2 = this.aTarget;
                         var dir: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
                         var value13: Float;
                         value13 = (dir == 1 ? 0.0 : 3.14);
-                        var value14: Float;
-                        value14 = value12;
-                        while (value14 < -3.141592653589793) {
-                            value14 += 6.283185307179586;
+                        var ang2: Float;
+                        ang2 = ang;
+                        while (ang2 < -3.141592653589793) {
+                            ang2 += 6.283185307179586;
                         }
-                        while (value14 > 3.141592653589793) {
-                            value14 -= 6.283185307179586;
+                        while (ang2 > 3.141592653589793) {
+                            ang2 -= 6.283185307179586;
                         }
                         var value15: Float;
                         value15 = value13;
@@ -2706,7 +2706,7 @@ class Blowgunner extends en.Mob {
                             value15 -= 6.283185307179586;
                         }
                         var value16: Float;
-                        value16 = value14 - value15;
+                        value16 = ang2 - value15;
                         while (value16 < -3.141592653589793) {
                             value16 += 6.283185307179586;
                         }
@@ -2714,16 +2714,16 @@ class Blowgunner extends en.Mob {
                             value16 -= 6.283185307179586;
                         }
                         if ((value16 < 0.0 ? -value16 : value16) < this.distAngMax) {
-                            value11 = value12;
+                            ang3 = ang;
                         } else {
-                            value11 = null;
+                            ang3 = null;
                         }
                     }
-                    flag6 = value11 != null;
+                    hasAng = ang3 != null;
                 } else {
-                    flag6 = false;
+                    hasAng = false;
                 }
-                if (flag6) {
+                if (hasAng) {
                     if (!(0.0 < this.shoot.chargeF)) {
                         super.queueAttack(this.shoot, true, null);
                     }

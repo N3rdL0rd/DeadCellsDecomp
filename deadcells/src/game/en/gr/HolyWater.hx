@@ -100,7 +100,7 @@ class HolyRain extends Entity {
 
     public override function fixedUpdate(): Void {
         var eCd: tool.Cooldown;
-        var value: Float;
+        var frames: Float;
         var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
         var flag: Bool;
         var dotDmg: Float;
@@ -129,12 +129,12 @@ class HolyRain extends Entity {
         var targets: Array<Entity> = entitys;
         for (e in targets) {
             eCd = e.cd;
-            value = cast(itemInf.props.duration2, Float) * e.cd.baseFps;
+            frames = cast(itemInf.props.duration2, Float) * e.cd.baseFps;
             fastCheck = eCd.fastCheck;
             if (eCd.has("holyDot")) {
                 flag = true;
             } else {
-                eCd.setF("holyDot", value, false);
+                eCd.setF("holyDot", frames, false);
                 flag = false;
             }
             if (!flag) {
@@ -173,17 +173,17 @@ class HolyWater extends en.gr.GrenadeSkill {
             }
             var cd2: tool.Cooldown = this.cd;
             var frames: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("prepare"));
-            if (get2 == null || !(frames < get2.frames)) {
-                if (frames <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("prepare"));
+            if (toolCdInst == null || !(frames < toolCdInst.frames)) {
+                if (frames <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd2.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd2.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(-2017460224, frames);
@@ -238,20 +238,20 @@ class HolyWater extends en.gr.GrenadeSkill {
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
             var level2: pr.Level = rtCaptured._level;
-            var value: Float = 0.7 + Math.random() * 0.5;
+            var rand: Float = 0.7 + Math.random() * 0.5;
             var value2: Float = (rtCaptured.brutalityTier + rtCaptured.survivalTier + rtCaptured.tacticTier) / 3.0;
-            level2.addAreaAffectS(inf, var2, value * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value2)) * rtCaptured.dmgMul, null);
+            level2.addAreaAffectS(inf, var2, rand * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value2)) * rtCaptured.dmgMul, null);
         }
         return;
     });
             }
             if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast((cast Data.affix.byId.get("MiracleOfLife") : Rows.AffixRow).props.prct, Float)) {
-                var get4: Rows.MobRow;
-                get4 = Data.mob.byId.get("S_HeroChicken");
-                var get6: Rows.AffixRow;
-                get6 = Data.affix.byId.get("MiracleOfLife");
+                var mobData: Rows.MobRow;
+                mobData = Data.mob.byId.get("S_HeroChicken");
+                var affixData: Rows.AffixRow;
+                affixData = Data.affix.byId.get("MiracleOfLife");
                 var propsPower: Dynamic;
-                propsPower = get6.props.power;
+                propsPower = affixData.props.power;
                 var propsPower2: Float;
                 var rand: libs.Rand;
                 rand = null;
@@ -312,19 +312,19 @@ class HolyWater extends en.gr.GrenadeSkill {
                 n = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
-                var n2: Int;
-                n2 = 0;
+                var i: Int;
+                i = 0;
                 var rtBound:Int = n;
-                while (n2 < rtBound) {
-                    n2++;
+                while (i < rtBound) {
+                    i++;
                     var create: en.mob.S_HeroChicken;
-                    create = (cast en.Mob.create(get4.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
+                    create = (cast en.Mob.create(mobData.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                     hero.addSideKick(create);
                     create.set_team(hero._team);
                     create.parent = hero;
                     create.dx = 0.2 * hero.dir;
                     create.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);
-                    create.setDurationS(cast(get6.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
+                    create.setDurationS(cast(affixData.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
                 }
             }
             if (this.explodeSound != null) {
@@ -345,10 +345,10 @@ class HolyWater extends en.gr.GrenadeSkill {
         var propsPower2: Float;
         var str: String;
         var value: Float;
-        var value2: Float;
+        var propsPower5: Float;
         var flag: Bool;
-        var value3: Float;
-        var value4: Float;
+        var dist: Float;
+        var distSq: Float;
         if (this.item.hasAffix("ItemCrash")) {
             (new en.gr.HolyWater.HolyRain(this.parent, this.item, this._level)).init();
             return;
@@ -358,32 +358,32 @@ class HolyWater extends en.gr.GrenadeSkill {
             var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind5: tool.InventItemKind = item4.kind;
             switch (kind5) {
-                case Weapon(enumParam432):
-                    enumParam = enumParam432;
-                case Active(enumParam433):
-                    enumParam = enumParam433;
-                case Talisman(enumParam434):
-                    enumParam = enumParam434;
-                case BagItem(enumParam435):
-                    enumParam = enumParam435;
+                case Weapon(id):
+                    enumParam = id;
+                case Active(id):
+                    enumParam = id;
+                case Talisman(id):
+                    enumParam = id;
+                case BagItem(id):
+                    enumParam = id;
                 case __D_Passive:
                     enumParam = null;
-                case Consumable(enumParam436):
-                    enumParam = enumParam436;
-                case PreciousLoot(enumParam437):
-                    enumParam = enumParam437;
-                case Meta(enumParam438):
-                    enumParam = enumParam438;
-                case Perk(enumParam439):
-                    enumParam = enumParam439;
-                case Skin(enumParam440):
-                    enumParam = enumParam440;
-                case Head(enumParam441):
-                    enumParam = enumParam441;
-                case Aspect(enumParam442):
-                    enumParam = enumParam442;
-                case BossRushStatueUnlock(enumParam443):
-                    enumParam = enumParam443;
+                case Consumable(id):
+                    enumParam = id;
+                case PreciousLoot(id):
+                    enumParam = id;
+                case Meta(id):
+                    enumParam = id;
+                case Perk(id):
+                    enumParam = id;
+                case Skin(id):
+                    enumParam = id;
+                case Head(id):
+                    enumParam = id;
+                case Aspect(id):
+                    enumParam = id;
+                case BossRushStatueUnlock(id):
+                    enumParam = id;
             }
             item4._itemData = dataItem4.byId.get(enumParam);
         }
@@ -405,32 +405,32 @@ class HolyWater extends en.gr.GrenadeSkill {
                 var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var kind6: tool.InventItemKind = item3.kind;
                 switch (kind6) {
-                    case Weapon(enumParam444):
-                        enumParam = enumParam444;
-                    case Active(enumParam445):
-                        enumParam = enumParam445;
-                    case Talisman(enumParam446):
-                        enumParam = enumParam446;
-                    case BagItem(enumParam447):
-                        enumParam = enumParam447;
+                    case Weapon(id):
+                        enumParam = id;
+                    case Active(id):
+                        enumParam = id;
+                    case Talisman(id):
+                        enumParam = id;
+                    case BagItem(id):
+                        enumParam = id;
                     case __D_Passive:
                         enumParam = null;
-                    case Consumable(enumParam448):
-                        enumParam = enumParam448;
-                    case PreciousLoot(enumParam449):
-                        enumParam = enumParam449;
-                    case Meta(enumParam450):
-                        enumParam = enumParam450;
-                    case Perk(enumParam451):
-                        enumParam = enumParam451;
-                    case Skin(enumParam452):
-                        enumParam = enumParam452;
-                    case Head(enumParam453):
-                        enumParam = enumParam453;
-                    case Aspect(enumParam454):
-                        enumParam = enumParam454;
-                    case BossRushStatueUnlock(enumParam455):
-                        enumParam = enumParam455;
+                    case Consumable(id):
+                        enumParam = id;
+                    case PreciousLoot(id):
+                        enumParam = id;
+                    case Meta(id):
+                        enumParam = id;
+                    case Perk(id):
+                        enumParam = id;
+                    case Skin(id):
+                        enumParam = id;
+                    case Head(id):
+                        enumParam = id;
+                    case Aspect(id):
+                        enumParam = id;
+                    case BossRushStatueUnlock(id):
+                        enumParam = id;
                 }
                 item3._itemData = dataItem5.byId.get(enumParam);
             }
@@ -444,32 +444,32 @@ class HolyWater extends en.gr.GrenadeSkill {
             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind7: tool.InventItemKind = item5.kind;
             switch (kind7) {
-                case Weapon(enumParam456):
-                    enumParam = enumParam456;
-                case Active(enumParam457):
-                    enumParam = enumParam457;
-                case Talisman(enumParam458):
-                    enumParam = enumParam458;
-                case BagItem(enumParam459):
-                    enumParam = enumParam459;
+                case Weapon(id):
+                    enumParam = id;
+                case Active(id):
+                    enumParam = id;
+                case Talisman(id):
+                    enumParam = id;
+                case BagItem(id):
+                    enumParam = id;
                 case __D_Passive:
                     enumParam = null;
-                case Consumable(enumParam460):
-                    enumParam = enumParam460;
-                case PreciousLoot(enumParam461):
-                    enumParam = enumParam461;
-                case Meta(enumParam462):
-                    enumParam = enumParam462;
-                case Perk(enumParam463):
-                    enumParam = enumParam463;
-                case Skin(enumParam464):
-                    enumParam = enumParam464;
-                case Head(enumParam465):
-                    enumParam = enumParam465;
-                case Aspect(enumParam466):
-                    enumParam = enumParam466;
-                case BossRushStatueUnlock(enumParam467):
-                    enumParam = enumParam467;
+                case Consumable(id):
+                    enumParam = id;
+                case PreciousLoot(id):
+                    enumParam = id;
+                case Meta(id):
+                    enumParam = id;
+                case Perk(id):
+                    enumParam = id;
+                case Skin(id):
+                    enumParam = id;
+                case Head(id):
+                    enumParam = id;
+                case Aspect(id):
+                    enumParam = id;
+                case BossRushStatueUnlock(id):
+                    enumParam = id;
             }
             item5._itemData = dataItem6.byId.get(enumParam);
         }
@@ -498,8 +498,8 @@ class HolyWater extends en.gr.GrenadeSkill {
                                     value = 0.9 + valueRnd.rand() * 0.20000000000000007;
                                 }
                                 var value5: Float = propsPower4 * value;
-                                value2 = (Type.typeof(propsPower3[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
-                                propsPower2 = value2;
+                                propsPower5 = (Type.typeof(propsPower3[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
+                                propsPower2 = propsPower5;
                             }
                         } else {
                             if (valueAvg) {
@@ -533,18 +533,18 @@ class HolyWater extends en.gr.GrenadeSkill {
             if (flag) {
                 for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {
-                        value3 = 99999.0;
+                        dist = 99999.0;
                     } else {
                         if (listCurrentQuadElement == null) {
-                            value4 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var value6: Float = this.cx + this.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
-                            var value7: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - 0.020833333333333332 * listCurrentQuadElement.hei);
-                            value4 = value6 * value6 + value7 * value7;
+                            var dx: Float = this.cx + this.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
+                            var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - 0.020833333333333332 * listCurrentQuadElement.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value3 = Math.sqrt(value4);
+                        dist = Math.sqrt(distSq);
                     }
-                    if (value3 < range2 && !(0.0 >= propsPower2)) {
+                    if (dist < range2 && !(0.0 >= propsPower2)) {
                         var is2: Bool = true;
                         if (this.parent != null) {
                             is2 = Std.is(this.parent, en.Hero);
@@ -560,10 +560,10 @@ class HolyWater extends en.gr.GrenadeSkill {
         }
         this._level.viewport.shakeS(0.2, 0.2, 0.5);
         var holyWaterY: Float = (this.cy + this.yr) * 24.0;
-        var map: LevelMap = this._level.map;
+        var levelMap: LevelMap = this._level.map;
         var cx2: Int = this.cx;
-        var groundY: Int = map.getGroundY(cx2, this.cy);
-        var pf: Platform = map.platformGrid[cx2 + groundY * map.wid];
+        var groundY: Int = levelMap.getGroundY(cx2, this.cy);
+        var pf: Platform = levelMap.platformGrid[cx2 + groundY * levelMap.wid];
         if (pf != null && Math.abs(pf.collY - this.cy) <= 6.0) {
             holyWaterY = pf.collY * 24 - 2;
         }
@@ -575,37 +575,37 @@ class HolyWater extends en.gr.GrenadeSkill {
             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind8: tool.InventItemKind = item6.kind;
             switch (kind8) {
-                case Weapon(enumParam468):
-                    enumParam = enumParam468;
-                case Active(enumParam469):
-                    enumParam = enumParam469;
-                case Talisman(enumParam470):
-                    enumParam = enumParam470;
-                case BagItem(enumParam471):
-                    enumParam = enumParam471;
+                case Weapon(id):
+                    enumParam = id;
+                case Active(id):
+                    enumParam = id;
+                case Talisman(id):
+                    enumParam = id;
+                case BagItem(id):
+                    enumParam = id;
                 case __D_Passive:
                     enumParam = null;
-                case Consumable(enumParam472):
-                    enumParam = enumParam472;
-                case PreciousLoot(enumParam473):
-                    enumParam = enumParam473;
-                case Meta(enumParam474):
-                    enumParam = enumParam474;
-                case Perk(enumParam475):
-                    enumParam = enumParam475;
-                case Skin(enumParam476):
-                    enumParam = enumParam476;
-                case Head(enumParam477):
-                    enumParam = enumParam477;
-                case Aspect(enumParam478):
-                    enumParam = enumParam478;
-                case BossRushStatueUnlock(enumParam479):
-                    enumParam = enumParam479;
+                case Consumable(id):
+                    enumParam = id;
+                case PreciousLoot(id):
+                    enumParam = id;
+                case Meta(id):
+                    enumParam = id;
+                case Perk(id):
+                    enumParam = id;
+                case Skin(id):
+                    enumParam = id;
+                case Head(id):
+                    enumParam = id;
+                case Aspect(id):
+                    enumParam = id;
+                case BossRushStatueUnlock(id):
+                    enumParam = id;
             }
             item6._itemData = dataItem7.byId.get(enumParam);
         }
         Bresenham.iterateDisc(cx3, cy2, Std.int(cast(item6._itemData.props.distance, Float)), function(x: Int, y: Int) {
-        var enumParam: String;
+        var kindId: String;
         if (this.sightCheckCase(x, y, (null : Null<Int>))) {
             var level2: pr.Level = this._level;
             var arg0Item: tool.InventItem = this.item;
@@ -613,34 +613,34 @@ class HolyWater extends en.gr.GrenadeSkill {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var kind2: tool.InventItemKind = arg0Item.kind;
                 switch (kind2) {
-                    case Weapon(enumParam98):
-                        enumParam = enumParam98;
-                    case Active(enumParam99):
-                        enumParam = enumParam99;
-                    case Talisman(enumParam100):
-                        enumParam = enumParam100;
-                    case BagItem(enumParam101):
-                        enumParam = enumParam101;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam102):
-                        enumParam = enumParam102;
-                    case PreciousLoot(enumParam103):
-                        enumParam = enumParam103;
-                    case Meta(enumParam104):
-                        enumParam = enumParam104;
-                    case Perk(enumParam105):
-                        enumParam = enumParam105;
-                    case Skin(enumParam106):
-                        enumParam = enumParam106;
-                    case Head(enumParam107):
-                        enumParam = enumParam107;
-                    case Aspect(enumParam108):
-                        enumParam = enumParam108;
-                    case BossRushStatueUnlock(enumParam109):
-                        enumParam = enumParam109;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                arg0Item._itemData = dataItem.byId.get(enumParam);
+                arg0Item._itemData = dataItem.byId.get(kindId);
             }
             var propsDuration: Null<Float> = arg0Item._itemData.props.duration;
             var arg0Item2: tool.InventItem = this.item;
@@ -648,34 +648,34 @@ class HolyWater extends en.gr.GrenadeSkill {
                 var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var kind3: tool.InventItemKind = arg0Item2.kind;
                 switch (kind3) {
-                    case Weapon(enumParam110):
-                        enumParam = enumParam110;
-                    case Active(enumParam111):
-                        enumParam = enumParam111;
-                    case Talisman(enumParam112):
-                        enumParam = enumParam112;
-                    case BagItem(enumParam113):
-                        enumParam = enumParam113;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam114):
-                        enumParam = enumParam114;
-                    case PreciousLoot(enumParam115):
-                        enumParam = enumParam115;
-                    case Meta(enumParam116):
-                        enumParam = enumParam116;
-                    case Perk(enumParam117):
-                        enumParam = enumParam117;
-                    case Skin(enumParam118):
-                        enumParam = enumParam118;
-                    case Head(enumParam119):
-                        enumParam = enumParam119;
-                    case Aspect(enumParam120):
-                        enumParam = enumParam120;
-                    case BossRushStatueUnlock(enumParam121):
-                        enumParam = enumParam121;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                arg0Item2._itemData = dataItem2.byId.get(enumParam);
+                arg0Item2._itemData = dataItem2.byId.get(kindId);
             }
             var propsDuration2: Null<Float> = arg0Item2._itemData.props.duration;
             var arg0Item3: tool.InventItem = this.item;
@@ -683,34 +683,34 @@ class HolyWater extends en.gr.GrenadeSkill {
                 var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var kind4: tool.InventItemKind = arg0Item3.kind;
                 switch (kind4) {
-                    case Weapon(enumParam122):
-                        enumParam = enumParam122;
-                    case Active(enumParam123):
-                        enumParam = enumParam123;
-                    case Talisman(enumParam124):
-                        enumParam = enumParam124;
-                    case BagItem(enumParam125):
-                        enumParam = enumParam125;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam126):
-                        enumParam = enumParam126;
-                    case PreciousLoot(enumParam127):
-                        enumParam = enumParam127;
-                    case Meta(enumParam128):
-                        enumParam = enumParam128;
-                    case Perk(enumParam129):
-                        enumParam = enumParam129;
-                    case Skin(enumParam130):
-                        enumParam = enumParam130;
-                    case Head(enumParam131):
-                        enumParam = enumParam131;
-                    case Aspect(enumParam132):
-                        enumParam = enumParam132;
-                    case BossRushStatueUnlock(enumParam133):
-                        enumParam = enumParam133;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                arg0Item3._itemData = dataItem3.byId.get(enumParam);
+                arg0Item3._itemData = dataItem3.byId.get(kindId);
             }
             level2.addAreaAffectS(x, y, cast(propsDuration, Float), 88, cast(propsDuration2, Float), Const.scaleHeroValueToTier(arg0Item3._itemData.props.dps, this.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);
         }

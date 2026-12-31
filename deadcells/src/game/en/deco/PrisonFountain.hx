@@ -30,14 +30,14 @@ class PrisonFountain extends en.Deco {
         var n: Int = roomAt.y + roomAt.hei;
         for (y in cy...n) {
             var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-            var n2: Int;
-            n2 = cx + y * levelMap2.wid;
+            var cellIdx: Int;
+            cellIdx = cx + y * levelMap2.wid;
             var flag: Bool;
-            if (n2 >= levelMap2.fastSpots.length) {
+            if (cellIdx >= levelMap2.fastSpots.length) {
                 flag = false;
             } else {
                 var fastSpot: SpotFlags;
-                fastSpot = levelMap2.fastSpots[n2];
+                fastSpot = levelMap2.fastSpots[cellIdx];
                 var spotK: Int = 5;
                 if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
             }
@@ -79,9 +79,9 @@ class PrisonFountain extends en.Deco {
         var eBmp2: h2d.Bitmap;
         var me2: pr.Game;
         var ftime2: Float;
-        var value: Float;
+        var cosVal: Float;
         var eBmp3: h2d.Bitmap;
-        var value2: Float;
+        var ang: Float;
         super.postUpdate();
         var i: Int = 0;
         for (e in this.waters) {
@@ -94,11 +94,11 @@ class PrisonFountain extends en.Deco {
             eBmp2 = e.bmp;
             me2 = pr.Game.ME;
             ftime2 = me2.ftime;
-            value = Math.cos(e.off + me2.ftime * 0.1);
-            eBmp2.scaleX = 1.0 + 0.18 * value;
+            cosVal = Math.cos(e.off + me2.ftime * 0.1);
+            eBmp2.scaleX = 1.0 + 0.18 * cosVal;
             eBmp3 = e.bmp;
-            value2 = Math.atan2(this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), -this.dir * 2);
-            eBmp3.rotation = -1.57 + value2;
+            ang = Math.atan2(this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), -this.dir * 2);
+            eBmp3.rotation = -1.57 + ang;
             i++;
         }
         if (!this.cd.hasSetS("wfx", 0.15, false)) {

@@ -89,11 +89,11 @@ class PoisonSpit extends en.Bullet {
         if (value == null) {
             value = 1.0;
         }
-        var n3: Int = Std.int(cast(value, Float) * 255.0) << 24 | secondaryColor;
-        secColor.x = (n3 >> 16 & 255) / 255.0;
-        secColor.y = (n3 >> 8 & 255) / 255.0;
-        secColor.z = (n3 & 255) / 255.0;
-        secColor.w = (n3 >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | secondaryColor;
+        secColor.x = (color >> 16 & 255) / 255.0;
+        secColor.y = (color >> 8 & 255) / 255.0;
+        secColor.z = (color & 255) / 255.0;
+        secColor.w = (color >>> 24) / 255.0;
         var sec: HSprite = this.sec;
         sec.scaleX = 1.5;
         sec.scaleY = 1.5;

@@ -140,17 +140,17 @@ class HeroDeadCorpse extends Entity {
             } else {
                 var ffloor: Float = Math.ffloor(frames * 1000.0);
                 ffloor /= 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("dropCell"));
-                if (!(get2 != null && ffloor < get2.frames && false)) {
-                    if (ffloor <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
+                var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("dropCell"));
+                if (!(toolCdInst != null && ffloor < toolCdInst.frames && false)) {
+                    if (ffloor <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            cd2.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            cd2.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get2 != null) {
-                            get2.frames = ffloor;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = ffloor;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1593835520, ffloor);
                             cd2.fastCheck.set(cd2.key("dropCell"), cdInst);

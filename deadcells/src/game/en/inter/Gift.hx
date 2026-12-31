@@ -30,7 +30,7 @@ class Gift extends en.Interactive {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var cx2: Int;
-        var n: Int;
+        var belowCy: Int;
         var yr2: Float;
         var levelMap3: LevelMap;
         var levelMap4: LevelMap;
@@ -51,8 +51,8 @@ class Gift extends en.Interactive {
                         levelMap2 = this._level.map;
                     }
                     cx2 = this.cx;
-                    n = this.cy + 1;
-                    if (levelMap2.hasColl(cx2, n)) {
+                    belowCy = this.cy + 1;
+                    if (levelMap2.hasColl(cx2, belowCy)) {
                         yr2 = this.yr;
                         if (this._level == null) {
                             levelMap3 = null;

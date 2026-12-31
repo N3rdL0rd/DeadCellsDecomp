@@ -228,16 +228,16 @@ class Audio extends Process {
             return;
         }
         if (this.musicOverride.duration < position) {
-            var value: Float = position - this.musicOverride.duration * Math.floor(position / this.musicOverride.duration);
+            var musicOverrideDuration3: Float = position - this.musicOverride.duration * Math.floor(position / this.musicOverride.duration);
             var musicOverrideDuration: Float = this.musicOverride.duration;
             var musicOverrideDuration2: Float;
-            if (value < 0.0) {
+            if (musicOverrideDuration3 < 0.0) {
                 musicOverrideDuration2 = 0.0;
             } else {
-                if (musicOverrideDuration < value) {
+                if (musicOverrideDuration < musicOverrideDuration3) {
                     musicOverrideDuration2 = musicOverrideDuration;
                 } else {
-                    musicOverrideDuration2 = value;
+                    musicOverrideDuration2 = musicOverrideDuration3;
                 }
             }
             position = musicOverrideDuration2;

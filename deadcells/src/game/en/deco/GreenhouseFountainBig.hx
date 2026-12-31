@@ -40,7 +40,7 @@ class GreenhouseFountainBig extends en.Deco {
         var wid: Float = widmin + Math.random() * (widmax - widmin);
         var cont: h2d.Object = new h2d.Object(null);
         var value: Float = xmin + Math.random() * (xmax - wid - xmin);
-        var value2: Float = 3.0 + Math.random() * 2.0;
+        var rand: Float = 3.0 + Math.random() * 2.0;
         var bitmap: h2d.Bitmap = new h2d.Bitmap(tileWater, cont);
         var centerFactorX: Null<Float> = 0.5;
         var centerFactorY: Null<Float> = 0.0;
@@ -62,7 +62,7 @@ class GreenhouseFountainBig extends en.Deco {
         if (null != null) {
             hSprite.smooth = null;
         }
-        var w: { var cont: h2d.Object; var hei: Float; var spec: libs.heaps.slib.HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; } = { wid: wid, hei: ymax - ymin, x: value, y: ymin, speed: value2, cont: cont, water: bitmap, spec: hSprite };
+        var w: { var cont: h2d.Object; var hei: Float; var spec: libs.heaps.slib.HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; } = { wid: wid, hei: ymax - ymin, x: value, y: ymin, speed: rand, cont: cont, water: bitmap, spec: hSprite };
         var value3: Float;
         if (this.spr != null) {
             value3 = this.spr.x;
@@ -183,11 +183,11 @@ class GreenhouseFountainBig extends en.Deco {
         w.water.alpha = alpha;
         var waterColor: h3d.Vector = w.water.color;
         var level2: pr.Level = this._level;
-        var n: Int = Std.int(255.0) << 24 | color;
-        waterColor.x = (n >> 16 & 255) / 255.0;
-        waterColor.y = (n >> 8 & 255) / 255.0;
-        waterColor.z = (n & 255) / 255.0;
-        waterColor.w = (n >>> 24) / 255.0;
+        var color2: Int = Std.int(255.0) << 24 | color;
+        waterColor.x = (color2 >> 16 & 255) / 255.0;
+        waterColor.y = (color2 >> 8 & 255) / 255.0;
+        waterColor.z = (color2 & 255) / 255.0;
+        waterColor.w = (color2 >>> 24) / 255.0;
         this._level.lDisp.applyLayerConf(w.water, "MainBackProps", true);
         w.spec.get_anim().play("flatWaterSpec").loop(null);
         w.spec.get_anim().genSpeed = 0.2;
@@ -244,11 +244,11 @@ class GreenhouseFountainBig extends en.Deco {
         if (value6 == null) {
             value6 = 1.0;
         }
-        var n2: Int = Std.int(cast(value6, Float) * 255.0) << 24 | color;
-        specColor.x = (n2 >> 16 & 255) / 255.0;
-        specColor.y = (n2 >> 8 & 255) / 255.0;
-        specColor.z = (n2 & 255) / 255.0;
-        specColor.w = (n2 >>> 24) / 255.0;
+        var color3: Int = Std.int(cast(value6, Float) * 255.0) << 24 | color;
+        specColor.x = (color3 >> 16 & 255) / 255.0;
+        specColor.y = (color3 >> 8 & 255) / 255.0;
+        specColor.z = (color3 & 255) / 255.0;
+        specColor.w = (color3 >>> 24) / 255.0;
         this._level.scroller.addChildAt(w.spec, Const.DP_ROOM_BACK_DECO);
         this.waterfalls.push(w);
     }

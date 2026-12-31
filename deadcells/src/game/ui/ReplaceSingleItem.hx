@@ -351,13 +351,13 @@ class ReplaceSingleItem extends Process {
                 {
                 var controller6: tool.Controller.ControllerAccess;
                 controller6 = this.controller;
-                var n: Int;
-                n = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var scale: Int;
+                scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int>;
                 cameraSticks = controller6.getCameraSticks(true);
                 var rightDeadZone2: Null<Float>;
                 rightDeadZone2 = controller6.rightDeadZone;
-                var axisValue: Float = controller6.axisValue(31, 29, cameraSticks, rightDeadZone2, n);
+                var axisValue: Float = controller6.axisValue(31, 29, cameraSticks, rightDeadZone2, scale);
                 flag = axisValue < 0.0;
                 }
             } else {
@@ -418,13 +418,13 @@ class ReplaceSingleItem extends Process {
                 {
                 var controller8: tool.Controller.ControllerAccess;
                 controller8 = this.controller;
-                var n2: Int;
-                n2 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var scale: Int;
+                scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int>;
                 cameraSticks2 = controller8.getCameraSticks(true);
                 var rightDeadZone3: Null<Float>;
                 rightDeadZone3 = controller8.rightDeadZone;
-                var axisValue2: Float = controller8.axisValue(31, 29, cameraSticks2, rightDeadZone3, n2);
+                var axisValue2: Float = controller8.axisValue(31, 29, cameraSticks2, rightDeadZone3, scale);
                 flag4 = axisValue2 > 0.0;
                 }
             } else {

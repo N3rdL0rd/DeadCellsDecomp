@@ -493,8 +493,8 @@ class LogManager extends Process {
     public function twitchTaunt(user: String, str: String, c: Int): Void {
         var f: h2d.Flow = new h2d.Flow(this.tauntWrapper);
         var customStageWidth: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var value: Float = 0.2 + Math.random() * 0.49999999999999994;
-        f.x = customStageWidth * value;
+        var rand: Float = 0.2 + Math.random() * 0.49999999999999994;
+        f.x = customStageWidth * rand;
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var y: Float = customStageHeight * (0.5 + (0.15 + Math.random() * 0.27) * (Std.random(2) * 2 - 1));
         f.y = y;
@@ -1545,8 +1545,8 @@ class LogManager extends Process {
         var iPoint2: h2d.col.IPoint;
         var value2: Float;
         var value3: Float;
-        var fn2: SpritePivot;
-        var fn3: SpritePivot;
+        var spritePivot3: SpritePivot;
+        var spritePivot4: SpritePivot;
         var n2: Int = fb.get_outerWidth() + Std.int(this.get_pixelScale() * 40.0);
         if (!box.destroyed && box.lib != null && box.groupName != null && box.frameData != null) {
                 var fdbox1: FrameData = box.frameData;

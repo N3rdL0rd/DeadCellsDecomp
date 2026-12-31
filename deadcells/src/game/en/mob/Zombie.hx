@@ -30,10 +30,10 @@ class Zombie extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.zombie0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.zombie0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -41,7 +41,7 @@ class Zombie extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
@@ -53,7 +53,7 @@ class Zombie extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -61,7 +61,7 @@ class Zombie extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -143,15 +143,15 @@ class Zombie extends en.Mob {
             this.applyJumpHit();
             var cd2: tool.Cooldown = this.cd;
             cd2.unset("jumping");
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
-            var frames: Float = (get3 == null ? 0.0 : get3.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             super.lockAiS(frames / this.cd.baseFps + 0.5);
         }
         if (this.cd.has("jumpingAttack")) {
             var cd3: tool.Cooldown = this.cd;
             cd3.unset("jumpingAttack");
-            var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
-            var frames2: Float = (get5 == null ? 0.0 : get5.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
+            var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             super.lockAiS(frames2 / this.cd.baseFps + 0.5);
         }
     }
@@ -342,11 +342,11 @@ class Zombie extends en.Mob {
                                     value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + jumpHit.y;
                                 }
                             }
-                            var value11: Float;
-                            value11 = (e.cx + e.xr) * 24.0;
-                            var value12: Float;
-                            value12 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                            flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (jumpHit.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (jumpHit.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+                            var eX: Float;
+                            eX = (e.cx + e.xr) * 24.0;
+                            var eCenterY: Float;
+                            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (jumpHit.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (jumpHit.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                         } else {
                             var value13: Float;
                             if (jumpHit.relativeTo == null) {

@@ -102,11 +102,11 @@ class VoronoiExt {
             for (i in start...pointsLength) {
                 var p2: h2d.col.Point;
                 p2 = points[i];
-                var value: Float;
-                value = p1.x - p2.x;
-                var value2: Float;
-                value2 = p1.y - p2.y;
-                if (distSq >= value * value + value2 * value2) {
+                var dx: Float;
+                dx = p1.x - p2.x;
+                var dy: Float;
+                dy = p1.y - p2.y;
+                if (distSq >= dx * dx + dy * dy) {
                     return false;
                 }
             }

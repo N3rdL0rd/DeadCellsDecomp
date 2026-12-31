@@ -44,10 +44,10 @@ class Lib {
 	}
 
 	public static inline function leadingZeros(s:Dynamic, ?zeros=2) {
-		var str = Std.string(s);
-		while (str.length<zeros)
-			str="0"+str;
-		return str;
+		var result = Std.string(s);
+		while (result.length<zeros)
+			result="0"+result;
+		return result;
 	}
 
 	public static inline function repeatChar(c:String, n:Int) {

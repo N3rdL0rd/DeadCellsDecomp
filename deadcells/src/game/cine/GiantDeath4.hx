@@ -33,9 +33,9 @@ class GiantDeath4 extends GameCinematic {
         this.heroLanded = true;
         var heroTarget: Float = (this.boss.combatZoneCXMin + 4.25) * 24.0;
         var groundY: Float = (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24;
-        var get2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var bossSpr2: h2d.Object = this.boss.spr;
-        var hSprite: HSprite = new HSprite(get2, "explosionHead", 0);
+        var hSprite: HSprite = new HSprite(lib, "explosionHead", 0);
         if (bossSpr2 != null) {
             bossSpr2.addChild(hSprite);
         }
@@ -54,9 +54,9 @@ class GiantDeath4 extends GameCinematic {
         bossHeadFxPivot.centerFactorY = this.boss.spr.pivot.centerFactorY;
         bossHeadFxPivot.usingFactor = true;
         bossHeadFxPivot.isUndefined = false;
-        var get3: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var bossJaws: h2d.Object = this.boss.jaws;
-        var hSprite2: HSprite = new HSprite(get3, "explosionMouth", 0);
+        var hSprite2: HSprite = new HSprite(lib2, "explosionMouth", 0);
         if (bossJaws != null) {
             bossJaws.addChild(hSprite2);
         }
@@ -106,11 +106,11 @@ class GiantDeath4 extends GameCinematic {
         if (value == null) {
             value3 = 1.0;
         }
-        var n: Int = Std.int(cast(value3, Float) * 255.0) << 24 | 15554833;
-        bossGlobalFxColor.x = (n >> 16 & 255) / 255.0;
-        bossGlobalFxColor.y = (n >> 8 & 255) / 255.0;
-        bossGlobalFxColor.z = (n & 255) / 255.0;
-        bossGlobalFxColor.w = (n >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value3, Float) * 255.0) << 24 | 15554833;
+        bossGlobalFxColor.x = (color >> 16 & 255) / 255.0;
+        bossGlobalFxColor.y = (color >> 8 & 255) / 255.0;
+        bossGlobalFxColor.z = (color & 255) / 255.0;
+        bossGlobalFxColor.w = (color >>> 24) / 255.0;
         this.bossHeadFx.alpha = this.bossJawsFx.alpha = this.bossGlobalFx.alpha = 0.0;
         this.cm.create({
             HUD.ME.hideBossBar();
@@ -509,12 +509,12 @@ class GiantDeath4 extends GameCinematic {
                     }
                     var cx2: Int;
                     cx2 = hero.cx;
-                    var n: Int;
-                    n = hero.cy + 1;
+                    var belowHeroCy: Int;
+                    belowHeroCy = hero.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if (levelMap2.hasColl(cx2, n) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
+                    if (levelMap2.hasColl(cx2, belowHeroCy) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
                         flag = true;
                     } else if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
                         if (hero._level == null) {

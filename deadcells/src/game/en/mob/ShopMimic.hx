@@ -127,11 +127,11 @@ class ShopMimic extends en.Mob {
     }
 
     public function setAllAffectResist(v: Float): Void {
-        var n: Int = 0;
+        var i2: Int = 0;
         var maxAffects: Int = Entity.maxAffects;
-        while (n < maxAffects) {
-            var i: Int = n;
-            n++;
+        while (i2 < maxAffects) {
+            var i: Int = i2;
+            i2++;
             this.affectResists[i] = v;
         }
     }
@@ -152,8 +152,8 @@ class ShopMimic extends en.Mob {
             this.sbFx.hasRotationScale = true;
             this._level.scroller.addChildAt(this.sbFx, Const.DP_ROOM_MAIN_FX);
         }
-        var get2: SpriteLib = Assets.lib.get("atlas/ShopMimic.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.ShopMimic0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/ShopMimic.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.ShopMimic0_n));
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
         var skin: String;
         var enumIndex: Int = Type.enumIndex(this.merchantType);
@@ -186,7 +186,7 @@ class ShopMimic extends en.Mob {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
+        var belowCy: Int;
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
@@ -206,8 +206,8 @@ class ShopMimic extends en.Mob {
                     levelMap2 = this._level.map;
                 }
                 arg0Cx = this.cx;
-                n = this.cy + 1;
-                if (levelMap2.hasColl(arg0Cx, n)) {
+                belowCy = this.cy + 1;
+                if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         levelMap3 = null;
@@ -258,7 +258,7 @@ class ShopMimic extends en.Mob {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
+        var belowCy: Int;
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
@@ -277,8 +277,8 @@ class ShopMimic extends en.Mob {
                     levelMap2 = this._level.map;
                 }
                 arg0Cx = this.cx;
-                n = this.cy + 1;
-                if (levelMap2.hasColl(arg0Cx, n)) {
+                belowCy = this.cy + 1;
+                if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         levelMap3 = null;
@@ -328,7 +328,7 @@ class ShopMimic extends en.Mob {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
+        var belowCy: Int;
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
@@ -347,8 +347,8 @@ class ShopMimic extends en.Mob {
                     levelMap2 = this._level.map;
                 }
                 arg0Cx = this.cx;
-                n = this.cy + 1;
-                if (levelMap2.hasColl(arg0Cx, n)) {
+                belowCy = this.cy + 1;
+                if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         levelMap3 = null;
@@ -587,9 +587,9 @@ class ShopMimic extends en.Mob {
                                     value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + arg0MeleeArea.y;
                                 }
                             }
-                            var value11: Float = (o.cx + o.xr) * 24.0;
-                            var value12: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
-                            currentGroup2 = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (arg0MeleeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (arg0MeleeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius);
+                            var oX: Float = (o.cx + o.xr) * 24.0;
+                            var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                            currentGroup2 = (value9 - oX) * (value9 - oX) + (value10 - oCenterY) * (value10 - oCenterY) <= (arg0MeleeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (arg0MeleeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                         } else {
                             var value13: Float;
                             if (arg0MeleeArea.relativeTo == null) {
@@ -836,9 +836,9 @@ class ShopMimic extends en.Mob {
                                     value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + arg0MidRangeArea.y;
                                 }
                             }
-                            var value11: Float = (o.cx + o.xr) * 24.0;
-                            var value12: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
-                            objectMap = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (arg0MidRangeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (arg0MidRangeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius);
+                            var oX: Float = (o.cx + o.xr) * 24.0;
+                            var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                            objectMap = (value9 - oX) * (value9 - oX) + (value10 - oCenterY) * (value10 - oCenterY) <= (arg0MidRangeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (arg0MidRangeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                         } else {
                             var value13: Float;
                             if (arg0MidRangeArea.relativeTo == null) {
@@ -1068,9 +1068,9 @@ class ShopMimic extends en.Mob {
                                     value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + arg0RangedArea.y;
                                 }
                             }
-                            var value11: Float = (o.cx + o.xr) * 24.0;
-                            var value12: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
-                            currentGroup2 = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (arg0RangedArea.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (arg0RangedArea.widPx / 24.0 * 24.0 * 0.5 + o.radius);
+                            var oX: Float = (o.cx + o.xr) * 24.0;
+                            var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                            currentGroup2 = (value9 - oX) * (value9 - oX) + (value10 - oCenterY) * (value10 - oCenterY) <= (arg0RangedArea.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (arg0RangedArea.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                         } else {
                             var value13: Float;
                             if (arg0RangedArea.relativeTo == null) {
@@ -1468,9 +1468,9 @@ class ShopMimic extends en.Mob {
                                         value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + arg0BAtkMeleeArea.y;
                                     }
                                 }
-                                var value11: Float = (o.cx + o.xr) * 24.0;
-                                var value12: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
-                                dir4 = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (arg0BAtkMeleeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (arg0BAtkMeleeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius);
+                                var oX: Float = (o.cx + o.xr) * 24.0;
+                                var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                                dir4 = (value9 - oX) * (value9 - oX) + (value10 - oCenterY) * (value10 - oCenterY) <= (arg0BAtkMeleeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (arg0BAtkMeleeArea.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                             } else {
                                 var value13: Float;
                                 if (arg0BAtkMeleeArea.relativeTo == null) {
@@ -1626,8 +1626,8 @@ class ShopMimic extends en.Mob {
                 var propsCount: Float = cast(this.bAtkRangedInf.props.count, Int);
                 var propsTriggerDelay: Float = cast(this.bAtkRangedInf.props.triggerDelay, Float);
                 var delayBetweenWaves: Float = propsCount * propsTriggerDelay + cast(this.bAtkRangedInf.props.triggerDelay2, Float);
-                var n=0;        var propsPower: Int = Std.int(cast(this.bAtkRangedInf.props.power2, Float));
-                while(n<propsPower){var i=n++;
+                var i=0;        var propsPower: Int = Std.int(cast(this.bAtkRangedInf.props.power2, Float));
+                while(i<propsPower){var i=i++;
                     this.delayer.addS(null, () -> {
                         var currentGroup: LibGroup;
                         var play: AnimManager = this.spr.get_anim().play(this.bAtkRangedInf.execAnim, null, null);
@@ -1904,9 +1904,9 @@ class ShopMimic extends en.Mob {
                                         value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + arg0BAtkPowerArea.y;
                                     }
                                 }
-                                var value11: Float = (o.cx + o.xr) * 24.0;
-                                var value12: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
-                                flag6 = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (arg0BAtkPowerArea.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (arg0BAtkPowerArea.widPx / 24.0 * 24.0 * 0.5 + o.radius);
+                                var oX: Float = (o.cx + o.xr) * 24.0;
+                                var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                                flag6 = (value9 - oX) * (value9 - oX) + (value10 - oCenterY) * (value10 - oCenterY) <= (arg0BAtkPowerArea.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (arg0BAtkPowerArea.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                             } else {
                                 var value13: Float;
                                 if (arg0BAtkPowerArea.relativeTo == null) {
@@ -2214,23 +2214,23 @@ class ShopMimic extends en.Mob {
             if (!(flag && this.aTarget.get_pf() != super.get_pf())) {
                 var aTarget3: Entity;
                 aTarget3 = this.aTarget;
-                var value: Float;
+                var dist: Float;
                 if (aTarget3 == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (aTarget3 == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        var value3: Float;
-                        value3 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                        var value4: Float;
-                        value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
-                        value2 = value3 * value3 + value4 * value4;
+                        var dx: Float;
+                        dx = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                        var centerY: Float;
+                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
-                flag2 = value > cast(this.walkBounceInf.props.distance, Float) * 3.0;
+                flag2 = dist > cast(this.walkBounceInf.props.distance, Float) * 3.0;
             } else {
                 flag2 = true;
             }
@@ -2240,23 +2240,23 @@ class ShopMimic extends en.Mob {
             if (this.aTarget != null) {
                 var aTarget4: Entity;
                 aTarget4 = this.aTarget;
-                var value5: Float;
+                var dist: Float;
                 if (aTarget4 == null) {
-                    value5 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value6: Float;
+                    var distSq: Float;
                     if (aTarget4 == null) {
-                        value6 = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        var value7: Float;
-                        value7 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
-                        var value8: Float;
-                        value8 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
-                        value6 = value7 * value7 + value8 * value8;
+                        var dx: Float;
+                        dx = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                        var centerY: Float;
+                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value5 = Math.sqrt(value6);
+                    dist = Math.sqrt(distSq);
                 }
-                if (this.meleeInf.radius * 2.5 < value5) {
+                if (this.meleeInf.radius * 2.5 < dist) {
                     if (this.MAX_BOUNCES_BEFORE_ATTACK < this.landCount) {
                         this.landCount = Std.random(3);
                         super.lookAt(this.aTarget);
@@ -2265,23 +2265,23 @@ class ShopMimic extends en.Mob {
                 } else {
                     var aTarget5: Entity;
                     aTarget5 = this.aTarget;
-                    var value9: Float;
+                    var dist: Float;
                     if (aTarget5 == null) {
-                        value9 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value10: Float;
+                        var distSq: Float;
                         if (aTarget5 == null) {
-                            value10 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var value11: Float;
-                            value11 = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
-                            var value12: Float;
-                            value12 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget5.cy + aTarget5.yr - 0.020833333333333332 * aTarget5.hei);
-                            value10 = value11 * value11 + value12 * value12;
+                            var dx: Float;
+                            dx = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
+                            var centerY: Float;
+                            centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget5.cy + aTarget5.yr - 0.020833333333333332 * aTarget5.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value9 = Math.sqrt(value10);
+                        dist = Math.sqrt(distSq);
                     }
-                    if (this.meleeInf.radius * 1.5 < value9) {
+                    if (this.meleeInf.radius * 1.5 < dist) {
                         if (this.MAX_BOUNCES_BEFORE_ATTACK - 1 < this.landCount) {
                             this.landCount = Std.random(3);
                             super.lookAt(this.aTarget);
@@ -2353,9 +2353,9 @@ class ShopMimic extends en.Mob {
         if (this.cd.has("jumpingAway")) {
             for (i in 0...(dh.elementsCount)) {
                 if (!dh.all[i].out) {
-                    var value: Float;
-                    value = Math.abs((this : ShopMimic).aTarget.cx - (cast dh.all[i].item : { var x: Int; var y: Int; }).x);
-                    if (!(cast((this : ShopMimic).jumpAwayInf.props.distance, Float) >= value)) {
+                    var absDx: Float;
+                    absDx = Math.abs((this : ShopMimic).aTarget.cx - (cast dh.all[i].item : { var x: Int; var y: Int; }).x);
+                    if (!(cast((this : ShopMimic).jumpAwayInf.props.distance, Float) >= absDx)) {
                         dh.all[i].out = true;
                     }
                 }
@@ -2388,17 +2388,17 @@ class ShopMimic extends en.Mob {
                     item3 = dh.all[i3].item;
                     var aTarget3: Entity;
                     aTarget3 = (this : ShopMimic).aTarget;
-                    var value4: Float;
-                    value4 = aTarget3.cx + aTarget3.xr;
-                    var value5: Float;
-                    value5 = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei;
+                    var aTargetCellX: Float;
+                    aTargetCellX = aTarget3.cx + aTarget3.xr;
+                    var aTargetCenterY: Float;
+                    aTargetCenterY = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei;
                     var value6: Float;
                     value6 = item3.x + 0.5;
                     var value7: Float;
                     value7 = item3.y + 0.5;
                     var all2: tool.DecisionHelper.DecisionElement<Dynamic>;
                     all2 = dh.all[i3];
-                    all2.score += Math.sqrt((value4 - value6) * (value4 - value6) + (value5 - value7) * (value5 - value7));
+                    all2.score += Math.sqrt((aTargetCellX - value6) * (aTargetCellX - value6) + (aTargetCenterY - value7) * (aTargetCenterY - value7));
                 }
             }
             for (i4 in 0...(dh.elementsCount)) {
@@ -2412,9 +2412,9 @@ class ShopMimic extends en.Mob {
         } else {
             for (i5 in 0...(dh.elementsCount)) {
                 if (!dh.all[i5].out) {
-                    var value8: Float;
-                    value8 = Math.abs((this : ShopMimic).aTarget.cx - (cast dh.all[i5].item : { var x: Int; var y: Int; }).x);
-                    if (!(cast((this : ShopMimic).teleJumpInf.props.range, Int) * (1.0 + Math.abs((this : ShopMimic).aTarget.dx) * 2.0) >= value8)) {
+                    var absDx: Float;
+                    absDx = Math.abs((this : ShopMimic).aTarget.cx - (cast dh.all[i5].item : { var x: Int; var y: Int; }).x);
+                    if (!(cast((this : ShopMimic).teleJumpInf.props.range, Int) * (1.0 + Math.abs((this : ShopMimic).aTarget.dx) * 2.0) >= absDx)) {
                         dh.all[i5].out = true;
                     }
                 }
@@ -2443,11 +2443,11 @@ class ShopMimic extends en.Mob {
             }
             for (i7 in 0...(dh.elementsCount)) {
                 if (!dh.all[i7].out) {
-                    var value11: Float;
-                    value11 = (cast dh.all[i7].item : { var x: Int; var y: Int; }).x - (this : ShopMimic).aTarget.cx;
+                    var dx: Float;
+                    dx = (cast dh.all[i7].item : { var x: Int; var y: Int; }).x - (this : ShopMimic).aTarget.cx;
                     var all5: tool.DecisionHelper.DecisionElement<Dynamic>;
                     all5 = dh.all[i7];
-                    all5.score += ((value11 > 0.0 ? 1 : (value11 < 0.0 ? -1 : 0)) == (this : ShopMimic).aTarget.dir ? 10.0 : 0.0);
+                    all5.score += ((dx > 0.0 ? 1 : (dx < 0.0 ? -1 : 0)) == (this : ShopMimic).aTarget.dir ? 10.0 : 0.0);
                 }
             }
             for (i8 in 0...(dh.elementsCount)) {
@@ -2456,17 +2456,17 @@ class ShopMimic extends en.Mob {
                     item5 = dh.all[i8].item;
                     var aTarget4: Entity;
                     aTarget4 = (this : ShopMimic).aTarget;
-                    var value12: Float;
-                    value12 = aTarget4.cx + aTarget4.xr;
-                    var value13: Float;
-                    value13 = aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei;
+                    var aTargetCellX: Float;
+                    aTargetCellX = aTarget4.cx + aTarget4.xr;
+                    var aTargetCenterY: Float;
+                    aTargetCenterY = aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei;
                     var value14: Float;
                     value14 = item5.x + 0.5;
                     var value15: Float;
                     value15 = item5.y + 0.5;
                     var all6: tool.DecisionHelper.DecisionElement<Dynamic>;
                     all6 = dh.all[i8];
-                    all6.score += Math.sqrt((value12 - value14) * (value12 - value14) + (value13 - value15) * (value13 - value15));
+                    all6.score += Math.sqrt((aTargetCellX - value14) * (aTargetCellX - value14) + (aTargetCenterY - value15) * (aTargetCenterY - value15));
                 }
             }
             for (i9 in 0...(dh.elementsCount)) {
@@ -2483,29 +2483,29 @@ class ShopMimic extends en.Mob {
 
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         super.applyAttackResult(a);
-        var flag: Bool;
+        var aSourceAlive: Bool;
         var shared: Int = 18;
         if (a.hitResult == HitResult.Block && super.isChargingSkill("bAtkShield") && !a.hasTag(7) && (a.hasTag(shared) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29))) {
             var aSource2: Entity = a.source;
-            flag = aSource2.life > 0 && !aSource2.destroyed;
+            aSourceAlive = aSource2.life > 0 && !aSource2.destroyed;
         } else {
-            flag = false;
+            aSourceAlive = false;
         }
-        if (flag) {
+        if (aSourceAlive) {
             this.bAtkShield.interrupt();
             (this.afterParryDeckDh.getScoredRandom(Lib.rnd) : OldSkill).prepare(null);
             a.source.setAffectS(8, cast(this.bAtkShieldInf.props.stunTime, Float));
             var aSource3: Entity = a.source;
             a.source.bump(cast(this.bAtkShieldInf.props.bump, Float) * ((aSource3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aSource3.cx + aSource3.xr) * 24.0 ? -1 : 1))), -cast(this.bAtkShieldInf.props.bump, Float), null);
         }
-        var flag2: Bool;
+        var aSourceAlive2: Bool;
         if (super.isChargingSkill("bAtkFood") && (a.hasTag(shared) || a.source != null && Std.is(a.source, en.Hero) && a.carrier == null && !a.hasTag(14) && !a.hasTag(29))) {
             var aSource4: Entity = a.source;
-            flag2 = aSource4.life > 0 && !aSource4.destroyed;
+            aSourceAlive2 = aSource4.life > 0 && !aSource4.destroyed;
         } else {
-            flag2 = false;
+            aSourceAlive2 = false;
         }
-        if (flag2) {
+        if (aSourceAlive2) {
             this.bAtkFood.interrupt();
         }
     }

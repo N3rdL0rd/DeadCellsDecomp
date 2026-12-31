@@ -83,9 +83,9 @@ class Card extends en.Bullet {
         super.fixedUpdate();
         var ox2: Float = this.ox;
         var oy2: Float = this.oy;
-        var value: Float = (this.cx + this.xr) * 24.0;
-        var value2: Float = (this.cy + this.yr) * 24.0;
-        if ((ox2 - value) * (ox2 - value) + (oy2 - value2) * (oy2 - value2) < this.maxDist * this.maxDist && !this.cd.has("capturedByQueen")) {
+        var xPx: Float = (this.cx + this.xr) * 24.0;
+        var yPx: Float = (this.cy + this.yr) * 24.0;
+        if ((ox2 - xPx) * (ox2 - xPx) + (oy2 - yPx) * (oy2 - yPx) < this.maxDist * this.maxDist && !this.cd.has("capturedByQueen")) {
             this.t += super.get_tmod();
             this.dx = Math.cos(this.shootAng) * 0.9 * this.spd;
             this.dy = Math.sin(this.shootAng) * 0.9 * this.spd + this.sinSign * 0.15 * Math.cos(this.t / 2.5);

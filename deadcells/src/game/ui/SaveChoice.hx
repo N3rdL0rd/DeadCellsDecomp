@@ -360,7 +360,7 @@ class SaveChoice extends Process {
         this.fControlLabel.set_visible(false);
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
         var text: String = Lang.t.get("Êtes vous sûr de vouloir supprimer cette sauvegarde ?",null);
-        var fn: (Void -> Void) = function() {
+        var onValidate: (Void -> Void) = function() {
         var index: Null<Int>;
         this.fControlLabel.set_visible(true);
         if (this.saves[this.curSaveId].si.index < 0) {
@@ -374,7 +374,7 @@ class SaveChoice extends Process {
         var visible: (Void -> Bool) = () -> this.fControlLabel.set_visible(true);
         var visible2: (Void -> Void);
         visible2 = visible;
-        new Confirmation(this, text, fn, visible2, null, null, null);
+        new Confirmation(this, text, onValidate, visible2, null, null, null);
     }
 
     public function onCopy(): Void {

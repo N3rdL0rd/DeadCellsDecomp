@@ -31,12 +31,12 @@ class SismicBlade extends tool.Cooldown.Weapon {
                 n = (value > 0.0 ? 1 : -1);
                 var value2: Float;
                 value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-                var value3: Float;
+                var absDiff: Float;
                 if (owner2.get_pf() == null) {
-                    value3 = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value4: Float;
-                    value4 = owner2.cx + owner2.xr;
+                    var ownerCellX: Float;
+                    ownerCellX = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner2.get_pf().left;
@@ -45,11 +45,11 @@ class SismicBlade extends tool.Cooldown.Weapon {
                         pf = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var value5: Float;
-                    value5 = value4 - left;
-                    value3 = (value5 < 0.0 ? -value5 : value5);
+                    var diff: Float;
+                    diff = ownerCellX - left;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                if (value2 < value3) {
+                if (value2 < absDiff) {
                     (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
@@ -161,9 +161,9 @@ class SismicBlade extends tool.Cooldown.Weapon {
                     var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var ptCx2: Int;
                     ptCx2 = this.pt.cx;
-                    var n: Int;
-                    n = this.pt.cy - 1;
-                    if (!(levelMap2.hasColl(ptCx2, n))) {
+                    var abovePtCy: Int;
+                    abovePtCy = this.pt.cy - 1;
+                    if (!(levelMap2.hasColl(ptCx2, abovePtCy))) {
                         var pt3: tool.CPoint;
                         pt3 = this.pt;
                         pt3.cy -= 1;
@@ -173,9 +173,9 @@ class SismicBlade extends tool.Cooldown.Weapon {
                         var levelMap3: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var ptCx3: Int;
                         ptCx3 = this.pt.cx;
-                        var n2: Int;
-                        n2 = this.pt.cy - 2;
-                        if (!(levelMap3.hasColl(ptCx3, n2))) {
+                        var cy: Int;
+                        cy = this.pt.cy - 2;
+                        if (!(levelMap3.hasColl(ptCx3, cy))) {
                             var pt4: tool.CPoint;
                             pt4 = this.pt;
                             pt4.cy -= 2;
@@ -190,17 +190,17 @@ class SismicBlade extends tool.Cooldown.Weapon {
                 var levelMap4: LevelMap = (owner7._level == null ? null : owner7._level.map);
                 var ptCx4: Int;
                 ptCx4 = this.pt.cx;
-                var n3: Int;
-                n3 = this.pt.cy + 1;
-                if (!(levelMap4.hasColl(ptCx4, n3))) {
+                var belowPtCy: Int;
+                belowPtCy = this.pt.cy + 1;
+                if (!(levelMap4.hasColl(ptCx4, belowPtCy))) {
                     var owner8: en.Hero;
                     owner8 = this.owner;
                     var levelMap5: LevelMap = (owner8._level == null ? null : owner8._level.map);
                     var ptCx5: Int;
                     ptCx5 = this.pt.cx;
-                    var n4: Int;
-                    n4 = this.pt.cy + 2;
-                    if (levelMap5.hasColl(ptCx5, n4)) {
+                    var cy: Int;
+                    cy = this.pt.cy + 2;
+                    if (levelMap5.hasColl(ptCx5, cy)) {
                         var pt5: tool.CPoint;
                         pt5 = this.pt;
                         pt5.cy += 1;
@@ -210,9 +210,9 @@ class SismicBlade extends tool.Cooldown.Weapon {
                         var levelMap6: LevelMap = (owner5._level == null ? null : owner5._level.map);
                         var ptCx6: Int;
                         ptCx6 = this.pt.cx;
-                        var n5: Int;
-                        n5 = this.pt.cy + 3;
-                        if (levelMap6.hasColl(ptCx6, n5)) {
+                        var cy: Int;
+                        cy = this.pt.cy + 3;
+                        if (levelMap6.hasColl(ptCx6, cy)) {
                             var pt6: tool.CPoint;
                             pt6 = this.pt;
                             pt6.cy += 2;
@@ -260,9 +260,9 @@ class SismicBlade extends tool.Cooldown.Weapon {
                         a.addTag(14);
                         tool.atk.AttackUtils.hit(a, e2);
                         if (a.isSuccess()) {
-                            var value3: Float;
-                            value3 = cast(this.itemInf.props.duration, Float) * (0.1 + 0.9 * e2.getDiminishingFactor(47, 8, 20, null));
-                            e2.setAffectS(15, value3);
+                            var sec: Float;
+                            sec = cast(this.itemInf.props.duration, Float) * (0.1 + 0.9 * e2.getDiminishingFactor(47, 8, 20, null));
+                            e2.setAffectS(15, sec);
                         }
                     }
                 }

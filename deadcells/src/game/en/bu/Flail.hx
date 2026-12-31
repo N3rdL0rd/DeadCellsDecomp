@@ -68,11 +68,11 @@ class Flail extends Entity {
         if (value == null) {
             value2 = 1.0;
         }
-        var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | n;
-        glowColor.x = (n2 >> 16 & 255) / 255.0;
-        glowColor.y = (n2 >> 8 & 255) / 255.0;
-        glowColor.z = (n2 & 255) / 255.0;
-        glowColor.w = (n2 >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value2, Float) * 255.0) << 24 | n;
+        glowColor.x = (color >> 16 & 255) / 255.0;
+        glowColor.y = (color >> 8 & 255) / 255.0;
+        glowColor.z = (color & 255) / 255.0;
+        glowColor.w = (color >>> 24) / 255.0;
         this.glow.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.glow, this.curLayer);
         this.tLight = super.createConfLight((this._team == this._level.teamHero ? "OrbLauncherOrbBlue" : "OrbLauncherOrbOrange"));
@@ -122,14 +122,14 @@ class Flail extends Entity {
                 cd2 = this.cd;
                 var n: Int;
                 n = -1600126976 | (e.__uid & 2097151);
-                var value: Float;
+                var frames: Float;
                 var checkedCd470 = this.cd;
-                value = cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd470.baseFps;
+                frames = cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd470.baseFps;
                 var flag: Bool;
                 if (cd2.fastCheck.exists(n)) {
                     flag = true;
                 } else {
-                    cd2._setF(n, value, false);
+                    cd2._setF(n, frames, false);
                     flag = false;
                 }
                 if (!flag) {
@@ -183,21 +183,21 @@ class Flail extends Entity {
             } else {
                 var flag2: Bool;
                 if (Std.is(e, en.Hero)) {
-                    var value9: Float;
+                    var dist: Float;
                     if (e == null) {
-                        value9 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value10: Float;
-                        value10 = (this.cx + this.xr) * 24.0;
-                        var value11: Float;
-                        value11 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                        var value12: Float;
-                        value12 = (e.cx + e.xr) * 24.0;
-                        var value13: Float;
-                        value13 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                        value9 = Math.sqrt((value10 - value12) * (value10 - value12) + (value11 - value13) * (value11 - value13));
+                        var xPx: Float;
+                        xPx = (this.cx + this.xr) * 24.0;
+                        var centerY: Float;
+                        centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                        var eX: Float;
+                        eX = (e.cx + e.xr) * 24.0;
+                        var eCenterY: Float;
+                        eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                     }
-                    flag2 = value9 <= this.radiusForHero + e.radius;
+                    flag2 = dist <= this.radiusForHero + e.radius;
                 } else {
                     flag2 = false;
                 }
@@ -225,14 +225,14 @@ class Flail extends Entity {
                         cd3 = this.cd;
                         var n2: Int;
                         n2 = -1600126976 | (e.__uid & 2097151);
-                        var value14: Float;
+                        var frames: Float;
                         var checkedCd5660 = this.cd;
-                        value14 = cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd5660.baseFps;
+                        frames = cast(this.owner.getOldSkillInfos("launch").props.tick, Float) * checkedCd5660.baseFps;
                         var flag4: Bool;
                         if (cd3.fastCheck.exists(n2)) {
                             flag4 = true;
                         } else {
-                            cd3._setF(n2, value14, false);
+                            cd3._setF(n2, frames, false);
                             flag4 = false;
                         }
                         flag3 = !flag4;

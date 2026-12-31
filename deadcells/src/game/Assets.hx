@@ -679,26 +679,26 @@ class Assets {
     public static function getDifficulty(d: Int): h2d.Tile {
         switch (d) {
             case 0:
-                var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff");
-                return Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size);
+                var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff");
+                return Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
             case 1:
-                var get4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff1");
-                return Assets.truelleIcons.sub(get4.tile.x * get4.tile.size, get4.tile.y * get4.tile.size, get4.tile.size, get4.tile.size);
+                var truelleData2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff1");
+                return Assets.truelleIcons.sub(truelleData2.tile.x * truelleData2.tile.size, truelleData2.tile.y * truelleData2.tile.size, truelleData2.tile.size, truelleData2.tile.size);
             case 2:
-                var get5: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff2");
-                return Assets.truelleIcons.sub(get5.tile.x * get5.tile.size, get5.tile.y * get5.tile.size, get5.tile.size, get5.tile.size);
+                var truelleData3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff2");
+                return Assets.truelleIcons.sub(truelleData3.tile.x * truelleData3.tile.size, truelleData3.tile.y * truelleData3.tile.size, truelleData3.tile.size, truelleData3.tile.size);
             case 3:
-                var get6: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff3");
-                return Assets.truelleIcons.sub(get6.tile.x * get6.tile.size, get6.tile.y * get6.tile.size, get6.tile.size, get6.tile.size);
+                var truelleData4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff3");
+                return Assets.truelleIcons.sub(truelleData4.tile.x * truelleData4.tile.size, truelleData4.tile.y * truelleData4.tile.size, truelleData4.tile.size, truelleData4.tile.size);
             case 4:
-                var get7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff4");
-                return Assets.truelleIcons.sub(get7.tile.x * get7.tile.size, get7.tile.y * get7.tile.size, get7.tile.size, get7.tile.size);
+                var truelleData5: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff4");
+                return Assets.truelleIcons.sub(truelleData5.tile.x * truelleData5.tile.size, truelleData5.tile.y * truelleData5.tile.size, truelleData5.tile.size, truelleData5.tile.size);
             case 5:
-                var get8: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff5");
-                return Assets.truelleIcons.sub(get8.tile.x * get8.tile.size, get8.tile.y * get8.tile.size, get8.tile.size, get8.tile.size);
+                var truelleData6: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff5");
+                return Assets.truelleIcons.sub(truelleData6.tile.x * truelleData6.tile.size, truelleData6.tile.y * truelleData6.tile.size, truelleData6.tile.size, truelleData6.tile.size);
             default:
-                var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff");
-                return Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size);
+                var truelleData7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff");
+                return Assets.truelleIcons.sub(truelleData7.tile.x * truelleData7.tile.size, truelleData7.tile.y * truelleData7.tile.size, truelleData7.tile.size, truelleData7.tile.size);
         }
     }
 
@@ -961,7 +961,7 @@ class Assets {
         var infos: Rows.MobRow = Data.mob.byId.get(id);
         switch (id) {
             case "AggressiveZombie":
-                var get2: SpriteLib = Assets.lib.get("atlas/AgressiveZombi.atlas");
+                var lib: SpriteLib = Assets.lib.get("atlas/AgressiveZombi.atlas");
                 var centerFactorX: Null<Float> = 0.5;
                 var centerFactorY: Null<Float> = cast 0;
                 var rpSmooth105: Null<Bool> = null;
@@ -972,7 +972,7 @@ class Assets {
                 if (centerFactorX == null) {
                     centerFactorX = 0.0;
                 }
-                var hSprite: HSprite = new HSprite(get2, "idle", 0, null);
+                var hSprite: HSprite = new HSprite(lib, "idle", 0, null);
                 if (rpParent105 != null) {
                     rpParent105.addChild(hSprite);
                 }
@@ -987,7 +987,7 @@ class Assets {
                 spr = hSprite;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.AgressiveZombi0_n);
             case "AmazonBrutal":
-                var get3: SpriteLib = Assets.lib.get("atlas/ServanteC.atlas");
+                var lib2: SpriteLib = Assets.lib.get("atlas/ServanteC.atlas");
                 var centerFactorX2: Null<Float> = 0.5;
                 var centerFactorY2: Null<Float> = cast 0;
                 var rpSmooth104: Null<Bool> = null;
@@ -998,7 +998,7 @@ class Assets {
                 if (centerFactorX2 == null) {
                     centerFactorX2 = 0.0;
                 }
-                var hSprite2: HSprite = new HSprite(get3, "idle", 0, null);
+                var hSprite2: HSprite = new HSprite(lib2, "idle", 0, null);
                 if (rpParent104 != null) {
                     rpParent104.addChild(hSprite2);
                 }
@@ -1013,7 +1013,7 @@ class Assets {
                 spr = hSprite2;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.ServanteC0_n);
             case "AmazonSurvival":
-                var get4: SpriteLib = Assets.lib.get("atlas/Servante.atlas");
+                var lib3: SpriteLib = Assets.lib.get("atlas/Servante.atlas");
                 var centerFactorX3: Null<Float> = 0.5;
                 var centerFactorY3: Null<Float> = 0.5;
                 var rpSmooth103: Null<Bool> = null;
@@ -1024,7 +1024,7 @@ class Assets {
                 if (centerFactorX3 == null) {
                     centerFactorX3 = 0.0;
                 }
-                var hSprite3: HSprite = new HSprite(get4, "idle", 0, null);
+                var hSprite3: HSprite = new HSprite(lib3, "idle", 0, null);
                 if (rpParent103 != null) {
                     rpParent103.addChild(hSprite3);
                 }
@@ -1039,7 +1039,7 @@ class Assets {
                 spr = hSprite3;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Servante0_n);
             case "AmazonTactic":
-                var get5: SpriteLib = Assets.lib.get("atlas/ServanteB.atlas");
+                var lib4: SpriteLib = Assets.lib.get("atlas/ServanteB.atlas");
                 var centerFactorX4: Null<Float> = 0.5;
                 var centerFactorY4: Null<Float> = cast 0;
                 var rpSmooth102: Null<Bool> = null;
@@ -1050,7 +1050,7 @@ class Assets {
                 if (centerFactorX4 == null) {
                     centerFactorX4 = 0.0;
                 }
-                var hSprite4: HSprite = new HSprite(get5, "idle", 0, null);
+                var hSprite4: HSprite = new HSprite(lib4, "idle", 0, null);
                 if (rpParent102 != null) {
                     rpParent102.addChild(hSprite4);
                 }
@@ -1065,7 +1065,7 @@ class Assets {
                 spr = hSprite4;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.ServanteB0_n);
             case "AnchorGuy":
-                var get6: SpriteLib = Assets.lib.get("atlas/AnchorBoy.atlas");
+                var lib5: SpriteLib = Assets.lib.get("atlas/AnchorBoy.atlas");
                 var centerFactorX5: Null<Float> = 0.5;
                 var centerFactorY5: Null<Float> = 0.5;
                 var rpSmooth101: Null<Bool> = null;
@@ -1076,7 +1076,7 @@ class Assets {
                 if (centerFactorX5 == null) {
                     centerFactorX5 = 0.0;
                 }
-                var hSprite5: HSprite = new HSprite(get6, "idle", 0, null);
+                var hSprite5: HSprite = new HSprite(lib5, "idle", 0, null);
                 if (rpParent101 != null) {
                     rpParent101.addChild(hSprite5);
                 }
@@ -1091,7 +1091,7 @@ class Assets {
                 spr = hSprite5;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.AnchorBoy0_n);
             case "Arbiter":
-                var get7: SpriteLib = Assets.lib.get("atlas/arbiter.atlas");
+                var lib6: SpriteLib = Assets.lib.get("atlas/arbiter.atlas");
                 var centerFactorX6: Null<Float> = 0.5;
                 var centerFactorY6: Null<Float> = cast 0;
                 var rpSmooth100: Null<Bool> = null;
@@ -1102,7 +1102,7 @@ class Assets {
                 if (centerFactorX6 == null) {
                     centerFactorX6 = 0.0;
                 }
-                var hSprite6: HSprite = new HSprite(get7, "idle", 0, null);
+                var hSprite6: HSprite = new HSprite(lib6, "idle", 0, null);
                 if (rpParent100 != null) {
                     rpParent100.addChild(hSprite6);
                 }
@@ -1117,7 +1117,7 @@ class Assets {
                 spr = hSprite6;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.arbiter0_n);
             case "Archer":
-                var get8: SpriteLib = Assets.lib.get("atlas/skeletonArcher.atlas");
+                var lib7: SpriteLib = Assets.lib.get("atlas/skeletonArcher.atlas");
                 var centerFactorX7: Null<Float> = 0.5;
                 var centerFactorY7: Null<Float> = cast 0;
                 var rpSmooth99: Null<Bool> = null;
@@ -1128,7 +1128,7 @@ class Assets {
                 if (centerFactorX7 == null) {
                     centerFactorX7 = 0.0;
                 }
-                var hSprite7: HSprite = new HSprite(get8, "idle", 0, null);
+                var hSprite7: HSprite = new HSprite(lib7, "idle", 0, null);
                 if (rpParent99 != null) {
                     rpParent99.addChild(hSprite7);
                 }
@@ -1143,7 +1143,7 @@ class Assets {
                 spr = hSprite7;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.skeletonArcher_n);
             case "AxeStatue":
-                var get9: SpriteLib = Assets.lib.get("atlas/Statue4.atlas");
+                var lib8: SpriteLib = Assets.lib.get("atlas/Statue4.atlas");
                 var centerFactorX8: Null<Float> = 0.5;
                 var centerFactorY8: Null<Float> = 0.5;
                 var rpSmooth98: Null<Bool> = null;
@@ -1154,7 +1154,7 @@ class Assets {
                 if (centerFactorX8 == null) {
                     centerFactorX8 = 0.0;
                 }
-                var hSprite8: HSprite = new HSprite(get9, "inactive", 0, null);
+                var hSprite8: HSprite = new HSprite(lib8, "inactive", 0, null);
                 if (rpParent98 != null) {
                     rpParent98.addChild(hSprite8);
                 }
@@ -1169,7 +1169,7 @@ class Assets {
                 spr = hSprite8;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Statue40_n);
             case "AxeThrower":
-                var get10: SpriteLib = Assets.lib.get("atlas/axeKnight.atlas");
+                var lib9: SpriteLib = Assets.lib.get("atlas/axeKnight.atlas");
                 var centerFactorX9: Null<Float> = 0.5;
                 var centerFactorY9: Null<Float> = cast 0;
                 var rpSmooth97: Null<Bool> = null;
@@ -1180,7 +1180,7 @@ class Assets {
                 if (centerFactorX9 == null) {
                     centerFactorX9 = 0.0;
                 }
-                var hSprite9: HSprite = new HSprite(get10, "idle", 0, null);
+                var hSprite9: HSprite = new HSprite(lib9, "idle", 0, null);
                 if (rpParent97 != null) {
                     rpParent97.addChild(hSprite9);
                 }
@@ -1267,7 +1267,7 @@ class Assets {
                 }
                 spr = hSprite12;
             case "Behemoth":
-                var get11: SpriteLib = Assets.lib.get("atlas/behemoth.atlas");
+                var lib10: SpriteLib = Assets.lib.get("atlas/behemoth.atlas");
                 var centerFactorX13: Null<Float> = 0.5;
                 var centerFactorY13: Null<Float> = cast 0;
                 var rpSmooth93: Null<Bool> = null;
@@ -1278,7 +1278,7 @@ class Assets {
                 if (centerFactorX13 == null) {
                     centerFactorX13 = 0.0;
                 }
-                var hSprite13: HSprite = new HSprite(get11, "behemothWalkIdleA", 0, null);
+                var hSprite13: HSprite = new HSprite(lib10, "behemothWalkIdleA", 0, null);
                 if (rpParent93 != null) {
                     rpParent93.addChild(hSprite13);
                 }
@@ -1293,7 +1293,7 @@ class Assets {
                 spr = hSprite13;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.behemoth0_n);
             case "Blobby":
-                var get12: SpriteLib = Assets.lib.get("atlas/blobby.atlas");
+                var lib11: SpriteLib = Assets.lib.get("atlas/blobby.atlas");
                 var centerFactorX14: Null<Float> = 0.5;
                 var centerFactorY14: Null<Float> = cast 0;
                 var rpSmooth92: Null<Bool> = null;
@@ -1304,7 +1304,7 @@ class Assets {
                 if (centerFactorX14 == null) {
                     centerFactorX14 = 0.0;
                 }
-                var hSprite14: HSprite = new HSprite(get12, "idle", 0, null);
+                var hSprite14: HSprite = new HSprite(lib11, "idle", 0, null);
                 if (rpParent92 != null) {
                     rpParent92.addChild(hSprite14);
                 }
@@ -1318,7 +1318,7 @@ class Assets {
                 }
                 spr = hSprite14;
             case "Blowgunner":
-                var get13: SpriteLib = Assets.lib.get("atlas/Blowgunner.atlas");
+                var lib12: SpriteLib = Assets.lib.get("atlas/Blowgunner.atlas");
                 var centerFactorX15: Null<Float> = 0.5;
                 var centerFactorY15: Null<Float> = cast 0;
                 var rpSmooth91: Null<Bool> = null;
@@ -1329,7 +1329,7 @@ class Assets {
                 if (centerFactorX15 == null) {
                     centerFactorX15 = 0.0;
                 }
-                var hSprite15: HSprite = new HSprite(get13, "idle", 0, null);
+                var hSprite15: HSprite = new HSprite(lib12, "idle", 0, null);
                 if (rpParent91 != null) {
                     rpParent91.addChild(hSprite15);
                 }
@@ -1344,7 +1344,7 @@ class Assets {
                 spr = hSprite15;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Blowgunner0_n);
             case "BoilerRoom":
-                var get14: SpriteLib = Assets.lib.get("atlas/boilerroom.atlas");
+                var lib13: SpriteLib = Assets.lib.get("atlas/boilerroom.atlas");
                 var centerFactorX16: Null<Float> = 0.5;
                 var centerFactorY16: Null<Float> = 0.5;
                 var rpSmooth90: Null<Bool> = null;
@@ -1355,7 +1355,7 @@ class Assets {
                 if (centerFactorX16 == null) {
                     centerFactorX16 = 0.0;
                 }
-                var hSprite16: HSprite = new HSprite(get14, "idle", 0, null);
+                var hSprite16: HSprite = new HSprite(lib13, "idle", 0, null);
                 if (rpParent90 != null) {
                     rpParent90.addChild(hSprite16);
                 }
@@ -1370,7 +1370,7 @@ class Assets {
                 spr = hSprite16;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.boilerroom_n);
             case "Bomber":
-                var get15: SpriteLib = Assets.lib.get("atlas/Bomber.atlas");
+                var lib14: SpriteLib = Assets.lib.get("atlas/Bomber.atlas");
                 var centerFactorX17: Null<Float> = 0.5;
                 var centerFactorY17: Null<Float> = cast 0;
                 var rpSmooth89: Null<Bool> = null;
@@ -1381,7 +1381,7 @@ class Assets {
                 if (centerFactorX17 == null) {
                     centerFactorX17 = 0.0;
                 }
-                var hSprite17: HSprite = new HSprite(get15, "idle", 0, null);
+                var hSprite17: HSprite = new HSprite(lib14, "idle", 0, null);
                 if (rpParent89 != null) {
                     rpParent89.addChild(hSprite17);
                 }
@@ -1396,7 +1396,7 @@ class Assets {
                 spr = hSprite17;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Bomber0_n);
             case "BoneThrower":
-                var get16: SpriteLib = Assets.lib.get("atlas/BoneThrower.atlas");
+                var lib15: SpriteLib = Assets.lib.get("atlas/BoneThrower.atlas");
                 var centerFactorX18: Null<Float> = 0.5;
                 var centerFactorY18: Null<Float> = cast 0;
                 var rpSmooth88: Null<Bool> = null;
@@ -1407,7 +1407,7 @@ class Assets {
                 if (centerFactorX18 == null) {
                     centerFactorX18 = 0.0;
                 }
-                var hSprite18: HSprite = new HSprite(get16, "idle", 0, null);
+                var hSprite18: HSprite = new HSprite(lib15, "idle", 0, null);
                 if (rpParent88 != null) {
                     rpParent88.addChild(hSprite18);
                 }
@@ -1422,7 +1422,7 @@ class Assets {
                 spr = hSprite18;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.BoneThrower0_n);
             case "BootlegBowman":
-                var get17: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedBow.atlas");
+                var lib16: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedBow.atlas");
                 var centerFactorX19: Null<Float> = 0.5;
                 var centerFactorY19: Null<Float> = cast 0;
                 var rpSmooth87: Null<Bool> = null;
@@ -1433,7 +1433,7 @@ class Assets {
                 if (centerFactorX19 == null) {
                     centerFactorX19 = 0.0;
                 }
-                var hSprite19: HSprite = new HSprite(get17, "idle", 0, null);
+                var hSprite19: HSprite = new HSprite(lib16, "idle", 0, null);
                 if (rpParent87 != null) {
                     rpParent87.addChild(hSprite19);
                 }
@@ -1448,7 +1448,7 @@ class Assets {
                 spr = hSprite19;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheadedBow0_n);
             case "BootlegHomunculus", "BootlegRandom":
-                var get18: SpriteLib = Assets.lib.get("atlas/BootlegBeheaded.atlas");
+                var lib17: SpriteLib = Assets.lib.get("atlas/BootlegBeheaded.atlas");
                 var centerFactorX20: Null<Float> = 0.5;
                 var centerFactorY20: Null<Float> = cast 0;
                 var rpSmooth86: Null<Bool> = null;
@@ -1459,7 +1459,7 @@ class Assets {
                 if (centerFactorX20 == null) {
                     centerFactorX20 = 0.0;
                 }
-                var hSprite20: HSprite = new HSprite(get18, "idle", 0, null);
+                var hSprite20: HSprite = new HSprite(lib17, "idle", 0, null);
                 if (rpParent86 != null) {
                     rpParent86.addChild(hSprite20);
                 }
@@ -1474,7 +1474,7 @@ class Assets {
                 spr = hSprite20;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheaded0_n);
             case "BootlegShovelman":
-                var get19: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedShovel.atlas");
+                var lib18: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedShovel.atlas");
                 var centerFactorX21: Null<Float> = 0.5;
                 var centerFactorY21: Null<Float> = cast 0;
                 var rpSmooth85: Null<Bool> = null;
@@ -1485,7 +1485,7 @@ class Assets {
                 if (centerFactorX21 == null) {
                     centerFactorX21 = 0.0;
                 }
-                var hSprite21: HSprite = new HSprite(get19, "idle", 0, null);
+                var hSprite21: HSprite = new HSprite(lib18, "idle", 0, null);
                 if (rpParent85 != null) {
                     rpParent85.addChild(hSprite21);
                 }
@@ -1500,7 +1500,7 @@ class Assets {
                 spr = hSprite21;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheadedShovel0_n);
             case "BootlegSwordsman":
-                var get20: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedSword.atlas");
+                var lib19: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedSword.atlas");
                 var centerFactorX22: Null<Float> = 0.5;
                 var centerFactorY22: Null<Float> = cast 0;
                 var rpSmooth84: Null<Bool> = null;
@@ -1511,7 +1511,7 @@ class Assets {
                 if (centerFactorX22 == null) {
                     centerFactorX22 = 0.0;
                 }
-                var hSprite22: HSprite = new HSprite(get20, "idle", 0, null);
+                var hSprite22: HSprite = new HSprite(lib19, "idle", 0, null);
                 if (rpParent84 != null) {
                     rpParent84.addChild(hSprite22);
                 }
@@ -1526,7 +1526,7 @@ class Assets {
                 spr = hSprite22;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheadedSword0_n);
             case "Buer":
-                var get21: SpriteLib = Assets.lib.get("atlas/buer.atlas");
+                var lib20: SpriteLib = Assets.lib.get("atlas/buer.atlas");
                 var centerFactorX23: Null<Float> = 0.5;
                 var centerFactorY23: Null<Float> = cast 0;
                 var rpSmooth83: Null<Bool> = null;
@@ -1537,7 +1537,7 @@ class Assets {
                 if (centerFactorX23 == null) {
                     centerFactorX23 = 0.0;
                 }
-                var hSprite23: HSprite = new HSprite(get21, "Walk", 0, null);
+                var hSprite23: HSprite = new HSprite(lib20, "Walk", 0, null);
                 if (rpParent83 != null) {
                     rpParent83.addChild(hSprite23);
                 }
@@ -1552,7 +1552,7 @@ class Assets {
                 spr = hSprite23;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.buer0_n);
             case "CastleKnight":
-                var get22: SpriteLib = Assets.lib.get("atlas/basher.atlas");
+                var lib21: SpriteLib = Assets.lib.get("atlas/basher.atlas");
                 var centerFactorX24: Null<Float> = 0.5;
                 var centerFactorY24: Null<Float> = cast 0;
                 var rpSmooth82: Null<Bool> = null;
@@ -1563,7 +1563,7 @@ class Assets {
                 if (centerFactorX24 == null) {
                     centerFactorX24 = 0.0;
                 }
-                var hSprite24: HSprite = new HSprite(get22, "idle", 0, null);
+                var hSprite24: HSprite = new HSprite(lib21, "idle", 0, null);
                 if (rpParent82 != null) {
                     rpParent82.addChild(hSprite24);
                 }
@@ -1578,7 +1578,7 @@ class Assets {
                 spr = hSprite24;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.basher_n);
             case "ClusterGrenader":
-                var get23: SpriteLib = Assets.lib.get("atlas/grenadierCluster.atlas");
+                var lib22: SpriteLib = Assets.lib.get("atlas/grenadierCluster.atlas");
                 var centerFactorX25: Null<Float> = 0.5;
                 var centerFactorY25: Null<Float> = cast 0;
                 var rpSmooth81: Null<Bool> = null;
@@ -1589,7 +1589,7 @@ class Assets {
                 if (centerFactorX25 == null) {
                     centerFactorX25 = 0.0;
                 }
-                var hSprite25: HSprite = new HSprite(get23, "idle", 0, null);
+                var hSprite25: HSprite = new HSprite(lib22, "idle", 0, null);
                 if (rpParent81 != null) {
                     rpParent81.addChild(hSprite25);
                 }
@@ -1604,7 +1604,7 @@ class Assets {
                 spr = hSprite25;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.grenadierCluster_n);
             case "Comboter":
-                var get24: SpriteLib = Assets.lib.get("atlas/comboter.atlas");
+                var lib23: SpriteLib = Assets.lib.get("atlas/comboter.atlas");
                 var centerFactorX26: Null<Float> = 0.5;
                 var centerFactorY26: Null<Float> = cast 0;
                 var rpSmooth80: Null<Bool> = null;
@@ -1615,7 +1615,7 @@ class Assets {
                 if (centerFactorX26 == null) {
                     centerFactorX26 = 0.0;
                 }
-                var hSprite26: HSprite = new HSprite(get24, "idle", 0, null);
+                var hSprite26: HSprite = new HSprite(lib23, "idle", 0, null);
                 if (rpParent80 != null) {
                     rpParent80.addChild(hSprite26);
                 }
@@ -1630,7 +1630,7 @@ class Assets {
                 spr = hSprite26;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.comboter_n);
             case "CrossbowMan":
-                var get25: SpriteLib = Assets.lib.get("atlas/CrossbowMan.atlas");
+                var lib24: SpriteLib = Assets.lib.get("atlas/CrossbowMan.atlas");
                 var centerFactorX27: Null<Float> = 0.5;
                 var centerFactorY27: Null<Float> = cast 0;
                 var rpSmooth79: Null<Bool> = null;
@@ -1641,7 +1641,7 @@ class Assets {
                 if (centerFactorX27 == null) {
                     centerFactorX27 = 0.0;
                 }
-                var hSprite27: HSprite = new HSprite(get25, "idle", 0, null);
+                var hSprite27: HSprite = new HSprite(lib24, "idle", 0, null);
                 if (rpParent79 != null) {
                     rpParent79.addChild(hSprite27);
                 }
@@ -1656,7 +1656,7 @@ class Assets {
                 spr = hSprite27;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.CrossbowMan0_n);
             case "Curser":
-                var get26: SpriteLib = Assets.lib.get("atlas/Curser.atlas");
+                var lib25: SpriteLib = Assets.lib.get("atlas/Curser.atlas");
                 var centerFactorX28: Null<Float> = 0.5;
                 var centerFactorY28: Null<Float> = cast 0;
                 var rpSmooth78: Null<Bool> = null;
@@ -1667,7 +1667,7 @@ class Assets {
                 if (centerFactorX28 == null) {
                     centerFactorX28 = 0.0;
                 }
-                var hSprite28: HSprite = new HSprite(get26, "idle", 0, null);
+                var hSprite28: HSprite = new HSprite(lib25, "idle", 0, null);
                 if (rpParent78 != null) {
                     rpParent78.addChild(hSprite28);
                 }
@@ -1682,7 +1682,7 @@ class Assets {
                 spr = hSprite28;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Curser0_n);
             case "Death":
-                var get27: SpriteLib = Assets.lib.get("atlas/Gardener.atlas");
+                var lib26: SpriteLib = Assets.lib.get("atlas/Gardener.atlas");
                 var centerFactorX29: Null<Float> = 0.5;
                 var centerFactorY29: Null<Float> = cast 0;
                 var rpSmooth77: Null<Bool> = null;
@@ -1693,7 +1693,7 @@ class Assets {
                 if (centerFactorX29 == null) {
                     centerFactorX29 = 0.0;
                 }
-                var hSprite29: HSprite = new HSprite(get27, "idle", 0, null);
+                var hSprite29: HSprite = new HSprite(lib26, "idle", 0, null);
                 if (rpParent77 != null) {
                     rpParent77.addChild(hSprite29);
                 }
@@ -1708,7 +1708,7 @@ class Assets {
                 spr = hSprite29;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Gardener0_n);
             case "DeathMage":
-                var get28: SpriteLib = Assets.lib.get("atlas/deathMage.atlas");
+                var lib27: SpriteLib = Assets.lib.get("atlas/deathMage.atlas");
                 var centerFactorX30: Null<Float> = 0.5;
                 var centerFactorY30: Null<Float> = cast 0;
                 var rpSmooth76: Null<Bool> = null;
@@ -1719,7 +1719,7 @@ class Assets {
                 if (centerFactorX30 == null) {
                     centerFactorX30 = 0.0;
                 }
-                var hSprite30: HSprite = new HSprite(get28, "idle", 0, null);
+                var hSprite30: HSprite = new HSprite(lib27, "idle", 0, null);
                 if (rpParent76 != null) {
                     rpParent76.addChild(hSprite30);
                 }
@@ -1734,7 +1734,7 @@ class Assets {
                 spr = hSprite30;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.deathMage0_n);
             case "Defender":
-                var get29: SpriteLib = Assets.lib.get("atlas/defender.atlas");
+                var lib28: SpriteLib = Assets.lib.get("atlas/defender.atlas");
                 var centerFactorX31: Null<Float> = 0.5;
                 var centerFactorY31: Null<Float> = cast 0;
                 var rpSmooth75: Null<Bool> = null;
@@ -1745,7 +1745,7 @@ class Assets {
                 if (centerFactorX31 == null) {
                     centerFactorX31 = 0.0;
                 }
-                var hSprite31: HSprite = new HSprite(get29, "idle", 0, null);
+                var hSprite31: HSprite = new HSprite(lib28, "idle", 0, null);
                 if (rpParent75 != null) {
                     rpParent75.addChild(hSprite31);
                 }
@@ -1760,7 +1760,7 @@ class Assets {
                 spr = hSprite31;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.defender0_n);
             case "Demon":
-                var get30: SpriteLib = Assets.lib.get("atlas/Demon.atlas");
+                var lib29: SpriteLib = Assets.lib.get("atlas/Demon.atlas");
                 var centerFactorX32: Null<Float> = 0.5;
                 var centerFactorY32: Null<Float> = cast 0;
                 var rpSmooth74: Null<Bool> = null;
@@ -1771,7 +1771,7 @@ class Assets {
                 if (centerFactorX32 == null) {
                     centerFactorX32 = 0.0;
                 }
-                var hSprite32: HSprite = new HSprite(get30, "idle", 0, null);
+                var hSprite32: HSprite = new HSprite(lib29, "idle", 0, null);
                 if (rpParent74 != null) {
                     rpParent74.addChild(hSprite32);
                 }
@@ -1786,7 +1786,7 @@ class Assets {
                 spr = hSprite32;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Demon0_n);
             case "Dooku":
-                var get31: SpriteLib = Assets.lib.get("atlas/DookuHumanoid.atlas");
+                var lib30: SpriteLib = Assets.lib.get("atlas/DookuHumanoid.atlas");
                 var centerFactorX33: Null<Float> = 0.5;
                 var centerFactorY33: Null<Float> = cast 0;
                 var rpSmooth73: Null<Bool> = null;
@@ -1797,7 +1797,7 @@ class Assets {
                 if (centerFactorX33 == null) {
                     centerFactorX33 = 0.0;
                 }
-                var hSprite33: HSprite = new HSprite(get31, "idle", 0, null);
+                var hSprite33: HSprite = new HSprite(lib30, "idle", 0, null);
                 if (rpParent73 != null) {
                     rpParent73.addChild(hSprite33);
                 }
@@ -1812,7 +1812,7 @@ class Assets {
                 spr = hSprite33;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.DookuHumanoid0_n);
             case "DookuBeast":
-                var get32: SpriteLib = Assets.lib.get("atlas/behemoth.atlas");
+                var lib31: SpriteLib = Assets.lib.get("atlas/behemoth.atlas");
                 var centerFactorX34: Null<Float> = 0.5;
                 var centerFactorY34: Null<Float> = cast 0;
                 var rpSmooth72: Null<Bool> = null;
@@ -1823,7 +1823,7 @@ class Assets {
                 if (centerFactorX34 == null) {
                     centerFactorX34 = 0.0;
                 }
-                var hSprite34: HSprite = new HSprite(get32, "behemothWalkIdleA", 0, null);
+                var hSprite34: HSprite = new HSprite(lib31, "behemothWalkIdleA", 0, null);
                 if (rpParent72 != null) {
                     rpParent72.addChild(hSprite34);
                 }
@@ -1838,7 +1838,7 @@ class Assets {
                 spr = hSprite34;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.behemoth0_n);
             case "DoomBringer":
-                var get33: SpriteLib = Assets.lib.get("atlas/DoomBringer.atlas");
+                var lib32: SpriteLib = Assets.lib.get("atlas/DoomBringer.atlas");
                 var centerFactorX35: Null<Float> = 0.5;
                 var centerFactorY35: Null<Float> = cast 0;
                 var rpSmooth71: Null<Bool> = null;
@@ -1849,7 +1849,7 @@ class Assets {
                 if (centerFactorX35 == null) {
                     centerFactorX35 = 0.0;
                 }
-                var hSprite35: HSprite = new HSprite(get33, "idle", 0, null);
+                var hSprite35: HSprite = new HSprite(lib32, "idle", 0, null);
                 if (rpParent71 != null) {
                     rpParent71.addChild(hSprite35);
                 }
@@ -1864,7 +1864,7 @@ class Assets {
                 spr = hSprite35;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.DoomBringer0_n);
             case "Duelist":
-                var get34: SpriteLib = Assets.lib.get("atlas/Duelist.atlas");
+                var lib33: SpriteLib = Assets.lib.get("atlas/Duelist.atlas");
                 var centerFactorX36: Null<Float> = 0.5;
                 var centerFactorY36: Null<Float> = cast 0;
                 var rpSmooth70: Null<Bool> = null;
@@ -1875,7 +1875,7 @@ class Assets {
                 if (centerFactorX36 == null) {
                     centerFactorX36 = 0.0;
                 }
-                var hSprite36: HSprite = new HSprite(get34, "idle", 0, null);
+                var hSprite36: HSprite = new HSprite(lib33, "idle", 0, null);
                 if (rpParent70 != null) {
                     rpParent70.addChild(hSprite36);
                 }
@@ -1890,7 +1890,7 @@ class Assets {
                 spr = hSprite36;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Duelist0_n);
             case "Earthquaker":
-                var get35: SpriteLib = Assets.lib.get("atlas/earthquaker.atlas");
+                var lib34: SpriteLib = Assets.lib.get("atlas/earthquaker.atlas");
                 var centerFactorX37: Null<Float> = 0.5;
                 var centerFactorY37: Null<Float> = cast 0;
                 var rpSmooth69: Null<Bool> = null;
@@ -1901,7 +1901,7 @@ class Assets {
                 if (centerFactorX37 == null) {
                     centerFactorX37 = 0.0;
                 }
-                var hSprite37: HSprite = new HSprite(get35, "idle", 0, null);
+                var hSprite37: HSprite = new HSprite(lib34, "idle", 0, null);
                 if (rpParent69 != null) {
                     rpParent69.addChild(hSprite37);
                 }
@@ -1916,7 +1916,7 @@ class Assets {
                 spr = hSprite37;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.earthquaker0_n);
             case "EliteSideKick":
-                var get36: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
+                var lib35: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
                 var centerFactorX38: Null<Float> = 0.5;
                 var centerFactorY38: Null<Float> = cast 0;
                 var rpSmooth68: Null<Bool> = null;
@@ -1927,7 +1927,7 @@ class Assets {
                 if (centerFactorX38 == null) {
                     centerFactorX38 = 0.0;
                 }
-                var hSprite38: HSprite = new HSprite(get36, "idle", 0, null);
+                var hSprite38: HSprite = new HSprite(lib35, "idle", 0, null);
                 if (rpParent68 != null) {
                     rpParent68.addChild(hSprite38);
                 }
@@ -1942,7 +1942,7 @@ class Assets {
                 spr = hSprite38;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.zombie0_n);
             case "Enforcer":
-                var get37: SpriteLib = Assets.lib.get("atlas/Enforcer.atlas");
+                var lib36: SpriteLib = Assets.lib.get("atlas/Enforcer.atlas");
                 var centerFactorX39: Null<Float> = 0.5;
                 var centerFactorY39: Null<Float> = cast 0;
                 var rpSmooth67: Null<Bool> = null;
@@ -1953,7 +1953,7 @@ class Assets {
                 if (centerFactorX39 == null) {
                     centerFactorX39 = 0.0;
                 }
-                var hSprite39: HSprite = new HSprite(get37, "idle", 0, null);
+                var hSprite39: HSprite = new HSprite(lib36, "idle", 0, null);
                 if (rpParent67 != null) {
                     rpParent67.addChild(hSprite39);
                 }
@@ -1968,7 +1968,7 @@ class Assets {
                 spr = hSprite39;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Enforcer0_n);
             case "FatZombie":
-                var get38: SpriteLib = Assets.lib.get("atlas/FatZombie.atlas");
+                var lib37: SpriteLib = Assets.lib.get("atlas/FatZombie.atlas");
                 var centerFactorX40: Null<Float> = 0.5;
                 var centerFactorY40: Null<Float> = cast 0;
                 var rpSmooth66: Null<Bool> = null;
@@ -1979,7 +1979,7 @@ class Assets {
                 if (centerFactorX40 == null) {
                     centerFactorX40 = 0.0;
                 }
-                var hSprite40: HSprite = new HSprite(get38, "idle", 0, null);
+                var hSprite40: HSprite = new HSprite(lib37, "idle", 0, null);
                 if (rpParent66 != null) {
                     rpParent66.addChild(hSprite40);
                 }
@@ -1994,7 +1994,7 @@ class Assets {
                 spr = hSprite40;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.FatZombie0_n);
             case "Fly":
-                var get39: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
+                var lib38: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
                 var centerFactorX41: Null<Float> = 0.5;
                 var centerFactorY41: Null<Float> = cast 0;
                 var rpSmooth65: Null<Bool> = null;
@@ -2005,7 +2005,7 @@ class Assets {
                 if (centerFactorX41 == null) {
                     centerFactorX41 = 0.0;
                 }
-                var hSprite41: HSprite = new HSprite(get39, "fly", 0, null);
+                var hSprite41: HSprite = new HSprite(lib38, "fly", 0, null);
                 if (rpParent65 != null) {
                     rpParent65.addChild(hSprite41);
                 }
@@ -2020,7 +2020,7 @@ class Assets {
                 spr = hSprite41;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.macFly_n);
             case "FlyZombie":
-                var get40: SpriteLib = Assets.lib.get("atlas/immortalZombie.atlas");
+                var lib39: SpriteLib = Assets.lib.get("atlas/immortalZombie.atlas");
                 var centerFactorX42: Null<Float> = 0.5;
                 var centerFactorY42: Null<Float> = cast 0;
                 var rpSmooth64: Null<Bool> = null;
@@ -2031,7 +2031,7 @@ class Assets {
                 if (centerFactorX42 == null) {
                     centerFactorX42 = 0.0;
                 }
-                var hSprite42: HSprite = new HSprite(get40, "idle", 0, null);
+                var hSprite42: HSprite = new HSprite(lib39, "idle", 0, null);
                 if (rpParent64 != null) {
                     rpParent64.addChild(hSprite42);
                 }
@@ -2046,7 +2046,7 @@ class Assets {
                 spr = hSprite42;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.immortalZombie_n);
             case "Fogger":
-                var get41: SpriteLib = Assets.lib.get("atlas/fogger.atlas");
+                var lib40: SpriteLib = Assets.lib.get("atlas/fogger.atlas");
                 var centerFactorX43: Null<Float> = 0.5;
                 var centerFactorY43: Null<Float> = cast 0;
                 var rpSmooth63: Null<Bool> = null;
@@ -2057,7 +2057,7 @@ class Assets {
                 if (centerFactorX43 == null) {
                     centerFactorX43 = 0.0;
                 }
-                var hSprite43: HSprite = new HSprite(get41, "idle", 0, null);
+                var hSprite43: HSprite = new HSprite(lib40, "idle", 0, null);
                 if (rpParent63 != null) {
                     rpParent63.addChild(hSprite43);
                 }
@@ -2072,7 +2072,7 @@ class Assets {
                 spr = hSprite43;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.fogger_n);
             case "Fugitive":
-                var get42: SpriteLib = Assets.lib.get("atlas/Fugitive.atlas");
+                var lib41: SpriteLib = Assets.lib.get("atlas/Fugitive.atlas");
                 var centerFactorX44: Null<Float> = 0.5;
                 var centerFactorY44: Null<Float> = cast 0;
                 var rpSmooth62: Null<Bool> = null;
@@ -2083,7 +2083,7 @@ class Assets {
                 if (centerFactorX44 == null) {
                     centerFactorX44 = 0.0;
                 }
-                var hSprite44: HSprite = new HSprite(get42, "idle", 0, null);
+                var hSprite44: HSprite = new HSprite(lib41, "idle", 0, null);
                 if (rpParent62 != null) {
                     rpParent62.addChild(hSprite44);
                 }
@@ -2098,7 +2098,7 @@ class Assets {
                 spr = hSprite44;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Fugitive0_n);
             case "GardenerBoss":
-                var get43: SpriteLib = Assets.lib.get("atlas/Gardener.atlas");
+                var lib42: SpriteLib = Assets.lib.get("atlas/Gardener.atlas");
                 var centerFactorX45: Null<Float> = 0.5;
                 var centerFactorY45: Null<Float> = cast 0;
                 var rpSmooth61: Null<Bool> = null;
@@ -2109,7 +2109,7 @@ class Assets {
                 if (centerFactorX45 == null) {
                     centerFactorX45 = 0.0;
                 }
-                var hSprite45: HSprite = new HSprite(get43, "idle", 0, null);
+                var hSprite45: HSprite = new HSprite(lib42, "idle", 0, null);
                 if (rpParent61 != null) {
                     rpParent61.addChild(hSprite45);
                 }
@@ -2150,7 +2150,7 @@ class Assets {
                 }
                 spr = hSprite46;
             case "Golem":
-                var get44: SpriteLib = Assets.lib.get("atlas/golem.atlas");
+                var lib43: SpriteLib = Assets.lib.get("atlas/golem.atlas");
                 var centerFactorX47: Null<Float> = 0.5;
                 var centerFactorY47: Null<Float> = cast 0;
                 var rpSmooth59: Null<Bool> = null;
@@ -2161,7 +2161,7 @@ class Assets {
                 if (centerFactorX47 == null) {
                     centerFactorX47 = 0.0;
                 }
-                var hSprite47: HSprite = new HSprite(get44, "Idle", 0, null);
+                var hSprite47: HSprite = new HSprite(lib43, "Idle", 0, null);
                 if (rpParent59 != null) {
                     rpParent59.addChild(hSprite47);
                 }
@@ -2176,7 +2176,7 @@ class Assets {
                 spr = hSprite47;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.golem_n);
             case "Grenader":
-                var get45: SpriteLib = Assets.lib.get("atlas/grenadier.atlas");
+                var lib44: SpriteLib = Assets.lib.get("atlas/grenadier.atlas");
                 var centerFactorX48: Null<Float> = 0.5;
                 var centerFactorY48: Null<Float> = cast 0;
                 var rpSmooth58: Null<Bool> = null;
@@ -2187,7 +2187,7 @@ class Assets {
                 if (centerFactorX48 == null) {
                     centerFactorX48 = 0.0;
                 }
-                var hSprite48: HSprite = new HSprite(get45, "idle", 0, null);
+                var hSprite48: HSprite = new HSprite(lib44, "idle", 0, null);
                 if (rpParent58 != null) {
                     rpParent58.addChild(hSprite48);
                 }
@@ -2202,7 +2202,7 @@ class Assets {
                 spr = hSprite48;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.grenadier_n);
             case "Hammer":
-                var get46: SpriteLib = Assets.lib.get("atlas/hammer.atlas");
+                var lib45: SpriteLib = Assets.lib.get("atlas/hammer.atlas");
                 var centerFactorX49: Null<Float> = 0.5;
                 var centerFactorY49: Null<Float> = cast 0;
                 var rpSmooth57: Null<Bool> = null;
@@ -2213,7 +2213,7 @@ class Assets {
                 if (centerFactorX49 == null) {
                     centerFactorX49 = 0.0;
                 }
-                var hSprite49: HSprite = new HSprite(get46, "idle", 0, null);
+                var hSprite49: HSprite = new HSprite(lib45, "idle", 0, null);
                 if (rpParent57 != null) {
                     rpParent57.addChild(hSprite49);
                 }
@@ -2228,7 +2228,7 @@ class Assets {
                 spr = hSprite49;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.hammer_n);
             case "Harpy":
-                var get47: SpriteLib = Assets.lib.get("atlas/Harpy.atlas");
+                var lib46: SpriteLib = Assets.lib.get("atlas/Harpy.atlas");
                 var centerFactorX50: Null<Float> = 0.5;
                 var centerFactorY50: Null<Float> = cast 0;
                 var rpSmooth56: Null<Bool> = null;
@@ -2239,7 +2239,7 @@ class Assets {
                 if (centerFactorX50 == null) {
                     centerFactorX50 = 0.0;
                 }
-                var hSprite50: HSprite = new HSprite(get47, "idle", 0, null);
+                var hSprite50: HSprite = new HSprite(lib46, "idle", 0, null);
                 if (rpParent56 != null) {
                     rpParent56.addChild(hSprite50);
                 }
@@ -2254,7 +2254,7 @@ class Assets {
                 spr = hSprite50;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Harpy0_n);
             case "HauntedArmor":
-                var get48: SpriteLib = Assets.lib.get("atlas/HauntedArmor.atlas");
+                var lib47: SpriteLib = Assets.lib.get("atlas/HauntedArmor.atlas");
                 var centerFactorX51: Null<Float> = 0.5;
                 var centerFactorY51: Null<Float> = cast 0;
                 var rpSmooth55: Null<Bool> = null;
@@ -2265,7 +2265,7 @@ class Assets {
                 if (centerFactorX51 == null) {
                     centerFactorX51 = 0.0;
                 }
-                var hSprite51: HSprite = new HSprite(get48, "idle", 0, null);
+                var hSprite51: HSprite = new HSprite(lib47, "idle", 0, null);
                 if (rpParent55 != null) {
                     rpParent55.addChild(hSprite51);
                 }
@@ -2280,7 +2280,7 @@ class Assets {
                 spr = hSprite51;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.HauntedArmor0_n);
             case "Hooker":
-                var get49: SpriteLib = Assets.lib.get("atlas/hooker.atlas");
+                var lib48: SpriteLib = Assets.lib.get("atlas/hooker.atlas");
                 var centerFactorX52: Null<Float> = 0.5;
                 var centerFactorY52: Null<Float> = cast 0;
                 var rpSmooth54: Null<Bool> = null;
@@ -2291,7 +2291,7 @@ class Assets {
                 if (centerFactorX52 == null) {
                     centerFactorX52 = 0.0;
                 }
-                var hSprite52: HSprite = new HSprite(get49, "idle", 0, null);
+                var hSprite52: HSprite = new HSprite(lib48, "idle", 0, null);
                 if (rpParent54 != null) {
                     rpParent54.addChild(hSprite52);
                 }
@@ -2306,7 +2306,7 @@ class Assets {
                 spr = hSprite52;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.hooker_n);
             case "Hurler":
-                var get50: SpriteLib = Assets.lib.get("atlas/Hurler.atlas");
+                var lib49: SpriteLib = Assets.lib.get("atlas/Hurler.atlas");
                 var centerFactorX53: Null<Float> = 0.5;
                 var centerFactorY53: Null<Float> = cast 0;
                 var rpSmooth53: Null<Bool> = null;
@@ -2317,7 +2317,7 @@ class Assets {
                 if (centerFactorX53 == null) {
                     centerFactorX53 = 0.0;
                 }
-                var hSprite53: HSprite = new HSprite(get50, "idle", 0, null);
+                var hSprite53: HSprite = new HSprite(lib49, "idle", 0, null);
                 if (rpParent53 != null) {
                     rpParent53.addChild(hSprite53);
                 }
@@ -2332,7 +2332,7 @@ class Assets {
                 spr = hSprite53;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Hurler0_n);
             case "Imp":
-                var get51: SpriteLib = Assets.lib.get("atlas/Imp.atlas");
+                var lib50: SpriteLib = Assets.lib.get("atlas/Imp.atlas");
                 var centerFactorX54: Null<Float> = 0.5;
                 var centerFactorY54: Null<Float> = 0.5;
                 var rpSmooth52: Null<Bool> = null;
@@ -2343,7 +2343,7 @@ class Assets {
                 if (centerFactorX54 == null) {
                     centerFactorX54 = 0.0;
                 }
-                var hSprite54: HSprite = new HSprite(get51, "idle", 0, null);
+                var hSprite54: HSprite = new HSprite(lib50, "idle", 0, null);
                 if (rpParent52 != null) {
                     rpParent52.addChild(hSprite54);
                 }
@@ -2358,7 +2358,7 @@ class Assets {
                 spr = hSprite54;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Imp0_n);
             case "JavelinSnake":
-                var get52: SpriteLib = Assets.lib.get("atlas/Serpent.atlas");
+                var lib51: SpriteLib = Assets.lib.get("atlas/Serpent.atlas");
                 var centerFactorX55: Null<Float> = 0.5;
                 var centerFactorY55: Null<Float> = cast 0;
                 var rpSmooth51: Null<Bool> = null;
@@ -2369,7 +2369,7 @@ class Assets {
                 if (centerFactorX55 == null) {
                     centerFactorX55 = 0.0;
                 }
-                var hSprite55: HSprite = new HSprite(get52, "idle", 0, null);
+                var hSprite55: HSprite = new HSprite(lib51, "idle", 0, null);
                 if (rpParent51 != null) {
                     rpParent51.addChild(hSprite55);
                 }
@@ -2384,7 +2384,7 @@ class Assets {
                 spr = hSprite55;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Serpent0_n);
             case "KingsFinger":
-                var get53: SpriteLib = Assets.lib.get("atlas/fingerOfTheKing.atlas");
+                var lib52: SpriteLib = Assets.lib.get("atlas/fingerOfTheKing.atlas");
                 var centerFactorX56: Null<Float> = 0.5;
                 var centerFactorY56: Null<Float> = cast 0;
                 var rpSmooth50: Null<Bool> = null;
@@ -2395,7 +2395,7 @@ class Assets {
                 if (centerFactorX56 == null) {
                     centerFactorX56 = 0.0;
                 }
-                var hSprite56: HSprite = new HSprite(get53, "idle", 0, null);
+                var hSprite56: HSprite = new HSprite(lib52, "idle", 0, null);
                 if (rpParent50 != null) {
                     rpParent50.addChild(hSprite56);
                 }
@@ -2410,7 +2410,7 @@ class Assets {
                 spr = hSprite56;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.fingerOfTheKing0_n);
             case "KunaiMaster":
-                var get54: SpriteLib = Assets.lib.get("atlas/kunai.atlas");
+                var lib53: SpriteLib = Assets.lib.get("atlas/kunai.atlas");
                 var centerFactorX57: Null<Float> = 0.5;
                 var centerFactorY57: Null<Float> = cast 0;
                 var rpSmooth49: Null<Bool> = null;
@@ -2421,7 +2421,7 @@ class Assets {
                 if (centerFactorX57 == null) {
                     centerFactorX57 = 0.0;
                 }
-                var hSprite57: HSprite = new HSprite(get54, "idle", 0, null);
+                var hSprite57: HSprite = new HSprite(lib53, "idle", 0, null);
                 if (rpParent49 != null) {
                     rpParent49.addChild(hSprite57);
                 }
@@ -2436,7 +2436,7 @@ class Assets {
                 spr = hSprite57;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.kunai0_n);
             case "Lancer":
-                var get55: SpriteLib = Assets.lib.get("atlas/lancer.atlas");
+                var lib54: SpriteLib = Assets.lib.get("atlas/lancer.atlas");
                 var centerFactorX58: Null<Float> = 0.5;
                 var centerFactorY58: Null<Float> = cast 0;
                 var rpSmooth48: Null<Bool> = null;
@@ -2447,7 +2447,7 @@ class Assets {
                 if (centerFactorX58 == null) {
                     centerFactorX58 = 0.0;
                 }
-                var hSprite58: HSprite = new HSprite(get55, "idle", 0, null);
+                var hSprite58: HSprite = new HSprite(lib54, "idle", 0, null);
                 if (rpParent48 != null) {
                     rpParent48.addChild(hSprite58);
                 }
@@ -2462,7 +2462,7 @@ class Assets {
                 spr = hSprite58;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.lancer_n);
             case "LancerPurple":
-                var get56: SpriteLib = Assets.lib.get("atlas/lancerPurple.atlas");
+                var lib55: SpriteLib = Assets.lib.get("atlas/lancerPurple.atlas");
                 var centerFactorX59: Null<Float> = 0.5;
                 var centerFactorY59: Null<Float> = cast 0;
                 var rpSmooth47: Null<Bool> = null;
@@ -2473,7 +2473,7 @@ class Assets {
                 if (centerFactorX59 == null) {
                     centerFactorX59 = 0.0;
                 }
-                var hSprite59: HSprite = new HSprite(get56, "idle", 0, null);
+                var hSprite59: HSprite = new HSprite(lib55, "idle", 0, null);
                 if (rpParent47 != null) {
                     rpParent47.addChild(hSprite59);
                 }
@@ -2488,7 +2488,7 @@ class Assets {
                 spr = hSprite59;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.lancerPurple0_n);
             case "LeapingDuelyst":
-                var get57: SpriteLib = Assets.lib.get("atlas/leapingDuelyst.atlas");
+                var lib56: SpriteLib = Assets.lib.get("atlas/leapingDuelyst.atlas");
                 var centerFactorX60: Null<Float> = 0.5;
                 var centerFactorY60: Null<Float> = cast 0;
                 var rpSmooth46: Null<Bool> = null;
@@ -2499,7 +2499,7 @@ class Assets {
                 if (centerFactorX60 == null) {
                     centerFactorX60 = 0.0;
                 }
-                var hSprite60: HSprite = new HSprite(get57, "idle", 0, null);
+                var hSprite60: HSprite = new HSprite(lib56, "idle", 0, null);
                 if (rpParent46 != null) {
                     rpParent46.addChild(hSprite60);
                 }
@@ -2514,7 +2514,7 @@ class Assets {
                 spr = hSprite60;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.leapingDuelyst_n);
             case "Librarian":
-                var get58: SpriteLib = Assets.lib.get("atlas/Librarian.atlas");
+                var lib57: SpriteLib = Assets.lib.get("atlas/Librarian.atlas");
                 var centerFactorX61: Null<Float> = 0.5;
                 var centerFactorY61: Null<Float> = cast 0;
                 var rpSmooth45: Null<Bool> = null;
@@ -2525,7 +2525,7 @@ class Assets {
                 if (centerFactorX61 == null) {
                     centerFactorX61 = 0.0;
                 }
-                var hSprite61: HSprite = new HSprite(get58, "idle", 0, null);
+                var hSprite61: HSprite = new HSprite(lib57, "idle", 0, null);
                 if (rpParent45 != null) {
                     rpParent45.addChild(hSprite61);
                 }
@@ -2540,7 +2540,7 @@ class Assets {
                 spr = hSprite61;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Librarian0_n);
             case "Mage360":
-                var get59: SpriteLib = Assets.lib.get("atlas/mago360.atlas");
+                var lib58: SpriteLib = Assets.lib.get("atlas/mago360.atlas");
                 var centerFactorX62: Null<Float> = 0.5;
                 var centerFactorY62: Null<Float> = cast 0;
                 var rpSmooth44: Null<Bool> = null;
@@ -2551,7 +2551,7 @@ class Assets {
                 if (centerFactorX62 == null) {
                     centerFactorX62 = 0.0;
                 }
-                var hSprite62: HSprite = new HSprite(get59, "idle", 0, null);
+                var hSprite62: HSprite = new HSprite(lib58, "idle", 0, null);
                 if (rpParent44 != null) {
                     rpParent44.addChild(hSprite62);
                 }
@@ -2566,7 +2566,7 @@ class Assets {
                 spr = hSprite62;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.mago360_n);
             case "Medusa":
-                var get60: SpriteLib = Assets.lib.get("atlas/Medusa.atlas");
+                var lib59: SpriteLib = Assets.lib.get("atlas/Medusa.atlas");
                 var centerFactorX63: Null<Float> = 0.5;
                 var centerFactorY63: Null<Float> = cast 0;
                 var rpSmooth43: Null<Bool> = null;
@@ -2577,7 +2577,7 @@ class Assets {
                 if (centerFactorX63 == null) {
                     centerFactorX63 = 0.0;
                 }
-                var hSprite63: HSprite = new HSprite(get60, "Idle", 0, null);
+                var hSprite63: HSprite = new HSprite(lib59, "Idle", 0, null);
                 if (rpParent43 != null) {
                     rpParent43.addChild(hSprite63);
                 }
@@ -2592,7 +2592,7 @@ class Assets {
                 spr = hSprite63;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Medusa0_n);
             case "Merman":
-                var get61: SpriteLib = Assets.lib.get("atlas/Merman.atlas");
+                var lib60: SpriteLib = Assets.lib.get("atlas/Merman.atlas");
                 var centerFactorX64: Null<Float> = 0.5;
                 var centerFactorY64: Null<Float> = cast 0;
                 var rpSmooth42: Null<Bool> = null;
@@ -2603,7 +2603,7 @@ class Assets {
                 if (centerFactorX64 == null) {
                     centerFactorX64 = 0.0;
                 }
-                var hSprite64: HSprite = new HSprite(get61, "idle", 0, null);
+                var hSprite64: HSprite = new HSprite(lib60, "idle", 0, null);
                 if (rpParent42 != null) {
                     rpParent42.addChild(hSprite64);
                 }
@@ -2618,7 +2618,7 @@ class Assets {
                 spr = hSprite64;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Merman0_n);
             case "Mimic":
-                var get62: SpriteLib = Assets.lib.get("atlas/Mimic.atlas");
+                var lib61: SpriteLib = Assets.lib.get("atlas/Mimic.atlas");
                 var centerFactorX65: Null<Float> = 0.5;
                 var centerFactorY65: Null<Float> = cast 0;
                 var rpSmooth41: Null<Bool> = null;
@@ -2629,7 +2629,7 @@ class Assets {
                 if (centerFactorX65 == null) {
                     centerFactorX65 = 0.0;
                 }
-                var hSprite65: HSprite = new HSprite(get62, "idle", 0, null);
+                var hSprite65: HSprite = new HSprite(lib61, "idle", 0, null);
                 if (rpParent41 != null) {
                     rpParent41.addChild(hSprite65);
                 }
@@ -2644,7 +2644,7 @@ class Assets {
                 spr = hSprite65;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Mimic0_n);
             case "MiniWerewolf":
-                var get63: SpriteLib = Assets.lib.get("atlas/werewolf.atlas");
+                var lib62: SpriteLib = Assets.lib.get("atlas/werewolf.atlas");
                 var centerFactorX66: Null<Float> = 0.5;
                 var centerFactorY66: Null<Float> = cast 0;
                 var rpSmooth40: Null<Bool> = null;
@@ -2655,7 +2655,7 @@ class Assets {
                 if (centerFactorX66 == null) {
                     centerFactorX66 = 0.0;
                 }
-                var hSprite66: HSprite = new HSprite(get63, "idle", 0, null);
+                var hSprite66: HSprite = new HSprite(lib62, "idle", 0, null);
                 if (rpParent40 != null) {
                     rpParent40.addChild(hSprite66);
                 }
@@ -2670,7 +2670,7 @@ class Assets {
                 spr = hSprite66;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.werewolf0_n);
             case "Minimoth":
-                var get64: SpriteLib = Assets.lib.get("atlas/Minimoth.atlas");
+                var lib63: SpriteLib = Assets.lib.get("atlas/Minimoth.atlas");
                 var centerFactorX67: Null<Float> = 0.5;
                 var centerFactorY67: Null<Float> = cast 0;
                 var rpSmooth39: Null<Bool> = null;
@@ -2681,7 +2681,7 @@ class Assets {
                 if (centerFactorX67 == null) {
                     centerFactorX67 = 0.0;
                 }
-                var hSprite67: HSprite = new HSprite(get64, "idle", 0, null);
+                var hSprite67: HSprite = new HSprite(lib63, "idle", 0, null);
                 if (rpParent39 != null) {
                     rpParent39.addChild(hSprite67);
                 }
@@ -2696,7 +2696,7 @@ class Assets {
                 spr = hSprite67;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Minimoth0_n);
             case "Necromant":
-                var get65: SpriteLib = Assets.lib.get("atlas/Necromant.atlas");
+                var lib64: SpriteLib = Assets.lib.get("atlas/Necromant.atlas");
                 var centerFactorX68: Null<Float> = 0.5;
                 var centerFactorY68: Null<Float> = cast 0;
                 var rpSmooth38: Null<Bool> = null;
@@ -2707,7 +2707,7 @@ class Assets {
                 if (centerFactorX68 == null) {
                     centerFactorX68 = 0.0;
                 }
-                var hSprite68: HSprite = new HSprite(get65, "idle", 0, null);
+                var hSprite68: HSprite = new HSprite(lib64, "idle", 0, null);
                 if (rpParent38 != null) {
                     rpParent38.addChild(hSprite68);
                 }
@@ -2722,7 +2722,7 @@ class Assets {
                 spr = hSprite68;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Necromant0_n);
             case "Ninja":
-                var get66: SpriteLib = Assets.lib.get("atlas/ninja.atlas");
+                var lib65: SpriteLib = Assets.lib.get("atlas/ninja.atlas");
                 var centerFactorX69: Null<Float> = 0.5;
                 var centerFactorY69: Null<Float> = cast 0;
                 var rpSmooth37: Null<Bool> = null;
@@ -2733,7 +2733,7 @@ class Assets {
                 if (centerFactorX69 == null) {
                     centerFactorX69 = 0.0;
                 }
-                var hSprite69: HSprite = new HSprite(get66, "idle", 0, null);
+                var hSprite69: HSprite = new HSprite(lib65, "idle", 0, null);
                 if (rpParent37 != null) {
                     rpParent37.addChild(hSprite69);
                 }
@@ -2748,7 +2748,7 @@ class Assets {
                 spr = hSprite69;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.ninja_n);
             case "OrbLauncher":
-                var get67: SpriteLib = Assets.lib.get("atlas/rockLauncher.atlas");
+                var lib66: SpriteLib = Assets.lib.get("atlas/rockLauncher.atlas");
                 var centerFactorX70: Null<Float> = 0.5;
                 var centerFactorY70: Null<Float> = cast 0;
                 var rpSmooth36: Null<Bool> = null;
@@ -2759,7 +2759,7 @@ class Assets {
                 if (centerFactorX70 == null) {
                     centerFactorX70 = 0.0;
                 }
-                var hSprite70: HSprite = new HSprite(get67, "idle", 0, null);
+                var hSprite70: HSprite = new HSprite(lib66, "idle", 0, null);
                 if (rpParent36 != null) {
                     rpParent36.addChild(hSprite70);
                 }
@@ -2774,7 +2774,7 @@ class Assets {
                 spr = hSprite70;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.rockLauncher_n);
             case "PirateChief":
-                var get68: SpriteLib = Assets.lib.get("atlas/pirate.atlas");
+                var lib67: SpriteLib = Assets.lib.get("atlas/pirate.atlas");
                 var centerFactorX71: Null<Float> = 0.5;
                 var centerFactorY71: Null<Float> = cast 0;
                 var rpSmooth35: Null<Bool> = null;
@@ -2785,7 +2785,7 @@ class Assets {
                 if (centerFactorX71 == null) {
                     centerFactorX71 = 0.0;
                 }
-                var hSprite71: HSprite = new HSprite(get68, "idle", 0, null);
+                var hSprite71: HSprite = new HSprite(lib67, "idle", 0, null);
                 if (rpParent35 != null) {
                     rpParent35.addChild(hSprite71);
                 }
@@ -2800,7 +2800,7 @@ class Assets {
                 spr = hSprite71;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.pirate_n);
             case "Pitcher":
-                var get69: SpriteLib = Assets.lib.get("atlas/Laurel.atlas");
+                var lib68: SpriteLib = Assets.lib.get("atlas/Laurel.atlas");
                 var centerFactorX72: Null<Float> = 0.5;
                 var centerFactorY72: Null<Float> = cast 0;
                 var rpSmooth34: Null<Bool> = null;
@@ -2811,7 +2811,7 @@ class Assets {
                 if (centerFactorX72 == null) {
                     centerFactorX72 = 0.0;
                 }
-                var hSprite72: HSprite = new HSprite(get69, "idle", 0, null);
+                var hSprite72: HSprite = new HSprite(lib68, "idle", 0, null);
                 if (rpParent34 != null) {
                     rpParent34.addChild(hSprite72);
                 }
@@ -2826,7 +2826,7 @@ class Assets {
                 spr = hSprite72;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Laurel0_n);
             case "Rampager":
-                var get70: SpriteLib = Assets.lib.get("atlas/Rampager.atlas");
+                var lib69: SpriteLib = Assets.lib.get("atlas/Rampager.atlas");
                 var centerFactorX73: Null<Float> = 0.5;
                 var centerFactorY73: Null<Float> = cast 0;
                 var rpSmooth33: Null<Bool> = null;
@@ -2837,7 +2837,7 @@ class Assets {
                 if (centerFactorX73 == null) {
                     centerFactorX73 = 0.0;
                 }
-                var hSprite73: HSprite = new HSprite(get70, "idle", 0, null);
+                var hSprite73: HSprite = new HSprite(lib69, "idle", 0, null);
                 if (rpParent33 != null) {
                     rpParent33.addChild(hSprite73);
                 }
@@ -2852,7 +2852,7 @@ class Assets {
                 spr = hSprite73;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Rampager0_n);
             case "Rat":
-                var get71: SpriteLib = Assets.lib.get("atlas/Rat.atlas");
+                var lib70: SpriteLib = Assets.lib.get("atlas/Rat.atlas");
                 var centerFactorX74: Null<Float> = 0.5;
                 var centerFactorY74: Null<Float> = cast 0;
                 var rpSmooth32: Null<Bool> = null;
@@ -2863,7 +2863,7 @@ class Assets {
                 if (centerFactorX74 == null) {
                     centerFactorX74 = 0.0;
                 }
-                var hSprite74: HSprite = new HSprite(get71, "idle", 0, null);
+                var hSprite74: HSprite = new HSprite(lib70, "idle", 0, null);
                 if (rpParent32 != null) {
                     rpParent32.addChild(hSprite74);
                 }
@@ -2878,7 +2878,7 @@ class Assets {
                 spr = hSprite74;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Rat0_n);
             case "Runner":
-                var get72: SpriteLib = Assets.lib.get("atlas/heroTracker.atlas");
+                var lib71: SpriteLib = Assets.lib.get("atlas/heroTracker.atlas");
                 var centerFactorX75: Null<Float> = 0.5;
                 var centerFactorY75: Null<Float> = cast 0;
                 var rpSmooth31: Null<Bool> = null;
@@ -2889,7 +2889,7 @@ class Assets {
                 if (centerFactorX75 == null) {
                     centerFactorX75 = 0.0;
                 }
-                var hSprite75: HSprite = new HSprite(get72, "idle", 0, null);
+                var hSprite75: HSprite = new HSprite(lib71, "idle", 0, null);
                 if (rpParent31 != null) {
                     rpParent31.addChild(hSprite75);
                 }
@@ -2904,7 +2904,7 @@ class Assets {
                 spr = hSprite75;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.heroTracker_n);
             case "S_Fly":
-                var get73: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
+                var lib72: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
                 var centerFactorX76: Null<Float> = 0.5;
                 var centerFactorY76: Null<Float> = cast 0;
                 var rpSmooth30: Null<Bool> = null;
@@ -2915,7 +2915,7 @@ class Assets {
                 if (centerFactorX76 == null) {
                     centerFactorX76 = 0.0;
                 }
-                var hSprite76: HSprite = new HSprite(get73, "fly", 0, null);
+                var hSprite76: HSprite = new HSprite(lib72, "fly", 0, null);
                 if (rpParent30 != null) {
                     rpParent30.addChild(hSprite76);
                 }
@@ -2938,11 +2938,11 @@ class Assets {
                 if (value == null) {
                     value2 = 1.0;
                 }
-                var n: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 3509645;
-                sprColor.x = (n >> 16 & 255) / 255.0;
-                sprColor.y = (n >> 8 & 255) / 255.0;
-                sprColor.z = (n & 255) / 255.0;
-                sprColor.w = (n >>> 24) / 255.0;
+                var color: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 3509645;
+                sprColor.x = (color >> 16 & 255) / 255.0;
+                sprColor.y = (color >> 8 & 255) / 255.0;
+                sprColor.z = (color & 255) / 255.0;
+                sprColor.w = (color >>> 24) / 255.0;
                 var value3: Null<Float> = 0.7;
                 var value4: Null<Float> = null;
                 if (value3 == null) {
@@ -2959,7 +2959,7 @@ class Assets {
                 var value7: Float = cast(value3, Float) * blue / 255.0;
                 spr.set_colorMatrix(h3d.Matrix.L([cast(value4, Float) + value5, value6, value7, 0.0, value5, cast(value4, Float) + value6, value7, 0.0, value5, value6, cast(value4, Float) + value7, 0.0, 0.0, 0.0, 0.0, 1.0]));
             case "S_ProtectorMushroom":
-                var get74: SpriteLib = Assets.lib.get("atlas/Hardypet.atlas");
+                var lib73: SpriteLib = Assets.lib.get("atlas/Hardypet.atlas");
                 var centerFactorX77: Null<Float> = 0.5;
                 var centerFactorY77: Null<Float> = cast 0;
                 var rpSmooth29: Null<Bool> = null;
@@ -2970,7 +2970,7 @@ class Assets {
                 if (centerFactorX77 == null) {
                     centerFactorX77 = 0.0;
                 }
-                var hSprite77: HSprite = new HSprite(get74, "idle", 0, null);
+                var hSprite77: HSprite = new HSprite(lib73, "idle", 0, null);
                 if (rpParent29 != null) {
                     rpParent29.addChild(hSprite77);
                 }
@@ -3033,7 +3033,7 @@ class Assets {
                 }
                 spr = hSprite79;
             case "S_ZombieFly":
-                var get75: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
+                var lib74: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
                 var centerFactorX80: Null<Float> = 0.5;
                 var centerFactorY80: Null<Float> = cast 0;
                 var rpSmooth26: Null<Bool> = null;
@@ -3044,7 +3044,7 @@ class Assets {
                 if (centerFactorX80 == null) {
                     centerFactorX80 = 0.0;
                 }
-                var hSprite80: HSprite = new HSprite(get75, "fly", 0, null);
+                var hSprite80: HSprite = new HSprite(lib74, "fly", 0, null);
                 if (rpParent26 != null) {
                     rpParent26.addChild(hSprite80);
                 }
@@ -3067,11 +3067,11 @@ class Assets {
                 if (value8 == null) {
                     value9 = 1.0;
                 }
-                var n2: Int = Std.int(cast(value9, Float) * 255.0) << 24 | 11577190;
-                sprColor2.x = (n2 >> 16 & 255) / 255.0;
-                sprColor2.y = (n2 >> 8 & 255) / 255.0;
-                sprColor2.z = (n2 & 255) / 255.0;
-                sprColor2.w = (n2 >>> 24) / 255.0;
+                var color2: Int = Std.int(cast(value9, Float) * 255.0) << 24 | 11577190;
+                sprColor2.x = (color2 >> 16 & 255) / 255.0;
+                sprColor2.y = (color2 >> 8 & 255) / 255.0;
+                sprColor2.z = (color2 & 255) / 255.0;
+                sprColor2.w = (color2 >>> 24) / 255.0;
                 var value10: Null<Float> = 0.7;
                 var value11: Null<Float> = null;
                 if (value10 == null) {
@@ -3088,7 +3088,7 @@ class Assets {
                 var value14: Float = cast(value10, Float) * blue / 255.0;
                 spr.set_colorMatrix(h3d.Matrix.L([cast(value11, Float) + value12, value13, value14, 0.0, value12, cast(value11, Float) + value13, value14, 0.0, value12, value13, cast(value11, Float) + value14, 0.0, 0.0, 0.0, 0.0, 1.0]));
             case "Samurai":
-                var get76: SpriteLib = Assets.lib.get("atlas/Samurai.atlas");
+                var lib75: SpriteLib = Assets.lib.get("atlas/Samurai.atlas");
                 var centerFactorX81: Null<Float> = 0.5;
                 var centerFactorY81: Null<Float> = cast 0;
                 var rpSmooth25: Null<Bool> = null;
@@ -3099,7 +3099,7 @@ class Assets {
                 if (centerFactorX81 == null) {
                     centerFactorX81 = 0.0;
                 }
-                var hSprite81: HSprite = new HSprite(get76, "idle", 0, null);
+                var hSprite81: HSprite = new HSprite(lib75, "idle", 0, null);
                 if (rpParent25 != null) {
                     rpParent25.addChild(hSprite81);
                 }
@@ -3138,7 +3138,7 @@ class Assets {
                 }
                 spr = hSprite82;
             case "Scorpio":
-                var get77: SpriteLib = Assets.lib.get("atlas/spitter.atlas");
+                var lib76: SpriteLib = Assets.lib.get("atlas/spitter.atlas");
                 var centerFactorX83: Null<Float> = 0.5;
                 var centerFactorY83: Null<Float> = cast 0;
                 var rpSmooth23: Null<Bool> = null;
@@ -3149,7 +3149,7 @@ class Assets {
                 if (centerFactorX83 == null) {
                     centerFactorX83 = 0.0;
                 }
-                var hSprite83: HSprite = new HSprite(get77, "idle", 0, null);
+                var hSprite83: HSprite = new HSprite(lib76, "idle", 0, null);
                 if (rpParent23 != null) {
                     rpParent23.addChild(hSprite83);
                 }
@@ -3164,7 +3164,7 @@ class Assets {
                 spr = hSprite83;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.spitter_n);
             case "Shield":
-                var get78: SpriteLib = Assets.lib.get("atlas/zombieShield.atlas");
+                var lib77: SpriteLib = Assets.lib.get("atlas/zombieShield.atlas");
                 var centerFactorX84: Null<Float> = 0.5;
                 var centerFactorY84: Null<Float> = cast 0;
                 var rpSmooth22: Null<Bool> = null;
@@ -3175,7 +3175,7 @@ class Assets {
                 if (centerFactorX84 == null) {
                     centerFactorX84 = 0.0;
                 }
-                var hSprite84: HSprite = new HSprite(get78, "idle", 0, null);
+                var hSprite84: HSprite = new HSprite(lib77, "idle", 0, null);
                 if (rpParent22 != null) {
                     rpParent22.addChild(hSprite84);
                 }
@@ -3214,7 +3214,7 @@ class Assets {
                 }
                 spr = hSprite85;
             case "Shocker":
-                var get79: SpriteLib = Assets.lib.get("atlas/shocker.atlas");
+                var lib78: SpriteLib = Assets.lib.get("atlas/shocker.atlas");
                 var centerFactorX86: Null<Float> = 0.5;
                 var centerFactorY86: Null<Float> = cast 0;
                 var rpSmooth20: Null<Bool> = null;
@@ -3225,7 +3225,7 @@ class Assets {
                 if (centerFactorX86 == null) {
                     centerFactorX86 = 0.0;
                 }
-                var hSprite86: HSprite = new HSprite(get79, "idle", 0, null);
+                var hSprite86: HSprite = new HSprite(lib78, "idle", 0, null);
                 if (rpParent20 != null) {
                     rpParent20.addChild(hSprite86);
                 }
@@ -3240,7 +3240,7 @@ class Assets {
                 spr = hSprite86;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.shocker_n);
             case "ShopMimic":
-                var get80: SpriteLib = Assets.lib.get("atlas/ShopMimic.atlas");
+                var lib79: SpriteLib = Assets.lib.get("atlas/ShopMimic.atlas");
                 var centerFactorX87: Null<Float> = 0.5;
                 var centerFactorY87: Null<Float> = cast 0;
                 var rpSmooth19: Null<Bool> = null;
@@ -3251,7 +3251,7 @@ class Assets {
                 if (centerFactorX87 == null) {
                     centerFactorX87 = 0.0;
                 }
-                var hSprite87: HSprite = new HSprite(get80, "idle", 0, null);
+                var hSprite87: HSprite = new HSprite(lib79, "idle", 0, null);
                 if (rpParent19 != null) {
                     rpParent19.addChild(hSprite87);
                 }
@@ -3266,7 +3266,7 @@ class Assets {
                 spr = hSprite87;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.ShopMimic0_n);
             case "SoreLooser":
-                var get81: SpriteLib = Assets.lib.get("atlas/soreLooser.atlas");
+                var lib80: SpriteLib = Assets.lib.get("atlas/soreLooser.atlas");
                 var centerFactorX88: Null<Float> = 0.5;
                 var centerFactorY88: Null<Float> = cast 0;
                 var rpSmooth18: Null<Bool> = null;
@@ -3277,7 +3277,7 @@ class Assets {
                 if (centerFactorX88 == null) {
                     centerFactorX88 = 0.0;
                 }
-                var hSprite88: HSprite = new HSprite(get81, "idle", 0, null);
+                var hSprite88: HSprite = new HSprite(lib80, "idle", 0, null);
                 if (rpParent18 != null) {
                     rpParent18.addChild(hSprite88);
                 }
@@ -3316,7 +3316,7 @@ class Assets {
                 }
                 spr = hSprite89;
             case "Spawnling":
-                var get82: SpriteLib = Assets.lib.get("atlas/limon.atlas");
+                var lib81: SpriteLib = Assets.lib.get("atlas/limon.atlas");
                 var centerFactorX90: Null<Float> = 0.5;
                 var centerFactorY90: Null<Float> = cast 0;
                 var rpSmooth16: Null<Bool> = null;
@@ -3327,7 +3327,7 @@ class Assets {
                 if (centerFactorX90 == null) {
                     centerFactorX90 = 0.0;
                 }
-                var hSprite90: HSprite = new HSprite(get82, "idle", 0, null);
+                var hSprite90: HSprite = new HSprite(lib81, "idle", 0, null);
                 if (rpParent16 != null) {
                     rpParent16.addChild(hSprite90);
                 }
@@ -3342,7 +3342,7 @@ class Assets {
                 spr = hSprite90;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.limon_n);
             case "SpikedSatyr":
-                var get83: SpriteLib = Assets.lib.get("atlas/satyrSpike.atlas");
+                var lib82: SpriteLib = Assets.lib.get("atlas/satyrSpike.atlas");
                 var centerFactorX91: Null<Float> = 0.5;
                 var centerFactorY91: Null<Float> = cast 0;
                 var rpSmooth15: Null<Bool> = null;
@@ -3353,7 +3353,7 @@ class Assets {
                 if (centerFactorX91 == null) {
                     centerFactorX91 = 0.0;
                 }
-                var hSprite91: HSprite = new HSprite(get83, "idle", 0, null);
+                var hSprite91: HSprite = new HSprite(lib82, "idle", 0, null);
                 if (rpParent15 != null) {
                     rpParent15.addChild(hSprite91);
                 }
@@ -3368,7 +3368,7 @@ class Assets {
                 spr = hSprite91;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.satyrSpike_n);
             case "Spiker":
-                var get84: SpriteLib = Assets.lib.get("atlas/mushroom.atlas");
+                var lib83: SpriteLib = Assets.lib.get("atlas/mushroom.atlas");
                 var centerFactorX92: Null<Float> = 0.5;
                 var centerFactorY92: Null<Float> = cast 0;
                 var rpSmooth14: Null<Bool> = null;
@@ -3379,7 +3379,7 @@ class Assets {
                 if (centerFactorX92 == null) {
                     centerFactorX92 = 0.0;
                 }
-                var hSprite92: HSprite = new HSprite(get84, "idle", 0, null);
+                var hSprite92: HSprite = new HSprite(lib83, "idle", 0, null);
                 if (rpParent14 != null) {
                     rpParent14.addChild(hSprite92);
                 }
@@ -3394,7 +3394,7 @@ class Assets {
                 spr = hSprite92;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.mushroom_n);
             case "Spinner":
-                var get85: SpriteLib = Assets.lib.get("atlas/spinner.atlas");
+                var lib84: SpriteLib = Assets.lib.get("atlas/spinner.atlas");
                 var centerFactorX93: Null<Float> = 0.5;
                 var centerFactorY93: Null<Float> = cast 0;
                 var rpSmooth13: Null<Bool> = null;
@@ -3405,7 +3405,7 @@ class Assets {
                 if (centerFactorX93 == null) {
                     centerFactorX93 = 0.0;
                 }
-                var hSprite93: HSprite = new HSprite(get85, "idle", 0, null);
+                var hSprite93: HSprite = new HSprite(lib84, "idle", 0, null);
                 if (rpParent13 != null) {
                     rpParent13.addChild(hSprite93);
                 }
@@ -3420,7 +3420,7 @@ class Assets {
                 spr = hSprite93;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.spinner_n);
             case "StompSkeleton":
-                var get86: SpriteLib = Assets.lib.get("atlas/StompSkeleton.atlas");
+                var lib85: SpriteLib = Assets.lib.get("atlas/StompSkeleton.atlas");
                 var centerFactorX94: Null<Float> = 0.5;
                 var centerFactorY94: Null<Float> = cast 0;
                 var rpSmooth12: Null<Bool> = null;
@@ -3431,7 +3431,7 @@ class Assets {
                 if (centerFactorX94 == null) {
                     centerFactorX94 = 0.0;
                 }
-                var hSprite94: HSprite = new HSprite(get86, "idle", 0, null);
+                var hSprite94: HSprite = new HSprite(lib85, "idle", 0, null);
                 if (rpParent12 != null) {
                     rpParent12.addChild(hSprite94);
                 }
@@ -3446,7 +3446,7 @@ class Assets {
                 spr = hSprite94;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.StompSkeleton0_n);
             case "Stomper":
-                var get87: SpriteLib = Assets.lib.get("atlas/stomper.atlas");
+                var lib86: SpriteLib = Assets.lib.get("atlas/stomper.atlas");
                 var centerFactorX95: Null<Float> = 0.5;
                 var centerFactorY95: Null<Float> = cast 0;
                 var rpSmooth11: Null<Bool> = null;
@@ -3457,7 +3457,7 @@ class Assets {
                 if (centerFactorX95 == null) {
                     centerFactorX95 = 0.0;
                 }
-                var hSprite95: HSprite = new HSprite(get87, "idle", 0, null);
+                var hSprite95: HSprite = new HSprite(lib86, "idle", 0, null);
                 if (rpParent11 != null) {
                     rpParent11.addChild(hSprite95);
                 }
@@ -3472,7 +3472,7 @@ class Assets {
                 spr = hSprite95;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.stomper0_n);
             case "ThrowableMushroom":
-                var get88: SpriteLib = Assets.lib.get("atlas/Hardy.atlas");
+                var lib87: SpriteLib = Assets.lib.get("atlas/Hardy.atlas");
                 var centerFactorX96: Null<Float> = 0.5;
                 var centerFactorY96: Null<Float> = cast 0;
                 var rpSmooth10: Null<Bool> = null;
@@ -3483,7 +3483,7 @@ class Assets {
                 if (centerFactorX96 == null) {
                     centerFactorX96 = 0.0;
                 }
-                var hSprite96: HSprite = new HSprite(get88, "idle", 0, null);
+                var hSprite96: HSprite = new HSprite(lib87, "idle", 0, null);
                 if (rpParent10 != null) {
                     rpParent10.addChild(hSprite96);
                 }
@@ -3498,7 +3498,7 @@ class Assets {
                 spr = hSprite96;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Hardy0_n);
             case "Tick":
-                var get89: SpriteLib = Assets.lib.get("atlas/Tick.atlas");
+                var lib88: SpriteLib = Assets.lib.get("atlas/Tick.atlas");
                 var centerFactorX97: Null<Float> = 0.5;
                 var centerFactorY97: Null<Float> = cast 0;
                 var rpSmooth9: Null<Bool> = null;
@@ -3509,7 +3509,7 @@ class Assets {
                 if (centerFactorX97 == null) {
                     centerFactorX97 = 0.0;
                 }
-                var hSprite97: HSprite = new HSprite(get89, "idle", 0, null);
+                var hSprite97: HSprite = new HSprite(lib88, "idle", 0, null);
                 if (rpParent9 != null) {
                     rpParent9.addChild(hSprite97);
                 }
@@ -3524,7 +3524,7 @@ class Assets {
                 spr = hSprite97;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.Tick0_n);
             case "TimeKeeper":
-                var get90: SpriteLib = Assets.lib.get("atlas/timeKeeper.atlas");
+                var lib89: SpriteLib = Assets.lib.get("atlas/timeKeeper.atlas");
                 var centerFactorX98: Null<Float> = 0.5;
                 var centerFactorY98: Null<Float> = cast 0;
                 var rpSmooth8: Null<Bool> = null;
@@ -3535,7 +3535,7 @@ class Assets {
                 if (centerFactorX98 == null) {
                     centerFactorX98 = 0.0;
                 }
-                var hSprite98: HSprite = new HSprite(get90, "idle", 0, null);
+                var hSprite98: HSprite = new HSprite(lib89, "idle", 0, null);
                 if (rpParent8 != null) {
                     rpParent8.addChild(hSprite98);
                 }
@@ -3550,7 +3550,7 @@ class Assets {
                 spr = hSprite98;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.timeKeeper0_n);
             case "TimeKeeperBot":
-                var get91: SpriteLib = Assets.lib.get("atlas/TimeKeeperBot.atlas");
+                var lib90: SpriteLib = Assets.lib.get("atlas/TimeKeeperBot.atlas");
                 var centerFactorX99: Null<Float> = 0.5;
                 var centerFactorY99: Null<Float> = cast 0;
                 var rpSmooth7: Null<Bool> = null;
@@ -3561,7 +3561,7 @@ class Assets {
                 if (centerFactorX99 == null) {
                     centerFactorX99 = 0.0;
                 }
-                var hSprite99: HSprite = new HSprite(get91, "idle", 0, null);
+                var hSprite99: HSprite = new HSprite(lib90, "idle", 0, null);
                 if (rpParent7 != null) {
                     rpParent7.addChild(hSprite99);
                 }
@@ -3576,7 +3576,7 @@ class Assets {
                 spr = hSprite99;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.TimeKeeperBot0_n);
             case "U28_Steal":
-                var get92: SpriteLib = Assets.lib.get("atlas/guillainThief.atlas");
+                var lib91: SpriteLib = Assets.lib.get("atlas/guillainThief.atlas");
                 var centerFactorX100: Null<Float> = 0.5;
                 var centerFactorY100: Null<Float> = cast 0;
                 var rpSmooth6: Null<Bool> = null;
@@ -3587,7 +3587,7 @@ class Assets {
                 if (centerFactorX100 == null) {
                     centerFactorX100 = 0.0;
                 }
-                var hSprite100: HSprite = new HSprite(get92, "idle", 0, null);
+                var hSprite100: HSprite = new HSprite(lib91, "idle", 0, null);
                 if (rpParent6 != null) {
                     rpParent6.addChild(hSprite100);
                 }
@@ -3602,7 +3602,7 @@ class Assets {
                 spr = hSprite100;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.zombie0_n);
             case "U28_VacuumCleaner":
-                var get93: SpriteLib = Assets.lib.get("atlas/GoldGorgerSmall.atlas");
+                var lib92: SpriteLib = Assets.lib.get("atlas/GoldGorgerSmall.atlas");
                 var centerFactorX101: Null<Float> = 0.5;
                 var centerFactorY101: Null<Float> = cast 0;
                 var rpSmooth5: Null<Bool> = null;
@@ -3613,7 +3613,7 @@ class Assets {
                 if (centerFactorX101 == null) {
                     centerFactorX101 = 0.0;
                 }
-                var hSprite101: HSprite = new HSprite(get93, "Idle", 0, null);
+                var hSprite101: HSprite = new HSprite(lib92, "Idle", 0, null);
                 if (rpParent5 != null) {
                     rpParent5.addChild(hSprite101);
                 }
@@ -3628,7 +3628,7 @@ class Assets {
                 spr = hSprite101;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.golem_n);
             case "Werewolf":
-                var get94: SpriteLib = Assets.lib.get("atlas/werewolf.atlas");
+                var lib93: SpriteLib = Assets.lib.get("atlas/werewolf.atlas");
                 var centerFactorX102: Null<Float> = 0.5;
                 var centerFactorY102: Null<Float> = cast 0;
                 var rpSmooth4: Null<Bool> = null;
@@ -3639,7 +3639,7 @@ class Assets {
                 if (centerFactorX102 == null) {
                     centerFactorX102 = 0.0;
                 }
-                var hSprite102: HSprite = new HSprite(get94, "idle", 0, null);
+                var hSprite102: HSprite = new HSprite(lib93, "idle", 0, null);
                 if (rpParent4 != null) {
                     rpParent4.addChild(hSprite102);
                 }
@@ -3654,7 +3654,7 @@ class Assets {
                 spr = hSprite102;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.werewolf0_n);
             case "Worm":
-                var get95: SpriteLib = Assets.lib.get("atlas/unstableWorm.atlas");
+                var lib94: SpriteLib = Assets.lib.get("atlas/unstableWorm.atlas");
                 var centerFactorX103: Null<Float> = 0.5;
                 var centerFactorY103: Null<Float> = cast 0;
                 var rpSmooth3: Null<Bool> = null;
@@ -3665,7 +3665,7 @@ class Assets {
                 if (centerFactorX103 == null) {
                     centerFactorX103 = 0.0;
                 }
-                var hSprite103: HSprite = new HSprite(get95, "idle", 0, null);
+                var hSprite103: HSprite = new HSprite(lib94, "idle", 0, null);
                 if (rpParent3 != null) {
                     rpParent3.addChild(hSprite103);
                 }
@@ -3680,7 +3680,7 @@ class Assets {
                 spr = hSprite103;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.unstableWorm_n);
             case "WormZombie":
-                var get96: SpriteLib = Assets.lib.get("atlas/zombieWorm.atlas");
+                var lib95: SpriteLib = Assets.lib.get("atlas/zombieWorm.atlas");
                 var centerFactorX104: Null<Float> = 0.5;
                 var centerFactorY104: Null<Float> = cast 0;
                 var rpSmooth2: Null<Bool> = null;
@@ -3691,7 +3691,7 @@ class Assets {
                 if (centerFactorX104 == null) {
                     centerFactorX104 = 0.0;
                 }
-                var hSprite104: HSprite = new HSprite(get96, "idle", 0, null);
+                var hSprite104: HSprite = new HSprite(lib95, "idle", 0, null);
                 if (rpParent2 != null) {
                     rpParent2.addChild(hSprite104);
                 }
@@ -3706,7 +3706,7 @@ class Assets {
                 spr = hSprite104;
                 nrmTex = ImageExtender.toNormalMap(hxd.Res.atlas.zombieWorm_n);
             case "Zombie":
-                var get97: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
+                var lib96: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
                 var centerFactorX105: Null<Float> = 0.5;
                 var centerFactorY105: Null<Float> = cast 0;
                 var rpSmooth: Null<Bool> = null;
@@ -3717,7 +3717,7 @@ class Assets {
                 if (centerFactorX105 == null) {
                     centerFactorX105 = 0.0;
                 }
-                var hSprite105: HSprite = new HSprite(get97, "idle", 0, null);
+                var hSprite105: HSprite = new HSprite(lib96, "idle", 0, null);
                 if (rpParent != null) {
                     rpParent.addChild(hSprite105);
                 }

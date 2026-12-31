@@ -40,8 +40,8 @@ class Buer extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/buer.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.buer0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/buer.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.buer0_n));
         this.spr.get_anim().registerStateAnim("Atk", 4, null, function(): Bool {
         if (!this.cd.has("rushing")) {
             return this.cd.has("sRushing");
@@ -148,12 +148,12 @@ class Buer extends en.Mob {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
-                var n: Int;
-                n = this.cy + 1;
+                var belowCy: Int;
+                belowCy = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[cx2 + n * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -240,12 +240,12 @@ class Buer extends en.Mob {
                     }
                     var cx2: Int;
                     cx2 = this.cx;
-                    var n: Int;
-                    n = this.cy + 1;
+                    var belowCy: Int;
+                    belowCy = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -311,9 +311,9 @@ class Buer extends en.Mob {
             if (dir2 != dir) {
                 var aTarget2: Entity;
                 aTarget2 = this.aTarget;
-                var value: Float;
-                value = aTarget2.cx + aTarget2.xr - (this.cx + this.xr);
-                flag = (value < 0.0 ? -value : value) > 20.0;
+                var dx: Float;
+                dx = aTarget2.cx + aTarget2.xr - (this.cx + this.xr);
+                flag = (dx < 0.0 ? -dx : dx) > 20.0;
             } else {
                 flag = false;
             }
@@ -338,12 +338,12 @@ class Buer extends en.Mob {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
-                var n: Int;
-                n = this.cy + 1;
+                var belowCy: Int;
+                belowCy = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((levelMap2.hasColl(cx2, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag2 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -368,15 +368,15 @@ class Buer extends en.Mob {
         if ((flag2 || this.cd.has("onGroundRecent")) && !this.cd.has("teleJumping")) {
             this.dx += this.dir * cast(inf.props.speed, Float);
         }
-        var flag3: Bool;
+        var inRange: Bool;
         if (super.get_pf() != null) {
             var dir3: Int = this.dir;
-            var value2: Float;
+            var absDiff: Float;
             if (super.get_pf() == null) {
-                value2 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value3: Float;
-                value3 = this.cx + this.xr;
+                var cellX: Float;
+                cellX = this.cx + this.xr;
                 var left: Int;
                 if (dir3 == -1) {
                     left = super.get_pf().left;
@@ -385,58 +385,58 @@ class Buer extends en.Mob {
                     pf = super.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value4: Float;
-                value4 = value3 - left;
-                value2 = (value4 < 0.0 ? -value4 : value4);
+                var diff: Float;
+                diff = cellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            flag3 = value2 <= 1.5;
+            inRange = absDiff <= 1.5;
         } else {
-            flag3 = false;
+            inRange = false;
         }
-        var flag4: Bool;
-        if (flag3) {
+        var noColl: Bool;
+        if (inRange) {
             var pf2: Platform = super.get_pf();
             if (this.dir == -1) {
                 var lMap2: LevelMap;
                 lMap2 = pf2.lMap;
-                var n2: Int;
-                n2 = pf2.left - 1;
+                var prevLeft: Int;
+                prevLeft = pf2.left - 1;
                 var walkY2: Int;
                 walkY2 = pf2.walkY;
-                if (!(lMap2.hasColl(n2, walkY2))) {
+                if (!(lMap2.hasColl(prevLeft, walkY2))) {
                     var lMap3: LevelMap;
                     lMap3 = pf2.lMap;
-                    var n3: Int;
-                    n3 = pf2.left - 1;
-                    var n4: Int;
-                    n4 = pf2.walkY + 1;
-                    flag4 = !(lMap3.hasColl(n3, n4));
+                    var prevLeft: Int;
+                    prevLeft = pf2.left - 1;
+                    var belowWalkY: Int;
+                    belowWalkY = pf2.walkY + 1;
+                    noColl = !(lMap3.hasColl(prevLeft, belowWalkY));
                 } else {
-                    flag4 = false;
+                    noColl = false;
                 }
             } else {
                 var lMap4: LevelMap;
                 lMap4 = pf2.lMap;
-                var n5: Int;
-                n5 = pf2.left + pf2.wid - 1 + 1;
+                var cx: Int;
+                cx = pf2.left + pf2.wid - 1 + 1;
                 var walkY3: Int;
                 walkY3 = pf2.walkY;
-                if (!(lMap4.hasColl(n5, walkY3))) {
+                if (!(lMap4.hasColl(cx, walkY3))) {
                     var lMap5: LevelMap;
                     lMap5 = pf2.lMap;
-                    var n6: Int;
-                    n6 = pf2.left + pf2.wid - 1 + 1;
-                    var n7: Int;
-                    n7 = pf2.walkY + 1;
-                    flag4 = !(lMap5.hasColl(n6, n7));
+                    var cx: Int;
+                    cx = pf2.left + pf2.wid - 1 + 1;
+                    var belowWalkY: Int;
+                    belowWalkY = pf2.walkY + 1;
+                    noColl = !(lMap5.hasColl(cx, belowWalkY));
                 } else {
-                    flag4 = false;
+                    noColl = false;
                 }
             }
         } else {
-            flag4 = false;
+            noColl = false;
         }
-        if (flag4) {
+        if (noColl) {
             if (sRush) {
                 if (!this.cd.hasSetS("triedTelejump", 0.5, false)) {
                     this.teleJump.prepare(null);
@@ -459,21 +459,21 @@ class Buer extends en.Mob {
                 e2 = e.next();
                 var flag5: Bool;
                 if (e2.canBeHitBy(this)) {
-                    var value5: Float;
+                    var dist: Float;
                     if (e2 == null) {
-                        value5 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value6: Float;
-                        value6 = (this.cx + this.xr) * 24.0;
-                        var value7: Float;
-                        value7 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                        var value8: Float;
-                        value8 = (e2.cx + e2.xr) * 24.0;
-                        var value9: Float;
-                        value9 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                        value5 = Math.sqrt((value6 - value8) * (value6 - value8) + (value7 - value9) * (value7 - value9));
+                        var xPx: Float;
+                        xPx = (this.cx + this.xr) * 24.0;
+                        var centerY: Float;
+                        centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                        var eX: Float;
+                        eX = (e2.cx + e2.xr) * 24.0;
+                        var eCenterY: Float;
+                        eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                        dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                     }
-                    flag5 = value5 <= this.radius + e2.radius;
+                    flag5 = dist <= this.radius + e2.radius;
                 } else {
                     flag5 = false;
                 }
@@ -579,8 +579,8 @@ class Buer extends en.Mob {
         var curCx: Int = startCx;
         var curCy: Int = startCy;
         while (true) {
-            var value: Float = curCx - startCx;
-            if (!(Math.abs(value) < Math.abs(endCx - startCx))) {
+            var diff: Float = curCx - startCx;
+            if (!(Math.abs(diff) < Math.abs(endCx - startCx))) {
                 break;
             }
             while (curCy < endCy) {

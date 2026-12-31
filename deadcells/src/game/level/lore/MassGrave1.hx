@@ -55,17 +55,17 @@ class MassGrave1 extends LoreManager {
             flag = true;
         } else {
             var frames: Float = Math.ffloor(value * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("flies"));
-            if (get3 == null || !(frames < get3.frames) || !false) {
-                if (frames <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("flies"));
+            if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
+                if (frames <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd3.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd3.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get3 != null) {
-                        get3.frames = frames;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(#if deadcells_windows 843055104 #else 849346560 #end, frames);

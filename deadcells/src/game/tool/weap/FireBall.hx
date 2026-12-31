@@ -17,7 +17,7 @@ class FireBall extends tool.Cooldown.Weapon {
 
     public override function get_shootY(): Float {
         var owner: en.Hero = this.owner;
-        var value: Float = owner.cy + owner.yr;
+        var ownerCellY: Float = owner.cy + owner.yr;
         var cycle: Int = super.get_cycle();
         var n: Int = switch (cycle) {
             case 0: 9;
@@ -25,7 +25,7 @@ class FireBall extends tool.Cooldown.Weapon {
             case 2: 0;
             default: 0;
         }
-        return value * 24.0 - 36.0 + n;
+        return ownerCellY * 24.0 - 36.0 + n;
     }
 
     public override function onExecute(): Bool {
@@ -49,8 +49,8 @@ class FireBall extends tool.Cooldown.Weapon {
             value = 1.0;
         }
         b.removeAllLights(true);
-        var value2: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(glowColor, 1.2 * cast(value, Float), 5.0 * value2, 0.35);
+        var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
+        b.createLight(glowColor, 1.2 * cast(value, Float), 5.0 * rand, 0.35);
         var c: Int = super.get_cycle();
         b.beforeHit = (e, a) -> {
             if (e != null) {

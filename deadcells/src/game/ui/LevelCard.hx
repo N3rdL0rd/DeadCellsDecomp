@@ -127,11 +127,11 @@ class LevelCard {
             if (value == null) {
                 value = 1.0;
             }
-            var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-            bgColor.x = (n >> 16 & 255) / 255.0;
-            bgColor.y = (n >> 8 & 255) / 255.0;
-            bgColor.z = (n & 255) / 255.0;
-            bgColor.w = (n >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+            bgColor.x = (color >> 16 & 255) / 255.0;
+            bgColor.y = (color >> 8 & 255) / 255.0;
+            bgColor.z = (color & 255) / 255.0;
+            bgColor.w = (color >>> 24) / 255.0;
             bg.alpha = 0.5;
             bg.scaleX = width;
             bg.scaleY = height;

@@ -34,11 +34,11 @@ class BootlegBowman extends en.mob.BootlegBase {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedBow.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheadedBow0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedBow.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.BootlegBeheadedBow0_n));
         this.spr.get_anim().registerStateAnim("bootlegRaise", 12, 0.0, () -> this.hidden);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -47,8 +47,8 @@ class BootlegBowman extends en.mob.BootlegBase {
         var levelMap3: LevelMap;
         var flag2: Bool;
         if (this._level != null) {
-            get2 = this._level == null ? null : this._level.map;
-            if (get2 != null) {
+            levelMap4 = this._level == null ? null : this._level.map;
+            if (levelMap4 != null) {
                 levelMap = this._level == null ? null : this._level.map;
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
@@ -85,7 +85,7 @@ class BootlegBowman extends en.mob.BootlegBase {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -93,8 +93,8 @@ class BootlegBowman extends en.mob.BootlegBase {
         var flag: Bool;
         var levelMap3: LevelMap;
         if (this._level != null) {
-            get2 = this._level == null ? null : this._level.map;
-            if (get2 != null) {
+            levelMap4 = this._level == null ? null : this._level.map;
+            if (levelMap4 != null) {
                 levelMap = this._level == null ? null : this._level.map;
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     arg0Yr = this.yr;
@@ -168,18 +168,18 @@ class BootlegBowman extends en.mob.BootlegBase {
         this.bowAtk.dynOnExecute = function(value: Float): Void {
                 this.bowAtk.playReleaseSfx(null, null);
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
-                a.onHit = function(value: Entity, t: Entity) {
+                a.onHit = function(entity: Entity, t: Entity) {
                 t.cd.setF("arrowHit" + this.__uid, t.cd.baseFps, false);
             };
                 var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
                 for (i in 0...(this.elite ? 2 : 1)) {
-                    var value2: Null<Float>;
-                    value2 = 0.5;
-                    if (value2 == null) {
-                        value2 = 1.0;
+                    var spd: Null<Float>;
+                    spd = 0.5;
+                    if (spd == null) {
+                        spd = 1.0;
                     }
                     var b: en.Bullet;
-                    b = new en.Bullet(this, a, ang, value2, "smallArrow");
+                    b = new en.Bullet(this, a, ang, spd, "smallArrow");
                     b.init();
                     b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + i * 22);
                     this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
@@ -237,10 +237,10 @@ class BootlegBowman extends en.mob.BootlegBase {
     }
 
     public function isInDanger(): Bool {
-        var value: Float;
-        var value2: Float;
-        var value3: Float;
-        var value4: Float;
+        var dist: Float;
+        var distSq: Float;
+        var dx: Float;
+        var centerY: Float;
         var hero: en.Hero = pr.Game.ME.hero;
         if (hero == null) {
             return false;
@@ -250,18 +250,18 @@ class BootlegBowman extends en.mob.BootlegBase {
         }
         var dangerDist: Float = cast(this._infos.props.range, Float) * (hero.get_pf() == super.get_pf() ? 2 : 1) * (((this.cx + this.xr) * 24.0 < (hero.cx + hero.xr) * 24.0 ? -1 : 1) == hero.dir ? 1.5 : 1.0);
         if (hero == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
             if (hero == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                value3 = this.cx + this.xr - (hero.cx + hero.xr);
-                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
-                value2 = value3 * value3 + value4 * value4;
+                dx = this.cx + this.xr - (hero.cx + hero.xr);
+                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        return value < dangerDist;
+        return dist < dangerDist;
     }
 
     public function flee(): Void {
@@ -375,11 +375,11 @@ class BootlegBowman extends en.mob.BootlegBase {
                             if (spot != null) {
                                 var levelMap8: LevelMap = (owner._level == null ? null : owner._level.map);
                                 var spot2: Int = cast(spot, Int);
-                                var n4: Int = cx + n * levelMap8.wid;
-                                if (n4 >= levelMap8.fastSpots.length) {
+                                var cellIdx: Int = cx + n * levelMap8.wid;
+                                if (cellIdx >= levelMap8.fastSpots.length) {
                                     flag4 = false;
                                 } else {
-                                    var fastSpot: SpotFlags = levelMap8.fastSpots[n4];
+                                    var fastSpot: SpotFlags = levelMap8.fastSpots[cellIdx];
                                     var flag6: Bool;
                                     if (fastSpot != null && (31 < spot2 ? fastSpot.high : fastSpot.low) & 1 << spot2 != 0) { flag6 = true; } else { flag6 = false; }
                                     flag4 = flag6;
@@ -426,11 +426,11 @@ class BootlegBowman extends en.mob.BootlegBase {
                                 if (spot != null) {
                                     var levelMap12: LevelMap = (owner._level == null ? null : owner._level.map);
                                     var spot3: Int = cast(spot, Int);
-                                    var n5: Int = n2 + n3 * levelMap12.wid;
-                                    if (n5 >= levelMap12.fastSpots.length) {
+                                    var cellIdx: Int = n2 + n3 * levelMap12.wid;
+                                    if (cellIdx >= levelMap12.fastSpots.length) {
                                         flag8 = false;
                                     } else {
-                                        var fastSpot2: SpotFlags = levelMap12.fastSpots[n5];
+                                        var fastSpot2: SpotFlags = levelMap12.fastSpots[cellIdx];
                                         var flag10: Bool;
                                         if (fastSpot2 != null && (31 < spot3 ? fastSpot2.high : fastSpot2.low) & 1 << spot3 != 0) { flag10 = true; } else { flag10 = false; }
                                         flag8 = flag10;
@@ -450,11 +450,11 @@ class BootlegBowman extends en.mob.BootlegBase {
                     if (flag7) {
                         flag11 = false;
                     } else {
-                        var n6: Int = n3 - n;
-                        var n7: Int = n2 - cx;
-                        var n8: Int = (n6 < 0 ? -n6 : n6);
-                        var n9: Int = (n7 < 0 ? -n7 : n7);
-                        var flag12: Bool = n8 > n9;
+                        var diff: Int = n3 - n;
+                        var diff2: Int = n2 - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag12: Bool = absDiff > absDiff2;
                         if (flag12) {
                             var cx3: Int = cx;
                             cx = n;
@@ -471,11 +471,11 @@ class BootlegBowman extends en.mob.BootlegBase {
                             n = n3;
                             n3 = n11;
                         }
-                        var n12: Int = n2 - cx;
-                        var n13: Int = n3 - n;
-                        var n14: Int = (n13 < 0 ? -n13 : n13);
-                        var n15: Int = Math.floor(n14);
-                        var n16: Int = Math.floor(n12 / 2.0);
+                        var diff3: Int = n2 - cx;
+                        var diff4: Int = n3 - n;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var n16: Int = Math.floor(diff3 / 2.0);
                         var n17: Int = n;
                         var n18: Int = (n < n3 ? 1 : -1);
                         var flag13: Bool = true;
@@ -514,11 +514,11 @@ class BootlegBowman extends en.mob.BootlegBase {
                                         if (spot != null) {
                                             var levelMap16: LevelMap = (caster._level == null ? null : caster._level.map);
                                             var spot4: Int = cast(spot, Int);
-                                            var n19: Int = n17 + i4 * levelMap16.wid;
-                                            if (n19 >= levelMap16.fastSpots.length) {
+                                            var cellIdx: Int = n17 + i4 * levelMap16.wid;
+                                            if (cellIdx >= levelMap16.fastSpots.length) {
                                                 flag14 = false;
                                             } else {
-                                                var fastSpot3: SpotFlags = levelMap16.fastSpots[n19];
+                                                var fastSpot3: SpotFlags = levelMap16.fastSpots[cellIdx];
                                                 var flag16: Bool;
                                                 if (fastSpot3 != null && (31 < spot4 ? fastSpot3.high : fastSpot3.low) & 1 << spot4 != 0) { flag16 = true; } else { flag16 = false; }
                                                 flag14 = flag16;
@@ -534,11 +534,11 @@ class BootlegBowman extends en.mob.BootlegBase {
                                     flag13 = false;
                                     break;
                                 }
-                                var n20: Int = n16 - n15;
-                                n16 = n20;
-                                if (n20 < 0) {
+                                var diff: Int = n16 - absDiff4;
+                                n16 = diff;
+                                if (diff < 0) {
                                     n17 += n18;
-                                    n16 += n12;
+                                    n16 += diff3;
                                 }
                             }
                         } else {
@@ -576,11 +576,11 @@ class BootlegBowman extends en.mob.BootlegBase {
                                         if (spot != null) {
                                             var levelMap20: LevelMap = (caster._level == null ? null : caster._level.map);
                                             var spot5: Int = cast(spot, Int);
-                                            var n21: Int = i5 + n17 * levelMap20.wid;
-                                            if (n21 >= levelMap20.fastSpots.length) {
+                                            var cellIdx: Int = i5 + n17 * levelMap20.wid;
+                                            if (cellIdx >= levelMap20.fastSpots.length) {
                                                 flag17 = false;
                                             } else {
-                                                var fastSpot4: SpotFlags = levelMap20.fastSpots[n21];
+                                                var fastSpot4: SpotFlags = levelMap20.fastSpots[cellIdx];
                                                 var flag19: Bool;
                                                 if (fastSpot4 != null && (31 < spot5 ? fastSpot4.high : fastSpot4.low) & 1 << spot5 != 0) { flag19 = true; } else { flag19 = false; }
                                                 flag17 = flag19;
@@ -596,11 +596,11 @@ class BootlegBowman extends en.mob.BootlegBase {
                                     flag13 = false;
                                     break;
                                 }
-                                var n22: Int = n16 - n15;
-                                n16 = n22;
-                                if (n22 < 0) {
+                                var diff: Int = n16 - absDiff4;
+                                n16 = diff;
+                                if (diff < 0) {
                                     n17 += n18;
-                                    n16 += n12;
+                                    n16 += diff3;
                                 }
                             }
                         }
@@ -620,11 +620,11 @@ class BootlegBowman extends en.mob.BootlegBase {
                     var item8: h2d.col.IPoint = all5.item;
                     var item9: h2d.col.IPoint = item8;
                     var x3: Int = item9.x;
-                    var value: Float = jumpOrigin.cx - x3;
+                    var dx: Float = jumpOrigin.cx - x3;
                     var y4: Int = item9.y;
-                    var value2: Float = jumpOrigin.cy - y4;
+                    var dy: Float = jumpOrigin.cy - y4;
                     var all6: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = chooser.all[i6];
-                    all6.score += -Math.sqrt(value * value + value2 * value2);
+                    all6.score += -Math.sqrt(dx * dx + dy * dy);
                 }
             }
             for (i7 in 0...chooser.elementsCount) {
@@ -648,10 +648,10 @@ class BootlegBowman extends en.mob.BootlegBase {
                     var jumpOrigin2: tool.CPoint = item12.jumpOrigin;
                     var jumpOriginCx: Int = jumpOrigin2.cx;
                     var aTarget3: Entity = owner.aTarget;
-                    var n23: Int = jumpOriginCx - aTarget3.cx;
+                    var diff: Int = jumpOriginCx - aTarget3.cx;
                     var aTarget4: Entity = owner.aTarget;
                     var all10: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i8];
-                    all10.score += ((n23 < -1 ? -1 : (n23 > 1 ? 1 : n23)) == (aTarget4 == null ? owner.dir : ((owner.cx + owner.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1)) ? -100.0 : 0.0);
+                    all10.score += ((diff < -1 ? -1 : (diff > 1 ? 1 : diff)) == (aTarget4 == null ? owner.dir : ((owner.cx + owner.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1)) ? -100.0 : 0.0);
                 }
             }
             for (i9 in 0...(chooser.elementsCount)) {
@@ -662,10 +662,10 @@ class BootlegBowman extends en.mob.BootlegBase {
                     var jumpOrigin3: tool.CPoint = item14.jumpOrigin;
                     var jumpOriginCx2: Int = jumpOrigin3.cx;
                     var cx7: Int = owner.cx;
-                    var n24: Int = jumpOriginCx2 - cx7;
+                    var diff: Int = jumpOriginCx2 - cx7;
                     var aTarget5: Entity = owner.aTarget;
                     var all12: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser.all[i9];
-                    all12.score += ((n24 < -1 ? -1 : (n24 > 1 ? 1 : n24)) == (aTarget5 == null ? owner.dir : ((owner.cx + owner.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1)) ? -50.0 : 0.0);
+                    all12.score += ((diff < -1 ? -1 : (diff > 1 ? 1 : diff)) == (aTarget5 == null ? owner.dir : ((owner.cx + owner.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1)) ? -50.0 : 0.0);
                 }
             }
         }
@@ -679,13 +679,13 @@ class BootlegBowman extends en.mob.BootlegBase {
                     var jumpOrigin4: tool.CPoint = item16.jumpOrigin;
                     var jumpOriginCx3: Int = jumpOrigin4.cx;
                     var aTarget6: Entity = owner.aTarget;
-                    var n25: Int = jumpOriginCx3 - aTarget6.cx;
+                    var diff: Int = jumpOriginCx3 - aTarget6.cx;
                     var jumpDest2: { var x: Int; var y: Int; };
                     jumpDest2 = item16.jumpDest;
                     var jumpDestX: Int = jumpDest2.x;
                     var aTarget7: Entity = owner.aTarget;
-                    var n26: Int = jumpDestX - aTarget7.cx;
-                    flag20 = (n25 < -1 ? -1 : (n25 > 1 ? 1 : n25)) == (n26 < -1 ? -1 : (n26 > 1 ? 1 : n26));
+                    var dx: Int = jumpDestX - aTarget7.cx;
+                    flag20 = (diff < -1 ? -1 : (diff > 1 ? 1 : diff)) == (dx < -1 ? -1 : (dx > 1 ? 1 : dx));
                 } else {
                     flag20 = false;
                 }

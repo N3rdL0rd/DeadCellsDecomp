@@ -205,10 +205,10 @@ class ClockTower extends BiomeDisp {
                                 continue;
                             }
                             var lmap4: LevelMap = this.lmap;
-                            var n3: Int = cx + cy * lmap4.wid;
+                            var cellIdx: Int = cx + cy * lmap4.wid;
                             var decoGrid: Array<Int> = lmap4.decoGrid;
-                            var varrmw: Int = decoGrid[n3];
-                            decoGrid[n3] = varrmw | 2;
+                            var varrmw: Int = decoGrid[cellIdx];
+                            decoGrid[cellIdx] = varrmw | 2;
                         }
                     }
                     super.addPixelTile(this.groupFrontWalls, t2, px, py + (vdir > 0 ? 2 : 0), null, null, null, null, null, null);
@@ -525,9 +525,9 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         e2.alpha = 0.5;
         {
         var lmapBounds11: h2d.col.Bounds = this.lmap.bounds;
-        var n: Int = Math.ceil(lmapBounds11.xMax - lmapBounds11.xMin);
+        var diff: Int = Math.ceil(lmapBounds11.xMax - lmapBounds11.xMin);
         var lmapBounds12: h2d.col.Bounds = this.lmap.bounds;
-        var fog1: h2d.Bitmap = super.addBgScroller(0, n, 0, Math.ceil(lmapBounds12.yMax - lmapBounds12.yMin), hxd.Res.textures.fog.toTile(), 0.45, null, (null : Null<Float>), null);
+        var fog1: h2d.Bitmap = super.addBgScroller(0, diff, 0, Math.ceil(lmapBounds12.yMax - lmapBounds12.yMin), hxd.Res.textures.fog.toTile(), 0.45, null, (null : Null<Float>), null);
         this.fogs.push(fog1);
         for (f in this.fogs) {
             var fColor: h3d.Vector = f.color;

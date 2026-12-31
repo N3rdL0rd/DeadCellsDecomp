@@ -314,11 +314,11 @@ class TPSword extends tool.Cooldown.Weapon {
                                 value11 = (relativeTo58.cy + relativeTo58.yr) * 24.0 - relativeTo58.hei * 0.5 + area.y;
                             }
                         }
-                        var value12: Float;
-                        value12 = (item.cx + item.xr) * 24.0;
-                        var value13: Float;
-                        value13 = (item.cy + item.yr) * 24.0 - item.hei * 0.5;
-                        flag = (value10 - value12) * (value10 - value12) + (value11 - value13) * (value11 - value13) <= (area.widPx / 24.0 * 24.0 * 0.5 + item.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + item.radius);
+                        var targetX: Float;
+                        targetX = (item.cx + item.xr) * 24.0;
+                        var targetCenterY: Float;
+                        targetCenterY = (item.cy + item.yr) * 24.0 - item.hei * 0.5;
+                        flag = (value10 - targetX) * (value10 - targetX) + (value11 - targetCenterY) * (value11 - targetCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + item.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + item.radius);
                     } else {
                         var value14: Float;
                         if (area.relativeTo == null) {
@@ -604,9 +604,9 @@ class TPSword extends tool.Cooldown.Weapon {
                             value26 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + arg0TpArea.y;
                         }
                     }
-                    var value44 = (e.cx + e.xr) * 24.0;
-                    var value45 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    flag8 = (value3 - value44) * (value3 - value44) + (value26 - value45) * (value26 - value45) <= (arg0TpArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (arg0TpArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+                    var eX = (e.cx + e.xr) * 24.0;
+                    var eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    flag8 = (value3 - eX) * (value3 - eX) + (value26 - eCenterY) * (value26 - eCenterY) <= (arg0TpArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (arg0TpArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                 } else {
                     if (arg0TpArea.relativeTo == null) {
                         value27 = arg0TpArea.x;
@@ -789,9 +789,9 @@ class TPSword extends tool.Cooldown.Weapon {
                         value39 = (relativeTo37.cy + relativeTo37.yr) * 24.0 - relativeTo37.hei * 0.5 + arg0TpAreaUp.y;
                     }
                 }
-                var value46 = (e.cx + e.xr) * 24.0;
-                var value47 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                return (value38 - value46) * (value38 - value46) + (value39 - value47) * (value39 - value47) <= (arg0TpAreaUp.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (arg0TpAreaUp.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+                var eX = (e.cx + e.xr) * 24.0;
+                var eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                return (value38 - eX) * (value38 - eX) + (value39 - eCenterY) * (value39 - eCenterY) <= (arg0TpAreaUp.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (arg0TpAreaUp.widPx / 24.0 * 24.0 * 0.5 + e.radius);
             }
             if (arg0TpAreaUp.relativeTo == null) {
                 value40 = arg0TpAreaUp.x;
@@ -961,9 +961,9 @@ class TPSword extends tool.Cooldown.Weapon {
         t.dx = -Std.int(0.5 * t.width);
         t.dy = -Std.int(t.height);
         var owner5: en.Hero = this.owner;
-        var value: Float = (owner5.cx + owner5.xr) * 24.0;
-        var value2: Float = (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5;
-        var count: Int = Math.floor(Math.sqrt((value - destX) * (value - destX) + (value2 - destY) * (value2 - destY)) / (cast(this.itemInf.props.distance, Float) * 24.0));
+        var ownerX: Float = (owner5.cx + owner5.xr) * 24.0;
+        var ownerCenterY: Float = (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5;
+        var count: Int = Math.floor(Math.sqrt((ownerX - destX) * (ownerX - destX) + (ownerCenterY - destY) * (ownerCenterY - destY)) / (cast(this.itemInf.props.distance, Float) * 24.0));
         for (i in 0...count) {
             var curSkillInf: Rows.StrikeRow;
             curSkillInf = super.get_curSkillInf();
@@ -1063,16 +1063,16 @@ class TPSword extends tool.Cooldown.Weapon {
         while (true) {
             var hasColl: Bool;
             if (Math.abs(tcx - e.cx) < super.get_curSkillInf().area.width - 3.0 && e.sightCheckCase(tcx - dirToE, tcy, (null : Null<Int>))) {
-                var map6: LevelMap = this.owner._level.map;
-                hasColl = map6.hasColl((tcx - dirToE), tcy + 1);
+                var levelMap: LevelMap = this.owner._level.map;
+                hasColl = levelMap.hasColl((tcx - dirToE), tcy + 1);
             } else {
                 hasColl = false;
             }
             var flag: Bool;
             if (hasColl) {
-                var map7: LevelMap = this.owner._level.map;
+                var levelMap: LevelMap = this.owner._level.map;
                 var nx: Int = tcx - dirToE;
-                flag = !(nx >= 0 && nx < map7.wid && tcy >= 0 && tcy < map7.hei && map7.collisions[nx + tcy * map7.wid] & 512 != 0);
+                flag = !(nx >= 0 && nx < levelMap.wid && tcy >= 0 && tcy < levelMap.hei && levelMap.collisions[nx + tcy * levelMap.wid] & 512 != 0);
             } else {
                 flag = false;
             }

@@ -73,41 +73,41 @@ class Owl extends en.Pet {
         super.init();
         this.shoot = new OldSkill("shoot", this, null);
         var shoot: OldSkill = this.shoot;
-        var enumParam: String;
+        var kindId: String;
         if (this._baseInfCache == null) {
             var item21: tool.InventItem = this.item;
             if (item21._itemData == null) {
                 var dataItem12: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var kind13: tool.InventItemKind = item21.kind;
                 switch (kind13) {
-                    case Weapon(enumParam107):
-                        enumParam = enumParam107;
-                    case Active(enumParam108):
-                        enumParam = enumParam108;
-                    case Talisman(enumParam109):
-                        enumParam = enumParam109;
-                    case BagItem(enumParam110):
-                        enumParam = enumParam110;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam111):
-                        enumParam = enumParam111;
-                    case PreciousLoot(enumParam112):
-                        enumParam = enumParam112;
-                    case Meta(enumParam113):
-                        enumParam = enumParam113;
-                    case Perk(enumParam114):
-                        enumParam = enumParam114;
-                    case Skin(enumParam115):
-                        enumParam = enumParam115;
-                    case Head(enumParam116):
-                        enumParam = enumParam116;
-                    case Aspect(enumParam117):
-                        enumParam = enumParam117;
-                    case BossRushStatueUnlock(enumParam118):
-                        enumParam = enumParam118;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                item21._itemData = dataItem12.byId.get(enumParam);
+                item21._itemData = dataItem12.byId.get(kindId);
             }
             itemData = (cast item21._itemData);
             this._baseInfCache = itemData;
@@ -121,34 +121,34 @@ class Owl extends en.Pet {
                 var dataItem13: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var kind14: tool.InventItemKind = item22.kind;
                 switch (kind14) {
-                    case Weapon(enumParam119):
-                        enumParam = enumParam119;
-                    case Active(enumParam120):
-                        enumParam = enumParam120;
-                    case Talisman(enumParam121):
-                        enumParam = enumParam121;
-                    case BagItem(enumParam122):
-                        enumParam = enumParam122;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam123):
-                        enumParam = enumParam123;
-                    case PreciousLoot(enumParam124):
-                        enumParam = enumParam124;
-                    case Meta(enumParam125):
-                        enumParam = enumParam125;
-                    case Perk(enumParam126):
-                        enumParam = enumParam126;
-                    case Skin(enumParam127):
-                        enumParam = enumParam127;
-                    case Head(enumParam128):
-                        enumParam = enumParam128;
-                    case Aspect(enumParam129):
-                        enumParam = enumParam129;
-                    case BossRushStatueUnlock(enumParam130):
-                        enumParam = enumParam130;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                item22._itemData = dataItem13.byId.get(enumParam);
+                item22._itemData = dataItem13.byId.get(kindId);
             }
             itemData2 = (cast item22._itemData);
             this._baseInfCache = itemData2;
@@ -159,8 +159,8 @@ class Owl extends en.Pet {
         var shootAng: Float = 0.0;
         this.shoot.dynOnChargeStart = () -> {
         var target: Entity = this.target;
-        var value: Float = (target == null ? 0.0 : Math.atan2((target.cy + target.yr) * 24.0 - target.hei * 0.5 - this.get_shootY(), (target.cx + target.xr) * 24.0 - this.get_shootX()));
-        shootAng = value;
+        var ang: Float = (target == null ? 0.0 : Math.atan2((target.cy + target.yr) * 24.0 - target.hei * 0.5 - this.get_shootY(), (target.cx + target.xr) * 24.0 - this.get_shootX()));
+        shootAng = ang;
         return;
     };
         this.shoot.dynOnExecute = (this_) -> {
@@ -210,32 +210,32 @@ class Owl extends en.Pet {
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var kind2: tool.InventItemKind = item3.kind;
                         switch (kind2) {
-                            case Weapon(enumParam765):
-                                itemData2 = enumParam765;
-                            case Active(enumParam766):
-                                itemData2 = enumParam766;
-                            case Talisman(enumParam767):
-                                itemData2 = enumParam767;
-                            case BagItem(enumParam768):
-                                itemData2 = enumParam768;
+                            case Weapon(id):
+                                itemData2 = id;
+                            case Active(id):
+                                itemData2 = id;
+                            case Talisman(id):
+                                itemData2 = id;
+                            case BagItem(id):
+                                itemData2 = id;
                             case __D_Passive:
                                 itemData2 = null;
-                            case Consumable(enumParam769):
-                                itemData2 = enumParam769;
-                            case PreciousLoot(enumParam770):
-                                itemData2 = enumParam770;
-                            case Meta(enumParam771):
-                                itemData2 = enumParam771;
-                            case Perk(enumParam772):
-                                itemData2 = enumParam772;
-                            case Skin(enumParam773):
-                                itemData2 = enumParam773;
-                            case Head(enumParam774):
-                                itemData2 = enumParam774;
-                            case Aspect(enumParam775):
-                                itemData2 = enumParam775;
-                            case BossRushStatueUnlock(enumParam776):
-                                itemData2 = enumParam776;
+                            case Consumable(id):
+                                itemData2 = id;
+                            case PreciousLoot(id):
+                                itemData2 = id;
+                            case Meta(id):
+                                itemData2 = id;
+                            case Perk(id):
+                                itemData2 = id;
+                            case Skin(id):
+                                itemData2 = id;
+                            case Head(id):
+                                itemData2 = id;
+                            case Aspect(id):
+                                itemData2 = id;
+                            case BossRushStatueUnlock(id):
+                                itemData2 = id;
                         }
                         item3._itemData = dataItem.byId.get(itemData2);
                     }
@@ -252,32 +252,32 @@ class Owl extends en.Pet {
                             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             var kind3: tool.InventItemKind = item5.kind;
                             switch (kind3) {
-                                case Weapon(enumParam777):
-                                    itemData2 = enumParam777;
-                                case Active(enumParam778):
-                                    itemData2 = enumParam778;
-                                case Talisman(enumParam779):
-                                    itemData2 = enumParam779;
-                                case BagItem(enumParam780):
-                                    itemData2 = enumParam780;
+                                case Weapon(id):
+                                    itemData2 = id;
+                                case Active(id):
+                                    itemData2 = id;
+                                case Talisman(id):
+                                    itemData2 = id;
+                                case BagItem(id):
+                                    itemData2 = id;
                                 case __D_Passive:
                                     itemData2 = null;
-                                case Consumable(enumParam781):
-                                    itemData2 = enumParam781;
-                                case PreciousLoot(enumParam782):
-                                    itemData2 = enumParam782;
-                                case Meta(enumParam783):
-                                    itemData2 = enumParam783;
-                                case Perk(enumParam784):
-                                    itemData2 = enumParam784;
-                                case Skin(enumParam785):
-                                    itemData2 = enumParam785;
-                                case Head(enumParam786):
-                                    itemData2 = enumParam786;
-                                case Aspect(enumParam787):
-                                    itemData2 = enumParam787;
-                                case BossRushStatueUnlock(enumParam788):
-                                    itemData2 = enumParam788;
+                                case Consumable(id):
+                                    itemData2 = id;
+                                case PreciousLoot(id):
+                                    itemData2 = id;
+                                case Meta(id):
+                                    itemData2 = id;
+                                case Perk(id):
+                                    itemData2 = id;
+                                case Skin(id):
+                                    itemData2 = id;
+                                case Head(id):
+                                    itemData2 = id;
+                                case Aspect(id):
+                                    itemData2 = id;
+                                case BossRushStatueUnlock(id):
+                                    itemData2 = id;
                             }
                             item5._itemData = dataItem2.byId.get(itemData2);
                         }
@@ -293,32 +293,32 @@ class Owl extends en.Pet {
                             var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             var kind4: tool.InventItemKind = item6.kind;
                             switch (kind4) {
-                                case Weapon(enumParam789):
-                                    itemData2 = enumParam789;
-                                case Active(enumParam790):
-                                    itemData2 = enumParam790;
-                                case Talisman(enumParam791):
-                                    itemData2 = enumParam791;
-                                case BagItem(enumParam792):
-                                    itemData2 = enumParam792;
+                                case Weapon(id):
+                                    itemData2 = id;
+                                case Active(id):
+                                    itemData2 = id;
+                                case Talisman(id):
+                                    itemData2 = id;
+                                case BagItem(id):
+                                    itemData2 = id;
                                 case __D_Passive:
                                     itemData2 = null;
-                                case Consumable(enumParam793):
-                                    itemData2 = enumParam793;
-                                case PreciousLoot(enumParam794):
-                                    itemData2 = enumParam794;
-                                case Meta(enumParam795):
-                                    itemData2 = enumParam795;
-                                case Perk(enumParam796):
-                                    itemData2 = enumParam796;
-                                case Skin(enumParam797):
-                                    itemData2 = enumParam797;
-                                case Head(enumParam798):
-                                    itemData2 = enumParam798;
-                                case Aspect(enumParam799):
-                                    itemData2 = enumParam799;
-                                case BossRushStatueUnlock(enumParam800):
-                                    itemData2 = enumParam800;
+                                case Consumable(id):
+                                    itemData2 = id;
+                                case PreciousLoot(id):
+                                    itemData2 = id;
+                                case Meta(id):
+                                    itemData2 = id;
+                                case Perk(id):
+                                    itemData2 = id;
+                                case Skin(id):
+                                    itemData2 = id;
+                                case Head(id):
+                                    itemData2 = id;
+                                case Aspect(id):
+                                    itemData2 = id;
+                                case BossRushStatueUnlock(id):
+                                    itemData2 = id;
                             }
                             item6._itemData = dataItem3.byId.get(itemData2);
                         }
@@ -336,32 +336,32 @@ class Owl extends en.Pet {
                     item27 = Data.item;
                     kind = item26.kind;
                     switch (kind) {
-                        case Weapon(enumParam813):
-                            itemData2 = enumParam813;
-                        case Active(enumParam814):
-                            itemData2 = enumParam814;
-                        case Talisman(enumParam815):
-                            itemData2 = enumParam815;
-                        case BagItem(enumParam816):
-                            itemData2 = enumParam816;
+                        case Weapon(id):
+                            itemData2 = id;
+                        case Active(id):
+                            itemData2 = id;
+                        case Talisman(id):
+                            itemData2 = id;
+                        case BagItem(id):
+                            itemData2 = id;
                         case __D_Passive:
                             itemData2 = null;
-                        case Consumable(enumParam817):
-                            itemData2 = enumParam817;
-                        case PreciousLoot(enumParam818):
-                            itemData2 = enumParam818;
-                        case Meta(enumParam819):
-                            itemData2 = enumParam819;
-                        case Perk(enumParam820):
-                            itemData2 = enumParam820;
-                        case Skin(enumParam821):
-                            itemData2 = enumParam821;
-                        case Head(enumParam822):
-                            itemData2 = enumParam822;
-                        case Aspect(enumParam823):
-                            itemData2 = enumParam823;
-                        case BossRushStatueUnlock(enumParam824):
-                            itemData2 = enumParam824;
+                        case Consumable(id):
+                            itemData2 = id;
+                        case PreciousLoot(id):
+                            itemData2 = id;
+                        case Meta(id):
+                            itemData2 = id;
+                        case Perk(id):
+                            itemData2 = id;
+                        case Skin(id):
+                            itemData2 = id;
+                        case Head(id):
+                            itemData2 = id;
+                        case Aspect(id):
+                            itemData2 = id;
+                        case BossRushStatueUnlock(id):
+                            itemData2 = id;
                     }
                     item26._itemData = item27.byId.get(itemData2);
                 }
@@ -386,32 +386,32 @@ class Owl extends en.Pet {
                         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var kind5: tool.InventItemKind = item8.kind;
                         switch (kind5) {
-                            case Weapon(enumParam825):
-                                itemData2 = enumParam825;
-                            case Active(enumParam826):
-                                itemData2 = enumParam826;
-                            case Talisman(enumParam827):
-                                itemData2 = enumParam827;
-                            case BagItem(enumParam828):
-                                itemData2 = enumParam828;
+                            case Weapon(id):
+                                itemData2 = id;
+                            case Active(id):
+                                itemData2 = id;
+                            case Talisman(id):
+                                itemData2 = id;
+                            case BagItem(id):
+                                itemData2 = id;
                             case __D_Passive:
                                 itemData2 = null;
-                            case Consumable(enumParam829):
-                                itemData2 = enumParam829;
-                            case PreciousLoot(enumParam830):
-                                itemData2 = enumParam830;
-                            case Meta(enumParam831):
-                                itemData2 = enumParam831;
-                            case Perk(enumParam832):
-                                itemData2 = enumParam832;
-                            case Skin(enumParam833):
-                                itemData2 = enumParam833;
-                            case Head(enumParam834):
-                                itemData2 = enumParam834;
-                            case Aspect(enumParam835):
-                                itemData2 = enumParam835;
-                            case BossRushStatueUnlock(enumParam836):
-                                itemData2 = enumParam836;
+                            case Consumable(id):
+                                itemData2 = id;
+                            case PreciousLoot(id):
+                                itemData2 = id;
+                            case Meta(id):
+                                itemData2 = id;
+                            case Perk(id):
+                                itemData2 = id;
+                            case Skin(id):
+                                itemData2 = id;
+                            case Head(id):
+                                itemData2 = id;
+                            case Aspect(id):
+                                itemData2 = id;
+                            case BossRushStatueUnlock(id):
+                                itemData2 = id;
                         }
                         item8._itemData = dataItem4.byId.get(itemData2);
                     }
@@ -428,32 +428,32 @@ class Owl extends en.Pet {
                             var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             var kind6: tool.InventItemKind = item10.kind;
                             switch (kind6) {
-                                case Weapon(enumParam837):
-                                    itemData2 = enumParam837;
-                                case Active(enumParam838):
-                                    itemData2 = enumParam838;
-                                case Talisman(enumParam839):
-                                    itemData2 = enumParam839;
-                                case BagItem(enumParam840):
-                                    itemData2 = enumParam840;
+                                case Weapon(id):
+                                    itemData2 = id;
+                                case Active(id):
+                                    itemData2 = id;
+                                case Talisman(id):
+                                    itemData2 = id;
+                                case BagItem(id):
+                                    itemData2 = id;
                                 case __D_Passive:
                                     itemData2 = null;
-                                case Consumable(enumParam841):
-                                    itemData2 = enumParam841;
-                                case PreciousLoot(enumParam842):
-                                    itemData2 = enumParam842;
-                                case Meta(enumParam843):
-                                    itemData2 = enumParam843;
-                                case Perk(enumParam844):
-                                    itemData2 = enumParam844;
-                                case Skin(enumParam845):
-                                    itemData2 = enumParam845;
-                                case Head(enumParam846):
-                                    itemData2 = enumParam846;
-                                case Aspect(enumParam847):
-                                    itemData2 = enumParam847;
-                                case BossRushStatueUnlock(enumParam848):
-                                    itemData2 = enumParam848;
+                                case Consumable(id):
+                                    itemData2 = id;
+                                case PreciousLoot(id):
+                                    itemData2 = id;
+                                case Meta(id):
+                                    itemData2 = id;
+                                case Perk(id):
+                                    itemData2 = id;
+                                case Skin(id):
+                                    itemData2 = id;
+                                case Head(id):
+                                    itemData2 = id;
+                                case Aspect(id):
+                                    itemData2 = id;
+                                case BossRushStatueUnlock(id):
+                                    itemData2 = id;
                             }
                             item10._itemData = dataItem5.byId.get(itemData2);
                         }
@@ -469,32 +469,32 @@ class Owl extends en.Pet {
                             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             var kind7: tool.InventItemKind = item11.kind;
                             switch (kind7) {
-                                case Weapon(enumParam849):
-                                    itemData2 = enumParam849;
-                                case Active(enumParam850):
-                                    itemData2 = enumParam850;
-                                case Talisman(enumParam851):
-                                    itemData2 = enumParam851;
-                                case BagItem(enumParam852):
-                                    itemData2 = enumParam852;
+                                case Weapon(id):
+                                    itemData2 = id;
+                                case Active(id):
+                                    itemData2 = id;
+                                case Talisman(id):
+                                    itemData2 = id;
+                                case BagItem(id):
+                                    itemData2 = id;
                                 case __D_Passive:
                                     itemData2 = null;
-                                case Consumable(enumParam853):
-                                    itemData2 = enumParam853;
-                                case PreciousLoot(enumParam854):
-                                    itemData2 = enumParam854;
-                                case Meta(enumParam855):
-                                    itemData2 = enumParam855;
-                                case Perk(enumParam856):
-                                    itemData2 = enumParam856;
-                                case Skin(enumParam857):
-                                    itemData2 = enumParam857;
-                                case Head(enumParam858):
-                                    itemData2 = enumParam858;
-                                case Aspect(enumParam859):
-                                    itemData2 = enumParam859;
-                                case BossRushStatueUnlock(enumParam860):
-                                    itemData2 = enumParam860;
+                                case Consumable(id):
+                                    itemData2 = id;
+                                case PreciousLoot(id):
+                                    itemData2 = id;
+                                case Meta(id):
+                                    itemData2 = id;
+                                case Perk(id):
+                                    itemData2 = id;
+                                case Skin(id):
+                                    itemData2 = id;
+                                case Head(id):
+                                    itemData2 = id;
+                                case Aspect(id):
+                                    itemData2 = id;
+                                case BossRushStatueUnlock(id):
+                                    itemData2 = id;
                             }
                             item11._itemData = dataItem6.byId.get(itemData2);
                         }
@@ -512,32 +512,32 @@ class Owl extends en.Pet {
                     item29 = Data.item;
                     kind15 = item28.kind;
                     switch (kind15) {
-                        case Weapon(enumParam873):
-                            itemData2 = enumParam873;
-                        case Active(enumParam874):
-                            itemData2 = enumParam874;
-                        case Talisman(enumParam875):
-                            itemData2 = enumParam875;
-                        case BagItem(enumParam876):
-                            itemData2 = enumParam876;
+                        case Weapon(id):
+                            itemData2 = id;
+                        case Active(id):
+                            itemData2 = id;
+                        case Talisman(id):
+                            itemData2 = id;
+                        case BagItem(id):
+                            itemData2 = id;
                         case __D_Passive:
                             itemData2 = null;
-                        case Consumable(enumParam877):
-                            itemData2 = enumParam877;
-                        case PreciousLoot(enumParam878):
-                            itemData2 = enumParam878;
-                        case Meta(enumParam879):
-                            itemData2 = enumParam879;
-                        case Perk(enumParam880):
-                            itemData2 = enumParam880;
-                        case Skin(enumParam881):
-                            itemData2 = enumParam881;
-                        case Head(enumParam882):
-                            itemData2 = enumParam882;
-                        case Aspect(enumParam883):
-                            itemData2 = enumParam883;
-                        case BossRushStatueUnlock(enumParam884):
-                            itemData2 = enumParam884;
+                        case Consumable(id):
+                            itemData2 = id;
+                        case PreciousLoot(id):
+                            itemData2 = id;
+                        case Meta(id):
+                            itemData2 = id;
+                        case Perk(id):
+                            itemData2 = id;
+                        case Skin(id):
+                            itemData2 = id;
+                        case Head(id):
+                            itemData2 = id;
+                        case Aspect(id):
+                            itemData2 = id;
+                        case BossRushStatueUnlock(id):
+                            itemData2 = id;
                     }
                     item28._itemData = item29.byId.get(itemData2);
                 }
@@ -564,32 +564,32 @@ class Owl extends en.Pet {
                         var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var kind8: tool.InventItemKind = item13.kind;
                         switch (kind8) {
-                            case Weapon(enumParam885):
-                                itemData2 = enumParam885;
-                            case Active(enumParam886):
-                                itemData2 = enumParam886;
-                            case Talisman(enumParam887):
-                                itemData2 = enumParam887;
-                            case BagItem(enumParam888):
-                                itemData2 = enumParam888;
+                            case Weapon(id):
+                                itemData2 = id;
+                            case Active(id):
+                                itemData2 = id;
+                            case Talisman(id):
+                                itemData2 = id;
+                            case BagItem(id):
+                                itemData2 = id;
                             case __D_Passive:
                                 itemData2 = null;
-                            case Consumable(enumParam889):
-                                itemData2 = enumParam889;
-                            case PreciousLoot(enumParam890):
-                                itemData2 = enumParam890;
-                            case Meta(enumParam891):
-                                itemData2 = enumParam891;
-                            case Perk(enumParam892):
-                                itemData2 = enumParam892;
-                            case Skin(enumParam893):
-                                itemData2 = enumParam893;
-                            case Head(enumParam894):
-                                itemData2 = enumParam894;
-                            case Aspect(enumParam895):
-                                itemData2 = enumParam895;
-                            case BossRushStatueUnlock(enumParam896):
-                                itemData2 = enumParam896;
+                            case Consumable(id):
+                                itemData2 = id;
+                            case PreciousLoot(id):
+                                itemData2 = id;
+                            case Meta(id):
+                                itemData2 = id;
+                            case Perk(id):
+                                itemData2 = id;
+                            case Skin(id):
+                                itemData2 = id;
+                            case Head(id):
+                                itemData2 = id;
+                            case Aspect(id):
+                                itemData2 = id;
+                            case BossRushStatueUnlock(id):
+                                itemData2 = id;
                         }
                         item13._itemData = dataItem7.byId.get(itemData2);
                     }
@@ -606,32 +606,32 @@ class Owl extends en.Pet {
                             var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             var kind9: tool.InventItemKind = item15.kind;
                             switch (kind9) {
-                                case Weapon(enumParam897):
-                                    itemData2 = enumParam897;
-                                case Active(enumParam898):
-                                    itemData2 = enumParam898;
-                                case Talisman(enumParam899):
-                                    itemData2 = enumParam899;
-                                case BagItem(enumParam900):
-                                    itemData2 = enumParam900;
+                                case Weapon(id):
+                                    itemData2 = id;
+                                case Active(id):
+                                    itemData2 = id;
+                                case Talisman(id):
+                                    itemData2 = id;
+                                case BagItem(id):
+                                    itemData2 = id;
                                 case __D_Passive:
                                     itemData2 = null;
-                                case Consumable(enumParam901):
-                                    itemData2 = enumParam901;
-                                case PreciousLoot(enumParam902):
-                                    itemData2 = enumParam902;
-                                case Meta(enumParam903):
-                                    itemData2 = enumParam903;
-                                case Perk(enumParam904):
-                                    itemData2 = enumParam904;
-                                case Skin(enumParam905):
-                                    itemData2 = enumParam905;
-                                case Head(enumParam906):
-                                    itemData2 = enumParam906;
-                                case Aspect(enumParam907):
-                                    itemData2 = enumParam907;
-                                case BossRushStatueUnlock(enumParam908):
-                                    itemData2 = enumParam908;
+                                case Consumable(id):
+                                    itemData2 = id;
+                                case PreciousLoot(id):
+                                    itemData2 = id;
+                                case Meta(id):
+                                    itemData2 = id;
+                                case Perk(id):
+                                    itemData2 = id;
+                                case Skin(id):
+                                    itemData2 = id;
+                                case Head(id):
+                                    itemData2 = id;
+                                case Aspect(id):
+                                    itemData2 = id;
+                                case BossRushStatueUnlock(id):
+                                    itemData2 = id;
                             }
                             item15._itemData = dataItem8.byId.get(itemData2);
                         }
@@ -647,32 +647,32 @@ class Owl extends en.Pet {
                             var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             var kind10: tool.InventItemKind = item16.kind;
                             switch (kind10) {
-                                case Weapon(enumParam909):
-                                    itemData2 = enumParam909;
-                                case Active(enumParam910):
-                                    itemData2 = enumParam910;
-                                case Talisman(enumParam911):
-                                    itemData2 = enumParam911;
-                                case BagItem(enumParam912):
-                                    itemData2 = enumParam912;
+                                case Weapon(id):
+                                    itemData2 = id;
+                                case Active(id):
+                                    itemData2 = id;
+                                case Talisman(id):
+                                    itemData2 = id;
+                                case BagItem(id):
+                                    itemData2 = id;
                                 case __D_Passive:
                                     itemData2 = null;
-                                case Consumable(enumParam913):
-                                    itemData2 = enumParam913;
-                                case PreciousLoot(enumParam914):
-                                    itemData2 = enumParam914;
-                                case Meta(enumParam915):
-                                    itemData2 = enumParam915;
-                                case Perk(enumParam916):
-                                    itemData2 = enumParam916;
-                                case Skin(enumParam917):
-                                    itemData2 = enumParam917;
-                                case Head(enumParam918):
-                                    itemData2 = enumParam918;
-                                case Aspect(enumParam919):
-                                    itemData2 = enumParam919;
-                                case BossRushStatueUnlock(enumParam920):
-                                    itemData2 = enumParam920;
+                                case Consumable(id):
+                                    itemData2 = id;
+                                case PreciousLoot(id):
+                                    itemData2 = id;
+                                case Meta(id):
+                                    itemData2 = id;
+                                case Perk(id):
+                                    itemData2 = id;
+                                case Skin(id):
+                                    itemData2 = id;
+                                case Head(id):
+                                    itemData2 = id;
+                                case Aspect(id):
+                                    itemData2 = id;
+                                case BossRushStatueUnlock(id):
+                                    itemData2 = id;
                             }
                             item16._itemData = dataItem9.byId.get(itemData2);
                         }
@@ -691,32 +691,32 @@ class Owl extends en.Pet {
                     item31 = Data.item;
                     kind16 = item30.kind;
                     switch (kind16) {
-                        case Weapon(enumParam933):
-                            itemData2 = enumParam933;
-                        case Active(enumParam934):
-                            itemData2 = enumParam934;
-                        case Talisman(enumParam935):
-                            itemData2 = enumParam935;
-                        case BagItem(enumParam936):
-                            itemData2 = enumParam936;
+                        case Weapon(id):
+                            itemData2 = id;
+                        case Active(id):
+                            itemData2 = id;
+                        case Talisman(id):
+                            itemData2 = id;
+                        case BagItem(id):
+                            itemData2 = id;
                         case __D_Passive:
                             itemData2 = null;
-                        case Consumable(enumParam937):
-                            itemData2 = enumParam937;
-                        case PreciousLoot(enumParam938):
-                            itemData2 = enumParam938;
-                        case Meta(enumParam939):
-                            itemData2 = enumParam939;
-                        case Perk(enumParam940):
-                            itemData2 = enumParam940;
-                        case Skin(enumParam941):
-                            itemData2 = enumParam941;
-                        case Head(enumParam942):
-                            itemData2 = enumParam942;
-                        case Aspect(enumParam943):
-                            itemData2 = enumParam943;
-                        case BossRushStatueUnlock(enumParam944):
-                            itemData2 = enumParam944;
+                        case Consumable(id):
+                            itemData2 = id;
+                        case PreciousLoot(id):
+                            itemData2 = id;
+                        case Meta(id):
+                            itemData2 = id;
+                        case Perk(id):
+                            itemData2 = id;
+                        case Skin(id):
+                            itemData2 = id;
+                        case Head(id):
+                            itemData2 = id;
+                        case Aspect(id):
+                            itemData2 = id;
+                        case BossRushStatueUnlock(id):
+                            itemData2 = id;
                     }
                     item30._itemData = item31.byId.get(itemData2);
                 }
@@ -801,20 +801,20 @@ class Owl extends en.Pet {
             var this3: en.pet.Owl = this;
             var item18: tool.InventItem = this3.item;
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this2, item18, dps * t);
-            var value5: Null<Float> = 0.9;
-            if (value5 == null) {
-                value5 = 1.0;
+            var spd: Null<Float> = 0.9;
+            if (spd == null) {
+                spd = 1.0;
             }
-            var b: en.Bullet = new en.Bullet(this.parent, atk, shootAng, value5, "smallArrow");
+            var b: en.Bullet = new en.Bullet(this.parent, atk, shootAng, spd, "smallArrow");
             b.init();
             if (n == 1) {
                 var shootX: Float = this.get_shootX();
                 var shootY: Float = this.get_shootY();
                 b.initOrigin(shootX, shootY);
             } else {
-                var value6: Float = this.get_shootX() + 4 * i / (n - 1);
+                var x: Float = this.get_shootX() + 4 * i / (n - 1);
                 var shootY2: Float = this.get_shootY();
-                b.initOrigin(value6, shootY2 - 4 * i / (n - 1));
+                b.initOrigin(x, shootY2 - 4 * i / (n - 1));
                 var value7: Float = 0.06 * i / (n - 1);
                 b.bulletDelayF = (value7 <= 0.0 ? 0.0 : 60.0 * value7);
             }
@@ -824,32 +824,32 @@ class Owl extends en.Pet {
                     var dataItem10: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var kind11: tool.InventItemKind = item19.kind;
                     switch (kind11) {
-                        case Weapon(enumParam945):
-                            itemData2 = enumParam945;
-                        case Active(enumParam946):
-                            itemData2 = enumParam946;
-                        case Talisman(enumParam947):
-                            itemData2 = enumParam947;
-                        case BagItem(enumParam948):
-                            itemData2 = enumParam948;
+                        case Weapon(id):
+                            itemData2 = id;
+                        case Active(id):
+                            itemData2 = id;
+                        case Talisman(id):
+                            itemData2 = id;
+                        case BagItem(id):
+                            itemData2 = id;
                         case __D_Passive:
                             itemData2 = null;
-                        case Consumable(enumParam949):
-                            itemData2 = enumParam949;
-                        case PreciousLoot(enumParam950):
-                            itemData2 = enumParam950;
-                        case Meta(enumParam951):
-                            itemData2 = enumParam951;
-                        case Perk(enumParam952):
-                            itemData2 = enumParam952;
-                        case Skin(enumParam953):
-                            itemData2 = enumParam953;
-                        case Head(enumParam954):
-                            itemData2 = enumParam954;
-                        case Aspect(enumParam955):
-                            itemData2 = enumParam955;
-                        case BossRushStatueUnlock(enumParam956):
-                            itemData2 = enumParam956;
+                        case Consumable(id):
+                            itemData2 = id;
+                        case PreciousLoot(id):
+                            itemData2 = id;
+                        case Meta(id):
+                            itemData2 = id;
+                        case Perk(id):
+                            itemData2 = id;
+                        case Skin(id):
+                            itemData2 = id;
+                        case Head(id):
+                            itemData2 = id;
+                        case Aspect(id):
+                            itemData2 = id;
+                        case BossRushStatueUnlock(id):
+                            itemData2 = id;
                     }
                     item19._itemData = dataItem10.byId.get(itemData2);
                 }
@@ -871,32 +871,32 @@ class Owl extends en.Pet {
                 var dataItem11: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var kind12: tool.InventItemKind = item20.kind;
                 switch (kind12) {
-                    case Weapon(enumParam957):
-                        itemData2 = enumParam957;
-                    case Active(enumParam958):
-                        itemData2 = enumParam958;
-                    case Talisman(enumParam959):
-                        itemData2 = enumParam959;
-                    case BagItem(enumParam960):
-                        itemData2 = enumParam960;
+                    case Weapon(id):
+                        itemData2 = id;
+                    case Active(id):
+                        itemData2 = id;
+                    case Talisman(id):
+                        itemData2 = id;
+                    case BagItem(id):
+                        itemData2 = id;
                     case __D_Passive:
                         itemData2 = null;
-                    case Consumable(enumParam961):
-                        itemData2 = enumParam961;
-                    case PreciousLoot(enumParam962):
-                        itemData2 = enumParam962;
-                    case Meta(enumParam963):
-                        itemData2 = enumParam963;
-                    case Perk(enumParam964):
-                        itemData2 = enumParam964;
-                    case Skin(enumParam965):
-                        itemData2 = enumParam965;
-                    case Head(enumParam966):
-                        itemData2 = enumParam966;
-                    case Aspect(enumParam967):
-                        itemData2 = enumParam967;
-                    case BossRushStatueUnlock(enumParam968):
-                        itemData2 = enumParam968;
+                    case Consumable(id):
+                        itemData2 = id;
+                    case PreciousLoot(id):
+                        itemData2 = id;
+                    case Meta(id):
+                        itemData2 = id;
+                    case Perk(id):
+                        itemData2 = id;
+                    case Skin(id):
+                        itemData2 = id;
+                    case Head(id):
+                        itemData2 = id;
+                    case Aspect(id):
+                        itemData2 = id;
+                    case BossRushStatueUnlock(id):
+                        itemData2 = id;
                 }
                 item20._itemData = dataItem11.byId.get(itemData2);
             }
@@ -1175,7 +1175,7 @@ class Owl extends en.Pet {
 
     public override function postUpdate(): Void {
         var flag: Bool;
-        var get3: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         super.postUpdate();
         var levelMap: LevelMap;
@@ -1220,14 +1220,14 @@ class Owl extends en.Pet {
                 levelMap2 = this._level.map;
             }
             var cx3: Int = this.cx;
-            var n: Int = this.cy - 1;
-            if (cx3 >= 0 && cx3 < levelMap2.wid && n >= 0 && n < levelMap2.hei) {
-                if (levelMap2.hasCollEq(cx3, n, 225, 1)) {
+            var aboveCy: Int = this.cy - 1;
+            if (cx3 >= 0 && cx3 < levelMap2.wid && aboveCy >= 0 && aboveCy < levelMap2.hei) {
+                if (levelMap2.hasCollEq(cx3, aboveCy, 225, 1)) {
                     var flag5: Bool;
-                    if (cx3 >= 0 && cx3 < levelMap2.wid && n >= 0 && n < levelMap2.hei) {
-                        if (levelMap2.collisions[cx3 + n * levelMap2.wid] & 8 != 0) {
-                            if (levelMap2.hasColl(cx3, n + 1)) {
-                                var rpAbove2 = n - 1;
+                    if (cx3 >= 0 && cx3 < levelMap2.wid && aboveCy >= 0 && aboveCy < levelMap2.hei) {
+                        if (levelMap2.collisions[cx3 + aboveCy * levelMap2.wid] & 8 != 0) {
+                            if (levelMap2.hasColl(cx3, aboveCy + 1)) {
+                                var rpAbove2 = aboveCy - 1;
                                 flag5 = cx3 >= 0 && cx3 < levelMap2.wid && rpAbove2 >= 0 && rpAbove2 < levelMap2.hei && levelMap2.collisions[cx3 + rpAbove2 * levelMap2.wid] & 512 != 0;
                             } else {
                                 flag5 = true;
@@ -1257,14 +1257,14 @@ class Owl extends en.Pet {
                 levelMap3 = this._level.map;
             }
             var cx4: Int = this.cx;
-            var n2: Int = this.cy - 2;
-            if (cx4 >= 0 && cx4 < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
-                if (levelMap3.hasCollEq(cx4, n2, 225, 1)) {
+            var cy: Int = this.cy - 2;
+            if (cx4 >= 0 && cx4 < levelMap3.wid && cy >= 0 && cy < levelMap3.hei) {
+                if (levelMap3.hasCollEq(cx4, cy, 225, 1)) {
                     var flag7: Bool;
-                    if (cx4 >= 0 && cx4 < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
-                        if (levelMap3.collisions[cx4 + n2 * levelMap3.wid] & 8 != 0) {
-                            if (levelMap3.hasColl(cx4, n2 + 1)) {
-                                var rpAbove3 = n2 - 1;
+                    if (cx4 >= 0 && cx4 < levelMap3.wid && cy >= 0 && cy < levelMap3.hei) {
+                        if (levelMap3.collisions[cx4 + cy * levelMap3.wid] & 8 != 0) {
+                            if (levelMap3.hasColl(cx4, cy + 1)) {
+                                var rpAbove3 = cy - 1;
                                 flag7 = cx4 >= 0 && cx4 < levelMap3.wid && rpAbove3 >= 0 && rpAbove3 < levelMap3.hei && levelMap3.collisions[cx4 + rpAbove3 * levelMap3.wid] & 512 != 0;
                             } else {
                                 flag7 = true;
@@ -1298,11 +1298,11 @@ class Owl extends en.Pet {
         }
         var anim: AnimManager = this.spr.get_anim();
         {
-            var value: Float = (this.cx + this.xr) * 24.0;
-            var value2: Float = (this.cy + this.yr) * 24.0;
+            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var yPx: Float = (this.cy + this.yr) * 24.0;
             var tx: Float = this.tx;
             var ty: Float = this.ty;
-            var speed: Float = (Math.sqrt((value - tx) * (value - tx) + (value2 - ty) * (value2 - ty)) >= 40.0 ? 0.8 : 0.25);
+            var speed: Float = (Math.sqrt((xPx - tx) * (xPx - tx) + (yPx - ty) * (yPx - ty)) >= 40.0 ? 0.8 : 0.25);
             if (!anim.destroyed && anim.stack.length > 0) {
                 anim.stack[anim.stack.length - 1].speed = speed;
             }
@@ -1327,14 +1327,14 @@ class Owl extends en.Pet {
                 tool.OnionSkin.fromEntity(this, null, 44799, 0.4);
             }
             var ty = this.dx + this.bdx;
-            var flag8: Bool;
+            var tooFar: Bool;
             if (!((ty < 0.0 ? -ty : ty) >= 0.1)) {
                 var speed = this.dy + this.bdy;
-                flag8 = (speed < 0.0 ? -speed : speed) >= 0.1;
+                tooFar = (speed < 0.0 ? -speed : speed) >= 0.1;
             } else {
-                flag8 = true;
+                tooFar = true;
             }
-            if (flag8) {
+            if (tooFar) {
                 this._level.fx.tailLine(this, 44799, 0.5, 2.0, 1.0, cast 0, this.hei * 0.5);
             }
         } else {
@@ -1366,20 +1366,20 @@ class Owl extends en.Pet {
         var levelMap6: LevelMap;
         var flag8: Bool;
         var levelMap7: LevelMap;
-        var n2: Int;
+        var cellIdx: Int;
         var flag9: Bool;
         var fastSpot: SpotFlags;
         var flag10: Bool;
-        var n4: Int;
-        var n5: Int;
+        var diff: Int;
+        var diff2: Int;
         var n6: Int;
-        var n7: Int;
+        var absDiff: Int;
         var flag11: Bool;
         var n8: Int;
         var n9: Int;
-        var n10: Int;
-        var n11: Int;
-        var n12: Int;
+        var diff3: Int;
+        var diff4: Int;
+        var absDiff2: Int;
         var n13: Int;
         var n14: Int;
         var n15: Int;
@@ -1389,43 +1389,43 @@ class Owl extends en.Pet {
         var flag14: Bool;
         var levelMap10: LevelMap;
         var omitted2: Int;
-        var n18: Int;
+        var cellIdx2: Int;
         var flag15: Bool;
         var fastSpot2: SpotFlags;
-        var n20: Int;
+        var diff5: Int;
         var levelMap11: LevelMap;
         var levelMap12: LevelMap;
         var flag17: Bool;
         var levelMap13: LevelMap;
         var omitted3: Int;
-        var n22: Int;
+        var cellIdx3: Int;
         var flag18: Bool;
         var fastSpot3: SpotFlags;
-        var n24: Int;
+        var diff6: Int;
         var n25: Int;
         var n26: Int;
         var n27: Int;
         var n28: Int;
         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
-        var n29: Int;
-        var n30: Int;
-        var n31: Int;
-        var n32: Int;
+        var diff7: Int;
+        var diff8: Int;
+        var absDiff3: Int;
+        var absDiff4: Int;
         var flag19: Bool;
         var n33: Int;
         var n34: Int;
-        var n35: Int;
-        var n36: Int;
-        var n37: Int;
+        var diff9: Int;
+        var diff10: Int;
+        var absDiff5: Int;
         var n38: Int;
         var n39: Int;
         var n40: Int;
         var flag20: Bool;
-        var n42: Int;
-        var n44: Int;
+        var diff11: Int;
+        var diff12: Int;
         var e1Cd4: tool.Cooldown;
         var e1Cd2: tool.Cooldown;
-        var value: Float;
+        var frames: Float;
         var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
         var flag21: Bool;
         var e1Cd5: tool.Cooldown;
@@ -1449,25 +1449,25 @@ class Owl extends en.Pet {
                     if (e.affects[76].length <= 0) {
                         var parent3: Entity;
                         parent3 = this.parent;
-                        var value2: Float;
+                        var dist: Float;
                         if (e == null) {
-                            value2 = 99999.0;
+                            dist = 99999.0;
                         } else {
-                            var value3: Float;
+                            var distSq: Float;
                             if (e == null) {
-                                value3 = 99999.0;
+                                distSq = 99999.0;
                             } else {
                                 var e1Xr: Float;
                                 e1Xr = e.xr;
-                                var value4: Float;
-                                value4 = (parent3.cx + parent3.xr) - (e.cx + e.xr);
-                                var value5: Float;
-                                value5 = (parent3.cy + parent3.yr) - 0.020833333333333332 * parent3.hei;
-                                var value6: Float;
-                                value6 = (e.cy + e.yr) - 0.020833333333333332 * e.hei;
-                                value3 = value4 * value4 + (value5 - value6) * (value5 - value6);
+                                var dx: Float;
+                                dx = (parent3.cx + parent3.xr) - (e.cx + e.xr);
+                                var parentCenterY: Float;
+                                parentCenterY = (parent3.cy + parent3.yr) - 0.020833333333333332 * parent3.hei;
+                                var eCenterY: Float;
+                                eCenterY = (e.cy + e.yr) - 0.020833333333333332 * e.hei;
+                                distSq = dx * dx + (parentCenterY - eCenterY) * (parentCenterY - eCenterY);
                             }
-                            value2 = Math.sqrt(value3);
+                            dist = Math.sqrt(distSq);
                         }
                         if (this._baseInfCache == null) {
                             var item: tool.InventItem;
@@ -1478,7 +1478,7 @@ class Owl extends en.Pet {
                             itemData = this._baseInfCache;
                         }
                         props = itemData.props;
-                        flag = value2 <= cast(itemData.props.range, Float);
+                        flag = dist <= cast(itemData.props.range, Float);
                     } else {
                         flag = false;
                     }
@@ -1509,32 +1509,32 @@ class Owl extends en.Pet {
                 if (flag2) {
                     flag3 = parent4.sightCheckCase((e.cx - 1), e.cy, (null : Null<Int>)) || parent4.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
-                    var n46: Int = Std.int((parent4.cx + parent4.xr) * 24.0 / 24.0);
-                    var n47: Int = Std.int((((parent4.cy + parent4.yr) * 24.0) - parent4.hei * 0.5) / 24.0);
-                    var n48: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                    var n49: Int = Std.int((((e.cy + e.yr) * 24.0) - e.hei * 0.5) / 24.0);
+                    var parentCx: Int = Std.int((parent4.cx + parent4.xr) * 24.0 / 24.0);
+                    var parentCenterCy: Int = Std.int((((parent4.cy + parent4.yr) * 24.0) - parent4.hei * 0.5) / 24.0);
+                    var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var eCenterCy: Int = Std.int((((e.cy + e.yr) * 24.0) - e.hei * 0.5) / 24.0);
                     if (omitted != null) {
-                        var n50: Int = n46;
-                        var n51: Int = n47;
-                        var n52: Int = n48;
-                        var n17: Int = n49;
+                        var n50: Int = parentCx;
+                        var n51: Int = parentCenterCy;
+                        var n52: Int = eCx;
+                        var n17: Int = eCenterCy;
                         if (parent4._level == null) {
                             levelMap2 = null;
                         } else {
                             levelMap2 = parent4._level.map;
                         }
-                        if (!(n46 >= 0 && n46 < levelMap2.wid && n47 >= 0 && n47 < levelMap2.hei) || (n46 >= 0 && n46 < levelMap2.wid && n47 >= 0 && n47 < levelMap2.hei ? levelMap2.collisions[n46 + n47 * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[n46 + n47 * levelMap2.wid] & 4 == 0) {
+                        if (!(parentCx >= 0 && parentCx < levelMap2.wid && parentCenterCy >= 0 && parentCenterCy < levelMap2.hei) || (parentCx >= 0 && parentCx < levelMap2.wid && parentCenterCy >= 0 && parentCenterCy < levelMap2.hei ? levelMap2.collisions[parentCx + parentCenterCy * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[parentCx + parentCenterCy * levelMap2.wid] & 4 == 0) {
                             if (probeFlag) {
                                 if (parent4._level == null) {
                                     levelMap3 = null;
                                 } else {
                                     levelMap3 = parent4._level.map;
                                 }
-                                if (n46 >= 0 && n46 < levelMap3.wid && n47 >= 0 && n47 < levelMap3.hei) {
-                                    if (levelMap3.collisions[n46 + n47 * levelMap3.wid] & 8 != 0) {
-                                        if (levelMap3.hasColl(n46, n47 + 1)) {
-                                            var rtIndex = n47 - 1;
-                                            flag5 = n46 >= 0 && n46 < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n46 + (rtIndex) * levelMap3.wid] & 512 != 0;
+                                if (parentCx >= 0 && parentCx < levelMap3.wid && parentCenterCy >= 0 && parentCenterCy < levelMap3.hei) {
+                                    if (levelMap3.collisions[parentCx + parentCenterCy * levelMap3.wid] & 8 != 0) {
+                                        if (levelMap3.hasColl(parentCx, parentCenterCy + 1)) {
+                                            var rtIndex = parentCenterCy - 1;
+                                            flag5 = parentCx >= 0 && parentCx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[parentCx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                         } else {
                                             flag5 = true;
                                         }
@@ -1557,11 +1557,11 @@ class Owl extends en.Pet {
                                 levelMap4 = parent4._level.map;
                             }
                             var omitted4: Int = cast(omitted, Int);
-                            var n53: Int = n46 + n47 * levelMap4.wid;
-                            if (n53 >= levelMap4.fastSpots.length) {
+                            var cellIdx: Int = parentCx + parentCenterCy * levelMap4.wid;
+                            if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag6 = false;
                             } else {
-                                var fastSpot4: SpotFlags = levelMap4.fastSpots[n53];
+                                var fastSpot4: SpotFlags = levelMap4.fastSpots[cellIdx];
                                 if (fastSpot4 != null && (omitted4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << omitted4 != 0) { flag6 = true; } else { flag6 = false; }
                             }
                         } else {
@@ -1573,18 +1573,18 @@ class Owl extends en.Pet {
                             } else {
                                 levelMap5 = parent4._level.map;
                             }
-                            if (!(n48 >= 0 && n48 < levelMap5.wid && n49 >= 0 && n49 < levelMap5.hei) || (n48 >= 0 && n48 < levelMap5.wid && n49 >= 0 && n49 < levelMap5.hei ? levelMap5.collisions[n48 + n49 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[n48 + n49 * levelMap5.wid] & 4 == 0) {
+                            if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || (eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei ? levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (probeFlag) {
                                     if (parent4._level == null) {
                                         levelMap6 = null;
                                     } else {
                                         levelMap6 = parent4._level.map;
                                     }
-                                    if (n48 >= 0 && n48 < levelMap6.wid && n49 >= 0 && n49 < levelMap6.hei) {
-                                        if (levelMap6.collisions[n48 + n49 * levelMap6.wid] & 8 != 0) {
-                                            if (levelMap6.hasColl(n48, n49 + 1)) {
-                                                var rtIndex = n49 - 1;
-                                                flag8 = n48 >= 0 && n48 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n48 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                                    if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                                        if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                            if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                                var rtIndex = eCenterCy - 1;
+                                                flag8 = eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                             } else {
                                                 flag8 = true;
                                             }
@@ -1607,11 +1607,11 @@ class Owl extends en.Pet {
                                     levelMap7 = parent4._level.map;
                                 }
                                 var omitted5: Int = cast(omitted, Int);
-                                n2 = n48 + n49 * levelMap7.wid;
-                                if (n2 >= levelMap7.fastSpots.length) {
+                                cellIdx = eCx + eCenterCy * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag9 = false;
                                 } else {
-                                    fastSpot = levelMap7.fastSpots[n2];
+                                    fastSpot = levelMap7.fastSpots[cellIdx];
                                     if (fastSpot != null && (omitted5 > 31 ? fastSpot.high : fastSpot.low) & 1 << omitted5 != 0) { flag9 = true; } else { flag9 = false; }
                                 }
                             } else {
@@ -1624,20 +1624,20 @@ class Owl extends en.Pet {
                         if (flag10) {
                             flag3 = false;
                         } else {
-                            n4 = n49 - n47;
-                            n5 = n48 - n46;
-                            if (n4 < 0) {
-                                n6 = -n4;
+                            diff = eCenterCy - parentCenterCy;
+                            diff2 = eCx - parentCx;
+                            if (diff < 0) {
+                                n6 = -diff;
                             } else {
-                                n6 = n4;
+                                n6 = diff;
                             }
-                            n7 = (n5 < 0 ? -n5 : n5);
-                            flag11 = n6 > n7;
+                            absDiff = (diff2 < 0 ? -diff2 : diff2);
+                            flag11 = n6 > absDiff;
                             if (flag11) {
-                                n50 = n47;
-                                n51 = n46;
-                                n52 = n49;
-                                n17 = n48;
+                                n50 = parentCenterCy;
+                                n51 = parentCx;
+                                n52 = eCenterCy;
+                                n17 = eCx;
                             }
                             if (n52 < n50) {
                                 n8 = n50;
@@ -1647,10 +1647,10 @@ class Owl extends en.Pet {
                                 n51 = n17;
                                 n17 = n9;
                             }
-                            n10 = n52 - n50;
-                            n11 = n17 - n51;
-                            n12 = Math.floor(cast((n11 < 0 ? -n11 : n11), Int));
-                            n13 = Math.floor(n10 / 2.0);
+                            diff3 = n52 - n50;
+                            diff4 = n17 - n51;
+                            absDiff2 = Math.floor(cast((diff4 < 0 ? -diff4 : diff4), Int));
+                            n13 = Math.floor(diff3 / 2.0);
                             n14 = n51;
                             n15 = (n51 < n17 ? 1 : -1);
                             flag12 = true;
@@ -1695,11 +1695,11 @@ class Owl extends en.Pet {
                                             levelMap10 = parent4._level.map;
                                         }
                                         omitted2 = cast(omitted, Int);
-                                        n18 = n14 + i * levelMap10.wid;
-                                        if (n18 >= levelMap10.fastSpots.length) {
+                                        cellIdx2 = n14 + i * levelMap10.wid;
+                                        if (cellIdx2 >= levelMap10.fastSpots.length) {
                                             flag15 = false;
                                         } else {
-                                            fastSpot2 = levelMap10.fastSpots[n18];
+                                            fastSpot2 = levelMap10.fastSpots[cellIdx2];
                                             if (fastSpot2 != null && (omitted2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << omitted2 != 0) { flag15 = true; } else { flag15 = false; }
                                         }
                                     } else {
@@ -1709,11 +1709,11 @@ class Owl extends en.Pet {
                                         flag12 = false;
                                         break;
                                     }
-                                    n20 = n13 - n12;
-                                    n13 = n20;
-                                    if (n20 < 0) {
+                                    diff5 = n13 - absDiff2;
+                                    n13 = diff5;
+                                    if (diff5 < 0) {
                                         n14 += n15;
-                                        n13 += n10;
+                                        n13 += diff3;
                                     }
                                 }
                             } else {
@@ -1757,11 +1757,11 @@ class Owl extends en.Pet {
                                             levelMap13 = parent4._level.map;
                                         }
                                         omitted3 = cast(omitted, Int);
-                                        n22 = i2 + n14 * levelMap13.wid;
-                                        if (n22 >= levelMap13.fastSpots.length) {
+                                        cellIdx3 = i2 + n14 * levelMap13.wid;
+                                        if (cellIdx3 >= levelMap13.fastSpots.length) {
                                             flag18 = false;
                                         } else {
-                                            fastSpot3 = levelMap13.fastSpots[n22];
+                                            fastSpot3 = levelMap13.fastSpots[cellIdx3];
                                             if (fastSpot3 != null && (omitted3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << omitted3 != 0) { flag18 = true; } else { flag18 = false; }
                                         }
                                     } else {
@@ -1771,39 +1771,39 @@ class Owl extends en.Pet {
                                         flag12 = false;
                                         break;
                                     }
-                                    n24 = n13 - n12;
-                                    n13 = n24;
-                                    if (n24 < 0) {
+                                    diff6 = n13 - absDiff2;
+                                    n13 = diff6;
+                                    if (diff6 < 0) {
                                         n14 += n15;
-                                        n13 += n10;
+                                        n13 += diff3;
                                     }
                                 }
                             }
                             flag3 = flag12;
                         }
                     } else {
-                        n25 = n46;
-                        n26 = n47;
-                        n27 = n48;
-                        n28 = n49;
+                        n25 = parentCx;
+                        n26 = parentCenterCy;
+                        n27 = eCx;
+                        n28 = eCenterCy;
                         if (probeFlag) {
                             isPositionEmptyWithoutOneWay = parent4.isPositionEmptyWithoutOneWay;
                         } else {
                             isPositionEmptyWithoutOneWay = parent4.isPositionEmpty;
                         }
-                        if (!(isPositionEmptyWithoutOneWay(n46, n47) && isPositionEmptyWithoutOneWay(n48, n49))) {
+                        if (!(isPositionEmptyWithoutOneWay(parentCx, parentCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                             flag3 = false;
                         } else {
-                            n29 = n49 - n47;
-                            n30 = n48 - n46;
-                            n31 = (n29 < 0 ? -n29 : n29);
-                            n32 = (n30 < 0 ? -n30 : n30);
-                            flag19 = n31 > n32;
+                            diff7 = eCenterCy - parentCenterCy;
+                            diff8 = eCx - parentCx;
+                            absDiff3 = (diff7 < 0 ? -diff7 : diff7);
+                            absDiff4 = (diff8 < 0 ? -diff8 : diff8);
+                            flag19 = absDiff3 > absDiff4;
                             if (flag19) {
-                                n25 = n47;
-                                n26 = n46;
-                                n27 = n49;
-                                n28 = n48;
+                                n25 = parentCenterCy;
+                                n26 = parentCx;
+                                n27 = eCenterCy;
+                                n28 = eCx;
                             }
                             if (n27 < n25) {
                                 n33 = n25;
@@ -1813,10 +1813,10 @@ class Owl extends en.Pet {
                                 n26 = n28;
                                 n28 = n34;
                             }
-                            n35 = n27 - n25;
-                            n36 = n28 - n26;
-                            n37 = Math.floor(cast((n36 < 0 ? -n36 : n36), Int));
-                            n38 = Math.floor(n35 / 2.0);
+                            diff9 = n27 - n25;
+                            diff10 = n28 - n26;
+                            absDiff5 = Math.floor(cast((diff10 < 0 ? -diff10 : diff10), Int));
+                            n38 = Math.floor(diff9 / 2.0);
                             n39 = n26;
                             n40 = (n26 < n28 ? 1 : -1);
                             flag20 = true;
@@ -1826,11 +1826,11 @@ class Owl extends en.Pet {
                                         flag20 = false;
                                         break;
                                     }
-                                    n42 = n38 - n37;
-                                    n38 = n42;
-                                    if (n42 < 0) {
+                                    diff11 = n38 - absDiff5;
+                                    n38 = diff11;
+                                    if (diff11 < 0) {
                                         n39 += n40;
-                                        n38 += n35;
+                                        n38 += diff9;
                                     }
                                 }
                             } else {
@@ -1839,11 +1839,11 @@ class Owl extends en.Pet {
                                         flag20 = false;
                                         break;
                                     }
-                                    n44 = n38 - n37;
-                                    n38 = n44;
-                                    if (n44 < 0) {
+                                    diff12 = n38 - absDiff5;
+                                    n38 = diff12;
+                                    if (diff12 < 0) {
                                         n39 += n40;
-                                        n38 += n35;
+                                        n38 += diff9;
                                     }
                                 }
                             }
@@ -1861,12 +1861,12 @@ class Owl extends en.Pet {
                     this.target = e;
                     e1Cd4 = e.cd;
                     e1Cd2 = e.cd;
-                    value = 0.8 * e.cd.baseFps;
+                    frames = 0.8 * e.cd.baseFps;
                     fastCheck = e1Cd4.fastCheck;
                     if (e1Cd4.has("owlTarget")) {
                         flag21 = true;
                     } else {
-                        e1Cd4.setF("owlTarget", value, false);
+                        e1Cd4.setF("owlTarget", frames, false);
                         flag21 = false;
                     }
                     if (!flag21) {
@@ -1925,20 +1925,20 @@ class Owl extends en.Pet {
             if (!this._level.game.hasCinematic()) {
                 var parent2: Entity = this.parent;
                 var target2: Entity = this.target;
-                var value: Float;
+                var dist: Float;
                 if (target2 == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (target2 == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var ctlHalf = 0.020833333333333332;
-                        var value3: Float = parent2.cx + parent2.xr - (target2.cx + target2.xr);
-                        var value4: Float = parent2.cy + parent2.yr - ctlHalf * parent2.hei - (target2.cy + target2.yr - ctlHalf * target2.hei);
-                        value2 = value3 * value3 + value4 * value4;
+                        var dx: Float = parent2.cx + parent2.xr - (target2.cx + target2.xr);
+                        var parentCenterY: Float = parent2.cy + parent2.yr - ctlHalf * parent2.hei - (target2.cy + target2.yr - ctlHalf * target2.hei);
+                        distSq = dx * dx + parentCenterY * parentCenterY;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
                 if (this._baseInfCache == null) {
                     var item3: tool.InventItem = this.item;
@@ -1947,7 +1947,7 @@ class Owl extends en.Pet {
                 } else {
                     itemData = this._baseInfCache;
                 }
-                flag38 = value > cast(itemData.props.range, Float) * 1.33;
+                flag38 = dist > cast(itemData.props.range, Float) * 1.33;
             } else {
                 flag38 = true;
             }
@@ -1957,53 +1957,53 @@ class Owl extends en.Pet {
                 var tr0_rtFlag0:Bool = false;
                 var tr0_rtLimit0:Null<Int> = null;
                 var tr0_rtOwner0:Entity = parent3;
-                var tr0_var13: Bool;
+                var hasColl: Bool;
                 if (Std.is(target3, en.inter.Door) || Std.is(target3, en.active.EtheralDoorSocle)) {
-                    var tr0_var9: level.LevelMap;
+                    var levelMap: level.LevelMap;
                     if (parent3._level == null) {
-                        tr0_var9 = null;
+                        levelMap = null;
                     } else {
-                        tr0_var9 = parent3._level.map;
+                        levelMap = parent3._level.map;
                     }
                     var tr0_eCx: Int = target3.cx;
                     var tr0_eCy: Int = target3.cy;
-                    tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                    hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
                 } else {
-                    tr0_var13 = false;
+                    hasColl = false;
                 }
                 var tr0_var361_2: Bool;
-                if (tr0_var13) {
+                if (hasColl) {
                     tr0_var361_2 = parent3.sightCheckCase(target3.cx - 1, target3.cy, (null : Null<Int>)) || parent3.sightCheckCase(target3.cx + 1, target3.cy, (null : Null<Int>));
                 } else {
-                    var tr0_var95: Int = Std.int((parent3.cx + parent3.xr) * 24.0 / 24.0);
-                    var tr0_var106: Int = Std.int(((parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5) / 24.0);
-                    var tr0_var115: Int = Std.int((target3.cx + target3.xr) * 24.0 / 24.0);
-                    var tr0_var126: Int = Std.int(((target3.cy + target3.yr) * 24.0 - target3.hei * 0.5) / 24.0);
+                    var parentCx: Int = Std.int((parent3.cx + parent3.xr) * 24.0 / 24.0);
+                    var parentCenterCy: Int = Std.int(((parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5) / 24.0);
+                    var targetCx: Int = Std.int((target3.cx + target3.xr) * 24.0 / 24.0);
+                    var targetCenterCy: Int = Std.int(((target3.cy + target3.yr) * 24.0 - target3.hei * 0.5) / 24.0);
                     if (tr0_rtLimit0 != null) {
-                        var tr0_var127: Int = tr0_var95;
-                        var tr0_var29: Int = tr0_var106;
-                        var tr0_var30: Int = tr0_var115;
-                        var tr0_var31: Int = tr0_var126;
-                        var tr0_var129: level.LevelMap;
+                        var tr0_var127: Int = parentCx;
+                        var tr0_var29: Int = parentCenterCy;
+                        var tr0_var30: Int = targetCx;
+                        var tr0_var31: Int = targetCenterCy;
+                        var levelMap: level.LevelMap;
                         if ((parent3 : Entity)._level == null) {
-                            tr0_var129 = null;
+                            levelMap = null;
                         } else {
-                            tr0_var129 = (parent3 : Entity)._level.map;
+                            levelMap = (parent3 : Entity)._level.map;
                         }
                         var tr0_var37: Bool;
-                        if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                        if (!(parentCx >= 0 && parentCx < levelMap.wid && parentCenterCy >= 0 && parentCenterCy < levelMap.hei) || levelMap.hasColl(parentCx, parentCenterCy) && levelMap.collisions[parentCx + parentCenterCy * levelMap.wid] & 4 == 0) {
                             if (tr0_rtFlag0) {
-                                var tr0_var16: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if ((parent3 : Entity)._level == null) {
-                                    tr0_var16 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr0_var16 = (parent3 : Entity)._level.map;
+                                    levelMap = (parent3 : Entity)._level.map;
                                 }
-                                if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                    if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                        if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                            var tr0_rtIndex = tr0_var106 - 1;
-                                            tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                                if (parentCx >= 0 && parentCx < levelMap.wid && parentCenterCy >= 0 && parentCenterCy < levelMap.hei) {
+                                    if (levelMap.collisions[parentCx + parentCenterCy * levelMap.wid] & 8 != 0) {
+                                        if (levelMap.hasColl(parentCx, parentCenterCy + 1)) {
+                                            var tr0_rtIndex = parentCenterCy - 1;
+                                            tr0_var37 = parentCx >= 0 && parentCx < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[parentCx + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                         } else {
                                             tr0_var37 = true;
                                         }
@@ -2021,45 +2021,45 @@ class Owl extends en.Pet {
                         }
                         var tr0_var40: Bool;
                         if (!tr0_var37) {
-                            var tr0_var215: level.LevelMap;
+                            var levelMap: level.LevelMap;
                             if ((parent3 : Entity)._level == null) {
-                                tr0_var215 = null;
+                                levelMap = null;
                             } else {
-                                tr0_var215 = (parent3 : Entity)._level.map;
+                                levelMap = (parent3 : Entity)._level.map;
                             }
                             var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                            var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                            if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                            var cellIdx: Int = parentCx + parentCenterCy * levelMap.wid;
+                            if (cellIdx >= levelMap.fastSpots.length) {
                                 tr0_var40 = false;
                             } else {
-                                var tr0_var41: level.LevelTypes.SpotFlags = tr0_var215.fastSpots[tr0_var220];
-                                if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                             }
                         } else {
                             tr0_var40 = true;
                         }
                         var tr0_var341: Bool;
                         if (tr0_var40) {
-                            var tr0_var231: level.LevelMap;
+                            var levelMap: level.LevelMap;
                             if ((parent3 : Entity)._level == null) {
-                                tr0_var231 = null;
+                                levelMap = null;
                             } else {
-                                tr0_var231 = (parent3 : Entity)._level.map;
+                                levelMap = (parent3 : Entity)._level.map;
                             }
                             var tr0_var44: Bool;
-                            if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                            if (!(targetCx >= 0 && targetCx < levelMap.wid && targetCenterCy >= 0 && targetCenterCy < levelMap.hei) || levelMap.hasColl(targetCx, targetCenterCy) && levelMap.collisions[targetCx + targetCenterCy * levelMap.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    var tr0_var35: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if ((parent3 : Entity)._level == null) {
-                                        tr0_var35 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var35 = (parent3 : Entity)._level.map;
+                                        levelMap = (parent3 : Entity)._level.map;
                                     }
-                                    if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                        if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                            if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                                var tr0_rtIndex = tr0_var126 - 1;
-                                                tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                    if (targetCx >= 0 && targetCx < levelMap.wid && targetCenterCy >= 0 && targetCenterCy < levelMap.hei) {
+                                        if (levelMap.collisions[targetCx + targetCenterCy * levelMap.wid] & 8 != 0) {
+                                            if (levelMap.hasColl(targetCx, targetCenterCy + 1)) {
+                                                var tr0_rtIndex = targetCenterCy - 1;
+                                                tr0_var44 = targetCx >= 0 && targetCx < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[targetCx + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                             } else {
                                                 tr0_var44 = true;
                                             }
@@ -2077,19 +2077,19 @@ class Owl extends en.Pet {
                             }
                             var tr0_var45: Bool;
                             if (!tr0_var44) {
-                                var tr0_var322: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if ((parent3 : Entity)._level == null) {
-                                    tr0_var322 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr0_var322 = (parent3 : Entity)._level.map;
+                                    levelMap = (parent3 : Entity)._level.map;
                                 }
                                 var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                                var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                                if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                                var cellIdx: Int = targetCx + targetCenterCy * levelMap.wid;
+                                if (cellIdx >= levelMap.fastSpots.length) {
                                     tr0_var45 = false;
                                 } else {
-                                    var tr0_var332: level.LevelTypes.SpotFlags = tr0_var322.fastSpots[tr0_var327];
-                                    if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                    if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -2101,16 +2101,16 @@ class Owl extends en.Pet {
                         if (tr0_var341) {
                             tr0_var361_2 = false;
                         } else {
-                            var tr0_var344: Int = tr0_var126 - tr0_var106;
-                            var tr0_var345: Int = tr0_var115 - tr0_var95;
-                            var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                            var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                            var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                            var diff: Int = targetCenterCy - parentCenterCy;
+                            var diff2: Int = targetCx - parentCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var tr0_var350: Bool = absDiff > absDiff2;
                             if (tr0_var350) {
-                                tr0_var127 = tr0_var106;
-                                tr0_var29 = tr0_var95;
-                                tr0_var30 = tr0_var126;
-                                tr0_var31 = tr0_var115;
+                                tr0_var127 = parentCenterCy;
+                                tr0_var29 = parentCx;
+                                tr0_var30 = targetCenterCy;
+                                tr0_var31 = targetCx;
                             }
                             if (tr0_var30 < tr0_var127) {
                                 var tr0_var351: Int = tr0_var127;
@@ -2120,37 +2120,37 @@ class Owl extends en.Pet {
                                 tr0_var29 = tr0_var31;
                                 tr0_var31 = tr0_var352;
                             }
-                            var tr0_var353: Int = tr0_var30 - tr0_var127;
+                            var diff3: Int = tr0_var30 - tr0_var127;
                             var tr0_var354: Int;
-                            var tr0_var354: Int = tr0_var31 - tr0_var29;
-                            var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                            var tr0_var356: Int = Math.floor(tr0_var356T);
-                            var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                            var diff4: Int = tr0_var31 - tr0_var29;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            var absDiff4: Int = Math.floor(absDiff3);
+                            var tr0_var360: Int = Math.floor(diff3 / 2.0);
                             var tr0_var49: Int = tr0_var29;
                             var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                             var tr0_var361: Bool = true;
                             if (tr0_var350) {
-                                for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
-                                    var tr0_var364: level.LevelMap;
+                                for (i in tr0_var127...(tr0_var30 + 1)) {
+                                    var levelMap: level.LevelMap;
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var364 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var364 = tr0_rtOwner0._level.map;
+                                        levelMap = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var58: Bool;
-                                    if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                    if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var tr0_var397: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var397 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr0_var397 = tr0_rtOwner0._level.map;
+                                                levelMap = tr0_rtOwner0._level.map;
                                             }
-                                            if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                                if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                    if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                        var tr0_rtIndex = tr0_var362 - 1;
-                                                        tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                            if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
+                                                if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
+                                                    if (levelMap.hasColl(tr0_var49, i + 1)) {
+                                                        var tr0_rtIndex = i - 1;
+                                                        tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[tr0_var49 + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                     } else {
                                                         tr0_var58 = true;
                                                     }
@@ -2168,19 +2168,19 @@ class Owl extends en.Pet {
                                     }
                                     var tr0_var60: Bool;
                                     if (!tr0_var58) {
-                                        var tr0_var451: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var451 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var451 = tr0_rtOwner0._level.map;
+                                            levelMap = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                        var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                        if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                        var cellIdx: Int = tr0_var49 + i * levelMap.wid;
+                                        if (cellIdx >= levelMap.fastSpots.length) {
                                             tr0_var60 = false;
                                         } else {
-                                            var tr0_var461: level.LevelTypes.SpotFlags = tr0_var451.fastSpots[tr0_var456];
-                                            if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                            if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -2189,35 +2189,35 @@ class Owl extends en.Pet {
                                         tr0_var361 = false;
                                         break;
                                     }
-                                    var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                    tr0_var360 = tr0_var471;
-                                    if (tr0_var471 < 0) {
+                                    var diff: Int = tr0_var360 - absDiff4;
+                                    tr0_var360 = diff;
+                                    if (diff < 0) {
                                         tr0_var49 += tr0_var50;
-                                        tr0_var360 += tr0_var353;
+                                        tr0_var360 += diff3;
                                     }
                                 }
                             } else {
-                                for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
-                                    var tr0_var480: level.LevelMap;
+                                for (i in tr0_var127...(tr0_var30 + 1)) {
+                                    var levelMap: level.LevelMap;
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var480 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var480 = tr0_rtOwner0._level.map;
+                                        levelMap = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var571: Bool;
-                                    if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                    if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
-                                            var tr0_var516: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var516 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr0_var516 = tr0_rtOwner0._level.map;
+                                                levelMap = tr0_rtOwner0._level.map;
                                             }
-                                            if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                                if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                    if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                            if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
+                                                if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
+                                                    if (levelMap.hasColl(i, tr0_var49 + 1)) {
                                                         var tr0_rtIndex = tr0_var49 - 1;
-                                                        tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                        tr0_var571 = i >= 0 && i < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[i + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                     } else {
                                                         tr0_var571 = true;
                                                     }
@@ -2235,19 +2235,19 @@ class Owl extends en.Pet {
                                     }
                                     var tr0_var581: Bool;
                                     if (!tr0_var571) {
-                                        var tr0_var573: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var573 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var573 = tr0_rtOwner0._level.map;
+                                            levelMap = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                        var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                        if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                        var cellIdx: Int = i + tr0_var49 * levelMap.wid;
+                                        if (cellIdx >= levelMap.fastSpots.length) {
                                             tr0_var581 = false;
                                         } else {
-                                            var tr0_var584: level.LevelTypes.SpotFlags = tr0_var573.fastSpots[tr0_var578];
-                                            if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                            if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                         }
                                     } else {
                                         tr0_var581 = true;
@@ -2256,35 +2256,35 @@ class Owl extends en.Pet {
                                         tr0_var361 = false;
                                         break;
                                     }
-                                    var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                    tr0_var360 = tr0_var594;
-                                    if (tr0_var594 < 0) {
+                                    var diff: Int = tr0_var360 - absDiff4;
+                                    tr0_var360 = diff;
+                                    if (diff < 0) {
                                         tr0_var49 += tr0_var50;
-                                        tr0_var360 += tr0_var353;
+                                        tr0_var360 += diff3;
                                     }
                                 }
                             }
                             tr0_var361_2 = tr0_var361;
                         }
                     } else {
-                        var tr0_var598: Int = tr0_var95;
-                        var tr0_var599: Int = tr0_var106;
-                        var tr0_var600: Int = tr0_var115;
-                        var tr0_var601: Int = tr0_var126;
+                        var tr0_var598: Int = parentCx;
+                        var tr0_var599: Int = parentCenterCy;
+                        var tr0_var600: Int = targetCx;
+                        var tr0_var601: Int = targetCenterCy;
                         var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? parent3.isPositionEmptyWithoutOneWay : parent3.isPositionEmpty);
-                        if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                        if (!(tr0_var61(parentCx, parentCenterCy) && tr0_var61(targetCx, targetCenterCy))) {
                             tr0_var361_2 = false;
                         } else {
-                            var tr0_var605: Int = tr0_var126 - tr0_var106;
-                            var tr0_var606: Int = tr0_var115 - tr0_var95;
-                            var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                            var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                            var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                            var diff: Int = targetCenterCy - parentCenterCy;
+                            var diff2: Int = targetCx - parentCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var tr0_var611: Bool = absDiff > absDiff2;
                             if (tr0_var611) {
-                                tr0_var598 = tr0_var106;
-                                tr0_var599 = tr0_var95;
-                                tr0_var600 = tr0_var126;
-                                tr0_var601 = tr0_var115;
+                                tr0_var598 = parentCenterCy;
+                                tr0_var599 = parentCx;
+                                tr0_var600 = targetCenterCy;
+                                tr0_var601 = targetCx;
                             }
                             if (tr0_var600 < tr0_var598) {
                                 var tr0_var612: Int = tr0_var598;
@@ -2294,39 +2294,39 @@ class Owl extends en.Pet {
                                 tr0_var599 = tr0_var601;
                                 tr0_var601 = tr0_var613;
                             }
-                            var tr0_var614: Int = tr0_var600 - tr0_var598;
+                            var diff3: Int = tr0_var600 - tr0_var598;
                             var tr0_var615: Int;
-                            var tr0_var615: Int = tr0_var601 - tr0_var599;
-                            var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                            var tr0_var619: Int = Math.floor(tr0_var619T);
-                            var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                            var diff4: Int = tr0_var601 - tr0_var599;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            var absDiff4: Int = Math.floor(absDiff3);
+                            var tr0_var623: Int = Math.floor(diff3 / 2.0);
                             var tr0_var624: Int = tr0_var599;
                             var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                             var tr0_var626: Bool = true;
                             if (tr0_var611) {
-                                for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                    if (!tr0_var61(tr0_var624, tr0_var630)) {
+                                for (i in tr0_var598...(tr0_var600 + 1)) {
+                                    if (!tr0_var61(tr0_var624, i)) {
                                         tr0_var626 = false;
                                         break;
                                     }
-                                    var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                    tr0_var623 = tr0_var633;
-                                    if (tr0_var633 < 0) {
+                                    var diff: Int = tr0_var623 - absDiff4;
+                                    tr0_var623 = diff;
+                                    if (diff < 0) {
                                         tr0_var624 += tr0_var625;
-                                        tr0_var623 += tr0_var614;
+                                        tr0_var623 += diff3;
                                     }
                                 }
                             } else {
-                                for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                    if (!tr0_var61(tr0_var640, tr0_var624)) {
+                                for (i in tr0_var598...(tr0_var600 + 1)) {
+                                    if (!tr0_var61(i, tr0_var624)) {
                                         tr0_var626 = false;
                                         break;
                                     }
-                                    var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                    tr0_var623 = tr0_var643;
-                                    if (tr0_var643 < 0) {
+                                    var diff: Int = tr0_var623 - absDiff4;
+                                    tr0_var623 = diff;
+                                    if (diff < 0) {
                                         tr0_var624 += tr0_var625;
-                                        tr0_var623 += tr0_var614;
+                                        tr0_var623 += diff3;
                                     }
                                 }
                             }
@@ -2368,7 +2368,7 @@ class Owl extends en.Pet {
                 var parent5: Entity = this.parent;
                 var tx: Float = (parent5.cx + parent5.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1) + this.petIdx * 24;
                 var parent6: Entity = this.parent;
-                var value5: Float = (parent6.cy + parent6.yr) * 24.0;
+                var parentY: Float = (parent6.cy + parent6.yr) * 24.0;
                 if (this._baseInfCache == null) {
                     var item4: tool.InventItem = this.item;
                     itemData2 = (cast item4.getItemData());
@@ -2376,21 +2376,21 @@ class Owl extends en.Pet {
                 } else {
                     itemData2 = this._baseInfCache;
                 }
-                var value6: Float = value5 - cast(itemData2.props.distance, Float) * 24.0;
+                var value6: Float = parentY - cast(itemData2.props.distance, Float) * 24.0;
                 var value7: Float = Math.random() * 20.0;
                 this.tx = tx;
                 this.ty = value6 - value7 + (this.petIdx : Int) % 2 * -24;
             }
-            var value8: Float = (this.cx + this.xr) * 24.0;
-            var value9: Float = (this.cy + this.yr) * 24.0;
+            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var yPx: Float = (this.cy + this.yr) * 24.0;
             var tx2: Float = this.tx;
             var ty2: Float = this.ty;
-            var d: Float = Math.sqrt((value8 - tx2) * (value8 - tx2) + (value9 - ty2) * (value9 - ty2));
+            var d: Float = Math.sqrt((xPx - tx2) * (xPx - tx2) + (yPx - ty2) * (yPx - ty2));
             if (d > 5.0) {
                 var farDist: Int = 240;
                 var a: Float = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
                 var dx2: Float = (this : Owl).dx;
-                var value10: Float = Math.cos(a);
+                var cosVal: Float = Math.cos(a);
                 if (this.cd != null && this.cd.has("buffed")) {
                     if (this._buffedInfCache != null) {
                         buffedInfCache = this._buffedInfCache;
@@ -2437,7 +2437,7 @@ class Owl extends en.Pet {
                         buffedInfCache = this._baseInfCache;
                     }
                 }
-                var value11: Float = value10 * cast(buffedInfCache.props.speed, Float);
+                var value11: Float = cosVal * cast(buffedInfCache.props.speed, Float);
                 if (this._baseInfCache == null) {
                     var item11: tool.InventItem = this.item;
                     itemData7 = (cast item11.getItemData());
@@ -2448,7 +2448,7 @@ class Owl extends en.Pet {
                 var value12: Float = d / farDist;
                 (this : Owl).dx = dx2 + value11 * (1.0 + cast(itemData7.props.bonus, Float) * (value12 < 0.0 ? 0.0 : (value12 > 1.0 ? 1.0 : value12)));
                 var dy2: Float = (this : Owl).dy;
-                var value13: Float = Math.sin(a);
+                var sinVal: Float = Math.sin(a);
                 if (this.cd != null && this.cd.has("buffed")) {
                     if (this._buffedInfCache != null) {
                         buffedInfCache2 = this._buffedInfCache;
@@ -2495,7 +2495,7 @@ class Owl extends en.Pet {
                         buffedInfCache2 = this._baseInfCache;
                     }
                 }
-                var value14: Float = value13 * cast(buffedInfCache2.props.speed, Float);
+                var value14: Float = sinVal * cast(buffedInfCache2.props.speed, Float);
                 if (this._baseInfCache == null) {
                     var item18: tool.InventItem = this.item;
                     itemData12 = (cast item18.getItemData());
@@ -2551,52 +2551,52 @@ class Owl extends en.Pet {
                 var tr1_rtFlag0:Bool = false;
                 var tr1_rtLimit0:Null<Int> = null;
                 var tr1_rtOwner0:Entity = this;
-                var tr1_var13: Bool;
+                var hasColl: Bool;
                 if (Std.is(target8, en.inter.Door) || Std.is(target8, en.active.EtheralDoorSocle)) {
-                    var tr1_var9: level.LevelMap;
+                    var levelMap: level.LevelMap;
                     if (this._level == null) {
-                        tr1_var9 = null;
+                        levelMap = null;
                     } else {
-                        tr1_var9 = this._level.map;
+                        levelMap = this._level.map;
                     }
                     var tr1_eCx: Int = target8.cx;
                     var tr1_eCy: Int = target8.cy;
-                    tr1_var13 = tr1_var9.hasColl(tr1_eCx, tr1_eCy);
+                    hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
                 } else {
-                    tr1_var13 = false;
+                    hasColl = false;
                 }
-                if (tr1_var13) {
+                if (hasColl) {
                     tr1_var361_2 = super.sightCheckCase(target8.cx - 1, target8.cy, (null : Null<Int>)) || super.sightCheckCase(target8.cx + 1, target8.cy, (null : Null<Int>));
                 } else {
-                    var tr1_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                    var tr1_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                    var tr1_var115: Int = Std.int((target8.cx + target8.xr) * 24.0 / 24.0);
-                    var tr1_var126: Int = Std.int(((target8.cy + target8.yr) * 24.0 - target8.hei * 0.5) / 24.0);
+                    var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                    var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                    var targetCx: Int = Std.int((target8.cx + target8.xr) * 24.0 / 24.0);
+                    var targetCenterCy: Int = Std.int(((target8.cy + target8.yr) * 24.0 - target8.hei * 0.5) / 24.0);
                     if (tr1_rtLimit0 != null) {
-                        var tr1_var127: Int = tr1_var95;
-                        var tr1_var29: Int = tr1_var106;
-                        var tr1_var30: Int = tr1_var115;
-                        var tr1_var31: Int = tr1_var126;
-                        var tr1_var129: level.LevelMap;
+                        var tr1_var127: Int = cx;
+                        var tr1_var29: Int = centerCy;
+                        var tr1_var30: Int = targetCx;
+                        var tr1_var31: Int = targetCenterCy;
+                        var levelMap: level.LevelMap;
                         if ((this : Entity)._level == null) {
-                            tr1_var129 = null;
+                            levelMap = null;
                         } else {
-                            tr1_var129 = (this : Entity)._level.map;
+                            levelMap = (this : Entity)._level.map;
                         }
                         var tr1_var37: Bool;
-                        if (!(tr1_var95 >= 0 && tr1_var95 < tr1_var129.wid && tr1_var106 >= 0 && tr1_var106 < tr1_var129.hei) || tr1_var129.hasColl(tr1_var95, tr1_var106) && tr1_var129.collisions[tr1_var95 + tr1_var106 * tr1_var129.wid] & 4 == 0) {
+                        if (!(cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) || levelMap.hasColl(cx, centerCy) && levelMap.collisions[cx + centerCy * levelMap.wid] & 4 == 0) {
                             if (tr1_rtFlag0) {
-                                var tr1_var16: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if ((this : Entity)._level == null) {
-                                    tr1_var16 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr1_var16 = (this : Entity)._level.map;
+                                    levelMap = (this : Entity)._level.map;
                                 }
-                                if (tr1_var95 >= 0 && tr1_var95 < tr1_var16.wid && tr1_var106 >= 0 && tr1_var106 < tr1_var16.hei) {
-                                    if (tr1_var16.collisions[tr1_var95 + tr1_var106 * tr1_var16.wid] & 8 != 0) {
-                                        if (tr1_var16.hasColl(tr1_var95, tr1_var106 + 1)) {
-                                            var tr1_rtIndex = tr1_var106 - 1;
-                                            tr1_var37 = tr1_var95 >= 0 && tr1_var95 < tr1_var16.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var16.hei && tr1_var16.collisions[tr1_var95 + (tr1_rtIndex) * tr1_var16.wid] & 512 != 0;
+                                if (cx >= 0 && cx < levelMap.wid && centerCy >= 0 && centerCy < levelMap.hei) {
+                                    if (levelMap.collisions[cx + centerCy * levelMap.wid] & 8 != 0) {
+                                        if (levelMap.hasColl(cx, centerCy + 1)) {
+                                            var tr1_rtIndex = centerCy - 1;
+                                            tr1_var37 = cx >= 0 && cx < levelMap.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap.hei && levelMap.collisions[cx + (tr1_rtIndex) * levelMap.wid] & 512 != 0;
                                         } else {
                                             tr1_var37 = true;
                                         }
@@ -2614,45 +2614,45 @@ class Owl extends en.Pet {
                         }
                         var tr1_var40: Bool;
                         if (!tr1_var37) {
-                            var tr1_var215: level.LevelMap;
+                            var levelMap: level.LevelMap;
                             if ((this : Entity)._level == null) {
-                                tr1_var215 = null;
+                                levelMap = null;
                             } else {
-                                tr1_var215 = (this : Entity)._level.map;
+                                levelMap = (this : Entity)._level.map;
                             }
                             var tr1_var217: Int = cast(tr1_rtLimit0, Int);
-                            var tr1_var220: Int = tr1_var95 + tr1_var106 * tr1_var215.wid;
-                            if (tr1_var220 >= tr1_var215.fastSpots.length) {
+                            var cellIdx: Int = cx + centerCy * levelMap.wid;
+                            if (cellIdx >= levelMap.fastSpots.length) {
                                 tr1_var40 = false;
                             } else {
-                                var tr1_var41: level.LevelTypes.SpotFlags = tr1_var215.fastSpots[tr1_var220];
-                                if (tr1_var41 != null && (tr1_var217 > 31 ? tr1_var41.high : tr1_var41.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                                var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
                             }
                         } else {
                             tr1_var40 = true;
                         }
                         var tr1_var341: Bool;
                         if (tr1_var40) {
-                            var tr1_var231: level.LevelMap;
+                            var levelMap: level.LevelMap;
                             if ((this : Entity)._level == null) {
-                                tr1_var231 = null;
+                                levelMap = null;
                             } else {
-                                tr1_var231 = (this : Entity)._level.map;
+                                levelMap = (this : Entity)._level.map;
                             }
                             var tr1_var44: Bool;
-                            if (!(tr1_var115 >= 0 && tr1_var115 < tr1_var231.wid && tr1_var126 >= 0 && tr1_var126 < tr1_var231.hei) || tr1_var231.hasColl(tr1_var115, tr1_var126) && tr1_var231.collisions[tr1_var115 + tr1_var126 * tr1_var231.wid] & 4 == 0) {
+                            if (!(targetCx >= 0 && targetCx < levelMap.wid && targetCenterCy >= 0 && targetCenterCy < levelMap.hei) || levelMap.hasColl(targetCx, targetCenterCy) && levelMap.collisions[targetCx + targetCenterCy * levelMap.wid] & 4 == 0) {
                                 if (tr1_rtFlag0) {
-                                    var tr1_var35: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if ((this : Entity)._level == null) {
-                                        tr1_var35 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr1_var35 = (this : Entity)._level.map;
+                                        levelMap = (this : Entity)._level.map;
                                     }
-                                    if (tr1_var115 >= 0 && tr1_var115 < tr1_var35.wid && tr1_var126 >= 0 && tr1_var126 < tr1_var35.hei) {
-                                        if (tr1_var35.collisions[tr1_var115 + tr1_var126 * tr1_var35.wid] & 8 != 0) {
-                                            if (tr1_var35.hasColl(tr1_var115, tr1_var126 + 1)) {
-                                                var tr1_rtIndex = tr1_var126 - 1;
-                                                tr1_var44 = tr1_var115 >= 0 && tr1_var115 < tr1_var35.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var35.hei && tr1_var35.collisions[tr1_var115 + (tr1_rtIndex) * tr1_var35.wid] & 512 != 0;
+                                    if (targetCx >= 0 && targetCx < levelMap.wid && targetCenterCy >= 0 && targetCenterCy < levelMap.hei) {
+                                        if (levelMap.collisions[targetCx + targetCenterCy * levelMap.wid] & 8 != 0) {
+                                            if (levelMap.hasColl(targetCx, targetCenterCy + 1)) {
+                                                var tr1_rtIndex = targetCenterCy - 1;
+                                                tr1_var44 = targetCx >= 0 && targetCx < levelMap.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap.hei && levelMap.collisions[targetCx + (tr1_rtIndex) * levelMap.wid] & 512 != 0;
                                             } else {
                                                 tr1_var44 = true;
                                             }
@@ -2670,19 +2670,19 @@ class Owl extends en.Pet {
                             }
                             var tr1_var45: Bool;
                             if (!tr1_var44) {
-                                var tr1_var322: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if ((this : Entity)._level == null) {
-                                    tr1_var322 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr1_var322 = (this : Entity)._level.map;
+                                    levelMap = (this : Entity)._level.map;
                                 }
                                 var tr1_var324: Int = cast(tr1_rtLimit0, Int);
-                                var tr1_var327: Int = tr1_var115 + tr1_var126 * tr1_var322.wid;
-                                if (tr1_var327 >= tr1_var322.fastSpots.length) {
+                                var cellIdx: Int = targetCx + targetCenterCy * levelMap.wid;
+                                if (cellIdx >= levelMap.fastSpots.length) {
                                     tr1_var45 = false;
                                 } else {
-                                    var tr1_var332: level.LevelTypes.SpotFlags = tr1_var322.fastSpots[tr1_var327];
-                                    if (tr1_var332 != null && (tr1_var324 > 31 ? tr1_var332.high : tr1_var332.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                                    var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                    if (fastSpot != null && (tr1_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
                                 }
                             } else {
                                 tr1_var45 = true;
@@ -2694,16 +2694,16 @@ class Owl extends en.Pet {
                         if (tr1_var341) {
                             tr1_var361_2 = false;
                         } else {
-                            var tr1_var344: Int = tr1_var126 - tr1_var106;
-                            var tr1_var345: Int = tr1_var115 - tr1_var95;
-                            var tr1_var347: Int = (tr1_var344 < 0 ? -tr1_var344 : tr1_var344);
-                            var tr1_var349: Int = (tr1_var345 < 0 ? -tr1_var345 : tr1_var345);
-                            var tr1_var350: Bool = tr1_var347 > tr1_var349;
+                            var diff: Int = targetCenterCy - centerCy;
+                            var diff2: Int = targetCx - cx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var tr1_var350: Bool = absDiff > absDiff2;
                             if (tr1_var350) {
-                                tr1_var127 = tr1_var106;
-                                tr1_var29 = tr1_var95;
-                                tr1_var30 = tr1_var126;
-                                tr1_var31 = tr1_var115;
+                                tr1_var127 = centerCy;
+                                tr1_var29 = cx;
+                                tr1_var30 = targetCenterCy;
+                                tr1_var31 = targetCx;
                             }
                             if (tr1_var30 < tr1_var127) {
                                 var tr1_var351: Int = tr1_var127;
@@ -2713,37 +2713,37 @@ class Owl extends en.Pet {
                                 tr1_var29 = tr1_var31;
                                 tr1_var31 = tr1_var352;
                             }
-                            var tr1_var353: Int = tr1_var30 - tr1_var127;
+                            var diff3: Int = tr1_var30 - tr1_var127;
                             var tr1_var354: Int;
-                            var tr1_var354: Int = tr1_var31 - tr1_var29;
-                            var tr1_var356T: Int = (tr1_var354 < 0 ? -tr1_var354 : tr1_var354);
-                            var tr1_var356: Int = Math.floor(tr1_var356T);
-                            var tr1_var360: Int = Math.floor(tr1_var353 / 2.0);
+                            var diff4: Int = tr1_var31 - tr1_var29;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            var absDiff4: Int = Math.floor(absDiff3);
+                            var tr1_var360: Int = Math.floor(diff3 / 2.0);
                             var tr1_var49: Int = tr1_var29;
                             var tr1_var50: Int = (tr1_var29 < tr1_var31 ? 1 : -1);
                             var tr1_var361: Bool = true;
                             if (tr1_var350) {
-                                for (tr1_var362 in tr1_var127...(tr1_var30 + 1)) {
-                                    var tr1_var364: level.LevelMap;
+                                for (i in tr1_var127...(tr1_var30 + 1)) {
+                                    var levelMap: level.LevelMap;
                                     if (tr1_rtOwner0._level == null) {
-                                        tr1_var364 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr1_var364 = tr1_rtOwner0._level.map;
+                                        levelMap = tr1_rtOwner0._level.map;
                                     }
                                     var tr1_var58: Bool;
-                                    if (!(tr1_var49 >= 0 && tr1_var49 < tr1_var364.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var364.hei) || (tr1_var49 >= 0 && tr1_var49 < tr1_var364.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var364.hei ? tr1_var364.collisions[tr1_var49 + tr1_var362 * tr1_var364.wid] & 1 != 0 : true) && tr1_var364.collisions[tr1_var49 + tr1_var362 * tr1_var364.wid] & 4 == 0) {
+                                    if (!(tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr1_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr1_var49 + i * levelMap.wid] & 4 == 0) {
                                         if (tr1_rtFlag0) {
-                                            var tr1_var397: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr1_rtOwner0._level == null) {
-                                                tr1_var397 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr1_var397 = tr1_rtOwner0._level.map;
+                                                levelMap = tr1_rtOwner0._level.map;
                                             }
-                                            if (tr1_var49 >= 0 && tr1_var49 < tr1_var397.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var397.hei) {
-                                                if (tr1_var397.collisions[tr1_var49 + tr1_var362 * tr1_var397.wid] & 8 != 0) {
-                                                    if (tr1_var397.hasColl(tr1_var49, tr1_var362 + 1)) {
-                                                        var tr1_rtIndex = tr1_var362 - 1;
-                                                        tr1_var58 = tr1_var49 >= 0 && tr1_var49 < tr1_var397.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var397.hei && tr1_var397.collisions[tr1_var49 + (tr1_rtIndex) * tr1_var397.wid] & 512 != 0;
+                                            if (tr1_var49 >= 0 && tr1_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
+                                                if (levelMap.collisions[tr1_var49 + i * levelMap.wid] & 8 != 0) {
+                                                    if (levelMap.hasColl(tr1_var49, i + 1)) {
+                                                        var tr1_rtIndex = i - 1;
+                                                        tr1_var58 = tr1_var49 >= 0 && tr1_var49 < levelMap.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap.hei && levelMap.collisions[tr1_var49 + (tr1_rtIndex) * levelMap.wid] & 512 != 0;
                                                     } else {
                                                         tr1_var58 = true;
                                                     }
@@ -2761,19 +2761,19 @@ class Owl extends en.Pet {
                                     }
                                     var tr1_var60: Bool;
                                     if (!tr1_var58) {
-                                        var tr1_var451: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if (tr1_rtOwner0._level == null) {
-                                            tr1_var451 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr1_var451 = tr1_rtOwner0._level.map;
+                                            levelMap = tr1_rtOwner0._level.map;
                                         }
                                         var tr1_var453: Int = cast(tr1_rtLimit0, Int);
-                                        var tr1_var456: Int = tr1_var49 + tr1_var362 * tr1_var451.wid;
-                                        if (tr1_var456 >= tr1_var451.fastSpots.length) {
+                                        var cellIdx: Int = tr1_var49 + i * levelMap.wid;
+                                        if (cellIdx >= levelMap.fastSpots.length) {
                                             tr1_var60 = false;
                                         } else {
-                                            var tr1_var461: level.LevelTypes.SpotFlags = tr1_var451.fastSpots[tr1_var456];
-                                            if (tr1_var461 != null && (tr1_var453 > 31 ? tr1_var461.high : tr1_var461.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                            var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                            if (fastSpot != null && (tr1_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
                                         }
                                     } else {
                                         tr1_var60 = true;
@@ -2782,35 +2782,35 @@ class Owl extends en.Pet {
                                         tr1_var361 = false;
                                         break;
                                     }
-                                    var tr1_var471: Int = tr1_var360 - tr1_var356;
-                                    tr1_var360 = tr1_var471;
-                                    if (tr1_var471 < 0) {
+                                    var diff: Int = tr1_var360 - absDiff4;
+                                    tr1_var360 = diff;
+                                    if (diff < 0) {
                                         tr1_var49 += tr1_var50;
-                                        tr1_var360 += tr1_var353;
+                                        tr1_var360 += diff3;
                                     }
                                 }
                             } else {
-                                for (tr1_var478 in tr1_var127...(tr1_var30 + 1)) {
-                                    var tr1_var480: level.LevelMap;
+                                for (i in tr1_var127...(tr1_var30 + 1)) {
+                                    var levelMap: level.LevelMap;
                                     if (tr1_rtOwner0._level == null) {
-                                        tr1_var480 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr1_var480 = tr1_rtOwner0._level.map;
+                                        levelMap = tr1_rtOwner0._level.map;
                                     }
                                     var tr1_var571: Bool;
-                                    if (!(tr1_var478 >= 0 && tr1_var478 < tr1_var480.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var480.hei) || (tr1_var478 >= 0 && tr1_var478 < tr1_var480.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var480.hei ? tr1_var480.collisions[tr1_var478 + tr1_var49 * tr1_var480.wid] & 1 != 0 : true) && tr1_var480.collisions[tr1_var478 + tr1_var49 * tr1_var480.wid] & 4 == 0) {
+                                    if (!(i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei ? levelMap.collisions[i + tr1_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr1_var49 * levelMap.wid] & 4 == 0) {
                                         if (tr1_rtFlag0) {
-                                            var tr1_var516: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr1_rtOwner0._level == null) {
-                                                tr1_var516 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr1_var516 = tr1_rtOwner0._level.map;
+                                                levelMap = tr1_rtOwner0._level.map;
                                             }
-                                            if (tr1_var478 >= 0 && tr1_var478 < tr1_var516.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var516.hei) {
-                                                if (tr1_var516.collisions[tr1_var478 + tr1_var49 * tr1_var516.wid] & 8 != 0) {
-                                                    if (tr1_var516.hasColl(tr1_var478, tr1_var49 + 1)) {
+                                            if (i >= 0 && i < levelMap.wid && tr1_var49 >= 0 && tr1_var49 < levelMap.hei) {
+                                                if (levelMap.collisions[i + tr1_var49 * levelMap.wid] & 8 != 0) {
+                                                    if (levelMap.hasColl(i, tr1_var49 + 1)) {
                                                         var tr1_rtIndex = tr1_var49 - 1;
-                                                        tr1_var571 = tr1_var478 >= 0 && tr1_var478 < tr1_var516.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var516.hei && tr1_var516.collisions[tr1_var478 + (tr1_rtIndex) * tr1_var516.wid] & 512 != 0;
+                                                        tr1_var571 = i >= 0 && i < levelMap.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap.hei && levelMap.collisions[i + (tr1_rtIndex) * levelMap.wid] & 512 != 0;
                                                     } else {
                                                         tr1_var571 = true;
                                                     }
@@ -2828,19 +2828,19 @@ class Owl extends en.Pet {
                                     }
                                     var tr1_var581: Bool;
                                     if (!tr1_var571) {
-                                        var tr1_var573: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if (tr1_rtOwner0._level == null) {
-                                            tr1_var573 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr1_var573 = tr1_rtOwner0._level.map;
+                                            levelMap = tr1_rtOwner0._level.map;
                                         }
                                         var tr1_var575: Int = cast(tr1_rtLimit0, Int);
-                                        var tr1_var578: Int = tr1_var478 + tr1_var49 * tr1_var573.wid;
-                                        if (tr1_var578 >= tr1_var573.fastSpots.length) {
+                                        var cellIdx: Int = i + tr1_var49 * levelMap.wid;
+                                        if (cellIdx >= levelMap.fastSpots.length) {
                                             tr1_var581 = false;
                                         } else {
-                                            var tr1_var584: level.LevelTypes.SpotFlags = tr1_var573.fastSpots[tr1_var578];
-                                            if (tr1_var584 != null && (tr1_var575 > 31 ? tr1_var584.high : tr1_var584.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                            var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                            if (fastSpot != null && (tr1_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
                                         }
                                     } else {
                                         tr1_var581 = true;
@@ -2849,35 +2849,35 @@ class Owl extends en.Pet {
                                         tr1_var361 = false;
                                         break;
                                     }
-                                    var tr1_var594: Int = tr1_var360 - tr1_var356;
-                                    tr1_var360 = tr1_var594;
-                                    if (tr1_var594 < 0) {
+                                    var diff: Int = tr1_var360 - absDiff4;
+                                    tr1_var360 = diff;
+                                    if (diff < 0) {
                                         tr1_var49 += tr1_var50;
-                                        tr1_var360 += tr1_var353;
+                                        tr1_var360 += diff3;
                                     }
                                 }
                             }
                             tr1_var361_2 = tr1_var361;
                         }
                     } else {
-                        var tr1_var598: Int = tr1_var95;
-                        var tr1_var599: Int = tr1_var106;
-                        var tr1_var600: Int = tr1_var115;
-                        var tr1_var601: Int = tr1_var126;
+                        var tr1_var598: Int = cx;
+                        var tr1_var599: Int = centerCy;
+                        var tr1_var600: Int = targetCx;
+                        var tr1_var601: Int = targetCenterCy;
                         var tr1_var61: ((Int, Int) -> Bool) = (tr1_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                        if (!(tr1_var61(tr1_var95, tr1_var106) && tr1_var61(tr1_var115, tr1_var126))) {
+                        if (!(tr1_var61(cx, centerCy) && tr1_var61(targetCx, targetCenterCy))) {
                             tr1_var361_2 = false;
                         } else {
-                            var tr1_var605: Int = tr1_var126 - tr1_var106;
-                            var tr1_var606: Int = tr1_var115 - tr1_var95;
-                            var tr1_var608: Int = (tr1_var605 < 0 ? -tr1_var605 : tr1_var605);
-                            var tr1_var610: Int = (tr1_var606 < 0 ? -tr1_var606 : tr1_var606);
-                            var tr1_var611: Bool = tr1_var608 > tr1_var610;
+                            var diff: Int = targetCenterCy - centerCy;
+                            var diff2: Int = targetCx - cx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var tr1_var611: Bool = absDiff > absDiff2;
                             if (tr1_var611) {
-                                tr1_var598 = tr1_var106;
-                                tr1_var599 = tr1_var95;
-                                tr1_var600 = tr1_var126;
-                                tr1_var601 = tr1_var115;
+                                tr1_var598 = centerCy;
+                                tr1_var599 = cx;
+                                tr1_var600 = targetCenterCy;
+                                tr1_var601 = targetCx;
                             }
                             if (tr1_var600 < tr1_var598) {
                                 var tr1_var612: Int = tr1_var598;
@@ -2887,39 +2887,39 @@ class Owl extends en.Pet {
                                 tr1_var599 = tr1_var601;
                                 tr1_var601 = tr1_var613;
                             }
-                            var tr1_var614: Int = tr1_var600 - tr1_var598;
+                            var diff3: Int = tr1_var600 - tr1_var598;
                             var tr1_var615: Int;
-                            var tr1_var615: Int = tr1_var601 - tr1_var599;
-                            var tr1_var619T: Int = (tr1_var615 < 0 ? -tr1_var615 : tr1_var615);
-                            var tr1_var619: Int = Math.floor(tr1_var619T);
-                            var tr1_var623: Int = Math.floor(tr1_var614 / 2.0);
+                            var diff4: Int = tr1_var601 - tr1_var599;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            var absDiff4: Int = Math.floor(absDiff3);
+                            var tr1_var623: Int = Math.floor(diff3 / 2.0);
                             var tr1_var624: Int = tr1_var599;
                             var tr1_var625: Int = (tr1_var599 < tr1_var601 ? 1 : -1);
                             var tr1_var626: Bool = true;
                             if (tr1_var611) {
-                                for (tr1_var630 in tr1_var598...(tr1_var600 + 1)) {
-                                    if (!tr1_var61(tr1_var624, tr1_var630)) {
+                                for (i in tr1_var598...(tr1_var600 + 1)) {
+                                    if (!tr1_var61(tr1_var624, i)) {
                                         tr1_var626 = false;
                                         break;
                                     }
-                                    var tr1_var633: Int = tr1_var623 - tr1_var619;
-                                    tr1_var623 = tr1_var633;
-                                    if (tr1_var633 < 0) {
+                                    var diff: Int = tr1_var623 - absDiff4;
+                                    tr1_var623 = diff;
+                                    if (diff < 0) {
                                         tr1_var624 += tr1_var625;
-                                        tr1_var623 += tr1_var614;
+                                        tr1_var623 += diff3;
                                     }
                                 }
                             } else {
-                                for (tr1_var640 in tr1_var598...(tr1_var600 + 1)) {
-                                    if (!tr1_var61(tr1_var640, tr1_var624)) {
+                                for (i in tr1_var598...(tr1_var600 + 1)) {
+                                    if (!tr1_var61(i, tr1_var624)) {
                                         tr1_var626 = false;
                                         break;
                                     }
-                                    var tr1_var643: Int = tr1_var623 - tr1_var619;
-                                    tr1_var623 = tr1_var643;
-                                    if (tr1_var643 < 0) {
+                                    var diff: Int = tr1_var623 - absDiff4;
+                                    tr1_var623 = diff;
+                                    if (diff < 0) {
                                         tr1_var624 += tr1_var625;
-                                        tr1_var623 += tr1_var614;
+                                        tr1_var623 += diff3;
                                     }
                                 }
                             }

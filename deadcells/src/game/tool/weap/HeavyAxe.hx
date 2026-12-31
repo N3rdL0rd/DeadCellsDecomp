@@ -134,12 +134,12 @@ class HeavyAxe extends tool.Cooldown.Weapon {
                 var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var cx2: Int;
                 cx2 = owner3.cx;
-                var n: Int;
-                n = owner3.cy + 1;
+                var belowOwnerCy: Int;
+                belowOwnerCy = owner3.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if (levelMap2.hasColl(cx2, n) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
+                if (levelMap2.hasColl(cx2, belowOwnerCy) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0) {
                     flag = true;
                 } else if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
                     if (owner3._level == null) {

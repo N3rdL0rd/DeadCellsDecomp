@@ -213,11 +213,11 @@ class CollectorSpikeBall extends Entity {
                                 value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
                             }
                         }
-                        var value11: Float;
-                        value11 = (o.cx + o.xr) * 24.0;
-                        var value12: Float;
-                        value12 = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
-                        flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + o.radius);
+                        var oX: Float;
+                        oX = (o.cx + o.xr) * 24.0;
+                        var oCenterY: Float;
+                        oCenterY = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                        flag = (value9 - oX) * (value9 - oX) + (value10 - oCenterY) * (value10 - oCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                     } else {
                         var value13: Float;
                         if (area.relativeTo == null) {
@@ -289,12 +289,12 @@ class CollectorSpikeBall extends Entity {
             if (flag) {
                 var o1Cd: tool.Cooldown = o.cd;
                 var n: Int = -1583349760 | (this.__uid & 2097151);
-                var value17: Float = 0.5 * o.cd.baseFps;
+                var frames: Float = 0.5 * o.cd.baseFps;
                 var flag9: Bool;
                 if (o1Cd.fastCheck.exists(n)) {
                     flag9 = true;
                 } else {
-                    o1Cd._setF(n, value17, false);
+                    o1Cd._setF(n, frames, false);
                     flag9 = false;
                 }
                 flag8 = !flag9;

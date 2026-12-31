@@ -69,16 +69,16 @@ class S_Cat extends en.pet.PetMob {
     public override function initGfx(): Void {
         super.initGfx();
         if (this.item.hasAffix("MaineCoon")) {
-            var get3: SpriteLib = Assets.lib.get("atlas/CatBig.atlas");
-            super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.CatBig0_n));
+            var lib: SpriteLib = Assets.lib.get("atlas/CatBig.atlas");
+            super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.CatBig0_n));
         } else {
-            var get4: SpriteLib = Assets.lib.get("atlas/Cat.atlas");
-            super.initSprite(get4, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Cat0_n));
+            var lib: SpriteLib = Assets.lib.get("atlas/Cat.atlas");
+            super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Cat0_n));
         }
         this.spr.get_anim().registerStateAnim("jumpFly", 20, null, function(): Bool {
             if (this.cd.has("teleJumping")) {
-                var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
-                return (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps >= 0.1;
+                var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
+                return (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps >= 0.1;
             }
             return false;
         });
@@ -170,9 +170,9 @@ class S_Cat extends en.pet.PetMob {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -352,11 +352,11 @@ class S_Cat extends en.pet.PetMob {
                                 value10 = (areaRelativeTo15.cy + areaRelativeTo15.yr) * 24.0 - areaRelativeTo15.hei * 0.5 + area.y;
                             }
                         }
-                        var value11: Float;
-                        value11 = (e.cx + e.xr) * 24.0;
-                        var value12: Float;
-                        value12 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                        return (value5 - value11) * (value5 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+                        var eX: Float;
+                        eX = (e.cx + e.xr) * 24.0;
+                        var eCenterY: Float;
+                        eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        return (value5 - eX) * (value5 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                     }
                     var value13: Float;
                     if (area.relativeTo == null) {
@@ -482,14 +482,14 @@ class S_Cat extends en.pet.PetMob {
                     case TBool:
                         power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var arr: Array<Float> = power;
+                        var power2: Array<Float> = power;
                         var rng: libs.Rand = null;
                         var det: Bool = false;
-                        if (arr.length == 1) {
+                        if (power2.length == 1) {
                             if (det || Cdb.NO_RANDOM) {
-                                power3 = arr[0];
+                                power3 = power2[0];
                             } else {
-                                var first: Float = arr[0];
+                                var first: Float = power2[0];
                                 var spread: Float;
                                 if (rng == null) {
                                     spread = 0.9 + Math.random() * 0.20000000000000007;
@@ -499,19 +499,19 @@ class S_Cat extends en.pet.PetMob {
                                     spread = 0.9 + ((Std.int(nextSeed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var rolled: Float = first * spread;
-                                power3 = (Type.typeof(arr[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled);
+                                power3 = (Type.typeof(power2[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled);
                             }
                         } else if (det) {
-                            power3 = (arr[0] + arr[1]) * 0.5;
+                            power3 = (power2[0] + power2[1]) * 0.5;
                         } else if (rng == null) {
-                            var low: Float = arr[0];
-                            var high: Float = arr[1];
+                            var low: Float = power2[0];
+                            var high: Float = power2[1];
                             power3 = low + Math.random() * (high - low);
                         } else {
-                            var base: Float = arr[0];
+                            var base: Float = power2[0];
                             var rolledSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
                             rng.seed = rolledSeed;
-                            power3 = base + ((Std.int(rolledSeed) & 1073741823) : Int) % 10007 / 10007.0 * (arr[1] - base);
+                            power3 = base + ((Std.int(rolledSeed) & 1073741823) : Int) % 10007 / 10007.0 * (power2[1] - base);
                         }
                     case TClass(String):
                         power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
@@ -552,14 +552,14 @@ class S_Cat extends en.pet.PetMob {
                     case TBool:
                         power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var arr: Array<Float> = power;
+                        var power2: Array<Float> = power;
                         var rng: libs.Rand = null;
                         var det: Bool = false;
-                        if (arr.length == 1) {
+                        if (power2.length == 1) {
                             if (det || Cdb.NO_RANDOM) {
-                                power3 = arr[0];
+                                power3 = power2[0];
                             } else {
-                                var first: Float = arr[0];
+                                var first: Float = power2[0];
                                 var spread: Float;
                                 if (rng == null) {
                                     spread = 0.9 + Math.random() * 0.20000000000000007;
@@ -569,19 +569,19 @@ class S_Cat extends en.pet.PetMob {
                                     spread = 0.9 + ((Std.int(nextSeed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var rolled: Float = first * spread;
-                                power3 = (Type.typeof(arr[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled);
+                                power3 = (Type.typeof(power2[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled);
                             }
                         } else if (det) {
-                            power3 = (arr[0] + arr[1]) * 0.5;
+                            power3 = (power2[0] + power2[1]) * 0.5;
                         } else if (rng == null) {
-                            var low: Float = arr[0];
-                            var high: Float = arr[1];
+                            var low: Float = power2[0];
+                            var high: Float = power2[1];
                             power3 = low + Math.random() * (high - low);
                         } else {
-                            var base: Float = arr[0];
+                            var base: Float = power2[0];
                             var rolledSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
                             rng.seed = rolledSeed;
-                            power3 = base + ((Std.int(rolledSeed) & 1073741823) : Int) % 10007 / 10007.0 * (arr[1] - base);
+                            power3 = base + ((Std.int(rolledSeed) & 1073741823) : Int) % 10007 / 10007.0 * (power2[1] - base);
                         }
                     case TClass(String):
                         power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
@@ -634,14 +634,14 @@ class S_Cat extends en.pet.PetMob {
                     case TBool:
                         power3 = (cast(power, Bool) == true ? 1.0 : 0.0);
                     case TClass(Array):
-                        var arr: Array<Float> = power;
+                        var power2: Array<Float> = power;
                         var rng: libs.Rand = null;
                         var det: Bool = false;
-                        if (arr.length == 1) {
+                        if (power2.length == 1) {
                             if (det || Cdb.NO_RANDOM) {
-                                power3 = arr[0];
+                                power3 = power2[0];
                             } else {
-                                var first: Float = arr[0];
+                                var first: Float = power2[0];
                                 var spread: Float;
                                 if (rng == null) {
                                     spread = 0.9 + Math.random() * 0.20000000000000007;
@@ -651,19 +651,19 @@ class S_Cat extends en.pet.PetMob {
                                     spread = 0.9 + ((Std.int(nextSeed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var rolled: Float = first * spread;
-                                power3 = (Type.typeof(arr[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled);
+                                power3 = (Type.typeof(power2[0]) == Type.ValueType.TInt ? Std.int((rolled > 0.0 ? rolled + 0.5 : (rolled < 0.0 ? rolled - 0.5 : 0.0))) : rolled);
                             }
                         } else if (det) {
-                            power3 = (arr[0] + arr[1]) * 0.5;
+                            power3 = (power2[0] + power2[1]) * 0.5;
                         } else if (rng == null) {
-                            var low: Float = arr[0];
-                            var high: Float = arr[1];
+                            var low: Float = power2[0];
+                            var high: Float = power2[1];
                             power3 = low + Math.random() * (high - low);
                         } else {
-                            var base: Float = arr[0];
+                            var base: Float = power2[0];
                             var rolledSeed: Float = (rng.seed * 16807.0) % 2147483647.0;
                             rng.seed = rolledSeed;
-                            power3 = base + ((Std.int(rolledSeed) & 1073741823) : Int) % 10007 / 10007.0 * (arr[1] - base);
+                            power3 = base + ((Std.int(rolledSeed) & 1073741823) : Int) % 10007 / 10007.0 * (power2[1] - base);
                         }
                     case TClass(String):
                         power3 = cast(Std.parseInt("0x" + (power == null ? null : Std.string(power)).substr(1, 999)), Int);
@@ -875,12 +875,12 @@ class S_Cat extends en.pet.PetMob {
                                 value3 = (e1Cx2 + e2.xr) * 24.0;
                                 var e1Radius: Float;
                                 e1Radius = e2.radius;
-                                var value4: Float;
-                                value4 = value3 - e2.radius;
+                                var diff: Float;
+                                diff = value3 - e2.radius;
                                 var widPx2: Float;
                                 widPx2 = randomClawSkillAreaDetect2.widPx;
                                 var flag2: Bool;
-                                if (value >= value4 - randomClawSkillAreaDetect2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (value >= diff - randomClawSkillAreaDetect2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value5: Float;
                                     if (randomClawSkillAreaDetect2.relativeTo == null) {
                                         value5 = randomClawSkillAreaDetect2.x;
@@ -1065,12 +1065,12 @@ class S_Cat extends en.pet.PetMob {
                                 value23 = (e1Cx6 + e2.xr) * 24.0;
                                 var e1Radius3: Float;
                                 e1Radius3 = e2.radius;
-                                var value24: Float;
-                                value24 = value23 - e2.radius;
+                                var diff: Float;
+                                diff = value23 - e2.radius;
                                 var widPx6: Float;
                                 widPx6 = randomClawSkillAreaDetect2.widPx;
                                 var flag4: Bool;
-                                if (value21 >= value24 - randomClawSkillAreaDetect2.widPx * 0.5) {
+                                if (value21 >= diff - randomClawSkillAreaDetect2.widPx * 0.5) {
                                     var value25: Float;
                                     if (randomClawSkillAreaDetect2.relativeTo == null) {
                                         value25 = randomClawSkillAreaDetect2.x;
@@ -1313,11 +1313,11 @@ class S_Cat extends en.pet.PetMob {
                                 value50 = value49 + e2.radius;
                                 var widPx9: Float;
                                 widPx9 = randomClawSkillAreaDetect2.widPx;
-                                var value51: Float;
-                                value51 = randomClawSkillAreaDetect2.widPx / 24.0;
+                                var wid: Float;
+                                wid = randomClawSkillAreaDetect2.widPx / 24.0;
                                 var e1Radius6: Float;
                                 e1Radius6 = e2.radius;
-                                flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + e2.radius);
+                                flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (wid * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value52: Float;
                                 if (randomClawSkillAreaDetect2.relativeTo == null) {
@@ -1566,12 +1566,12 @@ class S_Cat extends en.pet.PetMob {
                                 value74 = (e1Cx16 + e2.xr) * 24.0;
                                 var e1Radius11: Float;
                                 e1Radius11 = e2.radius;
-                                var value75: Float;
-                                value75 = value74 - e2.radius;
+                                var diff: Float;
+                                diff = value74 - e2.radius;
                                 var widPx12: Float;
                                 widPx12 = randomClawSkillBArea2.widPx;
                                 var flag10: Bool;
-                                if (value72 >= value75 - randomClawSkillBArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (value72 >= diff - randomClawSkillBArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value76: Float;
                                     if (randomClawSkillBArea2.relativeTo == null) {
                                         value76 = randomClawSkillBArea2.x;
@@ -1756,12 +1756,12 @@ class S_Cat extends en.pet.PetMob {
                                 value94 = (e1Cx20 + e2.xr) * 24.0;
                                 var e1Radius13: Float;
                                 e1Radius13 = e2.radius;
-                                var value95: Float;
-                                value95 = value94 - e2.radius;
+                                var diff: Float;
+                                diff = value94 - e2.radius;
                                 var widPx16: Float;
                                 widPx16 = randomClawSkillBArea2.widPx;
                                 var flag11: Bool;
-                                if (value92 >= value95 - randomClawSkillBArea2.widPx * 0.5) {
+                                if (value92 >= diff - randomClawSkillBArea2.widPx * 0.5) {
                                     var value96: Float;
                                     if (randomClawSkillBArea2.relativeTo == null) {
                                         value96 = randomClawSkillBArea2.x;
@@ -2004,11 +2004,11 @@ class S_Cat extends en.pet.PetMob {
                                 value121 = value120 + e2.radius;
                                 var widPx19: Float;
                                 widPx19 = randomClawSkillBArea2.widPx;
-                                var value122: Float;
-                                value122 = randomClawSkillBArea2.widPx / 24.0;
+                                var wid: Float;
+                                wid = randomClawSkillBArea2.widPx / 24.0;
                                 var e1Radius16: Float;
                                 e1Radius16 = e2.radius;
-                                flag9 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (value122 * 24.0 * 0.5 + e2.radius);
+                                flag9 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (wid * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value123: Float;
                                 if (randomClawSkillBArea2.relativeTo == null) {
@@ -2242,8 +2242,8 @@ class S_Cat extends en.pet.PetMob {
         var parent2: Entity = this.parent;
         var dirToParent: Int = (parent2 == null ? this.dir : ((parent2.cx + parent2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         var parent3: Entity = this.parent;
-        var value: Float = parent3.cx + parent3.xr - (this.cx + this.xr);
-        if (this.maxDistFromParent < (value < 0.0 ? -value : value) && this.dir != dirToParent) {
+        var dx: Float = parent3.cx + parent3.xr - (this.cx + this.xr);
+        if (this.maxDistFromParent < (dx < 0.0 ? -dx : dx) && this.dir != dirToParent) {
             var dir: Int = (dirToParent >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != dir) {
                 this.onDirChange(dir);
@@ -2272,17 +2272,17 @@ class S_Cat extends en.pet.PetMob {
             var flag3: Bool;
             if (parent4.yr == 1.0) {
                 var levelMap3: LevelMap = (parent4._level == null ? null : parent4._level.map);
-                var n: Int;
-                n = parent4.cx + parent4.dir;
+                var cx: Int;
+                cx = parent4.cx + parent4.dir;
                 var cy3: Int;
                 cy3 = parent4.cy;
-                if (n >= 0 && n < levelMap3.wid && cy3 >= 0 && cy3 < levelMap3.hei) {
-                    if (levelMap3.hasCollEq(n, cy3, 225, 1)) {
+                if (cx >= 0 && cx < levelMap3.wid && cy3 >= 0 && cy3 < levelMap3.hei) {
+                    if (levelMap3.hasCollEq(cx, cy3, 225, 1)) {
                         var flag4: Bool;
-                        if (n >= 0 && n < levelMap3.wid && cy3 >= 0 && cy3 < levelMap3.hei) {
-                            if (levelMap3.collisions[n + cy3 * levelMap3.wid] & 8 != 0) {
-                                if (levelMap3.hasColl(n, cy3 + 1)) {
-                                    flag4 = n >= 0 && n < levelMap3.wid && cy3 - 1 >= 0 && cy3 - 1 < levelMap3.hei && levelMap3.collisions[n + (cy3 - 1) * levelMap3.wid] & 512 != 0;
+                        if (cx >= 0 && cx < levelMap3.wid && cy3 >= 0 && cy3 < levelMap3.hei) {
+                            if (levelMap3.collisions[cx + cy3 * levelMap3.wid] & 8 != 0) {
+                                if (levelMap3.hasColl(cx, cy3 + 1)) {
+                                    flag4 = cx >= 0 && cx < levelMap3.wid && cy3 - 1 >= 0 && cy3 - 1 < levelMap3.hei && levelMap3.collisions[cx + (cy3 - 1) * levelMap3.wid] & 512 != 0;
                                 } else {
                                     flag4 = true;
                                 }
@@ -2322,15 +2322,15 @@ class S_Cat extends en.pet.PetMob {
         } else {
             flag2 = false;
         }
-        var flag6: Bool;
+        var tooFar: Bool;
         if (flag2) {
             var parent5: Entity = this.parent;
-            var value2: Float = parent5.cx + parent5.xr - (this.cx + this.xr);
-            flag6 = (value2 < 0.0 ? -value2 : value2) > this.maxDistFromParent;
+            var dx: Float = parent5.cx + parent5.xr - (this.cx + this.xr);
+            tooFar = (dx < 0.0 ? -dx : dx) > this.maxDistFromParent;
         } else {
-            flag6 = false;
+            tooFar = false;
         }
-        if (flag6) {
+        if (tooFar) {
             this.move.stop();
             return;
         }
@@ -2393,8 +2393,8 @@ class S_Cat extends en.pet.PetMob {
         var flag: Bool;
         var moveSpeedMul: Float = this.baseMoveSpeedMul;
         var parent2: Entity = this.parent;
-        var value: Float = parent2.cx + parent2.xr - (this.cx + this.xr);
-        var distToParent: Float = (value < 0.0 ? -value : value);
+        var dx: Float = parent2.cx + parent2.xr - (this.cx + this.xr);
+        var distToParent: Float = (dx < 0.0 ? -dx : dx);
         if (this.aTarget != null) {
             moveSpeedMul *= 3.0;
         } else {
@@ -2429,7 +2429,7 @@ class S_Cat extends en.pet.PetMob {
     public function clawFuryUpdate(): Void {
         var substr: String;
         var value: Float;
-        var value2: Float;
+        var furySkillInfPower5: Float;
         var target: tool.Team.TeamIterator;
         var hits: Bool;
         var flag: Bool;
@@ -2462,8 +2462,8 @@ class S_Cat extends en.pet.PetMob {
                                     value = 0.9 + rand.rand() * 0.20000000000000007;
                                 }
                                 var value3: Float = furySkillInfPower4 * value;
-                                value2 = (Type.typeof(furySkillInfPower2[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
-                                furySkillInfPower3 = value2;
+                                furySkillInfPower5 = (Type.typeof(furySkillInfPower2[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
+                                furySkillInfPower3 = furySkillInfPower5;
                             }
                         } else {
                             if (flag2) {
@@ -2519,32 +2519,32 @@ class S_Cat extends en.pet.PetMob {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var kind: tool.InventItemKind = item3.kind;
                     switch (kind) {
-                        case Weapon(enumParam890):
-                            substr = enumParam890;
-                        case Active(enumParam891):
-                            substr = enumParam891;
-                        case Talisman(enumParam892):
-                            substr = enumParam892;
-                        case BagItem(enumParam893):
-                            substr = enumParam893;
+                        case Weapon(id):
+                            substr = id;
+                        case Active(id):
+                            substr = id;
+                        case Talisman(id):
+                            substr = id;
+                        case BagItem(id):
+                            substr = id;
                         case __D_Passive:
                             substr = null;
-                        case Consumable(enumParam894):
-                            substr = enumParam894;
-                        case PreciousLoot(enumParam895):
-                            substr = enumParam895;
-                        case Meta(enumParam896):
-                            substr = enumParam896;
-                        case Perk(enumParam897):
-                            substr = enumParam897;
-                        case Skin(enumParam898):
-                            substr = enumParam898;
-                        case Head(enumParam899):
-                            substr = enumParam899;
-                        case Aspect(enumParam900):
-                            substr = enumParam900;
-                        case BossRushStatueUnlock(enumParam901):
-                            substr = enumParam901;
+                        case Consumable(id):
+                            substr = id;
+                        case PreciousLoot(id):
+                            substr = id;
+                        case Meta(id):
+                            substr = id;
+                        case Perk(id):
+                            substr = id;
+                        case Skin(id):
+                            substr = id;
+                        case Head(id):
+                            substr = id;
+                        case Aspect(id):
+                            substr = id;
+                        case BossRushStatueUnlock(id):
+                            substr = id;
                     }
                     item3._itemData = dataItem.byId.get(substr);
                 }
@@ -2606,9 +2606,9 @@ class S_Cat extends en.pet.PetMob {
                 cd2 = parent.cd;
                 var cd3: tool.Cooldown;
                 cd3 = parent.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = parent.cd.fastCheck.get(parent.cd.key("keepSaying"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = parent.cd.fastCheck.get(parent.cd.key("keepSaying"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd2.setF("keepSaying", frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
                 parent.lastSay.hideBg();
                 parent.lastSay.tf.set_textColor(16777215);
@@ -2626,9 +2626,9 @@ class S_Cat extends en.pet.PetMob {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);

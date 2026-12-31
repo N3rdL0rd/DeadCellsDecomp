@@ -29,10 +29,10 @@ class DodgeRoll extends tool.mainSkills.Dodge {
     }
 
     public override function activePreUpdate(): Void {
-        var map: LevelMap = this.hero._level.map;
+        var levelMap: LevelMap = this.hero._level.map;
         var heroCx: Int = this.hero.cx;
         var heroCy: Int = this.hero.cy;
-        if (!(heroCx >= 0 && heroCx < map.wid && heroCy >= 0 && heroCy < map.hei && map.collisions[heroCx + heroCy * map.wid] & 64 != 0) && !this.cd.has("noDodgeCancel")) {
+        if (!(heroCx >= 0 && heroCx < levelMap.wid && heroCy >= 0 && heroCy < levelMap.hei && levelMap.collisions[heroCx + heroCy * levelMap.wid] & 64 != 0) && !this.cd.has("noDodgeCancel")) {
             var flag:Bool;
             if (this.hero.dir == 1) {
                 var controller = this.hero.controller;
@@ -272,14 +272,14 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             flag = false;
         }
         if (flag) {
-            var map2: LevelMap = this.hero._level.map;
+            var levelMap: LevelMap = this.hero._level.map;
             var spotK: Int = 1;
-            var n2: Int = this.hero.cx + (this.hero.cy - 3) * map2.wid;
+            var cellIdx: Int = this.hero.cx + (this.hero.cy - 3) * levelMap.wid;
             var flag2: Bool;
-            if (n2 >= map2.fastSpots.length) {
+            if (cellIdx >= levelMap.fastSpots.length) {
                 flag2 = false;
             } else {
-                var fastSpot: SpotFlags = map2.fastSpots[n2];
+                var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
                 if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag2 = true; } else { flag2 = false; }
             }
             if (flag2) {
@@ -288,14 +288,14 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 this.hero.cancelVelocities();
                 this.hero.dy = -0.5;
             }
-            var map3: LevelMap = this.hero._level.map;
+            var levelMap2: LevelMap = this.hero._level.map;
             var spotK2: Int = 1;
-            var n3: Int = this.hero.cx + (this.hero.cy - 2) * map3.wid;
+            var cellIdx2: Int = this.hero.cx + (this.hero.cy - 2) * levelMap2.wid;
             var flag3: Bool;
-            if (n3 >= map3.fastSpots.length) {
+            if (cellIdx2 >= levelMap2.fastSpots.length) {
                 flag3 = false;
             } else {
-                var fastSpot2: SpotFlags = map3.fastSpots[n3];
+                var fastSpot2: SpotFlags = levelMap2.fastSpots[cellIdx2];
                 if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag3 = true; } else { flag3 = false; }
             }
             if (flag3) {
@@ -324,17 +324,17 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             }
             var cd3: tool.Cooldown = hero12.cd;
             var frames: Float = Math.ffloor(this.duration * hero12.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("tail"));
-            if (get3 == null || !(frames < get3.frames)) {
-                if (frames <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("tail"));
+            if (toolCdInst == null || !(frames < toolCdInst.frames)) {
+                if (frames <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd3.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd3.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get3 != null) {
-                        get3.frames = frames;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(377487360, frames);
                         cd3.fastCheck.set(cd3.key("tail"), cdInst);
@@ -358,17 +358,17 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             var hero13: en.Hero = this.hero;
             var cd6: tool.Cooldown = hero13.cd;
             var frames2: Float = Math.ffloor(this.duration * hero13.cd.baseFps * 1000.0) / 1000.0;
-            var get6: tool.Cooldown.ToolCdInst = cd6.fastCheck.get(cd6.key("tail"));
-            if (get6 == null || !(frames2 < get6.frames)) {
-                if (frames2 <= 0.0 && get6 != null) {
-                    if (get6 != null) {
-                        cd6.cdList.remove(get6);
-                        get6.frames = 0.0;
-                        cd6.fastCheck.remove(get6.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd6.fastCheck.get(cd6.key("tail"));
+            if (toolCdInst == null || !(frames2 < toolCdInst.frames)) {
+                if (frames2 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd6.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd6.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get6 != null) {
-                        get6.frames = frames2;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames2;
                     } else {
                         var cdInst3: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(377487360, frames2);
                         cd6.fastCheck.set(cd6.key("tail"), cdInst3);
@@ -395,42 +395,42 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         this.stopDodgeOnCliff = false;
         var pf: Platform = this.hero.get_pf();
         if (pf != null) {
-            var flag5: Bool;
+            var noColl: Bool;
             if (this.hero.dir == 1) {
                 var pfLMap: LevelMap = pf.lMap;
-                var n4: Int = pf.left + pf.wid - 1 + 1;
+                var cx: Int = pf.left + pf.wid - 1 + 1;
                 var pfWalkY: Int = pf.walkY;
-                if (!(pfLMap.hasColl(n4, pfWalkY))) {
+                if (!(pfLMap.hasColl(cx, pfWalkY))) {
                     var pfLMap2: LevelMap = pf.lMap;
-                    var n5: Int = pf.left + pf.wid - 1 + 1;
-                    var n6: Int = pf.walkY + 1;
-                    flag5 = !(pfLMap2.hasColl(n5, n6));
+                    var cx: Int = pf.left + pf.wid - 1 + 1;
+                    var belowWalkY: Int = pf.walkY + 1;
+                    noColl = !(pfLMap2.hasColl(cx, belowWalkY));
                 } else {
-                    flag5 = false;
+                    noColl = false;
                 }
             } else {
-                flag5 = false;
+                noColl = false;
             }
-            if (flag5 && pf.left + pf.wid - 1 - this.hero.cx >= 3) {
+            if (noColl && pf.left + pf.wid - 1 - this.hero.cx >= 3) {
                 this.stopDodgeOnCliff = true;
             }
-            var flag6: Bool;
+            var noColl2: Bool;
             if (this.hero.dir == -1) {
                 var pfLMap3: LevelMap = pf.lMap;
-                var n7: Int = pf.left - 1;
+                var prevLeft: Int = pf.left - 1;
                 var pfWalkY2: Int = pf.walkY;
-                if (!(pfLMap3.hasColl(n7, pfWalkY2))) {
+                if (!(pfLMap3.hasColl(prevLeft, pfWalkY2))) {
                     var pfLMap4: LevelMap = pf.lMap;
-                    var n8: Int = pf.left - 1;
-                    var n9: Int = pf.walkY + 1;
-                    flag6 = !(pfLMap4.hasColl(n8, n9));
+                    var prevLeft: Int = pf.left - 1;
+                    var belowWalkY: Int = pf.walkY + 1;
+                    noColl2 = !(pfLMap4.hasColl(prevLeft, belowWalkY));
                 } else {
-                    flag6 = false;
+                    noColl2 = false;
                 }
             } else {
-                flag6 = false;
+                noColl2 = false;
             }
-            if (flag6 && this.hero.cx - pf.left >= 3) {
+            if (noColl2 && this.hero.cx - pf.left >= 3) {
                 this.stopDodgeOnCliff = true;
             }
         }
@@ -488,21 +488,21 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                     if (e2 == null) {
                         flag = false;
                     } else {
-                        var value: Float;
+                        var distSq: Float;
                         if (e2 == null) {
-                            value = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var value2: Float;
-                            value2 = (hero3.cx + hero3.xr) * 24.0;
-                            var value3: Float;
-                            value3 = (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5;
-                            var value4: Float;
-                            value4 = (e2.cx + e2.xr) * 24.0;
-                            var value5: Float;
-                            value5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                            value = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5);
+                            var heroX: Float;
+                            heroX = (hero3.cx + hero3.xr) * 24.0;
+                            var heroCenterY: Float;
+                            heroCenterY = (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5;
+                            var eX: Float;
+                            eX = (e2.cx + e2.xr) * 24.0;
+                            var eCenterY: Float;
+                            eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                            distSq = (heroX - eX) * (heroX - eX) + (heroCenterY - eCenterY) * (heroCenterY - eCenterY);
                         }
-                        flag = value <= (hero3.radius + e2.radius) * (hero3.radius + e2.radius);
+                        flag = distSq <= (hero3.radius + e2.radius) * (hero3.radius + e2.radius);
                     }
                 } else {
                     flag = false;
@@ -514,35 +514,35 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 }
             }
         }
-        var map2: LevelMap = this.hero._level.map;
+        var levelMap: LevelMap = this.hero._level.map;
         var heroCx: Int = this.hero.cx;
         var heroCy: Int = this.hero.cy;
         var flag2: Bool;
-        if (map2.hasColl(heroCx, heroCy)) {
-            var map3: LevelMap = this.hero._level.map;
+        if (levelMap.hasColl(heroCx, heroCy)) {
+            var levelMap: LevelMap = this.hero._level.map;
             var heroCx2: Int = this.hero.cx;
             var heroCy2: Int = this.hero.cy;
-            flag2 = heroCx2 >= 0 && heroCx2 < map3.wid && heroCy2 >= 0 && heroCy2 < map3.hei && map3.collisions[heroCx2 + heroCy2 * map3.wid] & 64 != 0;
+            flag2 = heroCx2 >= 0 && heroCx2 < levelMap.wid && heroCy2 >= 0 && heroCy2 < levelMap.hei && levelMap.collisions[heroCx2 + heroCy2 * levelMap.wid] & 64 != 0;
         } else {
             flag2 = false;
         }
         var hasCollEq: Bool;
         if (flag2) {
             this.extendDodgeRoll(0.1);
-            var map5: LevelMap = this.hero._level.map;
-            var n: Int = this.hero.cx + this.hero.dir;
+            var levelMap: LevelMap = this.hero._level.map;
+            var cx: Int = this.hero.cx + this.hero.dir;
             var heroCy3: Int = this.hero.cy;
-            hasCollEq = map5.hasCollEq(n, heroCy3, 225, 1);
+            hasCollEq = levelMap.hasCollEq(cx, heroCy3, 225, 1);
         } else {
             this.applyEndDodgeMovement();
             return;
         }
         var flag3: Bool;
         if (hasCollEq) {
-            var map4: LevelMap = this.hero._level.map;
+            var levelMap: LevelMap = this.hero._level.map;
             var n2: Int = this.hero.cx + this.hero.dir;
             var heroCy4: Int = this.hero.cy;
-            flag3 = !(n2 >= 0 && n2 < map4.wid && heroCy4 >= 0 && heroCy4 < map4.hei && map4.collisions[n2 + heroCy4 * map4.wid] & 64 != 0);
+            flag3 = !(n2 >= 0 && n2 < levelMap.wid && heroCy4 >= 0 && heroCy4 < levelMap.hei && levelMap.collisions[n2 + heroCy4 * levelMap.wid] & 64 != 0);
         } else {
             flag3 = false;
         }
@@ -628,10 +628,10 @@ class DodgeRoll extends tool.mainSkills.Dodge {
     }
 
     public function applyEndDodgeMovement(): Void {
-        var map: LevelMap = this.hero._level.map;
-        var n: Int = this.hero.cx + this.hero.dir;
+        var levelMap: LevelMap = this.hero._level.map;
+        var cx: Int = this.hero.cx + this.hero.dir;
         var heroCy: Int = this.hero.cy;
-        if (!(map.hasColl(n, heroCy))) {
+        if (!(levelMap.hasColl(cx, heroCy))) {
             var hero: en.Hero = this.hero;
             hero.dx *= 0.75;
         } else {
@@ -703,10 +703,10 @@ class DodgeRoll extends tool.mainSkills.Dodge {
 
     public override function canPreventStuckInWall(cx: Int, cy: Int): Bool {
         if (super.isActive()) {
-            var map: LevelMap = this.hero._level.map;
+            var levelMap: LevelMap = this.hero._level.map;
             var collision: Int;
-            if (cx >= 0 && cx < map.wid && cy >= 0 && cy < map.hei) {
-                collision = map.collisions[cx + cy * map.wid];
+            if (cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
+                collision = levelMap.collisions[cx + cy * levelMap.wid];
             } else {
                 return false;
             }

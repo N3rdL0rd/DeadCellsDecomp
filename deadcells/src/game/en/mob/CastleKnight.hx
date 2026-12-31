@@ -30,10 +30,10 @@ class CastleKnight extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/basher.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.basher_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/basher.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.basher_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -43,11 +43,11 @@ class CastleKnight extends en.Mob {
         var flag2: Bool;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                levelMap4 = null;
             } else {
-                get2 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (get2 != null) {
+            if (levelMap4 != null) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -102,7 +102,7 @@ class CastleKnight extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("atkTornado", 9, null, () -> this.isSpinning());
         this.spr.get_anim().registerStateAnim("land", 3, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -111,11 +111,11 @@ class CastleKnight extends en.Mob {
         var levelMap3: LevelMap;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                levelMap4 = null;
             } else {
-                get2 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (get2 != null) {
+            if (levelMap4 != null) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -220,7 +220,7 @@ class CastleKnight extends en.Mob {
             atk.dynOnChargeStart = () -> {
             var levelMap: LevelMap;
             var cy2: Int;
-            var value: Float;
+            var max2: Float;
             var levelMap2: LevelMap;
             var value2: Float;
             var value3: Float;
@@ -236,15 +236,15 @@ class CastleKnight extends en.Mob {
                 }
                 cy2 = this.cy;
                 if (!(levelMap.hasColl(x, cy2))) {
-                    value = cast(max, Float);
+                    max2 = cast(max, Float);
                     if (this._level == null) {
                         levelMap2 = null;
                     } else {
                         levelMap2 = this._level.map;
                     }
                     value2 = levelMap2.toCeilY(x, this.cy, null) + 1;
-                    if (value < value2) {
-                        value3 = value;
+                    if (max2 < value2) {
+                        value3 = max2;
                     } else {
                         value3 = value2;
                     }
@@ -352,12 +352,12 @@ class CastleKnight extends en.Mob {
                                 value3 = (e1Cx2 + e2.xr) * 24.0;
                                 var e1Radius: Float;
                                 e1Radius = e2.radius;
-                                var value4: Float;
-                                value4 = value3 - e2.radius;
+                                var diff: Float;
+                                diff = value3 - e2.radius;
                                 var widPx2: Float;
                                 widPx2 = detectArea.widPx;
                                 var flag2: Bool;
-                                if (value >= value4 - detectArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (value >= diff - detectArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value5: Float;
                                     if (detectArea.relativeTo == null) {
                                         value5 = detectArea.x;
@@ -542,12 +542,12 @@ class CastleKnight extends en.Mob {
                                 value24 = (e1Cx6 + e2.xr) * 24.0;
                                 var e1Radius3: Float;
                                 e1Radius3 = e2.radius;
-                                var value25: Float;
-                                value25 = value24 - e2.radius;
+                                var diff: Float;
+                                diff = value24 - e2.radius;
                                 var widPx6: Float;
                                 widPx6 = detectArea.widPx;
                                 var flag4: Bool;
-                                if (value22 >= value25 - detectArea.widPx * 0.5) {
+                                if (value22 >= diff - detectArea.widPx * 0.5) {
                                     var value26: Float;
                                     if (detectArea.relativeTo == null) {
                                         value26 = detectArea.x;
@@ -790,11 +790,11 @@ class CastleKnight extends en.Mob {
                                 value50 = value49 + e2.radius;
                                 var widPx9: Float;
                                 widPx9 = detectArea.widPx;
-                                var value51: Float;
-                                value51 = detectArea.widPx / 24.0;
+                                var wid: Float;
+                                wid = detectArea.widPx / 24.0;
                                 var e1Radius6: Float;
                                 e1Radius6 = e2.radius;
-                                flag = (value19 - value46) * (value19 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + e2.radius);
+                                flag = (value19 - value46) * (value19 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (wid * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value52: Float;
                                 if (detectArea.relativeTo == null) {
@@ -1015,11 +1015,11 @@ class CastleKnight extends en.Mob {
                         if (flag12) {
                             var e1Cx16: Int;
                             e1Cx16 = e2.cx;
-                            var n7: Int;
-                            n7 = e2.cx - 1;
+                            var leftECx: Int;
+                            leftECx = e2.cx - 1;
                             var e1Cy16: Int;
                             e1Cy16 = e2.cy;
-                            flag13 = super.sightCheckCase(n7, e2.cy, (null : Null<Int>)) || super.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
+                            flag13 = super.sightCheckCase(leftECx, e2.cy, (null : Null<Int>)) || super.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                         } else {
                             var cx16: Int;
                             cx16 = this.cx;
@@ -1039,8 +1039,8 @@ class CastleKnight extends en.Mob {
                             value72 = (cy31 + this.yr) * 24.0;
                             var hei10: Float;
                             hei10 = this.hei;
-                            var n9: Int;
-                            n9 = Std.int((value72 - this.hei * 0.5) / 24.0);
+                            var y: Int;
+                            y = Std.int((value72 - this.hei * 0.5) / 24.0);
                             var e1Cx17: Int;
                             e1Cx17 = e2.cx;
                             var e1Cx18: Float;
@@ -1059,17 +1059,17 @@ class CastleKnight extends en.Mob {
                             value73 = (e1Cy18 + e2.yr) * 24.0;
                             var e1Hei13: Float;
                             e1Hei13 = e2.hei;
-                            var n11: Int;
-                            n11 = Std.int((value73 - e2.hei * 0.5) / 24.0);
+                            var y2: Int;
+                            y2 = Std.int((value73 - e2.hei * 0.5) / 24.0);
                             if (pickLimit != null) {
                                 var n12: Int;
                                 n12 = n8;
                                 var n: Int;
-                                n = n9;
+                                n = y;
                                 var n2: Int;
                                 n2 = n10;
                                 var n3: Int;
-                                n3 = n11;
+                                n3 = y2;
                                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                                 var levelMap3: LevelMap;
                                 var collisions: Array<Int>;
@@ -1077,33 +1077,33 @@ class CastleKnight extends en.Mob {
                                 var n13: Int;
                                 var collision: Int;
                                 var flag7: Bool;
-                                if (n8 >= 0 && n8 < levelMap2.wid && n9 >= 0 && n9 < levelMap2.hei) {
+                                if (n8 >= 0 && n8 < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
                                     var flag16: Bool;
-                                    if (n8 >= 0 && n8 < levelMap2.wid && n9 >= 0 && n9 < levelMap2.hei) {
+                                    if (n8 >= 0 && n8 < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
                                         var wid3: Int;
                                         wid3 = levelMap2.wid;
-                                        flag16 = levelMap2.collisions[n8 + n9 * levelMap2.wid] & 1 != 0;
+                                        flag16 = levelMap2.collisions[n8 + y * levelMap2.wid] & 1 != 0;
                                     } else {
                                         flag16 = true;
                                     }
                                     if (flag16) {
                                         var wid5: Int;
                                         wid5 = levelMap2.wid;
-                                        if (levelMap2.collisions[n8 + n9 * levelMap2.wid] & 4 == 0) {
+                                        if (levelMap2.collisions[n8 + y * levelMap2.wid] & 4 == 0) {
                                             if (pickFlag) {
                                                 if (this._level == null) {
                                                     levelMap3 = null;
                                                 } else {
                                                     levelMap3 = this._level.map;
                                                 }
-                                                if (n8 >= 0 && n8 < levelMap3.wid && n9 >= 0 && n9 < levelMap3.hei) {
+                                                if (n8 >= 0 && n8 < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                                                     collisions = cast levelMap3.collisions;
                                                     wid = levelMap3.wid;
-                                                    n13 = n8 + n9 * wid;
+                                                    n13 = n8 + y * wid;
                                                     collision = collisions[n13];
                                                     if (collision & 8 != 0) {
-                                                        if (levelMap3.hasColl(n8, n9 + 1)) {
-                                                            flag7 = ({ var probeY: Int = n9 - 1; n8 >= 0 && n8 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n8 + probeY * levelMap3.wid] & 512 != 0; });
+                                                        if (levelMap3.hasColl(n8, y + 1)) {
+                                                            flag7 = ({ var probeY: Int = y - 1; n8 >= 0 && n8 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n8 + probeY * levelMap3.wid] & 512 != 0; });
                                                         } else {
                                                             flag7 = true;
                                                         }
@@ -1129,14 +1129,14 @@ class CastleKnight extends en.Mob {
                                         } else {
                                             levelMap3 = this._level.map;
                                         }
-                                        if (n8 >= 0 && n8 < levelMap3.wid && n9 >= 0 && n9 < levelMap3.hei) {
+                                        if (n8 >= 0 && n8 < levelMap3.wid && y >= 0 && y < levelMap3.hei) {
                                             collisions = cast levelMap3.collisions;
                                             wid = levelMap3.wid;
-                                            n13 = n8 + n9 * wid;
+                                            n13 = n8 + y * wid;
                                             collision = collisions[n13];
                                             if (collision & 8 != 0) {
-                                                if (levelMap3.hasColl(n8, n9 + 1)) {
-                                                    flag7 = ({ var probeY: Int = n9 - 1; n8 >= 0 && n8 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n8 + probeY * levelMap3.wid] & 512 != 0; });
+                                                if (levelMap3.hasColl(n8, y + 1)) {
+                                                    flag7 = ({ var probeY: Int = y - 1; n8 >= 0 && n8 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n8 + probeY * levelMap3.wid] & 512 != 0; });
                                                 } else {
                                                     flag7 = true;
                                                 }
@@ -1157,15 +1157,15 @@ class CastleKnight extends en.Mob {
                                     pickLimit2 = cast(pickLimit, Int);
                                     var wid6: Int;
                                     wid6 = levelMap4.wid;
-                                    var n14: Int;
-                                    n14 = n8 + n9 * levelMap4.wid;
-                                    if (n14 >= levelMap4.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = n8 + y * levelMap4.wid;
+                                    if (cellIdx >= levelMap4.fastSpots.length) {
                                         flag8 = false;
                                     } else {
                                         var fastSpots2: Array<SpotFlags>;
                                         fastSpots2 = cast levelMap4.fastSpots;
                                         var fastSpot: SpotFlags;
-                                        fastSpot = levelMap4.fastSpots[n14];
+                                        fastSpot = levelMap4.fastSpots[cellIdx];
                                         if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag8 = true; } else { flag8 = false; }
                                     }
                                 } else {
@@ -1180,33 +1180,33 @@ class CastleKnight extends en.Mob {
                                     var n15: Int;
                                     var collision2: Int;
                                     var flag10: Bool;
-                                    if (n10 >= 0 && n10 < levelMap5.wid && n11 >= 0 && n11 < levelMap5.hei) {
+                                    if (n10 >= 0 && n10 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei) {
                                         var flag18: Bool;
-                                        if (n10 >= 0 && n10 < levelMap5.wid && n11 >= 0 && n11 < levelMap5.hei) {
+                                        if (n10 >= 0 && n10 < levelMap5.wid && y2 >= 0 && y2 < levelMap5.hei) {
                                             var wid7: Int;
                                             wid7 = levelMap5.wid;
-                                            flag18 = levelMap5.collisions[n10 + n11 * levelMap5.wid] & 1 != 0;
+                                            flag18 = levelMap5.collisions[n10 + y2 * levelMap5.wid] & 1 != 0;
                                         } else {
                                             flag18 = true;
                                         }
                                         if (flag18) {
                                             var wid8: Int;
                                             wid8 = levelMap5.wid;
-                                            if (levelMap5.collisions[n10 + n11 * levelMap5.wid] & 4 == 0) {
+                                            if (levelMap5.collisions[n10 + y2 * levelMap5.wid] & 4 == 0) {
                                                 if (pickFlag) {
                                                     if (this._level == null) {
                                                         levelMap6 = null;
                                                     } else {
                                                         levelMap6 = this._level.map;
                                                     }
-                                                    if (n10 >= 0 && n10 < levelMap6.wid && n11 >= 0 && n11 < levelMap6.hei) {
+                                                    if (n10 >= 0 && n10 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
                                                         collisions2 = cast levelMap6.collisions;
                                                         wid15 = levelMap6.wid;
-                                                        n15 = n10 + n11 * wid15;
+                                                        n15 = n10 + y2 * wid15;
                                                         collision2 = collisions2[n15];
                                                         if (collision2 & 8 != 0) {
-                                                            if (levelMap6.hasColl(n10, n11 + 1)) {
-                                                                flag10 = ({ var probeY: Int = n11 - 1; n10 >= 0 && n10 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n10 + probeY * levelMap6.wid] & 512 != 0; });
+                                                            if (levelMap6.hasColl(n10, y2 + 1)) {
+                                                                flag10 = ({ var probeY: Int = y2 - 1; n10 >= 0 && n10 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n10 + probeY * levelMap6.wid] & 512 != 0; });
                                                             } else {
                                                                 flag10 = true;
                                                             }
@@ -1232,14 +1232,14 @@ class CastleKnight extends en.Mob {
                                             } else {
                                                 levelMap6 = this._level.map;
                                             }
-                                            if (n10 >= 0 && n10 < levelMap6.wid && n11 >= 0 && n11 < levelMap6.hei) {
+                                            if (n10 >= 0 && n10 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
                                                 collisions2 = cast levelMap6.collisions;
                                                 wid15 = levelMap6.wid;
-                                                n15 = n10 + n11 * wid15;
+                                                n15 = n10 + y2 * wid15;
                                                 collision2 = collisions2[n15];
                                                 if (collision2 & 8 != 0) {
-                                                    if (levelMap6.hasColl(n10, n11 + 1)) {
-                                                        flag10 = ({ var probeY: Int = n11 - 1; n10 >= 0 && n10 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n10 + probeY * levelMap6.wid] & 512 != 0; });
+                                                    if (levelMap6.hasColl(n10, y2 + 1)) {
+                                                        flag10 = ({ var probeY: Int = y2 - 1; n10 >= 0 && n10 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n10 + probeY * levelMap6.wid] & 512 != 0; });
                                                     } else {
                                                         flag10 = true;
                                                     }
@@ -1260,15 +1260,15 @@ class CastleKnight extends en.Mob {
                                         pickLimit3 = cast(pickLimit, Int);
                                         var wid9: Int;
                                         wid9 = levelMap7.wid;
-                                        var n16: Int;
-                                        n16 = n10 + n11 * levelMap7.wid;
-                                        if (n16 >= levelMap7.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = n10 + y2 * levelMap7.wid;
+                                        if (cellIdx >= levelMap7.fastSpots.length) {
                                             flag19 = false;
                                         } else {
                                             var fastSpots3: Array<SpotFlags>;
                                             fastSpots3 = cast levelMap7.fastSpots;
                                             var fastSpot2: SpotFlags;
-                                            fastSpot2 = levelMap7.fastSpots[n16];
+                                            fastSpot2 = levelMap7.fastSpots[cellIdx];
                                             if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag19 = true; } else { flag19 = false; }
                                         }
                                     } else {
@@ -1281,20 +1281,20 @@ class CastleKnight extends en.Mob {
                                 if (flag17) {
                                     flag13 = false;
                                 } else {
-                                    var n17: Int;
-                                    n17 = n11 - n9;
-                                    var n18: Int;
-                                    n18 = n10 - n8;
-                                    var n19: Int;
-                                    n19 = (n17 < 0 ? -n17 : n17);
-                                    var n20: Int;
-                                    n20 = (n18 < 0 ? -n18 : n18);
+                                    var dy: Int;
+                                    dy = y2 - y;
+                                    var diff: Int;
+                                    diff = n10 - n8;
+                                    var absDy: Int;
+                                    absDy = (dy < 0 ? -dy : dy);
+                                    var absDiff: Int;
+                                    absDiff = (diff < 0 ? -diff : diff);
                                     var flag20: Bool;
-                                    flag20 = n19 > n20;
+                                    flag20 = absDy > absDiff;
                                     if (flag20) {
-                                        n12 = n9;
+                                        n12 = y;
                                         n = n8;
-                                        n2 = n11;
+                                        n2 = y2;
                                         n3 = n10;
                                     }
                                     if (n2 < n12) {
@@ -1307,15 +1307,15 @@ class CastleKnight extends en.Mob {
                                         n = n3;
                                         n3 = n22;
                                     }
-                                    var n23: Int;
-                                    n23 = n2 - n12;
-                                    var n24: Int;
-                                    n24 = n3 - n;
-                                    var n25: Int;
-                                    var n26: Int = (n24 < 0 ? -n24 : n24);
-                                    n25 = Math.floor(n26);
+                                    var diff2: Int;
+                                    diff2 = n2 - n12;
+                                    var diff3: Int;
+                                    diff3 = n3 - n;
+                                    var absDiff3: Int;
+                                    var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                                    absDiff3 = Math.floor(absDiff2);
                                     var n27: Int;
-                                    n27 = Math.floor(n23 / 2.0);
+                                    n27 = Math.floor(diff2 / 2.0);
                                     var n4: Int;
                                     n4 = n;
                                     var n5: Int;
@@ -1413,15 +1413,15 @@ class CastleKnight extends en.Mob {
                                                 pickLimit4 = cast(pickLimit, Int);
                                                 var wid11: Int;
                                                 wid11 = levelMap10.wid;
-                                                var n29: Int;
-                                                n29 = n4 + i * levelMap10.wid;
-                                                if (n29 >= levelMap10.fastSpots.length) {
+                                                var cellIdx: Int;
+                                                cellIdx = n4 + i * levelMap10.wid;
+                                                if (cellIdx >= levelMap10.fastSpots.length) {
                                                     flag15 = false;
                                                 } else {
                                                     var fastSpots4: Array<SpotFlags>;
                                                     fastSpots4 = cast levelMap10.fastSpots;
                                                     var fastSpot3: SpotFlags;
-                                                    fastSpot3 = levelMap10.fastSpots[n29];
+                                                    fastSpot3 = levelMap10.fastSpots[cellIdx];
                                                     if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag15 = true; } else { flag15 = false; }
                                                 }
                                             } else {
@@ -1431,12 +1431,12 @@ class CastleKnight extends en.Mob {
                                                 flag21 = false;
                                                 break;
                                             }
-                                            var n30: Int;
-                                            n30 = n27 - n25;
-                                            n27 = n30;
-                                            if (n30 < 0) {
+                                            var diff: Int;
+                                            diff = n27 - absDiff3;
+                                            n27 = diff;
+                                            if (diff < 0) {
                                                 n4 += n5;
-                                                n27 += n23;
+                                                n27 += diff2;
                                             }
                                         }
                                     } else {
@@ -1530,15 +1530,15 @@ class CastleKnight extends en.Mob {
                                                 pickLimit5 = cast(pickLimit, Int);
                                                 var wid14: Int;
                                                 wid14 = levelMap13.wid;
-                                                var n33: Int;
-                                                n33 = i2 + n4 * levelMap13.wid;
-                                                if (n33 >= levelMap13.fastSpots.length) {
+                                                var cellIdx: Int;
+                                                cellIdx = i2 + n4 * levelMap13.wid;
+                                                if (cellIdx >= levelMap13.fastSpots.length) {
                                                     flag25 = false;
                                                 } else {
                                                     var fastSpots5: Array<SpotFlags>;
                                                     fastSpots5 = cast levelMap13.fastSpots;
                                                     var fastSpot4: SpotFlags;
-                                                    fastSpot4 = levelMap13.fastSpots[n33];
+                                                    fastSpot4 = levelMap13.fastSpots[cellIdx];
                                                     if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag25 = true; } else { flag25 = false; }
                                                 }
                                             } else {
@@ -1548,12 +1548,12 @@ class CastleKnight extends en.Mob {
                                                 flag21 = false;
                                                 break;
                                             }
-                                            var n34: Int;
-                                            n34 = n27 - n25;
-                                            n27 = n34;
-                                            if (n34 < 0) {
+                                            var diff: Int;
+                                            diff = n27 - absDiff3;
+                                            n27 = diff;
+                                            if (diff < 0) {
                                                 n4 += n5;
-                                                n27 += n23;
+                                                n27 += diff2;
                                             }
                                         }
                                     }
@@ -1563,27 +1563,27 @@ class CastleKnight extends en.Mob {
                                 var n35: Int;
                                 n35 = n8;
                                 var n36: Int;
-                                n36 = n9;
+                                n36 = y;
                                 var n37: Int;
                                 n37 = n10;
                                 var n38: Int;
-                                n38 = n11;
+                                n38 = y2;
                                 var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                                if (isPositionEmptyWithoutOneWay(n8, n9) && isPositionEmptyWithoutOneWay(n10, n11)) {
-                                    var n39: Int;
-                                    n39 = n11 - n9;
-                                    var n40: Int;
-                                    n40 = n10 - n8;
-                                    var n41: Int;
-                                    n41 = (n39 < 0 ? -n39 : n39);
-                                    var n42: Int;
-                                    n42 = (n40 < 0 ? -n40 : n40);
+                                if (isPositionEmptyWithoutOneWay(n8, y) && isPositionEmptyWithoutOneWay(n10, y2)) {
+                                    var dy: Int;
+                                    dy = y2 - y;
+                                    var diff: Int;
+                                    diff = n10 - n8;
+                                    var absDy: Int;
+                                    absDy = (dy < 0 ? -dy : dy);
+                                    var absDiff: Int;
+                                    absDiff = (diff < 0 ? -diff : diff);
                                     var flag26: Bool;
-                                    flag26 = n41 > n42;
+                                    flag26 = absDy > absDiff;
                                     if (flag26) {
-                                        n35 = n9;
+                                        n35 = y;
                                         n36 = n8;
-                                        n37 = n11;
+                                        n37 = y2;
                                         n38 = n10;
                                     }
                                     if (n37 < n35) {
@@ -1596,15 +1596,15 @@ class CastleKnight extends en.Mob {
                                         n36 = n38;
                                         n38 = n44;
                                     }
-                                    var n45: Int;
-                                    n45 = n37 - n35;
-                                    var n46: Int;
-                                    n46 = n38 - n36;
-                                    var n47: Int;
-                                    var n48: Int = (n46 < 0 ? -n46 : n46);
-                                    n47 = Math.floor(n48);
+                                    var diff2: Int;
+                                    diff2 = n37 - n35;
+                                    var diff3: Int;
+                                    diff3 = n38 - n36;
+                                    var absDiff3: Int;
+                                    var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                                    absDiff3 = Math.floor(absDiff2);
                                     var n49: Int;
-                                    n49 = Math.floor(n45 / 2.0);
+                                    n49 = Math.floor(diff2 / 2.0);
                                     var n50: Int;
                                     n50 = n36;
                                     var n51: Int;
@@ -1615,36 +1615,36 @@ class CastleKnight extends en.Mob {
                                         var n52: Int;
                                         n52 = n37 + 1;
                                         for (i3 in n35...n52) {
-                                            var flag28: Bool;
-                                            flag28 = isPositionEmptyWithoutOneWay(n50, i3);
-                                            if (!flag28) {
+                                            var isPositionEmptyWithoutOneWay2: Bool;
+                                            isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n50, i3);
+                                            if (!isPositionEmptyWithoutOneWay2) {
                                                 flag27 = false;
                                                 break;
                                             }
-                                            var n53: Int;
-                                            n53 = n49 - n47;
-                                            n49 = n53;
-                                            if (n53 < 0) {
+                                            var diff: Int;
+                                            diff = n49 - absDiff3;
+                                            n49 = diff;
+                                            if (diff < 0) {
                                                 n50 += n51;
-                                                n49 += n45;
+                                                n49 += diff2;
                                             }
                                         }
                                     } else {
                                         var n54: Int;
                                         n54 = n37 + 1;
                                         for (i4 in n35...n54) {
-                                            var flag29: Bool;
-                                            flag29 = isPositionEmptyWithoutOneWay(i4, n50);
-                                            if (!flag29) {
+                                            var isPositionEmptyWithoutOneWay2: Bool;
+                                            isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n50);
+                                            if (!isPositionEmptyWithoutOneWay2) {
                                                 flag27 = false;
                                                 break;
                                             }
-                                            var n55: Int;
-                                            n55 = n49 - n47;
-                                            n49 = n55;
-                                            if (n55 < 0) {
+                                            var diff: Int;
+                                            diff = n49 - absDiff3;
+                                            n49 = diff;
+                                            if (diff < 0) {
                                                 n50 += n51;
-                                                n49 += n45;
+                                                n49 += diff2;
                                             }
                                         }
                                     }
@@ -1720,12 +1720,12 @@ class CastleKnight extends en.Mob {
                     hei11 = this.hei;
                     var value80: Float;
                     value80 = value79 - 0.020833333333333332 * this.hei;
-                    var value81: Float;
-                    value81 = Math.sqrt(value76 * value76 + (value78 - value80) * (value78 - value80));
+                    var dist: Float;
+                    dist = Math.sqrt(value76 * value76 + (value78 - value80) * (value78 - value80));
                     var infProps: Rows.MobSkillRowProps;
                     infProps = inf.props;
                     var value82: Float;
-                    value82 = 1.0 - value81 / cast(inf.props.range, Int);
+                    value82 = 1.0 - dist / cast(inf.props.range, Int);
                     e2.dx = e1Dx + 0.3 * n56 * (value82 < 0.0 ? 0.0 : value82);
                     var is3: Bool;
                     is3 = Std.is(e2, en.Hero);
@@ -1771,11 +1771,11 @@ class CastleKnight extends en.Mob {
                         hei2 = this.hei;
                         var value88: Float;
                         value88 = value87 - 0.020833333333333332 * this.hei;
-                        var value89: Float;
-                        value89 = Math.sqrt(value84 * value84 + (value86 - value88) * (value86 - value88));
+                        var dist: Float;
+                        dist = Math.sqrt(value84 * value84 + (value86 - value88) * (value86 - value88));
                         var infProps2: Rows.MobSkillRowProps;
                         infProps2 = inf.props;
-                        flag30 = value89 <= cast(inf.props.range, Int);
+                        flag30 = dist <= cast(inf.props.range, Int);
                     } else {
                         flag30 = false;
                     }
@@ -1792,9 +1792,9 @@ class CastleKnight extends en.Mob {
                             cd5 = e1_2.cd;
                             var get2: Dynamic;
                             get2 = e1_2.cd.fastCheck.get(e1_2.cd.key("wallMaintain"));
-                            var get7: tool.Cooldown.ToolCdInst;
-                            get7 = get2;
-                            var frames: Float = (get7 == null ? 0.0 : get7.frames);
+                            var toolCdInst: tool.Cooldown.ToolCdInst;
+                            toolCdInst = get2;
+                            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                             var cd6: tool.Cooldown;
                             cd6 = e1_2.cd;
                             flag31 = frames / e1_2.cd.baseFps <= 0.1;
@@ -1810,9 +1810,9 @@ class CastleKnight extends en.Mob {
                             cd3 = e1_2.cd;
                             var get3: Dynamic;
                             get3 = e1_2.cd.fastCheck.get(e1_2.cd.key("wallMaintain"));
-                            var get8: tool.Cooldown.ToolCdInst;
-                            get8 = get3;
-                            var frames2: Float = (get8 == null ? 0.0 : get8.frames);
+                            var toolCdInst: tool.Cooldown.ToolCdInst;
+                            toolCdInst = get3;
+                            var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                             var cd8: tool.Cooldown;
                             cd8 = e1_2.cd;
                             var value90: Float;
@@ -1827,20 +1827,20 @@ class CastleKnight extends en.Mob {
                             fastCheck2 = cd7.fastCheck;
                             var get4: Dynamic;
                             get4 = cd7.fastCheck.get(cd7.key("wallMaintain"));
-                            var get6: tool.Cooldown.ToolCdInst;
-                            get6 = get4;
-                            if (get6 == null || !(frames3 < get6.frames) || !false) {
-                                if (frames3 <= 0.0 && get6 != null) {
-                                    if (get6 != null) {
+                            var toolCdInst2: tool.Cooldown.ToolCdInst;
+                            toolCdInst2 = get4;
+                            if (toolCdInst2 == null || !(frames3 < toolCdInst2.frames) || !false) {
+                                if (frames3 <= 0.0 && toolCdInst2 != null) {
+                                    if (toolCdInst2 != null) {
                                         var cdList2: Array<tool.Cooldown.ToolCdInst>;
                                         cdList2 = cast cd7.cdList;
-                                        cd7.cdList.remove(get6);
-                                        get6.frames = 0.0;
-                                        cd7.fastCheck.remove(get6.k);
+                                        cd7.cdList.remove(toolCdInst2);
+                                        toolCdInst2.frames = 0.0;
+                                        cd7.fastCheck.remove(toolCdInst2.k);
                                     }
                                 } else {
-                                    if (get6 != null) {
-                                        get6.frames = frames3;
+                                    if (toolCdInst2 != null) {
+                                        toolCdInst2.frames = frames3;
                                     } else {
                                         var cdInst: tool.Cooldown.ToolCdInst;
                                         cdInst = new tool.Cooldown.ToolCdInst(-1830813696, frames3);
@@ -1887,12 +1887,12 @@ class CastleKnight extends en.Mob {
                                 value93 = (e1Cx26 + e2.xr) * 24.0;
                                 var e1Radius11: Float;
                                 e1Radius11 = e2.radius;
-                                var value94: Float;
-                                value94 = value93 - e2.radius;
+                                var diff: Float;
+                                diff = value93 - e2.radius;
                                 var widPx12: Float;
                                 widPx12 = hitArea.widPx;
                                 var flag33: Bool;
-                                if (value91 >= value94 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (value91 >= diff - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value95: Float;
                                     if (hitArea.relativeTo == null) {
                                         value95 = hitArea.x;
@@ -2077,12 +2077,12 @@ class CastleKnight extends en.Mob {
                                 value113 = (e1Cx30 + e2.xr) * 24.0;
                                 var e1Radius13: Float;
                                 e1Radius13 = e2.radius;
-                                var value114: Float;
-                                value114 = value113 - e2.radius;
+                                var diff: Float;
+                                diff = value113 - e2.radius;
                                 var widPx16: Float;
                                 widPx16 = hitArea.widPx;
                                 var flag35: Bool;
-                                if (value111 >= value114 - hitArea.widPx * 0.5) {
+                                if (value111 >= diff - hitArea.widPx * 0.5) {
                                     var value115: Float;
                                     if (hitArea.relativeTo == null) {
                                         value115 = hitArea.x;
@@ -2325,11 +2325,11 @@ class CastleKnight extends en.Mob {
                                 value140 = value139 + e2.radius;
                                 var widPx19: Float;
                                 widPx19 = hitArea.widPx;
-                                var value141: Float;
-                                value141 = hitArea.widPx / 24.0;
+                                var wid: Float;
+                                wid = hitArea.widPx / 24.0;
                                 var e1Radius16: Float;
                                 e1Radius16 = e2.radius;
-                                flag32 = (value131 - value136) * (value131 - value136) + (value133 - value138) * (value133 - value138) <= value140 * (value141 * 24.0 * 0.5 + e2.radius);
+                                flag32 = (value131 - value136) * (value131 - value136) + (value133 - value138) * (value133 - value138) <= value140 * (wid * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value142: Float;
                                 if (hitArea.relativeTo == null) {
@@ -2542,20 +2542,20 @@ class CastleKnight extends en.Mob {
                         fastCheck4 = cd9.fastCheck;
                         var get5: Dynamic;
                         get5 = cd9.fastCheck.get(cd9.key("atkTick"));
-                        var get9: tool.Cooldown.ToolCdInst;
-                        get9 = get5;
-                        if (get9 == null || !(frames4 < get9.frames) || !false) {
-                            if (frames4 <= 0.0 && get9 != null) {
-                                if (get9 != null) {
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = get5;
+                        if (toolCdInst == null || !(frames4 < toolCdInst.frames) || !false) {
+                            if (frames4 <= 0.0 && toolCdInst != null) {
+                                if (toolCdInst != null) {
                                     var cdList3: Array<tool.Cooldown.ToolCdInst>;
                                     cdList3 = cast cd9.cdList;
-                                    cd9.cdList.remove(get9);
-                                    get9.frames = 0.0;
-                                    cd9.fastCheck.remove(get9.k);
+                                    cd9.cdList.remove(toolCdInst);
+                                    toolCdInst.frames = 0.0;
+                                    cd9.fastCheck.remove(toolCdInst.k);
                                 }
                             } else {
-                                if (get9 != null) {
-                                    get9.frames = frames4;
+                                if (toolCdInst != null) {
+                                    toolCdInst.frames = frames4;
                                 } else {
                                     var cdInst2: tool.Cooldown.ToolCdInst;
                                     cdInst2 = new tool.Cooldown.ToolCdInst(-2086666240, frames4);

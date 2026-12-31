@@ -32,9 +32,9 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
         atk.canUse = function(): Bool {
         var tx: Float = this.get_tx();
         var ty: Float = this.get_ty();
-        var value: Float = (this.cx + this.xr) * 24.0;
-        var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        return Math.sqrt((value - tx) * (value - tx) + (value2 - ty) * (value2 - ty)) <= 36.0;
+        var xPx: Float = (this.cx + this.xr) * 24.0;
+        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return Math.sqrt((xPx - tx) * (xPx - tx) + (centerY - ty) * (centerY - ty)) <= 36.0;
     };
         atk.dynOnChargeStart = () -> {
         this.move.stop();
@@ -71,8 +71,8 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
             var totalDropped: Int = 0;
             var dropNumber: Int = 25;
             var i: Int = 0;
-            var n: Int = dropNumber - 1;
-            while (i < n) {
+            var prevDropNumber: Int = dropNumber - 1;
+            while (i < prevDropNumber) {
                 i++;
                 var droppedAmount: Int;
                 droppedAmount = Math.floor(cast(goldAmount, Int) / dropNumber);

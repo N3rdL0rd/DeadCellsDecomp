@@ -50,9 +50,9 @@ class CarmillaMask extends en.Interactive {
             if (!(frame >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood"))) {
                 flag = false;
             } else {
-                var get2: LibGroup;
-                get2 = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
-                flag = get2.frames.length > frame && get2.frames[frame] != null;
+                var group: LibGroup;
+                group = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
+                flag = group.frames.length > frame && group.frames[frame] != null;
             }
         } else {
             flag = false;
@@ -123,11 +123,11 @@ class CarmillaMask extends en.Interactive {
         gc.cm.__add(function(): Void { this._level.lAudio.addAmbientPoint(hxd.Res.sfx.inter.purpleDLC_bloodFountain_loop, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null); }, 0, null);
         gc.cm.__add(function(): Void {
             var play: AnimManager = h.spr.get_anim().play("idleHoulala", null, null);
-            var n: Null<Int> = 2;
-            if (n == null) {
-                n = 1;
+            var plays: Null<Int> = 2;
+            if (plays == null) {
+                plays = 1;
             }
-            play.play("houlala", n, true);
+            play.play("houlala", plays, true);
             play.play("houlalaIdle", 1, true);
             play.onEnd(() -> gc.cm.signal("anim"));
         }, 0, null);
@@ -171,9 +171,9 @@ class CarmillaMask extends en.Interactive {
                 if (!(zero >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood"))) {
                     flag = false;
                 } else {
-                    var get2: LibGroup;
-                    get2 = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
-                    flag = zero < get2.frames.length && get2.frames[zero] != null;
+                    var group: LibGroup;
+                    group = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
+                    flag = zero < group.frames.length && group.frames[zero] != null;
                 }
             } else {
                 flag = false;
@@ -236,9 +236,9 @@ class CarmillaMask extends en.Interactive {
             if (!(zero >= 0 && loreAtlas.groups.exists("carmillaPixelAnimLoop_noblood"))) {
                 flag = false;
             } else {
-                var get2: LibGroup;
-                get2 = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
-                flag = zero < get2.frames.length && get2.frames[zero] != null;
+                var group: LibGroup;
+                group = loreAtlas.groups.get("carmillaPixelAnimLoop_noblood");
+                flag = zero < group.frames.length && group.frames[zero] != null;
             }
         } else {
             flag = false;

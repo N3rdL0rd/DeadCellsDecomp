@@ -96,8 +96,8 @@ class FlameThrower extends tool.Cooldown.Weapon {
             if (ui.Console.ME.flags.exists("area")) {
                 this.owner._level.fx.debugArea(((this.areas != null ? this.areas[super.get_cycle()] : null)), null);
             }
-            var n: Int = Std.int(((this.areas != null ? this.areas[super.get_cycle()] : null)).widPx / 24.0);
-            for (d in 2...n) {
+            var wid: Int = Std.int(((this.areas != null ? this.areas[super.get_cycle()] : null)).widPx / 24.0);
+            for (d in 2...wid) {
                 var owner2: en.Hero;
                 owner2 = this.owner;
                 var owner3: en.Hero;
@@ -245,11 +245,11 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                             cy8 = relativeTo13.cy;
                                             var yr5: Float;
                                             yr5 = relativeTo13.yr;
-                                            var value5: Float;
-                                            value5 = (relativeTo13.cy + relativeTo13.yr) * 24.0;
+                                            var relativeToY: Float;
+                                            relativeToY = (relativeTo13.cy + relativeTo13.yr) * 24.0;
                                             var hei3: Float;
                                             hei3 = relativeTo13.hei;
-                                            value4 = value5 - relativeTo13.hei * 0.5 + area.y;
+                                            value4 = relativeToY - relativeTo13.hei * 0.5 + area.y;
                                         }
                                     }
                                     var e1Cy3: Int;
@@ -303,12 +303,12 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                 value11 = (e1Cx6 + e2.xr) * 24.0;
                                 var e1Radius3: Float;
                                 e1Radius3 = e2.radius;
-                                var value12: Float;
-                                value12 = value11 - e2.radius;
+                                var diff: Float;
+                                diff = value11 - e2.radius;
                                 var widPx6: Float;
                                 widPx6 = area.widPx;
                                 var flag6: Bool;
-                                if (value9 >= value12 - area.widPx * 0.5) {
+                                if (value9 >= diff - area.widPx * 0.5) {
                                     var value13: Float;
                                     if (area.relativeTo == null) {
                                         value13 = area.x;
@@ -551,11 +551,11 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                 value38 = value37 + e2.radius;
                                 var widPx9: Float;
                                 widPx9 = area.widPx;
-                                var value39: Float;
-                                value39 = area.widPx / 24.0;
+                                var wid: Float;
+                                wid = area.widPx / 24.0;
                                 var e1Radius6: Float;
                                 e1Radius6 = e2.radius;
-                                flag3 = (value29 - value34) * (value29 - value34) + (value31 - value36) * (value31 - value36) <= value38 * (value39 * 24.0 * 0.5 + e2.radius);
+                                flag3 = (value29 - value34) * (value29 - value34) + (value31 - value36) * (value31 - value36) <= value38 * (wid * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value40: Float;
                                 if (area.relativeTo == null) {
@@ -782,11 +782,11 @@ class FlameThrower extends tool.Cooldown.Weapon {
                     if (flag14) {
                         var e1Cx16: Int;
                         e1Cx16 = e2.cx;
-                        var n4: Int;
-                        n4 = e2.cx - 1;
+                        var leftECx: Int;
+                        leftECx = e2.cx - 1;
                         var e1Cy16: Int;
                         e1Cy16 = e2.cy;
-                        flag15 = owner11.sightCheckCase(n4, e2.cy, (null : Null<Int>)) || owner11.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
+                        flag15 = owner11.sightCheckCase(leftECx, e2.cy, (null : Null<Int>)) || owner11.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                     } else {
                         var cx16: Int;
                         cx16 = owner11.cx;
@@ -794,8 +794,8 @@ class FlameThrower extends tool.Cooldown.Weapon {
                         cx17 = owner11.cx;
                         var xr9: Float;
                         xr9 = owner11.xr;
-                        var n6: Int;
-                        n6 = Std.int((cx17 + owner11.xr) * 24.0 / 24.0);
+                        var cx: Int;
+                        cx = Std.int((cx17 + owner11.xr) * 24.0 / 24.0);
                         var cy30: Int;
                         cy30 = owner11.cy;
                         var cy31: Float;
@@ -814,8 +814,8 @@ class FlameThrower extends tool.Cooldown.Weapon {
                         e1Cx18 = e2.cx;
                         var e1Xr8: Float;
                         e1Xr8 = e2.xr;
-                        var n8: Int;
-                        n8 = Std.int((e1Cx18 + e2.xr) * 24.0 / 24.0);
+                        var cx2: Int;
+                        cx2 = Std.int((e1Cx18 + e2.xr) * 24.0 / 24.0);
                         var e1Cy17: Int;
                         e1Cy17 = e2.cy;
                         var e1Cy18: Float;
@@ -830,11 +830,11 @@ class FlameThrower extends tool.Cooldown.Weapon {
                         n9 = Std.int((value61 - e2.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
                             var n10: Int;
-                            n10 = n6;
+                            n10 = cx;
                             var n11: Int;
                             n11 = n7;
                             var n12: Int;
-                            n12 = n8;
+                            n12 = cx2;
                             var n3: Int;
                             n3 = n9;
                             var levelMap2: LevelMap = (owner11._level == null ? null : owner11._level.map);
@@ -844,33 +844,33 @@ class FlameThrower extends tool.Cooldown.Weapon {
                             var n13: Int;
                             var collision: Int;
                             var flag10: Bool;
-                            if (n6 >= 0 && n6 < levelMap2.wid && n7 >= 0 && n7 < levelMap2.hei) {
+                            if (cx >= 0 && cx < levelMap2.wid && n7 >= 0 && n7 < levelMap2.hei) {
                                 var flag17: Bool;
-                                if (n6 >= 0 && n6 < levelMap2.wid && n7 >= 0 && n7 < levelMap2.hei) {
+                                if (cx >= 0 && cx < levelMap2.wid && n7 >= 0 && n7 < levelMap2.hei) {
                                     var wid2: Int;
                                     wid2 = levelMap2.wid;
-                                    flag17 = levelMap2.collisions[n6 + n7 * levelMap2.wid] & 1 != 0;
+                                    flag17 = levelMap2.collisions[cx + n7 * levelMap2.wid] & 1 != 0;
                                 } else {
                                     flag17 = true;
                                 }
                                 if (flag17) {
                                     var wid5: Int;
                                     wid5 = levelMap2.wid;
-                                    if (levelMap2.collisions[n6 + n7 * levelMap2.wid] & 4 == 0) {
+                                    if (levelMap2.collisions[cx + n7 * levelMap2.wid] & 4 == 0) {
                                         if (pickFlag) {
                                             if (owner11._level == null) {
                                                 levelMap3 = null;
                                             } else {
                                                 levelMap3 = owner11._level.map;
                                             }
-                                            if (n6 >= 0 && n6 < levelMap3.wid && n7 >= 0 && n7 < levelMap3.hei) {
+                                            if (cx >= 0 && cx < levelMap3.wid && n7 >= 0 && n7 < levelMap3.hei) {
                                                 collisions = cast levelMap3.collisions;
                                                 wid = levelMap3.wid;
-                                                n13 = n6 + n7 * wid;
+                                                n13 = cx + n7 * wid;
                                                 collision = collisions[n13];
                                                 if (collision & 8 != 0) {
-                                                    if (levelMap3.hasColl(n6, n7 + 1)) {
-                                                        flag10 = n6 >= 0 && n6 < levelMap3.wid && n7 - 1 >= 0 && n7 - 1 < levelMap3.hei && levelMap3.collisions[n6 + (n7 - 1) * levelMap3.wid] & 512 != 0;
+                                                    if (levelMap3.hasColl(cx, n7 + 1)) {
+                                                        flag10 = cx >= 0 && cx < levelMap3.wid && n7 - 1 >= 0 && n7 - 1 < levelMap3.hei && levelMap3.collisions[cx + (n7 - 1) * levelMap3.wid] & 512 != 0;
                                                     } else {
                                                         flag10 = true;
                                                     }
@@ -896,14 +896,14 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                     } else {
                                         levelMap3 = owner11._level.map;
                                     }
-                                    if (n6 >= 0 && n6 < levelMap3.wid && n7 >= 0 && n7 < levelMap3.hei) {
+                                    if (cx >= 0 && cx < levelMap3.wid && n7 >= 0 && n7 < levelMap3.hei) {
                                         collisions = cast levelMap3.collisions;
                                         wid = levelMap3.wid;
-                                        n13 = n6 + n7 * wid;
+                                        n13 = cx + n7 * wid;
                                         collision = collisions[n13];
                                         if (collision & 8 != 0) {
-                                            if (levelMap3.hasColl(n6, n7 + 1)) {
-                                                flag10 = n6 >= 0 && n6 < levelMap3.wid && n7 - 1 >= 0 && n7 - 1 < levelMap3.hei && levelMap3.collisions[n6 + (n7 - 1) * levelMap3.wid] & 512 != 0;
+                                            if (levelMap3.hasColl(cx, n7 + 1)) {
+                                                flag10 = cx >= 0 && cx < levelMap3.wid && n7 - 1 >= 0 && n7 - 1 < levelMap3.hei && levelMap3.collisions[cx + (n7 - 1) * levelMap3.wid] & 512 != 0;
                                             } else {
                                                 flag10 = true;
                                             }
@@ -924,15 +924,15 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                 pickLimit2 = cast(pickLimit, Int);
                                 var wid6: Int;
                                 wid6 = levelMap4.wid;
-                                var n14: Int;
-                                n14 = n6 + n7 * levelMap4.wid;
-                                if (n14 >= levelMap4.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = cx + n7 * levelMap4.wid;
+                                if (cellIdx >= levelMap4.fastSpots.length) {
                                     flag11 = false;
                                 } else {
                                     var fastSpots2: Array<SpotFlags>;
                                     fastSpots2 = cast levelMap4.fastSpots;
                                     var fastSpot: SpotFlags;
-                                    fastSpot = levelMap4.fastSpots[n14];
+                                    fastSpot = levelMap4.fastSpots[cellIdx];
                                     if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag11 = true; } else { flag11 = false; }
                                 }
                             } else {
@@ -947,33 +947,33 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                 var n15: Int;
                                 var collision2: Int;
                                 var flag12: Bool;
-                                if (n8 >= 0 && n8 < levelMap5.wid && n9 >= 0 && n9 < levelMap5.hei) {
+                                if (cx2 >= 0 && cx2 < levelMap5.wid && n9 >= 0 && n9 < levelMap5.hei) {
                                     var flag20: Bool;
-                                    if (n8 >= 0 && n8 < levelMap5.wid && n9 >= 0 && n9 < levelMap5.hei) {
+                                    if (cx2 >= 0 && cx2 < levelMap5.wid && n9 >= 0 && n9 < levelMap5.hei) {
                                         var wid7: Int;
                                         wid7 = levelMap5.wid;
-                                        flag20 = levelMap5.collisions[n8 + n9 * levelMap5.wid] & 1 != 0;
+                                        flag20 = levelMap5.collisions[cx2 + n9 * levelMap5.wid] & 1 != 0;
                                     } else {
                                         flag20 = true;
                                     }
                                     if (flag20) {
                                         var wid8: Int;
                                         wid8 = levelMap5.wid;
-                                        if (levelMap5.collisions[n8 + n9 * levelMap5.wid] & 4 == 0) {
+                                        if (levelMap5.collisions[cx2 + n9 * levelMap5.wid] & 4 == 0) {
                                             if (pickFlag) {
                                                 if (owner11._level == null) {
                                                     levelMap6 = null;
                                                 } else {
                                                     levelMap6 = owner11._level.map;
                                                 }
-                                                if (n8 >= 0 && n8 < levelMap6.wid && n9 >= 0 && n9 < levelMap6.hei) {
+                                                if (cx2 >= 0 && cx2 < levelMap6.wid && n9 >= 0 && n9 < levelMap6.hei) {
                                                     collisions2 = cast levelMap6.collisions;
                                                     wid17 = levelMap6.wid;
-                                                    n15 = n8 + n9 * wid17;
+                                                    n15 = cx2 + n9 * wid17;
                                                     collision2 = collisions2[n15];
                                                     if (collision2 & 8 != 0) {
-                                                        if (levelMap6.hasColl(n8, n9 + 1)) {
-                                                            flag12 = n8 >= 0 && n8 < levelMap6.wid && n9 - 1 >= 0 && n9 - 1 < levelMap6.hei && levelMap6.collisions[n8 + (n9 - 1) * levelMap6.wid] & 512 != 0;
+                                                        if (levelMap6.hasColl(cx2, n9 + 1)) {
+                                                            flag12 = cx2 >= 0 && cx2 < levelMap6.wid && n9 - 1 >= 0 && n9 - 1 < levelMap6.hei && levelMap6.collisions[cx2 + (n9 - 1) * levelMap6.wid] & 512 != 0;
                                                         } else {
                                                             flag12 = true;
                                                         }
@@ -999,14 +999,14 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         } else {
                                             levelMap6 = owner11._level.map;
                                         }
-                                        if (n8 >= 0 && n8 < levelMap6.wid && n9 >= 0 && n9 < levelMap6.hei) {
+                                        if (cx2 >= 0 && cx2 < levelMap6.wid && n9 >= 0 && n9 < levelMap6.hei) {
                                             collisions2 = cast levelMap6.collisions;
                                             wid17 = levelMap6.wid;
-                                            n15 = n8 + n9 * wid17;
+                                            n15 = cx2 + n9 * wid17;
                                             collision2 = collisions2[n15];
                                             if (collision2 & 8 != 0) {
-                                                if (levelMap6.hasColl(n8, n9 + 1)) {
-                                                    flag12 = n8 >= 0 && n8 < levelMap6.wid && n9 - 1 >= 0 && n9 - 1 < levelMap6.hei && levelMap6.collisions[n8 + (n9 - 1) * levelMap6.wid] & 512 != 0;
+                                                if (levelMap6.hasColl(cx2, n9 + 1)) {
+                                                    flag12 = cx2 >= 0 && cx2 < levelMap6.wid && n9 - 1 >= 0 && n9 - 1 < levelMap6.hei && levelMap6.collisions[cx2 + (n9 - 1) * levelMap6.wid] & 512 != 0;
                                                 } else {
                                                     flag12 = true;
                                                 }
@@ -1027,15 +1027,15 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                     pickLimit3 = cast(pickLimit, Int);
                                     var wid9: Int;
                                     wid9 = levelMap7.wid;
-                                    var n16: Int;
-                                    n16 = n8 + n9 * levelMap7.wid;
-                                    if (n16 >= levelMap7.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = cx2 + n9 * levelMap7.wid;
+                                    if (cellIdx >= levelMap7.fastSpots.length) {
                                         flag21 = false;
                                     } else {
                                         var fastSpots3: Array<SpotFlags>;
                                         fastSpots3 = cast levelMap7.fastSpots;
                                         var fastSpot2: SpotFlags;
-                                        fastSpot2 = levelMap7.fastSpots[n16];
+                                        fastSpot2 = levelMap7.fastSpots[cellIdx];
                                         if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag21 = true; } else { flag21 = false; }
                                     }
                                 } else {
@@ -1048,21 +1048,21 @@ class FlameThrower extends tool.Cooldown.Weapon {
                             if (flag19) {
                                 flag15 = false;
                             } else {
-                                var n17: Int;
-                                n17 = n9 - n7;
-                                var n18: Int;
-                                n18 = n8 - n6;
-                                var n19: Int;
-                                n19 = (n17 < 0 ? -n17 : n17);
-                                var n20: Int;
-                                n20 = (n18 < 0 ? -n18 : n18);
+                                var diff: Int;
+                                diff = n9 - n7;
+                                var dx: Int;
+                                dx = cx2 - cx;
+                                var absDiff: Int;
+                                absDiff = (diff < 0 ? -diff : diff);
+                                var absDx: Int;
+                                absDx = (dx < 0 ? -dx : dx);
                                 var flag22: Bool;
-                                flag22 = n19 > n20;
+                                flag22 = absDiff > absDx;
                                 if (flag22) {
                                     n10 = n7;
-                                    n11 = n6;
+                                    n11 = cx;
                                     n12 = n9;
-                                    n3 = n8;
+                                    n3 = cx2;
                                 }
                                 if (n12 < n10) {
                                     var n21: Int;
@@ -1074,15 +1074,15 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                     n11 = n3;
                                     n3 = n22;
                                 }
-                                var n23: Int;
-                                n23 = n12 - n10;
-                                var n24: Int;
-                                n24 = n3 - n11;
-                                var n25: Int;
-                                var n26: Int = (n24 < 0 ? -n24 : n24);
-                                n25 = Math.floor(n26);
+                                var diff2: Int;
+                                diff2 = n12 - n10;
+                                var diff3: Int;
+                                diff3 = n3 - n11;
+                                var absDiff3: Int;
+                                var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                                absDiff3 = Math.floor(absDiff2);
                                 var n27: Int;
-                                n27 = Math.floor(n23 / 2.0);
+                                n27 = Math.floor(diff2 / 2.0);
                                 var n2: Int;
                                 n2 = n11;
                                 var n28: Int;
@@ -1180,15 +1180,15 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                             pickLimit4 = cast(pickLimit, Int);
                                             var wid11: Int;
                                             wid11 = levelMap10.wid;
-                                            var n30: Int;
-                                            n30 = n2 + i * levelMap10.wid;
-                                            if (n30 >= levelMap10.fastSpots.length) {
+                                            var cellIdx: Int;
+                                            cellIdx = n2 + i * levelMap10.wid;
+                                            if (cellIdx >= levelMap10.fastSpots.length) {
                                                 flag18 = false;
                                             } else {
                                                 var fastSpots4: Array<SpotFlags>;
                                                 fastSpots4 = cast levelMap10.fastSpots;
                                                 var fastSpot3: SpotFlags;
-                                                fastSpot3 = levelMap10.fastSpots[n30];
+                                                fastSpot3 = levelMap10.fastSpots[cellIdx];
                                                 if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag18 = true; } else { flag18 = false; }
                                             }
                                         } else {
@@ -1198,12 +1198,12 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                             flag23 = false;
                                             break;
                                         }
-                                        var n31: Int;
-                                        n31 = n27 - n25;
-                                        n27 = n31;
-                                        if (n31 < 0) {
+                                        var diff: Int;
+                                        diff = n27 - absDiff3;
+                                        n27 = diff;
+                                        if (diff < 0) {
                                             n2 += n28;
-                                            n27 += n23;
+                                            n27 += diff2;
                                         }
                                     }
                                 } else {
@@ -1297,15 +1297,15 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                             pickLimit5 = cast(pickLimit, Int);
                                             var wid14: Int;
                                             wid14 = levelMap13.wid;
-                                            var n34: Int;
-                                            n34 = i2 + n2 * levelMap13.wid;
-                                            if (n34 >= levelMap13.fastSpots.length) {
+                                            var cellIdx: Int;
+                                            cellIdx = i2 + n2 * levelMap13.wid;
+                                            if (cellIdx >= levelMap13.fastSpots.length) {
                                                 flag27 = false;
                                             } else {
                                                 var fastSpots5: Array<SpotFlags>;
                                                 fastSpots5 = cast levelMap13.fastSpots;
                                                 var fastSpot4: SpotFlags;
-                                                fastSpot4 = levelMap13.fastSpots[n34];
+                                                fastSpot4 = levelMap13.fastSpots[cellIdx];
                                                 if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag27 = true; } else { flag27 = false; }
                                             }
                                         } else {
@@ -1315,12 +1315,12 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                             flag23 = false;
                                             break;
                                         }
-                                        var n35: Int;
-                                        n35 = n27 - n25;
-                                        n27 = n35;
-                                        if (n35 < 0) {
+                                        var diff: Int;
+                                        diff = n27 - absDiff3;
+                                        n27 = diff;
+                                        if (diff < 0) {
                                             n2 += n28;
-                                            n27 += n23;
+                                            n27 += diff2;
                                         }
                                     }
                                 }
@@ -1328,30 +1328,30 @@ class FlameThrower extends tool.Cooldown.Weapon {
                             }
                         } else {
                             var n36: Int;
-                            n36 = n6;
+                            n36 = cx;
                             var n37: Int;
                             n37 = n7;
                             var n38: Int;
-                            n38 = n8;
+                            n38 = cx2;
                             var n39: Int;
                             n39 = n9;
                             var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner11.isPositionEmptyWithoutOneWay : owner11.isPositionEmpty);
-                            if (isPositionEmptyWithoutOneWay(n6, n7) && isPositionEmptyWithoutOneWay(n8, n9)) {
-                                var n40: Int;
-                                n40 = n9 - n7;
-                                var n41: Int;
-                                n41 = n8 - n6;
-                                var n42: Int;
-                                n42 = (n40 < 0 ? -n40 : n40);
-                                var n43: Int;
-                                n43 = (n41 < 0 ? -n41 : n41);
+                            if (isPositionEmptyWithoutOneWay(cx, n7) && isPositionEmptyWithoutOneWay(cx2, n9)) {
+                                var diff: Int;
+                                diff = n9 - n7;
+                                var dx: Int;
+                                dx = cx2 - cx;
+                                var absDiff: Int;
+                                absDiff = (diff < 0 ? -diff : diff);
+                                var absDx: Int;
+                                absDx = (dx < 0 ? -dx : dx);
                                 var flag28: Bool;
-                                flag28 = n42 > n43;
+                                flag28 = absDiff > absDx;
                                 if (flag28) {
                                     n36 = n7;
-                                    n37 = n6;
+                                    n37 = cx;
                                     n38 = n9;
-                                    n39 = n8;
+                                    n39 = cx2;
                                 }
                                 if (n38 < n36) {
                                     var n44: Int;
@@ -1363,15 +1363,15 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                     n37 = n39;
                                     n39 = n45;
                                 }
-                                var n46: Int;
-                                n46 = n38 - n36;
-                                var n47: Int;
-                                n47 = n39 - n37;
-                                var n48: Int;
-                                var n49: Int = (n47 < 0 ? -n47 : n47);
-                                n48 = Math.floor(n49);
+                                var diff2: Int;
+                                diff2 = n38 - n36;
+                                var diff3: Int;
+                                diff3 = n39 - n37;
+                                var absDiff3: Int;
+                                var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                                absDiff3 = Math.floor(absDiff2);
                                 var n50: Int;
-                                n50 = Math.floor(n46 / 2.0);
+                                n50 = Math.floor(diff2 / 2.0);
                                 var n51: Int;
                                 n51 = n37;
                                 var n52: Int;
@@ -1382,36 +1382,36 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                     var n53: Int;
                                     n53 = n38 + 1;
                                     for (i3 in n36...n53) {
-                                        var flag30: Bool;
-                                        flag30 = isPositionEmptyWithoutOneWay(n51, i3);
-                                        if (!flag30) {
+                                        var isPositionEmptyWithoutOneWay2: Bool;
+                                        isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n51, i3);
+                                        if (!isPositionEmptyWithoutOneWay2) {
                                             flag29 = false;
                                             break;
                                         }
-                                        var n54: Int;
-                                        n54 = n50 - n48;
-                                        n50 = n54;
-                                        if (n54 < 0) {
+                                        var diff: Int;
+                                        diff = n50 - absDiff3;
+                                        n50 = diff;
+                                        if (diff < 0) {
                                             n51 += n52;
-                                            n50 += n46;
+                                            n50 += diff2;
                                         }
                                     }
                                 } else {
                                     var n55: Int;
                                     n55 = n38 + 1;
                                     for (i4 in n36...n55) {
-                                        var flag31: Bool;
-                                        flag31 = isPositionEmptyWithoutOneWay(i4, n51);
-                                        if (!flag31) {
+                                        var isPositionEmptyWithoutOneWay2: Bool;
+                                        isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n51);
+                                        if (!isPositionEmptyWithoutOneWay2) {
                                             flag29 = false;
                                             break;
                                         }
-                                        var n56: Int;
-                                        n56 = n50 - n48;
-                                        n50 = n56;
-                                        if (n56 < 0) {
+                                        var diff: Int;
+                                        diff = n50 - absDiff3;
+                                        n50 = diff;
+                                        if (diff < 0) {
                                             n51 += n52;
-                                            n50 += n46;
+                                            n50 += diff2;
                                         }
                                     }
                                 }
@@ -1424,17 +1424,17 @@ class FlameThrower extends tool.Cooldown.Weapon {
                     if (!flag15) {
                         var level2: pr.Level;
                         level2 = e2._level;
-                        var map2: LevelMap;
-                        map2 = e2._level.map;
+                        var levelMap: LevelMap;
+                        levelMap = e2._level.map;
                         var e1Cx19: Int;
                         e1Cx19 = e2.cx;
                         var e1Cy19: Int;
                         e1Cy19 = e2.cy;
                         var flag32: Bool;
-                        if (e1Cx19 >= 0 && e1Cx19 < map2.wid && e1Cy19 >= 0 && e1Cy19 < map2.hei) {
+                        if (e1Cx19 >= 0 && e1Cx19 < levelMap.wid && e1Cy19 >= 0 && e1Cy19 < levelMap.hei) {
                             var wid15: Int;
-                            wid15 = map2.wid;
-                            flag32 = map2.collisions[e1Cx19 + e1Cy19 * map2.wid] & 1 != 0;
+                            wid15 = levelMap.wid;
+                            flag32 = levelMap.collisions[e1Cx19 + e1Cy19 * levelMap.wid] & 1 != 0;
                         } else {
                             flag32 = true;
                         }
@@ -1464,8 +1464,8 @@ class FlameThrower extends tool.Cooldown.Weapon {
                 if (dist2 < area2.widPx / 24.0) {
                     var owner12: en.Hero;
                     owner12 = this.owner;
-                    var map3: LevelMap;
-                    map3 = this.owner._level.map;
+                    var levelMap: LevelMap;
+                    levelMap = this.owner._level.map;
                     var owner13: en.Hero;
                     owner13 = this.owner;
                     var ownerCx: Int;
@@ -1476,13 +1476,13 @@ class FlameThrower extends tool.Cooldown.Weapon {
                     n57 = ownerCx + this.owner.dir * dist;
                     var owner15: en.Hero;
                     owner15 = this.owner;
-                    var n58: Int;
-                    n58 = this.owner.cy - 1;
+                    var aboveOwnerCy: Int;
+                    aboveOwnerCy = this.owner.cy - 1;
                     var flag34: Bool;
-                    if (n57 >= 0 && n57 < map3.wid && n58 >= 0 && n58 < map3.hei) {
+                    if (n57 >= 0 && n57 < levelMap.wid && aboveOwnerCy >= 0 && aboveOwnerCy < levelMap.hei) {
                         var wid16: Int;
-                        wid16 = map3.wid;
-                        flag34 = map3.collisions[n57 + n58 * map3.wid] & 1 != 0;
+                        wid16 = levelMap.wid;
+                        flag34 = levelMap.collisions[n57 + aboveOwnerCy * levelMap.wid] & 1 != 0;
                     } else {
                         flag34 = true;
                     }
@@ -1501,12 +1501,12 @@ class FlameThrower extends tool.Cooldown.Weapon {
         }
         var ownerCd5: tool.Cooldown = this.owner.cd;
         var ownerCd4: tool.Cooldown = this.owner.cd;
-        var value62: Float = (0.2 + Math.random() * 0.04999999999999999) * ownerCd4.baseFps;
+        var rand: Float = (0.2 + Math.random() * 0.04999999999999999) * ownerCd4.baseFps;
         var flag35: Bool;
         if (ownerCd5.has("fireThrowLight")) {
             flag35 = true;
         } else {
-            ownerCd5.setF("fireThrowLight", value62, false);
+            ownerCd5.setF("fireThrowLight", rand, false);
             flag35 = false;
         }
         if (!flag35) {
@@ -1532,12 +1532,12 @@ class FlameThrower extends tool.Cooldown.Weapon {
             var ownerCd: tool.Cooldown = this.owner.cd;
             var n: Int = 1287651328 | (e.__uid & 2097151);
             var ownerCd2: tool.Cooldown = this.owner.cd;
-            var value: Float = cast(super.get_curSkillInf().props.limit, Float) * ownerCd2.baseFps;
+            var frames: Float = cast(super.get_curSkillInf().props.limit, Float) * ownerCd2.baseFps;
             var flag2: Bool;
             if (ownerCd.fastCheck.exists(n)) {
                 flag2 = true;
             } else {
-                ownerCd._setF(n, value, false);
+                ownerCd._setF(n, frames, false);
                 flag2 = false;
             }
             flag = !flag2;

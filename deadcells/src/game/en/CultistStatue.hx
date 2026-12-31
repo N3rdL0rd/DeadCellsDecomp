@@ -19,9 +19,9 @@ class CultistStatue extends Entity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/CultistStatue.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/CultistStatue.atlas");
         var dpRoomBack: Int = Const.DP_ROOM_BACK;
-        super.initSprite(get2, "Lock", 0.5, 0.5, dpRoomBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.CultistStatue0_n));
+        super.initSprite(lib, "Lock", 0.5, 0.5, dpRoomBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.CultistStatue0_n));
         this.spr.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.spr, "MainProps");
         var loop: AnimManager = this.spr.get_anim().play("Lock", null, null).loop(null);

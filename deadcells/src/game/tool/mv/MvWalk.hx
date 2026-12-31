@@ -64,8 +64,8 @@ class MvWalk extends tool.AutoMove {
     public function basicCanGoto(cx: Int, cy: Int): Bool {
         var flag: Bool;
         if (this.parent.get_pf() != null) {
-            var value: Float = this.parent.get_pf().walkY - cy;
-            if (!(2.0 < (value < 0.0 ? -value : value)) && cx >= this.parent.get_pf().left) {
+            var dy: Float = this.parent.get_pf().walkY - cy;
+            if (!(2.0 < (dy < 0.0 ? -dy : dy)) && cx >= this.parent.get_pf().left) {
                 var pf: Platform;
                 pf = this.parent.get_pf();
                 flag = cx > pf.left + pf.wid - 1;
@@ -96,12 +96,12 @@ class MvWalk extends tool.AutoMove {
                     var levelMap2: LevelMap = (parent3._level == null ? null : parent3._level.map);
                     var cx2: Int;
                     cx2 = parent3.cx;
-                    var n: Int;
-                    n = parent3.cy + 1;
+                    var belowParentCy: Int;
+                    belowParentCy = parent3.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((cx2 >= 0 && cx2 < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[cx2 + n * levelMap2.wid] & 1 != 0 : true) && parent3.yr >= (parent3._level == null ? null : parent3._level.map).getGroundYr(parent3.cx, parent3.cy, parent3.xr, parent3.yr) && parent3.dy == 0.0) {
+                    if ((cx2 >= 0 && cx2 < levelMap2.wid && belowParentCy >= 0 && belowParentCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowParentCy * levelMap2.wid] & 1 != 0 : true) && parent3.yr >= (parent3._level == null ? null : parent3._level.map).getGroundYr(parent3.cx, parent3.cy, parent3.xr, parent3.yr) && parent3.dy == 0.0) {
                         flag2 = true;
                     } else {
                         if (!parent3.ignoreSlopes && Math.abs(parent3.dy) < 0.1) {
@@ -238,9 +238,9 @@ class MvWalk extends tool.AutoMove {
                     }
                     var cx2: Int;
                     cx2 = parent5.cx;
-                    var n: Int;
-                    n = parent5.cy + 1;
-                    if ((cx2 >= 0 && cx2 < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[cx2 + n * levelMap2.wid] & 1 != 0 : true) && parent5.yr >= (parent5._level == null ? null : parent5._level.map).getGroundYr(parent5.cx, parent5.cy, parent5.xr, parent5.yr) && parent5.dy == 0.0) {
+                    var belowParentCy: Int;
+                    belowParentCy = parent5.cy + 1;
+                    if ((cx2 >= 0 && cx2 < levelMap2.wid && belowParentCy >= 0 && belowParentCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowParentCy * levelMap2.wid] & 1 != 0 : true) && parent5.yr >= (parent5._level == null ? null : parent5._level.map).getGroundYr(parent5.cx, parent5.cy, parent5.xr, parent5.yr) && parent5.dy == 0.0) {
                         flag2 = true;
                     } else {
                         if (!parent5.ignoreSlopes && Math.abs(parent5.dy) < 0.1) {
@@ -298,44 +298,44 @@ class MvWalk extends tool.AutoMove {
         var gapFound: Bool = false;
         var best: Int = 0;
         while (true) {
-            var value: Float = x - this.parent.cx;
-            if (!((value < 0.0 ? -value : value) < (maxDistCase < 0.0 ? -maxDistCase : maxDistCase))) {
+            var dx: Float = x - this.parent.cx;
+            if (!((dx < 0.0 ? -dx : dx) < (maxDistCase < 0.0 ? -maxDistCase : maxDistCase))) {
                 break;
             }
-            var map2: LevelMap = this.parent._level.map;
+            var levelMap: LevelMap = this.parent._level.map;
             var parentCy: Int = this.parent.cy;
             var hasColl: Bool;
-            if (!(map2.hasColl(x, parentCy))) {
-                var map3: LevelMap = this.parent._level.map;
-                var n: Int = this.parent.cy - 1;
-                hasColl = map3.hasColl(x, n);
+            if (!(levelMap.hasColl(x, parentCy))) {
+                var levelMap: LevelMap = this.parent._level.map;
+                var aboveParentCy: Int = this.parent.cy - 1;
+                hasColl = levelMap.hasColl(x, aboveParentCy);
             } else {
                 hasColl = true;
             }
             if (hasColl) {
                 return best;
             }
-            var map5: LevelMap = this.parent._level.map;
-            var n2: Int = this.parent.cy + 1;
-            if (!(map5.hasColl(x, n2))) {
+            var levelMap2: LevelMap = this.parent._level.map;
+            var belowParentCy: Int = this.parent.cy + 1;
+            if (!(levelMap2.hasColl(x, belowParentCy))) {
                 gapFound = true;
             }
             var hasColl2: Bool;
             if (gapFound) {
-                var map4: LevelMap = this.parent._level.map;
-                var n3: Int = this.parent.cy + 1;
-                hasColl2 = map4.hasColl(x, n3);
+                var levelMap: LevelMap = this.parent._level.map;
+                var belowParentCy: Int = this.parent.cy + 1;
+                hasColl2 = levelMap.hasColl(x, belowParentCy);
             } else {
                 hasColl2 = false;
             }
             if (hasColl2) {
                 return x - this.parent.cx;
             }
-            var map6: LevelMap;
-            map6 = this.parent._level.map;
-            var n4: Int;
-            n4 = this.parent.cy + 1;
-            if (map6.hasColl(x, n4)) {
+            var levelMap3: LevelMap;
+            levelMap3 = this.parent._level.map;
+            var belowParentCy2: Int;
+            belowParentCy2 = this.parent.cy + 1;
+            if (levelMap3.hasColl(x, belowParentCy2)) {
                 best = x - this.parent.cx;
             }
             x += dir;
@@ -344,10 +344,10 @@ class MvWalk extends tool.AutoMove {
     }
 
     public override function goto(tx: Int, ty: Int): Bool {
-        var map: LevelMap = this.parent._level.map;
+        var levelMap: LevelMap = this.parent._level.map;
         var parentCx: Int = this.parent.cx;
         var parentCy: Int = this.parent.cy;
-        if (map.hasColl(parentCx, parentCy)) {
+        if (levelMap.hasColl(parentCx, parentCy)) {
             return false;
         }
         if (!this.basicCanGoto(tx, ty)) {
@@ -380,10 +380,10 @@ class MvWalk extends tool.AutoMove {
     }
 
     public override function canGoto(tx: Int, ty: Int): Bool {
-        var map: LevelMap = this.parent._level.map;
+        var levelMap: LevelMap = this.parent._level.map;
         var parentCx: Int = this.parent.cx;
         var parentCy: Int = this.parent.cy;
-        if (map.hasColl(parentCx, parentCy)) {
+        if (levelMap.hasColl(parentCx, parentCy)) {
             return false;
         }
         if (!this.canFall) {
@@ -441,12 +441,12 @@ class MvWalk extends tool.AutoMove {
                 var levelMap2: LevelMap = (parent._level == null ? null : parent._level.map);
                 var cx2: Int;
                 cx2 = parent.cx;
-                var n: Int;
-                n = parent.cy + 1;
+                var belowParentCy: Int;
+                belowParentCy = parent.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[cx2 + n * levelMap2.wid] & 1 != 0 : true) && parent.yr >= (parent._level == null ? null : parent._level.map).getGroundYr(parent.cx, parent.cy, parent.xr, parent.yr) && parent.dy == 0.0) {
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowParentCy >= 0 && belowParentCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowParentCy * levelMap2.wid] & 1 != 0 : true) && parent.yr >= (parent._level == null ? null : parent._level.map).getGroundYr(parent.cx, parent.cy, parent.xr, parent.yr) && parent.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!parent.ignoreSlopes && Math.abs(parent.dy) < 0.1) {
@@ -475,8 +475,8 @@ class MvWalk extends tool.AutoMove {
         } else {
             return false;
         }
-        var value: Float = data.cy - this.parent.cy;
-        return (value < 0.0 ? -value : value) <= 1.0;
+        var dy: Float = data.cy - this.parent.cy;
+        return (dy < 0.0 ? -dy : dy) <= 1.0;
     }
 
     public function onStep(): Void {

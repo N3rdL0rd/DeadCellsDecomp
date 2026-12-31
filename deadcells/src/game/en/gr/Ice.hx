@@ -46,8 +46,8 @@ class Ice extends en.gr.GrenadeSkill {
     public override dynamic function onTrigger(): Void {
         var propsPower3: Float;
         var propsPower4: Float;
-        var value2: Float;
-        var value3: Float;
+        var dist: Float;
+        var distSq: Float;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
         th.filterBySight(null, (null : Null<Int>));
@@ -125,7 +125,7 @@ class Ice extends en.gr.GrenadeSkill {
             }
         }
         var item9: tool.InventItem = this.item;
-        var value4: Float = cast(item9.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float);
+        var maxRangeCase: Float = cast(item9.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float);
         var item10: tool.InventItem = this.item;
         var propsPower2: Dynamic = item10.getItemData().props.power;
         var rng: libs.Rand = null;
@@ -178,21 +178,21 @@ class Ice extends en.gr.GrenadeSkill {
             if ((genBit != null ? infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0 : (visBit != null ? infosFlagsProps.visualFlags & 1 << cast(visBit, Int) != 0 : true)))))) {
                 for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {
-                        value2 = 99999.0;
+                        dist = 99999.0;
                     } else {
                         if (listCurrentQuadElement == null) {
-                            value3 = 99999.0;
+                            distSq = 99999.0;
                         } else {
                             var k: Float = 0.020833333333333332;
-                            var value5: Float = ((this.cx : Float) + this.xr : Float) - ((listCurrentQuadElement.cx : Float) + listCurrentQuadElement.xr);
-                            var value6: Float = (((this.cy : Float) + this.yr : Float) - k * this.hei : Float) - (((listCurrentQuadElement.cy : Float) + listCurrentQuadElement.yr : Float) - k * listCurrentQuadElement.hei);
-                            value3 = value5 * value5 + value6 * value6;
+                            var dx: Float = ((this.cx : Float) + this.xr : Float) - ((listCurrentQuadElement.cx : Float) + listCurrentQuadElement.xr);
+                            var centerY: Float = (((this.cy : Float) + this.yr : Float) - k * this.hei : Float) - (((listCurrentQuadElement.cy : Float) + listCurrentQuadElement.yr : Float) - k * listCurrentQuadElement.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value2 = Math.sqrt(value3);
+                        dist = Math.sqrt(distSq);
                     }
-                    if (value2 < value4) {
-                        var value7: Float = propsPower4 * super.getIntensityFromDist(listCurrentQuadElement, value4);
-                        if (value7 <= 0.0) {
+                    if (dist < maxRangeCase) {
+                        var baseDmg: Float = propsPower4 * super.getIntensityFromDist(listCurrentQuadElement, maxRangeCase);
+                        if (baseDmg <= 0.0) {
                             continue;
                         }
                         var is2: Bool = true;
@@ -200,29 +200,29 @@ class Ice extends en.gr.GrenadeSkill {
                             is2 = Std.is(this.parent, en.Hero);
                         }
                         if (is2) {
-                            tool.atk.AttackUtils.createFromHeroAndHit(this.parent, value7, null, listCurrentQuadElement);
+                            tool.atk.AttackUtils.createFromHeroAndHit(this.parent, baseDmg, null, listCurrentQuadElement);
                         } else {
-                            tool.atk.AttackUtils.createFromMobAndHit(this.parent, value7, null, listCurrentQuadElement);
+                            tool.atk.AttackUtils.createFromMobAndHit(this.parent, baseDmg, null, listCurrentQuadElement);
                         }
                     }
                 }
             }
         }
         var level3: pr.Level = this._level;
-        var value8: Float = (this.cx + this.xr) * 24.0;
-        var value9: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = (this.cx + this.xr) * 24.0;
+        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item11: tool.InventItem = this.item;
-        FlashLight.create(level3, value8, value9, 7625956, cast(item11.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float) * 24.0 * 1.3, 2.5, 1.5, null);
+        FlashLight.create(level3, xPx, centerY, 7625956, cast(item11.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float) * 24.0 * 1.3, 2.5, 1.5, null);
         var fx2: Fx = this._level.fx;
-        var value10: Float = (this.cx + this.xr) * 24.0;
-        var value11: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx2: Float = (this.cx + this.xr) * 24.0;
+        var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item12: tool.InventItem = this.item;
-        fx2.frostNova(value10, value11, cast(item12.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float) * 24.0, null);
+        fx2.frostNova(xPx2, centerY2, cast(item12.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float) * 24.0, null);
         var fx3: Fx = this._level.fx;
-        var value12: Float = (this.cx + this.xr) * 24.0;
-        var value13: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx3: Float = (this.cx + this.xr) * 24.0;
+        var centerY3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item13: tool.InventItem = this.item;
-        fx3.deflagration(value12, value13, cast(item13.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float) * 24.0, 300543, 4871097);
+        fx3.deflagration(xPx3, centerY3, cast(item13.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float) * 24.0, 300543, 4871097);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);
     }
 }

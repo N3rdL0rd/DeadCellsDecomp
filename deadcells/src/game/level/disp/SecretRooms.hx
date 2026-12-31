@@ -48,9 +48,9 @@ class SecretRooms extends BiomeDisp {
             if (z.hasCeiling) {
                 var lmap2: LevelMap;
                 lmap2 = this.lmap;
-                var n: Int;
-                n = z.ymin - 1;
-                var decoGrid: Int = (x >= 0 && x < lmap2.wid && n >= 0 && n < lmap2.hei ? lmap2.decoGrid[x + n * lmap2.wid] : 0);
+                var prevYmin: Int;
+                prevYmin = z.ymin - 1;
+                var decoGrid: Int = (x >= 0 && x < lmap2.wid && prevYmin >= 0 && prevYmin < lmap2.hei ? lmap2.decoGrid[x + prevYmin * lmap2.wid] : 0);
                 flag = decoGrid & 128 != 0;
             } else {
                 flag = true;
@@ -59,13 +59,13 @@ class SecretRooms extends BiomeDisp {
             if (!flag) {
                 var lmap4: LevelMap;
                 lmap4 = this.lmap;
-                var n2: Int;
-                n2 = x + z.ymin * lmap4.wid;
-                if (n2 >= lmap4.fastSpots.length) {
+                var cellIdx: Int;
+                cellIdx = x + z.ymin * lmap4.wid;
+                if (cellIdx >= lmap4.fastSpots.length) {
                     flag2 = false;
                 } else {
                     var fastSpot: SpotFlags;
-                    fastSpot = lmap4.fastSpots[n2];
+                    fastSpot = lmap4.fastSpots[cellIdx];
                     var spotK: Int = 17;
                     flag2 = fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0;
                 }
@@ -91,9 +91,9 @@ class SecretRooms extends BiomeDisp {
             for (x in z.xmin...z.xmax) {
                 var lmap5: LevelMap;
                 lmap5 = this.lmap;
-                var n3: Int;
-                n3 = z.ymin - 1;
-                var decoGrid2: Int = (x >= 0 && x < lmap5.wid && n3 >= 0 && n3 < lmap5.hei ? lmap5.decoGrid[x + n3 * lmap5.wid] : 0);
+                var prevYmin: Int;
+                prevYmin = z.ymin - 1;
+                var decoGrid2: Int = (x >= 0 && x < lmap5.wid && prevYmin >= 0 && prevYmin < lmap5.hei ? lmap5.decoGrid[x + prevYmin * lmap5.wid] : 0);
                 var flag4: Bool;
                 if (decoGrid2 & 64 != 0) {
                     var lmap3: LevelMap;
@@ -123,8 +123,8 @@ class SecretRooms extends BiomeDisp {
             var value2: Float;
             var seed2: Float;
             var rng5: Rand;
-            var value3: Float;
-            var value4: Float;
+            var nextXmin: Float;
+            var prevXmax: Float;
             var seed3: Float;
             switch (id) {
                 case "engrenageBig":
@@ -136,11 +136,11 @@ class SecretRooms extends BiomeDisp {
                     px = value + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 * (value2 - value);
                 case "engrenageMedium":
                     rng5 = this.rng;
-                    value3 = z.xmin + 1;
-                    value4 = z.xmax - 1;
+                    nextXmin = z.xmin + 1;
+                    prevXmax = z.xmax - 1;
                     seed3 = (rng5.seed * 16807.0) % 2147483647.0;
                     rng5.seed = seed3;
-                    px = value3 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * (value4 - value3);
+                    px = nextXmin + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * (prevXmax - nextXmin);
                 case "engrenageSmall":
                     if (z.xmax - z.xmin == 1) {
                         px = (z.xmax + z.xmin) * 0.5;
@@ -241,19 +241,19 @@ class SecretRooms extends BiomeDisp {
         var wallUsed: DecoFlag = DecoFlag.WallUsed;
         var zXmin: Int = z.xmin;
         var zYmin: Int = z.ymin;
-        var n: Int = z.xmax - z.xmin;
-        var n2: Int = z.ymax - z.ymin;
-        for (i2 in 0...n2) {
-            for (i3 in 0...n) {
-                var n3: Int;
-                n3 = zXmin + i3 + (zYmin + i2) * lmap.wid;
+        var diff: Int = z.xmax - z.xmin;
+        var diff2: Int = z.ymax - z.ymin;
+        for (i2 in 0...diff2) {
+            for (i3 in 0...diff) {
+                var idx: Int;
+                idx = zXmin + i3 + (zYmin + i2) * lmap.wid;
                 var decoGrid: Array<Int>;
                 decoGrid = lmap.decoGrid;
                 var n4: Int;
                 n4 = 1 << Type.enumIndex(wallUsed);
                 var varrmw: Int;
-                varrmw = decoGrid[n3];
-                decoGrid[n3] = varrmw | n4;
+                varrmw = decoGrid[idx];
+                decoGrid[idx] = varrmw | n4;
             }
         }
     }
@@ -302,14 +302,14 @@ class SecretRooms extends BiomeDisp {
         var wallUsed: DecoFlag = DecoFlag.WallUsed;
         var zXmin: Int = z.xmin;
         var zYmin: Int = z.ymin;
-        var n2: Int = z.xmax - z.xmin;
+        var diff: Int = z.xmax - z.xmin;
         for (i2 in 0...z.ymax - z.ymin) {
-            for (i3 in 0...n2) {
-                var n3: Int = zXmin + i3 + (zYmin + i2) * lmap.wid;
+            for (i3 in 0...diff) {
+                var idx: Int = zXmin + i3 + (zYmin + i2) * lmap.wid;
                 var decoGrid: Array<Int> = lmap.decoGrid;
                 var n4: Int = 1 << Type.enumIndex(wallUsed);
-                var varrmw: Int = decoGrid[n3];
-                decoGrid[n3] = varrmw | n4;
+                var varrmw: Int = decoGrid[idx];
+                decoGrid[idx] = varrmw | n4;
             }
         }
     }
@@ -317,7 +317,7 @@ class SecretRooms extends BiomeDisp {
     public function addSmallArch(z: DecoZone): Void {
         var lmap: LevelMap;
         var wid: Int;
-        var n: Int;
+        var idx: Int;
         var decoGrid: Array<Int>;
         var cx: Int = Std.int((z.xmax + z.xmin) * 0.5);
         var cy: Int = Std.int(z.ymax - 1);
@@ -330,11 +330,11 @@ class SecretRooms extends BiomeDisp {
             for (cx in xmin...xmax) {
                 lmap = this.lmap;
                 wid = lmap.wid;
-                n = cx + cy * wid;
+                idx = cx + cy * wid;
                 decoGrid = lmap.decoGrid;
                 var varrmw: Int;
-                varrmw = decoGrid[n];
-                decoGrid[n] = varrmw | 16;
+                varrmw = decoGrid[idx];
+                decoGrid[idx] = varrmw | 16;
             }
         }
         var bg2: h2d.Bitmap = super.addBgScroller(xmin, xmax, ymin, ymax, hxd.Res.scroller.secretRooms.archeSmallBg_0.toTile(), 0.75, cast 1, (null:Null<Float>), null);
@@ -378,7 +378,7 @@ class SecretRooms extends BiomeDisp {
         var g: { var delay: Float; var hbe: HSpriteBE; };
         var cd2: Cooldown;
         var n: Int;
-        var value: Float;
+        var frames: Float;
         var fastCheck: haxe.ds.IntMap<Dynamic>;
         var flag: Bool;
         var gHbe: HSpriteBE;
@@ -394,12 +394,12 @@ class SecretRooms extends BiomeDisp {
             g = this.gears[i];
             cd2 = this.cd;
             n = 411041792 | (i & 4194303);
-            value = g.delay * this.cd.baseFps;
+            frames = g.delay * this.cd.baseFps;
             fastCheck = cd2.fastCheck;
             if (cd2.fastCheck.exists(n)) {
                 flag = true;
             } else {
-                cd2._setF(n, value, true, null);
+                cd2._setF(n, frames, true, null);
                 flag = false;
             }
             if (!flag) {

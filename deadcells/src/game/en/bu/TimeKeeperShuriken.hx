@@ -81,12 +81,12 @@ class TimeKeeperShuriken extends en.Bullet {
         glow.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         glow.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var cd2: tool.Cooldown = this.cd;
-        var value: Float = 0.03 * this.cd.baseFps;
+        var frames: Float = 0.03 * this.cd.baseFps;
         var flag: Bool;
         if (cd2.has("ot")) {
             flag = true;
         } else {
-            cd2.setF("ot", value, false);
+            cd2.setF("ot", frames, false);
             flag = false;
         }
         if (!flag && this.spr.alpha > 0.0) {

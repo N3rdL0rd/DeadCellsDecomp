@@ -20,32 +20,32 @@ class DualBow extends tool.weap.BaseBow {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind2: tool.InventItemKind = item2.kind;
             switch (kind2) {
-                case Weapon(enumParam401):
-                    enumParam = enumParam401;
-                case Active(enumParam402):
-                    enumParam = enumParam402;
-                case Talisman(enumParam403):
-                    enumParam = enumParam403;
-                case BagItem(enumParam404):
-                    enumParam = enumParam404;
+                case Weapon(id):
+                    enumParam = id;
+                case Active(id):
+                    enumParam = id;
+                case Talisman(id):
+                    enumParam = id;
+                case BagItem(id):
+                    enumParam = id;
                 case __D_Passive:
                     enumParam = null;
-                case Consumable(enumParam405):
-                    enumParam = enumParam405;
-                case PreciousLoot(enumParam406):
-                    enumParam = enumParam406;
-                case Meta(enumParam407):
-                    enumParam = enumParam407;
-                case Perk(enumParam408):
-                    enumParam = enumParam408;
-                case Skin(enumParam409):
-                    enumParam = enumParam409;
-                case Head(enumParam410):
-                    enumParam = enumParam410;
-                case Aspect(enumParam411):
-                    enumParam = enumParam411;
-                case BossRushStatueUnlock(enumParam412):
-                    enumParam = enumParam412;
+                case Consumable(id):
+                    enumParam = id;
+                case PreciousLoot(id):
+                    enumParam = id;
+                case Meta(id):
+                    enumParam = id;
+                case Perk(id):
+                    enumParam = id;
+                case Skin(id):
+                    enumParam = id;
+                case Head(id):
+                    enumParam = id;
+                case Aspect(id):
+                    enumParam = id;
+                case BossRushStatueUnlock(id):
+                    enumParam = id;
             }
             item2._itemData = dataItem.byId.get(enumParam);
         }
@@ -116,32 +116,32 @@ class DualBow extends tool.weap.BaseBow {
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var kind3: tool.InventItemKind = item3.kind;
             switch (kind3) {
-                case Weapon(enumParam413):
-                    enumParam = enumParam413;
-                case Active(enumParam414):
-                    enumParam = enumParam414;
-                case Talisman(enumParam415):
-                    enumParam = enumParam415;
-                case BagItem(enumParam416):
-                    enumParam = enumParam416;
+                case Weapon(id):
+                    enumParam = id;
+                case Active(id):
+                    enumParam = id;
+                case Talisman(id):
+                    enumParam = id;
+                case BagItem(id):
+                    enumParam = id;
                 case __D_Passive:
                     enumParam = null;
-                case Consumable(enumParam417):
-                    enumParam = enumParam417;
-                case PreciousLoot(enumParam418):
-                    enumParam = enumParam418;
-                case Meta(enumParam419):
-                    enumParam = enumParam419;
-                case Perk(enumParam420):
-                    enumParam = enumParam420;
-                case Skin(enumParam421):
-                    enumParam = enumParam421;
-                case Head(enumParam422):
-                    enumParam = enumParam422;
-                case Aspect(enumParam423):
-                    enumParam = enumParam423;
-                case BossRushStatueUnlock(enumParam424):
-                    enumParam = enumParam424;
+                case Consumable(id):
+                    enumParam = id;
+                case PreciousLoot(id):
+                    enumParam = id;
+                case Meta(id):
+                    enumParam = id;
+                case Perk(id):
+                    enumParam = id;
+                case Skin(id):
+                    enumParam = id;
+                case Head(id):
+                    enumParam = id;
+                case Aspect(id):
+                    enumParam = id;
+                case BossRushStatueUnlock(id):
+                    enumParam = id;
             }
             item3._itemData = dataItem2.byId.get(enumParam);
         }
@@ -151,12 +151,12 @@ class DualBow extends tool.weap.BaseBow {
                 break;
             }
             var owner: Entity = this.owner;
-            var value: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
+            var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
             var speed: Null<Float> = 1.0 + 0.1 * i / (n - 1) + Math.random() * 0.06;
             if (speed == null) {
                 speed = 1.0;
             }
-            var b: en.Bullet = new en.Bullet(owner, atk, value, speed, "smallArrow");
+            var b: en.Bullet = new en.Bullet(owner, atk, ang, speed, "smallArrow");
             b.init();
             b.enableHeroFalling(null);
             b.shootFromWeapon(this, 0, 5.0 - cast(dist, Float) * 0.5 + cast(dist, Float) * i / (n - 1));

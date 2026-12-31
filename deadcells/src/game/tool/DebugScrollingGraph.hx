@@ -92,18 +92,18 @@ class DebugScrollingGraph extends h2d.Drawable {
 
     public function setQuad(quadNumber: Int, x: Float, y: Float, w: Float, h: Float, r: Float, g: Float, b: Float): Void {
         var j: Int = quadNumber * 4;
-        var n: Int = j;
+        var vertexNumber: Int = j;
         j++;
-        this.setVertex(n, x, y, r, g, b, 0.3);
-        var n2: Int = j;
+        this.setVertex(vertexNumber, x, y, r, g, b, 0.3);
+        var vertexNumber2: Int = j;
         j++;
-        this.setVertex(n2, x + w, y, r, g, b, 0.3);
-        var n3: Int = j;
+        this.setVertex(vertexNumber2, x + w, y, r, g, b, 0.3);
+        var vertexNumber3: Int = j;
         j++;
-        this.setVertex(n3, x, y + h, r, g, b, 0.8);
-        var n4: Int = j;
+        this.setVertex(vertexNumber3, x, y + h, r, g, b, 0.8);
+        var vertexNumber4: Int = j;
         j++;
-        this.setVertex(n4, x + w, y + h, r, g, b, 0.8);
+        this.setVertex(vertexNumber4, x + w, y + h, r, g, b, 0.8);
     }
 
     public override function draw(ctx: h2d.RenderContext): Void {

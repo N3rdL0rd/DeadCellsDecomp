@@ -131,8 +131,8 @@ class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
                                         value = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
                                     var value2: Float = attackDataBaseDmg5 * value;
-                                    var value3: Float = (Type.typeof(attackDataBaseDmg4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                                    attackDataBaseDmg2 = value3;
+                                    var attackDataBaseDmg: Float = (Type.typeof(attackDataBaseDmg4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
+                                    attackDataBaseDmg2 = attackDataBaseDmg;
                                 }
                             } else {
                                 if (flag) {

@@ -103,7 +103,7 @@ class AmazonManager extends Entity {
         var amazonTactic: en.mob.AmazonTactic;
         var flag2: Bool;
         var amazonBrutal: en.mob.AmazonBrutal;
-        var flag3: Bool;
+        var amazonBrutalAlive: Bool;
         if (this.amazonSurvival != null) {
             var amazonSurvival: en.mob.AmazonSurvival = this.amazonSurvival;
             flag = !(amazonSurvival.life > 0 && !amazonSurvival.destroyed);
@@ -123,11 +123,11 @@ class AmazonManager extends Entity {
         if (flag2) {
             if (this.amazonBrutal != null) {
                 amazonBrutal = this.amazonBrutal;
-                flag3 = amazonBrutal.life > 0 && !amazonBrutal.destroyed;
+                amazonBrutalAlive = amazonBrutal.life > 0 && !amazonBrutal.destroyed;
             } else {
                 return true;
             }
-            return !flag3;
+            return !amazonBrutalAlive;
         }
         return false;
     }
@@ -885,11 +885,11 @@ class AmazonManager extends Entity {
             }
             if (flag5) {
                 var cd4: tool.Cooldown = this.cd;
-                var value2: Float = 0.5 * this.cd.baseFps;
+                var frames: Float = 0.5 * this.cd.baseFps;
                 if (cd4.has("hitFromFire")) {
                     flag4 = true;
                 } else {
-                    cd4.setF("hitFromFire", value2, false);
+                    cd4.setF("hitFromFire", frames, false);
                     flag4 = false;
                 }
                 if (!flag4) {

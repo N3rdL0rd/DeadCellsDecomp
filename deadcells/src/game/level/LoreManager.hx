@@ -166,18 +166,18 @@ class LoreManager implements hxbit.Serializable {
         var emitters: Bool;
         var cd2: Cooldown = e.cd;
         var cd3: Cooldown = e.cd;
-        var value5: Float = (0.3 + Math.random() * 0.5) * cd3.baseFps;
+        var rand: Float = (0.3 + Math.random() * 0.5) * cd3.baseFps;
         if (cd2.has("fxTick")) {
             emitters = true;
         } else {
-            cd2.setF("fxTick", value5, true, null);
+            cd2.setF("fxTick", rand, true, null);
             emitters = false;
         }
         if (!emitters) {
-            var value6: Float = cast(eInf.wid, Float) * 24.0;
-            var offsetX: Float = Math.random() * value6;
-            var value7: Float = cast(eInf.hei, Float) * 24.0;
-            var offsetY: Float = Math.random() * value7;
+            var eInfWidPx: Float = cast(eInf.wid, Float) * 24.0;
+            var offsetX: Float = Math.random() * eInfWidPx;
+            var eInfHeiPx: Float = cast(eInf.hei, Float) * 24.0;
+            var offsetY: Float = Math.random() * eInfHeiPx;
             this.get_fx().hollowKnightSoulBubbles(e.x + offsetX, e.y - offsetY);
         }
         return;
@@ -189,9 +189,9 @@ class LoreManager implements hxbit.Serializable {
                     e.onUpdate = () -> {
         var fx: Fx = this.get_fx();
         var value4: Float = (eInf.wid == null ? 40.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
-        var value8: Float = e.x + Math.random() * value4 * (Std.random(2) * 2 - 1);
+        var x: Float = e.x + Math.random() * value4 * (Std.random(2) * 2 - 1);
                     var rpHeight = eInf.hei == null ? 20.0 : cast(eInf.hei, Float) * 0.5 * 24.0;
-        fx.smellSmokeXY(value8, e.y + Math.random() * rpHeight * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
+        fx.smellSmokeXY(x, e.y + Math.random() * rpHeight * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
         return;
     };
             }
@@ -354,8 +354,8 @@ class LoreManager implements hxbit.Serializable {
             @:bypassAccessor sprite.scaleX = -1.0;
         } else {
             sprite.posChanged = true;
-            var value = this.r.x;
-            @:bypassAccessor sprite.x = (value + sInf.cx) * 24.0;
+            var rX = this.r.x;
+            @:bypassAccessor sprite.x = (rX + sInf.cx) * 24.0;
         }
         e.posChanged = true;
         @:bypassAccessor e.y = (this.r.y + sInf.cy) * 24.0;
@@ -400,10 +400,10 @@ class LoreManager implements hxbit.Serializable {
                 (cast sprite.addShader(glow) : GlowKey);
             case "candleLoreA":
                 this.blinkers.push(new tool.FPoint(sprite.x + 12.0 * sprite.scaleX, sprite.y + 12.0));
-                var n: Null<Int> = 999999;
+                var plays: Null<Int> = 999999;
                 var rpParent: h2d.Object = null;
-                if (n == null) {
-                    n = 99999;
+                if (plays == null) {
+                    plays = 99999;
                 }
                 var rpSmooth:Null<Bool> = null;
                 s = new HSprite(atlas, "fxCandleLoreA", 0);
@@ -418,7 +418,7 @@ class LoreManager implements hxbit.Serializable {
                 if (rpSmooth != null) {
                     s.smooth = rpSmooth;
                 }
-                s.get_anim().play("fxCandleLoreA", n, null);
+                s.get_anim().play("fxCandleLoreA", plays, null);
                 s.get_anim().genSpeed = 0.25;
                 this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN);
                 s.blendMode = h2d.BlendMode.Add;
@@ -431,10 +431,10 @@ class LoreManager implements hxbit.Serializable {
                 this.sprites.push(s);
             case "candleLoreB":
                 this.blinkers.push(new tool.FPoint(sprite.x + 12.0 * sprite.scaleX, sprite.y + 12.0));
-                var n2: Null<Int> = 999999;
+                var plays2: Null<Int> = 999999;
                 var rpParent: h2d.Object = null;
-                if (n2 == null) {
-                    n2 = 99999;
+                if (plays2 == null) {
+                    plays2 = 99999;
                 }
                 var rpSmooth:Null<Bool> = null;
                 s = new HSprite(atlas, "fxCandleLoreB", 0);
@@ -449,7 +449,7 @@ class LoreManager implements hxbit.Serializable {
                 if (rpSmooth != null) {
                     s.smooth = rpSmooth;
                 }
-                s.get_anim().play("fxCandleLoreB", n2, null);
+                s.get_anim().play("fxCandleLoreB", plays2, null);
                 s.get_anim().genSpeed = 0.25;
                 this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN);
                 s.blendMode = h2d.BlendMode.Add;
@@ -808,9 +808,9 @@ class LoreManager implements hxbit.Serializable {
                 }
                 var eDatId: String;
                 eDatId = eDat.id;
-                var get2: Int;
-                get2 = cast(dupEntryIndexes.get(eDat.id), Int);
-                if (!this.isCdbExaminableEntryActive(eDatId, get2)) {
+                var dupEntryIndex: Int;
+                dupEntryIndex = cast(dupEntryIndexes.get(eDat.id), Int);
+                if (!this.isCdbExaminableEntryActive(eDatId, dupEntryIndex)) {
                     continue;
                 }
                 e = this.getExaminable(eDat.id);
@@ -948,12 +948,12 @@ class LoreManager implements hxbit.Serializable {
         var xs: Array<Int> = [e.cx];
         var gy: Int = this.get_lMap().getGroundY(e.cx, e.cy);
         var lMap3: LevelMap = this.get_lMap();
-        var n: Int = e.cx - 1;
+        var leftECx: Int = e.cx - 1;
         var hasColl: Bool;
-        if (!(lMap3.hasColl(n, gy))) {
+        if (!(lMap3.hasColl(leftECx, gy))) {
             var lMap: LevelMap = this.get_lMap();
-            var n2: Int = e.cx - 1;
-            hasColl = lMap.hasColl(n2, gy + 1);
+            var leftECx: Int = e.cx - 1;
+            hasColl = lMap.hasColl(leftECx, gy + 1);
         } else {
             hasColl = false;
         }
@@ -961,13 +961,13 @@ class LoreManager implements hxbit.Serializable {
             xs.push(e.cx - 1);
         }
         var lMap4: LevelMap = this.get_lMap();
-        var n4: Int = e.cx + 1;
-        var flag: Bool = (n4 >= 0 && n4 < lMap4.wid && gy >= 0 && gy < lMap4.hei ? lMap4.collisions[n4 + gy * lMap4.wid] & 1 != 0 : true);
+        var rightECx: Int = e.cx + 1;
+        var hasCollBit: Bool = (rightECx >= 0 && rightECx < lMap4.wid && gy >= 0 && gy < lMap4.hei ? lMap4.collisions[rightECx + gy * lMap4.wid] & 1 != 0 : true);
         var hasColl2: Bool;
-        if (!flag) {
+        if (!hasCollBit) {
             var lMap2: LevelMap = this.get_lMap();
-            var n5: Int = e.cx + 1;
-            hasColl2 = lMap2.hasColl(n5, gy + 1);
+            var rightECx: Int = e.cx + 1;
+            hasColl2 = lMap2.hasColl(rightECx, gy + 1);
         } else {
             hasColl2 = false;
         }
@@ -997,9 +997,9 @@ class LoreManager implements hxbit.Serializable {
         }
         for (i4 in 0...dh.elementsCount) {
             if (!dh.all[i4].out) {
-                var value: Float = (cast(dh.all[i4].item, Int) : Int) - by.cx;
+                var diff: Float = (cast(dh.all[i4].item, Int) : Int) - by.cx;
                 var all: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i4];
-                all.score += -(value < 0.0 ? -value : value);
+                all.score += -(diff < 0.0 ? -diff : diff);
             }
         }
         for (i5 in 0...dh.elementsCount) {
@@ -1089,21 +1089,21 @@ class LoreManager implements hxbit.Serializable {
                     if (speech) {
                         this.gc.cm.__add(function(): Void { this.get_fx().speech(e); }, 0, null);
                         this.gc.cm.__add(() -> {
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var get4: String = Lang.t.get(s, null);
+        var label: String = Lang.t.get(s, null);
         var life: Int = e.life;
         if (life > 0 && !e.destroyed) {
-            e.say(get4, null, null, null);
+            e.say(label, null, null, null);
             if (e.lastSay != null) {
                 var cd2: tool.Cooldown = e.cd;
                 var cd3: tool.Cooldown = e.cd;
-                get2 = e.cd.fastCheck.get(e.cd.key("keepSaying"));
+                toolCdInst = e.cd.fastCheck.get(e.cd.key("keepSaying"));
                 var frames: Float;
-                if (get2 == null) {
+                if (toolCdInst == null) {
                     frames = 0.0;
                 } else {
-                    frames = get2.frames;
+                    frames = toolCdInst.frames;
                 }
                 cd2.setF("keepSaying", frames / e.cd.baseFps * 0.7 * cd3.baseFps, false);
                 e.lastSay.hideBg();
@@ -1114,8 +1114,8 @@ class LoreManager implements hxbit.Serializable {
     }, 0, null);
                     } else {
                         this.gc.cm.__add(() -> {
-        var get2: String = Lang.t.get(s, null);
-        e.narrate(by, get2, c);
+        var label: String = Lang.t.get(s, null);
+        e.narrate(by, label, c);
         return;
     }, 0, null);
                     }
@@ -1440,20 +1440,20 @@ class LoreManager implements hxbit.Serializable {
                     frames = Math.ffloor(10.0 * altar.cd.baseFps * 1000.0) / 1000.0;
                     var get2: Dynamic;
                     get2 = altarCd.fastCheck.get(altarCd.key("fadePulse"));
-                    var get3: tool.Cooldown.ToolCdInst;
-                    get3 = get2;
-                    if (get3 != null && frames < get3.frames && false) {
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = get2;
+                    if (toolCdInst != null && frames < toolCdInst.frames && false) {
                         continue;
                     }
-                    if (frames <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            altarCd.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            altarCd.fastCheck.remove(get3.k);
+                    if (frames <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            altarCd.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            altarCd.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get3 != null) {
-                            get3.frames = frames;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst;
                             cdInst = new tool.Cooldown.ToolCdInst(#if deadcells_windows 849346560 #else 847249408 #end, frames);
@@ -1653,9 +1653,9 @@ class LoreManager implements hxbit.Serializable {
 
     public function isOnScreen(): Bool {
         var viewport: Viewport = this.get_viewport();
-        var value: Float = this.r.x * 24;
-        var value2: Float = this.r.y * 24;
-        this.set_visible(!(viewport.x + (viewport.wid >> 1) + (cast 100) < value) && !(value + this.r.wid * 24 < viewport.x - (viewport.wid >> 1) - (cast 100)) && !(viewport.y + (viewport.hei >> 1) + (cast 100) < value2) && !(value2 + this.r.hei * 24 < viewport.y - (viewport.hei >> 1) - (cast 100)));
+        var rX: Float = this.r.x * 24;
+        var rY: Float = this.r.y * 24;
+        this.set_visible(!(viewport.x + (viewport.wid >> 1) + (cast 100) < rX) && !(rX + this.r.wid * 24 < viewport.x - (viewport.wid >> 1) - (cast 100)) && !(viewport.y + (viewport.hei >> 1) + (cast 100) < rY) && !(rY + this.r.hei * 24 < viewport.y - (viewport.hei >> 1) - (cast 100)));
         return this.visible;
     }
 
@@ -1676,28 +1676,28 @@ class LoreManager implements hxbit.Serializable {
     }
 
     public function fixedUpdate(): Void {
-        var flag: Bool;
+        var heroAlive: Bool;
         if (!this.cd.has("blinked") && pr.Game.ME.hero != null) {
             var hero2: en.Hero = pr.Game.ME.hero;
-            flag = hero2.life > 0 && !hero2.destroyed;
+            heroAlive = hero2.life > 0 && !hero2.destroyed;
         } else {
-            flag = false;
+            heroAlive = false;
         }
-        if (flag) {
+        if (heroAlive) {
             for (pt in this.blinkers) {
                 var hero3: en.Hero;
                 hero3 = pr.Game.ME.hero;
-                var value: Float;
+                var dist: Float;
                 if (hero3 != null) {
                     var ptX: Float;
                     ptX = pt.x;
                     var ptY: Float;
                     ptY = pt.y;
-                    var value2: Float;
-                    value2 = (hero3.cx + hero3.xr) * 24.0;
-                    var value3: Float;
-                    value3 = (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5;
-                    value = Math.sqrt((value2 - ptX) * (value2 - ptX) + (value3 - ptY) * (value3 - ptY));
+                    var heroX: Float;
+                    heroX = (hero3.cx + hero3.xr) * 24.0;
+                    var heroCenterY: Float;
+                    heroCenterY = (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5;
+                    dist = Math.sqrt((heroX - ptX) * (heroX - ptX) + (heroCenterY - ptY) * (heroCenterY - ptY));
                 } else {
                     var ptX2: Float;
                     ptX2 = pt.x;
@@ -1705,10 +1705,10 @@ class LoreManager implements hxbit.Serializable {
                     ptY2 = pt.y;
                     var value4: Null<Float> = null;
                     var value5: Null<Float> = null;
-                    value = Math.sqrt((ptX2 - value4) * (ptX2 - value4) + (ptY2 - value5) * (ptY2 - value5));
+                    dist = Math.sqrt((ptX2 - value4) * (ptX2 - value4) + (ptY2 - value5) * (ptY2 - value5));
                 }
                 var flag2: Bool;
-                if (value <= 192.0 && pr.Game.ME.hero.sightCheckCase(Std.int(pt.x / 24.0), Std.int(pt.y / 24.0), (null : Null<Int>))) {
+                if (dist <= 192.0 && pr.Game.ME.hero.sightCheckCase(Std.int(pt.x / 24.0), Std.int(pt.y / 24.0), (null : Null<Int>))) {
                     var flag3: Bool;
                     if (pr.Game.ME.hero.dir == 1) {
                         var hero4: en.Hero;

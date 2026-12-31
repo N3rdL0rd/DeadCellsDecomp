@@ -66,9 +66,9 @@ class Richter extends en.Hero {
     public override function initAnims(): Void {
         super.initAnims();
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.load("atlas/beheadedRichterROB_tracks.json"));
-        var get2: SpriteLib = Assets.lib.get("atlas/beheadedRichterROB.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/beheadedRichterROB.atlas");
         var dpRoomMainHero: Int = Const.DP_ROOM_MAIN_HERO;
-        super.initSprite(get2, "idle", 0.5, 0.5, dpRoomMainHero, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.beheadedRichterROB0_n));
+        super.initSprite(lib, "idle", 0.5, 0.5, dpRoomMainHero, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.beheadedRichterROB0_n));
         this.spr.blendMode = h2d.BlendMode.None;
         this.spr.get_anim().registerStateAnim("atkSpin", 16, null, () -> this.affects[62].length > 0);
         this.spr.get_anim().registerStateAnim("richterMode_tackle_end", 15, 0.6, function(): Bool {
@@ -139,14 +139,14 @@ class Richter extends en.Hero {
         });
         this.spr.get_anim().registerStateAnim("walk", 4, null, function(): Bool {
             var levelMap3: LevelMap;
-            var n6: LevelMap;
+            var levelMap2: LevelMap;
             var arg0Cx: Int;
             var n8: Int;
             var arg0Yr: Float;
             var levelMap: LevelMap;
             var groundYr: Float;
             var flag3: Bool;
-            var n7: LevelMap;
+            var levelMap4: LevelMap;
             var n9: Int;
             var n10: Int;
             flag3 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
@@ -270,49 +270,49 @@ class Richter extends en.Hero {
             var anim2: AnimManager = this.spr.get_anim();
             var value5 = ["castA"];
             var list: Array<String> = ["idle", id];
-            var value6: Null<Float> = 1.5;
-            if (value6 == null) {
-                value6 = 1.0;
+            var spd: Null<Float> = 1.5;
+            if (spd == null) {
+                spd = 1.0;
             }
             for (item in value5) {
                 for (item2 in list) {
-                    anim2.registerTransition(item, item2, "castAIdle", value6, false, null);
+                    anim2.registerTransition(item, item2, "castAIdle", spd, false, null);
                 }
             }
             var anim3: AnimManager = this.spr.get_anim();
             var value7 = ["land"];
             var list2: Array<String> = ["idle", id];
-            var value8: Null<Float> = 1.5;
-            if (value8 == null) {
-                value8 = 1.0;
+            var spd2: Null<Float> = 1.5;
+            if (spd2 == null) {
+                spd2 = 1.0;
             }
             for (item3 in value7) {
                 for (item4 in list2) {
-                    anim3.registerTransition(item3, item4, "rise", value8, false, null);
+                    anim3.registerTransition(item3, item4, "rise", spd2, false, null);
                 }
             }
             var anim4: AnimManager = this.spr.get_anim();
             var value9 = ["crouch"];
             var list3: Array<String> = ["idle", id];
-            var value10: Null<Float> = 1.5;
-            if (value10 == null) {
-                value10 = 1.0;
+            var spd3: Null<Float> = 1.5;
+            if (spd3 == null) {
+                spd3 = 1.0;
             }
             for (item5 in value9) {
                 for (item6 in list3) {
-                    anim4.registerTransition(item5, item6, "rise", value10, false, null);
+                    anim4.registerTransition(item5, item6, "rise", spd3, false, null);
                 }
             }
             var anim5: AnimManager = this.spr.get_anim();
             var value11 = ["endClimb"];
             var list4: Array<String> = ["idle", id];
-            var value12: Null<Float> = 1.25;
-            if (value12 == null) {
-                value12 = 1.0;
+            var spd4: Null<Float> = 1.25;
+            if (spd4 == null) {
+                spd4 = 1.0;
             }
             for (item7 in value11) {
                 for (item8 in list4) {
-                    anim5.registerTransition(item7, item8, "rise", value12, false, null);
+                    anim5.registerTransition(item7, item8, "rise", spd4, false, null);
                 }
             }
             this.spr.get_anim().registerTransition("dash", id, "endDashRun", null, null, null);
@@ -324,85 +324,85 @@ class Richter extends en.Hero {
             var anim6: AnimManager = this.spr.get_anim();
             var value13 = ["blockDashShield"];
             var list5: Array<String> = ["idle", id];
-            var value14: Null<Float> = cast 2;
-            if (value14 == null) {
-                value14 = 1.0;
+            var spd5: Null<Float> = cast 2;
+            if (spd5 == null) {
+                spd5 = 1.0;
             }
             for (item9 in value13) {
                 for (flag5 in list5) {
-                    anim6.registerTransition(item9, flag5, "blockEndDashShield", value14, false, null);
+                    anim6.registerTransition(item9, flag5, "blockEndDashShield", spd5, false, null);
                 }
             }
             var anim7: AnimManager = this.spr.get_anim();
             var value15 = ["atkPunchA"];
             var list6: Array<String> = ["idle", id];
-            var value16: Null<Float> = cast 2;
-            if (value16 == null) {
-                value16 = 1.0;
+            var spd6: Null<Float> = cast 2;
+            if (spd6 == null) {
+                spd6 = 1.0;
             }
             for (item10 in value15) {
                 for (item11 in list6) {
-                    anim7.registerTransition(item10, item11, "fightIdle", value16, false, null);
+                    anim7.registerTransition(item10, item11, "fightIdle", spd6, false, null);
                 }
             }
             var anim8: AnimManager = this.spr.get_anim();
             var value17 = ["atkPunchB"];
             var list7: Array<String> = ["idle", id];
-            var value18: Null<Float> = cast 2;
-            if (value18 == null) {
-                value18 = 1.0;
+            var spd7: Null<Float> = cast 2;
+            if (spd7 == null) {
+                spd7 = 1.0;
             }
             for (item12 in value17) {
                 for (item13 in list7) {
-                    anim8.registerTransition(item12, item13, "fightIdle", value18, false, null);
+                    anim8.registerTransition(item12, item13, "fightIdle", spd7, false, null);
                 }
             }
             var anim9: AnimManager = this.spr.get_anim();
             var value19 = ["atkPunchC"];
             var list8: Array<String> = ["idle", id];
-            var value20: Null<Float> = cast 2;
-            if (value20 == null) {
-                value20 = 1.0;
+            var spd8: Null<Float> = cast 2;
+            if (spd8 == null) {
+                spd8 = 1.0;
             }
             for (item14 in value19) {
                 for (item15 in list8) {
-                    anim9.registerTransition(item14, item15, "fightIdle", value20, false, null);
+                    anim9.registerTransition(item14, item15, "fightIdle", spd8, false, null);
                 }
             }
             var anim10: AnimManager = this.spr.get_anim();
             var value21 = ["comboKickA"];
             var list9: Array<String> = ["idle", id];
-            var value22: Null<Float> = cast 2;
-            if (value22 == null) {
-                value22 = 1.0;
+            var spd9: Null<Float> = cast 2;
+            if (spd9 == null) {
+                spd9 = 1.0;
             }
             for (item16 in value21) {
                 for (item17 in list9) {
-                    anim10.registerTransition(item16, item17, "fightIdle", value22, false, null);
+                    anim10.registerTransition(item16, item17, "fightIdle", spd9, false, null);
                 }
             }
             var anim11: AnimManager = this.spr.get_anim();
             var value23 = ["comboKickB"];
             var list10: Array<String> = ["idle", id];
-            var value24: Null<Float> = cast 2;
-            if (value24 == null) {
-                value24 = 1.0;
+            var spd10: Null<Float> = cast 2;
+            if (spd10 == null) {
+                spd10 = 1.0;
             }
             for (item18 in value23) {
                 for (item19 in list10) {
-                    anim11.registerTransition(item18, item19, "fightIdle", value24, false, null);
+                    anim11.registerTransition(item18, item19, "fightIdle", spd10, false, null);
                 }
             }
             var anim12: AnimManager = this.spr.get_anim();
             var value25 = ["comboKickC"];
             var list11: Array<String> = ["idle", id];
-            var value26: Null<Float> = cast 2;
-            if (value26 == null) {
-                value26 = 1.0;
+            var spd11: Null<Float> = cast 2;
+            if (spd11 == null) {
+                spd11 = 1.0;
             }
             for (item20 in value25) {
                 for (item21 in list11) {
-                    anim12.registerTransition(item20, item21, "fightIdle", value26, false, null);
+                    anim12.registerTransition(item20, item21, "fightIdle", spd11, false, null);
                 }
             }
         }
@@ -414,11 +414,11 @@ class Richter extends en.Hero {
 
     public override function onLevelChanged(oldLevel: pr.Level): Void {
         super.onLevelChanged(null);
-        var flag: Null<Bool> = false;
-        if (flag == null) {
-            flag = true;
+        var notify: Null<Bool> = false;
+        if (notify == null) {
+            notify = true;
         }
-        super.setInfection(0.0, flag);
+        super.setInfection(0.0, notify);
     }
 
     public override function preUpdate(): Void {
@@ -498,8 +498,8 @@ class Richter extends en.Hero {
             }
         }
         if (this.cd.has("runStart") && !this.cd.hasSetS("speedOnion", 0.06, false)) {
-            var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("runStart"));
-            var frames: Float = (get5 == null ? 0.0 : get5.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("runStart"));
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             var timeLeft: Float = frames / this.cd.baseFps;
             this.createRichterOnionSkin(0.3, (timeLeft * 0.7 < 0.3 ? timeLeft * 0.7 : 0.3));
         }
@@ -538,16 +538,16 @@ class Richter extends en.Hero {
     }
 
     public override function onTouchWall(wDir: Int): Void {
-        var flag: Bool;
+        var noColl: Bool;
         if (this.affects[3].length > 0) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-            var n: Int = this.cx + wDir;
-            var n2: Int = this.cy - 1;
-            flag = !(levelMap.hasColl(n, n2));
+            var cx: Int = this.cx + wDir;
+            var aboveCy: Int = this.cy - 1;
+            noColl = !(levelMap.hasColl(cx, aboveCy));
         } else {
-            flag = false;
+            noColl = false;
         }
-        if (flag && this.yr < 0.5) {
+        if (noColl && this.yr < 0.5) {
             this.cy--;
             var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
             this.yr = levelMap2.getGroundYr(this.cx + wDir, this.cy);

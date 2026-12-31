@@ -47,9 +47,9 @@ class DeathScythe extends Entity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/AdeleSythe.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/AdeleSythe.atlas");
         var dpForeground: Int = Const.DP_FOREGROUND;
-        super.initSprite(get2, "lanceFaux", 0.5, 0.625, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.AdeleSythe0_n));
+        super.initSprite(lib, "lanceFaux", 0.5, 0.625, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.AdeleSythe0_n));
         this.spr.get_anim().play("lanceFaux", null, null).loop(null);
         this.scytheFx = new HSprite(Assets.tryGetAtlas(DynamicLoadAtlas.FxDeath), "FXAtkCharge_Faux");
         this._level.scroller.addChildAt(this.scytheFx, Const.DP_ROOM_BACK_FX);
@@ -137,14 +137,14 @@ class DeathScythe extends Entity {
     }
 
     public function canHit(e: Entity): Bool {
-        var flag: Bool;
+        var parentAlive: Bool;
         if (!this.destroyed && e.canBeHitBy(this) && this.parent != null) {
             var parent: Entity = this.parent;
-            flag = parent.life > 0 && !parent.destroyed;
+            parentAlive = parent.life > 0 && !parent.destroyed;
         } else {
-            flag = false;
+            parentAlive = false;
         }
-        if (flag) {
+        if (parentAlive) {
             var dmgArea: tool.Area = this.dmgArea;
             if (e.life > 0 && !e.destroyed) {
                 if (e.useRectHitbox) {
@@ -296,11 +296,11 @@ class DeathScythe extends Entity {
                             value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + dmgArea.y;
                         }
                     }
-                    var value11: Float;
-                    value11 = (e.cx + e.xr) * 24.0;
-                    var value12: Float;
-                    value12 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    return (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (dmgArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (dmgArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+                    var eX: Float;
+                    eX = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float;
+                    eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    return (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (dmgArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (dmgArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                 }
                 var value13: Float;
                 if (dmgArea.relativeTo == null) {

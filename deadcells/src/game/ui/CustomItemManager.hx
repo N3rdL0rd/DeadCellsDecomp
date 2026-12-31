@@ -65,11 +65,11 @@ class CustomItemManager extends Process {
         if (value == null) {
             value = 1.0;
         }
-        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-        blackBGColor.x = (n >> 16 & 255) / 255.0;
-        blackBGColor.y = (n >> 8 & 255) / 255.0;
-        blackBGColor.z = (n & 255) / 255.0;
-        blackBGColor.w = (n >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+        blackBGColor.x = (color >> 16 & 255) / 255.0;
+        blackBGColor.y = (color >> 8 & 255) / 255.0;
+        blackBGColor.z = (color & 255) / 255.0;
+        blackBGColor.w = (color >>> 24) / 255.0;
         this.root.addChildAt(this.blackBG, 0);
         this.blackBG.alpha = 0.85;
         this.title = new Text(null, false, true);
@@ -334,8 +334,8 @@ class CustomItemManager extends Process {
         desc.x = x2;
         var desc2: NewItemDesc = this.itemDesc;
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var value: Float = customStageHeight - this.itemDesc.hei;
-        var y2: Float = Std.int(value) >> 1;
+        var diff: Float = customStageHeight - this.itemDesc.hei;
+        var y2: Float = Std.int(diff) >> 1;
         desc2.y = y2;
     }
 
@@ -478,14 +478,14 @@ class CustomItemManager extends Process {
         var inter3: h2d.Interactive = this.inter;
         var maskHeight: Int = this.mask.height;
         inter3.height = maskHeight;
-        var value2: Float = this.mask.height - Std.int(this.get_pixelScale() * 20.0);
+        var scrollerHeight2: Float = this.mask.height - Std.int(this.get_pixelScale() * 20.0);
         var bounds: h2d.col.Bounds = this.wrapperItem.getBounds(null, null);
-        var value3: Float = bounds.yMax - bounds.yMin;
+        var diff: Float = bounds.yMax - bounds.yMin;
         var scrollerHeight: Float;
-        if (value2 < value3) {
-            scrollerHeight = value2;
+        if (scrollerHeight2 < diff) {
+            scrollerHeight = scrollerHeight2;
         } else {
-            scrollerHeight = value3;
+            scrollerHeight = diff;
         }
         this.boxScroller.onResize(Std.int(this.get_pixelScale() * 10.0), scrollerHeight);
         var boxScroller2: UIBox = this.boxScroller;

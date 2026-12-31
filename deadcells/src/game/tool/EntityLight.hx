@@ -40,15 +40,15 @@ class EntityLight {
         if (this.core != null) {
             var core: HSpriteBE = this.core;
             var k: Float = 1.0;
-            var value: Float = (16777215 : UInt) >>> 16;
-            var value2: Float = value + (((0 : UInt) >>> 16) - value) * k;
-            core.r = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) / 255.0;
-            var value3: Float = (16777215 : UInt) >>> 8 & 255;
-            var value4: Float = value3 + (((0 : UInt) >>> 8 & 255) - value3) * k;
-            core.g = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
-            var value5: Float = (16777215 : UInt) & 255;
-            var value6: Float = value5 + (((0 : UInt) & 255) - value5) * k;
-            core.b = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
+            var red: Float = (16777215 : UInt) >>> 16;
+            var mixedRed: Float = red + (((0 : UInt) >>> 16) - red) * k;
+            core.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+            var green: Float = (16777215 : UInt) >>> 8 & 255;
+            var mixedGreen: Float = green + (((0 : UInt) >>> 8 & 255) - green) * k;
+            core.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+            var blue: Float = (16777215 : UInt) & 255;
+            var mixedBlue: Float = blue + (((0 : UInt) & 255) - blue) * k;
+            core.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
         }
         this.invalidateDebug = true;
         this.coreColor = 0;
@@ -162,12 +162,12 @@ class EntityLight {
         l3.x += (tx - this.l.x) * recal * dt;
         var l4: PointLight = this.l;
         l4.y += (ty - this.l.y) * recal * dt;
-        var value5: Float = Math.atan2(ty - this.l.y, tx - this.l.x);
-        while (value5 < -3.141592653589793) {
-            value5 += 6.283185307179586;
+        var ang: Float = Math.atan2(ty - this.l.y, tx - this.l.x);
+        while (ang < -3.141592653589793) {
+            ang += 6.283185307179586;
         }
-        while (value5 > 3.141592653589793) {
-            value5 -= 6.283185307179586;
+        while (ang > 3.141592653589793) {
+            ang -= 6.283185307179586;
         }
         var oldAng2: Float = oldAng;
         while (oldAng2 < -3.141592653589793) {
@@ -176,7 +176,7 @@ class EntityLight {
         while (oldAng2 > 3.141592653589793) {
             oldAng2 -= 6.283185307179586;
         }
-        var value6: Float = value5 - oldAng2;
+        var value6: Float = ang - oldAng2;
         while (value6 < -3.141592653589793) {
             value6 += 6.283185307179586;
         }
@@ -189,18 +189,18 @@ class EntityLight {
             l5.y = ty;
         }
         var levelMap: LevelMap = this.level.map;
-        var n2: Int = Std.int(this.l.x / 24.0);
-        var n3: Int = Std.int(this.l.y / 24.0);
+        var cellX: Int = Std.int(this.l.x / 24.0);
+        var cellY: Int = Std.int(this.l.y / 24.0);
         var flag2: Bool;
-        if (levelMap.hasColl(n2, n3)) {
+        if (levelMap.hasColl(cellX, cellY)) {
             var levelMap2: LevelMap = this.level.map;
             var flag3: Bool;
             var rpBit2 = 0;
-            var n4: Int = Std.int(this.l.x / 24.0) + Std.int(this.l.y / 24.0) * levelMap2.wid;
-            if (n4 >= levelMap2.fastSpots.length) {
+            var idx: Int = Std.int(this.l.x / 24.0) + Std.int(this.l.y / 24.0) * levelMap2.wid;
+            if (idx >= levelMap2.fastSpots.length) {
                 flag3 = false;
             } else {
-                var fastSpot: SpotFlags = levelMap2.fastSpots[n4];
+                var fastSpot: SpotFlags = levelMap2.fastSpots[idx];
                 flag3 = fastSpot != null && (31 < rpBit2 ? fastSpot.high : fastSpot.low) & (1 << rpBit2) != 0;
             }
             flag2 = !flag3;
@@ -210,25 +210,25 @@ class EntityLight {
         var flag4: Bool;
         if (flag2) {
             var levelMap5: LevelMap = this.level.map;
-            var n5: Int = Std.int(this.l.x / 24.0);
-            var n6: Int = Std.int(this.l.y / 24.0);
-            flag4 = !(n5 >= 0 && n5 < levelMap5.wid && n6 >= 0 && n6 < levelMap5.hei && levelMap5.collisions[n5 + n6 * levelMap5.wid] & 64 != 0);
+            var cellX: Int = Std.int(this.l.x / 24.0);
+            var cellY: Int = Std.int(this.l.y / 24.0);
+            flag4 = !(cellX >= 0 && cellX < levelMap5.wid && cellY >= 0 && cellY < levelMap5.hei && levelMap5.collisions[cellX + cellY * levelMap5.wid] & 64 != 0);
         } else {
             flag4 = false;
         }
         if (flag4) {
             var levelMap6: LevelMap = this.level.map;
-            var n7: Int = Std.int(this.lastStable.x / 24.0);
-            var n8: Int = Std.int(this.l.y / 24.0);
+            var cellX: Int = Std.int(this.lastStable.x / 24.0);
+            var cellY: Int = Std.int(this.l.y / 24.0);
             var flag5: Bool;
-            if (levelMap6.hasColl(n7, n8)) {
+            if (levelMap6.hasColl(cellX, cellY)) {
                 var levelMap3: LevelMap = this.level.map;
                 var rpBit3 = 0;
-                var n9: Int = Std.int(this.lastStable.x / 24.0) + Std.int(this.l.y / 24.0) * levelMap3.wid;
-                if (n9 >= levelMap3.fastSpots.length) {
+                var idx: Int = Std.int(this.lastStable.x / 24.0) + Std.int(this.l.y / 24.0) * levelMap3.wid;
+                if (idx >= levelMap3.fastSpots.length) {
                     flag5 = false;
                 } else {
-                    var fastSpot2: SpotFlags = levelMap3.fastSpots[n9];
+                    var fastSpot2: SpotFlags = levelMap3.fastSpots[idx];
                     flag5 = fastSpot2 != null && (31 < rpBit3 ? fastSpot2.high : fastSpot2.low) & (1 << rpBit3) != 0;
                 }
             } else {
@@ -241,17 +241,17 @@ class EntityLight {
                 this.lastStable.y = this.l.y;
             } else {
                 var levelMap7: LevelMap = this.level.map;
-                var n10: Int = Std.int(this.l.x / 24.0);
-                var n11: Int = Std.int(this.lastStable.y / 24.0);
+                var cellX: Int = Std.int(this.l.x / 24.0);
+                var cellY: Int = Std.int(this.lastStable.y / 24.0);
                 var flag6: Bool;
-                if (levelMap7.hasColl(n10, n11)) {
+                if (levelMap7.hasColl(cellX, cellY)) {
                     var levelMap4: LevelMap = this.level.map;
                     var rpBit4 = 0;
-                    var n12: Int = Std.int(this.l.x / 24.0) + Std.int(this.lastStable.y / 24.0) * levelMap4.wid;
-                    if (n12 >= levelMap4.fastSpots.length) {
+                    var idx: Int = Std.int(this.l.x / 24.0) + Std.int(this.lastStable.y / 24.0) * levelMap4.wid;
+                    if (idx >= levelMap4.fastSpots.length) {
                         flag6 = false;
                     } else {
-                        var fastSpot3: SpotFlags = levelMap4.fastSpots[n12];
+                        var fastSpot3: SpotFlags = levelMap4.fastSpots[idx];
                         flag6 = fastSpot3 != null && (31 < rpBit4 ? fastSpot3.high : fastSpot3.low) & (1 << rpBit4) != 0;
                     }
                 } else {
@@ -321,7 +321,7 @@ class EntityLight {
                         x2_2 = x2;
                     }
                 }
-                var n14: Int = n13 | Std.int(x2_2 * 255.0 + 0.499) << 16;
+                var color: Int = n13 | Std.int(x2_2 * 255.0 + 0.499) << 16;
                 var y2: Float = lColor.y;
                 var y2_2: Float;
                 if (y2 < 0.0) {
@@ -333,7 +333,7 @@ class EntityLight {
                         y2_2 = y2;
                     }
                 }
-                var n15: Int = n14 | Std.int(y2_2 * 255.0 + 0.499) << 8;
+                var n15: Int = color | Std.int(y2_2 * 255.0 + 0.499) << 8;
                 var z2: Float = lColor.z;
                 var z2_2: Float;
                 if (z2 < 0.0) {
@@ -372,7 +372,7 @@ class EntityLight {
                         x3_2 = x3;
                     }
                 }
-                var n17: Int = n16 | Std.int(x3_2 * 255.0 + 0.499) << 16;
+                var color2: Int = n16 | Std.int(x3_2 * 255.0 + 0.499) << 16;
                 var y3: Float = lColor2.y;
                 var y3_2: Float;
                 if (y3 < 0.0) {
@@ -384,7 +384,7 @@ class EntityLight {
                         y3_2 = y3;
                     }
                 }
-                var n18: Int = n17 | Std.int(y3_2 * 255.0 + 0.499) << 8;
+                var n18: Int = color2 | Std.int(y3_2 * 255.0 + 0.499) << 8;
                 var z3: Float = lColor2.z;
                 var z3_2: Float;
                 if (z3 < 0.0) {
@@ -422,7 +422,7 @@ class EntityLight {
                         x4_2 = x4;
                     }
                 }
-                var n20: Int = n19 | Std.int(x4_2 * 255.0 + 0.499) << 16;
+                var color3: Int = n19 | Std.int(x4_2 * 255.0 + 0.499) << 16;
                 var y4: Float = lColor3.y;
                 var y4_2: Float;
                 if (y4 < 0.0) {
@@ -434,7 +434,7 @@ class EntityLight {
                         y4_2 = y4;
                     }
                 }
-                var n21: Int = n20 | Std.int(y4_2 * 255.0 + 0.499) << 8;
+                var n21: Int = color3 | Std.int(y4_2 * 255.0 + 0.499) << 8;
                 var z4: Float = lColor3.z;
                 var z4_2: Float;
                 if (z4 < 0.0) {
@@ -475,7 +475,7 @@ class EntityLight {
                         x5_2 = x5;
                     }
                 }
-                var n23: Int = n22 | Std.int(x5_2 * 255.0 + 0.499) << 16;
+                var color4: Int = n22 | Std.int(x5_2 * 255.0 + 0.499) << 16;
                 var y5: Float = lColor4.y;
                 var y5_2: Float;
                 if (y5 < 0.0) {
@@ -487,7 +487,7 @@ class EntityLight {
                         y5_2 = y5;
                     }
                 }
-                var n24: Int = n23 | Std.int(y5_2 * 255.0 + 0.499) << 8;
+                var n24: Int = color4 | Std.int(y5_2 * 255.0 + 0.499) << 8;
                 var z5: Float = lColor4.z;
                 var z5_2: Float;
                 if (z5 < 0.0) {

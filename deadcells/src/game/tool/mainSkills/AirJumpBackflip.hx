@@ -38,12 +38,12 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
                     }
                     var cx2: Int;
                     cx2 = hero2.cx;
-                    var n: Int;
-                    n = hero2.cy + 1;
+                    var belowHeroCy: Int;
+                    belowHeroCy = hero2.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, n)) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowHeroCy)) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
@@ -112,17 +112,17 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
                         } else {
                             levelMap6 = hero4._level.map;
                         }
-                        var n2: Int;
-                        n2 = hero4.cx + hero4.dir;
+                        var cx: Int;
+                        cx = hero4.cx + hero4.dir;
                         var cy3: Int;
                         cy3 = hero4.cy;
-                        if (n2 >= 0 && n2 < levelMap6.wid && cy3 >= 0 && cy3 < levelMap6.hei) {
-                            if (levelMap6.hasCollEq(n2, cy3, 225, 1)) {
+                        if (cx >= 0 && cx < levelMap6.wid && cy3 >= 0 && cy3 < levelMap6.hei) {
+                            if (levelMap6.hasCollEq(cx, cy3, 225, 1)) {
                                 var flag6: Bool;
-                                if (n2 >= 0 && n2 < levelMap6.wid && cy3 >= 0 && cy3 < levelMap6.hei) {
-                                    if (levelMap6.collisions[n2 + cy3 * levelMap6.wid] & 8 != 0) {
-                                        if (levelMap6.hasColl(n2, cy3 + 1)) {
-                                            flag6 = n2 >= 0 && n2 < levelMap6.wid && cy3 - 1 >= 0 && cy3 - 1 < levelMap6.hei && levelMap6.collisions[n2 + (cy3 - 1) * levelMap6.wid] & 512 != 0;
+                                if (cx >= 0 && cx < levelMap6.wid && cy3 >= 0 && cy3 < levelMap6.hei) {
+                                    if (levelMap6.collisions[cx + cy3 * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(cx, cy3 + 1)) {
+                                            flag6 = cx >= 0 && cx < levelMap6.wid && cy3 - 1 >= 0 && cy3 - 1 < levelMap6.hei && levelMap6.collisions[cx + (cy3 - 1) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             flag6 = true;
                                         }
@@ -215,15 +215,15 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
         var p: HParticle = this.hero._level.fx.playAnimOld("fxAirDash", (hero4.cx + hero4.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0, 1, 0.5, cast 1, true);
         if (super.get_airJumps() >= 2) {
             var ratio: Float = 1.0;
-            var value: Float = (16777215 >>> 16 : UInt);
-            var value2: Float = value + (((65535 >>> 16 : UInt) : Float) - value) * ratio;
-            p.r = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) / 255.0;
-            var value3: Float = (16777215 >>> 8 & 255 : UInt);
-            var value4: Float = value3 + (((65535 >>> 8 & 255 : UInt) : Float) - value3) * ratio;
-            p.g = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
-            var value5: Float = (16777215 & 255 : UInt);
-            var value6: Float = value5 + (((65535 & 255 : UInt) : Float) - value5) * ratio;
-            p.b = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
+            var red: Float = (16777215 >>> 16 : UInt);
+            var mixedRed: Float = red + (((65535 >>> 16 : UInt) : Float) - red) * ratio;
+            p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+            var green: Float = (16777215 >>> 8 & 255 : UInt);
+            var mixedGreen: Float = green + (((65535 >>> 8 & 255 : UInt) : Float) - green) * ratio;
+            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+            var blue: Float = (16777215 & 255 : UInt);
+            var mixedBlue: Float = blue + (((65535 & 255 : UInt) : Float) - blue) * ratio;
+            p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
         }
         p.a = 0.4;
         var pT: h2d.Tile = p.t;
@@ -276,12 +276,12 @@ class AirJumpBackflip extends tool.mainSkills.AirJump {
                     var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
                     var cx2: Int;
                     cx2 = hero.cx;
-                    var n: Int;
-                    n = hero.cy + 1;
+                    var belowHeroCy: Int;
+                    belowHeroCy = hero.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, n)) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowHeroCy)) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {

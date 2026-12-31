@@ -83,16 +83,16 @@ class TopClockTower extends BiomeDisp {
                     if (!(lmap3.hasColl(startX - 1, ceil))) {
                         var lmap2: LevelMap;
                         lmap2 = this.lmap;
-                        var n: Int;
-                        n = startX - 1;
-                        var n2: Int;
-                        n2 = ceil - 1;
+                        var leftStartX: Int;
+                        leftStartX = startX - 1;
+                        var prevCeil: Int;
+                        prevCeil = ceil - 1;
                         var flag2: Bool;
-                        if (n >= 0 && n < lmap2.wid && n2 >= 0 && n2 < lmap2.hei) {
-                            if (n >= 0 && n < lmap2.wid && n2 >= 0 && n2 < lmap2.hei) {
-                                if (lmap2.collisions[n + n2 * lmap2.wid] & 8 != 0) {
-                                    if (lmap2.hasColl(n, n2 + 1)) {
-                                        flag2 = n >= 0 && n < lmap2.wid && n2 - 1 >= 0 && n2 - 1 < lmap2.hei && lmap2.collisions[n + (n2 - 1) * lmap2.wid] & 512 != 0;
+                        if (leftStartX >= 0 && leftStartX < lmap2.wid && prevCeil >= 0 && prevCeil < lmap2.hei) {
+                            if (leftStartX >= 0 && leftStartX < lmap2.wid && prevCeil >= 0 && prevCeil < lmap2.hei) {
+                                if (lmap2.collisions[leftStartX + prevCeil * lmap2.wid] & 8 != 0) {
+                                    if (lmap2.hasColl(leftStartX, prevCeil + 1)) {
+                                        flag2 = leftStartX >= 0 && leftStartX < lmap2.wid && prevCeil - 1 >= 0 && prevCeil - 1 < lmap2.hei && lmap2.collisions[leftStartX + (prevCeil - 1) * lmap2.wid] & 512 != 0;
                                     } else {
                                         flag2 = true;
                                     }
@@ -123,16 +123,16 @@ class TopClockTower extends BiomeDisp {
                     if (!(lmap4.hasColl(endX + 1, ceil))) {
                         var lmap5: LevelMap;
                         lmap5 = this.lmap;
-                        var n3: Int;
-                        n3 = endX + 1;
-                        var n4: Int;
-                        n4 = ceil - 1;
+                        var rightEndX: Int;
+                        rightEndX = endX + 1;
+                        var prevCeil: Int;
+                        prevCeil = ceil - 1;
                         var flag4: Bool;
-                        if (n3 >= 0 && n3 < lmap5.wid && n4 >= 0 && n4 < lmap5.hei) {
-                            if (n3 >= 0 && n3 < lmap5.wid && n4 >= 0 && n4 < lmap5.hei) {
-                                if (lmap5.collisions[n3 + n4 * lmap5.wid] & 8 != 0) {
-                                    if (lmap5.hasColl(n3, n4 + 1)) {
-                                        flag4 = n3 >= 0 && n3 < lmap5.wid && n4 - 1 >= 0 && n4 - 1 < lmap5.hei && lmap5.collisions[n3 + (n4 - 1) * lmap5.wid] & 512 != 0;
+                        if (rightEndX >= 0 && rightEndX < lmap5.wid && prevCeil >= 0 && prevCeil < lmap5.hei) {
+                            if (rightEndX >= 0 && rightEndX < lmap5.wid && prevCeil >= 0 && prevCeil < lmap5.hei) {
+                                if (lmap5.collisions[rightEndX + prevCeil * lmap5.wid] & 8 != 0) {
+                                    if (lmap5.hasColl(rightEndX, prevCeil + 1)) {
+                                        flag4 = rightEndX >= 0 && rightEndX < lmap5.wid && prevCeil - 1 >= 0 && prevCeil - 1 < lmap5.hei && lmap5.collisions[rightEndX + (prevCeil - 1) * lmap5.wid] & 512 != 0;
                                     } else {
                                         flag4 = true;
                                     }
@@ -284,11 +284,11 @@ class TopClockTower extends BiomeDisp {
 		}
 		if (fxLevelCandle != null) {
 			var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
-			var str: String = "fxCandleAlcove_" + (frame < 0 ? 0 : (frame > 4 ? 4 : frame));
+			var group: String = "fxCandleAlcove_" + (frame < 0 ? 0 : (frame > 4 ? 4 : frame));
 			if (sbAlcovesTorches.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
 				sbAlcovesTorches.tile.setTexture(fxLevelCandle.pages[0].innerTex);
 			}
-			var fx: HSpriteBE = new HSpriteBE(sbAlcovesTorches, fxLevelCandle, str, 0);
+			var fx: HSpriteBE = new HSpriteBE(sbAlcovesTorches, fxLevelCandle, group, 0);
 			var fxPivot: SpritePivot = fx.pivot;
 			fxPivot.centerFactorX = 0.0;
 			fxPivot.centerFactorY = 0.0;
@@ -304,7 +304,7 @@ class TopClockTower extends BiomeDisp {
 					fx.onAnimManAlloc(fx._animManager);
 				}
 			}
-			fx._animManager.play(str, 99999, null);
+			fx._animManager.play(group, 99999, null);
 			var fxPivot2: SpritePivot = fx.pivot;
 			fxPivot2.centerFactorX = 0.5;
 			fxPivot2.centerFactorY = 1.0;
@@ -684,7 +684,7 @@ class TopClockTower extends BiomeDisp {
         {
         var circleClockFixed4: HSprite = this.circleClockFixed;
         var n: Int = (this.bossRoom.x + this.clockX) * 24;
-        var value2: Float = Math.cos(this.angccFixed);
+        var cosVal: Float = Math.cos(this.angccFixed);
         var circleClockFixed2: HSprite = this.circleClockFixed;
         var iPoint: h2d.col.IPoint;
         if (!circleClockFixed2.destroyed && circleClockFixed2.lib != null && circleClockFixed2.groupName != null && circleClockFixed2.frameData != null) {
@@ -725,9 +725,9 @@ class TopClockTower extends BiomeDisp {
         }
         circleClockFixed2.rawTile.dx = iPoint.x;
         circleClockFixed2.rawTile.dy = iPoint.y;
-        var x: Float = n + value2 * (circleClockFixed2.rawTile.width * 0.5 + 40.0);
+        var x: Float = n + cosVal * (circleClockFixed2.rawTile.width * 0.5 + 40.0);
         var n2: Int = (this.bossRoom.y + this.clockY) * 24;
-        var value3: Float = Math.sin(this.angccFixed);
+        var sinVal: Float = Math.sin(this.angccFixed);
         var circleClockFixed3: HSprite = this.circleClockFixed;
         var iPoint2: h2d.col.IPoint;
         if (!circleClockFixed3.destroyed && circleClockFixed3.lib != null && circleClockFixed3.groupName != null && circleClockFixed3.frameData != null) {
@@ -769,7 +769,7 @@ class TopClockTower extends BiomeDisp {
         circleClockFixed3.rawTile.dx = iPoint2.x;
         circleClockFixed3.rawTile.dy = iPoint2.y;
         circleClockFixed4.x = x;
-        circleClockFixed4.y = n2 + value3 * (circleClockFixed3.rawTile.width * 0.5 + 40.0);
+        circleClockFixed4.y = n2 + sinVal * (circleClockFixed3.rawTile.width * 0.5 + 40.0);
         }
         var circleClockFixed5: HSprite = this.circleClockFixed;
         circleClockFixed5.rotation = this.angccFixed * 1.5;
@@ -821,13 +821,13 @@ class TopClockTower extends BiomeDisp {
             n3 = i & 4194303;
             var n4: Int;
             n4 = 411041792 | n3;
-            var value7: Float;
-            value7 = g.delay * this.cd.baseFps;
+            var frames: Float;
+            frames = g.delay * this.cd.baseFps;
             var flag3: Bool;
             if (cd3.fastCheck.exists(n4)) {
                 flag3 = true;
             } else {
-                cd3._setF(n4, value7, true, null);
+                cd3._setF(n4, frames, true, null);
                 flag3 = false;
             }
             var flag4: Bool;

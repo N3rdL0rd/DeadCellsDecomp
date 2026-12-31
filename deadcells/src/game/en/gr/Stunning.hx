@@ -33,8 +33,8 @@ class Stunning extends en.gr.GrenadeSkill {
         var itemData: Rows.ItemRow2;
         var propsPower2: Float;
         var value: Float;
-        var value2: Float;
-        var value3: Float;
+        var dist: Float;
+        var distSq: Float;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         th.filterUntargetables();
         th.filterBySight(null, (null : Null<Int>));
@@ -50,15 +50,15 @@ class Stunning extends en.gr.GrenadeSkill {
         }
         this._level.fx.customMask(16773303, cast(value4, Float), 0.04, cast(value5, Float), cast(value5, Float) * 1.5, null);
         var level2: pr.Level = this._level;
-        var value6: Float = (this.cx + this.xr) * 24.0;
-        var value7: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = (this.cx + this.xr) * 24.0;
+        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item5: tool.InventItem = this.item;
-        FlashLight.create(level2, value6, value7, 16773303, cast(item5.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float) * 24.0 * 1.3, 1.5, 1.5, null);
+        FlashLight.create(level2, xPx, centerY, 16773303, cast(item5.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float) * 24.0 * 1.3, 1.5, 1.5, null);
         var fx2: Fx = this._level.fx;
-        var value8: Float = (this.cx + this.xr) * 24.0;
-        var value9: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx2: Float = (this.cx + this.xr) * 24.0;
+        var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item6: tool.InventItem = this.item;
-        fx2.deflagration(value8, value9, cast(item6.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float) * 24.0, 16777215, 14869218);
+        fx2.deflagration(xPx2, centerY2, cast(item6.getItemData().commonProps.explosionRange, Float) * cast((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1), Float) * 24.0, 16777215, 14869218);
         var entitys: Array<Entity> = ([] : Array<Entity>);
         for (current in th.currents) {
             if (!current.out) {
@@ -107,8 +107,8 @@ class Stunning extends en.gr.GrenadeSkill {
                                     value = 0.9 + valueRnd.rand() * 0.20000000000000007;
                                 }
                                 var value11: Float = propsPower4 * value;
-                                var value12: Float = (Type.typeof(propsPower3[0]) == Type.ValueType.TInt ? Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) : value11);
-                                propsPower2 = value12;
+                                var propsPower: Float = (Type.typeof(propsPower3[0]) == Type.ValueType.TInt ? Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) : value11);
+                                propsPower2 = propsPower;
                             }
                         } else {
                             if (valueAvg) {
@@ -142,18 +142,18 @@ class Stunning extends en.gr.GrenadeSkill {
             if (flag) {
                 for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {
-                        value2 = 99999.0;
+                        dist = 99999.0;
                     } else {
                         if (listCurrentQuadElement == null) {
-                            value3 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var value13: Float = this.cx + this.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
-                            var value14: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - 0.020833333333333332 * listCurrentQuadElement.hei);
-                            value3 = value13 * value13 + value14 * value14;
+                            var dx: Float = this.cx + this.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
+                            var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - 0.020833333333333332 * listCurrentQuadElement.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value2 = Math.sqrt(value3);
+                        dist = Math.sqrt(distSq);
                     }
-                    if (value2 < value10 && !(0.0 >= propsPower2)) {
+                    if (dist < value10 && !(0.0 >= propsPower2)) {
                         var is2: Bool = true;
                         if (this.parent != null) {
                             is2 = Std.is(this.parent, en.Hero);

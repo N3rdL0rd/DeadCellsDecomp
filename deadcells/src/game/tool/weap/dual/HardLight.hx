@@ -67,12 +67,12 @@ class HardLightSword extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var absDiff: Float;
             if (owner2.get_pf() == null) {
-                value3 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value4: Float;
-                value4 = owner2.cx + owner2.xr;
+                var ownerCellX: Float;
+                ownerCellX = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
@@ -81,11 +81,11 @@ class HardLightSword extends tool.Cooldown.Weapon {
                     pf = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float;
-                value5 = value4 - left;
-                value3 = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float;
+                diff = ownerCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value2 < value3) {
+            if (value2 < absDiff) {
                 (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
@@ -138,14 +138,14 @@ class HardLightGun extends tool.Cooldown.Weapon {
         } else {
             flag = item.getKindId() != null;
         }
-        var flag2: Bool;
+        var hasAmmo: Bool;
         if (flag) {
-            flag2 = item.getItemData().commonProps.ammo != null;
+            hasAmmo = item.getItemData().commonProps.ammo != null;
         } else {
-            flag2 = false;
+            hasAmmo = false;
         }
         var maxAmmo3: Int;
-        if (flag2) {
+        if (hasAmmo) {
             var maxAmmo2: Int = item.getMaxAmmo();
             var maxAmmo4: Int;
             if (maxAmmo < 0) {
@@ -169,35 +169,35 @@ class HardLightGun extends tool.Cooldown.Weapon {
             return;
         }
         var item: tool.InventItem = this.item;
-        var n: Int = item.ammo + 1;
+        var nextAmmo: Int = item.ammo + 1;
         var flag: Bool;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             flag = false;
         } else {
             flag = item.getKindId() != null;
         }
-        var flag2: Bool;
+        var hasAmmo: Bool;
         if (flag) {
-            flag2 = item.getItemData().commonProps.ammo != null;
+            hasAmmo = item.getItemData().commonProps.ammo != null;
         } else {
-            flag2 = false;
+            hasAmmo = false;
         }
         var ammo: Int;
-        if (flag2) {
+        if (hasAmmo) {
             var maxAmmo: Int = item.getMaxAmmo();
             var maxAmmo2: Int;
-            if (n < 0) {
+            if (nextAmmo < 0) {
                 maxAmmo2 = 0;
             } else {
-                if (maxAmmo < n) {
+                if (maxAmmo < nextAmmo) {
                     maxAmmo2 = maxAmmo;
                 } else {
-                    maxAmmo2 = n;
+                    maxAmmo2 = nextAmmo;
                 }
             }
             ammo = maxAmmo2;
         } else {
-            ammo = n;
+            ammo = nextAmmo;
         }
         @:bypassAccessor item.ammo = ammo;
         super.updateAmmoHud();

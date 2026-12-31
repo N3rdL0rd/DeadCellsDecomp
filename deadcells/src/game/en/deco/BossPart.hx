@@ -39,10 +39,10 @@ class BossPart extends en.deco.Pendulum {
         super.initGfx();
         this.dc = null;
         if (!(!this.forceDisplay && (this.bossKind == null || !this._level.game.user.userStats.hasSeenMob(this.bossKind)))) {
-            var get2: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
+            var lib: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
             var str: String = "bossRests" + this.bossName;
             var frame: Int = 0;
-            flag = str != null && frame >= 0 && get2.groups.exists(str) && (get2.groups.get(str) : LibGroup).frames.length > frame;
+            flag = str != null && frame >= 0 && lib.groups.exists(str) && (lib.groups.get(str) : LibGroup).frames.length > frame;
         } else {
             flag = false;
         }
@@ -64,10 +64,10 @@ class BossPart extends en.deco.Pendulum {
             this.dc = hSprite;
         } else {
             if (this.bossName != null) {
-                var get3: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
+                var lib: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
                 var str2: String = "bossRests" + this.bossName + "Empty";
                 var frame: Int = 0;
-                flag2 = str2 != null && frame >= 0 && get3.groups.exists(str2) && (get3.groups.get(str2) : LibGroup).frames.length > frame;
+                flag2 = str2 != null && frame >= 0 && lib.groups.exists(str2) && (lib.groups.get(str2) : LibGroup).frames.length > frame;
             } else {
                 flag2 = false;
             }

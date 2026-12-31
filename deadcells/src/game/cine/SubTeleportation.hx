@@ -12,28 +12,28 @@ class SubTeleportation extends GameCinematic {
         if (!targetIsTeleporter) {
             xOff = 0;
         } else {
-            var flag: Bool;
+            var noColl: Bool;
             if (teleporter.cx < t.cx) {
-                var map2: LevelMap;
-                map2 = hero._level.map;
-                var n: Int;
-                n = t.cx + 1;
+                var levelMap: LevelMap;
+                levelMap = hero._level.map;
+                var rightTCx: Int;
+                rightTCx = t.cx + 1;
                 var tCy: Int;
                 tCy = t.cy;
-                flag = !(map2.hasColl(n, tCy));
+                noColl = !(levelMap.hasColl(rightTCx, tCy));
             } else {
-                flag = false;
+                noColl = false;
             }
-            if (flag) {
+            if (noColl) {
                 xOff = 1;
             } else {
-                var map3: LevelMap;
-                map3 = hero._level.map;
-                var n2: Int;
-                n2 = t.cx - 1;
+                var levelMap: LevelMap;
+                levelMap = hero._level.map;
+                var leftTCx: Int;
+                leftTCx = t.cx - 1;
                 var tCy2: Int;
                 tCy2 = t.cy;
-                xOff = (!(map3.hasColl(n2, tCy2)) ? -1 : 0);
+                xOff = (!(levelMap.hasColl(leftTCx, tCy2)) ? -1 : 0);
             }
         }
         var tang: Float = Math.atan2((t.cy + 0.5) * 24.0 - ((hero.cy + hero.yr) * 24.0 - hero.hei * 0.5), (t.cx + 0.5) * 24.0 - (hero.cx + hero.xr) * 24.0);

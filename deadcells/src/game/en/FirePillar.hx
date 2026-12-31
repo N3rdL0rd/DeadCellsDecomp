@@ -249,11 +249,11 @@ class FirePillar extends Entity {
                                 value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
                             }
                         }
-                        var value11: Float;
-                        value11 = (o2.cx + o2.xr) * 24.0;
-                        var value12: Float;
-                        value12 = (o2.cy + o2.yr) * 24.0 - o2.hei * 0.5;
-                        flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + o2.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + o2.radius);
+                        var oX: Float;
+                        oX = (o2.cx + o2.xr) * 24.0;
+                        var oCenterY: Float;
+                        oCenterY = (o2.cy + o2.yr) * 24.0 - o2.hei * 0.5;
+                        flag = (value9 - oX) * (value9 - oX) + (value10 - oCenterY) * (value10 - oCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + o2.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + o2.radius);
                     } else {
                         var value13: Float;
                         if (area.relativeTo == null) {

@@ -141,39 +141,39 @@ class OldSkill extends Process {
     }
 
     public function useActiveItem(ii: tool.InventItem): Void {
-        var enumParam: String;
+        var kindId: String;
         if (ii._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var iiKind: tool.InventItemKind = ii.kind;
             switch (iiKind) {
-                case Weapon(enumParam78):
-                    enumParam = enumParam78;
-                case Active(enumParam79):
-                    enumParam = enumParam79;
-                case Talisman(enumParam80):
-                    enumParam = enumParam80;
-                case BagItem(enumParam81):
-                    enumParam = enumParam81;
+                case Weapon(id):
+                    kindId = id;
+                case Active(id):
+                    kindId = id;
+                case Talisman(id):
+                    kindId = id;
+                case BagItem(id):
+                    kindId = id;
                 case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam82):
-                    enumParam = enumParam82;
-                case PreciousLoot(enumParam83):
-                    enumParam = enumParam83;
-                case Meta(enumParam84):
-                    enumParam = enumParam84;
-                case Perk(enumParam85):
-                    enumParam = enumParam85;
-                case Skin(enumParam86):
-                    enumParam = enumParam86;
-                case Head(enumParam87):
-                    enumParam = enumParam87;
-                case Aspect(enumParam88):
-                    enumParam = enumParam88;
-                case BossRushStatueUnlock(enumParam89):
-                    enumParam = enumParam89;
+                    kindId = null;
+                case Consumable(id):
+                    kindId = id;
+                case PreciousLoot(id):
+                    kindId = id;
+                case Meta(id):
+                    kindId = id;
+                case Perk(id):
+                    kindId = id;
+                case Skin(id):
+                    kindId = id;
+                case Head(id):
+                    kindId = id;
+                case Aspect(id):
+                    kindId = id;
+                case BossRushStatueUnlock(id):
+                    kindId = id;
             }
-            ii._itemData = dataItem.byId.get(enumParam);
+            ii._itemData = dataItem.byId.get(kindId);
         }
         var inf: Rows.ItemRow2 = ii._itemData;
         if ((cast this.owner : en.Hero) != null && Std.is((cast this.owner : en.Hero), en.hero.Richter)) {
@@ -186,34 +186,34 @@ class OldSkill extends Process {
                 var iiKind2: tool.InventItemKind;
                 iiKind2 = ii.kind;
                 switch (iiKind2) {
-                    case Weapon(enumParam90):
-                        enumParam = enumParam90;
-                    case Active(enumParam91):
-                        enumParam = enumParam91;
-                    case Talisman(enumParam92):
-                        enumParam = enumParam92;
-                    case BagItem(enumParam93):
-                        enumParam = enumParam93;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam94):
-                        enumParam = enumParam94;
-                    case PreciousLoot(enumParam95):
-                        enumParam = enumParam95;
-                    case Meta(enumParam96):
-                        enumParam = enumParam96;
-                    case Perk(enumParam97):
-                        enumParam = enumParam97;
-                    case Skin(enumParam98):
-                        enumParam = enumParam98;
-                    case Head(enumParam99):
-                        enumParam = enumParam99;
-                    case Aspect(enumParam100):
-                        enumParam = enumParam100;
-                    case BossRushStatueUnlock(enumParam101):
-                        enumParam = enumParam101;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                flag = (cast dataItem2.byId.get(enumParam) : Rows.ItemRow2).group == 0;
+                flag = (cast dataItem2.byId.get(kindId) : Rows.ItemRow2).group == 0;
             } else {
                 flag = false;
             }
@@ -433,18 +433,18 @@ class OldSkill extends Process {
                     if (!this.attackAnimDone && this.chargeF <= this.hitFrame) {
                         this.attackAnimDone = true;
                         this.dynOnAttackAnim();
-                        var value: Float;
-                        value = this.chargeMaxF - this.chargeF;
+                        var diff: Float;
+                        diff = this.chargeMaxF - this.chargeF;
                         var chargeMaxF2: Float;
                         chargeMaxF2 = this.chargeMaxF;
                         var chargeMaxF2_2: Float;
-                        if (value < 0.0) {
+                        if (diff < 0.0) {
                             chargeMaxF2_2 = 0.0;
                         } else {
-                            if (chargeMaxF2 < value) {
+                            if (chargeMaxF2 < diff) {
                                 chargeMaxF2_2 = chargeMaxF2;
                             } else {
-                                chargeMaxF2_2 = value;
+                                chargeMaxF2_2 = diff;
                             }
                         }
                         this.fxAnimStartF = chargeMaxF2_2;

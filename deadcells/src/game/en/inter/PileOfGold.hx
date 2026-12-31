@@ -103,8 +103,8 @@ class PileOfGold extends en.Interactive {
     public function dropLoot(goldAmount: Int, dropNumber: Int, speed: Float = 0.6): Void {
         var totalDropped: Int = 0;
         var i: Int = 0;
-        var n: Int = dropNumber - 1;
-        while (i < n) {
+        var prevDropNumber: Int = dropNumber - 1;
+        while (i < prevDropNumber) {
             i++;
             var droppedAmount: Int = Math.floor(goldAmount / dropNumber);
             totalDropped += droppedAmount;

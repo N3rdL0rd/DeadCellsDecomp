@@ -75,11 +75,11 @@ class BlobbySpit extends en.Bullet {
             if (value == null) {
                 value = 1.0;
             }
-            var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | 2065076;
-            subColor.x = (n2 >> 16 & 255) / 255.0;
-            subColor.y = (n2 >> 8 & 255) / 255.0;
-            subColor.z = (n2 & 255) / 255.0;
-            subColor.w = (n2 >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 2065076;
+            subColor.x = (color >> 16 & 255) / 255.0;
+            subColor.y = (color >> 8 & 255) / 255.0;
+            subColor.z = (color & 255) / 255.0;
+            subColor.w = (color >>> 24) / 255.0;
             sub.scaleX = 1.8;
             sub.scaleY = 1.8;
             var rotation: Float = Math.PI * Std.random(10) * 0.2;
@@ -123,11 +123,11 @@ class BlobbySpit extends en.Bullet {
             if (value2 == null) {
                 value2 = 1.0;
             }
-            var n4: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 2065076;
-            sub1Color.x = (n4 >> 16 & 255) / 255.0;
-            sub1Color.y = (n4 >> 8 & 255) / 255.0;
-            sub1Color.z = (n4 & 255) / 255.0;
-            sub1Color.w = (n4 >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 2065076;
+            sub1Color.x = (color >> 16 & 255) / 255.0;
+            sub1Color.y = (color >> 8 & 255) / 255.0;
+            sub1Color.z = (color & 255) / 255.0;
+            sub1Color.w = (color >>> 24) / 255.0;
             sub1.scaleX = 1.8;
             sub1.scaleY = 1.8;
             var rotation2: Float = Math.PI * Std.random(10) * 0.2;
@@ -154,12 +154,12 @@ class BlobbySpit extends en.Bullet {
 
     public override function dispose(): Void {
         super.dispose();
-        var n: Int = 0;
+        var i: Int = 0;
         var subSpr: Array<HSprite> = cast this.subSpr;
-        while (n < subSpr.length) {
+        while (i < subSpr.length) {
             var sub: HSprite;
-            sub = subSpr[n];
-            n++;
+            sub = subSpr[i];
+            i++;
             if (sub != null && sub.parent != null) {
                 sub.parent.removeChild(sub);
             }

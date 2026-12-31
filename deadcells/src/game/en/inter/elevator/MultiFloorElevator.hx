@@ -44,9 +44,9 @@ class MultiFloorElevator extends en.inter.Elevator {
                 dataLevel = Data.level;
                 var byId: haxe.ds.StringMap<Dynamic>;
                 byId = dataLevel.byId;
-                var get2: Rows.LevelRow2;
-                get2 = dataLevel.byId.get(biome.id);
-                if (get2 != null && get2.biome == "Bank") {
+                var level: Rows.LevelRow2;
+                level = dataLevel.byId.get(biome.id);
+                if (level != null && level.biome == "Bank") {
                     biomeStats.push(biome);
                 }
             }
@@ -523,11 +523,11 @@ class MultiFloorElevator extends en.inter.Elevator {
                             value11 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + downButtonArea.y;
                         }
                     }
-                    var value12: Float;
-                    value12 = (by.cx + by.xr) * 24.0;
-                    var value13: Float;
-                    value13 = (by.cy + by.yr) * 24.0 - by.hei * 0.5;
-                    flag = (value10 - value12) * (value10 - value12) + (value11 - value13) * (value11 - value13) <= (downButtonArea.widPx / 24.0 * 24.0 * 0.5 + by.radius) * (downButtonArea.widPx / 24.0 * 24.0 * 0.5 + by.radius);
+                    var byX: Float;
+                    byX = (by.cx + by.xr) * 24.0;
+                    var byCenterY: Float;
+                    byCenterY = (by.cy + by.yr) * 24.0 - by.hei * 0.5;
+                    flag = (value10 - byX) * (value10 - byX) + (value11 - byCenterY) * (value11 - byCenterY) <= (downButtonArea.widPx / 24.0 * 24.0 * 0.5 + by.radius) * (downButtonArea.widPx / 24.0 * 24.0 * 0.5 + by.radius);
                 } else {
                     var value14: Float;
                     if (downButtonArea.relativeTo == null) {
@@ -605,11 +605,11 @@ class MultiFloorElevator extends en.inter.Elevator {
                 if (value6 == null) {
                     value18 = 1.0;
                 }
-                var n: Int = Std.int(cast(value18, Float) * 255.0) << 24 | 15232317;
-                activeButtonGlowColor.x = (n >> 16 & 255) / 255.0;
-                activeButtonGlowColor.y = (n >> 8 & 255) / 255.0;
-                activeButtonGlowColor.z = (n & 255) / 255.0;
-                activeButtonGlowColor.w = (n >>> 24) / 255.0;
+                var color: Int = Std.int(cast(value18, Float) * 255.0) << 24 | 15232317;
+                activeButtonGlowColor.x = (color >> 16 & 255) / 255.0;
+                activeButtonGlowColor.y = (color >> 8 & 255) / 255.0;
+                activeButtonGlowColor.z = (color & 255) / 255.0;
+                activeButtonGlowColor.w = (color >>> 24) / 255.0;
             } else {
                 return;
             }
@@ -769,11 +769,11 @@ class MultiFloorElevator extends en.inter.Elevator {
                                 value28 = (relativeTo37.cy + relativeTo37.yr) * 24.0 - relativeTo37.hei * 0.5 + upButtonArea.y;
                             }
                         }
-                        var value29: Float;
-                        value29 = (by.cx + by.xr) * 24.0;
-                        var value30: Float;
-                        value30 = (by.cy + by.yr) * 24.0 - by.hei * 0.5;
-                        flag4 = (value27 - value29) * (value27 - value29) + (value28 - value30) * (value28 - value30) <= (upButtonArea.widPx / 24.0 * 24.0 * 0.5 + by.radius) * (upButtonArea.widPx / 24.0 * 24.0 * 0.5 + by.radius);
+                        var byX: Float;
+                        byX = (by.cx + by.xr) * 24.0;
+                        var byCenterY: Float;
+                        byCenterY = (by.cy + by.yr) * 24.0 - by.hei * 0.5;
+                        flag4 = (value27 - byX) * (value27 - byX) + (value28 - byCenterY) * (value28 - byCenterY) <= (upButtonArea.widPx / 24.0 * 24.0 * 0.5 + by.radius) * (upButtonArea.widPx / 24.0 * 24.0 * 0.5 + by.radius);
                     } else {
                         var value31: Float;
                         if (upButtonArea.relativeTo == null) {
@@ -850,11 +850,11 @@ class MultiFloorElevator extends en.inter.Elevator {
                     if (value35 == null) {
                         value36 = 1.0;
                     }
-                    var n2: Int = Std.int(cast(value36, Float) * 255.0) << 24 | 3652155;
-                    activeButtonGlowColor2.x = (n2 >> 16 & 255) / 255.0;
-                    activeButtonGlowColor2.y = (n2 >> 8 & 255) / 255.0;
-                    activeButtonGlowColor2.z = (n2 & 255) / 255.0;
-                    activeButtonGlowColor2.w = (n2 >>> 24) / 255.0;
+                    var color: Int = Std.int(cast(value36, Float) * 255.0) << 24 | 3652155;
+                    activeButtonGlowColor2.x = (color >> 16 & 255) / 255.0;
+                    activeButtonGlowColor2.y = (color >> 8 & 255) / 255.0;
+                    activeButtonGlowColor2.z = (color & 255) / 255.0;
+                    activeButtonGlowColor2.w = (color >>> 24) / 255.0;
                     this.currentFloor++;
                 } else {
                     return;
@@ -958,13 +958,13 @@ class MultiFloorElevator extends en.inter.Elevator {
     }
 
     public function isInElevator(e: Entity): Bool {
-        var n: Int = this.cWid + 1;
-        for (d in 0...n) {
+        var nextCWid: Int = this.cWid + 1;
+        for (d in 0...nextCWid) {
             var cx: Int;
             cx = this.cx - Std.int(this.cWid * 0.5) + d;
-            var n2: Int;
-            n2 = this.cy + 1;
-            for (y in this.cy - 6...n2) {
+            var belowCy: Int;
+            belowCy = this.cy + 1;
+            for (y in this.cy - 6...belowCy) {
                 if (e.cx == cx && e.cy == y) {
                     return true;
                 }
@@ -1225,11 +1225,11 @@ class MultiFloorElevator extends en.inter.Elevator {
                                     value12 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + downButtonArea.y;
                                 }
                             }
-                            var value13: Float;
-                            value13 = (hero.cx + hero.xr) * 24.0;
-                            var value14: Float;
-                            value14 = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5;
-                            flag = (value11 - value13) * (value11 - value13) + (value12 - value14) * (value12 - value14) <= (downButtonArea.widPx / 24.0 * 24.0 * 0.5 + hero.radius) * (downButtonArea.widPx / 24.0 * 24.0 * 0.5 + hero.radius);
+                            var heroX: Float;
+                            heroX = (hero.cx + hero.xr) * 24.0;
+                            var heroCenterY: Float;
+                            heroCenterY = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5;
+                            flag = (value11 - heroX) * (value11 - heroX) + (value12 - heroCenterY) * (value12 - heroCenterY) <= (downButtonArea.widPx / 24.0 * 24.0 * 0.5 + hero.radius) * (downButtonArea.widPx / 24.0 * 24.0 * 0.5 + hero.radius);
                         } else {
                             var value15: Float;
                             if (downButtonArea.relativeTo == null) {
@@ -1461,11 +1461,11 @@ class MultiFloorElevator extends en.inter.Elevator {
                                         value28 = (relativeTo37.cy + relativeTo37.yr) * 24.0 - relativeTo37.hei * 0.5 + upButtonArea.y;
                                     }
                                 }
-                                var value29: Float;
-                                value29 = (hero.cx + hero.xr) * 24.0;
-                                var value30: Float;
-                                value30 = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5;
-                                flag8 = (value27 - value29) * (value27 - value29) + (value28 - value30) * (value28 - value30) <= (upButtonArea.widPx / 24.0 * 24.0 * 0.5 + hero.radius) * (upButtonArea.widPx / 24.0 * 24.0 * 0.5 + hero.radius);
+                                var heroX: Float;
+                                heroX = (hero.cx + hero.xr) * 24.0;
+                                var heroCenterY: Float;
+                                heroCenterY = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5;
+                                flag8 = (value27 - heroX) * (value27 - heroX) + (value28 - heroCenterY) * (value28 - heroCenterY) <= (upButtonArea.widPx / 24.0 * 24.0 * 0.5 + hero.radius) * (upButtonArea.widPx / 24.0 * 24.0 * 0.5 + hero.radius);
                             } else {
                                 var value31: Float;
                                 if (upButtonArea.relativeTo == null) {
@@ -1563,9 +1563,9 @@ class MultiFloorElevator extends en.inter.Elevator {
         var self = this;
         var elevatorDoors: Array<en.inter.door.ElevatorDoor> = ([] : Array<en.inter.door.ElevatorDoor>);
         for (item in (cast this._level.entitiesByClass.get(12534) : Array<en.inter.door.ElevatorDoor>)) {
-            var n: Int;
+            var cellToRoom2: Int;
             if (item._level == null) {
-                n = -1;
+                cellToRoom2 = -1;
             } else {
                 var levelMap: LevelMap = (item._level == null ? null : item._level.map);
                 var cx2: Int;
@@ -1573,11 +1573,11 @@ class MultiFloorElevator extends en.inter.Elevator {
                 var cy2: Int;
                 cy2 = item.cy;
                 var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
-                n = cellToRoom;
+                cellToRoom2 = cellToRoom;
             }
-            var n2: Int;
+            var cellToRoom: Int;
             if (self._level == null) {
-                n2 = -1;
+                cellToRoom = -1;
             } else {
                 var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
                 var cx3: Int;
@@ -1585,9 +1585,9 @@ class MultiFloorElevator extends en.inter.Elevator {
                 var cy3: Int;
                 cy3 = self.cy;
                 var cellToRoom2: Int = (cx3 >= 0 && cx3 < levelMap2.wid && cy3 >= 0 && cy3 < levelMap2.hei ? levelMap2.cellToRoom[cx3 + cy3 * levelMap2.wid] : -1);
-                n2 = cellToRoom2;
+                cellToRoom = cellToRoom2;
             }
-            if (n == n2) {
+            if (cellToRoom2 == cellToRoom) {
                 elevatorDoors.push(item);
             }
         }

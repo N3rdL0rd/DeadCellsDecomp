@@ -155,14 +155,14 @@ class SpeedRunner extends en.Pet {
 
     public override function fixedUpdate(): Void {
         var parent2: Entity;
-        var value: Float;
+        var x: Float;
         var parent3: Entity;
-        var value2: Float;
+        var parentCellY: Float;
         var item3: tool.InventItem;
         var itemData: Rows.ItemRow2;
         var a: Float;
         var dx2: Float;
-        var value3: Float;
+        var cosVal: Float;
         var buffedInfCache: Rows.ItemRow2;
         var item4: tool.InventItem;
         var itemData2: Rows.ItemRow2;
@@ -177,7 +177,7 @@ class SpeedRunner extends en.Pet {
         var item9: tool.InventItem;
         var itemData5: Rows.ItemRow2;
         var dy2: Float;
-        var value4: Float;
+        var sinVal: Float;
         var buffedInfCache2: Rows.ItemRow2;
         var item10: tool.InventItem;
         var itemData6: Rows.ItemRow2;
@@ -222,9 +222,9 @@ class SpeedRunner extends en.Pet {
         if (!super.aiLocked()) {
             if (!this.cd.hasSetS("trackParent", 0.2, false)) {
                 parent2 = this.parent;
-                value = (parent2.cx + parent2.xr) * 24.0 - this.parent.dir * 25;
+                x = (parent2.cx + parent2.xr) * 24.0 - this.parent.dir * 25;
                 parent3 = this.parent;
-                value2 = parent3.cy + parent3.yr;
+                parentCellY = parent3.cy + parent3.yr;
                 if (this._baseInfCache == null) {
                     item3 = this.item;
                     itemData = (cast item3.getItemData());
@@ -232,18 +232,18 @@ class SpeedRunner extends en.Pet {
                 } else {
                     itemData = this._baseInfCache;
                 }
-                this.goto(value, value2 * 24.0 - cast(itemData.props.distance, Float) * 24.0);
+                this.goto(x, parentCellY * 24.0 - cast(itemData.props.distance, Float) * 24.0);
             }
-            var value5: Float = (this.cx + this.xr) * 24.0;
-            var value6: Float = (this.cy + this.yr) * 24.0;
+            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var yPx: Float = (this.cy + this.yr) * 24.0;
             var tx2: Float = this.tx;
             var ty2: Float = this.ty;
-            var d: Float = Math.sqrt((value5 - tx2) * (value5 - tx2) + (value6 - ty2) * (value6 - ty2));
+            var d: Float = Math.sqrt((xPx - tx2) * (xPx - tx2) + (yPx - ty2) * (yPx - ty2));
             if (d > 5.0) {
                 a = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
                 var rtBody = this;
                 dx2 = rtBody.dx;
-                value3 = Math.cos(a);
+                cosVal = Math.cos(a);
                 if (this.cd != null && this.cd.has("buffed")) {
                     if (this._buffedInfCache != null) {
                         buffedInfCache = this._buffedInfCache;
@@ -290,9 +290,9 @@ class SpeedRunner extends en.Pet {
                         buffedInfCache = this._baseInfCache;
                     }
                 }
-                rtBody.dx = dx2 + value3 * cast(buffedInfCache.props.speed, Float);
+                rtBody.dx = dx2 + cosVal * cast(buffedInfCache.props.speed, Float);
                 dy2 = rtBody.dy;
-                value4 = Math.sin(a);
+                sinVal = Math.sin(a);
                 if (this.cd != null && this.cd.has("buffed")) {
                     if (this._buffedInfCache != null) {
                         buffedInfCache2 = this._buffedInfCache;
@@ -339,7 +339,7 @@ class SpeedRunner extends en.Pet {
                         buffedInfCache2 = this._baseInfCache;
                     }
                 }
-                rtBody.dy = dy2 + value4 * cast(buffedInfCache2.props.speed, Float);
+                rtBody.dy = dy2 + sinVal * cast(buffedInfCache2.props.speed, Float);
             }
             if (d <= 30.0) {
                 this.dx *= 0.92;

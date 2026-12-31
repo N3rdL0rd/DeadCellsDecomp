@@ -33,8 +33,8 @@ class KingsFinger extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/fingerOfTheKing.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.fingerOfTheKing0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/fingerOfTheKing.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.fingerOfTheKing0_n));
         this.spr.get_anim().registerStateAnim("runShield", 12, null, function(): Bool {
         if (this.cd.has("charging")) {
             return !this.cd.has("chargePause");
@@ -170,17 +170,17 @@ class KingsFinger extends en.Mob {
             flag = true;
         } else {
             var frames: Float = Math.ffloor(value * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("shieldChargeFx"));
-            if (get2 == null || !(frames < get2.frames) || !false) {
-                if (frames <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("shieldChargeFx"));
+            if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
+                if (frames <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        arg0Cd.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        arg0Cd.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1851785216, frames);
                         arg0Cd.fastCheck.set(arg0Cd.key("shieldChargeFx"), cdInst);
@@ -202,17 +202,17 @@ class KingsFinger extends en.Mob {
         atk.dynOnChargeComplete = () -> {
         var cd2: tool.Cooldown = this.cd;
         var frames2: Float = Math.ffloor(cast(inf.props.x, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("charging"));
-        if (get2 == null || !(frames2 < get2.frames) || !false) {
-            if (frames2 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("charging"));
+        if (toolCdInst == null || !(frames2 < toolCdInst.frames) || !false) {
+            if (frames2 <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    cd2.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    cd2.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames2;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames2;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(134217728, frames2);
                     cd2.fastCheck.set(cd2.key("charging"), cdInst);
@@ -222,17 +222,17 @@ class KingsFinger extends en.Mob {
         }
         var cd3: tool.Cooldown = this.cd;
         var frames3: Float = Math.ffloor(0.9 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("chargingRootResist"));
-        if (get3 == null || !(frames3 < get3.frames) || !false) {
-            if (frames3 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
+        var toolCdInst2: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("chargingRootResist"));
+        if (toolCdInst2 == null || !(frames3 < toolCdInst2.frames) || !false) {
+            if (frames3 <= 0.0 && toolCdInst2 != null) {
+                if (toolCdInst2 != null) {
+                    cd3.cdList.remove(toolCdInst2);
+                    toolCdInst2.frames = 0.0;
+                    cd3.fastCheck.remove(toolCdInst2.k);
                 }
             } else {
-                if (get3 != null) {
-                    get3.frames = frames3;
+                if (toolCdInst2 != null) {
+                    toolCdInst2.frames = frames3;
                 } else {
                     var cdInst2: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1853882368, frames3);
                     cd3.fastCheck.set(cd3.key("chargingRootResist"), cdInst2);
@@ -240,8 +240,8 @@ class KingsFinger extends en.Mob {
                 }
             }
         }
-        var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("charging"));
-        this.lockAiS((get4 == null ? 0.0 : get4.frames) / this.cd.baseFps);
+        var toolCdInst3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("charging"));
+        this.lockAiS((toolCdInst3 == null ? 0.0 : toolCdInst3.frames) / this.cd.baseFps);
         this.setAffectResist(8, 1.0);
         this.removeAllAffects(15);
         return;
@@ -268,29 +268,29 @@ class KingsFinger extends en.Mob {
         return;
     };
         atk3.dynOnAttackAnim = () -> {
-        var value2: Float;
+        var absDiff: Float;
         var left: Int;
         this.setDepth(Const.DP_FOREGROUND);
         var aTarget2: Entity = this.aTarget;
-        var value3: Float = (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * cast(inf3.props.move, Float);
+        var dx: Float = (aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * cast(inf3.props.move, Float);
         if (this.life > 0 && !this.destroyed) {
-            var n: Int = (value3 > 0.0 ? 1 : -1);
-            var value4: Float = 0.5 + (this.dx + this.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
+            var signDx: Int = (dx > 0.0 ? 1 : -1);
+            var value4: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
             if (this.get_pf() == null) {
-                value2 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value5: Float = this.cx + this.xr;
-                if (n == -1) {
+                var cellX: Float = this.cx + this.xr;
+                if (signDx == -1) {
                     left = this.get_pf().left;
                 } else {
                     var pf: Platform = this.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value6: Float = value5 - left;
-                value2 = (value6 < 0.0 ? -value6 : value6);
+                var diff: Float = cellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value4 < value2) {
-                this.bump(value3, 0.0, true);
+            if (value4 < absDiff) {
+                this.bump(dx, 0.0, true);
             }
         }
         this.setAffectS(5, inf3.charge * 0.9);
@@ -303,17 +303,17 @@ class KingsFinger extends en.Mob {
         play.stopOnLastFrame();
         var cd2: tool.Cooldown = this.cd;
         var frames4: Float = Math.ffloor(cast(inf3.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("toIdle"));
-        if (get2 == null || !(frames4 < get2.frames) || !false) {
-            if (frames4 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("toIdle"));
+        if (toolCdInst == null || !(frames4 < toolCdInst.frames) || !false) {
+            if (frames4 <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    cd2.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    cd2.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames4;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames4;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(2069889024, frames4);
                     cd2.fastCheck.set(cd2.key("toIdle"), cdInst);
@@ -326,11 +326,11 @@ class KingsFinger extends en.Mob {
     };
         atk3.dynOnChargeComplete = () -> {
         var fx2: Fx = this._level.fx;
-        var value7: Float = this.cx + this.xr;
-        var value8: Float = this.cy + this.yr;
+        var cellX: Float = this.cx + this.xr;
+        var cellY: Float = this.cy + this.yr;
         var dir: Int = this.dir;
         var castSpeed: Float = atk3.getCastSpeed();
-        this.atkFx = fx2.playEnmAnim("fxFotkStomp", value7 * 24.0, value8 * 24.0, dir, cast 1, castSpeed, null);
+        this.atkFx = fx2.playEnmAnim("fxFotkStomp", cellX * 24.0, cellY * 24.0, dir, cast 1, castSpeed, null);
         this.setDepth(Const.DP_ROOM_MAIN);
         this.stompLeft = this.stompRight = this.stompStart = (this.cx : Float) + (this.dir * cast(inf3.props.x, Float));
         this.stompY = (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy);
@@ -388,7 +388,7 @@ class KingsFinger extends en.Mob {
     };
         atk2.dynOnChargeComplete = () -> {
         var dir3: Int;
-        var value9: Float;
+        var absDiff: Float;
         var left2: Int;
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
@@ -402,26 +402,26 @@ class KingsFinger extends en.Mob {
         }
         @:bypassAccessor this.dir = dir4;
         var aTarget3: Entity = this.aTarget;
-        var value10: Float = -(aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) * cast(inf2.props.move, Float);
-        var value11: Float = -cast(inf2.props.height, Float);
+        var dx: Float = -(aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) * cast(inf2.props.move, Float);
+        var negHeight: Float = -cast(inf2.props.height, Float);
         if (this.life > 0 && !this.destroyed) {
-            var value5: Int = (value10 > 0.0 ? 1 : -1);
-            var value12: Float = 0.5 + (this.dx + this.bdx + (value10 < 0.0 ? -value10 : value10)) * 5.0;
+            var signDx: Int = (dx > 0.0 ? 1 : -1);
+            var value12: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
             if (this.get_pf() == null) {
-                value9 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value13: Float = this.cx + this.xr;
-                if (value5 == -1) {
+                var cellX: Float = this.cx + this.xr;
+                if (signDx == -1) {
                     left2 = this.get_pf().left;
                 } else {
                     var pf: Platform = this.get_pf();
                     left2 = pf.left + pf.wid - 1 + 1;
                 }
-                var value14: Float = value13 - left2;
-                value9 = (value14 < 0.0 ? -value14 : value14);
+                var diff: Float = cellX - left2;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value12 < value9) {
-                this.bump(value10, value11, true);
+            if (value12 < absDiff) {
+                this.bump(dx, negHeight, true);
             }
         }
         var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
@@ -433,8 +433,8 @@ class KingsFinger extends en.Mob {
     }
 
     public function stompHit(inf: Rows.MobSkillRow, scx: Float, scy: Int): Void {
-        var value: Float = scx - this.stompStart;
-        var pow: Float = (inf.props.distance == null ? 1.0 : 1.0 - (value < 0.0 ? -value : value) / cast(inf.props.distance, Float));
+        var diff: Float = scx - this.stompStart;
+        var pow: Float = (inf.props.distance == null ? 1.0 : 1.0 - (diff < 0.0 ? -diff : diff) / cast(inf.props.distance, Float));
         this._level.fx.khStomp((scx + 0.5) * 24.0, (scy + 1) * 24, 5840463, 16204843, null, null);
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.stomp_char3, scx * 24.0, scy * 24, null, null, null);
         this._level.viewport.shakeS(0.0, 0.3, 1.0);
@@ -476,27 +476,27 @@ class KingsFinger extends en.Mob {
             if (this.delayedVolte == null) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var spotK: Int = 17;
-                var n: Int;
-                n = this.cx + this.dir + this.cy * levelMap.wid;
+                var idx: Int;
+                idx = this.cx + this.dir + this.cy * levelMap.wid;
                 var flag: Bool;
-                if (n >= levelMap.fastSpots.length) {
+                if (idx >= levelMap.fastSpots.length) {
                     flag = false;
                 } else {
                     var fastSpot: SpotFlags;
-                    fastSpot = levelMap.fastSpots[n];
+                    fastSpot = levelMap.fastSpots[idx];
                     if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
                 }
                 var flag2: Bool;
                 if (!flag) {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     var spotK2: Int = 17;
-                    var n2: Int;
-                    n2 = this.cx + this.dir * 2 + this.cy * levelMap2.wid;
-                    if (n2 >= levelMap2.fastSpots.length) {
+                    var idx: Int;
+                    idx = this.cx + this.dir * 2 + this.cy * levelMap2.wid;
+                    if (idx >= levelMap2.fastSpots.length) {
                         flag2 = false;
                     } else {
                         var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap2.fastSpots[n2];
+                        fastSpot2 = levelMap2.fastSpots[idx];
                         if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag2 = true; } else { flag2 = false; }
                     }
                 } else {
@@ -506,13 +506,13 @@ class KingsFinger extends en.Mob {
                 if (!flag2) {
                     var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                     var spotK3: Int = 17;
-                    var n3: Int;
-                    n3 = this.cx + this.dir + (this.cy - 1) * levelMap3.wid;
-                    if (n3 >= levelMap3.fastSpots.length) {
+                    var idx: Int;
+                    idx = this.cx + this.dir + (this.cy - 1) * levelMap3.wid;
+                    if (idx >= levelMap3.fastSpots.length) {
                         flag3 = false;
                     } else {
                         var fastSpot3: SpotFlags;
-                        fastSpot3 = levelMap3.fastSpots[n3];
+                        fastSpot3 = levelMap3.fastSpots[idx];
                         if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag3 = true; } else { flag3 = false; }
                     }
                 } else {
@@ -522,13 +522,13 @@ class KingsFinger extends en.Mob {
                 if (!flag3) {
                     var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                     var spotK4: Int = 17;
-                    var n4: Int;
-                    n4 = this.cx + this.dir * 2 + (this.cy - 1) * levelMap4.wid;
-                    if (n4 >= levelMap4.fastSpots.length) {
+                    var idx: Int;
+                    idx = this.cx + this.dir * 2 + (this.cy - 1) * levelMap4.wid;
+                    if (idx >= levelMap4.fastSpots.length) {
                         flag4 = false;
                     } else {
                         var fastSpot4: SpotFlags;
-                        fastSpot4 = levelMap4.fastSpots[n4];
+                        fastSpot4 = levelMap4.fastSpots[idx];
                         if (fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0) { flag4 = true; } else { flag4 = false; }
                     }
                 } else {
@@ -576,9 +576,9 @@ class KingsFinger extends en.Mob {
                     dir = this.dir;
                     var dir3: Int = (e2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e2.cx + e2.xr) * 24.0 ? -1 : 1));
                     if (dir == dir3) {
-                        var value: Float;
-                        value = (this.cx + this.xr) * 24.0 - (e2.cx + e2.xr) * 24.0;
-                        flag6 = (value < 0.0 ? -value : value) <= 86.4;
+                        var dx: Float;
+                        dx = (this.cx + this.xr) * 24.0 - (e2.cx + e2.xr) * 24.0;
+                        flag6 = (dx < 0.0 ? -dx : dx) <= 86.4;
                     } else {
                         flag6 = false;
                     }
@@ -616,10 +616,10 @@ class KingsFinger extends en.Mob {
             if (dir4 != this.dir) {
                 var cd4: tool.Cooldown;
                 cd4 = this.cd;
-                var value2: Float;
-                value2 = cast(inf.props.stayDuration, Float) * this.cd.baseFps;
+                var frames: Float;
+                frames = cast(inf.props.stayDuration, Float) * this.cd.baseFps;
                 if (!cd4.has("dodgedCharge")) {
-                    cd4.setF("dodgedCharge", value2, false);
+                    cd4.setF("dodgedCharge", frames, false);
                 }
             }
         } else {
@@ -636,12 +636,12 @@ class KingsFinger extends en.Mob {
             flag7 = false;
         } else {
             var cd5: tool.Cooldown = this.cd;
-            var value3: Float = cast(inf.props.tick, Float) * this.cd.baseFps;
+            var frames: Float = cast(inf.props.tick, Float) * this.cd.baseFps;
             var flag8: Bool;
             if (cd5.has("stompProgress")) {
                 flag8 = true;
             } else {
-                cd5.setF("stompProgress", value3, false);
+                cd5.setF("stompProgress", frames, false);
                 flag8 = false;
             }
             flag7 = !flag8;
@@ -667,9 +667,9 @@ class KingsFinger extends en.Mob {
                     var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
                     var stompLeft3: Int;
                     stompLeft3 = Std.int(this.stompLeft);
-                    var n6: Int;
-                    n6 = this.stompY + 1;
-                    flag9 = !(levelMap6.hasColl(stompLeft3, n6));
+                    var belowStompY: Int;
+                    belowStompY = this.stompY + 1;
+                    flag9 = !(levelMap6.hasColl(stompLeft3, belowStompY));
                 } else {
                     flag9 = true;
                 }
@@ -695,9 +695,9 @@ class KingsFinger extends en.Mob {
                     var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
                     var stompRight3: Int;
                     stompRight3 = Std.int(this.stompRight);
-                    var n7: Int;
-                    n7 = this.stompY + 1;
-                    flag10 = !(levelMap8.hasColl(stompRight3, n7));
+                    var belowStompY: Int;
+                    belowStompY = this.stompY + 1;
+                    flag10 = !(levelMap8.hasColl(stompRight3, belowStompY));
                 } else {
                     flag10 = true;
                 }

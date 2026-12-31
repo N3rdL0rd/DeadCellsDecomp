@@ -325,71 +325,71 @@ class Blacksmith extends en.inter.Npc {
         super.fixedUpdate();
         if (!this.cd.has("talked") && this.progress == 0) {
             var gameHero: en.Hero = this._level.game.hero;
-            var tr0_var9: level.LevelMap;
-            var tr0_var129: level.LevelMap;
-            var tr0_var16: level.LevelMap;
-            var tr0_var215: level.LevelMap;
-            var tr0_var41: level.LevelTypes.SpotFlags;
-            var tr0_var231: level.LevelMap;
-            var tr0_var35: level.LevelMap;
-            var tr0_var322: level.LevelMap;
-            var tr0_var332: level.LevelTypes.SpotFlags;
+            var levelMap: level.LevelMap;
+            var levelMap2: level.LevelMap;
+            var levelMap3: level.LevelMap;
+            var levelMap4: level.LevelMap;
+            var fastSpot: level.LevelTypes.SpotFlags;
+            var levelMap5: level.LevelMap;
+            var levelMap6: level.LevelMap;
+            var levelMap7: level.LevelMap;
+            var fastSpot2: level.LevelTypes.SpotFlags;
             var tr0_var354: Int;
-            var tr0_var364: level.LevelMap;
-            var tr0_var397: level.LevelMap;
-            var tr0_var451: level.LevelMap;
-            var tr0_var461: level.LevelTypes.SpotFlags;
-            var tr0_var480: level.LevelMap;
-            var tr0_var516: level.LevelMap;
-            var tr0_var573: level.LevelMap;
-            var tr0_var584: level.LevelTypes.SpotFlags;
+            var levelMap8: level.LevelMap;
+            var levelMap9: level.LevelMap;
+            var levelMap10: level.LevelMap;
+            var fastSpot3: level.LevelTypes.SpotFlags;
+            var levelMap11: level.LevelMap;
+            var levelMap12: level.LevelMap;
+            var levelMap13: level.LevelMap;
+            var fastSpot4: level.LevelTypes.SpotFlags;
             var tr0_var615: Int;
             var tr0_rtFlag0:Bool = false;
             var tr0_rtLimit0:Null<Int> = null;
             var tr0_rtOwner0:Entity = this;
-            var tr0_var13: Bool;
+            var hasColl: Bool;
             if (Std.is(gameHero, en.inter.Door) || Std.is(gameHero, en.active.EtheralDoorSocle)) {
                 if (this._level == null) {
-                    tr0_var9 = null;
+                    levelMap = null;
                 } else {
-                    tr0_var9 = this._level.map;
+                    levelMap = this._level.map;
                 }
                 var tr0_eCx: Int = gameHero.cx;
                 var tr0_eCy: Int = gameHero.cy;
-                tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
             } else {
-                tr0_var13 = false;
+                hasColl = false;
             }
-            if (tr0_var13) {
+            if (hasColl) {
                 tr0_var361_2 = super.sightCheckCase(gameHero.cx - 1, gameHero.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero.cx + 1, gameHero.cy, (null : Null<Int>));
             } else {
-                var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var tr0_var115: Int = Std.int((gameHero.cx + gameHero.xr) * 24.0 / 24.0);
-                var tr0_var126: Int = Std.int(((gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5) / 24.0);
+                var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var gameHeroCx: Int = Std.int((gameHero.cx + gameHero.xr) * 24.0 / 24.0);
+                var gameHeroCenterCy: Int = Std.int(((gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5) / 24.0);
                 if (tr0_rtLimit0 != null) {
-                    var tr0_var127: Int = tr0_var95;
-                    var tr0_var29: Int = tr0_var106;
-                    var tr0_var30: Int = tr0_var115;
-                    var tr0_var31: Int = tr0_var126;
+                    var tr0_var127: Int = cx;
+                    var tr0_var29: Int = centerCy;
+                    var tr0_var30: Int = gameHeroCx;
+                    var tr0_var31: Int = gameHeroCenterCy;
                     if ((this : Entity)._level == null) {
-                        tr0_var129 = null;
+                        levelMap2 = null;
                     } else {
-                        tr0_var129 = (this : Entity)._level.map;
+                        levelMap2 = (this : Entity)._level.map;
                     }
                     var tr0_var37: Bool;
-                    if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                    if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (tr0_rtFlag0) {
                             if ((this : Entity)._level == null) {
-                                tr0_var16 = null;
+                                levelMap3 = null;
                             } else {
-                                tr0_var16 = (this : Entity)._level.map;
+                                levelMap3 = (this : Entity)._level.map;
                             }
-                            if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                    if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                        var tr0_rtIndex = tr0_var106 - 1;
-                                        tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                        var tr0_rtIndex = centerCy - 1;
+                                        tr0_var37 = cx >= 0 && cx < levelMap3.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap3.hei && levelMap3.collisions[cx + (tr0_rtIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         tr0_var37 = true;
                                     }
@@ -408,17 +408,17 @@ class Blacksmith extends en.inter.Npc {
                     var tr0_var40: Bool;
                     if (!tr0_var37) {
                         if ((this : Entity)._level == null) {
-                            tr0_var215 = null;
+                            levelMap4 = null;
                         } else {
-                            tr0_var215 = (this : Entity)._level.map;
+                            levelMap4 = (this : Entity)._level.map;
                         }
                         var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                        var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                        if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                        var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             tr0_var40 = false;
                         } else {
-                            tr0_var41 = tr0_var215.fastSpots[tr0_var220];
-                            if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                            fastSpot = levelMap4.fastSpots[cellIdx];
+                            if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                         }
                     } else {
                         tr0_var40 = true;
@@ -426,23 +426,23 @@ class Blacksmith extends en.inter.Npc {
                     var tr0_var341: Bool;
                     if (tr0_var40) {
                         if ((this : Entity)._level == null) {
-                            tr0_var231 = null;
+                            levelMap5 = null;
                         } else {
-                            tr0_var231 = (this : Entity)._level.map;
+                            levelMap5 = (this : Entity)._level.map;
                         }
                         var tr0_var44: Bool;
-                        if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                        if (!(gameHeroCx >= 0 && gameHeroCx < levelMap5.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap5.hei) || levelMap5.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap5.collisions[gameHeroCx + gameHeroCenterCy * levelMap5.wid] & 4 == 0) {
                             if (tr0_rtFlag0) {
                                 if ((this : Entity)._level == null) {
-                                    tr0_var35 = null;
+                                    levelMap6 = null;
                                 } else {
-                                    tr0_var35 = (this : Entity)._level.map;
+                                    levelMap6 = (this : Entity)._level.map;
                                 }
-                                if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                    if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                        if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                            var tr0_rtIndex = tr0_var126 - 1;
-                                            tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                if (gameHeroCx >= 0 && gameHeroCx < levelMap6.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap6.hei) {
+                                    if (levelMap6.collisions[gameHeroCx + gameHeroCenterCy * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
+                                            var tr0_rtIndex = gameHeroCenterCy - 1;
+                                            tr0_var44 = gameHeroCx >= 0 && gameHeroCx < levelMap6.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap6.hei && levelMap6.collisions[gameHeroCx + (tr0_rtIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             tr0_var44 = true;
                                         }
@@ -461,17 +461,17 @@ class Blacksmith extends en.inter.Npc {
                         var tr0_var45: Bool;
                         if (!tr0_var44) {
                             if ((this : Entity)._level == null) {
-                                tr0_var322 = null;
+                                levelMap7 = null;
                             } else {
-                                tr0_var322 = (this : Entity)._level.map;
+                                levelMap7 = (this : Entity)._level.map;
                             }
                             var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                            var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                            if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                            var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 tr0_var45 = false;
                             } else {
-                                tr0_var332 = tr0_var322.fastSpots[tr0_var327];
-                                if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                fastSpot2 = levelMap7.fastSpots[cellIdx];
+                                if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                             }
                         } else {
                             tr0_var45 = true;
@@ -483,16 +483,16 @@ class Blacksmith extends en.inter.Npc {
                     if (tr0_var341) {
                         tr0_var361_2 = false;
                     } else {
-                        var tr0_var344: Int = tr0_var126 - tr0_var106;
-                        var tr0_var345: Int = tr0_var115 - tr0_var95;
-                        var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                        var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                        var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                        var diff: Int = gameHeroCenterCy - centerCy;
+                        var diff2: Int = gameHeroCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var tr0_var350: Bool = absDiff > absDiff2;
                         if (tr0_var350) {
-                            tr0_var127 = tr0_var106;
-                            tr0_var29 = tr0_var95;
-                            tr0_var30 = tr0_var126;
-                            tr0_var31 = tr0_var115;
+                            tr0_var127 = centerCy;
+                            tr0_var29 = cx;
+                            tr0_var30 = gameHeroCenterCy;
+                            tr0_var31 = gameHeroCx;
                         }
                         if (tr0_var30 < tr0_var127) {
                             var tr0_var351: Int = tr0_var127;
@@ -502,34 +502,34 @@ class Blacksmith extends en.inter.Npc {
                             tr0_var29 = tr0_var31;
                             tr0_var31 = tr0_var352;
                         }
-                        var tr0_var353: Int = tr0_var30 - tr0_var127;
-                        var tr0_var354: Int = tr0_var31 - tr0_var29;
-                        var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                        var tr0_var356: Int = Math.floor(tr0_var356T);
-                        var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                        var diff3: Int = tr0_var30 - tr0_var127;
+                        var diff4: Int = tr0_var31 - tr0_var29;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var tr0_var360: Int = Math.floor(diff3 / 2.0);
                         var tr0_var49: Int = tr0_var29;
                         var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                         var tr0_var361: Bool = true;
                         if (tr0_var350) {
-                            for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
+                            for (i in tr0_var127...(tr0_var30 + 1)) {
                                 if (tr0_rtOwner0._level == null) {
-                                    tr0_var364 = null;
+                                    levelMap8 = null;
                                 } else {
-                                    tr0_var364 = tr0_rtOwner0._level.map;
+                                    levelMap8 = tr0_rtOwner0._level.map;
                                 }
                                 var tr0_var58: Bool;
-                                if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var397 = null;
+                                            levelMap9 = null;
                                         } else {
-                                            tr0_var397 = tr0_rtOwner0._level.map;
+                                            levelMap9 = tr0_rtOwner0._level.map;
                                         }
-                                        if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                            if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                    var tr0_rtIndex = tr0_var362 - 1;
-                                                    tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                        if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                            if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
+                                                if (levelMap9.hasColl(tr0_var49, i + 1)) {
+                                                    var tr0_rtIndex = i - 1;
+                                                    tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap9.hei && levelMap9.collisions[tr0_var49 + (tr0_rtIndex) * levelMap9.wid] & 512 != 0;
                                                 } else {
                                                     tr0_var58 = true;
                                                 }
@@ -548,17 +548,17 @@ class Blacksmith extends en.inter.Npc {
                                 var tr0_var60: Bool;
                                 if (!tr0_var58) {
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var451 = null;
+                                        levelMap10 = null;
                                     } else {
-                                        tr0_var451 = tr0_rtOwner0._level.map;
+                                        levelMap10 = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                    var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                    if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                    var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         tr0_var60 = false;
                                     } else {
-                                        tr0_var461 = tr0_var451.fastSpots[tr0_var456];
-                                        if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
+                                        if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                     }
                                 } else {
                                     tr0_var60 = true;
@@ -567,33 +567,33 @@ class Blacksmith extends en.inter.Npc {
                                     tr0_var361 = false;
                                     break;
                                 }
-                                var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                tr0_var360 = tr0_var471;
-                                if (tr0_var471 < 0) {
+                                var diff: Int = tr0_var360 - absDiff4;
+                                tr0_var360 = diff;
+                                if (diff < 0) {
                                     tr0_var49 += tr0_var50;
-                                    tr0_var360 += tr0_var353;
+                                    tr0_var360 += diff3;
                                 }
                             }
                         } else {
-                            for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
+                            for (i in tr0_var127...(tr0_var30 + 1)) {
                                 if (tr0_rtOwner0._level == null) {
-                                    tr0_var480 = null;
+                                    levelMap11 = null;
                                 } else {
-                                    tr0_var480 = tr0_rtOwner0._level.map;
+                                    levelMap11 = tr0_rtOwner0._level.map;
                                 }
                                 var tr0_var571: Bool;
-                                if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var516 = null;
+                                            levelMap12 = null;
                                         } else {
-                                            tr0_var516 = tr0_rtOwner0._level.map;
+                                            levelMap12 = tr0_rtOwner0._level.map;
                                         }
-                                        if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                            if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                        if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
+                                            if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
+                                                if (levelMap12.hasColl(i, tr0_var49 + 1)) {
                                                     var tr0_rtIndex = tr0_var49 - 1;
-                                                    tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                    tr0_var571 = i >= 0 && i < levelMap12.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap12.hei && levelMap12.collisions[i + (tr0_rtIndex) * levelMap12.wid] & 512 != 0;
                                                 } else {
                                                     tr0_var571 = true;
                                                 }
@@ -612,17 +612,17 @@ class Blacksmith extends en.inter.Npc {
                                 var tr0_var581: Bool;
                                 if (!tr0_var571) {
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var573 = null;
+                                        levelMap13 = null;
                                     } else {
-                                        tr0_var573 = tr0_rtOwner0._level.map;
+                                        levelMap13 = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                    var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                    if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                    var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         tr0_var581 = false;
                                     } else {
-                                        tr0_var584 = tr0_var573.fastSpots[tr0_var578];
-                                        if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
+                                        if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                     }
                                 } else {
                                     tr0_var581 = true;
@@ -631,35 +631,35 @@ class Blacksmith extends en.inter.Npc {
                                     tr0_var361 = false;
                                     break;
                                 }
-                                var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                tr0_var360 = tr0_var594;
-                                if (tr0_var594 < 0) {
+                                var diff: Int = tr0_var360 - absDiff4;
+                                tr0_var360 = diff;
+                                if (diff < 0) {
                                     tr0_var49 += tr0_var50;
-                                    tr0_var360 += tr0_var353;
+                                    tr0_var360 += diff3;
                                 }
                             }
                         }
                         tr0_var361_2 = tr0_var361;
                     }
                 } else {
-                    var tr0_var598: Int = tr0_var95;
-                    var tr0_var599: Int = tr0_var106;
-                    var tr0_var600: Int = tr0_var115;
-                    var tr0_var601: Int = tr0_var126;
+                    var tr0_var598: Int = cx;
+                    var tr0_var599: Int = centerCy;
+                    var tr0_var600: Int = gameHeroCx;
+                    var tr0_var601: Int = gameHeroCenterCy;
                     var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                    if (!(tr0_var61(cx, centerCy) && tr0_var61(gameHeroCx, gameHeroCenterCy))) {
                         tr0_var361_2 = false;
                     } else {
-                        var tr0_var605: Int = tr0_var126 - tr0_var106;
-                        var tr0_var606: Int = tr0_var115 - tr0_var95;
-                        var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                        var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                        var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                        var diff: Int = gameHeroCenterCy - centerCy;
+                        var diff2: Int = gameHeroCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var tr0_var611: Bool = absDiff > absDiff2;
                         if (tr0_var611) {
-                            tr0_var598 = tr0_var106;
-                            tr0_var599 = tr0_var95;
-                            tr0_var600 = tr0_var126;
-                            tr0_var601 = tr0_var115;
+                            tr0_var598 = centerCy;
+                            tr0_var599 = cx;
+                            tr0_var600 = gameHeroCenterCy;
+                            tr0_var601 = gameHeroCx;
                         }
                         if (tr0_var600 < tr0_var598) {
                             var tr0_var612: Int = tr0_var598;
@@ -669,38 +669,38 @@ class Blacksmith extends en.inter.Npc {
                             tr0_var599 = tr0_var601;
                             tr0_var601 = tr0_var613;
                         }
-                        var tr0_var614: Int = tr0_var600 - tr0_var598;
-                        var tr0_var615: Int = tr0_var601 - tr0_var599;
-                        var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                        var tr0_var619: Int = Math.floor(tr0_var619T);
-                        var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                        var diff3: Int = tr0_var600 - tr0_var598;
+                        var diff4: Int = tr0_var601 - tr0_var599;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var tr0_var623: Int = Math.floor(diff3 / 2.0);
                         var tr0_var624: Int = tr0_var599;
                         var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                         var tr0_var626: Bool = true;
                         if (tr0_var611) {
-                            for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                if (!tr0_var61(tr0_var624, tr0_var630)) {
+                            for (i in tr0_var598...(tr0_var600 + 1)) {
+                                if (!tr0_var61(tr0_var624, i)) {
                                     tr0_var626 = false;
                                     break;
                                 }
-                                var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                tr0_var623 = tr0_var633;
-                                if (tr0_var633 < 0) {
+                                var diff: Int = tr0_var623 - absDiff4;
+                                tr0_var623 = diff;
+                                if (diff < 0) {
                                     tr0_var624 += tr0_var625;
-                                    tr0_var623 += tr0_var614;
+                                    tr0_var623 += diff3;
                                 }
                             }
                         } else {
-                            for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                if (!tr0_var61(tr0_var640, tr0_var624)) {
+                            for (i in tr0_var598...(tr0_var600 + 1)) {
+                                if (!tr0_var61(i, tr0_var624)) {
                                     tr0_var626 = false;
                                     break;
                                 }
-                                var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                tr0_var623 = tr0_var643;
-                                if (tr0_var643 < 0) {
+                                var diff: Int = tr0_var623 - absDiff4;
+                                tr0_var623 = diff;
+                                if (diff < 0) {
                                     tr0_var624 += tr0_var625;
-                                    tr0_var623 += tr0_var614;
+                                    tr0_var623 += diff3;
                                 }
                             }
                         }
@@ -711,29 +711,29 @@ class Blacksmith extends en.inter.Npc {
         } else {
             tr0_var361_2 = false;
         }
-        var flag37: Bool;
+        var inRange: Bool;
         if (tr0_var361_2) {
             var gameHero2: en.Hero = this._level.game.hero;
-            var value: Float;
+            var dist: Float;
             if (gameHero2 == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (gameHero2 == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value3: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                    var value4: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            flag37 = value <= 8.0;
+            inRange = dist <= 8.0;
         } else {
-            flag37 = false;
+            inRange = false;
         }
         var flag38: Bool;
-        if (flag37) {
+        if (inRange) {
             var gameHero3: en.Hero = this._level.game.hero;
             flag38 = gameHero3._level != null && (gameHero3._level == null ? null : gameHero3._level.map) != null && ((gameHero3._level == null ? null : gameHero3._level.map).hasColl(gameHero3.cx, gameHero3.cy + 1) && gameHero3.yr >= (gameHero3._level == null ? null : gameHero3._level.map).getGroundYr(gameHero3.cx, gameHero3.cy, gameHero3.xr, gameHero3.yr) && gameHero3.dy == 0.0 || !gameHero3.ignoreSlopes && Math.abs(gameHero3.dy) < 0.1 && ({ var slopeMap: LevelMap = (gameHero3._level == null ? null : gameHero3._level.map); var slopeX: Int = gameHero3.cx; var slopeY: Int = gameHero3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
@@ -745,85 +745,85 @@ class Blacksmith extends en.inter.Npc {
         var flag39: Bool;
         if (!this._level.game.hasCinematic()) {
             var gameHero4: en.Hero = this._level.game.hero;
-            var value5: Float;
+            var distSq: Float;
             if (gameHero4 == null) {
-                value5 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value6: Float = this.cx + this.xr - (gameHero4.cx + gameHero4.xr);
-                var value7: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero4.cy + gameHero4.yr - 0.020833333333333332 * gameHero4.hei);
-                value5 = value6 * value6 + value7 * value7;
+                var dx: Float = this.cx + this.xr - (gameHero4.cx + gameHero4.xr);
+                var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero4.cy + gameHero4.yr - 0.020833333333333332 * gameHero4.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            flag39 = value5 <= 169.0;
+            flag39 = distSq <= 169.0;
         } else {
             flag39 = false;
         }
         if (flag39) {
             var gameHero5: en.Hero = this._level.game.hero;
-            var tr1_var9: level.LevelMap;
-            var tr1_var129: level.LevelMap;
-            var tr1_var16: level.LevelMap;
-            var tr1_var215: level.LevelMap;
-            var tr1_var41: level.LevelTypes.SpotFlags;
-            var tr1_var231: level.LevelMap;
-            var tr1_var35: level.LevelMap;
-            var tr1_var322: level.LevelMap;
-            var tr1_var332: level.LevelTypes.SpotFlags;
+            var levelMap: level.LevelMap;
+            var levelMap2: level.LevelMap;
+            var levelMap3: level.LevelMap;
+            var levelMap4: level.LevelMap;
+            var fastSpot: level.LevelTypes.SpotFlags;
+            var levelMap5: level.LevelMap;
+            var levelMap6: level.LevelMap;
+            var levelMap7: level.LevelMap;
+            var fastSpot2: level.LevelTypes.SpotFlags;
             var tr1_var354: Int;
-            var tr1_var364: level.LevelMap;
-            var tr1_var397: level.LevelMap;
-            var tr1_var451: level.LevelMap;
-            var tr1_var461: level.LevelTypes.SpotFlags;
-            var tr1_var480: level.LevelMap;
-            var tr1_var516: level.LevelMap;
-            var tr1_var573: level.LevelMap;
-            var tr1_var584: level.LevelTypes.SpotFlags;
+            var levelMap8: level.LevelMap;
+            var levelMap9: level.LevelMap;
+            var levelMap10: level.LevelMap;
+            var fastSpot3: level.LevelTypes.SpotFlags;
+            var levelMap11: level.LevelMap;
+            var levelMap12: level.LevelMap;
+            var levelMap13: level.LevelMap;
+            var fastSpot4: level.LevelTypes.SpotFlags;
             var tr1_var615: Int;
             var tr1_rtFlag0:Bool = false;
             var tr1_rtLimit0:Null<Int> = null;
             var tr1_rtOwner0:Entity = this;
-            var tr1_var13: Bool;
+            var hasColl: Bool;
             if (Std.is(gameHero5, en.inter.Door) || Std.is(gameHero5, en.active.EtheralDoorSocle)) {
                 if (this._level == null) {
-                    tr1_var9 = null;
+                    levelMap = null;
                 } else {
-                    tr1_var9 = this._level.map;
+                    levelMap = this._level.map;
                 }
                 var tr1_eCx: Int = gameHero5.cx;
                 var tr1_eCy: Int = gameHero5.cy;
-                tr1_var13 = tr1_var9.hasColl(tr1_eCx, tr1_eCy);
+                hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
             } else {
-                tr1_var13 = false;
+                hasColl = false;
             }
-            if (tr1_var13) {
+            if (hasColl) {
                 tr1_var361_2 = super.sightCheckCase(gameHero5.cx - 1, gameHero5.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero5.cx + 1, gameHero5.cy, (null : Null<Int>));
             } else {
-                var tr1_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var tr1_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var tr1_var115: Int = Std.int((gameHero5.cx + gameHero5.xr) * 24.0 / 24.0);
-                var tr1_var126: Int = Std.int(((gameHero5.cy + gameHero5.yr) * 24.0 - gameHero5.hei * 0.5) / 24.0);
+                var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var gameHeroCx: Int = Std.int((gameHero5.cx + gameHero5.xr) * 24.0 / 24.0);
+                var gameHeroCenterCy: Int = Std.int(((gameHero5.cy + gameHero5.yr) * 24.0 - gameHero5.hei * 0.5) / 24.0);
                 if (tr1_rtLimit0 != null) {
-                    var tr1_var127: Int = tr1_var95;
-                    var tr1_var29: Int = tr1_var106;
-                    var tr1_var30: Int = tr1_var115;
-                    var tr1_var31: Int = tr1_var126;
+                    var tr1_var127: Int = cx;
+                    var tr1_var29: Int = centerCy;
+                    var tr1_var30: Int = gameHeroCx;
+                    var tr1_var31: Int = gameHeroCenterCy;
                     if ((this : Entity)._level == null) {
-                        tr1_var129 = null;
+                        levelMap2 = null;
                     } else {
-                        tr1_var129 = (this : Entity)._level.map;
+                        levelMap2 = (this : Entity)._level.map;
                     }
                     var tr1_var37: Bool;
-                    if (!(tr1_var95 >= 0 && tr1_var95 < tr1_var129.wid && tr1_var106 >= 0 && tr1_var106 < tr1_var129.hei) || tr1_var129.hasColl(tr1_var95, tr1_var106) && tr1_var129.collisions[tr1_var95 + tr1_var106 * tr1_var129.wid] & 4 == 0) {
+                    if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (tr1_rtFlag0) {
                             if ((this : Entity)._level == null) {
-                                tr1_var16 = null;
+                                levelMap3 = null;
                             } else {
-                                tr1_var16 = (this : Entity)._level.map;
+                                levelMap3 = (this : Entity)._level.map;
                             }
-                            if (tr1_var95 >= 0 && tr1_var95 < tr1_var16.wid && tr1_var106 >= 0 && tr1_var106 < tr1_var16.hei) {
-                                if (tr1_var16.collisions[tr1_var95 + tr1_var106 * tr1_var16.wid] & 8 != 0) {
-                                    if (tr1_var16.hasColl(tr1_var95, tr1_var106 + 1)) {
-                                        var tr1_rtIndex = tr1_var106 - 1;
-                                        tr1_var37 = tr1_var95 >= 0 && tr1_var95 < tr1_var16.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var16.hei && tr1_var16.collisions[tr1_var95 + (tr1_rtIndex) * tr1_var16.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                        var tr1_rtIndex = centerCy - 1;
+                                        tr1_var37 = cx >= 0 && cx < levelMap3.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap3.hei && levelMap3.collisions[cx + (tr1_rtIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         tr1_var37 = true;
                                     }
@@ -842,17 +842,17 @@ class Blacksmith extends en.inter.Npc {
                     var tr1_var40: Bool;
                     if (!tr1_var37) {
                         if ((this : Entity)._level == null) {
-                            tr1_var215 = null;
+                            levelMap4 = null;
                         } else {
-                            tr1_var215 = (this : Entity)._level.map;
+                            levelMap4 = (this : Entity)._level.map;
                         }
                         var tr1_var217: Int = cast(tr1_rtLimit0, Int);
-                        var tr1_var220: Int = tr1_var95 + tr1_var106 * tr1_var215.wid;
-                        if (tr1_var220 >= tr1_var215.fastSpots.length) {
+                        var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             tr1_var40 = false;
                         } else {
-                            tr1_var41 = tr1_var215.fastSpots[tr1_var220];
-                            if (tr1_var41 != null && (tr1_var217 > 31 ? tr1_var41.high : tr1_var41.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                            fastSpot = levelMap4.fastSpots[cellIdx];
+                            if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
                         }
                     } else {
                         tr1_var40 = true;
@@ -860,23 +860,23 @@ class Blacksmith extends en.inter.Npc {
                     var tr1_var341: Bool;
                     if (tr1_var40) {
                         if ((this : Entity)._level == null) {
-                            tr1_var231 = null;
+                            levelMap5 = null;
                         } else {
-                            tr1_var231 = (this : Entity)._level.map;
+                            levelMap5 = (this : Entity)._level.map;
                         }
                         var tr1_var44: Bool;
-                        if (!(tr1_var115 >= 0 && tr1_var115 < tr1_var231.wid && tr1_var126 >= 0 && tr1_var126 < tr1_var231.hei) || tr1_var231.hasColl(tr1_var115, tr1_var126) && tr1_var231.collisions[tr1_var115 + tr1_var126 * tr1_var231.wid] & 4 == 0) {
+                        if (!(gameHeroCx >= 0 && gameHeroCx < levelMap5.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap5.hei) || levelMap5.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap5.collisions[gameHeroCx + gameHeroCenterCy * levelMap5.wid] & 4 == 0) {
                             if (tr1_rtFlag0) {
                                 if ((this : Entity)._level == null) {
-                                    tr1_var35 = null;
+                                    levelMap6 = null;
                                 } else {
-                                    tr1_var35 = (this : Entity)._level.map;
+                                    levelMap6 = (this : Entity)._level.map;
                                 }
-                                if (tr1_var115 >= 0 && tr1_var115 < tr1_var35.wid && tr1_var126 >= 0 && tr1_var126 < tr1_var35.hei) {
-                                    if (tr1_var35.collisions[tr1_var115 + tr1_var126 * tr1_var35.wid] & 8 != 0) {
-                                        if (tr1_var35.hasColl(tr1_var115, tr1_var126 + 1)) {
-                                            var tr1_rtIndex = tr1_var126 - 1;
-                                            tr1_var44 = tr1_var115 >= 0 && tr1_var115 < tr1_var35.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var35.hei && tr1_var35.collisions[tr1_var115 + (tr1_rtIndex) * tr1_var35.wid] & 512 != 0;
+                                if (gameHeroCx >= 0 && gameHeroCx < levelMap6.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap6.hei) {
+                                    if (levelMap6.collisions[gameHeroCx + gameHeroCenterCy * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
+                                            var tr1_rtIndex = gameHeroCenterCy - 1;
+                                            tr1_var44 = gameHeroCx >= 0 && gameHeroCx < levelMap6.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap6.hei && levelMap6.collisions[gameHeroCx + (tr1_rtIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             tr1_var44 = true;
                                         }
@@ -895,17 +895,17 @@ class Blacksmith extends en.inter.Npc {
                         var tr1_var45: Bool;
                         if (!tr1_var44) {
                             if ((this : Entity)._level == null) {
-                                tr1_var322 = null;
+                                levelMap7 = null;
                             } else {
-                                tr1_var322 = (this : Entity)._level.map;
+                                levelMap7 = (this : Entity)._level.map;
                             }
                             var tr1_var324: Int = cast(tr1_rtLimit0, Int);
-                            var tr1_var327: Int = tr1_var115 + tr1_var126 * tr1_var322.wid;
-                            if (tr1_var327 >= tr1_var322.fastSpots.length) {
+                            var cellIdx: Int = gameHeroCx + gameHeroCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 tr1_var45 = false;
                             } else {
-                                tr1_var332 = tr1_var322.fastSpots[tr1_var327];
-                                if (tr1_var332 != null && (tr1_var324 > 31 ? tr1_var332.high : tr1_var332.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                                fastSpot2 = levelMap7.fastSpots[cellIdx];
+                                if (fastSpot2 != null && (tr1_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
                             }
                         } else {
                             tr1_var45 = true;
@@ -917,16 +917,16 @@ class Blacksmith extends en.inter.Npc {
                     if (tr1_var341) {
                         tr1_var361_2 = false;
                     } else {
-                        var tr1_var344: Int = tr1_var126 - tr1_var106;
-                        var tr1_var345: Int = tr1_var115 - tr1_var95;
-                        var tr1_var347: Int = (tr1_var344 < 0 ? -tr1_var344 : tr1_var344);
-                        var tr1_var349: Int = (tr1_var345 < 0 ? -tr1_var345 : tr1_var345);
-                        var tr1_var350: Bool = tr1_var347 > tr1_var349;
+                        var diff: Int = gameHeroCenterCy - centerCy;
+                        var diff2: Int = gameHeroCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var tr1_var350: Bool = absDiff > absDiff2;
                         if (tr1_var350) {
-                            tr1_var127 = tr1_var106;
-                            tr1_var29 = tr1_var95;
-                            tr1_var30 = tr1_var126;
-                            tr1_var31 = tr1_var115;
+                            tr1_var127 = centerCy;
+                            tr1_var29 = cx;
+                            tr1_var30 = gameHeroCenterCy;
+                            tr1_var31 = gameHeroCx;
                         }
                         if (tr1_var30 < tr1_var127) {
                             var tr1_var351: Int = tr1_var127;
@@ -936,34 +936,34 @@ class Blacksmith extends en.inter.Npc {
                             tr1_var29 = tr1_var31;
                             tr1_var31 = tr1_var352;
                         }
-                        var tr1_var353: Int = tr1_var30 - tr1_var127;
-                        var tr1_var354: Int = tr1_var31 - tr1_var29;
-                        var tr1_var356T: Int = (tr1_var354 < 0 ? -tr1_var354 : tr1_var354);
-                        var tr1_var356: Int = Math.floor(tr1_var356T);
-                        var tr1_var360: Int = Math.floor(tr1_var353 / 2.0);
+                        var diff3: Int = tr1_var30 - tr1_var127;
+                        var diff4: Int = tr1_var31 - tr1_var29;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var tr1_var360: Int = Math.floor(diff3 / 2.0);
                         var tr1_var49: Int = tr1_var29;
                         var tr1_var50: Int = (tr1_var29 < tr1_var31 ? 1 : -1);
                         var tr1_var361: Bool = true;
                         if (tr1_var350) {
-                            for (tr1_var362 in tr1_var127...(tr1_var30 + 1)) {
+                            for (i in tr1_var127...(tr1_var30 + 1)) {
                                 if (tr1_rtOwner0._level == null) {
-                                    tr1_var364 = null;
+                                    levelMap8 = null;
                                 } else {
-                                    tr1_var364 = tr1_rtOwner0._level.map;
+                                    levelMap8 = tr1_rtOwner0._level.map;
                                 }
                                 var tr1_var58: Bool;
-                                if (!(tr1_var49 >= 0 && tr1_var49 < tr1_var364.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var364.hei) || (tr1_var49 >= 0 && tr1_var49 < tr1_var364.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var364.hei ? tr1_var364.collisions[tr1_var49 + tr1_var362 * tr1_var364.wid] & 1 != 0 : true) && tr1_var364.collisions[tr1_var49 + tr1_var362 * tr1_var364.wid] & 4 == 0) {
+                                if (!(tr1_var49 >= 0 && tr1_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr1_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr1_var49 + i * levelMap8.wid] & 4 == 0) {
                                     if (tr1_rtFlag0) {
                                         if (tr1_rtOwner0._level == null) {
-                                            tr1_var397 = null;
+                                            levelMap9 = null;
                                         } else {
-                                            tr1_var397 = tr1_rtOwner0._level.map;
+                                            levelMap9 = tr1_rtOwner0._level.map;
                                         }
-                                        if (tr1_var49 >= 0 && tr1_var49 < tr1_var397.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var397.hei) {
-                                            if (tr1_var397.collisions[tr1_var49 + tr1_var362 * tr1_var397.wid] & 8 != 0) {
-                                                if (tr1_var397.hasColl(tr1_var49, tr1_var362 + 1)) {
-                                                    var tr1_rtIndex = tr1_var362 - 1;
-                                                    tr1_var58 = tr1_var49 >= 0 && tr1_var49 < tr1_var397.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var397.hei && tr1_var397.collisions[tr1_var49 + (tr1_rtIndex) * tr1_var397.wid] & 512 != 0;
+                                        if (tr1_var49 >= 0 && tr1_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                            if (levelMap9.collisions[tr1_var49 + i * levelMap9.wid] & 8 != 0) {
+                                                if (levelMap9.hasColl(tr1_var49, i + 1)) {
+                                                    var tr1_rtIndex = i - 1;
+                                                    tr1_var58 = tr1_var49 >= 0 && tr1_var49 < levelMap9.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap9.hei && levelMap9.collisions[tr1_var49 + (tr1_rtIndex) * levelMap9.wid] & 512 != 0;
                                                 } else {
                                                     tr1_var58 = true;
                                                 }
@@ -982,17 +982,17 @@ class Blacksmith extends en.inter.Npc {
                                 var tr1_var60: Bool;
                                 if (!tr1_var58) {
                                     if (tr1_rtOwner0._level == null) {
-                                        tr1_var451 = null;
+                                        levelMap10 = null;
                                     } else {
-                                        tr1_var451 = tr1_rtOwner0._level.map;
+                                        levelMap10 = tr1_rtOwner0._level.map;
                                     }
                                     var tr1_var453: Int = cast(tr1_rtLimit0, Int);
-                                    var tr1_var456: Int = tr1_var49 + tr1_var362 * tr1_var451.wid;
-                                    if (tr1_var456 >= tr1_var451.fastSpots.length) {
+                                    var cellIdx: Int = tr1_var49 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         tr1_var60 = false;
                                     } else {
-                                        tr1_var461 = tr1_var451.fastSpots[tr1_var456];
-                                        if (tr1_var461 != null && (tr1_var453 > 31 ? tr1_var461.high : tr1_var461.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
+                                        if (fastSpot3 != null && (tr1_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
                                     }
                                 } else {
                                     tr1_var60 = true;
@@ -1001,33 +1001,33 @@ class Blacksmith extends en.inter.Npc {
                                     tr1_var361 = false;
                                     break;
                                 }
-                                var tr1_var471: Int = tr1_var360 - tr1_var356;
-                                tr1_var360 = tr1_var471;
-                                if (tr1_var471 < 0) {
+                                var diff: Int = tr1_var360 - absDiff4;
+                                tr1_var360 = diff;
+                                if (diff < 0) {
                                     tr1_var49 += tr1_var50;
-                                    tr1_var360 += tr1_var353;
+                                    tr1_var360 += diff3;
                                 }
                             }
                         } else {
-                            for (tr1_var478 in tr1_var127...(tr1_var30 + 1)) {
+                            for (i in tr1_var127...(tr1_var30 + 1)) {
                                 if (tr1_rtOwner0._level == null) {
-                                    tr1_var480 = null;
+                                    levelMap11 = null;
                                 } else {
-                                    tr1_var480 = tr1_rtOwner0._level.map;
+                                    levelMap11 = tr1_rtOwner0._level.map;
                                 }
                                 var tr1_var571: Bool;
-                                if (!(tr1_var478 >= 0 && tr1_var478 < tr1_var480.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var480.hei) || (tr1_var478 >= 0 && tr1_var478 < tr1_var480.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var480.hei ? tr1_var480.collisions[tr1_var478 + tr1_var49 * tr1_var480.wid] & 1 != 0 : true) && tr1_var480.collisions[tr1_var478 + tr1_var49 * tr1_var480.wid] & 4 == 0) {
+                                if (!(i >= 0 && i < levelMap11.wid && tr1_var49 >= 0 && tr1_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr1_var49 >= 0 && tr1_var49 < levelMap11.hei ? levelMap11.collisions[i + tr1_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr1_var49 * levelMap11.wid] & 4 == 0) {
                                     if (tr1_rtFlag0) {
                                         if (tr1_rtOwner0._level == null) {
-                                            tr1_var516 = null;
+                                            levelMap12 = null;
                                         } else {
-                                            tr1_var516 = tr1_rtOwner0._level.map;
+                                            levelMap12 = tr1_rtOwner0._level.map;
                                         }
-                                        if (tr1_var478 >= 0 && tr1_var478 < tr1_var516.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var516.hei) {
-                                            if (tr1_var516.collisions[tr1_var478 + tr1_var49 * tr1_var516.wid] & 8 != 0) {
-                                                if (tr1_var516.hasColl(tr1_var478, tr1_var49 + 1)) {
+                                        if (i >= 0 && i < levelMap12.wid && tr1_var49 >= 0 && tr1_var49 < levelMap12.hei) {
+                                            if (levelMap12.collisions[i + tr1_var49 * levelMap12.wid] & 8 != 0) {
+                                                if (levelMap12.hasColl(i, tr1_var49 + 1)) {
                                                     var tr1_rtIndex = tr1_var49 - 1;
-                                                    tr1_var571 = tr1_var478 >= 0 && tr1_var478 < tr1_var516.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var516.hei && tr1_var516.collisions[tr1_var478 + (tr1_rtIndex) * tr1_var516.wid] & 512 != 0;
+                                                    tr1_var571 = i >= 0 && i < levelMap12.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap12.hei && levelMap12.collisions[i + (tr1_rtIndex) * levelMap12.wid] & 512 != 0;
                                                 } else {
                                                     tr1_var571 = true;
                                                 }
@@ -1046,17 +1046,17 @@ class Blacksmith extends en.inter.Npc {
                                 var tr1_var581: Bool;
                                 if (!tr1_var571) {
                                     if (tr1_rtOwner0._level == null) {
-                                        tr1_var573 = null;
+                                        levelMap13 = null;
                                     } else {
-                                        tr1_var573 = tr1_rtOwner0._level.map;
+                                        levelMap13 = tr1_rtOwner0._level.map;
                                     }
                                     var tr1_var575: Int = cast(tr1_rtLimit0, Int);
-                                    var tr1_var578: Int = tr1_var478 + tr1_var49 * tr1_var573.wid;
-                                    if (tr1_var578 >= tr1_var573.fastSpots.length) {
+                                    var cellIdx: Int = i + tr1_var49 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         tr1_var581 = false;
                                     } else {
-                                        tr1_var584 = tr1_var573.fastSpots[tr1_var578];
-                                        if (tr1_var584 != null && (tr1_var575 > 31 ? tr1_var584.high : tr1_var584.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
+                                        if (fastSpot4 != null && (tr1_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
                                     }
                                 } else {
                                     tr1_var581 = true;
@@ -1065,35 +1065,35 @@ class Blacksmith extends en.inter.Npc {
                                     tr1_var361 = false;
                                     break;
                                 }
-                                var tr1_var594: Int = tr1_var360 - tr1_var356;
-                                tr1_var360 = tr1_var594;
-                                if (tr1_var594 < 0) {
+                                var diff: Int = tr1_var360 - absDiff4;
+                                tr1_var360 = diff;
+                                if (diff < 0) {
                                     tr1_var49 += tr1_var50;
-                                    tr1_var360 += tr1_var353;
+                                    tr1_var360 += diff3;
                                 }
                             }
                         }
                         tr1_var361_2 = tr1_var361;
                     }
                 } else {
-                    var tr1_var598: Int = tr1_var95;
-                    var tr1_var599: Int = tr1_var106;
-                    var tr1_var600: Int = tr1_var115;
-                    var tr1_var601: Int = tr1_var126;
+                    var tr1_var598: Int = cx;
+                    var tr1_var599: Int = centerCy;
+                    var tr1_var600: Int = gameHeroCx;
+                    var tr1_var601: Int = gameHeroCenterCy;
                     var tr1_var61: ((Int, Int) -> Bool) = (tr1_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (!(tr1_var61(tr1_var95, tr1_var106) && tr1_var61(tr1_var115, tr1_var126))) {
+                    if (!(tr1_var61(cx, centerCy) && tr1_var61(gameHeroCx, gameHeroCenterCy))) {
                         tr1_var361_2 = false;
                     } else {
-                        var tr1_var605: Int = tr1_var126 - tr1_var106;
-                        var tr1_var606: Int = tr1_var115 - tr1_var95;
-                        var tr1_var608: Int = (tr1_var605 < 0 ? -tr1_var605 : tr1_var605);
-                        var tr1_var610: Int = (tr1_var606 < 0 ? -tr1_var606 : tr1_var606);
-                        var tr1_var611: Bool = tr1_var608 > tr1_var610;
+                        var diff: Int = gameHeroCenterCy - centerCy;
+                        var diff2: Int = gameHeroCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var tr1_var611: Bool = absDiff > absDiff2;
                         if (tr1_var611) {
-                            tr1_var598 = tr1_var106;
-                            tr1_var599 = tr1_var95;
-                            tr1_var600 = tr1_var126;
-                            tr1_var601 = tr1_var115;
+                            tr1_var598 = centerCy;
+                            tr1_var599 = cx;
+                            tr1_var600 = gameHeroCenterCy;
+                            tr1_var601 = gameHeroCx;
                         }
                         if (tr1_var600 < tr1_var598) {
                             var tr1_var612: Int = tr1_var598;
@@ -1103,38 +1103,38 @@ class Blacksmith extends en.inter.Npc {
                             tr1_var599 = tr1_var601;
                             tr1_var601 = tr1_var613;
                         }
-                        var tr1_var614: Int = tr1_var600 - tr1_var598;
-                        var tr1_var615: Int = tr1_var601 - tr1_var599;
-                        var tr1_var619T: Int = (tr1_var615 < 0 ? -tr1_var615 : tr1_var615);
-                        var tr1_var619: Int = Math.floor(tr1_var619T);
-                        var tr1_var623: Int = Math.floor(tr1_var614 / 2.0);
+                        var diff3: Int = tr1_var600 - tr1_var598;
+                        var diff4: Int = tr1_var601 - tr1_var599;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var tr1_var623: Int = Math.floor(diff3 / 2.0);
                         var tr1_var624: Int = tr1_var599;
                         var tr1_var625: Int = (tr1_var599 < tr1_var601 ? 1 : -1);
                         var tr1_var626: Bool = true;
                         if (tr1_var611) {
-                            for (tr1_var630 in tr1_var598...(tr1_var600 + 1)) {
-                                if (!tr1_var61(tr1_var624, tr1_var630)) {
+                            for (i in tr1_var598...(tr1_var600 + 1)) {
+                                if (!tr1_var61(tr1_var624, i)) {
                                     tr1_var626 = false;
                                     break;
                                 }
-                                var tr1_var633: Int = tr1_var623 - tr1_var619;
-                                tr1_var623 = tr1_var633;
-                                if (tr1_var633 < 0) {
+                                var diff: Int = tr1_var623 - absDiff4;
+                                tr1_var623 = diff;
+                                if (diff < 0) {
                                     tr1_var624 += tr1_var625;
-                                    tr1_var623 += tr1_var614;
+                                    tr1_var623 += diff3;
                                 }
                             }
                         } else {
-                            for (tr1_var640 in tr1_var598...(tr1_var600 + 1)) {
-                                if (!tr1_var61(tr1_var640, tr1_var624)) {
+                            for (i in tr1_var598...(tr1_var600 + 1)) {
+                                if (!tr1_var61(i, tr1_var624)) {
                                     tr1_var626 = false;
                                     break;
                                 }
-                                var tr1_var643: Int = tr1_var623 - tr1_var619;
-                                tr1_var623 = tr1_var643;
-                                if (tr1_var643 < 0) {
+                                var diff: Int = tr1_var623 - absDiff4;
+                                tr1_var623 = diff;
+                                if (diff < 0) {
                                     tr1_var624 += tr1_var625;
-                                    tr1_var623 += tr1_var614;
+                                    tr1_var623 += diff3;
                                 }
                             }
                         }

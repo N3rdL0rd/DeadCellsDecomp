@@ -72,8 +72,8 @@ class TwitchMessage {
                 }
             }
             var charAt: String = this.rawMsg.charAt(i);
-            var str: String = ret + charAt;
-            ret = str;
+            var ret2: String = ret + charAt;
+            ret = ret2;
             i++;
         }
         return ret;

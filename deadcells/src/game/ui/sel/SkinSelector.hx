@@ -64,7 +64,7 @@ class SkinSelector extends GridSelector {
         var i: Int = 0;
         this.skinContainer = new h2d.Object(this.root);
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.load("atlas/heroSkins_tracks.json"));
-        var get2: SpriteLib = Assets.lib.get("atlas/heroSkins.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/heroSkins.atlas");
         var centerFactorX: Null<Float> = 0.5;
         var centerFactorY: Null<Float> = 0.5;
         var zzSmooth0: Null<Bool> = null;
@@ -75,7 +75,7 @@ class SkinSelector extends GridSelector {
         if (centerFactorX == null) {
             centerFactorX = 0.0;
         }
-        var hSprite: HSprite = new HSprite(get2, "beheaded_idle", 0);
+        var hSprite: HSprite = new HSprite(lib, "beheaded_idle", 0);
         if (skinContainer2 != null) {
             skinContainer2.addChild(hSprite);
         }
@@ -149,8 +149,8 @@ class SkinSelector extends GridSelector {
             var me: pr.Game;
             me = pr.Game.ME;
             if (me.user.itemMeta.hasUnlockedItem(s.item)) {
-                var get3: SpriteLib;
-                get3 = Assets.lib.get("atlas/heroSkins.atlas");
+                var lib: SpriteLib;
+                lib = Assets.lib.get("atlas/heroSkins.atlas");
                 var centerFactorX2: Null<Float>;
                 centerFactorX2 = 0.5;
                 var centerFactorY2: Null<Float>;
@@ -165,7 +165,7 @@ class SkinSelector extends GridSelector {
                     centerFactorX2 = 0.0;
                 }
                 var hSprite2: HSprite;
-                hSprite2 = new HSprite(get3, s.model + "_idle", 0);
+                hSprite2 = new HSprite(lib, s.model + "_idle", 0);
                 if (skinContainer3 != null) {
                     skinContainer3.addChild(hSprite2);
                 }
@@ -990,32 +990,32 @@ class SkinSelector extends GridSelector {
                                             var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                             var kind9: tool.InventItemKind = fromItem2.kind;
                                             switch (kind9) {
-                                                case Weapon(enumParam3478):
-                                                    enumParam = enumParam3478;
-                                                case Active(enumParam3479):
-                                                    enumParam = enumParam3479;
-                                                case Talisman(enumParam3480):
-                                                    enumParam = enumParam3480;
-                                                case BagItem(enumParam3481):
-                                                    enumParam = enumParam3481;
+                                                case Weapon(id):
+                                                    enumParam = id;
+                                                case Active(id):
+                                                    enumParam = id;
+                                                case Talisman(id):
+                                                    enumParam = id;
+                                                case BagItem(id):
+                                                    enumParam = id;
                                                 case __D_Passive:
                                                     enumParam = null;
-                                                case Consumable(enumParam3482):
-                                                    enumParam = enumParam3482;
-                                                case PreciousLoot(enumParam3483):
-                                                    enumParam = enumParam3483;
-                                                case Meta(enumParam3484):
-                                                    enumParam = enumParam3484;
-                                                case Perk(enumParam3485):
-                                                    enumParam = enumParam3485;
-                                                case Skin(enumParam3486):
-                                                    enumParam = enumParam3486;
-                                                case Head(enumParam3487):
-                                                    enumParam = enumParam3487;
-                                                case Aspect(enumParam3488):
-                                                    enumParam = enumParam3488;
-                                                case BossRushStatueUnlock(enumParam3489):
-                                                    enumParam = enumParam3489;
+                                                case Consumable(id):
+                                                    enumParam = id;
+                                                case PreciousLoot(id):
+                                                    enumParam = id;
+                                                case Meta(id):
+                                                    enumParam = id;
+                                                case Perk(id):
+                                                    enumParam = id;
+                                                case Skin(id):
+                                                    enumParam = id;
+                                                case Head(id):
+                                                    enumParam = id;
+                                                case Aspect(id):
+                                                    enumParam = id;
+                                                case BossRushStatueUnlock(id):
+                                                    enumParam = id;
                                             }
                                             fromItem2._itemData = dataItem4.byId.get(enumParam);
                                         }
@@ -2592,32 +2592,32 @@ class SkinSelector extends GridSelector {
                                             var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                             var kind25: tool.InventItemKind = fromItem3.kind;
                                             switch (kind25) {
-                                                case Weapon(enumParam3490):
-                                                    enumParam = enumParam3490;
-                                                case Active(enumParam3491):
-                                                    enumParam = enumParam3491;
-                                                case Talisman(enumParam3492):
-                                                    enumParam = enumParam3492;
-                                                case BagItem(enumParam3493):
-                                                    enumParam = enumParam3493;
+                                                case Weapon(id):
+                                                    enumParam = id;
+                                                case Active(id):
+                                                    enumParam = id;
+                                                case Talisman(id):
+                                                    enumParam = id;
+                                                case BagItem(id):
+                                                    enumParam = id;
                                                 case __D_Passive:
                                                     enumParam = null;
-                                                case Consumable(enumParam3494):
-                                                    enumParam = enumParam3494;
-                                                case PreciousLoot(enumParam3495):
-                                                    enumParam = enumParam3495;
-                                                case Meta(enumParam3496):
-                                                    enumParam = enumParam3496;
-                                                case Perk(enumParam3497):
-                                                    enumParam = enumParam3497;
-                                                case Skin(enumParam3498):
-                                                    enumParam = enumParam3498;
-                                                case Head(enumParam3499):
-                                                    enumParam = enumParam3499;
-                                                case Aspect(enumParam3500):
-                                                    enumParam = enumParam3500;
-                                                case BossRushStatueUnlock(enumParam3501):
-                                                    enumParam = enumParam3501;
+                                                case Consumable(id):
+                                                    enumParam = id;
+                                                case PreciousLoot(id):
+                                                    enumParam = id;
+                                                case Meta(id):
+                                                    enumParam = id;
+                                                case Perk(id):
+                                                    enumParam = id;
+                                                case Skin(id):
+                                                    enumParam = id;
+                                                case Head(id):
+                                                    enumParam = id;
+                                                case Aspect(id):
+                                                    enumParam = id;
+                                                case BossRushStatueUnlock(id):
+                                                    enumParam = id;
                                             }
                                             fromItem3._itemData = dataItem8.byId.get(enumParam);
                                         }

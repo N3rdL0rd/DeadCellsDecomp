@@ -179,11 +179,11 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
     }, 0, null);
         this.cm.__add(() -> {
-        var value3: Float = (portal[0].cx + portal[0].xr) * 24.0 / 24.0;
+        var targetCellX: Float = (portal[0].cx + portal[0].xr) * 24.0 / 24.0;
         var heroCx: Int = this.hero.cx;
         var heroXr: Float = this.hero.xr;
-        var value4: Float = Math.abs((value3 - (heroCx + heroXr - 0.5)) / 18.0);
-        timeToFly = value4;
+        var timeToFly2: Float = Math.abs((targetCellX - (heroCx + heroXr - 0.5)) / 18.0);
+        timeToFly = timeToFly2;
         return;
     }, 0, null);
         this.cm.__add(() -> {

@@ -15,8 +15,8 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
         }
         this.onSwapCreate();
         if (this.owner.cd.has("snakeSwordCritTime")) {
-            var get2: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("snakeSwordCritTime"));
-            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("snakeSwordCritTime"));
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             super.setCritFeedback(frames / this.owner.cd.baseFps);
         }
     }
@@ -62,12 +62,12 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
             if (this.owner.cd.has("snakeSwordCycle" + i)) {
                 var ownerCd: tool.Cooldown;
                 ownerCd = this.owner.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = ownerCd.fastCheck.get(ownerCd.key("snakeSwordCycle" + i));
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = ownerCd.fastCheck.get(ownerCd.key("snakeSwordCycle" + i));
+                if (toolCdInst != null) {
+                    ownerCd.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    ownerCd.fastCheck.remove(toolCdInst.k);
                 }
                 return i;
             }

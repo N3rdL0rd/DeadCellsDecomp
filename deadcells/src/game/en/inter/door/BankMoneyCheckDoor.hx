@@ -90,8 +90,8 @@ class BankMoneyCheckDoor extends en.inter.Door {
             } else {
                 var fx2: Fx;
                 fx2 = this._level.fx;
-                var get2: Int;
-                get2 = cast(Text.COLORS.get("GO"), Int);
+                var color: Int;
+                color = cast(Text.COLORS.get("GO"), Int);
                 var value: Null<Float>;
                 value = 0.025;
                 var value2: Null<Float>;
@@ -102,7 +102,7 @@ class BankMoneyCheckDoor extends en.inter.Door {
                 if (value == null) {
                     value = 0.35;
                 }
-                fx2.customMask(get2, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
+                fx2.customMask(color, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
                 this._level.lAudio.playEvent(this.repaymentSound, null, null, null);
             }
             return;

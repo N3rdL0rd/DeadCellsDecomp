@@ -35,33 +35,33 @@ class Parallax extends h2d.Object {
             this.posChanged = true;
             @:bypassAccessor this.y = y;
         } else {
-            var value: Float = Math.round((x1 - x0) * this.scrollX + x0);
+            var limitBoundsXMin3: Float = Math.round((x1 - x0) * this.scrollX + x0);
             var limitBoundsXMin: Float = this.limitBounds.xMin;
             var limitBoundsXMax: Float = this.limitBounds.xMax;
             this.posChanged = true;
             var limitBoundsXMin2: Float;
-            if (value < limitBoundsXMin) {
+            if (limitBoundsXMin3 < limitBoundsXMin) {
                 limitBoundsXMin2 = limitBoundsXMin;
             } else {
-                if (limitBoundsXMax < value) {
+                if (limitBoundsXMax < limitBoundsXMin3) {
                     limitBoundsXMin2 = limitBoundsXMax;
                 } else {
-                    limitBoundsXMin2 = value;
+                    limitBoundsXMin2 = limitBoundsXMin3;
                 }
             }
             @:bypassAccessor this.x = limitBoundsXMin2;
-            var value2: Float = Math.round((y1 - y0) * this.scrollY + y0);
+            var limitBoundsYMin3: Float = Math.round((y1 - y0) * this.scrollY + y0);
             var limitBoundsYMin: Float = this.limitBounds.yMin;
             var limitBoundsYMax: Float = this.limitBounds.yMax;
             this.posChanged = true;
             var limitBoundsYMin2: Float;
-            if (value2 < limitBoundsYMin) {
+            if (limitBoundsYMin3 < limitBoundsYMin) {
                 limitBoundsYMin2 = limitBoundsYMin;
             } else {
-                if (limitBoundsYMax < value2) {
+                if (limitBoundsYMax < limitBoundsYMin3) {
                     limitBoundsYMin2 = limitBoundsYMax;
                 } else {
-                    limitBoundsYMin2 = value2;
+                    limitBoundsYMin2 = limitBoundsYMin3;
                 }
             }
             @:bypassAccessor this.y = limitBoundsYMin2;

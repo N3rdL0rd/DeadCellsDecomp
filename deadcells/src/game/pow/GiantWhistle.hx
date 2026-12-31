@@ -50,12 +50,12 @@ class GiantWhistle extends Power {
                     fx2 = this.owner._level.fx;
                     var target4: Entity;
                     target4 = this.target;
-                    var value: Float;
-                    value = target4.cx + target4.xr;
+                    var targetCellX: Float;
+                    targetCellX = target4.cx + target4.xr;
                     var target2: Entity;
                     target2 = this.target;
-                    var value2: Float;
-                    value2 = target2.cy + target2.yr;
+                    var targetCellY: Float;
+                    targetCellY = target2.cy + target2.yr;
                     var itemData: Rows.ItemRow2;
                     if (this.item == null) {
                         itemData = null;
@@ -64,7 +64,7 @@ class GiantWhistle extends Power {
                         item3 = this.item;
                         itemData = (cast item3.getItemData());
                     }
-                    fx2.giantShoryuken(value * 24.0, value2 * 24.0, cast(itemData.props.duration, Float) / 2.0, this.target);
+                    fx2.giantShoryuken(targetCellX * 24.0, targetCellY * 24.0, cast(itemData.props.duration, Float) / 2.0, this.target);
                     this.shoryuken(this.target);
                     (cast this.owner : en.Hero).activeSkillsManager.onSkillSuccess(this.item, this.item.posID);
                     if (this.item.hasAffix("Echo")) {
@@ -125,12 +125,12 @@ class GiantWhistle extends Power {
                     fx3 = this.owner._level.fx;
                     var target6: Entity;
                     target6 = this.target;
-                    var value4: Float;
-                    value4 = target6.cx + target6.xr;
+                    var targetCellX: Float;
+                    targetCellX = target6.cx + target6.xr;
                     var target7: Entity;
                     target7 = this.target;
-                    var value5: Float;
-                    value5 = target7.cy + target7.yr;
+                    var targetCellY: Float;
+                    targetCellY = target7.cy + target7.yr;
                     var itemData3: Rows.ItemRow2;
                     if (this.item == null) {
                         itemData3 = null;
@@ -139,7 +139,7 @@ class GiantWhistle extends Power {
                         item5 = this.item;
                         itemData3 = (cast item5.getItemData());
                     }
-                    fx3.giantShoryuken(value4 * 24.0, value5 * 24.0, cast(itemData3.props.duration, Float) / 2.0, this.target, true);
+                    fx3.giantShoryuken(targetCellX * 24.0, targetCellY * 24.0, cast(itemData3.props.duration, Float) / 2.0, this.target, true);
                     this.shoryuken(this.target);
                     if (!this.destroyed) {
                         this.destroyed = true;
@@ -198,11 +198,11 @@ class GiantWhistle extends Power {
             var flag: Bool;
             if (element1.life > 0 && !element1.destroyed && element1._targetable && this.owner.isOpponent(element1) && element1.canBeDetected()) {
                 var viewport: Viewport = this.owner._level.viewport;
-                var value: Float = (element1.cx + element1.xr) * 24.0 - viewport.x;
+                var dx: Float = (element1.cx + element1.xr) * 24.0 - viewport.x;
                 var flag2: Bool;
-                if ((value < 0.0 ? -value : value) <= (viewport.wid >> 1 : Float)) {
-                    var value2: Float = (element1.cy + element1.yr) * 24.0 - element1.hei * 0.5 - viewport.y;
-                    flag2 = (value2 < 0.0 ? -value2 : value2) <= (viewport.hei >> 1 : Float);
+                if ((dx < 0.0 ? -dx : dx) <= (viewport.wid >> 1 : Float)) {
+                    var dy: Float = (element1.cy + element1.yr) * 24.0 - element1.hei * 0.5 - viewport.y;
+                    flag2 = (dy < 0.0 ? -dy : dy) <= (viewport.hei >> 1 : Float);
                 } else {
                     flag2 = false;
                 }
@@ -255,8 +255,8 @@ class GiantWhistle extends Power {
                                 if (flag3 || Cdb.NO_RANDOM) {
                                     life3 = life4[0];
                                 } else {
-                                    var value3: Float = life4[0] * (rand == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rand.rand() * 0.20000000000000007);
-                                    life3 = ((Type.typeof(life4[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3));
+                                    var rand: Float = life4[0] * (rand == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rand.rand() * 0.20000000000000007);
+                                    life3 = ((Type.typeof(life4[0]) == Type.ValueType.TInt ? Std.int((rand > 0.0 ? rand + 0.5 : (rand < 0.0 ? rand - 0.5 : 0.0))) : rand));
                                 }
                             } else {
                                 if (flag3) {
@@ -282,21 +282,21 @@ class GiantWhistle extends Power {
         });
         dh.score(function(element9) {
             var owner4: Entity = this.owner;
-            var value4: Float;
+            var dist: Float;
             if (owner4 == null) {
-                value4 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value5: Float;
+                var distSq: Float;
                 if (owner4 == null) {
-                    value5 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value6: Float = element9.cx + element9.xr - (owner4.cx + owner4.xr);
-                    var value7: Float = element9.cy + element9.yr - 0.020833333333333332 * element9.hei - (owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei);
-                    value5 = value6 * value6 + value7 * value7;
+                    var dx: Float = element9.cx + element9.xr - (owner4.cx + owner4.xr);
+                    var elementCenterY: Float = element9.cy + element9.yr - 0.020833333333333332 * element9.hei - (owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei);
+                    distSq = dx * dx + elementCenterY * elementCenterY;
                 }
-                value4 = Math.sqrt(value5);
+                dist = Math.sqrt(distSq);
             }
-            return -value4 / 4.0;
+            return -dist / 4.0;
         });
         dh.score(function(element10) return (element10.affects[28].length <= 0 ? (element10.affects[5].length > 0 ? -100.0 : 0.0) : -100.0));
         dh.score(function(element11) return (element11.affects[23].length <= 0 ? (element11.affects[8].length > 0 ? -2.0 : 0.0) : -2.0));
@@ -377,18 +377,18 @@ class GiantWhistle extends Power {
             flag = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             var flag2: Bool;
             if (flag) {
-                var map: LevelMap;
-                map = this.owner._level.map;
+                var levelMap: LevelMap;
+                levelMap = this.owner._level.map;
                 var eCx: Int;
                 eCx = e.cx;
-                var n: Int;
-                n = e.cy + 1;
+                var belowECy: Int;
+                belowECy = e.cy + 1;
                 var flag3: Bool;
-                if (eCx >= 0 && eCx < map.wid && n >= 0 && n < map.hei) {
-                    if (map.collisions[eCx + n * map.wid] & 8 != 0) {
-                        if (map.hasColl(eCx, n + 1)) {
-                            var rpAbove = n - 1;
-                            flag3 = eCx >= 0 && eCx < map.wid && rpAbove >= 0 && rpAbove < map.hei && map.collisions[eCx + rpAbove * map.wid] & 512 != 0;
+                if (eCx >= 0 && eCx < levelMap.wid && belowECy >= 0 && belowECy < levelMap.hei) {
+                    if (levelMap.collisions[eCx + belowECy * levelMap.wid] & 8 != 0) {
+                        if (levelMap.hasColl(eCx, belowECy + 1)) {
+                            var rpAbove = belowECy - 1;
+                            flag3 = eCx >= 0 && eCx < levelMap.wid && rpAbove >= 0 && rpAbove < levelMap.hei && levelMap.collisions[eCx + rpAbove * levelMap.wid] & 512 != 0;
                         } else {
                             flag3 = true;
                         }
@@ -449,22 +449,22 @@ class GiantWhistle extends Power {
                 if (oth2 == e) {
                     continue;
                 }
-                var value2: Float;
+                var dist: Float;
                 if (e == null) {
-                    value2 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value3: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value3 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var rpHalf = 0.020833333333333332;
-                        var value4: Float;
-                        value4 = oth2.cx + oth2.xr - (e.cx + e.xr);
-                        var value5: Float;
-                        value5 = oth2.cy + oth2.yr - rpHalf * oth2.hei - (e.cy + e.yr - rpHalf * e.hei);
-                        value3 = value4 * value4 + value5 * value5;
+                        var dx: Float;
+                        dx = oth2.cx + oth2.xr - (e.cx + e.xr);
+                        var othCenterY: Float;
+                        othCenterY = oth2.cy + oth2.yr - rpHalf * oth2.hei - (e.cy + e.yr - rpHalf * e.hei);
+                        distSq = dx * dx + othCenterY * othCenterY;
                     }
-                    value2 = Math.sqrt(value3);
+                    dist = Math.sqrt(distSq);
                 }
                 var itemData4: Rows.ItemRow2;
                 if (this.item == null) {
@@ -474,7 +474,7 @@ class GiantWhistle extends Power {
                     item7 = this.item;
                     itemData4 = (cast item7.getItemData());
                 }
-                if (cast(itemData4.props.distance, Float) >= value2) {
+                if (cast(itemData4.props.distance, Float) >= dist) {
                     var itemData5: Rows.ItemRow2;
                     if (this.item == null) {
                         itemData5 = null;
@@ -486,8 +486,8 @@ class GiantWhistle extends Power {
                     var propsBump: Float;
                     propsBump = cast(itemData5.props.bump, Float);
                     var dir: Int = (oth2 == null ? e.dir : ((oth2.cx + oth2.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1));
-                    var value6: Float;
-                    value6 = propsBump * dir * (0.8 + Math.random() * 0.3999999999999999);
+                    var rand: Float;
+                    rand = propsBump * dir * (0.8 + Math.random() * 0.3999999999999999);
                     var itemData6: Rows.ItemRow2;
                     if (this.item == null) {
                         itemData6 = null;
@@ -496,7 +496,7 @@ class GiantWhistle extends Power {
                         item9 = this.item;
                         itemData6 = (cast item9.getItemData());
                     }
-                    oth2.bump(value6, -cast(itemData6.props.bump, Float) * (0.4 + Math.random() * 0.19999999999999996), null);
+                    oth2.bump(rand, -cast(itemData6.props.bump, Float) * (0.4 + Math.random() * 0.19999999999999996), null);
                     oth2.setAffectS(8, 0.5);
                 }
             }
@@ -534,22 +534,22 @@ class GiantWhistle extends Power {
             }
             if (flag4) {
                 for (entity in this.owner._level.listCurrentQuadElements) {
-                    var value7: Float;
+                    var dist: Float;
                     if (entity == null) {
-                        value7 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value8: Float;
+                        var distSq: Float;
                         if (entity == null) {
-                            value8 = 99999.0;
+                            distSq = 99999.0;
                         } else {
                             var rpHalf = 0.020833333333333332;
-                            var value9: Float;
-                            value9 = e.cx + e.xr - (entity.cx + entity.xr);
-                            var value10: Float;
-                            value10 = e.cy + e.yr - rpHalf * e.hei - (entity.cy + entity.yr - rpHalf * entity.hei);
-                            value8 = value9 * value9 + value10 * value10;
+                            var dx: Float;
+                            dx = e.cx + e.xr - (entity.cx + entity.xr);
+                            var eCenterY: Float;
+                            eCenterY = e.cy + e.yr - rpHalf * e.hei - (entity.cy + entity.yr - rpHalf * entity.hei);
+                            distSq = dx * dx + eCenterY * eCenterY;
                         }
-                        value7 = Math.sqrt(value8);
+                        dist = Math.sqrt(distSq);
                     }
                     var itemData7: Rows.ItemRow2;
                     if (this.item == null) {
@@ -559,7 +559,7 @@ class GiantWhistle extends Power {
                         item10 = this.item;
                         itemData7 = (cast item10.getItemData());
                     }
-                    if (value7 < cast(itemData7.props.distance, Float)) {
+                    if (dist < cast(itemData7.props.distance, Float)) {
                         var owner4: Entity;
                         owner4 = this.owner;
                         var item11: tool.InventItem;

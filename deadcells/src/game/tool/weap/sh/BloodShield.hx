@@ -32,23 +32,23 @@ class BloodShield extends tool.weap.BaseShield {
                 e2 = e.next();
                 var owner5: en.Hero;
                 owner5 = this.owner;
-                var value: Float;
+                var dist: Float;
                 if (e2 == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (e2 == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var heiScale: Float = 0.020833333333333332;
-                        var value3: Float = owner5.cx + owner5.xr - (e2.cx + e2.xr);
-                        var value4: Float;
-                        value4 = owner5.cy + owner5.yr - heiScale * owner5.hei - (e2.cy + e2.yr - heiScale * e2.hei);
-                        value2 = value3 * value3 + value4 * value4;
+                        var dx: Float = owner5.cx + owner5.xr - (e2.cx + e2.xr);
+                        var ownerCenterY: Float;
+                        ownerCenterY = owner5.cy + owner5.yr - heiScale * owner5.hei - (e2.cy + e2.yr - heiScale * e2.hei);
+                        distSq = dx * dx + ownerCenterY * ownerCenterY;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
-                if ((cast(super.get_curSkillInf().props.range, Float)) >= value) {
+                if ((cast(super.get_curSkillInf().props.range, Float)) >= dist) {
                     if (this.item.hasAffix("BleedPoison")) {
                         e2.addReceivedAffix("BleedPoison");
                     }

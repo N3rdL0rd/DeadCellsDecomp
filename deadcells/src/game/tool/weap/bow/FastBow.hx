@@ -105,7 +105,7 @@ class FastBow extends tool.weap.BaseBow {
     };
         b.onBulletHit = (e2, a) -> {
         var item: tool.InventItem;
-        var n: Int;
+        var nextAmmo: Int;
         var flag: Bool;
         var bSpr: Bool;
         var maxAmmo: Int;
@@ -116,7 +116,7 @@ class FastBow extends tool.weap.BaseBow {
             var hitResult: HitResult = atk.hitResult;
             if (hitResult == HitResult.Critical) {
                 item = this.item;
-                n = item.ammo + 1;
+                nextAmmo = item.ammo + 1;
                 if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
                     flag = false;
                 } else {
@@ -129,18 +129,18 @@ class FastBow extends tool.weap.BaseBow {
                 }
                 if (bSpr) {
                     maxAmmo = item.getMaxAmmo();
-                    if (n < 0) {
+                    if (nextAmmo < 0) {
                         maxAmmo2 = 0;
                     } else {
-                        if (maxAmmo < n) {
+                        if (maxAmmo < nextAmmo) {
                             maxAmmo2 = maxAmmo;
                         } else {
-                            maxAmmo2 = n;
+                            maxAmmo2 = nextAmmo;
                         }
                     }
                     maxAmmo3 = maxAmmo2;
                 } else {
-                    maxAmmo3 = n;
+                    maxAmmo3 = nextAmmo;
                 }
                 @:bypassAccessor item.ammo = maxAmmo3;
                 this.updateAmmoHud();

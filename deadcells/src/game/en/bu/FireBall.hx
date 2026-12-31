@@ -30,11 +30,11 @@ class FireBall extends en.Bullet {
         if (value == null) {
             value = 1.0;
         }
-        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 4133906;
-        sprColor.x = (n >> 16 & 255) / 255.0;
-        sprColor.y = (n >> 8 & 255) / 255.0;
-        sprColor.z = (n & 255) / 255.0;
-        sprColor.w = (n >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 4133906;
+        sprColor.x = (color >> 16 & 255) / 255.0;
+        sprColor.y = (color >> 8 & 255) / 255.0;
+        sprColor.z = (color & 255) / 255.0;
+        sprColor.w = (color >>> 24) / 255.0;
         var value2: Null<Float> = cast 4;
         if (value2 == null) {
             value2 = 1.0;
@@ -56,7 +56,7 @@ class FireBall extends en.Bullet {
         super.onStep();
         if (this.useAreaFire && !this.cd.hasSetF("FireVacuumTick", 0.1 * this.cd.baseFps, false) && !this.destroyed) {
             Bresenham.iterateDisc(this.cx, this.cy, Std.int(this.legAffixRadius), function(x: Int, y: Int) {
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var get2: Bool;
         var levelMap: LevelMap;
         var flag: Bool;
@@ -86,13 +86,13 @@ class FireBall extends en.Bullet {
                     var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
                     var ignoreSpotType2: Int;
                     ignoreSpotType2 = cast(ignoreSpotType, Int);
-                    var n6: Int;
-                    n6 = cx + cy * levelMap4.wid;
-                    if (n6 >= levelMap4.fastSpots.length) {
+                    var cellIdx: Int;
+                    cellIdx = cx + cy * levelMap4.wid;
+                    if (cellIdx >= levelMap4.fastSpots.length) {
                         flag3 = false;
                     } else {
                         var fastSpot: SpotFlags;
-                        fastSpot = levelMap4.fastSpots[n6];
+                        fastSpot = levelMap4.fastSpots[cellIdx];
                         var flag4: Bool;
                         if (fastSpot != null && (ignoreSpotType2 > 31 ? fastSpot.high : fastSpot.low) & 1 << ignoreSpotType2 != 0) { flag4 = true; } else { flag4 = false; }
                         flag3 = flag4;
@@ -120,13 +120,13 @@ class FireBall extends en.Bullet {
                         var levelMap8: LevelMap = (self._level == null ? null : self._level.map);
                         var ignoreSpotType3: Int;
                         ignoreSpotType3 = cast(ignoreSpotType, Int);
-                        var n7: Int;
-                        n7 = x + y * levelMap8.wid;
-                        if (n7 >= levelMap8.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = x + y * levelMap8.wid;
+                        if (cellIdx >= levelMap8.fastSpots.length) {
                             flag6 = false;
                         } else {
                             var fastSpot2: SpotFlags;
-                            fastSpot2 = levelMap8.fastSpots[n7];
+                            fastSpot2 = levelMap8.fastSpots[cellIdx];
                             var flag7: Bool;
                             if (fastSpot2 != null && (ignoreSpotType3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << ignoreSpotType3 != 0) { flag7 = true; } else { flag7 = false; }
                             flag6 = flag7;
@@ -146,12 +146,12 @@ var n3: Bool;
         if (flag5) {
             n3 = false;
         } else {
-        var n8: Int = y - cy;
-        var n: Int = x - cx;
-        var n9: Int = (n8 < 0 ? -n8 : n8);
-        var n2: Int = (n < 0 ? -n : n);
-        var flag8: Bool = n9 > n2;
-        if (flag8) {
+        var dy: Int = y - cy;
+        var dx: Int = x - cx;
+        var absDy: Int = (dy < 0 ? -dy : dy);
+        var absDx: Int = (dx < 0 ? -dx : dx);
+        var steep: Bool = absDy > absDx;
+        if (steep) {
             var cx2: Int = cx;
             cx = cy;
             cy = cx2;
@@ -159,22 +159,22 @@ var n3: Bool;
             n5 = x;
         }
         if (n4 < cx) {
-            var n3: Int = cx;
+            var cx2: Int = cx;
             cx = n4;
-            n4 = n3;
+            n4 = cx2;
             var cy2: Int = cy;
             cy = n5;
             n5 = cy2;
         }
-        var n10: Int = n4 - cx;
-        var n11: Int = n5 - cy;
-        var n12: Int = (n11 < 0 ? -n11 : n11);
-        var n13: Int = Math.floor(n12);
-        var n14: Int = Math.floor(n10 / 2.0);
+        var diff: Int = n4 - cx;
+        var diff2: Int = n5 - cy;
+        var absDiff: Int = (diff2 < 0 ? -diff2 : diff2);
+        var absDiff2: Int = Math.floor(absDiff);
+        var n14: Int = Math.floor(diff / 2.0);
         var cy3: Int = cy;
         var n15: Int = (cy < n5 ? 1 : -1);
         var flag9: Bool = true;
-        if (flag8) {
+        if (steep) {
             for (i in cx...n4 + 1) {
                 var levelMap9: LevelMap = (self._level == null ? null : self._level.map);
                 var flag10: Bool;
@@ -190,13 +190,13 @@ var n3: Bool;
                             var levelMap12: LevelMap = (self._level == null ? null : self._level.map);
                             var ignoreSpotType4: Int;
                             ignoreSpotType4 = cast(ignoreSpotType, Int);
-                            var n16: Int;
-                            n16 = cy3 + i * levelMap12.wid;
-                            if (n16 >= levelMap12.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = cy3 + i * levelMap12.wid;
+                            if (cellIdx >= levelMap12.fastSpots.length) {
                                 flag10 = false;
                             } else {
                                 var fastSpot3: SpotFlags;
-                                fastSpot3 = levelMap12.fastSpots[n16];
+                                fastSpot3 = levelMap12.fastSpots[cellIdx];
                                 var flag12: Bool;
                                 if (fastSpot3 != null && (ignoreSpotType4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << ignoreSpotType4 != 0) { flag12 = true; } else { flag12 = false; }
                                 flag10 = flag12;
@@ -212,12 +212,12 @@ var n3: Bool;
                     flag9 = false;
                     break;
                 }
-                var n17: Int;
-                n17 = n14 - n13;
-                n14 = n17;
-                if (n17 < 0) {
+                var diff2: Int;
+                diff2 = n14 - absDiff2;
+                n14 = diff2;
+                if (diff2 < 0) {
                     cy3 += n15;
-                    n14 += n10;
+                    n14 += diff;
                 }
             }
         } else {
@@ -236,13 +236,13 @@ var n3: Bool;
                             var levelMap16: LevelMap = (self._level == null ? null : self._level.map);
                             var ignoreSpotType5: Int;
                             ignoreSpotType5 = cast(ignoreSpotType, Int);
-                            var n18: Int;
-                            n18 = i2 + cy3 * levelMap16.wid;
-                            if (n18 >= levelMap16.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = i2 + cy3 * levelMap16.wid;
+                            if (cellIdx >= levelMap16.fastSpots.length) {
                                 flag13 = false;
                             } else {
                                 var fastSpot4: SpotFlags;
-                                fastSpot4 = levelMap16.fastSpots[n18];
+                                fastSpot4 = levelMap16.fastSpots[cellIdx];
                                 var flag15: Bool;
                                 if (fastSpot4 != null && (ignoreSpotType5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << ignoreSpotType5 != 0) { flag15 = true; } else { flag15 = false; }
                                 flag13 = flag15;
@@ -258,12 +258,12 @@ var n3: Bool;
                     flag9 = false;
                     break;
                 }
-                var n19: Int;
-                n19 = n14 - n13;
-                n14 = n19;
-                if (n19 < 0) {
+                var diff2: Int;
+                diff2 = n14 - absDiff2;
+                n14 = diff2;
+                if (diff2 < 0) {
                     cy3 += n15;
-                    n14 += n10;
+                    n14 += diff;
                 }
             }
         }

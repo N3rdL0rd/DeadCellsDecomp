@@ -52,8 +52,8 @@ class DeathSickle extends Entity {
             this.spr.alpha = 0.0;
             super.set_sprAlpha(0.0);
             var tw = this.tw;
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("appearing"));
-            tw.createS(this.sprAlpha, 1.0, TType.TEaseOut, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("appearing"));
+            tw.createS(this.sprAlpha, 1.0, TType.TEaseOut, (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps);
         }
     }
 
@@ -67,9 +67,9 @@ class DeathSickle extends Entity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/AdeleSytheProjectile.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/AdeleSytheProjectile.atlas");
         var dpForeground: Int = Const.DP_FOREGROUND;
-        this.initSprite(get2, "lanceFaux", 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.AdeleSytheProjectile0_n));
+        this.initSprite(lib, "lanceFaux", 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.AdeleSytheProjectile0_n));
         var setFrame: AnimManager = this.spr.get_anim().play("lanceFaux", null, null).loop(null).setFrame(Std.random((this.spr.lib.groups.get("lanceFaux") : LibGroup).anim.length - 1));
         var speed: Float = 0.8 + Math.random() * 0.3999999999999999;
         if (!setFrame.destroyed && setFrame.stack.length > 0) {
@@ -95,11 +95,11 @@ class DeathSickle extends Entity {
             toTarget.normalize();
             var move: tool.mv.MvFly = this.move;
             var target3: Entity = this.target;
-            var value: Float = target3.cx + target3.xr;
+            var targetCellX: Float = target3.cx + target3.xr;
             var toTargetX: Float = toTarget.x;
-            var value2: Float = 2.5 + Math.random();
+            var rand: Float = 2.5 + Math.random();
             var target4: Entity = this.target;
-            move.gotoPixel(value * 24.0 + toTargetX * value2 * 24.0, (target4.cy + target4.yr) * 24.0 - target4.hei * 0.5 + toTarget.y * (2.5 + Math.random()) * 24.0, true);
+            move.gotoPixel(targetCellX * 24.0 + toTargetX * rand * 24.0, (target4.cy + target4.yr) * 24.0 - target4.hei * 0.5 + toTarget.y * (2.5 + Math.random()) * 24.0, true);
             return;
         }
     }
@@ -123,9 +123,9 @@ class DeathSickle extends Entity {
             flag = false;
         }
         if (flag) {
-            var obj: Dynamic = 10;
+            var baseDmg: Dynamic = 10;
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, obj, levelMap.mobDmgTier);
+            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, baseDmg, levelMap.mobDmgTier);
             tool.atk.AttackUtils.hit(atk, e);
         }
     }

@@ -531,11 +531,11 @@ class Options {
 
     public static function dumpControllerConfig(_gamepad: Dynamic, _keyboard: Dynamic, isNormalBindings: Bool): Void {
         var ctrl: tool.Controller = Boot.ME.controller;
-        var n: Int = 0;
-        while (n < 38) {
-            var idx: Int = n;
+        var i: Int = 0;
+        while (i < 38) {
+            var idx: Int = i;
             var act: Int = idx;
-            n++;
+            i++;
             var toLowerCase: String = switch (idx) {
                 case 0: "JUMP";
                 case 1: "DODGE";
@@ -1894,16 +1894,16 @@ class Options {
             var confPad: Array<Null<Int>> = cast Reflect.field(__lam0, str.toLowerCase());
             if (confPad != null) {
                 if (confPad[0] != null && confPad[0] != 29 && padKeyA != 29) {
-                    var val0: Int = cast(confPad[0], Int);
-                    __lam2.padKeyA = val0;
+                    var padKeyA: Int = cast(confPad[0], Int);
+                    __lam2.padKeyA = padKeyA;
                 }
                 if (confPad[1] != null && confPad[1] != 29 && padKeyB != 29) {
-                    var val1: Int = cast(confPad[1], Int);
-                    __lam2.padKeyB = val1;
+                    var padKeyB: Int = cast(confPad[1], Int);
+                    __lam2.padKeyB = padKeyB;
                 }
                 if (confPad[2] != null && confPad[2] != 29 && padKeyC != 29) {
-                    var val2: Int = cast(confPad[2], Int);
-                    __lam2.padKeyC = val2;
+                    var padKeyC: Int = cast(confPad[2], Int);
+                    __lam2.padKeyC = padKeyC;
                 }
             }
             var str2: String = switch (act) {

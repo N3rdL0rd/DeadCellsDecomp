@@ -43,10 +43,10 @@ class CollectorEnergyBall extends Entity {
     }
 
     public function launchTo(e: Entity): Void {
-        var value: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
-        this.dx = Math.cos(value) * cast(this.inf.props.speed, Float);
-        var value2: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
-        this.dy = Math.sin(value2) * cast(this.inf.props.speed, Float);
+        var ang: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+        this.dx = Math.cos(ang) * cast(this.inf.props.speed, Float);
+        var ang2: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+        this.dy = Math.sin(ang2) * cast(this.inf.props.speed, Float);
     }
 
     public override function onTouchWall(wDir: Int): Void {

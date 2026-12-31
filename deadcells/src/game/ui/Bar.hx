@@ -34,11 +34,11 @@ class Bar extends h2d.Object {
         this.bg = new h2d.ScaleGrid(Assets.ui.getTile("boxMain"), 3, 3, this.wrapperBar);
         var bgColor: h3d.Vector = this.bg.color;
         var shared255_0: Float = 255.0;
-        var n: Int = Std.int(shared255_0) << 24 | 0;
-        bgColor.x = (n >> 16 & 255) / shared255_0;
-        bgColor.y = (n >> 8 & 255) / shared255_0;
-        bgColor.z = (n & 255) / shared255_0;
-        bgColor.w = (n >>> 24) / shared255_0;
+        var color: Int = Std.int(shared255_0) << 24 | 0;
+        bgColor.x = (color >> 16 & 255) / shared255_0;
+        bgColor.y = (color >> 8 & 255) / shared255_0;
+        bgColor.z = (color & 255) / shared255_0;
+        bgColor.w = (color >>> 24) / shared255_0;
         this.bg.alpha = 0.5;
         var n2: Null<Int> = 0;
         var centerFactorX: Null<Float> = cast 1;

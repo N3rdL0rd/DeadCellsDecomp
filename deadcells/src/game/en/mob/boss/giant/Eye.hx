@@ -105,7 +105,7 @@ class Eye extends en.Mob {
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/giant.atlas"), "eye", 0.5, 0.5, null, null, null, null);
         this.spr.get_anim().play("eyePulse", 99999, null);
-        var get2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var n: Null<Int> = 0;
         var centerFactorX: Null<Float> = 0.5;
         var centerFactorY: Null<Float> = 0.0;
@@ -118,7 +118,7 @@ class Eye extends en.Mob {
         if (n == null) {
             n = 0;
         }
-        var hSprite: HSprite = new HSprite(get2, "eyeNerve", n);
+        var hSprite: HSprite = new HSprite(lib, "eyeNerve", n);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -209,12 +209,12 @@ class Eye extends en.Mob {
                 origX = orig.x;
                 var origY: Float;
                 origY = orig.y;
-                var value: Float;
-                value = (this.cx + this.xr) * 24.0;
-                var value2: Float;
-                value2 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float;
+                xPx = (this.cx + this.xr) * 24.0;
+                var centerY: Float;
+                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 var d: Float;
-                d = Math.sqrt((value - origX) * (value - origX) + (value2 - origY) * (value2 - origY));
+                d = Math.sqrt((xPx - origX) * (xPx - origX) + (centerY - origY) * (centerY - origY));
                 var maxLength: Float;
                 maxLength = 48.0;
                 var q: Float;
@@ -296,9 +296,9 @@ class Eye extends en.Mob {
         }
         var origX: Float = orig2.x;
         var origY: Float = orig2.y;
-        var value: Float = (this.cx + this.xr) * 24.0;
-        var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var d: Float = Math.sqrt((value - origX) * (value - origX) + (value2 - origY) * (value2 - origY));
+        var xPx: Float = (this.cx + this.xr) * 24.0;
+        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var d: Float = Math.sqrt((xPx - origX) * (xPx - origX) + (centerY - origY) * (centerY - origY));
         nerve = this.nerve;
         var nerve2: HSprite = this.nerve;
         var iPoint: h2d.col.IPoint;

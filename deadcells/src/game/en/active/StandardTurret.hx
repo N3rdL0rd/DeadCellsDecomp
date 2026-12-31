@@ -145,8 +145,8 @@ class StandardTurret extends en.active.Turret {
     public override function initStats(): Void {
         super.initStats();
         this.rangeCase = Std.int(Std.int(cast 11) * 1.5);
-        var n: Int = this.rangeCase + 1;
-        for (x in -this.rangeCase...n) {
+        var nextRangeCase: Int = this.rangeCase + 1;
+        for (x in -this.rangeCase...nextRangeCase) {
             super.addActiveCell(x, -1);
             super.addActiveCell(x, 0);
             super.addActiveCell(x, 1);
@@ -176,7 +176,7 @@ class StandardTurret extends en.active.Turret {
         var itemData3: Rows.ItemRow2;
         var propsDps2: Float;
         var value: Float;
-        var value2: Float;
+        var propsDps4: Float;
         var itemData4: Rows.ItemRow2;
         var dir: Int;
         var itemData5: Rows.ItemRow2;
@@ -248,8 +248,8 @@ class StandardTurret extends en.active.Turret {
                                     value = 0.9 + rand.rand() * 0.20000000000000007;
                                 }
                                 var value5: Float = propsDp * value;
-                                value2 = (Type.typeof(propsDps3[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
-                                propsDps2 = value2;
+                                propsDps4 = (Type.typeof(propsDps3[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
+                                propsDps2 = propsDps4;
                             }
                         } else {
                             if (flag) {
@@ -327,8 +327,8 @@ class StandardTurret extends en.active.Turret {
             cd4.setF("shoot", cast(itemData6.props.effectCharge, Float) * cd5.baseFps, false);
             var cd6: tool.Cooldown = this.cd;
             var cd7: tool.Cooldown = this.cd;
-            var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("shoot"));
-            frames = (get5 == null ? 0.0 : get5.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("shoot"));
+            frames = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             cd6.setF("depleted", frames / this.cd.baseFps * 0.7 * cd7.baseFps, false);
         }
     }
@@ -348,9 +348,9 @@ class StandardTurret extends en.active.Turret {
             me = pr.Game.ME;
             var ftime: Float;
             ftime = me.ftime;
-            var value: Float;
-            value = Math.cos(me.ftime * 0.4 + i * 3);
-            saw.y = shootY + 0.5 * value;
+            var cosVal: Float;
+            cosVal = Math.cos(me.ftime * 0.4 + i * 3);
+            saw.y = shootY + 0.5 * cosVal;
             if (!this.cd.has("depleted") && this.ammo - 1 >= i) {
                 var saw2: HSprite;
                 saw2 = this.saws[i];

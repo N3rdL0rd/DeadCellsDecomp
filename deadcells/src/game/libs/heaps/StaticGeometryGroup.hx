@@ -34,9 +34,9 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
                 var zero: Int = 0;
                 var flag: Bool;
                 if (noBloodSpriteName != null && zero >= 0 && spriteLib.groups.exists(noBloodSpriteName)) {
-                    var get2: LibGroup;
-                    get2 = spriteLib.groups.get(noBloodSpriteName);
-                    flag = get2.frames.length > 0 && get2.frames[0] != null;
+                    var group: LibGroup;
+                    group = spriteLib.groups.get(noBloodSpriteName);
+                    flag = group.frames.length > 0 && group.frames[0] != null;
                 } else {
                     flag = false;
                 }
@@ -60,9 +60,9 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
                 if (!(noBloodSpriteName != null && zero >= 0 && spriteLib.groups.exists(noBloodSpriteName))) {
                     flag = false;
                 } else {
-                    var get2: LibGroup;
-                    get2 = spriteLib.groups.get(noBloodSpriteName);
-                    flag = zero < get2.frames.length && get2.frames[zero] != null;
+                    var group: LibGroup;
+                    group = spriteLib.groups.get(noBloodSpriteName);
+                    flag = zero < group.frames.length && group.frames[zero] != null;
                 }
                 if (flag) {
                     return spriteLib.getTile(noBloodSpriteName, frame, pivotX, pivotY, flipMode);
@@ -86,9 +86,9 @@ class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
                 if (!(noBloodSpriteName != null && zero >= 0 && spriteLib.groups.exists(noBloodSpriteName))) {
                     flag = false;
                 } else {
-                    var get2: LibGroup;
-                    get2 = spriteLib.groups.get(noBloodSpriteName);
-                    flag = zero < get2.frames.length && get2.frames[zero] != null;
+                    var group: LibGroup;
+                    group = spriteLib.groups.get(noBloodSpriteName);
+                    flag = zero < group.frames.length && group.frames[zero] != null;
                 }
                 if (flag) {
                     return spriteLib.getTileRandom(noBloodSpriteName, pivotX, pivotY, rndFunc, flipMode);

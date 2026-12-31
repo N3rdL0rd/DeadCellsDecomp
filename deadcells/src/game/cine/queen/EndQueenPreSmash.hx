@@ -12,8 +12,8 @@ class EndQueenPreSmash extends GameCinematic {
         this.queen = _queen;
         this.hero = pr.Game.ME.hero;
         var lt: LightTip = this.queen.createLightTip(Direction.Up);
-        var get2: String = Lang.t.get("DLC3_FINISH_QUEEN || Prompt for killing Queen", null);
-        lt.addControlLabel([14], get2, null);
+        var label: String = Lang.t.get("DLC3_FINISH_QUEEN || Prompt for killing Queen", null);
+        lt.addControlLabel([14], label, null);
         lt.hide();
         pr.Game.ME.curLevel.viewport.track(this.queen, null);
         this.cm.create({

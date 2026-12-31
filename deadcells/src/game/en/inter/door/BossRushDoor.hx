@@ -159,12 +159,12 @@ class BossRushDoor extends en.Interactive {
             var gadd3: HSpriteBE = this.gadd;
             var glowColor: Int = this.glowColor;
             var rtChannelWeight: Float = 1.0;
-            var value: Float = (((16777215 : UInt) >>> 16) : UInt);
-            gadd3.r = libs.MLib.round(value + (((glowColor >>> 16) : UInt) - value) * rtChannelWeight) / 255.0;
-            var value2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            gadd3.g = libs.MLib.round(value2 + (((glowColor >>> 8 & 255) : UInt) - value2) * rtChannelWeight) / 255.0;
-            var value3: Float = (((16777215 : UInt) & 255) : UInt);
-            gadd3.b = libs.MLib.round(value3 + (((glowColor & 255) : UInt) - value3) * rtChannelWeight) / 255.0;
+            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+            gadd3.r = libs.MLib.round(red + (((glowColor >>> 16) : UInt) - red) * rtChannelWeight) / 255.0;
+            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            gadd3.g = libs.MLib.round(green + (((glowColor >>> 8 & 255) : UInt) - green) * rtChannelWeight) / 255.0;
+            var blue: Float = (((16777215 : UInt) & 255) : UInt);
+            gadd3.b = libs.MLib.round(blue + (((glowColor & 255) : UInt) - blue) * rtChannelWeight) / 255.0;
         }
         this.gadd.a = 1.0;
         var centerFactorX3: Null<Float> = 0.5;
@@ -298,12 +298,12 @@ class BossRushDoor extends en.Interactive {
             viewport.tw.createMs(viewport.zoom, 1.25, 250.0).update(viewport.updateSizes);
             this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0);
             var viewport2: Viewport = this._level.viewport;
-            var value2: Float = (this.cx + this.xr) * 24.0;
-            var value3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
-            viewport2.tw.createMs(viewport2.realX, value2, 500.0);
-            viewport2.tw.createMs(viewport2.realY, value3, 500.0);
+            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var y: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
+            viewport2.tw.createMs(viewport2.realX, xPx, 500.0);
+            viewport2.tw.createMs(viewport2.realY, y, 500.0);
             viewport2.cd.setS("linearMovement", 0.5, true, null);
-            viewport2.goTo(value2, value3, true);
+            viewport2.goTo(xPx, y, true);
             this.delayer.addS(null, () -> (new BossSelector(this)).setOnCloseCallback(this.onBossSelectorUIClose), 0.25);
             this.isCustomBossRushUIOpen = true;
             return;
@@ -332,28 +332,28 @@ class BossRushDoor extends en.Interactive {
     }
 
     public override function fixedUpdate(): Void {
-        var value: Float;
-        var value2: Float;
-        var value3: Float;
-        var value4: Float;
+        var dist: Float;
+        var distSq: Float;
+        var dx: Float;
+        var centerY: Float;
         var flag: Bool;
         super.fixedUpdate();
         var test: Array<en.inter.door.BossRushDoor> = cast this._level.entitiesByClass.get(64105);
         if (this.locked) {
             var gameHero: en.Hero = this._level.game.hero;
             if (gameHero == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
                 if (gameHero == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    value3 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            flag = value <= 10.0;
+            flag = dist <= 10.0;
         } else {
             flag = false;
         }

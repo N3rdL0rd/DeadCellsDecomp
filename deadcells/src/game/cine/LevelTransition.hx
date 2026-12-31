@@ -241,11 +241,11 @@ class LevelTransition extends GameCinematic {
                                     levelMap2 = hero2._level.map;
                                 }
                                 var cx2: Int = hero2.cx;
-                                var n: Int = hero2.cy + 1;
+                                var belowHeroCy: Int = hero2.cy + 1;
                                 var levelMap3: LevelMap;
                                 var n2: Int;
                                 var n3: Int;
-                                flag = (levelMap2.hasColl(cx2,n) &&
+                                flag = (levelMap2.hasColl(cx2,belowHeroCy) &&
                                 hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx,hero2.cy,hero2.xr,hero2.yr) && hero2.dy == 0.0) || (!hero2.ignoreSlopes && Math.abs(hero2.dy)<0.1 && {
                                     var map = hero2._level == null ? null : hero2._level.map;
                                     var x = hero2.cx;

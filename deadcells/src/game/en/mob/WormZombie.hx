@@ -27,8 +27,8 @@ class WormZombie extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/zombieWorm.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.zombieWorm0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/zombieWorm.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.zombieWorm0_n));
         this.spr.get_anim().registerStateAnim("stun", 11, null, function(): Bool {
         if (this.cd != null) {
             return this.cd.has("tempDeath");
@@ -37,7 +37,7 @@ class WormZombie extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -45,7 +45,7 @@ class WormZombie extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
@@ -56,7 +56,7 @@ class WormZombie extends en.Mob {
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -64,7 +64,7 @@ class WormZombie extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -215,11 +215,11 @@ class WormZombie extends en.Mob {
         g.triggerOnTouchOpponent = true;
         g.onTrigger = () -> {
         var flag: Bool;
-        var value2: Float;
-        var value3: Float;
-        var value4: Float;
-        var value5: Float;
-        var value6: Float;
+        var distSq: Float;
+        var gX: Float;
+        var gCenterY: Float;
+        var heroX: Float;
+        var heroCenterY: Float;
         var dir: Int;
         var worm: en.mob.S_Worm = new en.mob.S_Worm(this._level, g.cx, g.cy, "S_Worm", Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
         worm.init();
@@ -237,15 +237,15 @@ class WormZombie extends en.Mob {
             flag = false;
         } else {
             if (hero2 == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                value3 = (g.cx + g.xr) * 24.0;
-                value4 = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
-                value5 = (hero2.cx + hero2.xr) * 24.0;
-                value6 = (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5;
-                value2 = (value3 - value5) * (value3 - value5) + (value4 - value6) * (value4 - value6);
+                gX = (g.cx + g.xr) * 24.0;
+                gCenterY = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
+                heroX = (hero2.cx + hero2.xr) * 24.0;
+                heroCenterY = (hero2.cy + hero2.yr) * 24.0 - hero2.hei * 0.5;
+                distSq = (gX - heroX) * (gX - heroX) + (gCenterY - heroCenterY) * (gCenterY - heroCenterY);
             }
-            flag = value2 <= (g.radius + hero2.radius) * (g.radius + hero2.radius);
+            flag = distSq <= (g.radius + hero2.radius) * (g.radius + hero2.radius);
         }
         if (flag) {
             var hero3: en.Hero = pr.Game.ME.hero;
@@ -262,12 +262,12 @@ class WormZombie extends en.Mob {
         return;
     };
             atk.dynNeedFacing = function(): Bool {
-        var value7: Float;
-        var value8: Float = this.aTarget.cy - this.cy;
-        if ((value8 < 0.0 ? -value8 : value8) >= 2.0) {
-            var value9: Float = this.cx - this.aTarget.cx;
-            value7 = (value9 < 0.0 ? -value9 : value9);
-            return value7 >= 2.0;
+        var absDx: Float;
+        var dy: Float = this.aTarget.cy - this.cy;
+        if ((dy < 0.0 ? -dy : dy) >= 2.0) {
+            var dx: Float = this.cx - this.aTarget.cx;
+            absDx = (dx < 0.0 ? -dx : dx);
+            return absDx >= 2.0;
         }
         return false;
     };

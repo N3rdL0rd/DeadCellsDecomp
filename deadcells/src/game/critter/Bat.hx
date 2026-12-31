@@ -45,17 +45,17 @@ class Bat extends Critter {
             levelMap = this.level.map;
             var cx2: Int;
             cx2 = this.cx;
-            var n: Int;
-            n = this.cy - d - 1;
-            if (levelMap.hasColl(cx2, n) || d >= 10) {
+            var prevDiff: Int;
+            prevDiff = this.cy - d - 1;
+            if (levelMap.hasColl(cx2, prevDiff) || d >= 10) {
                 break;
             }
             d++;
         }
         var levelMap2: LevelMap = this.level.map;
         var cx3: Int = this.cx;
-        var n2: Int = this.cy - d - 1;
-        if (levelMap2.hasColl(cx3, n2)) {
+        var prevDiff: Int = this.cy - d - 1;
+        if (levelMap2.hasColl(cx3, prevDiff)) {
             this.cy -= d;
         }
         var spr2: HSpriteBE = this.spr;
@@ -100,15 +100,15 @@ class Bat extends Critter {
         spr4._animManager.stopWithStateAnims();
         var spr5: HSpriteBE = this.spr;
         var rtRgbMix: Float = 1.0;
-        var value: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var value2: Float = value + (((0 >>> 16) : UInt) - value) * rtRgbMix;
-        spr5.r = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) / 255.0;
-        var value3: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var value4: Float = value3 + (((0 >>> 8 & 255) : UInt) - value3) * rtRgbMix;
-        spr5.g = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
-        var value5: Float = (((16777215 : UInt) & 255) : UInt);
-        var value6: Float = value5 + (((0 & 255) : UInt) - value5) * rtRgbMix;
-        spr5.b = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
+        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var mixedRed: Float = red + (((0 >>> 16) : UInt) - red) * rtRgbMix;
+        spr5.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var mixedGreen: Float = green + (((0 >>> 8 & 255) : UInt) - green) * rtRgbMix;
+        spr5.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+        var blue: Float = (((16777215 : UInt) & 255) : UInt);
+        var mixedBlue: Float = blue + (((0 & 255) : UInt) - blue) * rtRgbMix;
+        spr5.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
         if (Bat.flySounds == null) {
             Bat.flySounds = [hxd.Res.sfx.env.bat_fly1, hxd.Res.sfx.env.bat_fly2, hxd.Res.sfx.env.bat_fly3];
         }
@@ -167,15 +167,15 @@ class Bat extends Critter {
                 for (e in this.level.critters) {
                     var flag: Bool;
                     if (Std.is(e, Bat) && e != this) {
-                        var value2: Float;
-                        value2 = this.cx + this.xr;
+                        var cellX: Float;
+                        cellX = this.cx + this.xr;
                         var value3: Float;
                         value3 = this.cy + this.yr - this.radius / 24.0;
-                        var value4: Float;
-                        value4 = e.cx + e.xr;
+                        var eCellX: Float;
+                        eCellX = e.cx + e.xr;
                         var value5: Float;
                         value5 = e.cy + e.yr - e.radius / 24.0;
-                        flag = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5) <= 100.0;
+                        flag = (cellX - eCellX) * (cellX - eCellX) + (value3 - value5) * (value3 - value5) <= 100.0;
                     } else {
                         flag = false;
                     }
@@ -235,15 +235,15 @@ class Bat extends Critter {
                 var owner: Cooldown = this.cd;
                 cd3.setF("proxCheck", (0.15 + Math.random() * 0.1) * owner.baseFps, true, null);
                 for (e in this.level.teamHero.members) {
-                    var value9: Float;
-                    value9 = this.cx + this.xr;
+                    var cellX: Float;
+                    cellX = this.cx + this.xr;
                     var value10: Float;
                     value10 = this.cy + this.yr - this.radius / 24.0;
-                    var value11: Float;
-                    value11 = e.cx + e.xr;
-                    var value12: Float;
-                    value12 = e.cy + e.yr - 0.5 * e.hei / 24.0;
-                    if (d2 >= (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) && e.sightCheckCase(this.cx, this.cy, (null : Null<Int>))) {
+                    var eCellX: Float;
+                    eCellX = e.cx + e.xr;
+                    var eCenterY: Float;
+                    eCenterY = e.cy + e.yr - 0.5 * e.hei / 24.0;
+                    if (d2 >= (cellX - eCellX) * (cellX - eCellX) + (value10 - eCenterY) * (value10 - eCenterY) && e.sightCheckCase(this.cx, this.cy, (null : Null<Int>))) {
                         this.flee(e);
                         break;
                     }

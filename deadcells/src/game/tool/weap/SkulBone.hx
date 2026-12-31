@@ -80,16 +80,16 @@ class SkulBone extends tool.Cooldown.Weapon {
             return;
         }
         var curSkill: tool.Weapon.WeaponSkill = super.get_curSkill();
-        var value: Float = curSkill.chargeMaxF - curSkill.chargeF;
+        var diff: Float = curSkill.chargeMaxF - curSkill.chargeF;
         var chargeMaxF2: Float = curSkill.chargeMaxF;
         var chargeMaxF2_2: Float;
-        if (value < 0.0) {
+        if (diff < 0.0) {
             chargeMaxF2_2 = 0.0;
         } else {
-            if (chargeMaxF2 < value) {
+            if (chargeMaxF2 < diff) {
                 chargeMaxF2_2 = chargeMaxF2;
             } else {
-                chargeMaxF2_2 = value;
+                chargeMaxF2_2 = diff;
             }
         }
         var elapsedCharge: Float = curSkill.framesToSec(chargeMaxF2_2);
@@ -124,12 +124,12 @@ class SkulBone extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var absDiff: Float;
             if (owner2.get_pf() == null) {
-                value3 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value4: Float;
-                value4 = owner2.cx + owner2.xr;
+                var ownerCellX: Float;
+                ownerCellX = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
@@ -138,11 +138,11 @@ class SkulBone extends tool.Cooldown.Weapon {
                     pf = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float;
-                value5 = value4 - left;
-                value3 = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float;
+                diff = ownerCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value2 < value3) {
+            if (value2 < absDiff) {
                 (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
@@ -217,7 +217,7 @@ class SkulBone extends tool.Cooldown.Weapon {
         var dur: Float;
         var propsDuration2: String;
         var value: Float;
-        var value2: Float;
+        var dur2: Float;
         super.hitFromWeapon(e, _cycle);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, super.isLastCycle());
@@ -257,8 +257,8 @@ class SkulBone extends tool.Cooldown.Weapon {
                                         value = 0.9 + rand.rand() * 0.20000000000000007;
                                     }
                                     var value3: Float = propsDuration4 * value;
-                                    value2 = (Type.typeof(propsDuration3[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
-                                    dur = value2;
+                                    dur2 = (Type.typeof(propsDuration3[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
+                                    dur = dur2;
                                 }
                             } else {
                                 if (flag) {

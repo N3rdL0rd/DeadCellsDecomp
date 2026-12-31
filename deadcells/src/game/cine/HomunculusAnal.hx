@@ -62,22 +62,22 @@ class HomunculusAnal extends GameCinematic {
             if (value == null) {
                 value = 1.0;
             }
-            var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-            outlineColor2.x = (n2 >> 16 & 255) / 255.0;
-            outlineColor2.y = (n2 >> 8 & 255) / 255.0;
-            outlineColor2.z = (n2 & 255) / 255.0;
-            outlineColor2.w = (n2 >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+            outlineColor2.x = (color >> 16 & 255) / 255.0;
+            outlineColor2.y = (color >> 8 & 255) / 255.0;
+            outlineColor2.z = (color & 255) / 255.0;
+            outlineColor2.w = (color >>> 24) / 255.0;
         } else {
             var outlineColor3: h3d.Vector = me.outlineColor;
             var value2: Null<Float> = 0.85;
             if (value2 == null) {
                 value2 = 1.0;
             }
-            var n3: Int = Std.int(cast(value2, Float) * 255.0) << 24 | cast(n, Int);
-            outlineColor3.x = (n3 >> 16 & 255) / 255.0;
-            outlineColor3.y = (n3 >> 8 & 255) / 255.0;
-            outlineColor3.z = (n3 & 255) / 255.0;
-            outlineColor3.w = (n3 >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value2, Float) * 255.0) << 24 | cast(n, Int);
+            outlineColor3.x = (color >> 16 & 255) / 255.0;
+            outlineColor3.y = (color >> 8 & 255) / 255.0;
+            outlineColor3.z = (color & 255) / 255.0;
+            outlineColor3.w = (color >>> 24) / 255.0;
         }
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -137,22 +137,22 @@ class HomunculusAnal extends GameCinematic {
             if (value == null) {
                 value = 1.0;
             }
-            var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-            outlineColor2.x = (n2 >> 16 & 255) / 255.0;
-            outlineColor2.y = (n2 >> 8 & 255) / 255.0;
-            outlineColor2.z = (n2 & 255) / 255.0;
-            outlineColor2.w = (n2 >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+            outlineColor2.x = (color >> 16 & 255) / 255.0;
+            outlineColor2.y = (color >> 8 & 255) / 255.0;
+            outlineColor2.z = (color & 255) / 255.0;
+            outlineColor2.w = (color >>> 24) / 255.0;
         } else {
             var outlineColor3: h3d.Vector = me.outlineColor;
             var value3: Null<Float> = cast 0;
             if (value3 == null) {
                 value3 = 1.0;
             }
-            var n4: Int = Std.int(cast(value3, Float) * 255.0) << 24 | cast(n, Int);
-            outlineColor3.x = (n4 >> 16 & 255) / 255.0;
-            outlineColor3.y = (n4 >> 8 & 255) / 255.0;
-            outlineColor3.z = (n4 & 255) / 255.0;
-            outlineColor3.w = (n4 >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value3, Float) * 255.0) << 24 | cast(n, Int);
+            outlineColor3.x = (color >> 16 & 255) / 255.0;
+            outlineColor3.y = (color >> 8 & 255) / 255.0;
+            outlineColor3.z = (color & 255) / 255.0;
+            outlineColor3.w = (color >>> 24) / 255.0;
         }
         }, 1000, null);
     }, 0, null);
@@ -210,14 +210,14 @@ class HomunculusAnal extends GameCinematic {
                     value12 = value10;
                 }
             }
-            var value13: Float = value12 - value11;
+            var diff: Float = value12 - value11;
             var value14: Float = 0.0;
             var value15: Float = 0.0;
-            if (value13 != 0.0) {
-                value15 = value13 / value12;
-                var value16: Float = ((value12 - value8) / 6.0 + value13 / 2.0) / value13;
-                var value17: Float = ((value12 - value9) / 6.0 + value13 / 2.0) / value13;
-                var value18: Float = ((value12 - value10) / 6.0 + value13 / 2.0) / value13;
+            if (diff != 0.0) {
+                value15 = diff / value12;
+                var value16: Float = ((value12 - value8) / 6.0 + diff / 2.0) / diff;
+                var value17: Float = ((value12 - value9) / 6.0 + diff / 2.0) / diff;
+                var value18: Float = ((value12 - value10) / 6.0 + diff / 2.0) / diff;
                 if (value8 == value12) {
                     value14 = value18 - value17;
                 } else {
@@ -325,14 +325,14 @@ class HomunculusAnal extends GameCinematic {
                     value33 = value31;
                 }
             }
-            var value34: Float = value33 - value32;
+            var diff: Float = value33 - value32;
             var value35: Float = 0.0;
             var value36: Float = 0.0;
-            if (value34 != 0.0) {
-                value36 = value34 / value33;
-                var value37: Float = ((value33 - value29) / 6.0 + value34 / 2.0) / value34;
-                var value38: Float = ((value33 - value30) / 6.0 + value34 / 2.0) / value34;
-                var value39: Float = ((value33 - value31) / 6.0 + value34 / 2.0) / value34;
+            if (diff != 0.0) {
+                value36 = diff / value33;
+                var value37: Float = ((value33 - value29) / 6.0 + diff / 2.0) / diff;
+                var value38: Float = ((value33 - value30) / 6.0 + diff / 2.0) / diff;
+                var value39: Float = ((value33 - value31) / 6.0 + diff / 2.0) / diff;
                 if (value29 == value33) {
                     value35 = value39 - value38;
                 } else {
@@ -443,9 +443,9 @@ class HomunculusAnal extends GameCinematic {
     }, 0, null);
         this.cm.__add(() -> {
         var this2: HomunculusAnal = this;
-        var n: Int = startDurationF;
+        var startDurationF: Int = startDurationF;
         var value49: Float = 1.0 / animSpd;
-        var framesToSec: Float = this2.framesToSec(2 * n * value49);
+        var framesToSec: Float = this2.framesToSec(2 * startDurationF * value49);
         this.repeat(this.headCharge, framesToSec, 0.03);
         return;
     }, 0, null);
@@ -496,8 +496,8 @@ class HomunculusAnal extends GameCinematic {
         }, 400, null);
         var flag3: Bool;
         if (deathItemKind != null) {
-            var get4: Rows.ItemRow2 = Data.item.byId.get(deathItemKind);
-            flag3 = get4.group == 9 && (get4.id == "BossRune1" || get4.id == "BossRune2" || get4.id == "BossRune3" || get4.id == "BossRune4" || get4.id == "BossRune5");
+            var itemData: Rows.ItemRow2 = Data.item.byId.get(deathItemKind);
+            flag3 = itemData.group == 9 && (itemData.id == "BossRune1" || itemData.id == "BossRune2" || itemData.id == "BossRune3" || itemData.id == "BossRune4" || itemData.id == "BossRune5");
         } else {
             flag3 = false;
         }
@@ -569,8 +569,8 @@ class HomunculusAnal extends GameCinematic {
         heroCd.setF("recentStart", 0.5 * this.hero.cd.baseFps, false);
         var flag4: Bool;
         if (deathItemKind != null) {
-            var get3: Rows.ItemRow2 = Data.item.byId.get(deathItemKind);
-            flag4 = get3.group == 9 && (get3.id == "BossRune1" || get3.id == "BossRune2" || get3.id == "BossRune3" || get3.id == "BossRune4" || get3.id == "BossRune5");
+            var itemData: Rows.ItemRow2 = Data.item.byId.get(deathItemKind);
+            flag4 = itemData.group == 9 && (itemData.id == "BossRune1" || itemData.id == "BossRune2" || itemData.id == "BossRune3" || itemData.id == "BossRune4" || itemData.id == "BossRune5");
         } else {
             flag4 = false;
         }
@@ -602,8 +602,8 @@ class HomunculusAnal extends GameCinematic {
             skin = "PrisonerDefault";
         }
         try {
-            var get2: Rows.ItemRow2 = Data.item.byId.get(skin);
-            if (get2 == null) {
+            var itemData: Rows.ItemRow2 = Data.item.byId.get(skin);
+            if (itemData == null) {
                 skin = "PrisonerDefault";
             }
         } catch (get2:Dynamic) {
@@ -623,16 +623,16 @@ class HomunculusAnal extends GameCinematic {
         var value: Float = if (lColor.w < 0.0) 0.0 else if (lColor.w > 1.0) 1.0 else lColor.w;
         var n: Int = Std.int(value * 255.0 + 0.499) << 24;
         var value2: Float = if (lColor.x < 0.0) 0.0 else if (lColor.x > 1.0) 1.0 else lColor.x;
-        var n2: Int = n | Std.int(value2 * 255.0 + 0.499) << 16;
+        var color: Int = n | Std.int(value2 * 255.0 + 0.499) << 16;
         var value3: Float = if (lColor.y < 0.0) 0.0 else if (lColor.y > 1.0) 1.0 else lColor.y;
-        var n3: Int = n2 | Std.int(value3 * 255.0 + 0.499) << 8;
+        var n3: Int = color | Std.int(value3 * 255.0 + 0.499) << 8;
         var value4: Float = if (lColor.z < 0.0) 0.0 else if (lColor.z > 1.0) 1.0 else lColor.z;
-        var n4: Int = n3 | Std.int(value4 * 255.0 + 0.499) & 16777215;
+        var col: Int = n3 | Std.int(value4 * 255.0 + 0.499) & 16777215;
         var value5: Null<Float> = 1.6;
         if (value5 == null) {
             value5 = 1.0;
         }
-        FlashLight.create(hero._level, (hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, n4, 240.0, value5, null, null);
+        FlashLight.create(hero._level, (hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, col, 240.0, value5, null, null);
         this.body.destroy();
         this.hom.destroy();
         this.body.destroy();
@@ -652,20 +652,20 @@ class HomunculusAnal extends GameCinematic {
         pr.Game.ME.curLevel.fx.customMask(this.baseColor, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
         var level2: pr.Level = this.hero._level;
         var hero7: en.Hero = this.hero;
-        var value3: Float = (hero7.cx + hero7.xr) * 24.0 + (10.0 + Math.random() * 90.0) * (Std.random(2) * 2 - 1);
+        var x: Float = (hero7.cx + hero7.xr) * 24.0 + (10.0 + Math.random() * 90.0) * (Std.random(2) * 2 - 1);
         var hero2: en.Hero = this.hero;
         var hero3: en.Hero = this.hero;
-        FlashLight.create(level2, value3, (hero2.cy + hero2.yr) * 24.0 - ((hero3.cy + hero3.yr) * 24.0 - this.hero.get_headY()) * r, this.baseColor, 144.0, 0.35, 0.2, null);
+        FlashLight.create(level2, x, (hero2.cy + hero2.yr) * 24.0 - ((hero3.cy + hero3.yr) * 24.0 - this.hero.get_headY()) * r, this.baseColor, 144.0, 0.35, 0.2, null);
         var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
         var hero8: en.Hero = this.hero;
         var hero4: en.Hero = this.hero;
-        var value4: Float = (hero4.cx + hero4.xr) * 24.0 + (40.0 + Math.random() * (40.0 + 150.0 * (1.0 - r) - 40.0)) * (Std.random(2) * 2 - 1);
+        var fx: Float = (hero4.cx + hero4.xr) * 24.0 + (40.0 + Math.random() * (40.0 + 150.0 * (1.0 - r) - 40.0)) * (Std.random(2) * 2 - 1);
         var hero5: en.Hero = this.hero;
-        var value5: Float = hero5.cy + hero5.yr;
+        var heroCellY: Float = hero5.cy + hero5.yr;
         var headX: Float = this.hero.get_headX();
         var hero9: en.Hero = this.hero;
         var hero6: en.Hero = this.hero;
-        curLevelFx.heroHeadLightnings(hero8, value4, value5 * 24.0, headX, (hero9.cy + hero9.yr) * 24.0 - ((hero6.cy + hero6.yr) * 24.0 - this.hero.get_headY()) * r, this.baseColor);
+        curLevelFx.heroHeadLightnings(hero8, fx, heroCellY * 24.0, headX, (hero9.cy + hero9.yr) * 24.0 - ((hero6.cy + hero6.yr) * 24.0 - this.hero.get_headY()) * r, this.baseColor);
     }
 
     public override function onDispose(): Void {

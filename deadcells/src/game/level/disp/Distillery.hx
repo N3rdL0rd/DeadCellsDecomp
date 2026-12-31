@@ -287,10 +287,10 @@ class Distillery extends BiomeDisp {
                         super.addCandle(lp.cx, lp.cy);
                         this.lightPoints.push(lp);
                         var lmap7: LevelMap = this.lmap;
-                        var n3: Int = cx + cy * lmap7.wid;
+                        var cellIdx: Int = cx + cy * lmap7.wid;
                         var decoGrid: Array<Int> = lmap7.decoGrid;
-                        var varrmw: Int = decoGrid[n3];
-                        decoGrid[n3] = varrmw | 524288;
+                        var varrmw: Int = decoGrid[cellIdx];
+                        decoGrid[cellIdx] = varrmw | 524288;
                     }
                 }
             }
@@ -340,16 +340,16 @@ class Distillery extends BiomeDisp {
                 for (i in 0...rect.wid) {
                     if (hasRoof) {
                         var lmap: LevelMap = this.lmap;
-                        var n: Int = rect.x + i;
-                        var n2: Int = rect.y - 1;
-                        if (n >= 0 && n < lmap.wid && n2 >= 0 && n2 < lmap.hei) {
-                            if (lmap.hasCollEq(n, n2, 225, 1)) {
+                        var cx: Int = rect.x + i;
+                        var aboveRectY: Int = rect.y - 1;
+                        if (cx >= 0 && cx < lmap.wid && aboveRectY >= 0 && aboveRectY < lmap.hei) {
+                            if (lmap.hasCollEq(cx, aboveRectY, 225, 1)) {
                                 var flag: Bool;
-                                if (n >= 0 && n < lmap.wid && n2 >= 0 && n2 < lmap.hei) {
-                                    if (lmap.collisions[n + n2 * lmap.wid] & 8 != 0) {
-                                        if (lmap.hasColl(n, n2 + 1)) {
-                                            var rpAbove = n2 - 1;
-                                            flag = n >= 0 && n < lmap.wid && rpAbove >= 0 && rpAbove < lmap.hei && lmap.collisions[n + rpAbove * lmap.wid] & 512 != 0;
+                                if (cx >= 0 && cx < lmap.wid && aboveRectY >= 0 && aboveRectY < lmap.hei) {
+                                    if (lmap.collisions[cx + aboveRectY * lmap.wid] & 8 != 0) {
+                                        if (lmap.hasColl(cx, aboveRectY + 1)) {
+                                            var rpAbove = aboveRectY - 1;
+                                            flag = cx >= 0 && cx < lmap.wid && rpAbove >= 0 && rpAbove < lmap.hei && lmap.collisions[cx + rpAbove * lmap.wid] & 512 != 0;
                                         } else {
                                             flag = true;
                                         }
@@ -594,18 +594,18 @@ class Distillery extends BiomeDisp {
                 while (xOffset < tile.width) {
                     var flameY: Int = y + 115 - tile.height;
                     var lmap3: LevelMap = this.lmap;
-                    var n2: Int = Math.floor((x + xOffset) / 24.0);
-                    var n3: Int = Math.floor(flameY / 24.0);
-                    var flag: Bool;
-                    if (!(lmap3.hasColl(n2, n3))) {
+                    var cx: Int = Math.floor((x + xOffset) / 24.0);
+                    var cellY: Int = Math.floor(flameY / 24.0);
+                    var noColl: Bool;
+                    if (!(lmap3.hasColl(cx, cellY))) {
                         var lmap4: LevelMap = this.lmap;
-                        var n4: Int = Math.floor((x + xOffset) / 24.0);
-                        var n5: Int = Math.floor((flameY + 1) / 24.0);
-                        flag = !(lmap4.hasColl(n4, n5));
+                        var cx: Int = Math.floor((x + xOffset) / 24.0);
+                        var cy: Int = Math.floor((flameY + 1) / 24.0);
+                        noColl = !(lmap4.hasColl(cx, cy));
                     } else {
-                        flag = false;
+                        noColl = false;
                     }
-                    if (flag && !pf.hasRoomType("Lore")) {
+                    if (noColl && !pf.hasRoomType("Lore")) {
                         this.addLamp(x + xOffset, flameY, true);
                     }
                     xOffset += 264;
@@ -981,11 +981,11 @@ class Distillery extends BiomeDisp {
             var rng3: Rand = this.rng;
             var seed3: Float = (rng3.seed * 16807.0) % 2147483647.0;
             rng3.seed = seed3;
-            var value2: Float = 0.48 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.16000000000000003;
+            var scale: Float = 0.48 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 * 0.16000000000000003;
             var rng4: Rand = this.rng;
             var seed4: Float = (rng4.seed * 16807.0) % 2147483647.0;
             rng4.seed = seed4;
-            var p: HParticle = levelFx.playAnimOld(name, pointX, pointY, 1, value2, 0.7 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * 0.30000000000000004, true);
+            var p: HParticle = levelFx.playAnimOld(name, pointX, pointY, 1, scale, 0.7 + ((Std.int(seed4) & 1073741823) : Int) % 10007 / 10007.0 * 0.30000000000000004, true);
             p.rotation = Math.PI * point.r;
             p.a = 0.2;
         }
@@ -1048,13 +1048,13 @@ class Distillery extends BiomeDisp {
                         if (0 < 0 || !levelSlib.groups.exists("bigPipe") || (levelSlib.groups.get("bigPipe") : LibGroup).frames.length <= 0) {
                             throw "Unknown group " + "bigPipe";
                         }
-                        var n: Int;
-                        n = (levelSlib.groups.get("bigPipe") : LibGroup).frames.length - 1;
+                        var prevFrameCount: Int;
+                        prevFrameCount = (levelSlib.groups.get("bigPipe") : LibGroup).frames.length - 1;
                         var seed: Float;
                         seed = (rng2.seed * 16807.0) % 2147483647.0;
                         rng2.seed = seed;
                         var frame: Int;
-                        frame = ((Std.int(seed) & 1073741823) : Int) % ((n + 1) : Int);
+                        frame = ((Std.int(seed) & 1073741823) : Int) % ((prevFrameCount + 1) : Int);
                         var t: h2d.Tile;
                         t = this.level.slib.getTile("bigPipe", frame, cast 0, cast 0, null);
                         var pipe: h2d.Tile;
@@ -1087,11 +1087,11 @@ class Distillery extends BiomeDisp {
         this.groupMiddleAdd.setAlpha(0.1 + Math.sin(this.incrMiddle) * 0.4);
         var vp: Viewport = this.level.viewport;
         for (gr in this.godRays) {
-            var value: Float;
-            value = (gr.room.x : Int) * 24;
-            var value2: Float;
-            value2 = (gr.room.y : Int) * 24;
-            gr.mask.set_visible(!(vp.x + (vp.wid >> 1) + (cast 100) < value) && !(value + (gr.room.wid : Int) * 24 < vp.x - (vp.wid >> 1) - (cast 100)) && !(vp.y + (vp.hei >> 1) + (cast 100) < value2) && !(value2 + (gr.room.hei : Int) * 24 < vp.y - (vp.hei >> 1) - (cast 100)));
+            var roomX: Float;
+            roomX = (gr.room.x : Int) * 24;
+            var roomY: Float;
+            roomY = (gr.room.y : Int) * 24;
+            gr.mask.set_visible(!(vp.x + (vp.wid >> 1) + (cast 100) < roomX) && !(roomX + (gr.room.wid : Int) * 24 < vp.x - (vp.wid >> 1) - (cast 100)) && !(vp.y + (vp.hei >> 1) + (cast 100) < roomY) && !(roomY + (gr.room.hei : Int) * 24 < vp.y - (vp.hei >> 1) - (cast 100)));
             if (gr.mask.visible) {
                 var grRoom: Room;
                 grRoom = gr.room;
@@ -1102,9 +1102,9 @@ class Distillery extends BiomeDisp {
                 var ymid: Float;
                 ymid = (gr.room.y + grRoom2.y + grRoom2.hei) * 24 * 0.5;
                 for (e in (cast gr.rays : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>)) {
-                    var value3: Float;
-                    value3 = Math.cos(e.t + this.ftime / 60.0 * e.speed);
-                    e.be.a = (value3 + 1.0) * 0.5 * 0.1;
+                    var cosVal: Float;
+                    cosVal = Math.cos(e.t + this.ftime / 60.0 * e.speed);
+                    e.be.a = (cosVal + 1.0) * 0.5 * 0.1;
                     var dx: Float;
                     dx = (vp.x - xmid) * (1.0 - e.z);
                     e.be.x = e.x + dx;
@@ -1158,12 +1158,12 @@ class Distillery extends BiomeDisp {
         be.scaleX = pwidth / be.t.width;
         be.scaleY = pheight / be.t.height * 1.5;
         var rtChannelWeight48: Float = 1.0;
-        var value: Float = (((16777215 : UInt) >>> 16) : UInt);
-        be.r = libs.MLib.round(value + (((addColor >>> 16) : UInt) - value) * rtChannelWeight48) / 255.0;
-        var value2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        be.g = libs.MLib.round(value2 + (((addColor >>> 8 & 255) : UInt) - value2) * rtChannelWeight48) / 255.0;
-        var value3: Float = (((16777215 : UInt) & 255) : UInt);
-        be.b = libs.MLib.round(value3 + (((addColor & 255) : UInt) - value3) * rtChannelWeight48) / 255.0;
+        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+        be.r = libs.MLib.round(red + (((addColor >>> 16) : UInt) - red) * rtChannelWeight48) / 255.0;
+        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        be.g = libs.MLib.round(green + (((addColor >>> 8 & 255) : UInt) - green) * rtChannelWeight48) / 255.0;
+        var blue: Float = (((16777215 : UInt) & 255) : UInt);
+        be.b = libs.MLib.round(blue + (((addColor & 255) : UInt) - blue) * rtChannelWeight48) / 255.0;
         var nrays: Int = width * 4;
         var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }> = ([] : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>);
         var i: Int = 0;
@@ -1200,14 +1200,14 @@ class Distillery extends BiomeDisp {
             var rng5: Rand = this.rng;
             be.scaleY = pheight / be.t.height * (0.5 + rng5.rand() * 0.25);
             var rtChannelWeight105: Float = 1.0;
-            var value4: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var value5: Float = (((addColor >>> 16) : UInt) - value4) * rtChannelWeight105;
-            be.r = libs.MLib.round(value4 + value5) / 255.0;
-            var value6: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            be.g = libs.MLib.round(value6 + (((addColor >>> 8 & 255) : UInt) - value6) * rtChannelWeight105) / 255.0;
-            var value7: Float = (((16777215 : UInt) & 255) : UInt);
-            var value8: Float = (((addColor & 255) : UInt) - value7) * rtChannelWeight105;
-            be.b = libs.MLib.round(value7 + value8) / 255.0;
+            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var value5: Float = (((addColor >>> 16) : UInt) - red) * rtChannelWeight105;
+            be.r = libs.MLib.round(red + value5) / 255.0;
+            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            be.g = libs.MLib.round(green + (((addColor >>> 8 & 255) : UInt) - green) * rtChannelWeight105) / 255.0;
+            var blue: Float = (((16777215 : UInt) & 255) : UInt);
+            var value8: Float = (((addColor & 255) : UInt) - blue) * rtChannelWeight105;
+            be.b = libs.MLib.round(blue + value8) / 255.0;
             var rng6: Rand = this.rng;
             var rand: Float = rng6.rand();
             var rng7: Rand = this.rng;

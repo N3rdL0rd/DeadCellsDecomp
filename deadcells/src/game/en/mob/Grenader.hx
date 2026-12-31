@@ -25,15 +25,15 @@ class Grenader extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/grenadier.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.grenadier_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/grenadier.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.grenadier_n));
         var spr: HSprite = this.spr;
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -42,11 +42,11 @@ class Grenader extends en.Mob {
         var levelMap3: LevelMap;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                levelMap4 = null;
             } else {
-                get2 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (get2 != null) {
+            if (levelMap4 != null) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -98,7 +98,7 @@ class Grenader extends en.Mob {
         return false;
     });
         this.spr.get_anim().registerStateAnim("walk", 1, cast 2, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -108,11 +108,11 @@ class Grenader extends en.Mob {
         var flag2: Bool;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                levelMap4 = null;
             } else {
-                get2 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (get2 != null) {
+            if (levelMap4 != null) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -177,11 +177,11 @@ class Grenader extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         var maxRange: Int = Std.int(cast 11);
-        var list: Array<Int> = ([] : Array<Int>);
-        var list2: Array<Int> = ([] : Array<Int>);
+        var tPoint_cy2: Array<Int> = ([] : Array<Int>);
+        var tPoint_cx2: Array<Int> = ([] : Array<Int>);
         var rtID:Int = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
-        list2[0] = -1;
-        list[0] = -1;
+        tPoint_cx2[0] = -1;
+        tPoint_cy2[0] = -1;
         var tLocked:Bool = false;
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("grenade");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
@@ -234,8 +234,8 @@ class Grenader extends en.Mob {
         }
         return false;
     };
-        var tPoint_cx = list2;
-        var tPoint_cy = list;
+        var tPoint_cx = tPoint_cx2;
+        var tPoint_cy = tPoint_cy2;
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
         tLocked = false;
@@ -282,8 +282,8 @@ class Grenader extends en.Mob {
     };
         atk.dynNeedFacing = function(): Bool {
         var rtCellX4: Float;
-        var list: Float = this.aTarget.cy - this.cy;
-        if ((list < 0.0 ? -list : list) >= 2.0) {
+        var dy: Float = this.aTarget.cy - this.cy;
+        if ((dy < 0.0 ? -dy : dy) >= 2.0) {
             var rtCellX2: Float = this.cx - this.aTarget.cx;
             rtCellX4 = (rtCellX2 < 0.0 ? -rtCellX2 : rtCellX2);
             return rtCellX4 >= 2.0;
@@ -374,21 +374,21 @@ class Grenader extends en.Mob {
             e2 = e.next();
             var flag: Bool;
             if (e2.canBeHitBy(g)) {
-                var value: Float;
+                var distSq: Float;
                 if (e2 == null) {
-                    value = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value2: Float;
-                    value2 = (g.cx + g.xr) * 24.0;
-                    var value3: Float;
-                    value3 = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
-                    var value4: Float;
-                    value4 = (e2.cx + e2.xr) * 24.0;
-                    var value5: Float;
-                    value5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                    value = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5);
+                    var gX: Float;
+                    gX = (g.cx + g.xr) * 24.0;
+                    var gCenterY: Float;
+                    gCenterY = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
+                    var eX: Float;
+                    eX = (e2.cx + e2.xr) * 24.0;
+                    var eCenterY: Float;
+                    eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                    distSq = (gX - eX) * (gX - eX) + (gCenterY - eCenterY) * (gCenterY - eCenterY);
                 }
-                flag = value <= r * r;
+                flag = distSq <= r * r;
             } else {
                 flag = false;
             }
@@ -465,28 +465,28 @@ class Grenader extends en.Mob {
         }
         if (!(0.0 >= infPower2) && g._level != null) {
             for (listCurrentQuadElement in g._level.listCurrentQuadElements) {
-                var value8: Float;
+                var dist: Float;
                 if (listCurrentQuadElement == null) {
-                    value8 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value9: Float;
+                    var distSq: Float;
                     if (listCurrentQuadElement == null) {
-                        value9 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var value10: Float;
                         value10 = 0.020833333333333332;
-                        var value11: Float;
-                        value11 = g.cx + g.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
-                        var value12: Float;
-                        value12 = g.cy + g.yr - value10 * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - value10 * listCurrentQuadElement.hei);
-                        value9 = value11 * value11 + value12 * value12;
+                        var dx: Float;
+                        dx = g.cx + g.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
+                        var gCenterY: Float;
+                        gCenterY = g.cy + g.yr - value10 * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - value10 * listCurrentQuadElement.hei);
+                        distSq = dx * dx + gCenterY * gCenterY;
                     }
-                    value8 = Math.sqrt(value9);
+                    dist = Math.sqrt(distSq);
                 }
-                if (value8 < infRadius) {
-                    var value13: Float;
-                    value13 = infPower2 * g.getIntensityFromDist(listCurrentQuadElement, infRadius);
-                    if (value13 <= 0.0) {
+                if (dist < infRadius) {
+                    var baseDmg: Float;
+                    baseDmg = infPower2 * g.getIntensityFromDist(listCurrentQuadElement, infRadius);
+                    if (baseDmg <= 0.0) {
                         continue;
                     }
                     var is2: Bool;
@@ -495,9 +495,9 @@ class Grenader extends en.Mob {
                         is2 = Std.is(g.parent, en.Hero);
                     }
                     if (is2) {
-                        tool.atk.AttackUtils.createFromHeroAndHit(g.parent, value13, null, listCurrentQuadElement);
+                        tool.atk.AttackUtils.createFromHeroAndHit(g.parent, baseDmg, null, listCurrentQuadElement);
                     } else {
-                        tool.atk.AttackUtils.createFromMobAndHit(g.parent, value13, null, listCurrentQuadElement);
+                        tool.atk.AttackUtils.createFromMobAndHit(g.parent, baseDmg, null, listCurrentQuadElement);
                     }
                 }
             }
@@ -505,21 +505,21 @@ class Grenader extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        var value: Float;
-        var value2: Float;
+        var dist: Float;
+        var distSq: Float;
         var oldSkill: OldSkill;
         var aTarget4: Entity;
         var value3: Float;
-        var value4: Float;
+        var distSq2: Float;
         var aTarget5: Entity;
-        var value5: Float;
+        var absDiff: Float;
         var left: Int;
         var pf2: Platform;
         var aTarget6: Entity;
         var value6: Float;
-        var value7: Float;
+        var distSq3: Float;
         var aTarget2: Entity;
-        var value8: Float;
+        var absDiff2: Float;
         var left2: Int;
         var pf3: Platform;
         var move: tool.AutoMove;
@@ -531,7 +531,7 @@ class Grenader extends en.Mob {
         var pf5: Platform;
         var aTargetCx2: Int;
         var aTarget: Entity;
-        var value9: Float;
+        var absDiff3: Float;
         var left3: Int;
         var pf6: Platform;
         var move3: tool.AutoMove;
@@ -548,20 +548,20 @@ class Grenader extends en.Mob {
             var safeDist: Float = (cast 11) * 0.6;
             var aTarget3: Entity = this.aTarget;
             if (aTarget3 == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
                 if (aTarget3 == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value10: Float = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                    var value11: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget3.cy + aTarget3.yr - roundtripScale * aTarget3.hei);
-                    value2 = value10 * value10 + value11 * value11;
+                    var dx: Float = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                    var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget3.cy + aTarget3.yr - roundtripScale * aTarget3.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
             var flag: Bool;
-            if (value >= safeDist) {
+            if (dist >= safeDist) {
                 oldSkill = super.getOldSkill("grenade");
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "grenade";
@@ -573,40 +573,40 @@ class Grenader extends en.Mob {
             if (flag) {
                 this.move.stop();
             } else {
-                var value12: Float = this.cy - this.aTarget.cy;
-                if ((value12 < 0.0 ? -value12 : value12) <= 3.0) {
+                var dy: Float = this.cy - this.aTarget.cy;
+                if ((dy < 0.0 ? -dy : dy) <= 3.0) {
                     aTarget4 = this.aTarget;
                     if (aTarget4 == null) {
                         value3 = 99999.0;
                     } else {
                         if (aTarget4 == null) {
-                            value4 = 99999.0;
+                            distSq2 = 99999.0;
                         } else {
                             var roundtripScale:Float = 0.020833333333333332;
-                            var value13: Float = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
-                            var value14: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget4.cy + aTarget4.yr - roundtripScale * aTarget4.hei);
-                            value4 = value13 * value13 + value14 * value14;
+                            var dx: Float = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                            var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget4.cy + aTarget4.yr - roundtripScale * aTarget4.hei);
+                            distSq2 = dx * dx + centerY * centerY;
                         }
-                        value3 = Math.sqrt(value4);
+                        value3 = Math.sqrt(distSq2);
                     }
                     if (value3 < safeDist) {
                         if (super.lookAtDelayed(this.aTarget)) {
                             aTarget5 = this.aTarget;
                             var dir: Int = (aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1));
                             if (super.get_pf() == null) {
-                                value5 = 0.0;
+                                absDiff = 0.0;
                             } else {
-                                var value15: Float = this.cx + this.xr;
+                                var cellX: Float = this.cx + this.xr;
                                 if (-dir == -1) {
                                     left = super.get_pf().left;
                                 } else {
                                     pf2 = super.get_pf();
                                     left = pf2.left + pf2.wid - 1 + 1;
                                 }
-                                var value16: Float = value15 - left;
-                                value5 = (value16 < 0.0 ? -value16 : value16);
+                                var diff: Float = cellX - left;
+                                absDiff = (diff < 0.0 ? -diff : diff);
                             }
-                            if (value5 >= 2.0 && super.getOldSkill("jump").isReady()) {
+                            if (absDiff >= 2.0 && super.getOldSkill("jump").isReady()) {
                                 super.getOldSkill("jump").prepare(null);
                             } else {
                                 this.move.stop();
@@ -618,32 +618,32 @@ class Grenader extends en.Mob {
                             value6 = 99999.0;
                         } else {
                             if (aTarget6 == null) {
-                                value7 = 99999.0;
+                                distSq3 = 99999.0;
                             } else {
                                 var roundtripScale:Float = 0.020833333333333332;
-                                var value17: Float = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                                var value18: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
-                                value7 = value17 * value17 + value18 * value18;
+                                var dx: Float = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
+                                distSq3 = dx * dx + centerY * centerY;
                             }
-                            value6 = Math.sqrt(value7);
+                            value6 = Math.sqrt(distSq3);
                         }
                         if ((cast 11) < value6) {
                             aTarget2 = this.aTarget;
                             var dir2: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
                             if (super.get_pf() == null) {
-                                value8 = 0.0;
+                                absDiff2 = 0.0;
                             } else {
-                                var value19: Float = this.cx + this.xr;
+                                var cellX: Float = this.cx + this.xr;
                                 if (dir2 == -1) {
                                     left2 = super.get_pf().left;
                                 } else {
                                     pf3 = super.get_pf();
                                     left2 = pf3.left + pf3.wid - 1 + 1;
                                 }
-                                var value20: Float = value19 - left2;
-                                value8 = (value20 < 0.0 ? -value20 : value20);
+                                var diff: Float = cellX - left2;
+                                absDiff2 = (diff < 0.0 ? -diff : diff);
                             }
-                            if (value8 <= 1.0) {
+                            if (absDiff2 <= 1.0) {
                                 super.lookAtDelayed(this.aTarget);
                                 super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
                             } else {
@@ -672,19 +672,19 @@ class Grenader extends en.Mob {
                             aTarget = this.aTarget;
                             var dir3: Int = (aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1));
                             if (super.get_pf() == null) {
-                                value9 = 0.0;
+                                absDiff3 = 0.0;
                             } else {
-                                var value21: Float = this.cx + this.xr;
+                                var cellX: Float = this.cx + this.xr;
                                 if (dir3 == -1) {
                                     left3 = super.get_pf().left;
                                 } else {
                                     pf6 = super.get_pf();
                                     left3 = pf6.left + pf6.wid - 1 + 1;
                                 }
-                                var value22: Float = value21 - left3;
-                                value9 = (value22 < 0.0 ? -value22 : value22);
+                                var diff: Float = cellX - left3;
+                                absDiff3 = (diff < 0.0 ? -diff : diff);
                             }
-                            if (value9 > 1.0) {
+                            if (absDiff3 > 1.0) {
                                 move3 = this.move;
                                 pf7 = super.get_pf();
                                 aTarget8 = this.aTarget;

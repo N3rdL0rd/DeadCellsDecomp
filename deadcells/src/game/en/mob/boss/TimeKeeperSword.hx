@@ -256,11 +256,11 @@ class TimeKeeperSword extends Entity {
                                 value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
                             }
                         }
-                        var value11: Float;
-                        value11 = (o.cx + o.xr) * 24.0;
-                        var value12: Float;
-                        value12 = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
-                        flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + o.radius);
+                        var oX: Float;
+                        oX = (o.cx + o.xr) * 24.0;
+                        var oCenterY: Float;
+                        oCenterY = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                        flag = (value9 - oX) * (value9 - oX) + (value10 - oCenterY) * (value10 - oCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                     } else {
                         var value13: Float;
                         if (area.relativeTo == null) {
@@ -338,18 +338,18 @@ class TimeKeeperSword extends Entity {
                 } else {
                     var frames: Float;
                     frames = Math.ffloor(value17 * 1000.0) / 1000.0;
-                    var get2: tool.Cooldown.ToolCdInst;
-                    get2 = o1Cd.fastCheck.get(o1Cd.key("recentContactByBS"));
-                    if (get2 == null || !(frames < get2.frames) || !false) {
-                        if (frames <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                o1Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                o1Cd.fastCheck.remove(get2.k);
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = o1Cd.fastCheck.get(o1Cd.key("recentContactByBS"));
+                    if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
+                        if (frames <= 0.0 && toolCdInst != null) {
+                            if (toolCdInst != null) {
+                                o1Cd.cdList.remove(toolCdInst);
+                                toolCdInst.frames = 0.0;
+                                o1Cd.fastCheck.remove(toolCdInst.k);
                             }
                         } else {
-                            if (get2 != null) {
-                                get2.frames = frames;
+                            if (toolCdInst != null) {
+                                toolCdInst.frames = frames;
                             } else {
                                 var cdInst: tool.Cooldown.ToolCdInst;
                                 cdInst = new tool.Cooldown.ToolCdInst(1782579200, frames);
@@ -437,17 +437,17 @@ class TimeKeeperSword extends Entity {
             this._level.viewport.shakeS(0.0, 1.0, 0.5);
             var cd2: tool.Cooldown = this.cd;
             var frames2: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("willDisappear"));
-            if (get3 == null || !(frames2 < get3.frames) || !false) {
-                if (frames2 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd2.fastCheck.remove(get3.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("willDisappear"));
+            if (toolCdInst == null || !(frames2 < toolCdInst.frames) || !false) {
+                if (frames2 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd2.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd2.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get3 != null) {
-                        get3.frames = frames2;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames2;
                     } else {
                         var cdInst2: tool.Cooldown.ToolCdInst;
                         cdInst2 = new tool.Cooldown.ToolCdInst(1784676352, frames2);
@@ -463,12 +463,12 @@ class TimeKeeperSword extends Entity {
     public override function postUpdate(): Void {
         super.postUpdate();
         var cd2: tool.Cooldown = this.cd;
-        var value: Float = 0.05 * this.cd.baseFps;
+        var frames: Float = 0.05 * this.cd.baseFps;
         var flag: Bool;
         if (cd2.has("ot")) {
             flag = true;
         } else {
-            cd2.setF("ot", value, false);
+            cd2.setF("ot", frames, false);
             flag = false;
         }
         if (!flag && !this.cd.has("suspension")) {

@@ -114,9 +114,9 @@ class TickPriest extends en.inter.Npc {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -135,9 +135,9 @@ class TickPriest extends en.inter.Npc {
                     cd2 = this.cd;
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
-                    var get2: tool.Cooldown.ToolCdInst;
-                    get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                    cd2.setF("keepSaying", (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                    cd2.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -157,9 +157,9 @@ class TickPriest extends en.inter.Npc {
                     cd4 = this.cd;
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
-                    var get4: tool.Cooldown.ToolCdInst;
-                    get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                    cd4.setF("keepSaying", (get4 == null ? 0.0 : get4.frames) / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                    cd4.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -176,9 +176,9 @@ class TickPriest extends en.inter.Npc {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);

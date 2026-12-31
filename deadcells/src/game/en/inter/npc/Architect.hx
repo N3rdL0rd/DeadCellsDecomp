@@ -58,7 +58,7 @@ class Architect extends en.inter.Npc {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var value: Float;
+        var absDx: Float;
         if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int;
@@ -67,25 +67,25 @@ class Architect extends en.inter.Npc {
             } else {
                 dir = ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
             }
-            var flag: Bool;
+            var tooFar: Bool;
             if (dir != this.dir) {
-                var value2: Float;
-                value2 = this._level.game.hero.cx - this.cx;
-                value = (value2 < 0.0 ? -value2 : value2);
-                flag = value >= 2.0;
+                var dx: Float;
+                dx = this._level.game.hero.cx - this.cx;
+                absDx = (dx < 0.0 ? -dx : dx);
+                tooFar = absDx >= 2.0;
             } else {
-                flag = false;
+                tooFar = false;
             }
-            this.setHeadFlip(flag);
+            this.setHeadFlip(tooFar);
         }
         var flag2: Bool;
         if (this.visible) {
             var gameHero2: en.Hero = this._level.game.hero;
             var value3: Float = (gameHero2 == null ? 99999.0 : Math.sqrt((gameHero2 == null ? 99999.0 : {
                 var ratio: Float = 0.020833333333333332;
-                var value4: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                var value5: Float = this.cy + this.yr - ratio * this.hei - (gameHero2.cy + gameHero2.yr - ratio * gameHero2.hei);
-                value4 * value4 + value5 * value5;
+                var dx: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                var centerY: Float = this.cy + this.yr - ratio * this.hei - (gameHero2.cy + gameHero2.yr - ratio * gameHero2.hei);
+                dx * dx + centerY * centerY;
             })));
             flag2 = value3 <= 10.0;
         } else {
@@ -112,35 +112,35 @@ class Architect extends en.inter.Npc {
             if (hasColl) {
                 flag3 = super.sightCheckCase(gameHero3.cx - 1, gameHero3.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero3.cx + 1, gameHero3.cy, (null : Null<Int>));
             } else {
-                var n: Int;
-                n = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var n2: Int;
-                n2 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var n3: Int;
-                n3 = Std.int((gameHero3.cx + gameHero3.xr) * 24.0 / 24.0);
-                var n4: Int;
-                n4 = Std.int(((gameHero3.cy + gameHero3.yr) * 24.0 - gameHero3.hei * 0.5) / 24.0);
+                var cx: Int;
+                cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int;
+                centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var gameHeroCx: Int;
+                gameHeroCx = Std.int((gameHero3.cx + gameHero3.xr) * 24.0 / 24.0);
+                var gameHeroCenterCy: Int;
+                gameHeroCenterCy = Std.int(((gameHero3.cy + gameHero3.yr) * 24.0 - gameHero3.hei * 0.5) / 24.0);
                 if (rtLimit != null) {
                     var n5: Int;
-                    n5 = n;
+                    n5 = cx;
                     var n6: Int;
-                    n6 = n2;
+                    n6 = centerCy;
                     var n7: Int;
-                    n7 = n3;
+                    n7 = gameHeroCx;
                     var n8: Int;
-                    n8 = n4;
+                    n8 = gameHeroCenterCy;
                     var levelMap2: LevelMap;
                     levelMap2 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var levelMap3: LevelMap;
                     var flag4: Bool;
-                    if (!(n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei) || levelMap2.hasColl(n, n2) && levelMap2.collisions[n + n2 * levelMap2.wid] & 4 == 0) {
+                    if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
                             levelMap3 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                            if (n >= 0 && n < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
-                                if (levelMap3.collisions[n + n2 * levelMap3.wid] & 8 != 0) {
-                                    if (levelMap3.hasColl(n, n2 + 1)) {
-                                        var rtIndex = n2 - 1;
-                                        flag4 = n >= 0 && n < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n + (rtIndex) * levelMap3.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                        var rtIndex = centerCy - 1;
+                                        flag4 = cx >= 0 && cx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[cx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         flag4 = true;
                                     }
@@ -162,13 +162,13 @@ class Architect extends en.inter.Npc {
                         levelMap4 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var rtLimit2: Int;
                         rtLimit2 = cast(rtLimit, Int);
-                        var n9: Int;
-                        n9 = n + n2 * levelMap4.wid;
-                        if (n9 >= levelMap4.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = cx + centerCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             flag5 = false;
                         } else {
                             var fastSpot: SpotFlags;
-                            fastSpot = levelMap4.fastSpots[n9];
+                            fastSpot = levelMap4.fastSpots[cellIdx];
                             if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag5 = true; } else { flag5 = false; }
                         }
                     } else {
@@ -180,14 +180,14 @@ class Architect extends en.inter.Npc {
                         levelMap5 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var levelMap6: LevelMap;
                         var flag7: Bool;
-                        if (!(n3 >= 0 && n3 < levelMap5.wid && n4 >= 0 && n4 < levelMap5.hei) || levelMap5.hasColl(n3, n4) && levelMap5.collisions[n3 + n4 * levelMap5.wid] & 4 == 0) {
+                        if (!(gameHeroCx >= 0 && gameHeroCx < levelMap5.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap5.hei) || levelMap5.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap5.collisions[gameHeroCx + gameHeroCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
                                 levelMap6 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                                if (n3 >= 0 && n3 < levelMap6.wid && n4 >= 0 && n4 < levelMap6.hei) {
-                                    if (levelMap6.collisions[n3 + n4 * levelMap6.wid] & 8 != 0) {
-                                        if (levelMap6.hasColl(n3, n4 + 1)) {
-                                            var rtIndex = n4 - 1;
-                                            flag7 = n3 >= 0 && n3 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n3 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                                if (gameHeroCx >= 0 && gameHeroCx < levelMap6.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap6.hei) {
+                                    if (levelMap6.collisions[gameHeroCx + gameHeroCenterCy * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
+                                            var rtIndex = gameHeroCenterCy - 1;
+                                            flag7 = gameHeroCx >= 0 && gameHeroCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[gameHeroCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             flag7 = true;
                                         }
@@ -209,13 +209,13 @@ class Architect extends en.inter.Npc {
                             levelMap7 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var rtLimit3: Int;
                             rtLimit3 = cast(rtLimit, Int);
-                            var n10: Int;
-                            n10 = n3 + n4 * levelMap7.wid;
-                            if (n10 >= levelMap7.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = gameHeroCx + gameHeroCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag8 = false;
                             } else {
                                 var fastSpot2: SpotFlags;
-                                fastSpot2 = levelMap7.fastSpots[n10];
+                                fastSpot2 = levelMap7.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag8 = true; } else { flag8 = false; }
                             }
                         } else {
@@ -228,21 +228,21 @@ class Architect extends en.inter.Npc {
                     if (flag6) {
                         flag3 = false;
                     } else {
-                        var n11: Int;
-                        n11 = n4 - n2;
-                        var n12: Int;
-                        n12 = n3 - n;
-                        var n13: Int;
-                        n13 = (n11 < 0 ? -n11 : n11);
-                        var n14: Int;
-                        n14 = (n12 < 0 ? -n12 : n12);
+                        var diff: Int;
+                        diff = gameHeroCenterCy - centerCy;
+                        var diff2: Int;
+                        diff2 = gameHeroCx - cx;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag9: Bool;
-                        flag9 = n13 > n14;
+                        flag9 = absDiff > absDiff2;
                         if (flag9) {
-                            n5 = n2;
-                            n6 = n;
-                            n7 = n4;
-                            n8 = n3;
+                            n5 = centerCy;
+                            n6 = cx;
+                            n7 = gameHeroCenterCy;
+                            n8 = gameHeroCx;
                         }
                         if (n7 < n5) {
                             var n15: Int;
@@ -254,15 +254,15 @@ class Architect extends en.inter.Npc {
                             n6 = n8;
                             n8 = n16;
                         }
-                        var n17: Int;
-                        n17 = n7 - n5;
-                        var n18: Int;
-                        n18 = n8 - n6;
-                        var n19: Int;
-                        var n20: Int = (n18 < 0 ? -n18 : n18);
-                        n19 = Math.floor(n20);
+                        var diff3: Int;
+                        diff3 = n7 - n5;
+                        var diff4: Int;
+                        diff4 = n8 - n6;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n21: Int;
-                        n21 = Math.floor(n17 / 2.0);
+                        n21 = Math.floor(diff3 / 2.0);
                         var n22: Int;
                         n22 = n6;
                         var n23: Int;
@@ -305,13 +305,13 @@ class Architect extends en.inter.Npc {
                                     var rtLimit4: Int;
                                     rtLimit4 = cast(rtLimit, Int);
                                     var wid4: Int;
-                                    var n24: Int;
-                                    n24 = n22 + i * levelMap10.wid;
-                                    if (n24 >= levelMap10.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = n22 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag12 = false;
                                     } else {
                                         var fastSpot3: SpotFlags;
-                                        fastSpot3 = levelMap10.fastSpots[n24];
+                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
                                         if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag12 = true; } else { flag12 = false; }
                                     }
                                 } else {
@@ -321,10 +321,10 @@ class Architect extends en.inter.Npc {
                                     flag10 = false;
                                     break;
                                 }
-                                n21 -= n19;
+                                n21 -= absDiff4;
                                 if (n21 < 0) {
                                     n22 += n23;
-                                    n21 += n17;
+                                    n21 += diff3;
                                 }
                             }
                         } else {
@@ -363,13 +363,13 @@ class Architect extends en.inter.Npc {
                                     var rtLimit5: Int;
                                     rtLimit5 = cast(rtLimit, Int);
                                     var wid7: Int;
-                                    var n25: Int;
-                                    n25 = i2 + n22 * levelMap13.wid;
-                                    if (n25 >= levelMap13.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = i2 + n22 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag14 = false;
                                     } else {
                                         var fastSpot4: SpotFlags;
-                                        fastSpot4 = levelMap13.fastSpots[n25];
+                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
                                         if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag14 = true; } else { flag14 = false; }
                                     }
                                 } else {
@@ -379,10 +379,10 @@ class Architect extends en.inter.Npc {
                                     flag10 = false;
                                     break;
                                 }
-                                n21 -= n19;
+                                n21 -= absDiff4;
                                 if (n21 < 0) {
                                     n22 += n23;
-                                    n21 += n17;
+                                    n21 += diff3;
                                 }
                             }
                         }
@@ -390,33 +390,33 @@ class Architect extends en.inter.Npc {
                     }
                 } else {
                     var n26: Int;
-                    n26 = n;
+                    n26 = cx;
                     var n27: Int;
-                    n27 = n2;
+                    n27 = centerCy;
                     var n28: Int;
-                    n28 = n3;
+                    n28 = gameHeroCx;
                     var n29: Int;
-                    n29 = n4;
+                    n29 = gameHeroCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
                     isPositionEmptyWithoutOneWay = (rtFlag ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (!(isPositionEmptyWithoutOneWay(n, n2) && isPositionEmptyWithoutOneWay(n3, n4))) {
+                    if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(gameHeroCx, gameHeroCenterCy))) {
                         flag3 = false;
                     } else {
-                        var n30: Int;
-                        n30 = n4 - n2;
-                        var n31: Int;
-                        n31 = n3 - n;
-                        var n32: Int;
-                        n32 = (n30 < 0 ? -n30 : n30);
-                        var n33: Int;
-                        n33 = (n31 < 0 ? -n31 : n31);
+                        var diff: Int;
+                        diff = gameHeroCenterCy - centerCy;
+                        var diff2: Int;
+                        diff2 = gameHeroCx - cx;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag15: Bool;
-                        flag15 = n32 > n33;
+                        flag15 = absDiff > absDiff2;
                         if (flag15) {
-                            n26 = n2;
-                            n27 = n;
-                            n28 = n4;
-                            n29 = n3;
+                            n26 = centerCy;
+                            n27 = cx;
+                            n28 = gameHeroCenterCy;
+                            n29 = gameHeroCx;
                         }
                         if (n28 < n26) {
                             var n34: Int;
@@ -428,15 +428,15 @@ class Architect extends en.inter.Npc {
                             n27 = n29;
                             n29 = n35;
                         }
-                        var n36: Int;
-                        n36 = n28 - n26;
-                        var n37: Int;
-                        n37 = n29 - n27;
-                        var n38: Int;
-                        var n39: Int = (n37 < 0 ? -n37 : n37);
-                        n38 = Math.floor(n39);
+                        var diff3: Int;
+                        diff3 = n28 - n26;
+                        var diff4: Int;
+                        diff4 = n29 - n27;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n40: Int;
-                        n40 = Math.floor(n36 / 2.0);
+                        n40 = Math.floor(diff3 / 2.0);
                         var n41: Int;
                         n41 = n27;
                         var n42: Int;
@@ -449,10 +449,10 @@ class Architect extends en.inter.Npc {
                                     flag16 = false;
                                     break;
                                 }
-                                n40 -= n38;
+                                n40 -= absDiff4;
                                 if (n40 < 0) {
                                     n41 += n42;
-                                    n40 += n36;
+                                    n40 += diff3;
                                 }
                             }
                         } else {
@@ -461,10 +461,10 @@ class Architect extends en.inter.Npc {
                                     flag16 = false;
                                     break;
                                 }
-                                n40 -= n38;
+                                n40 -= absDiff4;
                                 if (n40 < 0) {
                                     n41 += n42;
-                                    n40 += n36;
+                                    n40 += diff3;
                                 }
                             }
                         }

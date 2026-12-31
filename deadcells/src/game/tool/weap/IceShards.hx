@@ -54,8 +54,8 @@ class IceShards extends tool.Cooldown.Weapon {
                 value3 = 1.0;
             }
             b.removeAllLights(true);
-            var value4: Float = 0.9 + Math.random() * 0.20000000000000007;
-            b.createLight(cast(c, Int), 1.2 * cast(value3, Float), 5.0 * value4, 0.35);
+            var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
+            b.createLight(cast(c, Int), 1.2 * cast(value3, Float), 5.0 * rand, 0.35);
             var curSkillInf3: Rows.StrikeRow;
             curSkillInf3 = super.get_curSkillInf();
             var props4: Rows.StrikeRowProps;
@@ -77,7 +77,7 @@ class IceShards extends tool.Cooldown.Weapon {
             return;
         }
         var item3: tool.InventItem = this.item;
-        var enumParam: String;
+        var kindId: String;
         var r: Float = cast(item3.getItemData().props.distance, Float) * 24.0;
         this.playHitSfx(null, null);
         var fx2: Fx = this.owner._level.fx;
@@ -111,12 +111,12 @@ class IceShards extends tool.Cooldown.Weapon {
             if (flag21) {
                 var this2: tool.weap.IceShards = this;
                 var owner2: en.Hero = this2.owner;
-                var map: LevelMap = owner2._level.map;
+                var levelMap: LevelMap = owner2._level.map;
                 var e1Cx3: Int = e.cx;
                 var e1Cy3: Int = e.cy;
                 var flag22: Bool;
-                if (e1Cx3 >= 0 && e1Cx3 < map.wid && e1Cy3 >= 0 && e1Cy3 < map.hei) {
-                    flag22 = map.collisions[e1Cx3 + e1Cy3 * map.wid] & 1 != 0;
+                if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei) {
+                    flag22 = levelMap.collisions[e1Cx3 + e1Cy3 * levelMap.wid] & 1 != 0;
                 } else {
                     flag22 = true;
                 }
@@ -124,52 +124,52 @@ class IceShards extends tool.Cooldown.Weapon {
                     var tr0_rtFlag0:Bool = false;
                     var tr0_rtLimit0:Null<Int> = null;
                     var tr0_rtOwner0:Entity = b;
-                    var tr0_var13: Bool;
+                    var hasColl: Bool;
                     if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
-                        var tr0_var9: level.LevelMap;
+                        var levelMap: level.LevelMap;
                         if (b._level == null) {
-                            tr0_var9 = null;
+                            levelMap = null;
                         } else {
-                            tr0_var9 = b._level.map;
+                            levelMap = b._level.map;
                         }
                         var tr0_eCx: Int = e.cx;
                         var tr0_eCy: Int = e.cy;
-                        tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                        hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
                     } else {
-                        tr0_var13 = false;
+                        hasColl = false;
                     }
-                    if (tr0_var13) {
+                    if (hasColl) {
                         tr0_var361_2 = b.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || b.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
-                        var tr0_var95: Int = Std.int((b.cx + b.xr) * 24.0 / 24.0);
-                        var tr0_var106: Int = Std.int(((b.cy + b.yr) * 24.0 - b.hei * 0.5) / 24.0);
-                        var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                        var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                        var bCx: Int = Std.int((b.cx + b.xr) * 24.0 / 24.0);
+                        var bCenterCy: Int = Std.int(((b.cy + b.yr) * 24.0 - b.hei * 0.5) / 24.0);
+                        var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                        var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                         if (tr0_rtLimit0 != null) {
-                            var tr0_var127: Int = tr0_var95;
-                            var tr0_var29: Int = tr0_var106;
-                            var tr0_var30: Int = tr0_var115;
-                            var tr0_var31: Int = tr0_var126;
-                            var tr0_var129: level.LevelMap;
+                            var tr0_var127: Int = bCx;
+                            var tr0_var29: Int = bCenterCy;
+                            var tr0_var30: Int = eCx;
+                            var tr0_var31: Int = eCenterCy;
+                            var levelMap: level.LevelMap;
                             if (tr0_rtOwner0._level == null) {
-                                tr0_var129 = null;
+                                levelMap = null;
                             } else {
-                                tr0_var129 = tr0_rtOwner0._level.map;
+                                levelMap = tr0_rtOwner0._level.map;
                             }
                             var tr0_var37: Bool;
-                            if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                            if (!(bCx >= 0 && bCx < levelMap.wid && bCenterCy >= 0 && bCenterCy < levelMap.hei) || levelMap.hasColl(bCx, bCenterCy) && levelMap.collisions[bCx + bCenterCy * levelMap.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
-                                    var tr0_var16: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var16 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var16 = tr0_rtOwner0._level.map;
+                                        levelMap = tr0_rtOwner0._level.map;
                                     }
-                                    if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                        if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                            if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                                var tr0_rtIndex = tr0_var106 - 1;
-                                                tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                                    if (bCx >= 0 && bCx < levelMap.wid && bCenterCy >= 0 && bCenterCy < levelMap.hei) {
+                                        if (levelMap.collisions[bCx + bCenterCy * levelMap.wid] & 8 != 0) {
+                                            if (levelMap.hasColl(bCx, bCenterCy + 1)) {
+                                                var tr0_rtIndex = bCenterCy - 1;
+                                                tr0_var37 = bCx >= 0 && bCx < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[bCx + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                             } else {
                                                 tr0_var37 = true;
                                             }
@@ -187,45 +187,45 @@ class IceShards extends tool.Cooldown.Weapon {
                             }
                             var tr0_var40: Bool;
                             if (!tr0_var37) {
-                                var tr0_var215: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if (tr0_rtOwner0._level == null) {
-                                    tr0_var215 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr0_var215 = tr0_rtOwner0._level.map;
+                                    levelMap = tr0_rtOwner0._level.map;
                                 }
                                 var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                                var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                                if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                                var cellIdx: Int = bCx + bCenterCy * levelMap.wid;
+                                if (cellIdx >= levelMap.fastSpots.length) {
                                     tr0_var40 = false;
                                 } else {
-                                    var tr0_var41: level.LevelTypes.SpotFlags = tr0_var215.fastSpots[tr0_var220];
-                                    if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                    var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                    if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                                 }
                             } else {
                                 tr0_var40 = true;
                             }
                             var tr0_var341: Bool;
                             if (tr0_var40) {
-                                var tr0_var231: level.LevelMap;
+                                var levelMap: level.LevelMap;
                                 if (tr0_rtOwner0._level == null) {
-                                    tr0_var231 = null;
+                                    levelMap = null;
                                 } else {
-                                    tr0_var231 = tr0_rtOwner0._level.map;
+                                    levelMap = tr0_rtOwner0._level.map;
                                 }
                                 var tr0_var44: Bool;
-                                if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                                if (!(eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) || levelMap.hasColl(eCx, eCenterCy) && levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
-                                        var tr0_var35: level.LevelMap;
+                                        var levelMap: level.LevelMap;
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var35 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var35 = tr0_rtOwner0._level.map;
+                                            levelMap = tr0_rtOwner0._level.map;
                                         }
-                                        if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                            if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                                if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                                    var tr0_rtIndex = tr0_var126 - 1;
-                                                    tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                        if (eCx >= 0 && eCx < levelMap.wid && eCenterCy >= 0 && eCenterCy < levelMap.hei) {
+                                            if (levelMap.collisions[eCx + eCenterCy * levelMap.wid] & 8 != 0) {
+                                                if (levelMap.hasColl(eCx, eCenterCy + 1)) {
+                                                    var tr0_rtIndex = eCenterCy - 1;
+                                                    tr0_var44 = eCx >= 0 && eCx < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[eCx + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                 } else {
                                                     tr0_var44 = true;
                                                 }
@@ -243,19 +243,19 @@ class IceShards extends tool.Cooldown.Weapon {
                                 }
                                 var tr0_var45: Bool;
                                 if (!tr0_var44) {
-                                    var tr0_var322: level.LevelMap;
+                                    var levelMap: level.LevelMap;
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var322 = null;
+                                        levelMap = null;
                                     } else {
-                                        tr0_var322 = tr0_rtOwner0._level.map;
+                                        levelMap = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                                    var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                                    if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                                    var cellIdx: Int = eCx + eCenterCy * levelMap.wid;
+                                    if (cellIdx >= levelMap.fastSpots.length) {
                                         tr0_var45 = false;
                                     } else {
-                                        var tr0_var332: level.LevelTypes.SpotFlags = tr0_var322.fastSpots[tr0_var327];
-                                        if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                        var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                        if (fastSpot != null && (tr0_var324 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                                     }
                                 } else {
                                     tr0_var45 = true;
@@ -267,16 +267,16 @@ class IceShards extends tool.Cooldown.Weapon {
                             if (tr0_var341) {
                                 tr0_var361_2 = false;
                             } else {
-                                var tr0_var344: Int = tr0_var126 - tr0_var106;
-                                var tr0_var345: Int = tr0_var115 - tr0_var95;
-                                var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                                var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                                var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                                var diff: Int = eCenterCy - bCenterCy;
+                                var diff2: Int = eCx - bCx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var tr0_var350: Bool = absDiff > absDiff2;
                                 if (tr0_var350) {
-                                    tr0_var127 = tr0_var106;
-                                    tr0_var29 = tr0_var95;
-                                    tr0_var30 = tr0_var126;
-                                    tr0_var31 = tr0_var115;
+                                    tr0_var127 = bCenterCy;
+                                    tr0_var29 = bCx;
+                                    tr0_var30 = eCenterCy;
+                                    tr0_var31 = eCx;
                                 }
                                 if (tr0_var30 < tr0_var127) {
                                     var tr0_var351: Int = tr0_var127;
@@ -286,37 +286,37 @@ class IceShards extends tool.Cooldown.Weapon {
                                     tr0_var29 = tr0_var31;
                                     tr0_var31 = tr0_var352;
                                 }
-                                var tr0_var353: Int = tr0_var30 - tr0_var127;
+                                var diff3: Int = tr0_var30 - tr0_var127;
                                 var tr0_var354: Int;
-                                var tr0_var354: Int = tr0_var31 - tr0_var29;
-                                var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                                var tr0_var356: Int = Math.floor(tr0_var356T);
-                                var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                                var diff4: Int = tr0_var31 - tr0_var29;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                var absDiff4: Int = Math.floor(absDiff3);
+                                var tr0_var360: Int = Math.floor(diff3 / 2.0);
                                 var tr0_var49: Int = tr0_var29;
                                 var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                                 var tr0_var361: Bool = true;
                                 if (tr0_var350) {
-                                    for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
-                                        var tr0_var364: level.LevelMap;
+                                    for (i in tr0_var127...(tr0_var30 + 1)) {
+                                        var levelMap: level.LevelMap;
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var364 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var364 = tr0_rtOwner0._level.map;
+                                            levelMap = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var58: Bool;
-                                        if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                        if (!(tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei ? levelMap.collisions[tr0_var49 + i * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[tr0_var49 + i * levelMap.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                var tr0_var397: level.LevelMap;
+                                                var levelMap: level.LevelMap;
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var397 = null;
+                                                    levelMap = null;
                                                 } else {
-                                                    tr0_var397 = tr0_rtOwner0._level.map;
+                                                    levelMap = tr0_rtOwner0._level.map;
                                                 }
-                                                if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                                    if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                        if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                            var tr0_rtIndex = tr0_var362 - 1;
-                                                            tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                                if (tr0_var49 >= 0 && tr0_var49 < levelMap.wid && i >= 0 && i < levelMap.hei) {
+                                                    if (levelMap.collisions[tr0_var49 + i * levelMap.wid] & 8 != 0) {
+                                                        if (levelMap.hasColl(tr0_var49, i + 1)) {
+                                                            var tr0_rtIndex = i - 1;
+                                                            tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[tr0_var49 + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                         } else {
                                                             tr0_var58 = true;
                                                         }
@@ -334,19 +334,19 @@ class IceShards extends tool.Cooldown.Weapon {
                                         }
                                         var tr0_var60: Bool;
                                         if (!tr0_var58) {
-                                            var tr0_var451: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var451 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr0_var451 = tr0_rtOwner0._level.map;
+                                                levelMap = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                            var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                            if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                            var cellIdx: Int = tr0_var49 + i * levelMap.wid;
+                                            if (cellIdx >= levelMap.fastSpots.length) {
                                                 tr0_var60 = false;
                                             } else {
-                                                var tr0_var461: level.LevelTypes.SpotFlags = tr0_var451.fastSpots[tr0_var456];
-                                                if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                                if (fastSpot != null && (tr0_var453 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                             }
                                         } else {
                                             tr0_var60 = true;
@@ -355,35 +355,35 @@ class IceShards extends tool.Cooldown.Weapon {
                                             tr0_var361 = false;
                                             break;
                                         }
-                                        var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                        tr0_var360 = tr0_var471;
-                                        if (tr0_var471 < 0) {
+                                        var diff: Int = tr0_var360 - absDiff4;
+                                        tr0_var360 = diff;
+                                        if (diff < 0) {
                                             tr0_var49 += tr0_var50;
-                                            tr0_var360 += tr0_var353;
+                                            tr0_var360 += diff3;
                                         }
                                     }
                                 } else {
-                                    for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
-                                        var tr0_var480: level.LevelMap;
+                                    for (i in tr0_var127...(tr0_var30 + 1)) {
+                                        var levelMap: level.LevelMap;
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var480 = null;
+                                            levelMap = null;
                                         } else {
-                                            tr0_var480 = tr0_rtOwner0._level.map;
+                                            levelMap = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var571: Bool;
-                                        if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                        if (!(i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) || (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei ? levelMap.collisions[i + tr0_var49 * levelMap.wid] & 1 != 0 : true) && levelMap.collisions[i + tr0_var49 * levelMap.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
-                                                var tr0_var516: level.LevelMap;
+                                                var levelMap: level.LevelMap;
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var516 = null;
+                                                    levelMap = null;
                                                 } else {
-                                                    tr0_var516 = tr0_rtOwner0._level.map;
+                                                    levelMap = tr0_rtOwner0._level.map;
                                                 }
-                                                if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                                    if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                        if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                                if (i >= 0 && i < levelMap.wid && tr0_var49 >= 0 && tr0_var49 < levelMap.hei) {
+                                                    if (levelMap.collisions[i + tr0_var49 * levelMap.wid] & 8 != 0) {
+                                                        if (levelMap.hasColl(i, tr0_var49 + 1)) {
                                                             var tr0_rtIndex = tr0_var49 - 1;
-                                                            tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                            tr0_var571 = i >= 0 && i < levelMap.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap.hei && levelMap.collisions[i + (tr0_rtIndex) * levelMap.wid] & 512 != 0;
                                                         } else {
                                                             tr0_var571 = true;
                                                         }
@@ -401,19 +401,19 @@ class IceShards extends tool.Cooldown.Weapon {
                                         }
                                         var tr0_var581: Bool;
                                         if (!tr0_var571) {
-                                            var tr0_var573: level.LevelMap;
+                                            var levelMap: level.LevelMap;
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var573 = null;
+                                                levelMap = null;
                                             } else {
-                                                tr0_var573 = tr0_rtOwner0._level.map;
+                                                levelMap = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                            var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                            if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                            var cellIdx: Int = i + tr0_var49 * levelMap.wid;
+                                            if (cellIdx >= levelMap.fastSpots.length) {
                                                 tr0_var581 = false;
                                             } else {
-                                                var tr0_var584: level.LevelTypes.SpotFlags = tr0_var573.fastSpots[tr0_var578];
-                                                if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                var fastSpot: level.LevelTypes.SpotFlags = levelMap.fastSpots[cellIdx];
+                                                if (fastSpot != null && (tr0_var575 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                             }
                                         } else {
                                             tr0_var581 = true;
@@ -422,35 +422,35 @@ class IceShards extends tool.Cooldown.Weapon {
                                             tr0_var361 = false;
                                             break;
                                         }
-                                        var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                        tr0_var360 = tr0_var594;
-                                        if (tr0_var594 < 0) {
+                                        var diff: Int = tr0_var360 - absDiff4;
+                                        tr0_var360 = diff;
+                                        if (diff < 0) {
                                             tr0_var49 += tr0_var50;
-                                            tr0_var360 += tr0_var353;
+                                            tr0_var360 += diff3;
                                         }
                                     }
                                 }
                                 tr0_var361_2 = tr0_var361;
                             }
                         } else {
-                            var tr0_var598: Int = tr0_var95;
-                            var tr0_var599: Int = tr0_var106;
-                            var tr0_var600: Int = tr0_var115;
-                            var tr0_var601: Int = tr0_var126;
+                            var tr0_var598: Int = bCx;
+                            var tr0_var599: Int = bCenterCy;
+                            var tr0_var600: Int = eCx;
+                            var tr0_var601: Int = eCenterCy;
                             var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? b.isPositionEmptyWithoutOneWay : b.isPositionEmpty);
-                            if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                            if (!(tr0_var61(bCx, bCenterCy) && tr0_var61(eCx, eCenterCy))) {
                                 tr0_var361_2 = false;
                             } else {
-                                var tr0_var605: Int = tr0_var126 - tr0_var106;
-                                var tr0_var606: Int = tr0_var115 - tr0_var95;
-                                var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                                var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                                var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                                var diff: Int = eCenterCy - bCenterCy;
+                                var diff2: Int = eCx - bCx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var tr0_var611: Bool = absDiff > absDiff2;
                                 if (tr0_var611) {
-                                    tr0_var598 = tr0_var106;
-                                    tr0_var599 = tr0_var95;
-                                    tr0_var600 = tr0_var126;
-                                    tr0_var601 = tr0_var115;
+                                    tr0_var598 = bCenterCy;
+                                    tr0_var599 = bCx;
+                                    tr0_var600 = eCenterCy;
+                                    tr0_var601 = eCx;
                                 }
                                 if (tr0_var600 < tr0_var598) {
                                     var tr0_var612: Int = tr0_var598;
@@ -460,39 +460,39 @@ class IceShards extends tool.Cooldown.Weapon {
                                     tr0_var599 = tr0_var601;
                                     tr0_var601 = tr0_var613;
                                 }
-                                var tr0_var614: Int = tr0_var600 - tr0_var598;
+                                var diff3: Int = tr0_var600 - tr0_var598;
                                 var tr0_var615: Int;
-                                var tr0_var615: Int = tr0_var601 - tr0_var599;
-                                var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                                var tr0_var619: Int = Math.floor(tr0_var619T);
-                                var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                                var diff4: Int = tr0_var601 - tr0_var599;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                var absDiff4: Int = Math.floor(absDiff3);
+                                var tr0_var623: Int = Math.floor(diff3 / 2.0);
                                 var tr0_var624: Int = tr0_var599;
                                 var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                                 var tr0_var626: Bool = true;
                                 if (tr0_var611) {
-                                    for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                        if (!tr0_var61(tr0_var624, tr0_var630)) {
+                                    for (i in tr0_var598...(tr0_var600 + 1)) {
+                                        if (!tr0_var61(tr0_var624, i)) {
                                             tr0_var626 = false;
                                             break;
                                         }
-                                        var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                        tr0_var623 = tr0_var633;
-                                        if (tr0_var633 < 0) {
+                                        var diff: Int = tr0_var623 - absDiff4;
+                                        tr0_var623 = diff;
+                                        if (diff < 0) {
                                             tr0_var624 += tr0_var625;
-                                            tr0_var623 += tr0_var614;
+                                            tr0_var623 += diff3;
                                         }
                                     }
                                 } else {
-                                    for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                        if (!tr0_var61(tr0_var640, tr0_var624)) {
+                                    for (i in tr0_var598...(tr0_var600 + 1)) {
+                                        if (!tr0_var61(i, tr0_var624)) {
                                             tr0_var626 = false;
                                             break;
                                         }
-                                        var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                        tr0_var623 = tr0_var643;
-                                        if (tr0_var643 < 0) {
+                                        var diff: Int = tr0_var623 - absDiff4;
+                                        tr0_var623 = diff;
+                                        if (diff < 0) {
                                             tr0_var624 += tr0_var625;
-                                            tr0_var623 += tr0_var614;
+                                            tr0_var623 += diff3;
                                         }
                                     }
                                 }
@@ -517,9 +517,9 @@ class IceShards extends tool.Cooldown.Weapon {
                     var item4: tool.InventItem = this4.item;
                     if (item4._itemData == null) {
                         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        enumParam = item4.getKindId();
+                        kindId = item4.getKindId();
                         var byId2: haxe.ds.StringMap<Dynamic> = dataItem2.byId;
-                        item4._itemData = byId2.get(enumParam);
+                        item4._itemData = byId2.get(kindId);
                     }
                     itemData = item4._itemData;
                     var propsDuration: Null<Float> = itemData.props.duration;
@@ -527,9 +527,9 @@ class IceShards extends tool.Cooldown.Weapon {
                     var item5: tool.InventItem = this5.item;
                     if (item5._itemData == null) {
                         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        enumParam = item5.getKindId();
+                        kindId = item5.getKindId();
                         var byId3: haxe.ds.StringMap<Dynamic> = dataItem3.byId;
-                        item5._itemData = byId3.get(enumParam);
+                        item5._itemData = byId3.get(kindId);
                     }
                     e.setAffectS(133, cast(propsDuration, Float), item5._itemData.props.count, null);
                 }

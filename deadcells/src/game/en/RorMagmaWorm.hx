@@ -170,8 +170,8 @@ class RorMagmaWorm extends Entity {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
-        var value: Float = gameHero.cy + gameHero.yr - (this.cy + this.yr);
-        if ((value < 0.0 ? -value : value) < 23.0 && !this.cd.hasSetF("wormShake", 4.0 * this.cd.baseFps, false)) {
+        var dy: Float = gameHero.cy + gameHero.yr - (this.cy + this.yr);
+        if ((dy < 0.0 ? -dy : dy) < 23.0 && !this.cd.hasSetF("wormShake", 4.0 * this.cd.baseFps, false)) {
             this._level.viewport.shakeS(1.5, 2.4, 5.5);
         }
     }

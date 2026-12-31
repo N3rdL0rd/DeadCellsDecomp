@@ -159,8 +159,8 @@ class HomonFountain extends en.Interactive {
         }
         @:bypassAccessor glow.y = y;
         var value: Float = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.12);
-        var value2: Float = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-        this.glow.alpha = value + value2;
+        var rand: Float = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
+        this.glow.alpha = value + rand;
         var flowers: HSprite = this.flowers;
         flowers.posChanged = true;
         var x2: Float;
@@ -196,21 +196,21 @@ class HomonFountain extends en.Interactive {
         var flag: Bool;
         if (this.homonTip != null) {
             var gameHero: en.Hero = this._level.game.hero;
-            var value: Float;
+            var dist: Float;
             if (gameHero == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
-                value2 = (this.cx + this.xr) * 24.0;
-                var value3: Float;
-                value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var value4: Float;
-                value4 = (gameHero.cx + gameHero.xr) * 24.0;
-                var value5: Float;
-                value5 = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
-                value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
+                var xPx: Float;
+                xPx = (this.cx + this.xr) * 24.0;
+                var centerY: Float;
+                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var gameHeroX: Float;
+                gameHeroX = (gameHero.cx + gameHero.xr) * 24.0;
+                var gameHeroCenterY: Float;
+                gameHeroCenterY = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
+                dist = Math.sqrt((xPx - gameHeroX) * (xPx - gameHeroX) + (centerY - gameHeroCenterY) * (centerY - gameHeroCenterY));
             }
-            flag = value > 120.0;
+            flag = dist > 120.0;
         } else {
             flag = false;
         }

@@ -154,23 +154,23 @@ class PetMob extends en.Mob {
         this.teleJump.interruptOnNoTarget = false;
         this.teleJump.listAlikes = () -> ([] : Array<Entity>);
         this.teleJump.dynOnChargeStart = function() {
-        var value: Float;
-        var value2: Float;
+        var dist: Float;
+        var distSq: Float;
         var arg0Parent: Entity = this.parent;
         if (arg0Parent == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
             if (arg0Parent == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
                 var hk0: Float = 0.020833333333333332;
-                var value3: Float = this.cx + this.xr - (arg0Parent.cx + arg0Parent.xr);
-                var value4: Float = this.cy + this.yr - hk0 * this.hei - (arg0Parent.cy + arg0Parent.yr - hk0 * arg0Parent.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float = this.cx + this.xr - (arg0Parent.cx + arg0Parent.xr);
+                var centerY: Float = this.cy + this.yr - hk0 * this.hei - (arg0Parent.cy + arg0Parent.yr - hk0 * arg0Parent.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        if (this.teleJumpInf.radius < value) {
+        if (this.teleJumpInf.radius < dist) {
             this.tpTo(this.parent);
             return;
         }
@@ -178,23 +178,23 @@ class PetMob extends en.Mob {
         this.teleJump.defaultOnChargeStart();
     };
         this.teleJump.dynOnExecute = function(ratio: Float) {
-        var value5: Float;
-        var value6: Float;
+        var dist: Float;
+        var distSq: Float;
         var arg0Parent: Entity = this.parent;
         if (arg0Parent == null) {
-            value5 = 99999.0;
+            dist = 99999.0;
         } else {
             if (arg0Parent == null) {
-                value6 = 99999.0;
+                distSq = 99999.0;
             } else {
                 var hk1: Float = 0.020833333333333332;
-                var value7: Float = this.cx + this.xr - (arg0Parent.cx + arg0Parent.xr);
-                var value8: Float = this.cy + this.yr - hk1 * this.hei - (arg0Parent.cy + arg0Parent.yr - hk1 * arg0Parent.hei);
-                value6 = value7 * value7 + value8 * value8;
+                var dx: Float = this.cx + this.xr - (arg0Parent.cx + arg0Parent.xr);
+                var centerY: Float = this.cy + this.yr - hk1 * this.hei - (arg0Parent.cy + arg0Parent.yr - hk1 * arg0Parent.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value5 = Math.sqrt(value6);
+            dist = Math.sqrt(distSq);
         }
-        if (this.teleJumpInf.radius < value5) {
+        if (this.teleJumpInf.radius < dist) {
             this.tpTo(this.parent);
         }
         var pt: { var x: Int; var y: Int; } = this.getJumpingSpot();
@@ -211,8 +211,8 @@ class PetMob extends en.Mob {
             this.tailUpdate = () -> {
         if (self.cd.has("tail") && !self.cd.has("tailDelay")) {
             var fx2: Fx = self._level.fx;
-            var value9: Float = 0.1 + 0.9 * self.cd._getRatio(self.cd.key("tail"));
-            fx2.tailLine(self, flesh, value9, 0.5, null);
+            var alpha: Float = 0.1 + 0.9 * self.cd._getRatio(self.cd.key("tail"));
+            fx2.tailLine(self, flesh, alpha, 0.5, null);
             return;
         }
         return;
@@ -230,21 +230,21 @@ class PetMob extends en.Mob {
         var distRatio: Float;
         if (this.parent != null) {
             var parent3: Entity = this.parent;
-            var value: Float;
+            var dist: Float;
             if (parent3 == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
-                value2 = (this.cx + this.xr) * 24.0;
-                var value3: Float;
-                value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var value4: Float;
-                value4 = (parent3.cx + parent3.xr) * 24.0;
-                var value5: Float;
-                value5 = (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5;
-                value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
+                var xPx: Float;
+                xPx = (this.cx + this.xr) * 24.0;
+                var centerY: Float;
+                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var parentX: Float;
+                parentX = (parent3.cx + parent3.xr) * 24.0;
+                var parentCenterY: Float;
+                parentCenterY = (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5;
+                dist = Math.sqrt((xPx - parentX) * (xPx - parentX) + (centerY - parentCenterY) * (centerY - parentCenterY));
             }
-            distRatio = value / 96.0;
+            distRatio = dist / 96.0;
         } else {
             distRatio = 1.0;
         }
@@ -267,8 +267,8 @@ class PetMob extends en.Mob {
             this._level.lAudio.playEventAt(this.getDepopSound(), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
         var fx2: Fx = this._level.fx;
-        var value: Float = (this.cx + this.xr) * 24.0;
-        var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = (this.cx + this.xr) * 24.0;
+        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
@@ -276,7 +276,7 @@ class PetMob extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        fx2.dirtExplosion(value, value2, 24.0, cast(flesh, Int), cast(this._infos.flesh2, Int));
+        fx2.dirtExplosion(xPx, centerY, 24.0, cast(flesh, Int), cast(this._infos.flesh2, Int));
         super.destroy();
         var flag: Bool;
         if ((cast this.parent : en.Hero) != null) {
@@ -388,24 +388,24 @@ class PetMob extends en.Mob {
         var d: Float = cast 15;
         var flag: Bool;
         if (e.cy >= this.cy - 2 && this.cy + 1 >= e.cy) {
-            var value: Float;
+            var dist: Float;
             if (e == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (e.cx + e.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            flag = value <= d;
+            flag = dist <= d;
         } else {
             flag = false;
         }
@@ -427,37 +427,37 @@ class PetMob extends en.Mob {
             if (hasColl) {
                 flag2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
-                var n: Int;
-                n = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var n2: Int;
-                n2 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var n3: Int;
-                n3 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                var n4: Int;
-                n4 = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                var cx: Int;
+                cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int;
+                centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var eCx: Int;
+                eCx = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var eCenterCy: Int;
+                eCenterCy = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                 if (rtLimit != null) {
                     var n5: Int;
-                    n5 = n;
+                    n5 = cx;
                     var n6: Int;
-                    n6 = n2;
+                    n6 = centerCy;
                     var n7: Int;
-                    n7 = n3;
+                    n7 = eCx;
                     var n8: Int;
-                    n8 = n4;
+                    n8 = eCenterCy;
                     var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var levelMap3: LevelMap;
                     var flag3: Bool;
-                    if (!(n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei) || levelMap2.hasColl(n, n2) && levelMap2.collisions[n + n2 * levelMap2.wid] & 4 == 0) {
+                    if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if ((this : Entity)._level == null) {
                             levelMap3 = null;
                         } else {
                             levelMap3 = (this : Entity)._level.map;
                         }
-                        if (n >= 0 && n < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
-                            if (levelMap3.collisions[n + n2 * levelMap3.wid] & 8 != 0) {
-                                if (levelMap3.hasColl(n, n2 + 1)) {
-                                    var rtIndex = n2 - 1;
-                                    flag3 = n >= 0 && n < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n + (rtIndex) * levelMap3.wid] & 512 != 0;
+                        if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                            if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                    var rtIndex = centerCy - 1;
+                                    flag3 = cx >= 0 && cx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[cx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                 } else {
                                     flag3 = true;
                                 }
@@ -475,13 +475,13 @@ class PetMob extends en.Mob {
                         var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var rtLimit2: Int;
                         rtLimit2 = cast(rtLimit, Int);
-                        var n9: Int;
-                        n9 = n + n2 * levelMap4.wid;
-                        if (n9 >= levelMap4.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = cx + centerCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             flag4 = false;
                         } else {
                             var fastSpot: SpotFlags;
-                            fastSpot = levelMap4.fastSpots[n9];
+                            fastSpot = levelMap4.fastSpots[cellIdx];
                             if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag4 = true; } else { flag4 = false; }
                         }
                     } else {
@@ -492,17 +492,17 @@ class PetMob extends en.Mob {
                         var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var levelMap6: LevelMap;
                         var flag6: Bool;
-                        if (!(n3 >= 0 && n3 < levelMap5.wid && n4 >= 0 && n4 < levelMap5.hei) || levelMap5.hasColl(n3, n4) && levelMap5.collisions[n3 + n4 * levelMap5.wid] & 4 == 0) {
+                        if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                             if ((this : Entity)._level == null) {
                                 levelMap6 = null;
                             } else {
                                 levelMap6 = (this : Entity)._level.map;
                             }
-                            if (n3 >= 0 && n3 < levelMap6.wid && n4 >= 0 && n4 < levelMap6.hei) {
-                                if (levelMap6.collisions[n3 + n4 * levelMap6.wid] & 8 != 0) {
-                                    if (levelMap6.hasColl(n3, n4 + 1)) {
-                                        var rtIndex = n4 - 1;
-                                        flag6 = n3 >= 0 && n3 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n3 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                            if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                                if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                    if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                        var rtIndex = eCenterCy - 1;
+                                        flag6 = eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                     } else {
                                         flag6 = true;
                                     }
@@ -520,13 +520,13 @@ class PetMob extends en.Mob {
                             var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var rtLimit3: Int;
                             rtLimit3 = cast(rtLimit, Int);
-                            var n10: Int;
-                            n10 = n3 + n4 * levelMap7.wid;
-                            if (n10 >= levelMap7.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = eCx + eCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag7 = false;
                             } else {
                                 var fastSpot2: SpotFlags;
-                                fastSpot2 = levelMap7.fastSpots[n10];
+                                fastSpot2 = levelMap7.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag7 = true; } else { flag7 = false; }
                             }
                         } else {
@@ -539,21 +539,21 @@ class PetMob extends en.Mob {
                     if (flag5) {
                         flag2 = false;
                     } else {
-                        var n11: Int;
-                        n11 = n4 - n2;
-                        var n12: Int;
-                        n12 = n3 - n;
-                        var n13: Int;
-                        n13 = (n11 < 0 ? -n11 : n11);
-                        var n14: Int;
-                        n14 = (n12 < 0 ? -n12 : n12);
+                        var diff: Int;
+                        diff = eCenterCy - centerCy;
+                        var diff2: Int;
+                        diff2 = eCx - cx;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag8: Bool;
-                        flag8 = n13 > n14;
+                        flag8 = absDiff > absDiff2;
                         if (flag8) {
-                            n5 = n2;
-                            n6 = n;
-                            n7 = n4;
-                            n8 = n3;
+                            n5 = centerCy;
+                            n6 = cx;
+                            n7 = eCenterCy;
+                            n8 = eCx;
                         }
                         if (n7 < n5) {
                             var n15: Int;
@@ -565,15 +565,15 @@ class PetMob extends en.Mob {
                             n6 = n8;
                             n8 = n16;
                         }
-                        var n17: Int;
-                        n17 = n7 - n5;
-                        var n18: Int;
-                        n18 = n8 - n6;
-                        var n19: Int;
-                        var n20: Int = (n18 < 0 ? -n18 : n18);
-                        n19 = Math.floor(n20);
+                        var diff3: Int;
+                        diff3 = n7 - n5;
+                        var diff4: Int;
+                        diff4 = n8 - n6;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n21: Int;
-                        n21 = Math.floor(n17 / 2.0);
+                        n21 = Math.floor(diff3 / 2.0);
                         var n22: Int;
                         n22 = n6;
                         var n23: Int;
@@ -615,13 +615,13 @@ class PetMob extends en.Mob {
                                     var rtLimit4: Int;
                                     rtLimit4 = cast(rtLimit, Int);
                                     var wid4: Int;
-                                    var n25: Int;
-                                    n25 = n22 + i * levelMap10.wid;
-                                    if (n25 >= levelMap10.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = n22 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag11 = false;
                                     } else {
                                         var fastSpot3: SpotFlags;
-                                        fastSpot3 = levelMap10.fastSpots[n25];
+                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
                                         if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag11 = true; } else { flag11 = false; }
                                     }
                                 } else {
@@ -631,12 +631,12 @@ class PetMob extends en.Mob {
                                     flag9 = false;
                                     break;
                                 }
-                                var n26: Int;
-                                n26 = n21 - n19;
-                                n21 = n26;
-                                if (n26 < 0) {
+                                var diff: Int;
+                                diff = n21 - absDiff4;
+                                n21 = diff;
+                                if (diff < 0) {
                                     n22 += n23;
-                                    n21 += n17;
+                                    n21 += diff3;
                                 }
                             }
                         } else {
@@ -674,13 +674,13 @@ class PetMob extends en.Mob {
                                     var rtLimit5: Int;
                                     rtLimit5 = cast(rtLimit, Int);
                                     var wid7: Int;
-                                    var n28: Int;
-                                    n28 = i2 + n22 * levelMap13.wid;
-                                    if (n28 >= levelMap13.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = i2 + n22 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag13 = false;
                                     } else {
                                         var fastSpot4: SpotFlags;
-                                        fastSpot4 = levelMap13.fastSpots[n28];
+                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
                                         if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag13 = true; } else { flag13 = false; }
                                     }
                                 } else {
@@ -690,12 +690,12 @@ class PetMob extends en.Mob {
                                     flag9 = false;
                                     break;
                                 }
-                                var n29: Int;
-                                n29 = n21 - n19;
-                                n21 = n29;
-                                if (n29 < 0) {
+                                var diff: Int;
+                                diff = n21 - absDiff4;
+                                n21 = diff;
+                                if (diff < 0) {
                                     n22 += n23;
-                                    n21 += n17;
+                                    n21 += diff3;
                                 }
                             }
                         }
@@ -703,33 +703,33 @@ class PetMob extends en.Mob {
                     }
                 } else {
                     var n30: Int;
-                    n30 = n;
+                    n30 = cx;
                     var n31: Int;
-                    n31 = n2;
+                    n31 = centerCy;
                     var n32: Int;
-                    n32 = n3;
+                    n32 = eCx;
                     var n33: Int;
-                    n33 = n4;
+                    n33 = eCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
                     isPositionEmptyWithoutOneWay = this.isPositionEmptyWithoutOneWay;
-                    if (!(isPositionEmptyWithoutOneWay(n, n2) && isPositionEmptyWithoutOneWay(n3, n4))) {
+                    if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                         flag2 = false;
                     } else {
-                        var n34: Int;
-                        n34 = n4 - n2;
-                        var n35: Int;
-                        n35 = n3 - n;
-                        var n36: Int;
-                        n36 = (n34 < 0 ? -n34 : n34);
-                        var n37: Int;
-                        n37 = (n35 < 0 ? -n35 : n35);
+                        var diff: Int;
+                        diff = eCenterCy - centerCy;
+                        var diff2: Int;
+                        diff2 = eCx - cx;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag14: Bool;
-                        flag14 = n36 > n37;
+                        flag14 = absDiff > absDiff2;
                         if (flag14) {
-                            n30 = n2;
-                            n31 = n;
-                            n32 = n4;
-                            n33 = n3;
+                            n30 = centerCy;
+                            n31 = cx;
+                            n32 = eCenterCy;
+                            n33 = eCx;
                         }
                         if (n32 < n30) {
                             var n38: Int;
@@ -741,15 +741,15 @@ class PetMob extends en.Mob {
                             n31 = n33;
                             n33 = n39;
                         }
-                        var n40: Int;
-                        n40 = n32 - n30;
-                        var n41: Int;
-                        n41 = n33 - n31;
-                        var n42: Int;
-                        var n43: Int = (n41 < 0 ? -n41 : n41);
-                        n42 = Math.floor(n43);
+                        var diff3: Int;
+                        diff3 = n32 - n30;
+                        var diff4: Int;
+                        diff4 = n33 - n31;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n44: Int;
-                        n44 = Math.floor(n40 / 2.0);
+                        n44 = Math.floor(diff3 / 2.0);
                         var n45: Int;
                         n45 = n31;
                         var n46: Int;
@@ -763,12 +763,12 @@ class PetMob extends en.Mob {
                                     flag15 = false;
                                     break;
                                 }
-                                var n48: Int;
-                                n48 = n44 - n42;
-                                n44 = n48;
-                                if (n48 < 0) {
+                                var diff: Int;
+                                diff = n44 - absDiff4;
+                                n44 = diff;
+                                if (diff < 0) {
                                     n45 += n46;
-                                    n44 += n40;
+                                    n44 += diff3;
                                 }
                             }
                         } else {
@@ -778,12 +778,12 @@ class PetMob extends en.Mob {
                                     flag15 = false;
                                     break;
                                 }
-                                var n50: Int;
-                                n50 = n44 - n42;
-                                n44 = n50;
-                                if (n50 < 0) {
+                                var diff: Int;
+                                diff = n44 - absDiff4;
+                                n44 = diff;
+                                if (diff < 0) {
                                     n45 += n46;
-                                    n44 += n40;
+                                    n44 += diff3;
                                 }
                             }
                         }
@@ -853,23 +853,23 @@ class PetMob extends en.Mob {
 
     public function shouldFollowParent(): Bool {
         var parent: Entity = this.parent;
-        var value: Float;
+        var dist: Float;
         if (parent == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (parent == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float;
-                value3 = this.cx + this.xr - (parent.cx + parent.xr);
-                var value4: Float;
-                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent.cy + parent.yr - 0.020833333333333332 * parent.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float;
+                dx = this.cx + this.xr - (parent.cx + parent.xr);
+                var centerY: Float;
+                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent.cy + parent.yr - 0.020833333333333332 * parent.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        return value > this.followDistance;
+        return dist > this.followDistance;
     }
 
     public override function fixedUpdate(): Void {

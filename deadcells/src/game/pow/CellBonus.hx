@@ -48,12 +48,12 @@ class CellBonus extends Power {
     public override function postUpdate(): Void {
         super.postUpdate();
         var cd2: tool.Cooldown = this.cd;
-        var value: Float = 0.03 * this.cd.baseFps;
+        var frames: Float = 0.03 * this.cd.baseFps;
         var flag: Bool;
         if (cd2.has("fx")) {
             flag = true;
         } else {
-            cd2.setF("fx", value, false);
+            cd2.setF("fx", frames, false);
             flag = false;
         }
         if (!flag) {

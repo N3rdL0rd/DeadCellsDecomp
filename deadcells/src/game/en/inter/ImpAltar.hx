@@ -71,14 +71,14 @@ class ImpAltar extends en.Interactive {
     public function getSpawnPosition(m: en.mob.Imp): { var x: Int; var y: Int; } {
         var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(m.cx, m.cy, 3) : Array<h2d.col.IPoint>));
         dh.keepOnly(function(element1) {
-            var flag: Bool;
+            var noColl: Bool;
             if (!(((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y - 1)))) {
-                flag = !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y));
+                noColl = !(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y));
             } else {
-                flag = false;
+                noColl = false;
             }
             var hasColl: Bool;
-            if (flag) {
+            if (noColl) {
                 hasColl = ((this._level == null ? null : this._level.map)).hasColl(element1.x, (element1.y + 1));
             } else {
                 hasColl = false;
@@ -87,11 +87,11 @@ class ImpAltar extends en.Interactive {
         });
         dh.score(function(element2) {
             var gameHero: en.Hero = this._level.game.hero;
-            var value: Float = gameHero.cx + gameHero.xr;
-            var value2: Float = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
+            var gameHeroCellX: Float = gameHero.cx + gameHero.xr;
+            var gameHeroCenterY: Float = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
             var value3: Float = element2.x + 0.5;
             var value4: Float = element2.y + 0.5;
-            return Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4)) * 5.0;
+            return Math.sqrt((gameHeroCellX - value3) * (gameHeroCellX - value3) + (gameHeroCenterY - value4) * (gameHeroCenterY - value4)) * 5.0;
         });
         dh.score(function(element3) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);

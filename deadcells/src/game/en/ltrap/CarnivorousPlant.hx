@@ -48,15 +48,15 @@ class CarnivorousPlant extends en.LevelTrap {
         this.hitArea.setRelativePos(this, 0.0, -12.0);
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var cx2: Int = this.cx;
-        var n: Int = this.cy + 1;
+        var belowCy: Int = this.cy + 1;
         var placedOnGround: Bool;
-        if (cx2 >= 0 && cx2 < levelMap.wid && n >= 0 && n < levelMap.hei) {
-            if (levelMap.hasCollEq(cx2, n, 225, 1)) {
+        if (cx2 >= 0 && cx2 < levelMap.wid && belowCy >= 0 && belowCy < levelMap.hei) {
+            if (levelMap.hasCollEq(cx2, belowCy, 225, 1)) {
                 var flag: Bool;
-                if (cx2 >= 0 && cx2 < levelMap.wid && n >= 0 && n < levelMap.hei) {
-                    if (levelMap.collisions[cx2 + n * levelMap.wid] & 8 != 0) {
-                        if (levelMap.hasColl(cx2, n + 1)) {
-                            flag = cx2 >= 0 && cx2 < levelMap.wid && n - 1 >= 0 && n - 1 < levelMap.hei && levelMap.collisions[cx2 + (n - 1) * levelMap.wid] & 512 != 0;
+                if (cx2 >= 0 && cx2 < levelMap.wid && belowCy >= 0 && belowCy < levelMap.hei) {
+                    if (levelMap.collisions[cx2 + belowCy * levelMap.wid] & 8 != 0) {
+                        if (levelMap.hasColl(cx2, belowCy + 1)) {
+                            flag = cx2 >= 0 && cx2 < levelMap.wid && belowCy - 1 >= 0 && belowCy - 1 < levelMap.hei && levelMap.collisions[cx2 + (belowCy - 1) * levelMap.wid] & 512 != 0;
                         } else {
                             flag = true;
                         }
@@ -87,10 +87,10 @@ class CarnivorousPlant extends en.LevelTrap {
         sprPivot.usingFactor = true;
         sprPivot.isUndefined = false;
         (cast spr.addShader(new DirLighted()) : DirLighted);
-        var value: Float = this.cx + this.xr;
-        var value2: Float = this.cy + this.yr;
-        spr.x = value * 24.0;
-        spr.y = value2 * 24.0;
+        var cellX: Float = this.cx + this.xr;
+        var cellY: Float = this.cy + this.yr;
+        spr.x = cellX * 24.0;
+        spr.y = cellY * 24.0;
         nrmTex = null;
         if (nrmTex != null) {
             this.nrmShader = new NormalMap(nrmTex);
@@ -216,10 +216,10 @@ class CarnivorousPlant extends en.LevelTrap {
                         var eXr: Float = e.xr;
                         var value9: Float = (eCx2 + e.xr) * 24.0;
                         var eRadius: Float = e.radius;
-                        var value10: Float = value9 - e.radius;
+                        var diff: Float = value9 - e.radius;
                         var widPx2: Float = hitArea2.widPx;
                         var flag2: Bool;
-                        if (value7 >= value10 - hitArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value7 >= diff - hitArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value11: Float;
                             if (hitArea2.relativeTo == null) {
                                 value11 = hitArea2.x;
@@ -336,10 +336,10 @@ class CarnivorousPlant extends en.LevelTrap {
                         var eXr3: Float = e.xr;
                         var value29: Float = (eCx6 + e.xr) * 24.0;
                         var eRadius3: Float = e.radius;
-                        var value30: Float = value29 - e.radius;
+                        var diff: Float = value29 - e.radius;
                         var widPx6: Float = hitArea2.widPx;
                         var flag4: Bool;
-                        if (value27 >= value30 - hitArea2.widPx * 0.5) {
+                        if (value27 >= diff - hitArea2.widPx * 0.5) {
                             var value31: Float;
                             if (hitArea2.relativeTo == null) {
                                 value31 = hitArea2.x;
@@ -491,9 +491,9 @@ class CarnivorousPlant extends en.LevelTrap {
                         var eRadius5: Float = e.radius;
                         var value56: Float = value55 + e.radius;
                         var widPx9: Float = hitArea2.widPx;
-                        var value57: Float = hitArea2.widPx / 24.0;
+                        var wid: Float = hitArea2.widPx / 24.0;
                         var eRadius6: Float = e.radius;
-                        flag = (value47 - value52) * (value47 - value52) + (value49 - value54) * (value49 - value54) <= value56 * (value57 * 24.0 * 0.5 + e.radius);
+                        flag = (value47 - value52) * (value47 - value52) + (value49 - value54) * (value49 - value54) <= value56 * (wid * 24.0 * 0.5 + e.radius);
                     } else {
                         var value58: Float;
                         if (hitArea2.relativeTo == null) {
@@ -638,19 +638,19 @@ class CarnivorousPlant extends en.LevelTrap {
                 var ffloor: Float = Math.ffloor(e.cd.baseFps * 1000.0);
                 var frames: Float = ffloor / 1000.0;
                 var fastCheck2: haxe.ds.IntMap<Dynamic> = eCd2.fastCheck;
-                var get5: Dynamic = eCd2.fastCheck.get(n);
-                var get3: tool.Cooldown.ToolCdInst = get5;
-                if (get3 == null || !(frames < get3.frames) || !false) {
-                    if (frames <= 0.0 && get3 != null) {
-                        if (get3 != null) {
+                var toolCdInst: Dynamic = eCd2.fastCheck.get(n);
+                var toolCdInst2: tool.Cooldown.ToolCdInst = toolCdInst;
+                if (toolCdInst2 == null || !(frames < toolCdInst2.frames) || !false) {
+                    if (frames <= 0.0 && toolCdInst2 != null) {
+                        if (toolCdInst2 != null) {
                             var cdList: Array<tool.Cooldown.ToolCdInst> = cast eCd2.cdList;
-                            eCd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            eCd2.fastCheck.remove(get3.k);
+                            eCd2.cdList.remove(toolCdInst2);
+                            toolCdInst2.frames = 0.0;
+                            eCd2.fastCheck.remove(toolCdInst2.k);
                         }
                     } else {
-                        if (get3 != null) {
-                            get3.frames = frames;
+                        if (toolCdInst2 != null) {
+                            toolCdInst2.frames = frames;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(n, frames);
                             var fastCheck3: haxe.ds.IntMap<Dynamic> = eCd2.fastCheck;
@@ -801,9 +801,9 @@ class CarnivorousPlant extends en.LevelTrap {
                             value87 = (relativeTo58.cy + relativeTo58.yr) * 24.0 - relativeTo58.hei * 0.5 + hitArea3.y;
                         }
                     }
-                    var value88: Float = (hero.cx + hero.xr) * 24.0;
-                    var value89: Float = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5;
-                    flag8 = (value86 - value88) * (value86 - value88) + (value87 - value89) * (value87 - value89) <= (hitArea3.widPx / 24.0 * 24.0 * 0.5 + hero.radius) * (hitArea3.widPx / 24.0 * 24.0 * 0.5 + hero.radius);
+                    var heroX: Float = (hero.cx + hero.xr) * 24.0;
+                    var heroCenterY: Float = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5;
+                    flag8 = (value86 - heroX) * (value86 - heroX) + (value87 - heroCenterY) * (value87 - heroCenterY) <= (hitArea3.widPx / 24.0 * 24.0 * 0.5 + hero.radius) * (hitArea3.widPx / 24.0 * 24.0 * 0.5 + hero.radius);
                 } else {
                     var value90: Float;
                     if (hitArea3.relativeTo == null) {
@@ -926,8 +926,8 @@ class CarnivorousPlant extends en.LevelTrap {
         var fn3: (Void -> Tween) = function(): Tween {
         var fn2: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
-        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("open"));
-        return arg0Tw.createS(this.plantStretch, 1.2, TType.TEase, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps);
+        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("open"));
+        return arg0Tw.createS(this.plantStretch, 1.2, TType.TEase, (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps);
     };
         fn = fn3;
         _tween.end(fn);
@@ -945,26 +945,26 @@ class CarnivorousPlant extends en.LevelTrap {
         c = open ? c | 2 : c & -3;
         open = opened || this.placedOnGround;
         c = open ? c | 1 : c & -2;
-        var map: Null<LevelMap>;
-        map = this._level == null ? null : this._level.map;
-        map.collisions[this.cx + this.cy * map.wid] = c;
-        map = this._level == null ? null : this._level.map;
-        map.collisions[this.cx + 1 + this.cy * map.wid] = c;
-        map = this._level == null ? null : this._level.map;
-        map.collisions[this.cx - 1 + this.cy * map.wid] = c;
+        var levelMap2: Null<LevelMap>;
+        levelMap2 = this._level == null ? null : this._level.map;
+        levelMap2.collisions[this.cx + this.cy * levelMap2.wid] = c;
+        levelMap2 = this._level == null ? null : this._level.map;
+        levelMap2.collisions[this.cx + 1 + this.cy * levelMap2.wid] = c;
+        levelMap2 = this._level == null ? null : this._level.map;
+        levelMap2.collisions[this.cx - 1 + this.cy * levelMap2.wid] = c;
         if (this.roomSide == 0) {
-            map = this._level == null ? null : this._level.map;
-            map.addSpot(15, this.cx - 2, this.cy);
-            map = this._level == null ? null : this._level.map;
-            map.addSpot(14, this.cx + 2, this.cy);
-            map = this._level == null ? null : this._level.map;
-            map.addSpot(15, this.cx - 2, this.cy + 1);
-            map = this._level == null ? null : this._level.map;
-            map.addSpot(14, this.cx + 2, this.cy + 1);
-            map = this._level == null ? null : this._level.map;
-            map.addSpot(15, this.cx - 2, this.cy + 2);
-            map = this._level == null ? null : this._level.map;
-            map.addSpot(14, this.cx + 2, this.cy + 2);
+            levelMap2 = this._level == null ? null : this._level.map;
+            levelMap2.addSpot(15, this.cx - 2, this.cy);
+            levelMap2 = this._level == null ? null : this._level.map;
+            levelMap2.addSpot(14, this.cx + 2, this.cy);
+            levelMap2 = this._level == null ? null : this._level.map;
+            levelMap2.addSpot(15, this.cx - 2, this.cy + 1);
+            levelMap2 = this._level == null ? null : this._level.map;
+            levelMap2.addSpot(14, this.cx + 2, this.cy + 1);
+            levelMap2 = this._level == null ? null : this._level.map;
+            levelMap2.addSpot(15, this.cx - 2, this.cy + 2);
+            levelMap2 = this._level == null ? null : this._level.map;
+            levelMap2.addSpot(14, this.cx + 2, this.cy + 2);
         }
     }
 
@@ -1034,12 +1034,12 @@ class CarnivorousPlant extends en.LevelTrap {
                     }
                     var eCx: Int;
                     eCx = e.cx;
-                    var n: Int;
-                    n = e.cy + 1;
+                    var belowECy: Int;
+                    belowECy = e.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(eCx, n)) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+                    if ((levelMap2.hasColl(eCx, belowECy)) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
@@ -1072,12 +1072,12 @@ class CarnivorousPlant extends en.LevelTrap {
         if (this.cd.has("open")) {
             var eCd: tool.Cooldown = e.cd;
             var n2: Int = 1962934272 | (this.__uid & 2097151);
-            var value: Float = 0.5 * e.cd.baseFps;
+            var frames: Float = 0.5 * e.cd.baseFps;
             var flag3: Bool;
             if (eCd.fastCheck.exists(n2)) {
                 flag3 = true;
             } else {
-                eCd._setF(n2, value, false);
+                eCd._setF(n2, frames, false);
                 flag3 = false;
             }
             flag2 = !flag3;
@@ -1168,8 +1168,8 @@ class CarnivorousPlant extends en.LevelTrap {
         super.postUpdate();
         var flag: Bool;
         if (!this.announced && this.cd.has("close")) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("close"));
-            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("close"));
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             flag = frames / this.cd.baseFps <= 0.32;
         } else {
             flag = false;

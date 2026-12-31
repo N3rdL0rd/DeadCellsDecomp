@@ -217,10 +217,10 @@ class StiltVillage extends BiomeDisp {
             var y: Float = y2 + wid5;
             var hei4: libs.heaps.HParticle.Emitter = e;
             var y4: Float = hei4.y;
-            var value4: Float = y - hei4.y;
+            var dy: Float = y - hei4.y;
             var wShader: libs.heaps.HParticle.Emitter = e;
             var hei3: Float = wShader.hei;
-            var z: Float = value4 / wShader.hei;
+            var z: Float = dy / wShader.hei;
             var this4: level.disp.StiltVillage = this;
             var level4: pr.Level = this4.level;
             this4.level.fx.waterWave(this.sbWaterFx, x, y, z);
@@ -545,9 +545,9 @@ class StiltVillage extends BiomeDisp {
     public override function postUpdate(): Void {
         super.postUpdate();
         for (b in this.boats) {
-            var value: Float;
-            value = Math.cos(this.ftime * b.r + b.s);
-            b.e.scaleX = 1.0 + 0.12 * value;
+            var cosVal: Float;
+            cosVal = Math.cos(this.ftime * b.r + b.s);
+            b.e.scaleX = 1.0 + 0.12 * cosVal;
         }
     }
 

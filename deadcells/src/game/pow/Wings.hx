@@ -78,25 +78,25 @@ class Wings extends Power {
             var e: Entity = e.next();
             var flag: Bool;
             if (e != target && Std.is(e, en.Mob)) {
-                var value: Float;
+                var dist: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var footRatio: Float = 0.020833333333333332;
-                        var value3: Float;
-                        value3 = (target.cx + target.xr) - (e.cx + e.xr);
-                        var value4: Float;
-                        value4 = (target.cy + target.yr) - footRatio * target.hei;
-                        var value5: Float;
-                        value5 = (e.cy + e.yr) - footRatio * e.hei;
-                        var dyv: Float = value4 - value5;
-                        value2 = value3 * value3 + dyv * dyv;
+                        var dx: Float;
+                        dx = (target.cx + target.xr) - (e.cx + e.xr);
+                        var targetCenterY: Float;
+                        targetCenterY = (target.cy + target.yr) - footRatio * target.hei;
+                        var eCenterY: Float;
+                        eCenterY = (e.cy + e.yr) - footRatio * e.hei;
+                        var dyv: Float = targetCenterY - eCenterY;
+                        distSq = dx * dx + dyv * dyv;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
                 var itemData2: Rows.ItemRow2;
                 if (this.item == null) {
@@ -106,7 +106,7 @@ class Wings extends Power {
                     item5 = this.item;
                     itemData2 = (cast item5.getItemData());
                 }
-                flag = value > cast(itemData2.props.distance, Float);
+                flag = dist > cast(itemData2.props.distance, Float);
             } else {
                 flag = true;
             }
@@ -131,39 +131,39 @@ class Wings extends Power {
                 if (flag3) {
                     flag4 = target.sightCheckCase((e.cx - 1), e.cy, (null : Null<Int>)) || target.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
-                    var n: Int;
-                    n = Std.int((target.cx + target.xr) * 24.0 / 24.0);
-                    var n2: Int;
-                    n2 = Std.int((((target.cy + target.yr) * 24.0) - target.hei * 0.5) / 24.0);
-                    var n3: Int;
-                    n3 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                    var n4: Int;
-                    n4 = Std.int((((e.cy + e.yr) * 24.0) - e.hei * 0.5) / 24.0);
+                    var targetCx: Int;
+                    targetCx = Std.int((target.cx + target.xr) * 24.0 / 24.0);
+                    var targetCenterCy: Int;
+                    targetCenterCy = Std.int((((target.cy + target.yr) * 24.0) - target.hei * 0.5) / 24.0);
+                    var eCx: Int;
+                    eCx = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var eCenterCy: Int;
+                    eCenterCy = Std.int((((e.cy + e.yr) * 24.0) - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n5: Int;
-                        n5 = n;
+                        n5 = targetCx;
                         var n6: Int;
-                        n6 = n2;
+                        n6 = targetCenterCy;
                         var n7: Int;
-                        n7 = n3;
+                        n7 = eCx;
                         var n8: Int;
-                        n8 = n4;
+                        n8 = eCenterCy;
                         var levelMap2: LevelMap = (target._level == null ? null : target._level.map);
                         var levelMap3: LevelMap;
                         var collision: Int;
                         var flag5: Bool;
-                        if (!(n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei) || (n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei ? levelMap2.collisions[n + n2 * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[n + n2 * levelMap2.wid] & 4 == 0) {
+                        if (!(targetCx >= 0 && targetCx < levelMap2.wid && targetCenterCy >= 0 && targetCenterCy < levelMap2.hei) || (targetCx >= 0 && targetCx < levelMap2.wid && targetCenterCy >= 0 && targetCenterCy < levelMap2.hei ? levelMap2.collisions[targetCx + targetCenterCy * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[targetCx + targetCenterCy * levelMap2.wid] & 4 == 0) {
                             if (pickFlag) {
                                 if (target._level == null) {
                                     levelMap3 = null;
                                 } else {
                                     levelMap3 = target._level.map;
                                 }
-                                if (n >= 0 && n < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
-                                    collision = levelMap3.collisions[n + n2 * levelMap3.wid];
+                                if (targetCx >= 0 && targetCx < levelMap3.wid && targetCenterCy >= 0 && targetCenterCy < levelMap3.hei) {
+                                    collision = levelMap3.collisions[targetCx + targetCenterCy * levelMap3.wid];
                                     if (collision & 8 != 0) {
-                                        if (levelMap3.hasColl(n, n2 + 1)) {
-                                            flag5 = ({ var probeY: Int = n2 - 1; n >= 0 && n < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n + probeY * levelMap3.wid] & 512 != 0; });
+                                        if (levelMap3.hasColl(targetCx, targetCenterCy + 1)) {
+                                            flag5 = ({ var probeY: Int = targetCenterCy - 1; targetCx >= 0 && targetCx < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[targetCx + probeY * levelMap3.wid] & 512 != 0; });
                                         } else {
                                             flag5 = true;
                                         }
@@ -184,13 +184,13 @@ class Wings extends Power {
                             var levelMap4: LevelMap = (target._level == null ? null : target._level.map);
                             var pickLimit2: Int;
                             pickLimit2 = cast(pickLimit, Int);
-                            var n11: Int;
-                            n11 = n + n2 * levelMap4.wid;
-                            if (n11 >= levelMap4.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = targetCx + targetCenterCy * levelMap4.wid;
+                            if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag6 = false;
                             } else {
                                 var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[n11];
+                                fastSpot = levelMap4.fastSpots[cellIdx];
                                 if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag6 = true; } else { flag6 = false; }
                             }
                         } else {
@@ -202,18 +202,18 @@ class Wings extends Power {
                             var levelMap6: LevelMap;
                             var collision2: Int;
                             var flag8: Bool;
-                            if (!(n3 >= 0 && n3 < levelMap5.wid && n4 >= 0 && n4 < levelMap5.hei) || (n3 >= 0 && n3 < levelMap5.wid && n4 >= 0 && n4 < levelMap5.hei ? levelMap5.collisions[n3 + n4 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[n3 + n4 * levelMap5.wid] & 4 == 0) {
+                            if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || (eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei ? levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (pickFlag) {
                                     if (target._level == null) {
                                         levelMap6 = null;
                                     } else {
                                         levelMap6 = target._level.map;
                                     }
-                                    if (n3 >= 0 && n3 < levelMap6.wid && n4 >= 0 && n4 < levelMap6.hei) {
-                                        collision2 = levelMap6.collisions[n3 + n4 * levelMap6.wid];
+                                    if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                                        collision2 = levelMap6.collisions[eCx + eCenterCy * levelMap6.wid];
                                         if (collision2 & 8 != 0) {
-                                            if (levelMap6.hasColl(n3, n4 + 1)) {
-                                                flag8 = ({ var probeY: Int = n4 - 1; n3 >= 0 && n3 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n3 + probeY * levelMap6.wid] & 512 != 0; });
+                                            if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                                flag8 = ({ var probeY: Int = eCenterCy - 1; eCx >= 0 && eCx < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[eCx + probeY * levelMap6.wid] & 512 != 0; });
                                             } else {
                                                 flag8 = true;
                                             }
@@ -234,13 +234,13 @@ class Wings extends Power {
                                 var levelMap7: LevelMap = (target._level == null ? null : target._level.map);
                                 var pickLimit3: Int;
                                 pickLimit3 = cast(pickLimit, Int);
-                                var n14: Int;
-                                n14 = n3 + n4 * levelMap7.wid;
-                                if (n14 >= levelMap7.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = eCx + eCenterCy * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag9 = false;
                                 } else {
                                     var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[n14];
+                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
                                     if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag9 = true; } else { flag9 = false; }
                                 }
                             } else {
@@ -253,17 +253,17 @@ class Wings extends Power {
                         if (flag7) {
                             flag4 = false;
                         } else {
-                            var n15: Int;
-                            n15 = n4 - n2;
-                            var n16: Int;
-                            n16 = n3 - n;
+                            var diff: Int;
+                            diff = eCenterCy - targetCenterCy;
+                            var diff2: Int;
+                            diff2 = eCx - targetCx;
                             var flag10: Bool;
-                            flag10 = ((n15 < 0 ? -n15 : n15)) > ((n16 < 0 ? -n16 : n16));
+                            flag10 = ((diff < 0 ? -diff : diff)) > ((diff2 < 0 ? -diff2 : diff2));
                             if (flag10) {
-                                n5 = n2;
-                                n6 = n;
-                                n7 = n4;
-                                n8 = n3;
+                                n5 = targetCenterCy;
+                                n6 = targetCx;
+                                n7 = eCenterCy;
+                                n8 = eCx;
                             }
                             if (n7 < n5) {
                                 var swapT1: Int = n5;
@@ -273,14 +273,14 @@ class Wings extends Power {
                                 n6 = n8;
                                 n8 = swapT2;
                             }
-                            var n17: Int;
-                            n17 = n7 - n5;
-                            var n18: Int;
-                            n18 = n8 - n6;
-                            var n19: Int;
-                            n19 = Math.floor(cast((n18 < 0 ? -n18 : n18), Int));
+                            var diff3: Int;
+                            diff3 = n7 - n5;
+                            var diff4: Int;
+                            diff4 = n8 - n6;
+                            var absDiff: Int;
+                            absDiff = Math.floor(cast((diff4 < 0 ? -diff4 : diff4), Int));
                             var n20: Int;
-                            n20 = Math.floor(n17 / 2.0);
+                            n20 = Math.floor(diff3 / 2.0);
                             var n21: Int;
                             n21 = n6;
                             var n22: Int;
@@ -325,13 +325,13 @@ class Wings extends Power {
                                         var levelMap10: LevelMap = (target._level == null ? null : target._level.map);
                                         var pickLimit4: Int;
                                         pickLimit4 = cast(pickLimit, Int);
-                                        var n25: Int;
-                                        n25 = n21 + i * levelMap10.wid;
-                                        if (n25 >= levelMap10.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = n21 + i * levelMap10.wid;
+                                        if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag13 = false;
                                         } else {
                                             var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[n25];
+                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
                                             if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag13 = true; } else { flag13 = false; }
                                         }
                                     } else {
@@ -341,12 +341,12 @@ class Wings extends Power {
                                         flag11 = false;
                                         break;
                                     }
-                                    var n26: Int;
-                                    n26 = n20 - n19;
-                                    n20 = n26;
-                                    if (n26 < 0) {
+                                    var diff: Int;
+                                    diff = n20 - absDiff;
+                                    n20 = diff;
+                                    if (diff < 0) {
                                         n21 += n22;
-                                        n20 += n17;
+                                        n20 += diff3;
                                     }
                                 }
                             } else {
@@ -387,13 +387,13 @@ class Wings extends Power {
                                         var levelMap13: LevelMap = (target._level == null ? null : target._level.map);
                                         var pickLimit5: Int;
                                         pickLimit5 = cast(pickLimit, Int);
-                                        var n29: Int;
-                                        n29 = i2 + n21 * levelMap13.wid;
-                                        if (n29 >= levelMap13.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = i2 + n21 * levelMap13.wid;
+                                        if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag15 = false;
                                         } else {
                                             var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[n29];
+                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
                                             if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag15 = true; } else { flag15 = false; }
                                         }
                                     } else {
@@ -403,12 +403,12 @@ class Wings extends Power {
                                         flag11 = false;
                                         break;
                                     }
-                                    var n30: Int;
-                                    n30 = n20 - n19;
-                                    n20 = n30;
-                                    if (n30 < 0) {
+                                    var diff: Int;
+                                    diff = n20 - absDiff;
+                                    n20 = diff;
+                                    if (diff < 0) {
                                         n21 += n22;
-                                        n20 += n17;
+                                        n20 += diff3;
                                     }
                                 }
                             }
@@ -416,28 +416,28 @@ class Wings extends Power {
                         }
                     } else {
                         var n31: Int;
-                        n31 = n;
+                        n31 = targetCx;
                         var n32: Int;
-                        n32 = n2;
+                        n32 = targetCenterCy;
                         var n33: Int;
-                        n33 = n3;
+                        n33 = eCx;
                         var n34: Int;
-                        n34 = n4;
+                        n34 = eCenterCy;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? target.isPositionEmptyWithoutOneWay : target.isPositionEmpty);
-                        if (!(isPositionEmptyWithoutOneWay(n, n2) && isPositionEmptyWithoutOneWay(n3, n4))) {
+                        if (!(isPositionEmptyWithoutOneWay(targetCx, targetCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                             flag4 = false;
                         } else {
-                            var n35: Int;
-                            n35 = n4 - n2;
-                            var n36: Int;
-                            n36 = n3 - n;
+                            var diff: Int;
+                            diff = eCenterCy - targetCenterCy;
+                            var diff2: Int;
+                            diff2 = eCx - targetCx;
                             var flag16: Bool;
-                            flag16 = ((n35 < 0 ? -n35 : n35)) > ((n36 < 0 ? -n36 : n36));
+                            flag16 = ((diff < 0 ? -diff : diff)) > ((diff2 < 0 ? -diff2 : diff2));
                             if (flag16) {
-                                n31 = n2;
-                                n32 = n;
-                                n33 = n4;
-                                n34 = n3;
+                                n31 = targetCenterCy;
+                                n32 = targetCx;
+                                n33 = eCenterCy;
+                                n34 = eCx;
                             }
                             if (n33 < n31) {
                                 var swapT3: Int = n31;
@@ -447,14 +447,14 @@ class Wings extends Power {
                                 n32 = n34;
                                 n34 = swapT4;
                             }
-                            var n37: Int;
-                            n37 = n33 - n31;
-                            var n38: Int;
-                            n38 = n34 - n32;
-                            var n39: Int;
-                            n39 = Math.floor(cast((n38 < 0 ? -n38 : n38), Int));
+                            var diff3: Int;
+                            diff3 = n33 - n31;
+                            var diff4: Int;
+                            diff4 = n34 - n32;
+                            var absDiff: Int;
+                            absDiff = Math.floor(cast((diff4 < 0 ? -diff4 : diff4), Int));
                             var n40: Int;
-                            n40 = Math.floor(n37 / 2.0);
+                            n40 = Math.floor(diff3 / 2.0);
                             var n41: Int;
                             n41 = n32;
                             var n42: Int;
@@ -467,12 +467,12 @@ class Wings extends Power {
                                         flag17 = false;
                                         break;
                                     }
-                                    var n43: Int;
-                                    n43 = n40 - n39;
-                                    n40 = n43;
-                                    if (n43 < 0) {
+                                    var diff: Int;
+                                    diff = n40 - absDiff;
+                                    n40 = diff;
+                                    if (diff < 0) {
                                         n41 += n42;
-                                        n40 += n37;
+                                        n40 += diff3;
                                     }
                                 }
                             } else {
@@ -481,12 +481,12 @@ class Wings extends Power {
                                         flag17 = false;
                                         break;
                                     }
-                                    var n44: Int;
-                                    n44 = n40 - n39;
-                                    n40 = n44;
-                                    if (n44 < 0) {
+                                    var diff: Int;
+                                    diff = n40 - absDiff;
+                                    n40 = diff;
+                                    if (diff < 0) {
                                         n41 += n42;
-                                        n40 += n37;
+                                        n40 += diff3;
                                     }
                                 }
                             }
@@ -517,9 +517,9 @@ class Wings extends Power {
             var snd: hxd.res.Sound = hxd.Res.sfx.weapon.weapon_electricwhip_release1;
             var sounds: Array<hxd.res.Sound> = [snd, hxd.Res.sfx.weapon.weapon_electricwhip_release2];
             pr.Game.ME.curLevel.lAudio.playEventOn(sounds[Std.random(2)], this.owner, 0.75, null, null);
-            var value6: Float = ((target.cy + target.yr) * 24.0) - target.hei * 0.5;
-            var value7: Float = ((e.cy + e.yr) * 24.0) - e.hei * 0.5;
-            var midY: Float = ((value6 < value7 ? value6 : value7)) - 48.0;
+            var targetCenterY: Float = ((target.cy + target.yr) * 24.0) - target.hei * 0.5;
+            var eCenterY: Float = ((e.cy + e.yr) * 24.0) - e.hei * 0.5;
+            var midY: Float = ((targetCenterY < eCenterY ? targetCenterY : eCenterY)) - 48.0;
             var e1Cx8: Float = e.cx;
             var value8: Float = (e1Cx8 + e.xr) * 24.0;
             var targetCx: Float = target.cx;
@@ -531,9 +531,9 @@ class Wings extends Power {
         }
         var fx4: Fx = this.owner._level.fx;
         var owner8: Entity = this.owner;
-        var value9: Float = (owner8.cx + owner8.xr) * 24.0 + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
+        var fx: Float = (owner8.cx + owner8.xr) * 24.0 + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
         var owner3: Entity = this.owner;
-        fx4.lightningBoltWhip(value9, (owner3.cy + owner3.yr) * 24.0 + 24.0, (target.cx + target.xr) * 24.0, (target.cy + target.yr) * 24.0 - target.hei * 0.5, Math.random() * 5.0, 8158428, 16770905, true);
+        fx4.lightningBoltWhip(fx, (owner3.cy + owner3.yr) * 24.0 + 24.0, (target.cx + target.xr) * 24.0, (target.cy + target.yr) * 24.0 - target.hei * 0.5, Math.random() * 5.0, 8158428, 16770905, true);
     }
 
     public function onOwnerDiveAttackLand(): Void {
@@ -551,13 +551,13 @@ class Wings extends Power {
             var flag: Bool;
             if (is3) {
                 var owner3: Entity = this.owner;
-                var value: Float;
+                var dist: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var footOffset: Float = 0.020833333333333332;
                         var cx2: Float;
@@ -581,9 +581,9 @@ class Wings extends Power {
                         var value8: Float;
                         value8 = value7 - footOffset * e.hei;
                         var deltaY: Float = value6 - value8;
-                        value2 = value4 * value4 + deltaY * deltaY;
+                        distSq = value4 * value4 + deltaY * deltaY;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
                 var itemData: Rows.ItemRow2;
                 if (this.item == null) {
@@ -593,7 +593,7 @@ class Wings extends Power {
                     item3 = this.item;
                     itemData = (cast item3.getItemData());
                 }
-                flag = value > cast(itemData.props.range, Float);
+                flag = dist > cast(itemData.props.range, Float);
             } else {
                 flag = true;
             }
@@ -615,54 +615,54 @@ class Wings extends Power {
                 });
                 var flag4: Bool;
                 if (flag3) {
-                    var n: Int;
-                    n = e.cx - 1;
-                    flag4 = owner4.sightCheckCase(n, e.cy, (null : Null<Int>)) || owner4.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
+                    var leftECx: Int;
+                    leftECx = e.cx - 1;
+                    flag4 = owner4.sightCheckCase(leftECx, e.cy, (null : Null<Int>)) || owner4.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var cx5: Float;
                     cx5 = owner4.cx;
-                    var n2: Int;
-                    n2 = Std.int((cx5 + owner4.xr) * 24.0 / 24.0);
+                    var cx: Int;
+                    cx = Std.int((cx5 + owner4.xr) * 24.0 / 24.0);
                     var cy5: Float;
                     cy5 = owner4.cy;
                     var value9: Float;
                     value9 = (cy5 + owner4.yr) * 24.0;
-                    var n3: Int;
-                    n3 = Std.int((value9 - owner4.hei * 0.5) / 24.0);
+                    var cy: Int;
+                    cy = Std.int((value9 - owner4.hei * 0.5) / 24.0);
                     var e1Cx6: Float;
                     e1Cx6 = e.cx;
-                    var n4: Int;
-                    n4 = Std.int((e1Cx6 + e.xr) * 24.0 / 24.0);
+                    var cx2: Int;
+                    cx2 = Std.int((e1Cx6 + e.xr) * 24.0 / 24.0);
                     var e1Cy6: Float;
                     e1Cy6 = e.cy;
                     var value10: Float;
                     value10 = (e1Cy6 + e.yr) * 24.0;
-                    var n5: Int;
-                    n5 = Std.int((value10 - e.hei * 0.5) / 24.0);
+                    var cy2: Int;
+                    cy2 = Std.int((value10 - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n6: Int;
-                        n6 = n2;
+                        n6 = cx;
                         var n7: Int;
-                        n7 = n3;
+                        n7 = cy;
                         var n8: Int;
-                        n8 = n4;
+                        n8 = cx2;
                         var n9: Int;
-                        n9 = n5;
+                        n9 = cy2;
                         var levelMap2: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var flag5: Bool;
-                        flag5 = (n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) && (!(levelMap2.hasColl(n2, n3) && levelMap2.collisions[n2 + n3 * levelMap2.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); n2 >= 0 && n2 < probeMap.wid && n3 >= 0 && n3 < probeMap.hei && (probeMap.collisions[n2 + n3 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n2, n3 + 1)) || ({ var probeY: Int = n3 - 1; n2 >= 0 && n2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n2 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                        flag5 = (cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei) && (!(levelMap2.hasColl(cx, cy) && levelMap2.collisions[cx + cy * levelMap2.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); cx >= 0 && cx < probeMap.wid && cy >= 0 && cy < probeMap.hei && (probeMap.collisions[cx + cy * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx + probeY * probeMap.wid] & 512 != 0; }))); }));
                         var flag6: Bool;
                         if (!flag5) {
                             var levelMap3: LevelMap = (owner4._level == null ? null : owner4._level.map);
                             var pickLimit2: Int;
                             pickLimit2 = cast(pickLimit, Int);
-                            var n10: Int;
-                            n10 = n2 + n3 * levelMap3.wid;
-                            if (n10 >= levelMap3.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = cx + cy * levelMap3.wid;
+                            if (cellIdx >= levelMap3.fastSpots.length) {
                                 flag6 = false;
                             } else {
                                 var fastSpot: SpotFlags;
-                                fastSpot = levelMap3.fastSpots[n10];
+                                fastSpot = levelMap3.fastSpots[cellIdx];
                                 if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag6 = true; } else { flag6 = false; }
                             }
                         } else {
@@ -672,19 +672,19 @@ class Wings extends Power {
                         if (flag6) {
                             var levelMap4: LevelMap = (owner4._level == null ? null : owner4._level.map);
                             var flag8: Bool;
-                            flag8 = (n4 >= 0 && n4 < levelMap4.wid && n5 >= 0 && n5 < levelMap4.hei) && (!(levelMap4.hasColl(n4, n5) && levelMap4.collisions[n4 + n5 * levelMap4.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); n4 >= 0 && n4 < probeMap.wid && n5 >= 0 && n5 < probeMap.hei && (probeMap.collisions[n4 + n5 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n4, n5 + 1)) || ({ var probeY: Int = n5 - 1; n4 >= 0 && n4 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n4 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                            flag8 = (cx2 >= 0 && cx2 < levelMap4.wid && cy2 >= 0 && cy2 < levelMap4.hei) && (!(levelMap4.hasColl(cx2, cy2) && levelMap4.collisions[cx2 + cy2 * levelMap4.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); cx2 >= 0 && cx2 < probeMap.wid && cy2 >= 0 && cy2 < probeMap.hei && (probeMap.collisions[cx2 + cy2 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx2, cy2 + 1)) || ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx2 + probeY * probeMap.wid] & 512 != 0; }))); }));
                             var flag9: Bool;
                             if (!flag8) {
                                 var levelMap5: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                 var pickLimit3: Int;
                                 pickLimit3 = cast(pickLimit, Int);
-                                var n11: Int;
-                                n11 = n4 + n5 * levelMap5.wid;
-                                if (n11 >= levelMap5.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = cx2 + cy2 * levelMap5.wid;
+                                if (cellIdx >= levelMap5.fastSpots.length) {
                                     flag9 = false;
                                 } else {
                                     var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap5.fastSpots[n11];
+                                    fastSpot2 = levelMap5.fastSpots[cellIdx];
                                     if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag9 = true; } else { flag9 = false; }
                                 }
                             } else {
@@ -697,21 +697,21 @@ class Wings extends Power {
                         if (flag7) {
                             flag4 = false;
                         } else {
-                            var n12: Int;
-                            n12 = n5 - n3;
-                            var n13: Int;
-                            n13 = n4 - n2;
-                            var n14: Int;
-                            n14 = (n12 < 0 ? -n12 : n12);
-                            var n15: Int;
-                            n15 = (n13 < 0 ? -n13 : n13);
-                            var flag10: Bool;
-                            flag10 = n14 > n15;
-                            if (flag10) {
-                                n6 = n3;
-                                n7 = n2;
-                                n8 = n5;
-                                n9 = n4;
+                            var dy: Int;
+                            dy = cy2 - cy;
+                            var dx: Int;
+                            dx = cx2 - cx;
+                            var absDy: Int;
+                            absDy = (dy < 0 ? -dy : dy);
+                            var absDx: Int;
+                            absDx = (dx < 0 ? -dx : dx);
+                            var steep: Bool;
+                            steep = absDy > absDx;
+                            if (steep) {
+                                n6 = cy;
+                                n7 = cx;
+                                n8 = cy2;
+                                n9 = cx2;
                             }
                             if (n8 < n6) {
                                 var n16: Int;
@@ -723,21 +723,21 @@ class Wings extends Power {
                                 n7 = n9;
                                 n9 = n17;
                             }
-                            var n18: Int;
-                            n18 = n8 - n6;
-                            var n19: Int;
-                            n19 = n9 - n7;
-                            var n20: Int;
-                            n20 = Math.floor(cast((n19 < 0 ? -n19 : n19), Int));
+                            var diff: Int;
+                            diff = n8 - n6;
+                            var diff2: Int;
+                            diff2 = n9 - n7;
+                            var absDiff: Int;
+                            absDiff = Math.floor(cast((diff2 < 0 ? -diff2 : diff2), Int));
                             var n21: Int;
-                            n21 = Math.floor(n18 / 2.0);
+                            n21 = Math.floor(diff / 2.0);
                             var n22: Int;
                             n22 = n7;
                             var n23: Int;
                             n23 = (n7 < n9 ? 1 : -1);
                             var flag11: Bool;
                             flag11 = true;
-                            if (flag10) {
+                            if (steep) {
                                 for (i in n6...n8 + 1) {
                                     var levelMap6: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                     var flag12: Bool;
@@ -747,13 +747,13 @@ class Wings extends Power {
                                         var levelMap7: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                         var pickLimit4: Int;
                                         pickLimit4 = cast(pickLimit, Int);
-                                        var n24: Int;
-                                        n24 = n22 + i * levelMap7.wid;
-                                        if (n24 >= levelMap7.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = n22 + i * levelMap7.wid;
+                                        if (cellIdx >= levelMap7.fastSpots.length) {
                                             flag13 = false;
                                         } else {
                                             var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap7.fastSpots[n24];
+                                            fastSpot3 = levelMap7.fastSpots[cellIdx];
                                             if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag13 = true; } else { flag13 = false; }
                                         }
                                     } else {
@@ -763,12 +763,12 @@ class Wings extends Power {
                                         flag11 = false;
                                         break;
                                     }
-                                    var n25: Int;
-                                    n25 = n21 - n20;
-                                    n21 = n25;
-                                    if (n25 < 0) {
+                                    var diff2: Int;
+                                    diff2 = n21 - absDiff;
+                                    n21 = diff2;
+                                    if (diff2 < 0) {
                                         n22 += n23;
-                                        n21 += n18;
+                                        n21 += diff;
                                     }
                                 }
                             } else {
@@ -781,13 +781,13 @@ class Wings extends Power {
                                         var levelMap9: LevelMap = (owner4._level == null ? null : owner4._level.map);
                                         var pickLimit5: Int;
                                         pickLimit5 = cast(pickLimit, Int);
-                                        var n26: Int;
-                                        n26 = i2 + n22 * levelMap9.wid;
-                                        if (n26 >= levelMap9.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = i2 + n22 * levelMap9.wid;
+                                        if (cellIdx >= levelMap9.fastSpots.length) {
                                             flag15 = false;
                                         } else {
                                             var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap9.fastSpots[n26];
+                                            fastSpot4 = levelMap9.fastSpots[cellIdx];
                                             if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag15 = true; } else { flag15 = false; }
                                         }
                                     } else {
@@ -797,12 +797,12 @@ class Wings extends Power {
                                         flag11 = false;
                                         break;
                                     }
-                                    var n27: Int;
-                                    n27 = n21 - n20;
-                                    n21 = n27;
-                                    if (n27 < 0) {
+                                    var diff2: Int;
+                                    diff2 = n21 - absDiff;
+                                    n21 = diff2;
+                                    if (diff2 < 0) {
                                         n22 += n23;
-                                        n21 += n18;
+                                        n21 += diff;
                                     }
                                 }
                             }
@@ -810,30 +810,30 @@ class Wings extends Power {
                         }
                     } else {
                         var n28: Int;
-                        n28 = n2;
+                        n28 = cx;
                         var n29: Int;
-                        n29 = n3;
+                        n29 = cy;
                         var n30: Int;
-                        n30 = n4;
+                        n30 = cx2;
                         var n31: Int;
-                        n31 = n5;
+                        n31 = cy2;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner4.isPositionEmptyWithoutOneWay : owner4.isPositionEmpty);
-                        if (isPositionEmptyWithoutOneWay(n2, n3) && isPositionEmptyWithoutOneWay(n4, n5)) {
-                            var n32: Int;
-                            n32 = n5 - n3;
-                            var n33: Int;
-                            n33 = n4 - n2;
-                            var n34: Int;
-                            n34 = (n32 < 0 ? -n32 : n32);
-                            var n35: Int;
-                            n35 = (n33 < 0 ? -n33 : n33);
-                            var flag16: Bool;
-                            flag16 = n34 > n35;
-                            if (flag16) {
-                                n28 = n3;
-                                n29 = n2;
-                                n30 = n5;
-                                n31 = n4;
+                        if (isPositionEmptyWithoutOneWay(cx, cy) && isPositionEmptyWithoutOneWay(cx2, cy2)) {
+                            var dy: Int;
+                            dy = cy2 - cy;
+                            var dx: Int;
+                            dx = cx2 - cx;
+                            var absDy: Int;
+                            absDy = (dy < 0 ? -dy : dy);
+                            var absDx: Int;
+                            absDx = (dx < 0 ? -dx : dx);
+                            var steep: Bool;
+                            steep = absDy > absDx;
+                            if (steep) {
+                                n28 = cy;
+                                n29 = cx;
+                                n30 = cy2;
+                                n31 = cx2;
                             }
                             if (n30 < n28) {
                                 var n36: Int;
@@ -845,50 +845,50 @@ class Wings extends Power {
                                 n29 = n31;
                                 n31 = n37;
                             }
-                            var n38: Int;
-                            n38 = n30 - n28;
-                            var n39: Int;
-                            n39 = n31 - n29;
-                            var n40: Int;
-                            n40 = Math.floor(cast((n39 < 0 ? -n39 : n39), Int));
+                            var diff: Int;
+                            diff = n30 - n28;
+                            var diff2: Int;
+                            diff2 = n31 - n29;
+                            var absDiff: Int;
+                            absDiff = Math.floor(cast((diff2 < 0 ? -diff2 : diff2), Int));
                             var n41: Int;
-                            n41 = Math.floor(n38 / 2.0);
+                            n41 = Math.floor(diff / 2.0);
                             var n42: Int;
                             n42 = n29;
                             var n43: Int;
                             n43 = (n29 < n31 ? 1 : -1);
                             var flag17: Bool;
                             flag17 = true;
-                            if (flag16) {
+                            if (steep) {
                                 for (i3 in n28...n30 + 1) {
-                                    var flag18: Bool;
-                                    flag18 = isPositionEmptyWithoutOneWay(n42, i3);
-                                    if (!flag18) {
+                                    var isPositionEmptyWithoutOneWay2: Bool;
+                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n42, i3);
+                                    if (!isPositionEmptyWithoutOneWay2) {
                                         flag17 = false;
                                         break;
                                     }
-                                    var n44: Int;
-                                    n44 = n41 - n40;
-                                    n41 = n44;
-                                    if (n44 < 0) {
+                                    var diff2: Int;
+                                    diff2 = n41 - absDiff;
+                                    n41 = diff2;
+                                    if (diff2 < 0) {
                                         n42 += n43;
-                                        n41 += n38;
+                                        n41 += diff;
                                     }
                                 }
                             } else {
                                 for (i4 in n28...n30 + 1) {
-                                    var flag19: Bool;
-                                    flag19 = isPositionEmptyWithoutOneWay(i4, n42);
-                                    if (!flag19) {
+                                    var isPositionEmptyWithoutOneWay2: Bool;
+                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n42);
+                                    if (!isPositionEmptyWithoutOneWay2) {
                                         flag17 = false;
                                         break;
                                     }
-                                    var n45: Int;
-                                    n45 = n41 - n40;
-                                    n41 = n45;
-                                    if (n45 < 0) {
+                                    var diff2: Int;
+                                    diff2 = n41 - absDiff;
+                                    n41 = diff2;
+                                    if (diff2 < 0) {
                                         n42 += n43;
-                                        n41 += n38;
+                                        n41 += diff;
                                     }
                                 }
                             }
@@ -972,8 +972,8 @@ class Wings extends Power {
             cd2.setF("wingsJump", 0.6 * this.cd.baseFps, false);
         }
         var owner: Entity = this.owner;
-        var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
-        owner.setAffectS(61, (get3 == null ? 0.0 : get3.frames) / this.cd.baseFps);
+        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
+        owner.setAffectS(61, (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps);
         this.shootGround();
     }
 
@@ -1006,8 +1006,8 @@ class Wings extends Power {
         var eCd: tool.Cooldown;
         var x: Int;
         th.removeIf(function(e: Entity): Bool {
-        var value: Float;
-        var value2: Float;
+        var dist: Float;
+        var distSq: Float;
         var itemData2: Rows.ItemRow2;
         var propsCount: String;
         var hasColl: Bool;
@@ -1030,16 +1030,16 @@ class Wings extends Power {
         var flag11: Bool;
         var arg0Owner: Entity = this.owner;
         if (e == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
             if (e == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float = arg0Owner.cx + arg0Owner.xr - (e.cx + e.xr);
-                var value4: Float = arg0Owner.cy + arg0Owner.yr - 0.020833333333333332 * arg0Owner.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float = arg0Owner.cx + arg0Owner.xr - (e.cx + e.xr);
+                var arg0OwnerCenterY: Float = arg0Owner.cy + arg0Owner.yr - 0.020833333333333332 * arg0Owner.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                distSq = dx * dx + arg0OwnerCenterY * arg0OwnerCenterY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
         if (this.item == null) {
             itemData2 = null;
@@ -1049,38 +1049,38 @@ class Wings extends Power {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var kind2: tool.InventItemKind = arg0Item.kind;
                 switch (kind2) {
-                    case Weapon(enumParam726):
-                        propsCount = enumParam726;
-                    case Active(enumParam727):
-                        propsCount = enumParam727;
-                    case Talisman(enumParam728):
-                        propsCount = enumParam728;
-                    case BagItem(enumParam729):
-                        propsCount = enumParam729;
+                    case Weapon(id):
+                        propsCount = id;
+                    case Active(id):
+                        propsCount = id;
+                    case Talisman(id):
+                        propsCount = id;
+                    case BagItem(id):
+                        propsCount = id;
                     case __D_Passive:
                         propsCount = null;
-                    case Consumable(enumParam730):
-                        propsCount = enumParam730;
-                    case PreciousLoot(enumParam731):
-                        propsCount = enumParam731;
-                    case Meta(enumParam732):
-                        propsCount = enumParam732;
-                    case Perk(enumParam733):
-                        propsCount = enumParam733;
-                    case Skin(enumParam734):
-                        propsCount = enumParam734;
-                    case Head(enumParam735):
-                        propsCount = enumParam735;
-                    case Aspect(enumParam736):
-                        propsCount = enumParam736;
-                    case BossRushStatueUnlock(enumParam737):
-                        propsCount = enumParam737;
+                    case Consumable(id):
+                        propsCount = id;
+                    case PreciousLoot(id):
+                        propsCount = id;
+                    case Meta(id):
+                        propsCount = id;
+                    case Perk(id):
+                        propsCount = id;
+                    case Skin(id):
+                        propsCount = id;
+                    case Head(id):
+                        propsCount = id;
+                    case Aspect(id):
+                        propsCount = id;
+                    case BossRushStatueUnlock(id):
+                        propsCount = id;
                 }
                 arg0Item._itemData = dataItem.byId.get(propsCount);
             }
             itemData2 = (cast arg0Item._itemData);
         }
-        if (!(cast(itemData2.props.range, Float) < value)) {
+        if (!(cast(itemData2.props.range, Float) < dist)) {
             var arg0Owner2: Entity = this.owner;
             var rtFlag:Bool = false;
             var rtLimit:Null<Int> = null;
@@ -1094,24 +1094,24 @@ class Wings extends Power {
             if (hasColl) {
                 flag = arg0Owner2.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || arg0Owner2.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
-                var n7: Int = Std.int((arg0Owner2.cx + arg0Owner2.xr) * 24.0 / 24.0);
-                var n8: Int = Std.int(((arg0Owner2.cy + arg0Owner2.yr) * 24.0 - arg0Owner2.hei * 0.5) / 24.0);
-                var n9: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                var n10: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                var arg0OwnerCx: Int = Std.int((arg0Owner2.cx + arg0Owner2.xr) * 24.0 / 24.0);
+                var arg0OwnerCenterCy: Int = Std.int(((arg0Owner2.cy + arg0Owner2.yr) * 24.0 - arg0Owner2.hei * 0.5) / 24.0);
+                var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                 if (rtLimit != null) {
-                    var n11: Int = n7;
-                    var n12: Int = n8;
-                    var n3: Int = n9;
-                    var n13: Int = n10;
+                    var n11: Int = arg0OwnerCx;
+                    var n12: Int = arg0OwnerCenterCy;
+                    var n3: Int = eCx;
+                    var n13: Int = eCenterCy;
                     var levelMap: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
-                    if (!(n7 >= 0 && n7 < levelMap.wid && n8 >= 0 && n8 < levelMap.hei) || levelMap.hasColl(n7, n8) && levelMap.collisions[n7 + n8 * levelMap.wid] & 4 == 0) {
+                    if (!(arg0OwnerCx >= 0 && arg0OwnerCx < levelMap.wid && arg0OwnerCenterCy >= 0 && arg0OwnerCenterCy < levelMap.hei) || levelMap.hasColl(arg0OwnerCx, arg0OwnerCenterCy) && levelMap.collisions[arg0OwnerCx + arg0OwnerCenterCy * levelMap.wid] & 4 == 0) {
                         if (rtFlag) {
                             var levelMap2: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
-                            if (n7 >= 0 && n7 < levelMap2.wid && n8 >= 0 && n8 < levelMap2.hei) {
-                                if (levelMap2.collisions[n7 + n8 * levelMap2.wid] & 8 != 0) {
-                                    if (levelMap2.hasColl(n7, n8 + 1)) {
-                                        var rtIndex = n8 - 1;
-                                        flag2 = n7 >= 0 && n7 < levelMap2.wid && rtIndex >= 0 && rtIndex < levelMap2.hei && levelMap2.collisions[n7 + (rtIndex) * levelMap2.wid] & 512 != 0;
+                            if (arg0OwnerCx >= 0 && arg0OwnerCx < levelMap2.wid && arg0OwnerCenterCy >= 0 && arg0OwnerCenterCy < levelMap2.hei) {
+                                if (levelMap2.collisions[arg0OwnerCx + arg0OwnerCenterCy * levelMap2.wid] & 8 != 0) {
+                                    if (levelMap2.hasColl(arg0OwnerCx, arg0OwnerCenterCy + 1)) {
+                                        var rtIndex = arg0OwnerCenterCy - 1;
+                                        flag2 = arg0OwnerCx >= 0 && arg0OwnerCx < levelMap2.wid && rtIndex >= 0 && rtIndex < levelMap2.hei && levelMap2.collisions[arg0OwnerCx + (rtIndex) * levelMap2.wid] & 512 != 0;
                                     } else {
                                         flag2 = true;
                                     }
@@ -1130,7 +1130,7 @@ class Wings extends Power {
                     if (!flag2) {
                         var levelMap3: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
                         var rtLimit2: Int = cast(rtLimit, Int);
-                        var kind5: Int = n7 + n8 * levelMap3.wid;
+                        var kind5: Int = arg0OwnerCx + arg0OwnerCenterCy * levelMap3.wid;
                         if (kind5 >= levelMap3.fastSpots.length) {
                             itemData = false;
                         } else {
@@ -1142,14 +1142,14 @@ class Wings extends Power {
                     }
                     if (itemData) {
                         var levelMap4: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
-                        if (!(n9 >= 0 && n9 < levelMap4.wid && n10 >= 0 && n10 < levelMap4.hei) || levelMap4.hasColl(n9, n10) && levelMap4.collisions[n9 + n10 * levelMap4.wid] & 4 == 0) {
+                        if (!(eCx >= 0 && eCx < levelMap4.wid && eCenterCy >= 0 && eCenterCy < levelMap4.hei) || levelMap4.hasColl(eCx, eCenterCy) && levelMap4.collisions[eCx + eCenterCy * levelMap4.wid] & 4 == 0) {
                             if (rtFlag) {
                                 var propsDps2: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
-                                if (n9 >= 0 && n9 < propsDps2.wid && n10 >= 0 && n10 < propsDps2.hei) {
-                                    if (propsDps2.collisions[n9 + n10 * propsDps2.wid] & 8 != 0) {
-                                        if (propsDps2.hasColl(n9, n10 + 1)) {
-                                            var rtIndex = n10 - 1;
-                                            flag3 = n9 >= 0 && n9 < propsDps2.wid && rtIndex >= 0 && rtIndex < propsDps2.hei && propsDps2.collisions[n9 + (rtIndex) * propsDps2.wid] & 512 != 0;
+                                if (eCx >= 0 && eCx < propsDps2.wid && eCenterCy >= 0 && eCenterCy < propsDps2.hei) {
+                                    if (propsDps2.collisions[eCx + eCenterCy * propsDps2.wid] & 8 != 0) {
+                                        if (propsDps2.hasColl(eCx, eCenterCy + 1)) {
+                                            var rtIndex = eCenterCy - 1;
+                                            flag3 = eCx >= 0 && eCx < propsDps2.wid && rtIndex >= 0 && rtIndex < propsDps2.hei && propsDps2.collisions[eCx + (rtIndex) * propsDps2.wid] & 512 != 0;
                                         } else {
                                             flag3 = true;
                                         }
@@ -1168,11 +1168,11 @@ class Wings extends Power {
                         if (!flag3) {
                             var levelMap5: LevelMap = (arg0Owner2._level == null ? null : arg0Owner2._level.map);
                             var rtLimit3: Int = cast(rtLimit, Int);
-                            var n14: Int = n9 + n10 * levelMap5.wid;
-                            if (n14 >= levelMap5.fastSpots.length) {
+                            var cellIdx: Int = eCx + eCenterCy * levelMap5.wid;
+                            if (cellIdx >= levelMap5.fastSpots.length) {
                                 eCd = false;
                             } else {
-                                var fastSpot2: SpotFlags = levelMap5.fastSpots[n14];
+                                var fastSpot2: SpotFlags = levelMap5.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { eCd = true; } else { eCd = false; }
                             }
                         } else {
@@ -1185,16 +1185,16 @@ class Wings extends Power {
                     if (flag4) {
                         flag = false;
                     } else {
-                        var n15: Int = n10 - n8;
-                        var n16: Int = n9 - n7;
-                        var n17: Int = (n15 < 0 ? -n15 : n15);
-                        var n18: Int = (n16 < 0 ? -n16 : n16);
-                        var flag12: Bool = n17 > n18;
+                        var diff: Int = eCenterCy - arg0OwnerCenterCy;
+                        var diff2: Int = eCx - arg0OwnerCx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag12: Bool = absDiff > absDiff2;
                         if (flag12) {
-                            n11 = n8;
-                            n12 = n7;
-                            n3 = n10;
-                            n13 = n9;
+                            n11 = arg0OwnerCenterCy;
+                            n12 = arg0OwnerCx;
+                            n3 = eCenterCy;
+                            n13 = eCx;
                         }
                         if (n3 < n11) {
                             var n19: Int = n11;
@@ -1204,10 +1204,10 @@ class Wings extends Power {
                             n12 = n13;
                             n13 = n20;
                         }
-                        var n21: Int = n3 - n11;
-                        var n22: Int = n13 - n12;
-                        var n23: Int = Math.floor(cast((n22 < 0 ? -n22 : n22), Int));
-                        var n24: Int = Math.floor(n21 / 2.0);
+                        var diff3: Int = n3 - n11;
+                        var diff4: Int = n13 - n12;
+                        var absDiff3: Int = Math.floor(cast((diff4 < 0 ? -diff4 : diff4), Int));
+                        var n24: Int = Math.floor(diff3 / 2.0);
                         var n25: Int = n12;
                         var n5: Int = (n12 < n13 ? 1 : -1);
                         var flag13: Bool = true;
@@ -1240,11 +1240,11 @@ class Wings extends Power {
                                 if (!flag6) {
                                     var levelMap8: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
                                     var rtLimit4: Int = cast(rtLimit, Int);
-                                    var n26: Int = n25 + i2 * levelMap8.wid;
-                                    if (n26 >= levelMap8.fastSpots.length) {
+                                    var cellIdx: Int = n25 + i2 * levelMap8.wid;
+                                    if (cellIdx >= levelMap8.fastSpots.length) {
                                         flag7 = false;
                                     } else {
-                                        var fastSpot3: SpotFlags = levelMap8.fastSpots[n26];
+                                        var fastSpot3: SpotFlags = levelMap8.fastSpots[cellIdx];
                                         if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag7 = true; } else { flag7 = false; }
                                     }
                                 } else {
@@ -1254,10 +1254,10 @@ class Wings extends Power {
                                     flag13 = false;
                                     break;
                                 }
-                                n24 -= n23;
+                                n24 -= absDiff3;
                                 if (n24 < 0) {
                                     n25 += n5;
-                                    n24 += n21;
+                                    n24 += diff3;
                                 }
                             }
                         } else {
@@ -1289,11 +1289,11 @@ class Wings extends Power {
                                 if (!flag9) {
                                     var levelMap11: LevelMap = (rtOwner._level == null ? null : rtOwner._level.map);
                                     var rtLimit5: Int = cast(rtLimit, Int);
-                                    var n27: Int = i3 + n25 * levelMap11.wid;
-                                    if (n27 >= levelMap11.fastSpots.length) {
+                                    var cellIdx: Int = i3 + n25 * levelMap11.wid;
+                                    if (cellIdx >= levelMap11.fastSpots.length) {
                                         flag10 = false;
                                     } else {
-                                        var fastSpot4: SpotFlags = levelMap11.fastSpots[n27];
+                                        var fastSpot4: SpotFlags = levelMap11.fastSpots[cellIdx];
                                         if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag10 = true; } else { flag10 = false; }
                                     }
                                 } else {
@@ -1303,34 +1303,34 @@ class Wings extends Power {
                                     flag13 = false;
                                     break;
                                 }
-                                n24 -= n23;
+                                n24 -= absDiff3;
                                 if (n24 < 0) {
                                     n25 += n5;
-                                    n24 += n21;
+                                    n24 += diff3;
                                 }
                             }
                         }
                         flag = flag13;
                     }
                 } else {
-                    var n28: Int = n7;
-                    var n29: Int = n8;
-                    var n30: Int = n9;
-                    var n31: Int = n10;
+                    var n28: Int = arg0OwnerCx;
+                    var n29: Int = arg0OwnerCenterCy;
+                    var n30: Int = eCx;
+                    var n31: Int = eCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag ? arg0Owner2.isPositionEmptyWithoutOneWay : arg0Owner2.isPositionEmpty);
-                    if (!(isPositionEmptyWithoutOneWay(n7, n8) && isPositionEmptyWithoutOneWay(n9, n10))) {
+                    if (!(isPositionEmptyWithoutOneWay(arg0OwnerCx, arg0OwnerCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                         flag = false;
                     } else {
-                        var n32: Int = n10 - n8;
-                        var n33: Int = n9 - n7;
-                        var n34: Int = (n32 < 0 ? -n32 : n32);
-                        var n35: Int = (n33 < 0 ? -n33 : n33);
-                        var flag14: Bool = n34 > n35;
+                        var diff: Int = eCenterCy - arg0OwnerCenterCy;
+                        var diff2: Int = eCx - arg0OwnerCx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag14: Bool = absDiff > absDiff2;
                         if (flag14) {
-                            n28 = n8;
-                            n29 = n7;
-                            n30 = n10;
-                            n31 = n9;
+                            n28 = arg0OwnerCenterCy;
+                            n29 = arg0OwnerCx;
+                            n30 = eCenterCy;
+                            n31 = eCx;
                         }
                         if (n30 < n28) {
                             var n36: Int = n28;
@@ -1340,10 +1340,10 @@ class Wings extends Power {
                             n29 = n31;
                             n31 = n37;
                         }
-                        var n38: Int = n30 - n28;
-                        var n39: Int = n31 - n29;
-                        var n40: Int = Math.floor(cast((n39 < 0 ? -n39 : n39), Int));
-                        var n41: Int = Math.floor(n38 / 2.0);
+                        var diff3: Int = n30 - n28;
+                        var diff4: Int = n31 - n29;
+                        var absDiff3: Int = Math.floor(cast((diff4 < 0 ? -diff4 : diff4), Int));
+                        var n41: Int = Math.floor(diff3 / 2.0);
                         var n42: Int = n29;
                         var n43: Int = (n29 < n31 ? 1 : -1);
                         var flag15: Bool = true;
@@ -1353,10 +1353,10 @@ class Wings extends Power {
                                     flag15 = false;
                                     break;
                                 }
-                                n41 -= n40;
+                                n41 -= absDiff3;
                                 if (n41 < 0) {
                                     n42 += n43;
-                                    n41 += n38;
+                                    n41 += diff3;
                                 }
                             }
                         } else {
@@ -1365,10 +1365,10 @@ class Wings extends Power {
                                     flag15 = false;
                                     break;
                                 }
-                                n41 -= n40;
+                                n41 -= absDiff3;
                                 if (n41 < 0) {
                                     n42 += n43;
-                                    n41 += n38;
+                                    n41 += diff3;
                                 }
                             }
                         }
@@ -1382,8 +1382,8 @@ class Wings extends Power {
         }
         if (!flag11) {
             var arg0Owner3: Entity = this.owner;
-            var flag16: Bool = (e.cy + e.yr) * 24.0 <= (arg0Owner3.cy + arg0Owner3.yr) * 24.0;
-            return flag16;
+            var result: Bool = (e.cy + e.yr) * 24.0 <= (arg0Owner3.cy + arg0Owner3.yr) * 24.0;
+            return result;
         }
         return true;
     });
@@ -1398,32 +1398,32 @@ class Wings extends Power {
                 var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var kind3: tool.InventItemKind = item3.kind;
                 switch (kind3) {
-                    case Weapon(enumParam430):
-                        enumParam = enumParam430;
-                    case Active(enumParam431):
-                        enumParam = enumParam431;
-                    case Talisman(enumParam432):
-                        enumParam = enumParam432;
-                    case BagItem(enumParam433):
-                        enumParam = enumParam433;
+                    case Weapon(id):
+                        enumParam = id;
+                    case Active(id):
+                        enumParam = id;
+                    case Talisman(id):
+                        enumParam = id;
+                    case BagItem(id):
+                        enumParam = id;
                     case __D_Passive:
                         enumParam = null;
-                    case Consumable(enumParam434):
-                        enumParam = enumParam434;
-                    case PreciousLoot(enumParam435):
-                        enumParam = enumParam435;
-                    case Meta(enumParam436):
-                        enumParam = enumParam436;
-                    case Perk(enumParam437):
-                        enumParam = enumParam437;
-                    case Skin(enumParam438):
-                        enumParam = enumParam438;
-                    case Head(enumParam439):
-                        enumParam = enumParam439;
-                    case Aspect(enumParam440):
-                        enumParam = enumParam440;
-                    case BossRushStatueUnlock(enumParam441):
-                        enumParam = enumParam441;
+                    case Consumable(id):
+                        enumParam = id;
+                    case PreciousLoot(id):
+                        enumParam = id;
+                    case Meta(id):
+                        enumParam = id;
+                    case Perk(id):
+                        enumParam = id;
+                    case Skin(id):
+                        enumParam = id;
+                    case Head(id):
+                        enumParam = id;
+                    case Aspect(id):
+                        enumParam = id;
+                    case BossRushStatueUnlock(id):
+                        enumParam = id;
                 }
                 item3._itemData = dataItem2.byId.get(enumParam);
             }
@@ -1437,9 +1437,9 @@ class Wings extends Power {
                 th.scoreOne(e, -1.0);
                 var fx2: Fx = this.owner._level.fx;
                 var owner5: Entity = this.owner;
-                var value5: Float = (owner5.cx + owner5.xr) * 24.0 + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
+                var fx: Float = (owner5.cx + owner5.xr) * 24.0 + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
                 var owner3: Entity = this.owner;
-                fx2.lightningBoltWhip(value5, (owner3.cy + owner3.yr) * 24.0 + 24.0, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, Math.random() * 5.0, 8158428, 16770905, true);
+                fx2.lightningBoltWhip(fx, (owner3.cy + owner3.yr) * 24.0 + 24.0, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, Math.random() * 5.0, 8158428, 16770905, true);
                 var owner4: Entity = this.owner;
                 var item4: tool.InventItem = this.item;
                 var itemData3: Rows.ItemRow2;
@@ -1451,32 +1451,32 @@ class Wings extends Power {
                         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var kind4: tool.InventItemKind = item5.kind;
                         switch (kind4) {
-                            case Weapon(enumParam442):
-                                enumParam = enumParam442;
-                            case Active(enumParam443):
-                                enumParam = enumParam443;
-                            case Talisman(enumParam444):
-                                enumParam = enumParam444;
-                            case BagItem(enumParam445):
-                                enumParam = enumParam445;
+                            case Weapon(id):
+                                enumParam = id;
+                            case Active(id):
+                                enumParam = id;
+                            case Talisman(id):
+                                enumParam = id;
+                            case BagItem(id):
+                                enumParam = id;
                             case __D_Passive:
                                 enumParam = null;
-                            case Consumable(enumParam446):
-                                enumParam = enumParam446;
-                            case PreciousLoot(enumParam447):
-                                enumParam = enumParam447;
-                            case Meta(enumParam448):
-                                enumParam = enumParam448;
-                            case Perk(enumParam449):
-                                enumParam = enumParam449;
-                            case Skin(enumParam450):
-                                enumParam = enumParam450;
-                            case Head(enumParam451):
-                                enumParam = enumParam451;
-                            case Aspect(enumParam452):
-                                enumParam = enumParam452;
-                            case BossRushStatueUnlock(enumParam453):
-                                enumParam = enumParam453;
+                            case Consumable(id):
+                                enumParam = id;
+                            case PreciousLoot(id):
+                                enumParam = id;
+                            case Meta(id):
+                                enumParam = id;
+                            case Perk(id):
+                                enumParam = id;
+                            case Skin(id):
+                                enumParam = id;
+                            case Head(id):
+                                enumParam = id;
+                            case Aspect(id):
+                                enumParam = id;
+                            case BossRushStatueUnlock(id):
+                                enumParam = id;
                         }
                         item5._itemData = dataItem3.byId.get(enumParam);
                     }
@@ -1508,9 +1508,9 @@ class Wings extends Power {
                                 propsDps2 = propsDps;
                                 if (propsDps2.length == 1) {
                                     if (!rangeDeterministic && !Cdb.NO_RANDOM) {
-                                        var value6: Float = propsDps2[0] * (rangeRng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rangeRng.rand() * 0.20000000000000007);
-                                        var value7: Float = (Type.typeof(propsDps2[0]) == Type.ValueType.TInt ? Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) : value6);
-                                        propsDps3 = value7;
+                                        var rand: Float = propsDps2[0] * (rangeRng == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rangeRng.rand() * 0.20000000000000007);
+                                        var propsDps: Float = (Type.typeof(propsDps2[0]) == Type.ValueType.TInt ? Std.int((rand > 0.0 ? rand + 0.5 : (rand < 0.0 ? rand - 0.5 : 0.0))) : rand);
+                                        propsDps3 = propsDps;
                                     } else {
                                         propsDps3 = propsDps2[0];
                                     }
@@ -1541,32 +1541,32 @@ class Wings extends Power {
                         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         kind5 = item6.kind;
                         switch (kind5) {
-                            case Weapon(enumParam454):
-                                enumParam = enumParam454;
-                            case Active(enumParam455):
-                                enumParam = enumParam455;
-                            case Talisman(enumParam456):
-                                enumParam = enumParam456;
-                            case BagItem(enumParam457):
-                                enumParam = enumParam457;
+                            case Weapon(id):
+                                enumParam = id;
+                            case Active(id):
+                                enumParam = id;
+                            case Talisman(id):
+                                enumParam = id;
+                            case BagItem(id):
+                                enumParam = id;
                             case __D_Passive:
                                 enumParam = null;
-                            case Consumable(enumParam458):
-                                enumParam = enumParam458;
-                            case PreciousLoot(enumParam459):
-                                enumParam = enumParam459;
-                            case Meta(enumParam460):
-                                enumParam = enumParam460;
-                            case Perk(enumParam461):
-                                enumParam = enumParam461;
-                            case Skin(enumParam462):
-                                enumParam = enumParam462;
-                            case Head(enumParam463):
-                                enumParam = enumParam463;
-                            case Aspect(enumParam464):
-                                enumParam = enumParam464;
-                            case BossRushStatueUnlock(enumParam465):
-                                enumParam = enumParam465;
+                            case Consumable(id):
+                                enumParam = id;
+                            case PreciousLoot(id):
+                                enumParam = id;
+                            case Meta(id):
+                                enumParam = id;
+                            case Perk(id):
+                                enumParam = id;
+                            case Skin(id):
+                                enumParam = id;
+                            case Head(id):
+                                enumParam = id;
+                            case Aspect(id):
+                                enumParam = id;
+                            case BossRushStatueUnlock(id):
+                                enumParam = id;
                         }
                         item6._itemData = dataItem4.byId.get(enumParam);
                     }
@@ -1589,51 +1589,51 @@ class Wings extends Power {
                             var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             var kind6: tool.InventItemKind = item7.kind;
                             switch (kind6) {
-                                case Weapon(enumParam466):
-                                    enumParam = enumParam466;
-                                case Active(enumParam467):
-                                    enumParam = enumParam467;
-                                case Talisman(enumParam468):
-                                    enumParam = enumParam468;
-                                case BagItem(enumParam469):
-                                    enumParam = enumParam469;
+                                case Weapon(id):
+                                    enumParam = id;
+                                case Active(id):
+                                    enumParam = id;
+                                case Talisman(id):
+                                    enumParam = id;
+                                case BagItem(id):
+                                    enumParam = id;
                                 case __D_Passive:
                                     enumParam = null;
-                                case Consumable(enumParam470):
-                                    enumParam = enumParam470;
-                                case PreciousLoot(enumParam471):
-                                    enumParam = enumParam471;
-                                case Meta(enumParam472):
-                                    enumParam = enumParam472;
-                                case Perk(enumParam473):
-                                    enumParam = enumParam473;
-                                case Skin(enumParam474):
-                                    enumParam = enumParam474;
-                                case Head(enumParam475):
-                                    enumParam = enumParam475;
-                                case Aspect(enumParam476):
-                                    enumParam = enumParam476;
-                                case BossRushStatueUnlock(enumParam477):
-                                    enumParam = enumParam477;
+                                case Consumable(id):
+                                    enumParam = id;
+                                case PreciousLoot(id):
+                                    enumParam = id;
+                                case Meta(id):
+                                    enumParam = id;
+                                case Perk(id):
+                                    enumParam = id;
+                                case Skin(id):
+                                    enumParam = id;
+                                case Head(id):
+                                    enumParam = id;
+                                case Aspect(id):
+                                    enumParam = id;
+                                case BossRushStatueUnlock(id):
+                                    enumParam = id;
                             }
                             item7._itemData = dataItem5.byId.get(enumParam);
                         }
                         itemData5 = (cast item7._itemData);
                     }
                     var frames: Float = Math.ffloor(cast(itemData5.props.effectCD, Float) * 0.5 * eCd.baseFps * 1000.0) / 1000.0;
-                    var get2: tool.Cooldown.ToolCdInst = eCd2.fastCheck.get(eCd2.key("wingHit"));
-                    if (get2 != null && frames < get2.frames && false) {
+                    var toolCdInst: tool.Cooldown.ToolCdInst = eCd2.fastCheck.get(eCd2.key("wingHit"));
+                    if (toolCdInst != null && frames < toolCdInst.frames && false) {
                         continue;
                     }
-                    if (frames <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            eCd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            eCd2.fastCheck.remove(get2.k);
+                    if (frames <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            eCd2.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            eCd2.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get2 != null) {
-                            get2.frames = frames;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1096810496, frames);
                             eCd2.fastCheck.set(eCd2.key("wingHit"), cdInst);
@@ -1650,9 +1650,9 @@ class Wings extends Power {
                     if (groundY - ownerCy <= 6) {
                         var fx3: Fx = this.owner._level.fx;
                         var owner6: Entity = this.owner;
-                        var value8: Float = (owner6.cx + owner6.xr) * 24.0 + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
+                        var fx: Float = (owner6.cx + owner6.xr) * 24.0 + Math.random() * 30.0 * (Std.random(2) * 2 - 1);
                         var owner7: Entity = this.owner;
-                        fx3.lightningBoltWhip(value8, (owner7.cy + owner7.yr) * 24.0 + 24.0, (x + Math.random()) * 24.0, (this.owner._level.map.getGroundY(x, this.owner.cy) + 1) * 24, Math.random() * 5.0, 8158428, 16770905, false);
+                        fx3.lightningBoltWhip(fx, (owner7.cy + owner7.yr) * 24.0 + 24.0, (x + Math.random()) * 24.0, (this.owner._level.map.getGroundY(x, this.owner.cy) + 1) * 24, Math.random() * 5.0, 8158428, 16770905, false);
                         break;
                     }
                     tries--;
@@ -1804,13 +1804,13 @@ class Wings extends Power {
             var cd3: tool.Cooldown = this.cd;
             cd3.setF("quickDown", 1.5 * this.cd.baseFps, false);
         }
-        var map2: LevelMap = this.owner._level.map;
-        var spotK: Int = 0;    var n7: Int = this.owner.cx + 1 + this.owner.cy * map2.wid;
+        var levelMap: LevelMap = this.owner._level.map;
+        var spotK: Int = 0;    var idx: Int = this.owner.cx + 1 + this.owner.cy * levelMap.wid;
         var flag5: Bool;
-        if (n7 >= map2.fastSpots.length) {
+        if (idx >= levelMap.fastSpots.length) {
             flag5 = false;
         } else {
-            var fastSpot: SpotFlags = map2.fastSpots[n7];
+            var fastSpot: SpotFlags = levelMap.fastSpots[idx];
             if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag5 = true; } else { flag5 = false; }
         }
         var flag6: Bool;
@@ -1835,13 +1835,13 @@ class Wings extends Power {
         if (flag6) {
             this.owner.setPosCase(this.owner.cx + 1, this.owner.cy, 0.5, this.owner.yr);
         }
-        var map3: LevelMap = this.owner._level.map;
-        var spotK2: Int = 0;    var n9: Int = this.owner.cx - 1 + this.owner.cy * map3.wid;
+        var levelMap2: LevelMap = this.owner._level.map;
+        var spotK2: Int = 0;    var idx2: Int = this.owner.cx - 1 + this.owner.cy * levelMap2.wid;
         var flag7: Bool;
-        if (n9 >= map3.fastSpots.length) {
+        if (idx2 >= levelMap2.fastSpots.length) {
             flag7 = false;
         } else {
-            var fastSpot2: SpotFlags = map3.fastSpots[n9];
+            var fastSpot2: SpotFlags = levelMap2.fastSpots[idx2];
             if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag7 = true; } else { flag7 = false; }
         }
         var flag8: Bool;
@@ -1866,13 +1866,13 @@ class Wings extends Power {
         if (flag8) {
             this.owner.setPosCase(this.owner.cx - 1, this.owner.cy, 0.5, this.owner.yr);
         }
-        var map4: LevelMap = this.owner._level.map;
-        var spotK3: Int = 0;    var n11: Int = this.owner.cx + this.owner.cy * map4.wid;
+        var levelMap3: LevelMap = this.owner._level.map;
+        var spotK3: Int = 0;    var cellIdx: Int = this.owner.cx + this.owner.cy * levelMap3.wid;
         var flag9: Bool;
-        if (n11 >= map4.fastSpots.length) {
+        if (cellIdx >= levelMap3.fastSpots.length) {
             flag9 = false;
         } else {
-            var fastSpot3: SpotFlags = map4.fastSpots[n11];
+            var fastSpot3: SpotFlags = levelMap3.fastSpots[cellIdx];
             if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag9 = true; } else { flag9 = false; }
         }
         var flag10: Bool;
@@ -1912,15 +1912,15 @@ class Wings extends Power {
             if (value10 > 0.0) {
                 while (true) {
                     var owner2: Entity = this.owner;
-                    var map5: LevelMap = owner2._level.map;
+                    var levelMap: LevelMap = owner2._level.map;
                     var spotK4: Int = 0;                var owner3: Entity = this.owner;
                     var ownerCx: Int = owner3.cx;
-                    var n14: Int = ownerCx + this.targetCy * map5.wid;
+                    var cellIdx: Int = ownerCx + this.targetCy * levelMap.wid;
                     var flag11: Bool;
-                    if (n14 >= map5.fastSpots.length) {
+                    if (cellIdx >= levelMap.fastSpots.length) {
                         flag11 = false;
                     } else {
-                        var fastSpot4: SpotFlags = map5.fastSpots[n14];
+                        var fastSpot4: SpotFlags = levelMap.fastSpots[cellIdx];
                         if (fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0) { flag11 = true; } else { flag11 = false; }
                     }
                     if (!flag11) {
@@ -1989,8 +1989,8 @@ class Wings extends Power {
         var dodgeSkill: tool.mainSkills.Dodge = (cast ((cast this.owner : en.Hero).mainSkillsManager.getEnabledMainSkill(tool.mainSkills.Dodge)) : tool.mainSkills.Dodge);
         var flag12: Bool;
         if (dodgeSkill != null && dodgeSkill.isActive()) {
-            var get5: tool.Cooldown.ToolCdInst = dodgeSkill.cd.fastCheck.get(dodgeSkill.cd.key("active"));
-            flag12 = (((get5 == null ? 0.0 : get5.frames)) : Float) / dodgeSkill.cd.baseFps > 0.25;
+            var toolCdInst: tool.Cooldown.ToolCdInst = dodgeSkill.cd.fastCheck.get(dodgeSkill.cd.key("active"));
+            flag12 = (((toolCdInst == null ? 0.0 : toolCdInst.frames)) : Float) / dodgeSkill.cd.baseFps > 0.25;
         } else {
             flag12 = false;
         }
@@ -2019,12 +2019,12 @@ class Wings extends Power {
             var item7: tool.InventItem = this.item;
             itemData5 = (cast item7.getItemData());
         }
-        var value15: Float = cast(itemData5.props.effectCD, Float) * cd6.baseFps;
+        var frames: Float = cast(itemData5.props.effectCD, Float) * cd6.baseFps;
         var flag13: Bool;
         if (cd5.has("shoot")) {
             flag13 = true;
         } else {
-            cd5.setF("shoot", value15, false);
+            cd5.setF("shoot", frames, false);
             flag13 = false;
         }
         if (!flag13) {
@@ -2036,13 +2036,13 @@ class Wings extends Power {
         super.postUpdate();
         if (this.owner.affects[61].length > 0) {
             var cd2: tool.Cooldown = this.cd;
-            var value: Float = 0.06 * this.cd.baseFps;
+            var frames: Float = 0.06 * this.cd.baseFps;
             var flag: Bool;
             if (cd2.has("fx")) {
                 flag = true;
             } else {
                 var value2: Float;
-                cd2.setF("fx", value, false);
+                cd2.setF("fx", frames, false);
                 flag = false;
             }
             if (!flag) {
@@ -2052,14 +2052,14 @@ class Wings extends Power {
             if (this.owner.affects[3].length > 0) {
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var value3: Float;
-                value3 = 0.1 * this.cd.baseFps;
+                var frames: Float;
+                frames = 0.1 * this.cd.baseFps;
                 var flag3: Bool;
                 if (cd3.has("wingsDodgeFx")) {
                     flag3 = true;
                 } else {
                     var value4: Float;
-                    cd3.setF("wingsDodgeFx", value3, false);
+                    cd3.setF("wingsDodgeFx", frames, false);
                     flag3 = false;
                 }
                 flag2 = !flag3;
@@ -2071,13 +2071,13 @@ class Wings extends Power {
             }
         } else {
             var cd4: tool.Cooldown = this.cd;
-            var value5: Float = 0.12 * this.cd.baseFps;
+            var frames: Float = 0.12 * this.cd.baseFps;
             var flag4: Bool;
             if (cd4.has("fx")) {
                 flag4 = true;
             } else {
                 var value6: Float;
-                cd4.setF("fx", value5, false);
+                cd4.setF("fx", frames, false);
                 flag4 = false;
             }
             if (!flag4 && this.owner.distToGroundCase() <= 4.0) {

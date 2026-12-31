@@ -175,11 +175,11 @@ class DefaultPause extends Pause {
                 if (value == null) {
                     value = 1.0;
                 }
-                var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (n >> 16 & 255) / 255.0;
-                selectionColor.y = (n >> 8 & 255) / 255.0;
-                selectionColor.z = (n & 255) / 255.0;
-                selectionColor.w = (n >>> 24) / 255.0;
+                var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (color >> 16 & 255) / 255.0;
+                selectionColor.y = (color >> 8 & 255) / 255.0;
+                selectionColor.z = (color & 255) / 255.0;
+                selectionColor.w = (color >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
@@ -188,11 +188,11 @@ class DefaultPause extends Pause {
                 if (value2 == null) {
                     value2 = 1.0;
                 }
-                var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                color.x = (n2 >> 16 & 255) / 255.0;
-                color.y = (n2 >> 8 & 255) / 255.0;
-                color.z = (n2 & 255) / 255.0;
-                color.w = (n2 >>> 24) / 255.0;
+                var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                color.x = (color2 >> 16 & 255) / 255.0;
+                color.y = (color2 >> 8 & 255) / 255.0;
+                color.z = (color2 & 255) / 255.0;
+                color.w = (color2 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
             selection2.x = x;
@@ -243,11 +243,11 @@ class DefaultPause extends Pause {
                 if (value == null) {
                     value = 1.0;
                 }
-                var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (n >> 16 & 255) / 255.0;
-                selectionColor.y = (n >> 8 & 255) / 255.0;
-                selectionColor.z = (n & 255) / 255.0;
-                selectionColor.w = (n >>> 24) / 255.0;
+                var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (color >> 16 & 255) / 255.0;
+                selectionColor.y = (color >> 8 & 255) / 255.0;
+                selectionColor.z = (color & 255) / 255.0;
+                selectionColor.w = (color >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
@@ -256,11 +256,11 @@ class DefaultPause extends Pause {
                 if (value2 == null) {
                     value2 = 1.0;
                 }
-                var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                color.x = (n2 >> 16 & 255) / 255.0;
-                color.y = (n2 >> 8 & 255) / 255.0;
-                color.z = (n2 & 255) / 255.0;
-                color.w = (n2 >>> 24) / 255.0;
+                var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                color.x = (color2 >> 16 & 255) / 255.0;
+                color.y = (color2 >> 8 & 255) / 255.0;
+                color.z = (color2 & 255) / 255.0;
+                color.w = (color2 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
             selection2.x = x;
@@ -311,11 +311,11 @@ class DefaultPause extends Pause {
                 if (value == null) {
                     value = 1.0;
                 }
-                var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (n >> 16 & 255) / 255.0;
-                selectionColor.y = (n >> 8 & 255) / 255.0;
-                selectionColor.z = (n & 255) / 255.0;
-                selectionColor.w = (n >>> 24) / 255.0;
+                var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (color >> 16 & 255) / 255.0;
+                selectionColor.y = (color >> 8 & 255) / 255.0;
+                selectionColor.z = (color & 255) / 255.0;
+                selectionColor.w = (color >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
@@ -324,11 +324,11 @@ class DefaultPause extends Pause {
                 if (value2 == null) {
                     value2 = 1.0;
                 }
-                var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                color.x = (n2 >> 16 & 255) / 255.0;
-                color.y = (n2 >> 8 & 255) / 255.0;
-                color.z = (n2 & 255) / 255.0;
-                color.w = (n2 >>> 24) / 255.0;
+                var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                color.x = (color2 >> 16 & 255) / 255.0;
+                color.y = (color2 >> 8 & 255) / 255.0;
+                color.z = (color2 & 255) / 255.0;
+                color.w = (color2 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
             selection2.x = x;
@@ -380,11 +380,11 @@ class DefaultPause extends Pause {
                     if (value == null) {
                         value = 1.0;
                     }
-                    var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                    selectionColor.x = (n >> 16 & 255) / 255.0;
-                    selectionColor.y = (n >> 8 & 255) / 255.0;
-                    selectionColor.z = (n & 255) / 255.0;
-                    selectionColor.w = (n >>> 24) / 255.0;
+                    var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                    selectionColor.x = (color >> 16 & 255) / 255.0;
+                    selectionColor.y = (color >> 8 & 255) / 255.0;
+                    selectionColor.z = (color & 255) / 255.0;
+                    selectionColor.w = (color >>> 24) / 255.0;
                     this.options[this.curOptionId].t.set_textColor(10060031);
                 } else {
                     this.options[this.curOptionId].t.set_textColor(16777215);
@@ -393,11 +393,11 @@ class DefaultPause extends Pause {
                     if (value2 == null) {
                         value2 = 1.0;
                     }
-                    var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                    color.x = (n2 >> 16 & 255) / 255.0;
-                    color.y = (n2 >> 8 & 255) / 255.0;
-                    color.z = (n2 & 255) / 255.0;
-                    color.w = (n2 >>> 24) / 255.0;
+                    var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                    color.x = (color2 >> 16 & 255) / 255.0;
+                    color.y = (color2 >> 8 & 255) / 255.0;
+                    color.z = (color2 & 255) / 255.0;
+                    color.w = (color2 >>> 24) / 255.0;
                 }
                 var selection2: HSprite = this.selection;
                 selection2.x = x;
@@ -470,11 +470,11 @@ class DefaultPause extends Pause {
                 if (value == null) {
                     value = 1.0;
                 }
-                var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (n >> 16 & 255) / 255.0;
-                selectionColor.y = (n >> 8 & 255) / 255.0;
-                selectionColor.z = (n & 255) / 255.0;
-                selectionColor.w = (n >>> 24) / 255.0;
+                var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (color >> 16 & 255) / 255.0;
+                selectionColor.y = (color >> 8 & 255) / 255.0;
+                selectionColor.z = (color & 255) / 255.0;
+                selectionColor.w = (color >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
@@ -483,11 +483,11 @@ class DefaultPause extends Pause {
                 if (value2 == null) {
                     value2 = 1.0;
                 }
-                var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                color.x = (n2 >> 16 & 255) / 255.0;
-                color.y = (n2 >> 8 & 255) / 255.0;
-                color.z = (n2 & 255) / 255.0;
-                color.w = (n2 >>> 24) / 255.0;
+                var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                color.x = (color2 >> 16 & 255) / 255.0;
+                color.y = (color2 >> 8 & 255) / 255.0;
+                color.z = (color2 & 255) / 255.0;
+                color.w = (color2 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
             selection2.x = x;
@@ -547,11 +547,11 @@ class DefaultPause extends Pause {
                 if (value == null) {
                     value = 1.0;
                 }
-                var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (n >> 16 & 255) / 255.0;
-                selectionColor.y = (n >> 8 & 255) / 255.0;
-                selectionColor.z = (n & 255) / 255.0;
-                selectionColor.w = (n >>> 24) / 255.0;
+                var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (color >> 16 & 255) / 255.0;
+                selectionColor.y = (color >> 8 & 255) / 255.0;
+                selectionColor.z = (color & 255) / 255.0;
+                selectionColor.w = (color >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
@@ -560,11 +560,11 @@ class DefaultPause extends Pause {
                 if (value2 == null) {
                     value2 = 1.0;
                 }
-                var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                color.x = (n2 >> 16 & 255) / 255.0;
-                color.y = (n2 >> 8 & 255) / 255.0;
-                color.z = (n2 & 255) / 255.0;
-                color.w = (n2 >>> 24) / 255.0;
+                var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                color.x = (color2 >> 16 & 255) / 255.0;
+                color.y = (color2 >> 8 & 255) / 255.0;
+                color.z = (color2 & 255) / 255.0;
+                color.w = (color2 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
             selection2.x = x;
@@ -1529,32 +1529,32 @@ class DefaultPause extends Pause {
                                             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                             var itemKind11: tool.InventItemKind = item.kind;
                                             switch (itemKind11) {
-                                                case Weapon(enumParam2423):
-                                                    enumParam = enumParam2423;
-                                                case Active(enumParam2424):
-                                                    enumParam = enumParam2424;
-                                                case Talisman(enumParam2425):
-                                                    enumParam = enumParam2425;
-                                                case BagItem(enumParam2426):
-                                                    enumParam = enumParam2426;
+                                                case Weapon(id):
+                                                    enumParam = id;
+                                                case Active(id):
+                                                    enumParam = id;
+                                                case Talisman(id):
+                                                    enumParam = id;
+                                                case BagItem(id):
+                                                    enumParam = id;
                                                 case __D_Passive:
                                                     enumParam = null;
-                                                case Consumable(enumParam2427):
-                                                    enumParam = enumParam2427;
-                                                case PreciousLoot(enumParam2428):
-                                                    enumParam = enumParam2428;
-                                                case Meta(enumParam2429):
-                                                    enumParam = enumParam2429;
-                                                case Perk(enumParam2430):
-                                                    enumParam = enumParam2430;
-                                                case Skin(enumParam2431):
-                                                    enumParam = enumParam2431;
-                                                case Head(enumParam2432):
-                                                    enumParam = enumParam2432;
-                                                case Aspect(enumParam2433):
-                                                    enumParam = enumParam2433;
-                                                case BossRushStatueUnlock(enumParam2434):
-                                                    enumParam = enumParam2434;
+                                                case Consumable(id):
+                                                    enumParam = id;
+                                                case PreciousLoot(id):
+                                                    enumParam = id;
+                                                case Meta(id):
+                                                    enumParam = id;
+                                                case Perk(id):
+                                                    enumParam = id;
+                                                case Skin(id):
+                                                    enumParam = id;
+                                                case Head(id):
+                                                    enumParam = id;
+                                                case Aspect(id):
+                                                    enumParam = id;
+                                                case BossRushStatueUnlock(id):
+                                                    enumParam = id;
                                             }
                                             item._itemData = dataItem7.byId.get(enumParam);
                                         }
@@ -2664,32 +2664,32 @@ class DefaultPause extends Pause {
                     var itemKind: tool.InventItemKind;
                     itemKind = item.kind;
                     switch (itemKind) {
-                        case Weapon(enumParam222):
-                            enumParam = enumParam222;
-                        case Active(enumParam223):
-                            enumParam = enumParam223;
-                        case Talisman(enumParam224):
-                            enumParam = enumParam224;
-                        case BagItem(enumParam225):
-                            enumParam = enumParam225;
+                        case Weapon(id):
+                            enumParam = id;
+                        case Active(id):
+                            enumParam = id;
+                        case Talisman(id):
+                            enumParam = id;
+                        case BagItem(id):
+                            enumParam = id;
                         case __D_Passive:
                             enumParam = null;
-                        case Consumable(enumParam226):
-                            enumParam = enumParam226;
-                        case PreciousLoot(enumParam227):
-                            enumParam = enumParam227;
-                        case Meta(enumParam228):
-                            enumParam = enumParam228;
-                        case Perk(enumParam229):
-                            enumParam = enumParam229;
-                        case Skin(enumParam230):
-                            enumParam = enumParam230;
-                        case Head(enumParam231):
-                            enumParam = enumParam231;
-                        case Aspect(enumParam232):
-                            enumParam = enumParam232;
-                        case BossRushStatueUnlock(enumParam233):
-                            enumParam = enumParam233;
+                        case Consumable(id):
+                            enumParam = id;
+                        case PreciousLoot(id):
+                            enumParam = id;
+                        case Meta(id):
+                            enumParam = id;
+                        case Perk(id):
+                            enumParam = id;
+                        case Skin(id):
+                            enumParam = id;
+                        case Head(id):
+                            enumParam = id;
+                        case Aspect(id):
+                            enumParam = id;
+                        case BossRushStatueUnlock(id):
+                            enumParam = id;
                     }
                     item._itemData = dataItem.byId.get(enumParam);
                 }
@@ -2703,32 +2703,32 @@ class DefaultPause extends Pause {
             }
             itemKind3 = item.kind;
             switch (itemKind3) {
-                case Weapon(enumParam210):
-                    enumParam = enumParam210;
-                case Active(enumParam211):
-                    enumParam = enumParam211;
-                case Talisman(enumParam212):
-                    enumParam = enumParam212;
-                case BagItem(enumParam213):
-                    enumParam = enumParam213;
+                case Weapon(id):
+                    enumParam = id;
+                case Active(id):
+                    enumParam = id;
+                case Talisman(id):
+                    enumParam = id;
+                case BagItem(id):
+                    enumParam = id;
                 case __D_Passive:
                     enumParam = null;
-                case Consumable(enumParam214):
-                    enumParam = enumParam214;
-                case PreciousLoot(enumParam215):
-                    enumParam = enumParam215;
-                case Meta(enumParam216):
-                    enumParam = enumParam216;
-                case Perk(enumParam217):
-                    enumParam = enumParam217;
-                case Skin(enumParam218):
-                    enumParam = enumParam218;
-                case Head(enumParam219):
-                    enumParam = enumParam219;
-                case Aspect(enumParam220):
-                    enumParam = enumParam220;
-                case BossRushStatueUnlock(enumParam221):
-                    enumParam = enumParam221;
+                case Consumable(id):
+                    enumParam = id;
+                case PreciousLoot(id):
+                    enumParam = id;
+                case Meta(id):
+                    enumParam = id;
+                case Perk(id):
+                    enumParam = id;
+                case Skin(id):
+                    enumParam = id;
+                case Head(id):
+                    enumParam = id;
+                case Aspect(id):
+                    enumParam = id;
+                case BossRushStatueUnlock(id):
+                    enumParam = id;
             }
             bmp = Icon.createItemIcon(enumParam, flowIcon);
             t = "";
@@ -2737,32 +2737,32 @@ class DefaultPause extends Pause {
                     dataItem2 = Data.item;
                     itemKind2 = item.kind;
                     switch (itemKind2) {
-                        case Weapon(enumParam234):
-                            enumParam2 = enumParam234;
-                        case Active(enumParam235):
-                            enumParam2 = enumParam235;
-                        case Talisman(enumParam236):
-                            enumParam2 = enumParam236;
-                        case BagItem(enumParam237):
-                            enumParam2 = enumParam237;
+                        case Weapon(id):
+                            enumParam2 = id;
+                        case Active(id):
+                            enumParam2 = id;
+                        case Talisman(id):
+                            enumParam2 = id;
+                        case BagItem(id):
+                            enumParam2 = id;
                         case __D_Passive:
                             enumParam2 = null;
-                        case Consumable(enumParam238):
-                            enumParam2 = enumParam238;
-                        case PreciousLoot(enumParam239):
-                            enumParam2 = enumParam239;
-                        case Meta(enumParam240):
-                            enumParam2 = enumParam240;
-                        case Perk(enumParam241):
-                            enumParam2 = enumParam241;
-                        case Skin(enumParam242):
-                            enumParam2 = enumParam242;
-                        case Head(enumParam243):
-                            enumParam2 = enumParam243;
-                        case Aspect(enumParam244):
-                            enumParam2 = enumParam244;
-                        case BossRushStatueUnlock(enumParam245):
-                            enumParam2 = enumParam245;
+                        case Consumable(id):
+                            enumParam2 = id;
+                        case PreciousLoot(id):
+                            enumParam2 = id;
+                        case Meta(id):
+                            enumParam2 = id;
+                        case Perk(id):
+                            enumParam2 = id;
+                        case Skin(id):
+                            enumParam2 = id;
+                        case Head(id):
+                            enumParam2 = id;
+                        case Aspect(id):
+                            enumParam2 = id;
+                        case BossRushStatueUnlock(id):
+                            enumParam2 = id;
                     }
                     item._itemData = dataItem2.byId.get(enumParam2);
                 }
@@ -3008,8 +3008,8 @@ class DefaultPause extends Pause {
             var backpackBox3: UIBox = this.backpackBox;
             backpackBox3.posChanged = true;
             backpackFlow3.posChanged = true;
-            var value6: Float = this.skillLeft.y - backpackFlowHeight;
-            @:bypassAccessor backpackFlow3.y = @:bypassAccessor backpackBox3.y = value6 - padV;
+            var diff: Float = this.skillLeft.y - backpackFlowHeight;
+            @:bypassAccessor backpackFlow3.y = @:bypassAccessor backpackBox3.y = diff - padV;
             this.backpackFlow.set_minWidth(this.backpackFlow.set_maxWidth(this.amulet.wid));
             this.backpackFlow.set_minHeight(this.backpackFlow.set_maxHeight(backpackFlowHeight));
             this.backpackBox.onResize(cast(this.backpackFlow.minWidth, Int), cast(this.backpackFlow.minHeight, Int));
@@ -3069,9 +3069,9 @@ class DefaultPause extends Pause {
             var t2: Text = option.t;
             var customStageWidth2: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var value7: Float = (customStageWidth2 - n2 - this.botMenu.paddingLeft * 2) / this.options.length;
-            var value8: Int = Std.int(value7);
+            var minWidth: Int = Std.int(value7);
             var properties: h2d.Flow.FlowProperties = this.botMenu.getProperties(option.t);
-            var rpWanted: Float = cast((properties.minWidth = value8), Int);
+            var rpWanted: Float = cast((properties.minWidth = minWidth), Int);
             t2.maxWidthWanted = rpWanted;
             t2.onResize();
             var inter: h2d.Interactive = option.inter;
@@ -3135,11 +3135,11 @@ class DefaultPause extends Pause {
             if (value10 == null) {
                 value10 = 1.0;
             }
-            var n4: Int = Std.int(cast(value10, Float) * 255.0) << 24 | 10060031;
-            @:bypassAccessor selectionColor.x = (n4 >> 16 & 255) / 255.0;
-            @:bypassAccessor selectionColor.y = (n4 >> 8 & 255) / 255.0;
-            selectionColor.z = (n4 & 255) / 255.0;
-            selectionColor.w = (n4 >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value10, Float) * 255.0) << 24 | 10060031;
+            @:bypassAccessor selectionColor.x = (color >> 16 & 255) / 255.0;
+            @:bypassAccessor selectionColor.y = (color >> 8 & 255) / 255.0;
+            selectionColor.z = (color & 255) / 255.0;
+            selectionColor.w = (color >>> 24) / 255.0;
             }
             this.options[this.curOptionId].t.set_textColor(10060031);
         } else {
@@ -3149,11 +3149,11 @@ class DefaultPause extends Pause {
             if (value11 == null) {
                 value11 = 1.0;
             }
-            var n5: Int = Std.int(cast(value11, Float) * 255.0) << 24 | 16777215;
-            @:bypassAccessor color2.x = (n5 >> 16 & 255) / 255.0;
-            @:bypassAccessor color2.y = (n5 >> 8 & 255) / 255.0;
-            color2.z = (n5 & 255) / 255.0;
-            color2.w = (n5 >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value11, Float) * 255.0) << 24 | 16777215;
+            @:bypassAccessor color2.x = (color >> 16 & 255) / 255.0;
+            @:bypassAccessor color2.y = (color >> 8 & 255) / 255.0;
+            color2.z = (color & 255) / 255.0;
+            color2.w = (color >>> 24) / 255.0;
         }
         var selection3: HSprite = this.selection;
         selection3.posChanged = true;
@@ -3225,11 +3225,11 @@ class DefaultPause extends Pause {
                     if (value == null) {
                         value = 1.0;
                     }
-                    var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
-                    selectionColor.x = (n >> 16 & 255) / 255.0;
-                    selectionColor.y = (n >> 8 & 255) / 255.0;
-                    selectionColor.z = (n & 255) / 255.0;
-                    selectionColor.w = (n >>> 24) / 255.0;
+                    var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 10060031;
+                    selectionColor.x = (color >> 16 & 255) / 255.0;
+                    selectionColor.y = (color >> 8 & 255) / 255.0;
+                    selectionColor.z = (color & 255) / 255.0;
+                    selectionColor.w = (color >>> 24) / 255.0;
                     this.options[this.curOptionId].t.set_textColor(10060031);
                 } else {
                     this.options[this.curOptionId].t.set_textColor(16777215);
@@ -3238,11 +3238,11 @@ class DefaultPause extends Pause {
                     if (value2 == null) {
                         value2 = 1.0;
                     }
-                    var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
-                    color.x = (n2 >> 16 & 255) / 255.0;
-                    color.y = (n2 >> 8 & 255) / 255.0;
-                    color.z = (n2 & 255) / 255.0;
-                    color.w = (n2 >>> 24) / 255.0;
+                    var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 16777215;
+                    color.x = (color2 >> 16 & 255) / 255.0;
+                    color.y = (color2 >> 8 & 255) / 255.0;
+                    color.z = (color2 & 255) / 255.0;
+                    color.w = (color2 >>> 24) / 255.0;
                 }
                 var selection2: HSprite = this.selection;
                 selection2.x = x;
@@ -3285,11 +3285,11 @@ class DefaultPause extends Pause {
                     if (value3 == null) {
                         value3 = 1.0;
                     }
-                    var n3: Int = Std.int(cast(value3, Float) * 255.0) << 24 | 10060031;
-                    selectionColor2.x = (n3 >> 16 & 255) / 255.0;
-                    selectionColor2.y = (n3 >> 8 & 255) / 255.0;
-                    selectionColor2.z = (n3 & 255) / 255.0;
-                    selectionColor2.w = (n3 >>> 24) / 255.0;
+                    var color: Int = Std.int(cast(value3, Float) * 255.0) << 24 | 10060031;
+                    selectionColor2.x = (color >> 16 & 255) / 255.0;
+                    selectionColor2.y = (color >> 8 & 255) / 255.0;
+                    selectionColor2.z = (color & 255) / 255.0;
+                    selectionColor2.w = (color >>> 24) / 255.0;
                     this.options[this.curOptionId].t.set_textColor(10060031);
                 } else {
                     this.options[this.curOptionId].t.set_textColor(16777215);
@@ -3298,11 +3298,11 @@ class DefaultPause extends Pause {
                     if (value4 == null) {
                         value4 = 1.0;
                     }
-                    var n4: Int = Std.int(cast(value4, Float) * 255.0) << 24 | 16777215;
-                    color2.x = (n4 >> 16 & 255) / 255.0;
-                    color2.y = (n4 >> 8 & 255) / 255.0;
-                    color2.z = (n4 & 255) / 255.0;
-                    color2.w = (n4 >>> 24) / 255.0;
+                    var color: Int = Std.int(cast(value4, Float) * 255.0) << 24 | 16777215;
+                    color2.x = (color >> 16 & 255) / 255.0;
+                    color2.y = (color >> 8 & 255) / 255.0;
+                    color2.z = (color & 255) / 255.0;
+                    color2.w = (color >>> 24) / 255.0;
                 }
                 var selection4: HSprite = this.selection;
                 selection4.x = x2;
@@ -3316,14 +3316,14 @@ class DefaultPause extends Pause {
             }
             var controller16: tool.Controller.ControllerAccess = this.controller;
             var isDownDir: Bool = controller16.isDownDir(12);
-            var flag: Bool;
+            var notIsDownDir: Bool;
             if (!isDownDir) {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
-                flag = !((controller2.isDownDir(10)) : Bool);
+                notIsDownDir = !((controller2.isDownDir(10)) : Bool);
             } else {
-                flag = false;
+                notIsDownDir = false;
             }
-            if (flag) {
+            if (notIsDownDir) {
                 var cd6: Cooldown = this.cd;
                 for (item in cd6.cdList) {
                     if (item.k == 218103808) {

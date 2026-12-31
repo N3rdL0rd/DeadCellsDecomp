@@ -215,8 +215,8 @@ class EnterThroneRoomAsKing extends GameCinematic {
         var value: Float = heroCx + heroXr + 1.0;
         var bossCx: Int = this.boss.cx;
         var bossXr: Float = this.boss.xr;
-        var value2: Float = Math.abs((value - (bossCx + bossXr - 0.75)) / 18.0);
-        timeToRun = value2;
+        var timeToRun2: Float = Math.abs((value - (bossCx + bossXr - 0.75)) / 18.0);
+        timeToRun = timeToRun2;
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -292,12 +292,12 @@ class EnterThroneRoomAsKing extends GameCinematic {
         if (arg0Boss._infos == null) {
             arg0Boss._infos = Data.mob.byId.get(arg0Boss.type);
         }
-        var get2: hxd.res.Sound = tool.MusicManager.get(arg0Boss._infos.props.combatMusic, null);
+        var loop: hxd.res.Sound = tool.MusicManager.get(arg0Boss._infos.props.combatMusic, null);
         var arg0Boss2: en.mob.boss.KingsHand = this.boss;
         if (arg0Boss2._infos == null) {
             arg0Boss2._infos = Data.mob.byId.get(arg0Boss2.type);
         }
-        me.overrideMusic(get2, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
+        me.overrideMusic(loop, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
         }
         this.cm.__add(function() {

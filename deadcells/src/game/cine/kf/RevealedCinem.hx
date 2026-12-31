@@ -98,10 +98,10 @@ class RevealedCinem extends KeyframesCinematic {
                     n4 = 0;
                 }
             }
-            var value3: Float = 8.0 + Math.random() * 8.0;
-            var value4: Float = Math.atan2(n4 * 0.25 - p.y, n * 0.5 - p.x);
-            p.dx = -Math.cos(value4) * value3;
-            p.dy = -Math.sin(value4) * value3;
+            var rand: Float = 8.0 + Math.random() * 8.0;
+            var ang: Float = Math.atan2(n4 * 0.25 - p.y, n * 0.5 - p.x);
+            p.dx = -Math.cos(ang) * rand;
+            p.dy = -Math.sin(ang) * rand;
             p.gx = p.gy = 0.0;
             var value5: Float = Math.random() * 0.10000000000000009;
             p.frictX = p.frictY = 0.7 + value5;
@@ -146,7 +146,7 @@ class RevealedCinem extends KeyframesCinematic {
                     n5 = 0;
                 }
             }
-            var value3: Float = n2 * 0.5 + n5 * ((0.1 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
+            var x: Float = n2 * 0.5 + n5 * ((0.1 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
             var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var value4: Float = customStageHeight / this.fxSbAdd.scaleY;
             var n8: Int;
@@ -162,23 +162,23 @@ class RevealedCinem extends KeyframesCinematic {
                     n8 = 0;
                 }
             }
-            var value5: Float = 0.5 + Math.random() * 0.6000000000000001;
-            var p: HParticle = this.fxPool.alloc(this.fxSbNormal, rockPart, value3, n8 * value5, (null : { var __alloc: Int; }), null);
+            var rand: Float = 0.5 + Math.random() * 0.6000000000000001;
+            var p: HParticle = this.fxPool.alloc(this.fxSbNormal, rockPart, x, n8 * rand, (null : { var __alloc: Int; }), null);
             var rtRgbMix: Float = 1.0;
-            var value6: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var value7: Float = ((((3159397 : UInt) >>> 16) : UInt) - value6) * rtRgbMix;
-            var value8: Float = value6 + value7;
+            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var value7: Float = ((((3159397 : UInt) >>> 16) : UInt) - red) * rtRgbMix;
+            var value8: Float = red + value7;
             p.r = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
-            var value9: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var value10: Float = value9 + ((((3159397 : UInt) >>> 8 & 255) : UInt) - value9) * rtRgbMix;
-            p.g = Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) / 255.0;
-            var value11: Float = (((16777215 : UInt) & 255) : UInt);
-            var value12: Float = ((((3159397 : UInt) & 255) : UInt) - value11) * rtRgbMix;
-            var value13: Float = value11 + value12;
+            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var mixedGreen: Float = green + ((((3159397 : UInt) >>> 8 & 255) : UInt) - green) * rtRgbMix;
+            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+            var blue: Float = (((16777215 : UInt) & 255) : UInt);
+            var value12: Float = ((((3159397 : UInt) & 255) : UInt) - blue) * rtRgbMix;
+            var value13: Float = blue + value12;
             p.b = Std.int((value13 > 0.0 ? value13 + 0.5 : (value13 < 0.0 ? value13 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.6 + Math.random() * 0.4, 0.0, 1.0 + Math.random());
-            var value14: Float = z * (0.15 + Math.random() * 0.35);
-            p.scaleX = p.scaleY = 0.1 + value14;
+            var rand2: Float = z * (0.15 + Math.random() * 0.35);
+            p.scaleX = p.scaleY = 0.1 + rand2;
             p.scaleMul = 0.992 + Math.random() * 0.0030000000000000027;
             var customStageWidth3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var value15: Float = customStageWidth3 / this.fxSbAdd.scaleX;
@@ -211,15 +211,15 @@ class RevealedCinem extends KeyframesCinematic {
                 }
             }
             var value17: Float = Math.random() * 0.1;
-            var value18: Float = (0.3 + Math.random() * 0.8999999999999999) * z;
+            var rand3: Float = (0.3 + Math.random() * 0.8999999999999999) * z;
             var value19: Float = n14 * value17;
-            var value20: Float = value19 - p.y;
+            var diff: Float = value19 - p.y;
             var value21: Float = n11 * 0.5;
-            var value22: Float = Math.atan2(value20, value21 - p.x);
-            var value23: Float = Math.cos(value22);
-            p.dx = value23 * value18;
-            var value24: Float = Math.sin(value22);
-            p.dy = value24 * value18;
+            var ang: Float = Math.atan2(diff, value21 - p.x);
+            var cosVal: Float = Math.cos(ang);
+            p.dx = cosVal * rand3;
+            var sinVal: Float = Math.sin(ang);
+            p.dy = sinVal * rand3;
             p.gy = -(0.015 + Math.random() * 0.015) * (0.3 + 0.7 * z);
             p.rotation = Math.random() * 6.28;
             p.dr = Math.random() * 0.03 * (Std.random(2) * 2 - 1);

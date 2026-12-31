@@ -233,12 +233,12 @@ class SpawnTheBeast extends Entity {
         if (arg0Boss._infos == null) {
             arg0Boss._infos = Data.mob.byId.get(arg0Boss.type);
         }
-        var get2: hxd.res.Sound = tool.MusicManager.get(arg0Boss._infos.props.combatMusic, null);
+        var loop: hxd.res.Sound = tool.MusicManager.get(arg0Boss._infos.props.combatMusic, null);
         var arg0Boss2: en.mob.boss.DookuBeast = this.boss;
         if (arg0Boss2._infos == null) {
             arg0Boss2._infos = Data.mob.byId.get(arg0Boss2.type);
         }
-        me.overrideMusic(get2, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
+        me.overrideMusic(loop, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
         }
         gc.cm.__add(function() {
@@ -278,17 +278,17 @@ class SpawnTheBeast extends Entity {
             if (m.kind == "CustomSpot" && m.customId == "viewportLimitXMax") {
                 gc.cm.__add(() -> {
         var roomAt: Room;
-        var fn: LevelMap;
+        var levelMap: LevelMap;
         var boss2: en.mob.boss.DookuBeast = this.boss;
         if (boss2._level == null) {
             roomAt = null;
         } else {
             if (boss2._level == null) {
-                fn = null;
+                levelMap = null;
             } else {
-                fn = boss2._level.map;
+                levelMap = boss2._level.map;
             }
-            roomAt = fn.getRoomAt(boss2.cx, boss2.cy);
+            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
         }
         this.boss._level.map.viewportRect.xMax = roomAt.x + m.cx;
         return;
@@ -297,17 +297,17 @@ class SpawnTheBeast extends Entity {
             if (m.kind == "CustomSpot" && m.customId == "viewportLimitXMin") {
                 gc.cm.__add(() -> {
         var roomAt: Room;
-        var fn: LevelMap;
+        var levelMap: LevelMap;
         var boss2: en.mob.boss.DookuBeast = this.boss;
         if (boss2._level == null) {
             roomAt = null;
         } else {
             if (boss2._level == null) {
-                fn = null;
+                levelMap = null;
             } else {
-                fn = boss2._level.map;
+                levelMap = boss2._level.map;
             }
-            roomAt = fn.getRoomAt(boss2.cx, boss2.cy);
+            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
         }
         this.boss._level.map.viewportRect.xMin = roomAt.x + m.cx;
         return;
@@ -316,17 +316,17 @@ class SpawnTheBeast extends Entity {
             if (m.kind == "CustomSpot" && m.customId == "viewportLimitYMin") {
                 gc.cm.__add(() -> {
         var roomAt: Room;
-        var fn: LevelMap;
+        var levelMap: LevelMap;
         var boss2: en.mob.boss.DookuBeast = this.boss;
         if (boss2._level == null) {
             roomAt = null;
         } else {
             if (boss2._level == null) {
-                fn = null;
+                levelMap = null;
             } else {
-                fn = boss2._level.map;
+                levelMap = boss2._level.map;
             }
-            roomAt = fn.getRoomAt(boss2.cx, boss2.cy);
+            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
         }
         this.boss._level.map.viewportRect.yMax = roomAt.y + m.cy;
         return;
@@ -335,17 +335,17 @@ class SpawnTheBeast extends Entity {
             if (m.kind == "CustomSpot" && m.customId == "viewportLimitYMax") {
                 gc.cm.__add(() -> {
         var roomAt: Room;
-        var fn: LevelMap;
+        var levelMap: LevelMap;
         var boss2: en.mob.boss.DookuBeast = this.boss;
         if (boss2._level == null) {
             roomAt = null;
         } else {
             if (boss2._level == null) {
-                fn = null;
+                levelMap = null;
             } else {
-                fn = boss2._level.map;
+                levelMap = boss2._level.map;
             }
-            roomAt = fn.getRoomAt(boss2.cx, boss2.cy);
+            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
         }
         this.boss._level.map.viewportRect.yMin = roomAt.y + m.cy;
         return;

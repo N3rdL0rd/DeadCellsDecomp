@@ -43,10 +43,10 @@ class Cliff extends level.LevelStruct {
             current2.set_parent(current);
             var current3: RoomNode = super.createNode("Combat", null, 98, null).addToList(cast this.mainPath, null).addToList(cast this.benchLoreHost, null).setChildPriority(100).addFlag(RoomFlag.Outside).setConstraint(LinkConstraint.DownOnly);
             current3.set_parent(current2);
-            var n: Null<Int> = 97;
+            var group: Null<Int> = 97;
             var str: String = Std.string(i);
             var str2: String = "endBorder" + str;
-            var createNode: RoomNode = super.createNode("Combat", null, n, str2);
+            var createNode: RoomNode = super.createNode("Combat", null, group, str2);
             var addToList4: RoomNode = createNode.addToList(cast this.mainPath, null);
             var setChildPriority: RoomNode = addToList4.setChildPriority(100);
             var addFlag3: RoomNode = setChildPriority.addFlag(RoomFlag.Outside);

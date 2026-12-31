@@ -19,11 +19,11 @@ class ScoringLimit extends en.Interactive {
         this.cWid = 1;
         while (true) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-            var n: Int;
-            n = this.cx + this.cWid;
+            var cx: Int;
+            cx = this.cx + this.cWid;
             var cy2: Int;
             cy2 = this.cy;
-            if (levelMap.hasColl(n, cy2)) {
+            if (levelMap.hasColl(cx, cy2)) {
                 break;
             }
             this.cWid++;
@@ -74,12 +74,12 @@ class ScoringLimit extends en.Interactive {
             x = (this.cx + i) * 24;
             var ftime: Float;
             ftime = pr.Game.ME.ftime;
-            var value: Float;
-            value = this.cy * 24;
-            var value2: Float;
-            value2 = Math.cos((Std.int(ftime) + i * 10) / 20.0);
+            var cyPx: Float;
+            cyPx = this.cy * 24;
+            var cosVal: Float;
+            cosVal = Math.cos((Std.int(ftime) + i * 10) / 20.0);
             arSpr.x = x;
-            arSpr.y = value + value2 * 5.0;
+            arSpr.y = cyPx + cosVal * 5.0;
         }
     }
 

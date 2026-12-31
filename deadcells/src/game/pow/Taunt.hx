@@ -113,9 +113,9 @@ class Taunt extends Power {
                 cd2 = owner3.cd;
                 var cd3: tool.Cooldown;
                 cd3 = owner3.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = owner3.cd.fastCheck.get(owner3.cd.key("keepSaying"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = owner3.cd.fastCheck.get(owner3.cd.key("keepSaying"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd2.setF("keepSaying", frames / owner3.cd.baseFps * 0.7 * cd3.baseFps, false);
                 owner3.lastSay.hideBg();
                 owner3.lastSay.tf.set_textColor(cast(n, Int));
@@ -152,17 +152,17 @@ class Taunt extends Power {
             itemData3 = (cast item5.getItemData());
         }
         var frames: Float = Math.ffloor(cast(itemData3.props.duration, Float) * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("prepare"));
-        if (get2 == null || !(frames < get2.frames)) {
-            if (frames <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("prepare"));
+        if (toolCdInst == null || !(frames < toolCdInst.frames)) {
+            if (frames <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    cd2.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    cd2.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(-2017460224, frames);
@@ -198,19 +198,19 @@ class Taunt extends Power {
             frames = Math.ffloor(duration * m.cd.baseFps * 1000.0) / 1000.0;
             var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
             fastCheck = mCd.fastCheck;
-            var get2: tool.Cooldown.ToolCdInst;
-            get2 = mCd.fastCheck.get(mCd.key("taunted"));
-            if (get2 != null && frames < get2.frames && false) {
+            var toolCdInst: tool.Cooldown.ToolCdInst;
+            toolCdInst = mCd.fastCheck.get(mCd.key("taunted"));
+            if (toolCdInst != null && frames < toolCdInst.frames && false) {
             } else {
-                if (frames <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        mCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        mCd.fastCheck.remove(get2.k);
+                if (frames <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        mCd.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        mCd.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(58720256, frames);
@@ -239,13 +239,13 @@ class Taunt extends Power {
             if (m.life > 0 && !m.destroyed && this.owner.isOpponent(m)) {
                 var owner2: Entity;
                 owner2 = this.owner;
-                var value: Float;
+                var dist: Float;
                 if (m == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (m == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var cx3: Int;
                         cx3 = owner2.cx;
@@ -287,9 +287,9 @@ class Taunt extends Power {
                         mHei = m.hei;
                         var value8: Float;
                         value8 = value7 - 0.020833333333333332 * m.hei;
-                        value2 = value4 * value4 + (value6 - value8) * (value6 - value8);
+                        distSq = value4 * value4 + (value6 - value8) * (value6 - value8);
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
                 var radius: Float;
                 if (troll) {
@@ -297,11 +297,11 @@ class Taunt extends Power {
                     dataAffix = Data.affix;
                     var byId2: haxe.ds.StringMap<Dynamic>;
                     byId2 = dataAffix.byId;
-                    var get2: Rows.AffixRow;
-                    get2 = dataAffix.byId.get("Troll");
+                    var affix: Rows.AffixRow;
+                    affix = dataAffix.byId.get("Troll");
                     var props2: Rows.AffixRowProps;
-                    props2 = get2.props;
-                    radius = cast(get2.props.radius, Float);
+                    props2 = affix.props;
+                    radius = cast(affix.props.radius, Float);
                 } else {
                     var itemData: Rows.ItemRow2;
                     if (this.item == null) {
@@ -314,38 +314,38 @@ class Taunt extends Power {
                             dataItem = Data.item;
                             var kind: tool.InventItemKind;
                             kind = item.kind;
-                            var enumParam: String;
+                            var kindId: String;
                             switch (kind) {
-                                case Weapon(enumParam798):
-                                    enumParam = enumParam798;
-                                case Active(enumParam799):
-                                    enumParam = enumParam799;
-                                case Talisman(enumParam800):
-                                    enumParam = enumParam800;
-                                case BagItem(enumParam801):
-                                    enumParam = enumParam801;
+                                case Weapon(id):
+                                    kindId = id;
+                                case Active(id):
+                                    kindId = id;
+                                case Talisman(id):
+                                    kindId = id;
+                                case BagItem(id):
+                                    kindId = id;
                                 case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(enumParam802):
-                                    enumParam = enumParam802;
-                                case PreciousLoot(enumParam803):
-                                    enumParam = enumParam803;
-                                case Meta(enumParam804):
-                                    enumParam = enumParam804;
-                                case Perk(enumParam805):
-                                    enumParam = enumParam805;
-                                case Skin(enumParam806):
-                                    enumParam = enumParam806;
-                                case Head(enumParam807):
-                                    enumParam = enumParam807;
-                                case Aspect(enumParam808):
-                                    enumParam = enumParam808;
-                                case BossRushStatueUnlock(enumParam809):
-                                    enumParam = enumParam809;
+                                    kindId = null;
+                                case Consumable(id):
+                                    kindId = id;
+                                case PreciousLoot(id):
+                                    kindId = id;
+                                case Meta(id):
+                                    kindId = id;
+                                case Perk(id):
+                                    kindId = id;
+                                case Skin(id):
+                                    kindId = id;
+                                case Head(id):
+                                    kindId = id;
+                                case Aspect(id):
+                                    kindId = id;
+                                case BossRushStatueUnlock(id):
+                                    kindId = id;
                             }
                             var byId3: haxe.ds.StringMap<Dynamic>;
                             byId3 = dataItem.byId;
-                            item._itemData = dataItem.byId.get(enumParam);
+                            item._itemData = dataItem.byId.get(kindId);
                         }
                         itemData = (cast item._itemData);
                     }
@@ -353,7 +353,7 @@ class Taunt extends Power {
                     props3 = itemData.props;
                     radius = cast(itemData.props.range, Float);
                 }
-                flag = value < radius;
+                flag = dist < radius;
             } else {
                 flag = false;
             }
@@ -405,13 +405,13 @@ class Taunt extends Power {
                 value10 = (mCx6 + m.xr) * 24.0;
                 var x2: Float;
                 x2 = viewport.x;
-                var value11: Float;
-                value11 = value10 - viewport.x;
-                var value12: Float;
-                value12 = (value11 < 0.0 ? -value11 : value11);
+                var diff: Float;
+                diff = value10 - viewport.x;
+                var absDiff: Float;
+                absDiff = (diff < 0.0 ? -diff : diff);
                 var wid5: Int;
                 wid5 = viewport.wid;
-                if (viewport.wid >> 1 >= value12) {
+                if (viewport.wid >> 1 >= absDiff) {
                     var mCy3: Int;
                     mCy3 = m.cy;
                     var mCy4: Float;
@@ -426,13 +426,13 @@ class Taunt extends Power {
                     value14 = value13 - m.hei * 0.5;
                     var y2: Float;
                     y2 = viewport.y;
-                    var value15: Float;
-                    value15 = value14 - viewport.y;
-                    var value16: Float;
-                    value16 = (value15 < 0.0 ? -value15 : value15);
+                    var diff: Float;
+                    diff = value14 - viewport.y;
+                    var absDiff: Float;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                     var hei3: Int;
                     hei3 = viewport.hei;
-                    flag3 = value16 <= viewport.hei >> 1;
+                    flag3 = absDiff <= viewport.hei >> 1;
                 } else {
                     flag3 = false;
                 }
@@ -463,11 +463,11 @@ class Taunt extends Power {
                 if (flag5) {
                     var mCx8: Int;
                     mCx8 = m.cx;
-                    var n: Int;
-                    n = m.cx - 1;
+                    var leftMCx: Int;
+                    leftMCx = m.cx - 1;
                     var mCy6: Int;
                     mCy6 = m.cy;
-                    flag4 = owner5.sightCheckCase(n, m.cy, (null : Null<Int>)) || owner5.sightCheckCase(m.cx + 1, m.cy, (null : Null<Int>));
+                    flag4 = owner5.sightCheckCase(leftMCx, m.cy, (null : Null<Int>)) || owner5.sightCheckCase(m.cx + 1, m.cy, (null : Null<Int>));
                 } else {
                     var cx6: Int;
                     cx6 = owner5.cx;
@@ -475,8 +475,8 @@ class Taunt extends Power {
                     cx7 = owner5.cx;
                     var xr4: Float;
                     xr4 = owner5.xr;
-                    var n2: Int;
-                    n2 = Std.int((cx7 + owner5.xr) * 24.0 / 24.0);
+                    var cx: Int;
+                    cx = Std.int((cx7 + owner5.xr) * 24.0 / 24.0);
                     var cy4: Int;
                     cy4 = owner5.cy;
                     var cy5: Float;
@@ -495,8 +495,8 @@ class Taunt extends Power {
                     mCx10 = m.cx;
                     var mXr4: Float;
                     mXr4 = m.xr;
-                    var n4: Int;
-                    n4 = Std.int((mCx10 + m.xr) * 24.0 / 24.0);
+                    var cx2: Int;
+                    cx2 = Std.int((mCx10 + m.xr) * 24.0 / 24.0);
                     var mCy7: Int;
                     mCy7 = m.cy;
                     var mCy8: Float;
@@ -511,38 +511,38 @@ class Taunt extends Power {
                     n5 = Std.int((value18 - m.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n6: Int;
-                        n6 = n2;
+                        n6 = cx;
                         var n7: Int;
                         n7 = n3;
                         var n8: Int;
-                        n8 = n4;
+                        n8 = cx2;
                         var n9: Int;
                         n9 = n5;
                         var levelMap2: LevelMap = (owner5._level == null ? null : owner5._level.map);
                         var levelMap3: LevelMap;
                         var flag6: Bool;
-                        if (n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) {
+                        if (cx >= 0 && cx < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) {
                             var flag7: Bool;
-                            if (n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) {
+                            if (cx >= 0 && cx < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) {
                                 var wid3: Int;
                                 wid3 = levelMap2.wid;
-                                flag7 = levelMap2.collisions[n2 + n3 * levelMap2.wid] & 1 != 0;
+                                flag7 = levelMap2.collisions[cx + n3 * levelMap2.wid] & 1 != 0;
                             } else {
                                 flag7 = true;
                             }
                             if (flag7) {
                                 var wid6: Int;
                                 wid6 = levelMap2.wid;
-                                if (levelMap2.collisions[n2 + n3 * levelMap2.wid] & 4 == 0) {
+                                if (levelMap2.collisions[cx + n3 * levelMap2.wid] & 4 == 0) {
                                     if (pickFlag) {
                                         if (owner5._level == null) {
                                             levelMap3 = null;
                                         } else {
                                             levelMap3 = owner5._level.map;
                                         }
-                                        if ((n2 >= 0 && n2 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) && (levelMap3.collisions[n2 + n3 * levelMap3.wid] & 8 != 0)) {
-                                            if (levelMap3.hasColl(n2, n3 + 1)) {
-                                                flag6 = ({ var probeY: Int = n3 - 1; n2 >= 0 && n2 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n2 + probeY * levelMap3.wid] & 512 != 0; });
+                                        if ((cx >= 0 && cx < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) && (levelMap3.collisions[cx + n3 * levelMap3.wid] & 8 != 0)) {
+                                            if (levelMap3.hasColl(cx, n3 + 1)) {
+                                                flag6 = ({ var probeY: Int = n3 - 1; cx >= 0 && cx < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[cx + probeY * levelMap3.wid] & 512 != 0; });
                                             } else {
                                                 flag6 = true;
                                             }
@@ -565,9 +565,9 @@ class Taunt extends Power {
                                 } else {
                                     levelMap3 = owner5._level.map;
                                 }
-                                if ((n2 >= 0 && n2 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) && (levelMap3.collisions[n2 + n3 * levelMap3.wid] & 8 != 0)) {
-                                    if (levelMap3.hasColl(n2, n3 + 1)) {
-                                        flag6 = ({ var probeY: Int = n3 - 1; n2 >= 0 && n2 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n2 + probeY * levelMap3.wid] & 512 != 0; });
+                                if ((cx >= 0 && cx < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) && (levelMap3.collisions[cx + n3 * levelMap3.wid] & 8 != 0)) {
+                                    if (levelMap3.hasColl(cx, n3 + 1)) {
+                                        flag6 = ({ var probeY: Int = n3 - 1; cx >= 0 && cx < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[cx + probeY * levelMap3.wid] & 512 != 0; });
                                     } else {
                                         flag6 = true;
                                     }
@@ -585,15 +585,15 @@ class Taunt extends Power {
                             pickLimit2 = cast(pickLimit, Int);
                             var wid7: Int;
                             wid7 = levelMap4.wid;
-                            var n10: Int;
-                            n10 = n2 + n3 * levelMap4.wid;
-                            if (n10 >= levelMap4.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = cx + n3 * levelMap4.wid;
+                            if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag8 = false;
                             } else {
                                 var fastSpots2: Array<SpotFlags>;
                                 fastSpots2 = cast levelMap4.fastSpots;
                                 var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[n10];
+                                fastSpot = levelMap4.fastSpots[cellIdx];
                                 if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag8 = true; } else { flag8 = false; }
                             }
                         } else {
@@ -604,28 +604,28 @@ class Taunt extends Power {
                             var levelMap5: LevelMap = (owner5._level == null ? null : owner5._level.map);
                             var levelMap6: LevelMap;
                             var flag10: Bool;
-                            if (n4 >= 0 && n4 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) {
+                            if (cx2 >= 0 && cx2 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) {
                                 var flag11: Bool;
-                                if (n4 >= 0 && n4 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) {
+                                if (cx2 >= 0 && cx2 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) {
                                     var wid8: Int;
                                     wid8 = levelMap5.wid;
-                                    flag11 = levelMap5.collisions[n4 + n5 * levelMap5.wid] & 1 != 0;
+                                    flag11 = levelMap5.collisions[cx2 + n5 * levelMap5.wid] & 1 != 0;
                                 } else {
                                     flag11 = true;
                                 }
                                 if (flag11) {
                                     var wid9: Int;
                                     wid9 = levelMap5.wid;
-                                    if (levelMap5.collisions[n4 + n5 * levelMap5.wid] & 4 == 0) {
+                                    if (levelMap5.collisions[cx2 + n5 * levelMap5.wid] & 4 == 0) {
                                         if (pickFlag) {
                                             if (owner5._level == null) {
                                                 levelMap6 = null;
                                             } else {
                                                 levelMap6 = owner5._level.map;
                                             }
-                                            if ((n4 >= 0 && n4 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) && (levelMap6.collisions[n4 + n5 * levelMap6.wid] & 8 != 0)) {
-                                                if (levelMap6.hasColl(n4, n5 + 1)) {
-                                                    flag10 = ({ var probeY: Int = n5 - 1; n4 >= 0 && n4 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n4 + probeY * levelMap6.wid] & 512 != 0; });
+                                            if ((cx2 >= 0 && cx2 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) && (levelMap6.collisions[cx2 + n5 * levelMap6.wid] & 8 != 0)) {
+                                                if (levelMap6.hasColl(cx2, n5 + 1)) {
+                                                    flag10 = ({ var probeY: Int = n5 - 1; cx2 >= 0 && cx2 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[cx2 + probeY * levelMap6.wid] & 512 != 0; });
                                                 } else {
                                                     flag10 = true;
                                                 }
@@ -648,9 +648,9 @@ class Taunt extends Power {
                                     } else {
                                         levelMap6 = owner5._level.map;
                                     }
-                                    if ((n4 >= 0 && n4 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) && (levelMap6.collisions[n4 + n5 * levelMap6.wid] & 8 != 0)) {
-                                        if (levelMap6.hasColl(n4, n5 + 1)) {
-                                            flag10 = ({ var probeY: Int = n5 - 1; n4 >= 0 && n4 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n4 + probeY * levelMap6.wid] & 512 != 0; });
+                                    if ((cx2 >= 0 && cx2 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) && (levelMap6.collisions[cx2 + n5 * levelMap6.wid] & 8 != 0)) {
+                                        if (levelMap6.hasColl(cx2, n5 + 1)) {
+                                            flag10 = ({ var probeY: Int = n5 - 1; cx2 >= 0 && cx2 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[cx2 + probeY * levelMap6.wid] & 512 != 0; });
                                         } else {
                                             flag10 = true;
                                         }
@@ -668,15 +668,15 @@ class Taunt extends Power {
                                 pickLimit3 = cast(pickLimit, Int);
                                 var wid10: Int;
                                 wid10 = levelMap7.wid;
-                                var n11: Int;
-                                n11 = n4 + n5 * levelMap7.wid;
-                                if (n11 >= levelMap7.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = cx2 + n5 * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag12 = false;
                                 } else {
                                     var fastSpots3: Array<SpotFlags>;
                                     fastSpots3 = cast levelMap7.fastSpots;
                                     var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[n11];
+                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
                                     if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag12 = true; } else { flag12 = false; }
                                 }
                             } else {
@@ -689,21 +689,21 @@ class Taunt extends Power {
                         if (flag9) {
                             flag4 = false;
                         } else {
-                            var n12: Int;
-                            n12 = n5 - n3;
-                            var n13: Int;
-                            n13 = n4 - n2;
-                            var n14: Int;
-                            n14 = (n12 < 0 ? -n12 : n12);
-                            var n15: Int;
-                            n15 = (n13 < 0 ? -n13 : n13);
+                            var diff: Int;
+                            diff = n5 - n3;
+                            var dx: Int;
+                            dx = cx2 - cx;
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
+                            var absDx: Int;
+                            absDx = (dx < 0 ? -dx : dx);
                             var flag13: Bool;
-                            flag13 = n14 > n15;
+                            flag13 = absDiff > absDx;
                             if (flag13) {
                                 n6 = n3;
-                                n7 = n2;
+                                n7 = cx;
                                 n8 = n5;
-                                n9 = n4;
+                                n9 = cx2;
                             }
                             if (n8 < n6) {
                                 var n16: Int;
@@ -715,15 +715,15 @@ class Taunt extends Power {
                                 n7 = n9;
                                 n9 = n17;
                             }
-                            var n18: Int;
-                            n18 = n8 - n6;
-                            var n19: Int;
-                            n19 = n9 - n7;
-                            var n20: Int;
-                            var n21: Int = (n19 < 0 ? -n19 : n19);
-                            n20 = Math.floor(n21);
+                            var diff2: Int;
+                            diff2 = n8 - n6;
+                            var diff3: Int;
+                            diff3 = n9 - n7;
+                            var absDiff3: Int;
+                            var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                            absDiff3 = Math.floor(absDiff2);
                             var n22: Int;
-                            n22 = Math.floor(n18 / 2.0);
+                            n22 = Math.floor(diff2 / 2.0);
                             var n23: Int;
                             n23 = n7;
                             var n24: Int;
@@ -801,15 +801,15 @@ class Taunt extends Power {
                                         pickLimit4 = cast(pickLimit, Int);
                                         var wid12: Int;
                                         wid12 = levelMap10.wid;
-                                        var n26: Int;
-                                        n26 = n23 + i * levelMap10.wid;
-                                        if (n26 >= levelMap10.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = n23 + i * levelMap10.wid;
+                                        if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag17 = false;
                                         } else {
                                             var fastSpots4: Array<SpotFlags>;
                                             fastSpots4 = cast levelMap10.fastSpots;
                                             var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[n26];
+                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
                                             if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag17 = true; } else { flag17 = false; }
                                         }
                                     } else {
@@ -819,12 +819,12 @@ class Taunt extends Power {
                                         flag14 = false;
                                         break;
                                     }
-                                    var n27: Int;
-                                    n27 = n22 - n20;
-                                    n22 = n27;
-                                    if (n27 < 0) {
+                                    var diff: Int;
+                                    diff = n22 - absDiff3;
+                                    n22 = diff;
+                                    if (diff < 0) {
                                         n23 += n24;
-                                        n22 += n18;
+                                        n22 += diff2;
                                     }
                                 }
                             } else {
@@ -898,15 +898,15 @@ class Taunt extends Power {
                                         pickLimit5 = cast(pickLimit, Int);
                                         var wid15: Int;
                                         wid15 = levelMap13.wid;
-                                        var n29: Int;
-                                        n29 = i2 + n23 * levelMap13.wid;
-                                        if (n29 >= levelMap13.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = i2 + n23 * levelMap13.wid;
+                                        if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag20 = false;
                                         } else {
                                             var fastSpots5: Array<SpotFlags>;
                                             fastSpots5 = cast levelMap13.fastSpots;
                                             var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[n29];
+                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
                                             if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag20 = true; } else { flag20 = false; }
                                         }
                                     } else {
@@ -916,12 +916,12 @@ class Taunt extends Power {
                                         flag14 = false;
                                         break;
                                     }
-                                    var n30: Int;
-                                    n30 = n22 - n20;
-                                    n22 = n30;
-                                    if (n30 < 0) {
+                                    var diff: Int;
+                                    diff = n22 - absDiff3;
+                                    n22 = diff;
+                                    if (diff < 0) {
                                         n23 += n24;
-                                        n22 += n18;
+                                        n22 += diff2;
                                     }
                                 }
                             }
@@ -929,30 +929,30 @@ class Taunt extends Power {
                         }
                     } else {
                         var n31: Int;
-                        n31 = n2;
+                        n31 = cx;
                         var n32: Int;
                         n32 = n3;
                         var n33: Int;
-                        n33 = n4;
+                        n33 = cx2;
                         var n34: Int;
                         n34 = n5;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner5.isPositionEmptyWithoutOneWay : owner5.isPositionEmpty);
-                        if (isPositionEmptyWithoutOneWay(n2, n3) && isPositionEmptyWithoutOneWay(n4, n5)) {
-                            var n35: Int;
-                            n35 = n5 - n3;
-                            var n36: Int;
-                            n36 = n4 - n2;
-                            var n37: Int;
-                            n37 = (n35 < 0 ? -n35 : n35);
-                            var n38: Int;
-                            n38 = (n36 < 0 ? -n36 : n36);
+                        if (isPositionEmptyWithoutOneWay(cx, n3) && isPositionEmptyWithoutOneWay(cx2, n5)) {
+                            var diff: Int;
+                            diff = n5 - n3;
+                            var dx: Int;
+                            dx = cx2 - cx;
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
+                            var absDx: Int;
+                            absDx = (dx < 0 ? -dx : dx);
                             var flag21: Bool;
-                            flag21 = n37 > n38;
+                            flag21 = absDiff > absDx;
                             if (flag21) {
                                 n31 = n3;
-                                n32 = n2;
+                                n32 = cx;
                                 n33 = n5;
-                                n34 = n4;
+                                n34 = cx2;
                             }
                             if (n33 < n31) {
                                 var n39: Int;
@@ -964,15 +964,15 @@ class Taunt extends Power {
                                 n32 = n34;
                                 n34 = n40;
                             }
-                            var n41: Int;
-                            n41 = n33 - n31;
-                            var n42: Int;
-                            n42 = n34 - n32;
-                            var n43: Int;
-                            var n44: Int = (n42 < 0 ? -n42 : n42);
-                            n43 = Math.floor(n44);
+                            var diff2: Int;
+                            diff2 = n33 - n31;
+                            var diff3: Int;
+                            diff3 = n34 - n32;
+                            var absDiff3: Int;
+                            var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                            absDiff3 = Math.floor(absDiff2);
                             var n45: Int;
-                            n45 = Math.floor(n41 / 2.0);
+                            n45 = Math.floor(diff2 / 2.0);
                             var n46: Int;
                             n46 = n32;
                             var n47: Int;
@@ -987,12 +987,12 @@ class Taunt extends Power {
                                         flag22 = false;
                                         break;
                                     }
-                                    var n49: Int;
-                                    n49 = n45 - n43;
-                                    n45 = n49;
-                                    if (n49 < 0) {
+                                    var diff: Int;
+                                    diff = n45 - absDiff3;
+                                    n45 = diff;
+                                    if (diff < 0) {
                                         n46 += n47;
-                                        n45 += n41;
+                                        n45 += diff2;
                                     }
                                 }
                             } else {
@@ -1003,12 +1003,12 @@ class Taunt extends Power {
                                         flag22 = false;
                                         break;
                                     }
-                                    var n51: Int;
-                                    n51 = n45 - n43;
-                                    n45 = n51;
-                                    if (n51 < 0) {
+                                    var diff: Int;
+                                    diff = n45 - absDiff3;
+                                    n45 = diff;
+                                    if (diff < 0) {
                                         n46 += n47;
-                                        n45 += n41;
+                                        n45 += diff2;
                                     }
                                 }
                             }

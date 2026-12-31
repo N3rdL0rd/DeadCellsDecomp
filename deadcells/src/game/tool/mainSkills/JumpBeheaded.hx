@@ -59,8 +59,8 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             if (hero3._level != null && (hero3._level == null ? null : hero3._level.map) != null) {
                 var levelMap: LevelMap = (hero3._level == null ? null : hero3._level.map);
                 var cx2: Int = hero3.cx;
-                var n: Int = hero3.cy + 1;
-                if (!(levelMap.hasColl(cx2, n) && hero3.yr >= (hero3._level == null ? null : hero3._level.map).getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0)) {
+                var belowHeroCy: Int = hero3.cy + 1;
+                if (!(levelMap.hasColl(cx2, belowHeroCy) && hero3.yr >= (hero3._level == null ? null : hero3._level.map).getGroundYr(hero3.cx, hero3.cy, hero3.xr, hero3.yr) && hero3.dy == 0.0)) {
                     if (!hero3.ignoreSlopes && Math.abs(hero3.dy) < 0.1) {
                         var levelMap2: LevelMap = (hero3._level == null ? null : hero3._level.map);
                         var cx: Int = hero3.cx;
@@ -220,11 +220,11 @@ class JumpBeheaded extends tool.mainSkills.Jump {
         }
         if (wasClimbingWall) {
             var heroCd5: tool.Cooldown = this.hero.cd;
-            var get6: tool.Cooldown.ToolCdInst = heroCd5.fastCheck.get(heroCd5.key("wallGrabLock" + -this.hero.dir));
-            if (get6 != null) {
-                heroCd5.cdList.remove(get6);
-                get6.frames = 0.0;
-                heroCd5.fastCheck.remove(get6.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = heroCd5.fastCheck.get(heroCd5.key("wallGrabLock" + -this.hero.dir));
+            if (toolCdInst != null) {
+                heroCd5.cdList.remove(toolCdInst);
+                toolCdInst.frames = 0.0;
+                heroCd5.fastCheck.remove(toolCdInst.k);
             }
             var heroCd6: tool.Cooldown = this.hero.cd;
             var n5: Int = 1256194048 | (this.hero.dir & 2097151);

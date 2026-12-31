@@ -71,8 +71,8 @@ class SmashCinem extends KeyframesCinematic {
         super.next();
         this.tw.createMs(this.startMask.alpha, 1>0.0, 300.0);
         this.delayer.addS("newText", function() {
-        var text: String = (this.texts.length > 0 ? this.texts.shift() : Lang.t.get("...",null));
-        this.setText(text);
+        var nt: String = (this.texts.length > 0 ? this.texts.shift() : Lang.t.get("...",null));
+        this.setText(nt);
     }, 0.5);
     }
 
@@ -289,8 +289,8 @@ class SmashCinem extends KeyframesCinematic {
                     n = 0;
                 }
             }
-            var value4: Float = -67.0 + Math.random() * 234.0;
-            var p: HParticle = this.fxPool.alloc(this.fxSbAdd, fxWhiteRay, value2 + n, value4, (null : { var __alloc: Int; }), null);
+            var y: Float = -67.0 + Math.random() * 234.0;
+            var p: HParticle = this.fxPool.alloc(this.fxSbAdd, fxWhiteRay, value2 + n, y, (null : { var __alloc: Int; }), null);
             p.setFadeS(0.2 + Math.random() * 0.04999999999999999, 0.6, 0.6);
             p.scaleX = (15.0 + Math.random() * 25.0) / 2.0;
             p.scaleY = (4.0 + Math.random() * 2.0) / 2.0;

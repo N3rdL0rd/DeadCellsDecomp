@@ -31,7 +31,7 @@ class EnemyGrenadeHardy extends en.Grenade {
     }
 
     public override function counter(item: tool.InventItem, tier: Int, playSound: Bool = true): Array<Entity> {
-        var enumParam: String;
+        var kindId: String;
         var flag: Bool;
         var tHardy2: en.mob.ThrowableMushroom;
         var tHardy3: Entity;
@@ -47,9 +47,9 @@ class EnemyGrenadeHardy extends en.Grenade {
         if (flag) {
             tool.atk.AttackUtils.createFromMobAndHit(this.tHardy, this.skillInf.power, null, hero);
         } else {
-            enumParam = item.getKindId();
+            kindId = item.getKindId();
             var enumParam2: String = "ParryBlade";
-            if (enumParam == "ParryBlade") {
+            if (kindId == "ParryBlade") {
                 var tier: Int = hero.getRelevantTierFor(item);
                 tHardy2 = this.tHardy;
                 tHardy2.setAffectS(104, 0.66, Const.scaleHeroValueToTier(item.getItemData().props.power2, tier) * (1.0 + item.getDamageBonus()), null);

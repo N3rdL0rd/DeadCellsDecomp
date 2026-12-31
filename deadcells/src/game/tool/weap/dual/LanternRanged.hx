@@ -80,38 +80,38 @@ class LanternRanged extends tool.weap.BaseBow {
 
     public function gainSoul(e: Entity): Void {
         var flag: Bool;
-        var flag2: Bool;
+        var hasAmmo: Bool;
         var maxAmmo2: Int;
         var maxAmmo3: Int;
         if ((pr.Game.ME == null || pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.unlimitedAmmo) && this.item.ammo >= this.item.getMaxAmmo()) {
             return;
         }
         var item: tool.InventItem = this.item;
-        var n: Int = item.ammo + 1;
+        var nextAmmo: Int = item.ammo + 1;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             flag = false;
         } else {
             flag = item.getKindId() != null;
         }
         if (flag) {
-            flag2 = item.getItemData().commonProps.ammo != null;
+            hasAmmo = item.getItemData().commonProps.ammo != null;
         } else {
-            flag2 = false;
+            hasAmmo = false;
         }
-        if (flag2) {
+        if (hasAmmo) {
             var maxAmmo: Int = item.getMaxAmmo();
-            if (n < 0) {
+            if (nextAmmo < 0) {
                 maxAmmo2 = 0;
             } else {
-                if (maxAmmo < n) {
+                if (maxAmmo < nextAmmo) {
                     maxAmmo2 = maxAmmo;
                 } else {
-                    maxAmmo2 = n;
+                    maxAmmo2 = nextAmmo;
                 }
             }
             maxAmmo3 = maxAmmo2;
         } else {
-            maxAmmo3 = n;
+            maxAmmo3 = nextAmmo;
         }
         @:bypassAccessor item.ammo = maxAmmo3;
         super.updateAmmoHud();
@@ -126,35 +126,35 @@ class LanternRanged extends tool.weap.BaseBow {
             return null;
         }
         var item: tool.InventItem = this.item;
-        var n: Int = item.ammo - 1;
+        var prevAmmo: Int = item.ammo - 1;
         var flag: Bool;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             flag = false;
         } else {
             flag = item.getKindId() != null;
         }
-        var flag2: Bool;
+        var hasAmmo: Bool;
         if (flag) {
-            flag2 = item.getItemData().commonProps.ammo != null;
+            hasAmmo = item.getItemData().commonProps.ammo != null;
         } else {
-            flag2 = false;
+            hasAmmo = false;
         }
         var ammo: Int;
-        if (flag2) {
+        if (hasAmmo) {
             var maxAmmo: Int = item.getMaxAmmo();
             var maxAmmo2: Int;
-            if (n < 0) {
+            if (prevAmmo < 0) {
                 maxAmmo2 = 0;
             } else {
-                if (maxAmmo < n) {
+                if (maxAmmo < prevAmmo) {
                     maxAmmo2 = maxAmmo;
                 } else {
-                    maxAmmo2 = n;
+                    maxAmmo2 = prevAmmo;
                 }
             }
             ammo = maxAmmo2;
         } else {
-            ammo = n;
+            ammo = prevAmmo;
         }
         @:bypassAccessor item.ammo = ammo;
         super.updateAmmoHud();
@@ -187,13 +187,13 @@ class LanternRanged extends tool.weap.BaseBow {
             } else {
                 flag3 = item.getKindId() != null;
             }
-            var flag4: Bool;
+            var hasAmmo: Bool;
             if (flag3) {
-                flag4 = item.getItemData().commonProps.ammo != null;
+                hasAmmo = item.getItemData().commonProps.ammo != null;
             } else {
-                flag4 = false;
+                hasAmmo = false;
             }
-            flag2 = !flag4 || this.item.ammo > 0;
+            flag2 = !hasAmmo || this.item.ammo > 0;
         } else {
             flag2 = false;
         }
@@ -272,11 +272,11 @@ class LanternRanged extends tool.weap.BaseBow {
         if (owner.life > 0 && !owner.destroyed) {
             var n2: Int = (value2 > 0.0 ? 1 : -1);
             var value3: Float = 0.5 + (owner.dx + owner.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
-            var value4: Float;
+            var absDiff: Float;
             if (owner.get_pf() == null) {
-                value4 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value5: Float = owner.cx + owner.xr;
+                var ownerCellX: Float = owner.cx + owner.xr;
                 var left: Int;
                 if (n2 == -1) {
                     left = owner.get_pf().left;
@@ -284,10 +284,10 @@ class LanternRanged extends tool.weap.BaseBow {
                     var pf = owner.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value6: Float = value5 - left;
-                value4 = (value6 < 0.0 ? -value6 : value6);
+                var diff: Float = ownerCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value3 < value4) {
+            if (value3 < absDiff) {
                 (cast owner : Entity).bump(value2, 0.0, true);
             }
         }
@@ -330,19 +330,19 @@ class LanternRanged extends tool.weap.BaseBow {
             if (this.bulletSoul == null) {
                 var owner2: en.Hero;
                 owner2 = this.owner;
-                var value: Float;
-                value = e.cx + e.xr;
+                var eCellX: Float;
+                eCellX = e.cx + e.xr;
                 var value2: Float;
                 value2 = e.hei * 0.25;
-                ang = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.random() * value2 * (Std.random(2) * 2 - 1) - ((owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5), value * 24.0 - (owner2.cx + owner2.xr) * 24.0);
+                ang = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.random() * value2 * (Std.random(2) * 2 - 1) - ((owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5), eCellX * 24.0 - (owner2.cx + owner2.xr) * 24.0);
             } else {
                 var bulletSoul2: en.SmallSoul;
                 bulletSoul2 = this.bulletSoul;
-                var value3: Float;
-                value3 = e.cx + e.xr;
+                var eCellX: Float;
+                eCellX = e.cx + e.xr;
                 var value4: Float;
                 value4 = e.hei * 0.25;
-                ang = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.random() * value4 * (Std.random(2) * 2 - 1) - ((bulletSoul2.cy + bulletSoul2.yr) * 24.0 - bulletSoul2.hei * 0.5), value3 * 24.0 - (bulletSoul2.cx + bulletSoul2.xr) * 24.0);
+                ang = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.random() * value4 * (Std.random(2) * 2 - 1) - ((bulletSoul2.cy + bulletSoul2.yr) * 24.0 - bulletSoul2.hei * 0.5), eCellX * 24.0 - (bulletSoul2.cx + bulletSoul2.xr) * 24.0);
             }
         } else {
             ang = (this.owner.dir == 1 ? 0.0 : 3.14);
@@ -351,14 +351,14 @@ class LanternRanged extends tool.weap.BaseBow {
             var bulletSoul3: en.SmallSoul = this.bulletSoul;
             ang = Math.atan2(Std.int(this.recentPos.y / 24.0) - (bulletSoul3.cy + bulletSoul3.yr), Std.int(this.recentPos.x / 24.0) - (bulletSoul3.cx + bulletSoul3.xr)) + (0.03 + Math.random() * 0.07) * (Std.random(2) * 2 - 1);
         }
-        var flag: Bool;
+        var ownerAlive: Bool;
         if (e != null) {
             var owner4: en.Hero = this.owner;
-            flag = owner4.life > 0 && !owner4.destroyed;
+            ownerAlive = owner4.life > 0 && !owner4.destroyed;
         } else {
-            flag = false;
+            ownerAlive = false;
         }
-        if (flag) {
+        if (ownerAlive) {
             var ownerCd: tool.Cooldown = this.owner.cd;
             ownerCd.setF("magicSalveRecentTarget", 0.5 * this.owner.cd.baseFps, false);
             var recentPos: tool.FPoint = this.recentPos;
@@ -432,11 +432,11 @@ class LanternRanged extends tool.weap.BaseBow {
         var tick: Float = Math.PI * 2.0 / this.getNbSoulCast();
         var angle: Float = this.ringOffset + tick * index;
         var owner2: en.Hero = this.owner;
-        var value: Float = owner2.cx + owner2.xr;
-        var value2: Float = Math.sin(angle);
-        value2 *= dist;
+        var ownerCellX: Float = owner2.cx + owner2.xr;
+        var sinVal: Float = Math.sin(angle);
+        sinVal *= dist;
         var owner3: en.Hero = this.owner;
-        return new h2d.col.Point(value * 24.0 + value2, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5 + Math.cos(angle) * dist);
+        return new h2d.col.Point(ownerCellX * 24.0 + sinVal, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5 + Math.cos(angle) * dist);
     }
 
     public function getNormalTargetSpot(index: Int): h2d.col.Point {

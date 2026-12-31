@@ -93,7 +93,7 @@ class Hook extends Power {
             var item6: tool.InventItem = this.item;
             itemData4 = (cast item6.getItemData());
         }
-        var value2: Float = cast(propsPrct, Float) + cast(itemData4.commonProps.customScaling, Float) * (tier - 1);
+        var bonus2: Float = cast(propsPrct, Float) + cast(itemData4.commonProps.customScaling, Float) * (tier - 1);
         if (this.item == null) {
             itemData5 = null;
         } else {
@@ -108,13 +108,13 @@ class Hook extends Power {
             itemData6 = (cast item8.getItemData());
         }
         var commonPropsScaledValueCap: Float = cast(itemData6.commonProps.scaledValueCap, Float);
-        if (value2 < propsPrct2) {
+        if (bonus2 < propsPrct2) {
             bonus = propsPrct2;
         } else {
-            if (commonPropsScaledValueCap < value2) {
+            if (commonPropsScaledValueCap < bonus2) {
                 bonus = commonPropsScaledValueCap;
             } else {
-                bonus = value2;
+                bonus = bonus2;
             }
         }
         if (this.item == null) {
@@ -165,11 +165,11 @@ class Hook extends Power {
         if (hookSource == null) {
             itemData = 99999.0;
         } else {
-            var value: Float = (owner.cx + owner.xr) * 24.0;
-            var value3: Float = (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5;
-            var value4: Float = (hookSource.cx + hookSource.xr) * 24.0;
+            var ownerX: Float = (owner.cx + owner.xr) * 24.0;
+            var ownerCenterY: Float = (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5;
+            var hookSourceX: Float = (hookSource.cx + hookSource.xr) * 24.0;
             var itemData6: Float = (hookSource.cy + hookSource.yr) * 24.0 - hookSource.hei * 0.5;
-            itemData = Math.sqrt((value - value4) * (value - value4) + (value3 - itemData6) * (value3 - itemData6));
+            itemData = Math.sqrt((ownerX - hookSourceX) * (ownerX - hookSourceX) + (ownerCenterY - itemData6) * (ownerCenterY - itemData6));
         }
         if (itemData > 36.0) {
             chain.visible = false;
@@ -177,30 +177,30 @@ class Hook extends Power {
         return;
     };
         chain.onReachWall = () -> {
-        var flag: Bool;
+        var hasFlag: Bool;
         var flag2: Bool;
         this.hasReachedSomething = true;
         if (this.owner._level != null) {
             var kind: Null<Int> = 5;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
             if (null != null) {
-                flag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    flag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                 } else {
                     if (kind != null) {
-                        flag = infosFlagsProps.gameplayFlags & 1 << cast(kind, Int) != 0;
+                        hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(kind, Int) != 0;
                     } else {
                         if (null != null) {
-                            flag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                         } else {
-                            flag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
             }
-            flag2 = !flag;
+            flag2 = !hasFlag;
         } else {
             flag2 = true;
         }

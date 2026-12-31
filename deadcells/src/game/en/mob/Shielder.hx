@@ -127,8 +127,8 @@ class Shielder extends en.Mob {
             this.cd.setS("active", 4.0, false);
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("active"));
-            var frames: Float = (get3 == null ? 0.0 : get3.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("active"));
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             cd3.setF("coolDown", (frames / this.cd.baseFps + 1.5) * cd4.baseFps, false);
         }
         if (!super.isUnconscious()) {
@@ -154,17 +154,17 @@ class Shielder extends en.Mob {
                         }
                         var flag: Bool;
                         if (!super.isOpponent(e)) {
-                            var value: Float;
+                            var distSq: Float;
                             if (e == null) {
-                                value = 99999.0;
+                                distSq = 99999.0;
                             } else {
-                                var value2: Float;
-                                value2 = this.cx + this.xr - (e.cx + e.xr);
-                                var value3: Float;
-                                value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                                value = value2 * value2 + value3 * value3;
+                                var dx: Float;
+                                dx = this.cx + this.xr - (e.cx + e.xr);
+                                var centerY: Float;
+                                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                                distSq = dx * dx + centerY * centerY;
                             }
-                            flag = value >= d2;
+                            flag = distSq >= d2;
                         } else {
                             flag = true;
                         }

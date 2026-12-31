@@ -36,11 +36,11 @@ class RandomWeaponSpawner extends Entity {
             qualityProbabilities[qualityLevelCount - 1] = cast(null, Float);
         }
         this.qualityProbabilities = qualityProbabilities;
-        var n: Int = 0;
+        var i2: Int = 0;
         var qc: Int = en.inter.RandomWeaponSpawner.QUALITY_LEVEL_COUNT;
-        while (n < qc) {
-            var i: Int = n;
-            n++;
+        while (i2 < qc) {
+            var i: Int = i2;
+            i2++;
             this.qualityProbabilities[i] = 0.0;
         }
     }

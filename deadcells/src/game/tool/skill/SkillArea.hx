@@ -207,11 +207,11 @@ class SkillArea extends tool.skill.SkillEvent {
                                 value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
                             }
                         }
-                        var value11: Float;
-                        value11 = (opponent2.cx + opponent2.xr) * 24.0;
-                        var value12: Float;
-                        value12 = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5;
-                        flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + opponent2.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + opponent2.radius);
+                        var opponentX: Float;
+                        opponentX = (opponent2.cx + opponent2.xr) * 24.0;
+                        var opponentCenterY: Float;
+                        opponentCenterY = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5;
+                        flag = (value9 - opponentX) * (value9 - opponentX) + (value10 - opponentCenterY) * (value10 - opponentCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + opponent2.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + opponent2.radius);
                     } else {
                         var value13: Float;
                         if (area.relativeTo == null) {
@@ -443,11 +443,11 @@ class SkillArea extends tool.skill.SkillEvent {
                                 value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
                             }
                         }
-                        var value11: Float;
-                        value11 = (ally.cx + ally.xr) * 24.0;
-                        var value12: Float;
-                        value12 = (ally.cy + ally.yr) * 24.0 - ally.hei * 0.5;
-                        flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + ally.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + ally.radius);
+                        var allyX: Float;
+                        allyX = (ally.cx + ally.xr) * 24.0;
+                        var allyCenterY: Float;
+                        allyCenterY = (ally.cy + ally.yr) * 24.0 - ally.hei * 0.5;
+                        flag = (value9 - allyX) * (value9 - allyX) + (value10 - allyCenterY) * (value10 - allyCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + ally.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + ally.radius);
                     } else {
                         var value13: Float;
                         if (area.relativeTo == null) {
@@ -680,11 +680,11 @@ class SkillArea extends tool.skill.SkillEvent {
                                     value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
                                 }
                             }
-                            var value11: Float;
-                            value11 = (entity.cx + entity.xr) * 24.0;
-                            var value12: Float;
-                            value12 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
-                            flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + entity.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + entity.radius);
+                            var entityX: Float;
+                            entityX = (entity.cx + entity.xr) * 24.0;
+                            var entityCenterY: Float;
+                            entityCenterY = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
+                            flag = (value9 - entityX) * (value9 - entityX) + (value10 - entityCenterY) * (value10 - entityCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + entity.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + entity.radius);
                         } else {
                             var value13: Float;
                             if (area.relativeTo == null) {
@@ -914,11 +914,11 @@ class SkillArea extends tool.skill.SkillEvent {
                         value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + area.y;
                     }
                 }
-                var value11: Float;
-                value11 = (e.cx + e.xr) * 24.0;
-                var value12: Float;
-                value12 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                return (value4 - value11) * (value4 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+                var eX: Float;
+                eX = (e.cx + e.xr) * 24.0;
+                var eCenterY: Float;
+                eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                return (value4 - eX) * (value4 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
             }
             var value13: Float;
             if (area.relativeTo == null) {

@@ -809,7 +809,7 @@ class TitleScreen extends Pkg_ui_Process {
         }
         bg.rawTile.dx = iPoint.x;
         bg.rawTile.dy = iPoint.y;
-        var value: Float = n / bg.rawTile.width;
+        var tw: Float = n / bg.rawTile.width;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             customStageHeight = Process.CUSTOM_STAGE_HEIGHT;
         } else {
@@ -859,13 +859,13 @@ class TitleScreen extends Pkg_ui_Process {
         }
         bg2.rawTile.dx = iPoint2.x;
         bg2.rawTile.dy = iPoint2.y;
-        var value2: Float = n2 / bg2.rawTile.height;
+        var tw2: Float = n2 / bg2.rawTile.height;
         arg0Wrapper2.posChanged = true;
         arg0Wrapper.posChanged = true;
-        if (value2 < value) {
-            tw8 = value;
+        if (tw2 < tw) {
+            tw8 = tw;
         } else {
-            tw8 = value2;
+            tw8 = tw2;
         }
         @:bypassAccessor arg0Wrapper.scaleY = @:bypassAccessor arg0Wrapper2.scaleX = arg0SizeFactorX * tw8;
     });
@@ -1503,8 +1503,8 @@ class TitleScreen extends Pkg_ui_Process {
         }
         if (!this.done) {
             var wrapper2: h2d.Object = this.wrapper;
-            var value3: Float = Math.cos(this.ftime / 50.0);
-            wrapper2.x = value3 * (this.pan * 0.5) - this.pan * 0.5;
+            var cosVal: Float = Math.cos(this.ftime / 50.0);
+            wrapper2.x = cosVal * (this.pan * 0.5) - this.pan * 0.5;
             var wrapper3: h2d.Object = this.wrapper;
             var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var bg: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
@@ -1658,8 +1658,8 @@ class TitleScreen extends Pkg_ui_Process {
             var customStageHeight3: Float = customStageHeight;
             var value6: Float = (value5 < value4 ? value4 : value5);
             var value7: Float = customStageHeight3 - rawTileHeight2 * value6 + this.pan * 0.5;
-            var value8: Float = Math.sin(this.ftime / 42.0);
-            wrapper3.y = value7 + value8 * (this.pan * 0.5);
+            var sinVal: Float = Math.sin(this.ftime / 42.0);
+            wrapper3.y = value7 + sinVal * (this.pan * 0.5);
         }
         this.padWarning.set_visible(Boot.ME.controller.mainMode != tool.MainMode.MM_Gamepad);
         var value9: Float = 0.15 * Math.sin(this.ftime * 0.15);

@@ -385,12 +385,12 @@ class Controller {
         }
         var act: Int;
         if (this.mainMode == tool.MainMode.MM_Gamepad) {
-            var n: Int = 0;
-            while (n < 38) {
-                idx = n;
+            var i: Int = 0;
+            while (i < 38) {
+                idx = i;
                 act = idx;
                 act = idx;
-                n++;
+                i++;
                 if (!this.padIsPressed(this.get_bindings().padA[idx])) {
                     if (!this.padIsPressed(this.get_bindings().padB[idx])) {
                         if (!this.padIsPressed(this.get_bindings().padC[idx])) {
@@ -409,13 +409,13 @@ class Controller {
             }
         } else {
             if (this.mainMode == tool.MainMode.MM_Keyboard) {
-                var n2: Int;
-                n2 = 0;
-                while (n2 < 38) {
-                    idx = n2;
+                var i: Int;
+                i = 0;
+                while (i < 38) {
+                    idx = i;
                     act = idx;
                     act = idx;
-                    n2++;
+                    i++;
                     var primary2: Int;
                     primary2 = this.get_bindings().primary[idx];
                     var isPressed4: Bool;

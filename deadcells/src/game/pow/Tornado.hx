@@ -64,22 +64,22 @@ class Tornado extends Power {
     public override function postUpdate(): Void {
         super.postUpdate();
         var viewport: Viewport = this.owner._level.viewport;
-        var value: Float = this.curX - viewport.x;
+        var dx: Float = this.curX - viewport.x;
         var flag: Bool;
-        if (((viewport.wid >> 1) + 200 : Float) >= (value < 0.0 ? -value : value)) {
-            var value2: Float = this.curY - viewport.y;
-            flag = (value2 < 0.0 ? -value2 : value2) <= ((viewport.hei >> 1) + 200 : Float);
+        if (((viewport.wid >> 1) + 200 : Float) >= (dx < 0.0 ? -dx : dx)) {
+            var dy: Float = this.curY - viewport.y;
+            flag = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + 200 : Float);
         } else {
             flag = false;
         }
         if (flag) {
             var cd2: tool.Cooldown = this.cd;
-            var value3: Float = 0.03 * this.cd.baseFps;
+            var frames: Float = 0.03 * this.cd.baseFps;
             var flag2: Bool;
             if (cd2.has("fxTornado")) {
                 flag2 = true;
             } else {
-                cd2.setF("fxTornado", value3, false);
+                cd2.setF("fxTornado", frames, false);
                 flag2 = false;
             }
             if (!flag2) {
@@ -98,8 +98,8 @@ class Tornado extends Power {
                         item3 = this.item;
                         itemData = (cast item3.getItemData());
                     }
-                    var value5: Float;
-                    value5 = 24.0 * cast(itemData.props.width, Float);
+                    var widthPx: Float;
+                    widthPx = 24.0 * cast(itemData.props.width, Float);
                     var itemData2: Rows.ItemRow2;
                     if (this.item == null) {
                         itemData2 = null;
@@ -108,7 +108,7 @@ class Tornado extends Power {
                         item4 = this.item;
                         itemData2 = (cast item4.getItemData());
                     }
-                    fx2.tornado(curX2, curY2, value5, 24.0 * cast(itemData2.props.height, Float), this.dx, 3594456, 3048661);
+                    fx2.tornado(curX2, curY2, widthPx, 24.0 * cast(itemData2.props.height, Float), this.dx, 3594456, 3048661);
                 } else {
                     var fx3: Fx;
                     fx3 = this.owner._level.fx;
@@ -124,8 +124,8 @@ class Tornado extends Power {
                         item5 = this.item;
                         itemData3 = (cast item5.getItemData());
                     }
-                    var value6: Float;
-                    value6 = 24.0 * cast(itemData3.props.width, Float);
+                    var widthPx: Float;
+                    widthPx = 24.0 * cast(itemData3.props.width, Float);
                     var itemData4: Rows.ItemRow2;
                     if (this.item == null) {
                         itemData4 = null;
@@ -134,27 +134,27 @@ class Tornado extends Power {
                         item6 = this.item;
                         itemData4 = (cast item6.getItemData());
                     }
-                    fx3.tornado(curX3, curY3, value6, 24.0 * cast(itemData4.props.height, Float), this.dx, 12075813, 8078903);
+                    fx3.tornado(curX3, curY3, widthPx, 24.0 * cast(itemData4.props.height, Float), this.dx, 12075813, 8078903);
                 }
             }
             var cd3: tool.Cooldown = this.cd;
-            var value7: Float = 0.06 * this.cd.baseFps;
+            var frames2: Float = 0.06 * this.cd.baseFps;
             var flag3: Bool;
             if (cd3.has("groundDirt")) {
                 flag3 = true;
             } else {
-                cd3.setF("groundDirt", value7, false);
+                cd3.setF("groundDirt", frames2, false);
                 flag3 = false;
             }
             var flag4: Bool;
             if (!flag3) {
-                var map: LevelMap;
-                map = this.owner._level.map;
-                var n: Int;
-                n = Std.int(this.curX / 24.0);
-                var n2: Int;
-                n2 = Std.int((this.curY - 5.0) / 24.0) - 2;
-                flag4 = map.getGroundY(n, n2) - n2 <= 4;
+                var levelMap: LevelMap;
+                levelMap = this.owner._level.map;
+                var cellX: Int;
+                cellX = Std.int(this.curX / 24.0);
+                var cy: Int;
+                cy = Std.int((this.curY - 5.0) / 24.0) - 2;
+                flag4 = levelMap.getGroundY(cellX, cy) - cy <= 4;
             } else {
                 flag4 = false;
             }
@@ -169,13 +169,13 @@ class Tornado extends Power {
             if (this.sharknado && !this.cd.has("waitForShark")) {
                 var cd4: tool.Cooldown;
                 cd4 = this.cd;
-                var value9: Float;
-                value9 = 0.7 * this.cd.baseFps;
+                var frames: Float;
+                frames = 0.7 * this.cd.baseFps;
                 var flag6: Bool;
                 if (cd4.has("sharknado")) {
                     flag6 = true;
                 } else {
-                    cd4.setF("sharknado", value9, false);
+                    cd4.setF("sharknado", frames, false);
                     flag6 = false;
                 }
                 flag5 = !flag6;
@@ -212,7 +212,7 @@ class Tornado extends Power {
                 item3 = this.item;
                 itemData = (cast item3.getItemData());
             }
-            var value: Float = cast(itemData.props.width, Float) * 24.0;
+            var widthPx: Float = cast(itemData.props.width, Float) * 24.0;
             var itemData2: Rows.ItemRow2;
             if (this.item == null) {
                 itemData2 = null;
@@ -221,7 +221,7 @@ class Tornado extends Power {
                 item4 = this.item;
                 itemData2 = (cast item4.getItemData());
             }
-            this.area = new tool.Area(value, cast(itemData2.props.height, Float) * 24.0);
+            this.area = new tool.Area(widthPx, cast(itemData2.props.height, Float) * 24.0);
             var sfx: Event = this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_tornado, this.curX, this.curY, 0.4, null, null);
             sfx.holdWhile(() -> !this.destroyed, true, 0.2, this.updateSoundPosition);
         }
@@ -230,13 +230,13 @@ class Tornado extends Power {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var owner2: Entity = this.owner;
-        var value: Float = Std.int(this.curX / 24.0);
+        var cellX: Float = Std.int(this.curX / 24.0);
         var value2: Float = Std.int((this.curY - 5.0) / 24.0) - 2;
-        var value3: Float = owner2.cx + owner2.xr;
-        var value4: Float = owner2.cy + owner2.yr - 0.020833333333333332 * owner2.hei;
-        var value5: Float = value + 0.5;
+        var ownerCellX: Float = owner2.cx + owner2.xr;
+        var ownerCenterY: Float = owner2.cy + owner2.yr - 0.020833333333333332 * owner2.hei;
+        var value5: Float = cellX + 0.5;
         var rpY = value2 + 0.5;
-        var value6: Float = Math.sqrt((value3 - value5) * (value3 - value5) + (value4 - rpY) * (value4 - rpY));
+        var dist: Float = Math.sqrt((ownerCellX - value5) * (ownerCellX - value5) + (ownerCenterY - rpY) * (ownerCenterY - rpY));
         var itemData: Rows.ItemRow2;
         if (this.item == null) {
             itemData = null;
@@ -244,22 +244,22 @@ class Tornado extends Power {
             var item3: tool.InventItem = this.item;
             itemData = (cast item3.getItemData());
         }
-        if (cast(itemData.props.width, Float) * 0.5 >= value6) {
+        if (cast(itemData.props.width, Float) * 0.5 >= dist) {
             (cast this.owner : en.Hero).pushScarf(Math.random() * 2.0 * (Std.random(2) * 2 - 1));
         }
-        var map2: LevelMap = this.owner._level.map;
-        var n: Int = Std.int(this.curX / 24.0);
+        var levelMap: LevelMap = this.owner._level.map;
+        var cellX2: Int = Std.int(this.curX / 24.0);
         var n2: Int = Std.int((this.curY - 5.0) / 24.0) + 1;
-        var flag: Bool = (n >= 0 && n < map2.wid && n2 >= 0 && n2 < map2.hei ? map2.collisions[n + n2 * map2.wid] & 1 != 0 : true);
-        if (!flag) {
+        var hasCollBit: Bool = (cellX2 >= 0 && cellX2 < levelMap.wid && n2 >= 0 && n2 < levelMap.hei ? levelMap.collisions[cellX2 + n2 * levelMap.wid] & 1 != 0 : true);
+        if (!hasCollBit) {
             this.onGround = false;
         }
         if (!this.onGround) {
             this.curY += 10.0;
-            var map3: LevelMap = this.owner._level.map;
-            var n3: Int = Std.int(this.curX / 24.0);
-            var n4: Int = Std.int((this.curY - 5.0) / 24.0);
-            if (map3.hasColl(n3, n4)) {
+            var levelMap: LevelMap = this.owner._level.map;
+            var cellX: Int = Std.int(this.curX / 24.0);
+            var cy: Int = Std.int((this.curY - 5.0) / 24.0);
+            if (levelMap.hasColl(cellX, cy)) {
                 this.onGround = true;
                 var curY: Int;
                 curY = Std.int((this.curY - 5.0) / 24.0) * 24 - 1;
@@ -269,10 +269,10 @@ class Tornado extends Power {
         if (this.onGround) {
             var hasColl: Bool;
             if (this.dir == 1) {
-                var map4: LevelMap;
-                map4 = this.owner._level.map;
-                var n5: Int;
-                n5 = Std.int(this.curX / 24.0);
+                var levelMap: LevelMap;
+                levelMap = this.owner._level.map;
+                var cellX: Int;
+                cellX = Std.int(this.curX / 24.0);
                 var itemData2: Rows.ItemRow2;
                 if (this.item == null) {
                     itemData2 = null;
@@ -281,11 +281,11 @@ class Tornado extends Power {
                     item4 = this.item;
                     itemData2 = (cast item4.getItemData());
                 }
-                var n6: Int;
-                n6 = n5 + Std.int(cast(itemData2.props.width, Float) * 0.5);
-                var n7: Int;
-                n7 = Std.int((this.curY - 5.0) / 24.0) + -1;
-                hasColl = map4.hasColl(n6, n7);
+                var cx: Int;
+                cx = cellX + Std.int(cast(itemData2.props.width, Float) * 0.5);
+                var cy: Int;
+                cy = Std.int((this.curY - 5.0) / 24.0) + -1;
+                hasColl = levelMap.hasColl(cx, cy);
             } else {
                 hasColl = false;
             }
@@ -294,10 +294,10 @@ class Tornado extends Power {
             } else {
                 var hasColl2: Bool;
                 if (this.dir == -1) {
-                    var map5: LevelMap;
-                    map5 = this.owner._level.map;
-                    var n8: Int;
-                    n8 = Std.int(this.curX / 24.0);
+                    var levelMap: LevelMap;
+                    levelMap = this.owner._level.map;
+                    var cellX: Int;
+                    cellX = Std.int(this.curX / 24.0);
                     var itemData3: Rows.ItemRow2;
                     if (this.item == null) {
                         itemData3 = null;
@@ -306,11 +306,11 @@ class Tornado extends Power {
                         item5 = this.item;
                         itemData3 = (cast item5.getItemData());
                     }
-                    var n9: Int;
-                    n9 = n8 - Std.int(cast(itemData3.props.width, Float) * 0.5);
-                    var n10: Int;
-                    n10 = Std.int((this.curY - 5.0) / 24.0) + -1;
-                    hasColl2 = map5.hasColl(n9, n10);
+                    var cx: Int;
+                    cx = cellX - Std.int(cast(itemData3.props.width, Float) * 0.5);
+                    var cy: Int;
+                    cy = Std.int((this.curY - 5.0) / 24.0) + -1;
+                    hasColl2 = levelMap.hasColl(cx, cy);
                 } else {
                     hasColl2 = false;
                 }
@@ -321,10 +321,10 @@ class Tornado extends Power {
             {
                 var hasColl3: Bool;
                 if (this.dir == 1) {
-                    var map6: LevelMap;
-                    map6 = this.owner._level.map;
-                    var n11: Int;
-                    n11 = Std.int(this.curX / 24.0);
+                    var levelMap: LevelMap;
+                    levelMap = this.owner._level.map;
+                    var cellX: Int;
+                    cellX = Std.int(this.curX / 24.0);
                     var itemData4: Rows.ItemRow2;
                     if (this.item == null) {
                         itemData4 = null;
@@ -333,11 +333,11 @@ class Tornado extends Power {
                         item6 = this.item;
                         itemData4 = (cast item6.getItemData());
                     }
-                    var n12: Int;
-                    n12 = n11 + Std.int(cast(itemData4.props.width, Float) * 0.5);
-                    var n13: Int;
-                    n13 = Std.int((this.curY - 5.0) / 24.0);
-                    hasColl3 = map6.hasColl(n12, n13);
+                    var cx: Int;
+                    cx = cellX + Std.int(cast(itemData4.props.width, Float) * 0.5);
+                    var cy: Int;
+                    cy = Std.int((this.curY - 5.0) / 24.0);
+                    hasColl3 = levelMap.hasColl(cx, cy);
                 } else {
                     hasColl3 = false;
                 }
@@ -346,10 +346,10 @@ class Tornado extends Power {
                 } else {
                     var hasColl4: Bool;
                     if (this.dir == -1) {
-                        var map7: LevelMap;
-                        map7 = this.owner._level.map;
-                        var n14: Int;
-                        n14 = Std.int(this.curX / 24.0);
+                        var levelMap: LevelMap;
+                        levelMap = this.owner._level.map;
+                        var cellX: Int;
+                        cellX = Std.int(this.curX / 24.0);
                         var itemData5: Rows.ItemRow2;
                         if (this.item == null) {
                             itemData5 = null;
@@ -358,11 +358,11 @@ class Tornado extends Power {
                             item7 = this.item;
                             itemData5 = (cast item7.getItemData());
                         }
-                        var n15: Int;
-                        n15 = n14 - Std.int(cast(itemData5.props.width, Float) * 0.5);
-                        var n16: Int;
-                        n16 = Std.int((this.curY - 5.0) / 24.0);
-                        hasColl4 = map7.hasColl(n15, n16);
+                        var cx: Int;
+                        cx = cellX - Std.int(cast(itemData5.props.width, Float) * 0.5);
+                        var cy: Int;
+                        cy = Std.int((this.curY - 5.0) / 24.0);
+                        hasColl4 = levelMap.hasColl(cx, cy);
                     } else {
                         hasColl4 = false;
                     }
@@ -371,33 +371,33 @@ class Tornado extends Power {
                     }
                 }
             }
-            var flag2: Bool;
+            var noColl: Bool;
             if (this.dir == 1) {
-                var map8: LevelMap;
-                map8 = this.owner._level.map;
-                var n17: Int;
-                n17 = Std.int(this.curX / 24.0) + this.dir;
-                var n18: Int;
-                n18 = Std.int((this.curY - 5.0) / 24.0) + 1;
-                flag2 = !(map8.hasColl(n17, n18));
+                var levelMap: LevelMap;
+                levelMap = this.owner._level.map;
+                var cx: Int;
+                cx = Std.int(this.curX / 24.0) + this.dir;
+                var cy: Int;
+                cy = Std.int((this.curY - 5.0) / 24.0) + 1;
+                noColl = !(levelMap.hasColl(cx, cy));
             } else {
-                flag2 = false;
+                noColl = false;
             }
-            if (flag2) {
+            if (noColl) {
                 @:bypassAccessor this.dir = -1;
             }
             if (this.dir == -1) {
-                var map9: LevelMap;
-                map9 = this.owner._level.map;
-                var n19: Int;
-                n19 = Std.int(this.curX / 24.0) + this.dir;
-                var n20: Int;
-                n20 = Std.int((this.curY - 5.0) / 24.0) + 1;
-                flag2 = !(map9.hasColl(n19, n20));
+                var levelMap: LevelMap;
+                levelMap = this.owner._level.map;
+                var cx: Int;
+                cx = Std.int(this.curX / 24.0) + this.dir;
+                var cy: Int;
+                cy = Std.int((this.curY - 5.0) / 24.0) + 1;
+                noColl = !(levelMap.hasColl(cx, cy));
             } else {
-                flag2 = false;
+                noColl = false;
             }
-            if (flag2) {
+            if (noColl) {
                 @:bypassAccessor this.dir = 1;
             }
             this.dx += this.dir * this.speed;
@@ -674,12 +674,12 @@ class Tornado extends Power {
             }
         }
         var cd4: tool.Cooldown = this.cd;
-        var value7: Float = this.tickRate * this.cd.baseFps;
+        var frames: Float = this.tickRate * this.cd.baseFps;
         var flag4: Bool;
         if (cd4.has("tick")) {
             flag4 = true;
         } else {
-            cd4.setF("tick", value7, false);
+            cd4.setF("tick", frames, false);
             flag4 = false;
         }
         if (!flag4) {
@@ -927,9 +927,9 @@ class Tornado extends Power {
                 }
                 var hasColl4: Bool;
                 if (flag5) {
-                    var n21: Int;
-                    n21 = Std.int(this.curX / 24.0);
-                    hasColl4 = e2.sightCheckCase(n21, Std.int((this.curY - 5.0) / 24.0) - 2, (null:Null<Int>));
+                    var cellX: Int;
+                    cellX = Std.int(this.curX / 24.0);
+                    hasColl4 = e2.sightCheckCase(cellX, Std.int((this.curY - 5.0) / 24.0) - 2, (null:Null<Int>));
                 } else {
                     hasColl4 = false;
                 }
@@ -1035,12 +1035,12 @@ class Tornado extends Power {
             }
         }
         var cd5: tool.Cooldown = this.cd;
-        var value10: Float = this.tickRate * 2.0 * this.cd.baseFps;
+        var frames2: Float = this.tickRate * 2.0 * this.cd.baseFps;
         var flag7: Bool;
         if (cd5.has("tickRepel")) {
             flag7 = true;
         } else {
-            cd5.setF("tickRepel", value10, false);
+            cd5.setF("tickRepel", frames2, false);
             flag7 = false;
         }
         if (!flag7) {
@@ -1517,10 +1517,10 @@ class Tornado extends Power {
         var owner: Entity = this.owner;
         var value: Float = -Math.PI / 3.0;
         var value2: Float = -Math.PI + Math.PI / 3.0;
-        var value3: Float = value + Math.random() * (value2 - value);
+        var ang: Float = value + Math.random() * (value2 - value);
         var dyn: Float = cast(sharknadoInf.value1[0], Float);
         var dyn2: Float = cast(sharknadoInf.value1[1], Float);
-        var b: en.bu.Shark = new en.bu.Shark(owner, atk, value3, dyn + Math.random() * (dyn2 - dyn));
+        var b: en.bu.Shark = new en.bu.Shark(owner, atk, ang, dyn + Math.random() * (dyn2 - dyn));
         b.init();
         b.sharknadoed = true;
         b.setPosPixel(this.curX + (-48.0 + Math.random() * 96.0), this.curY - (50.0 + Math.random() * 100.0));

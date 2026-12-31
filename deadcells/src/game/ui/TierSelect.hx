@@ -77,36 +77,36 @@ class TierInfo {
             fName.set_paddingBottom(n);
         }
         var iiKind: tool.InventItemKind = ii.kind;
-        var enumParam: String;
+        var kindId: String;
         switch (iiKind) {
-            case Weapon(enumParam2643):
-                enumParam = enumParam2643;
-            case Active(enumParam2644):
-                enumParam = enumParam2644;
-            case Talisman(enumParam2645):
-                enumParam = enumParam2645;
-            case BagItem(enumParam2646):
-                enumParam = enumParam2646;
+            case Weapon(id):
+                kindId = id;
+            case Active(id):
+                kindId = id;
+            case Talisman(id):
+                kindId = id;
+            case BagItem(id):
+                kindId = id;
             case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam2647):
-                enumParam = enumParam2647;
-            case PreciousLoot(enumParam2648):
-                enumParam = enumParam2648;
-            case Meta(enumParam2649):
-                enumParam = enumParam2649;
-            case Perk(enumParam2650):
-                enumParam = enumParam2650;
-            case Skin(enumParam2651):
-                enumParam = enumParam2651;
-            case Head(enumParam2652):
-                enumParam = enumParam2652;
-            case Aspect(enumParam2653):
-                enumParam = enumParam2653;
-            case BossRushStatueUnlock(enumParam2654):
-                enumParam = enumParam2654;
+                kindId = null;
+            case Consumable(id):
+                kindId = id;
+            case PreciousLoot(id):
+                kindId = id;
+            case Meta(id):
+                kindId = id;
+            case Perk(id):
+                kindId = id;
+            case Skin(id):
+                kindId = id;
+            case Head(id):
+                kindId = id;
+            case Aspect(id):
+                kindId = id;
+            case BossRushStatueUnlock(id):
+                kindId = id;
         }
-        var iconWeapon: Icon = Icon.createItemIcon(enumParam, this.fName);
+        var iconWeapon: Icon = Icon.createItemIcon(kindId, this.fName);
         var pixelScale: Float = this.get_pixelScale();
         iconWeapon.scaleX = pixelScale;
         iconWeapon.scaleY = pixelScale;
@@ -740,32 +740,32 @@ class TierInfo {
                                     var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                     var iiKind9: tool.InventItemKind = ii.kind;
                                     switch (iiKind9) {
-                                        case Weapon(enumParam2655):
-                                            enumParam2 = enumParam2655;
-                                        case Active(enumParam2656):
-                                            enumParam2 = enumParam2656;
-                                        case Talisman(enumParam2657):
-                                            enumParam2 = enumParam2657;
-                                        case BagItem(enumParam2658):
-                                            enumParam2 = enumParam2658;
+                                        case Weapon(id):
+                                            enumParam2 = id;
+                                        case Active(id):
+                                            enumParam2 = id;
+                                        case Talisman(id):
+                                            enumParam2 = id;
+                                        case BagItem(id):
+                                            enumParam2 = id;
                                         case __D_Passive:
                                             enumParam2 = null;
-                                        case Consumable(enumParam2659):
-                                            enumParam2 = enumParam2659;
-                                        case PreciousLoot(enumParam2660):
-                                            enumParam2 = enumParam2660;
-                                        case Meta(enumParam2661):
-                                            enumParam2 = enumParam2661;
-                                        case Perk(enumParam2662):
-                                            enumParam2 = enumParam2662;
-                                        case Skin(enumParam2663):
-                                            enumParam2 = enumParam2663;
-                                        case Head(enumParam2664):
-                                            enumParam2 = enumParam2664;
-                                        case Aspect(enumParam2665):
-                                            enumParam2 = enumParam2665;
-                                        case BossRushStatueUnlock(enumParam2666):
-                                            enumParam2 = enumParam2666;
+                                        case Consumable(id):
+                                            enumParam2 = id;
+                                        case PreciousLoot(id):
+                                            enumParam2 = id;
+                                        case Meta(id):
+                                            enumParam2 = id;
+                                        case Perk(id):
+                                            enumParam2 = id;
+                                        case Skin(id):
+                                            enumParam2 = id;
+                                        case Head(id):
+                                            enumParam2 = id;
+                                        case Aspect(id):
+                                            enumParam2 = id;
+                                        case BossRushStatueUnlock(id):
+                                            enumParam2 = id;
                                     }
                                     ii._itemData = dataItem4.byId.get(enumParam2);
                                 }
@@ -1126,8 +1126,8 @@ class TierInfo {
                                         } else {
                                             var iiKind13: tool.InventItemKind = ii.kind;
                                             switch (iiKind13) {
-                                                case Weapon(enumParam2667):
-                                                    untranslated = enumParam2667;
+                                                case Weapon(id):
+                                                    untranslated = id;
                                                     var onlyName85: String = ii.getOnlyName(rpNested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
@@ -1136,8 +1136,8 @@ class TierInfo {
                                                         suffixText = "";
                                                     }
                                                     untranslated2 = (onlyName85 : LocaleString).add(suffixText);
-                                                case Active(enumParam2668):
-                                                    untranslated = enumParam2668;
+                                                case Active(id):
+                                                    untranslated = id;
                                                     var onlyName86: String = ii.getOnlyName(rpNested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
@@ -1146,8 +1146,8 @@ class TierInfo {
                                                         suffixText = "";
                                                     }
                                                     untranslated2 = (onlyName86 : LocaleString).add(suffixText);
-                                                case Talisman(enumParam2669):
-                                                    untranslated = enumParam2669;
+                                                case Talisman(id):
+                                                    untranslated = id;
                                                     var onlyName87: String = ii.getOnlyName(rpNested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
@@ -1156,8 +1156,8 @@ class TierInfo {
                                                         suffixText = "";
                                                     }
                                                     untranslated2 = (onlyName87 : LocaleString).add(suffixText);
-                                                case BagItem(enumParam2670):
-                                                    untranslated = enumParam2670;
+                                                case BagItem(id):
+                                                    untranslated = id;
                                                     var onlyName88: String = ii.getOnlyName(rpNested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
@@ -1169,8 +1169,8 @@ class TierInfo {
                                                 case __D_Passive:
                                                     untranslated = "";
                                                     untranslated2 = untranslated;
-                                                case Consumable(enumParam2671):
-                                                    untranslated = enumParam2671;
+                                                case Consumable(id):
+                                                    untranslated = id;
                                                     var onlyName89: String = ii.getOnlyName(rpNested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
@@ -1179,8 +1179,8 @@ class TierInfo {
                                                         suffixText = "";
                                                     }
                                                     untranslated2 = (onlyName89 : LocaleString).add(suffixText);
-                                                case PreciousLoot(enumParam2672):
-                                                    untranslated = enumParam2672;
+                                                case PreciousLoot(id):
+                                                    untranslated = id;
                                                     var onlyName90: String = ii.getOnlyName(rpNested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
@@ -1189,8 +1189,8 @@ class TierInfo {
                                                         suffixText = "";
                                                     }
                                                     untranslated2 = (onlyName90 : LocaleString).add(suffixText);
-                                                case Meta(enumParam2673):
-                                                    untranslated = enumParam2673;
+                                                case Meta(id):
+                                                    untranslated = id;
                                                     var onlyName91: String = ii.getOnlyName(rpNested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
@@ -1199,8 +1199,8 @@ class TierInfo {
                                                         suffixText = "";
                                                     }
                                                     untranslated2 = (onlyName91 : LocaleString).add(suffixText);
-                                                case Perk(enumParam2674):
-                                                    untranslated = enumParam2674;
+                                                case Perk(id):
+                                                    untranslated = id;
                                                     var onlyName92: String = ii.getOnlyName(rpNested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
@@ -1209,8 +1209,8 @@ class TierInfo {
                                                         suffixText = "";
                                                     }
                                                     untranslated2 = (onlyName92 : LocaleString).add(suffixText);
-                                                case Skin(enumParam2675):
-                                                    untranslated = enumParam2675;
+                                                case Skin(id):
+                                                    untranslated = id;
                                                     var onlyName93: String = ii.getOnlyName(rpNested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
@@ -1219,8 +1219,8 @@ class TierInfo {
                                                         suffixText = "";
                                                     }
                                                     untranslated2 = (onlyName93 : LocaleString).add(suffixText);
-                                                case Head(enumParam2676):
-                                                    untranslated = enumParam2676;
+                                                case Head(id):
+                                                    untranslated = id;
                                                     var onlyName94: String = ii.getOnlyName(rpNested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
@@ -1229,8 +1229,8 @@ class TierInfo {
                                                         suffixText = "";
                                                     }
                                                     untranslated2 = (onlyName94 : LocaleString).add(suffixText);
-                                                case Aspect(enumParam2677):
-                                                    untranslated = enumParam2677;
+                                                case Aspect(id):
+                                                    untranslated = id;
                                                     var onlyName95: String = ii.getOnlyName(rpNested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
@@ -1239,8 +1239,8 @@ class TierInfo {
                                                         suffixText = "";
                                                     }
                                                     untranslated2 = (onlyName95 : LocaleString).add(suffixText);
-                                                case BossRushStatueUnlock(enumParam2678):
-                                                    untranslated = enumParam2678;
+                                                case BossRushStatueUnlock(id):
+                                                    untranslated = id;
                                                     var onlyName96: String = ii.getOnlyName(rpNested);
                                                     var suffixText: String;
                                                     if (ii.hasLevels()) {
@@ -1918,11 +1918,11 @@ class TierInfo {
             if (value2 == null) {
                 value2 = 1.0;
             }
-            var value3 = Std.int(cast(value2, Float) * 255.0) << 24 | x2;
-            mainInfoBgColor2.x = (value3 >> 16 & 255) / 255.0;
-            mainInfoBgColor2.y = (value3 >> 8 & 255) / 255.0;
-            mainInfoBgColor2.z = (value3 & 255) / 255.0;
-            mainInfoBgColor2.w = (value3 >>> 24) / 255.0;
+            var color = Std.int(cast(value2, Float) * 255.0) << 24 | x2;
+            mainInfoBgColor2.x = (color >> 16 & 255) / 255.0;
+            mainInfoBgColor2.y = (color >> 8 & 255) / 255.0;
+            mainInfoBgColor2.z = (color & 255) / 255.0;
+            mainInfoBgColor2.w = (color >>> 24) / 255.0;
         }
         var n3: Null<Int> = 0;
         var centerFactorX: Null<Float> = cast 1;
@@ -2044,23 +2044,23 @@ class TierInfo {
             if (value4 == null) {
                 value4 = 1.0;
             }
-            var value3 = Std.int(cast(value4, Float) * 255.0) << 24 | 12566463;
-            affixBgColor.x = (value3 >> 16 & 255) / 255.0;
-            affixBgColor.y = (value3 >> 8 & 255) / 255.0;
-            affixBgColor.z = (value3 & 255) / 255.0;
-            affixBgColor.w = (value3 >>> 24) / 255.0;
+            var color = Std.int(cast(value4, Float) * 255.0) << 24 | 12566463;
+            affixBgColor.x = (color >> 16 & 255) / 255.0;
+            affixBgColor.y = (color >> 8 & 255) / 255.0;
+            affixBgColor.z = (color & 255) / 255.0;
+            affixBgColor.w = (color >>> 24) / 255.0;
         } else {
-            var value3 = Main.ME.options.getTierColor(view.tier);
+            var tierColor = Main.ME.options.getTierColor(view.tier);
             var affixBgColor2: h3d.Vector = affixBg.color;
             var value5: Null<Float> = 1.0;
             if (value5 == null) {
                 value5 = 1.0;
             }
-            var value6 = Std.int(cast(value5, Float) * 255.0) << 24 | value3;
-            affixBgColor2.x = (value6 >> 16 & 255) / 255.0;
-            affixBgColor2.y = (value6 >> 8 & 255) / 255.0;
-            affixBgColor2.z = (value6 & 255) / 255.0;
-            affixBgColor2.w = (value6 >>> 24) / 255.0;
+            var color = Std.int(cast(value5, Float) * 255.0) << 24 | tierColor;
+            affixBgColor2.x = (color >> 16 & 255) / 255.0;
+            affixBgColor2.y = (color >> 8 & 255) / 255.0;
+            affixBgColor2.z = (color & 255) / 255.0;
+            affixBgColor2.w = (color >>> 24) / 255.0;
         }
         var n4: Null<Int> = 0;
         var centerFactorX2: Null<Float> = cast 1;
@@ -2111,17 +2111,17 @@ class TierInfo {
         this.updateTexts();
         var scroll4: HSprite = this.scroll;
         {
-            var value6 = Main.ME.options.getTierColor(this.tier);
+            var tierColor = Main.ME.options.getTierColor(this.tier);
             var color: h3d.Vector = scroll4.color;
             var value7: Null<Float> = 1.0;
             if (value7 == null) {
                 value7 = 1.0;
             }
-            var n5: Int = Std.int(cast(value7, Float) * 255.0) << 24 | value6;
-            color.x = (n5 >> 16 & 255) / 255.0;
-            color.y = (n5 >> 8 & 255) / 255.0;
-            color.z = (n5 & 255) / 255.0;
-            color.w = (n5 >>> 24) / 255.0;
+            var color2: Int = Std.int(cast(value7, Float) * 255.0) << 24 | tierColor;
+            color.x = (color2 >> 16 & 255) / 255.0;
+            color.y = (color2 >> 8 & 255) / 255.0;
+            color.z = (color2 & 255) / 255.0;
+            color.w = (color2 >>> 24) / 255.0;
         }
         {
             var mainInfo4: Text = this.mainInfo;
@@ -2213,78 +2213,78 @@ class TierInfo {
                 var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var iiKind18: tool.InventItemKind = ii.kind;
                 switch (iiKind18) {
-                    case Weapon(enumParam2691):
-                        untranslated = enumParam2691;
-                    case Active(enumParam2692):
-                        untranslated = enumParam2692;
-                    case Talisman(enumParam2693):
-                        untranslated = enumParam2693;
-                    case BagItem(enumParam2694):
-                        untranslated = enumParam2694;
+                    case Weapon(id):
+                        untranslated = id;
+                    case Active(id):
+                        untranslated = id;
+                    case Talisman(id):
+                        untranslated = id;
+                    case BagItem(id):
+                        untranslated = id;
                     case __D_Passive:
                         untranslated = null;
-                    case Consumable(enumParam2695):
-                        untranslated = enumParam2695;
-                    case PreciousLoot(enumParam2696):
-                        untranslated = enumParam2696;
-                    case Meta(enumParam2697):
-                        untranslated = enumParam2697;
-                    case Perk(enumParam2698):
-                        untranslated = enumParam2698;
-                    case Skin(enumParam2699):
-                        untranslated = enumParam2699;
-                    case Head(enumParam2700):
-                        untranslated = enumParam2700;
-                    case Aspect(enumParam2701):
-                        untranslated = enumParam2701;
-                    case BossRushStatueUnlock(enumParam2702):
-                        untranslated = enumParam2702;
+                    case Consumable(id):
+                        untranslated = id;
+                    case PreciousLoot(id):
+                        untranslated = id;
+                    case Meta(id):
+                        untranslated = id;
+                    case Perk(id):
+                        untranslated = id;
+                    case Skin(id):
+                        untranslated = id;
+                    case Head(id):
+                        untranslated = id;
+                    case Aspect(id):
+                        untranslated = id;
+                    case BossRushStatueUnlock(id):
+                        untranslated = id;
                 }
                 var byId2: haxe.ds.StringMap<Dynamic> = dataItem5.byId;
                 ii._itemData = byId2.get(untranslated);
             }
             var isAffectedByTier: Bool = p.isAffectedByTier(hero, ii._itemData.tier1);
-            var flag3: Bool;
+            var notIsAffectedByTier: Bool;
             if (!isAffectedByTier) {
                 if (ii._itemData == null) {
                     var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var iiKind19: tool.InventItemKind = ii.kind;
                     switch (iiKind19) {
-                        case Weapon(enumParam2703):
-                            untranslated = enumParam2703;
-                        case Active(enumParam2704):
-                            untranslated = enumParam2704;
-                        case Talisman(enumParam2705):
-                            untranslated = enumParam2705;
-                        case BagItem(enumParam2706):
-                            untranslated = enumParam2706;
+                        case Weapon(id):
+                            untranslated = id;
+                        case Active(id):
+                            untranslated = id;
+                        case Talisman(id):
+                            untranslated = id;
+                        case BagItem(id):
+                            untranslated = id;
                         case __D_Passive:
                             untranslated = null;
-                        case Consumable(enumParam2707):
-                            untranslated = enumParam2707;
-                        case PreciousLoot(enumParam2708):
-                            untranslated = enumParam2708;
-                        case Meta(enumParam2709):
-                            untranslated = enumParam2709;
-                        case Perk(enumParam2710):
-                            untranslated = enumParam2710;
-                        case Skin(enumParam2711):
-                            untranslated = enumParam2711;
-                        case Head(enumParam2712):
-                            untranslated = enumParam2712;
-                        case Aspect(enumParam2713):
-                            untranslated = enumParam2713;
-                        case BossRushStatueUnlock(enumParam2714):
-                            untranslated = enumParam2714;
+                        case Consumable(id):
+                            untranslated = id;
+                        case PreciousLoot(id):
+                            untranslated = id;
+                        case Meta(id):
+                            untranslated = id;
+                        case Perk(id):
+                            untranslated = id;
+                        case Skin(id):
+                            untranslated = id;
+                        case Head(id):
+                            untranslated = id;
+                        case Aspect(id):
+                            untranslated = id;
+                        case BossRushStatueUnlock(id):
+                            untranslated = id;
                     }
                     var byId3: haxe.ds.StringMap<Dynamic> = dataItem6.byId;
                     ii._itemData = byId3.get(untranslated);
                 }
-                flag3 = !p.isAffectedByTier(hero, ii._itemData.tier2);
+                notIsAffectedByTier = !p.isAffectedByTier(hero, ii._itemData.tier2);
             } else {
-                flag3 = false;
+                notIsAffectedByTier = false;
             }
-            if (flag3) {
+            if (notIsAffectedByTier) {
                 continue;
             }
             var f: h2d.Flow = new h2d.Flow(fPerk);
@@ -2300,32 +2300,32 @@ class TierInfo {
             f.set_maxWidth(wid);
             var pKind: tool.InventItemKind = p.kind;
             switch (pKind) {
-                case Weapon(enumParam2679):
-                    untranslated = enumParam2679;
-                case Active(enumParam2680):
-                    untranslated = enumParam2680;
-                case Talisman(enumParam2681):
-                    untranslated = enumParam2681;
-                case BagItem(enumParam2682):
-                    untranslated = enumParam2682;
+                case Weapon(id):
+                    untranslated = id;
+                case Active(id):
+                    untranslated = id;
+                case Talisman(id):
+                    untranslated = id;
+                case BagItem(id):
+                    untranslated = id;
                 case __D_Passive:
                     untranslated = null;
-                case Consumable(enumParam2683):
-                    untranslated = enumParam2683;
-                case PreciousLoot(enumParam2684):
-                    untranslated = enumParam2684;
-                case Meta(enumParam2685):
-                    untranslated = enumParam2685;
-                case Perk(enumParam2686):
-                    untranslated = enumParam2686;
-                case Skin(enumParam2687):
-                    untranslated = enumParam2687;
-                case Head(enumParam2688):
-                    untranslated = enumParam2688;
-                case Aspect(enumParam2689):
-                    untranslated = enumParam2689;
-                case BossRushStatueUnlock(enumParam2690):
-                    untranslated = enumParam2690;
+                case Consumable(id):
+                    untranslated = id;
+                case PreciousLoot(id):
+                    untranslated = id;
+                case Meta(id):
+                    untranslated = id;
+                case Perk(id):
+                    untranslated = id;
+                case Skin(id):
+                    untranslated = id;
+                case Head(id):
+                    untranslated = id;
+                case Aspect(id):
+                    untranslated = id;
+                case BossRushStatueUnlock(id):
+                    untranslated = id;
             }
             icon = Icon.createItemIcon(untranslated, f);
             var pixelScale7: Float = this.get_pixelScale();
@@ -2338,9 +2338,9 @@ class TierInfo {
             var pixelScale8: Float = this.get_pixelScale();
             var n8: Int = wid - Std.int(pixelScale8 * tileWidth);
             var fHorizontalSpacing: Int = f.horizontalSpacing;
-            var n9: Int = n8 - fHorizontalSpacing;
+            var diff: Int = n8 - fHorizontalSpacing;
             var fPaddingLeft: Int = f.paddingLeft;
-            var requestedWidth: Float = n9 - fPaddingLeft * 2;
+            var requestedWidth: Float = diff - fPaddingLeft * 2;
             t.maxWidthWanted = requestedWidth;
             t.onResize();
         }
@@ -2385,10 +2385,10 @@ class TierInfo {
             var n: Int = Std.int(value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0));
             totalScale[0] = n;
             var heroInventory: tool.Inventory = this.hero.inventory;
-            var n2: Int = this.get_brutTier() + brutIncr;
-            var n3: Int = this.get_tactTier() + tactIncr;
+            var brutalityTier: Int = this.get_brutTier() + brutIncr;
+            var tacticTier: Int = this.get_tactTier() + tactIncr;
             var survTier: Int = this.get_survTier();
-            var scaleHeroLifeToTier: Int = Const.scaleHeroLifeToTier(cast 100, heroInventory, n2, n3, survTier + survIncr);
+            var scaleHeroLifeToTier: Int = Const.scaleHeroLifeToTier(cast 100, heroInventory, brutalityTier, tacticTier, survTier + survIncr);
             scaledLife[0] = scaleHeroLifeToTier;
             lifeDelta[0] = scaledLife[0] - baseLife;
             var value3: Float = 100 * lifeDelta[0] / baseLife;
@@ -2447,7 +2447,7 @@ class TierSelect extends Process {
     public var tiersHei: Int;
 
     public function new(hero: en.Hero, sourceEnt: Entity, i: tool.InventItem) {
-        var enumParam: String;
+        var kindId: String;
         var flag: Bool;
         var flag2: Bool;
         var hasBr: Bool;
@@ -2498,62 +2498,62 @@ class TierSelect extends Process {
         this.fTier = new h2d.Flow(this.fb);
         this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         switch (this.ii.kind) {
-            case Weapon(enumParam381):
-                enumParam = enumParam381;
-            case Active(enumParam382):
-                enumParam = enumParam382;
-            case Talisman(enumParam383):
-                enumParam = enumParam383;
-            case BagItem(enumParam384):
-                enumParam = enumParam384;
+            case Weapon(id):
+                kindId = id;
+            case Active(id):
+                kindId = id;
+            case Talisman(id):
+                kindId = id;
+            case BagItem(id):
+                kindId = id;
             case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam385):
-                enumParam = enumParam385;
-            case PreciousLoot(enumParam386):
-                enumParam = enumParam386;
-            case Meta(enumParam387):
-                enumParam = enumParam387;
-            case Perk(enumParam388):
-                enumParam = enumParam388;
-            case Skin(enumParam389):
-                enumParam = enumParam389;
-            case Head(enumParam390):
-                enumParam = enumParam390;
-            case Aspect(enumParam391):
-                enumParam = enumParam391;
-            case BossRushStatueUnlock(enumParam392):
-                enumParam = enumParam392;
+                kindId = null;
+            case Consumable(id):
+                kindId = id;
+            case PreciousLoot(id):
+                kindId = id;
+            case Meta(id):
+                kindId = id;
+            case Perk(id):
+                kindId = id;
+            case Skin(id):
+                kindId = id;
+            case Head(id):
+                kindId = id;
+            case Aspect(id):
+                kindId = id;
+            case BossRushStatueUnlock(id):
+                kindId = id;
         }
         var enumParam2: String = "AnyUp";
-        if (enumParam != "AnyUp") {
+        if (kindId != "AnyUp") {
             switch (this.ii.kind) {
-                case Weapon(enumParam417):
-                    enumParam2 = enumParam417;
-                case Active(enumParam418):
-                    enumParam2 = enumParam418;
-                case Talisman(enumParam419):
-                    enumParam2 = enumParam419;
-                case BagItem(enumParam420):
-                    enumParam2 = enumParam420;
+                case Weapon(id):
+                    enumParam2 = id;
+                case Active(id):
+                    enumParam2 = id;
+                case Talisman(id):
+                    enumParam2 = id;
+                case BagItem(id):
+                    enumParam2 = id;
                 case __D_Passive:
                     enumParam2 = null;
-                case Consumable(enumParam421):
-                    enumParam2 = enumParam421;
-                case PreciousLoot(enumParam422):
-                    enumParam2 = enumParam422;
-                case Meta(enumParam423):
-                    enumParam2 = enumParam423;
-                case Perk(enumParam424):
-                    enumParam2 = enumParam424;
-                case Skin(enumParam425):
-                    enumParam2 = enumParam425;
-                case Head(enumParam426):
-                    enumParam2 = enumParam426;
-                case Aspect(enumParam427):
-                    enumParam2 = enumParam427;
-                case BossRushStatueUnlock(enumParam428):
-                    enumParam2 = enumParam428;
+                case Consumable(id):
+                    enumParam2 = id;
+                case PreciousLoot(id):
+                    enumParam2 = id;
+                case Meta(id):
+                    enumParam2 = id;
+                case Perk(id):
+                    enumParam2 = id;
+                case Skin(id):
+                    enumParam2 = id;
+                case Head(id):
+                    enumParam2 = id;
+                case Aspect(id):
+                    enumParam2 = id;
+                case BossRushStatueUnlock(id):
+                    enumParam2 = id;
             }
             flag = enumParam2 == "BTUp";
         } else {
@@ -2561,32 +2561,32 @@ class TierSelect extends Process {
         }
         if (!flag) {
             switch (this.ii.kind) {
-                case Weapon(enumParam429):
-                    enumParam2 = enumParam429;
-                case Active(enumParam430):
-                    enumParam2 = enumParam430;
-                case Talisman(enumParam431):
-                    enumParam2 = enumParam431;
-                case BagItem(enumParam432):
-                    enumParam2 = enumParam432;
+                case Weapon(id):
+                    enumParam2 = id;
+                case Active(id):
+                    enumParam2 = id;
+                case Talisman(id):
+                    enumParam2 = id;
+                case BagItem(id):
+                    enumParam2 = id;
                 case __D_Passive:
                     enumParam2 = null;
-                case Consumable(enumParam433):
-                    enumParam2 = enumParam433;
-                case PreciousLoot(enumParam434):
-                    enumParam2 = enumParam434;
-                case Meta(enumParam435):
-                    enumParam2 = enumParam435;
-                case Perk(enumParam436):
-                    enumParam2 = enumParam436;
-                case Skin(enumParam437):
-                    enumParam2 = enumParam437;
-                case Head(enumParam438):
-                    enumParam2 = enumParam438;
-                case Aspect(enumParam439):
-                    enumParam2 = enumParam439;
-                case BossRushStatueUnlock(enumParam440):
-                    enumParam2 = enumParam440;
+                case Consumable(id):
+                    enumParam2 = id;
+                case PreciousLoot(id):
+                    enumParam2 = id;
+                case Meta(id):
+                    enumParam2 = id;
+                case Perk(id):
+                    enumParam2 = id;
+                case Skin(id):
+                    enumParam2 = id;
+                case Head(id):
+                    enumParam2 = id;
+                case Aspect(id):
+                    enumParam2 = id;
+                case BossRushStatueUnlock(id):
+                    enumParam2 = id;
             }
             flag2 = enumParam2 == "BSUp";
         } else {
@@ -2594,94 +2594,94 @@ class TierSelect extends Process {
         }
         if (!flag2) {
             switch (this.ii.kind) {
-                case Weapon(enumParam441):
-                    enumParam2 = enumParam441;
-                case Active(enumParam442):
-                    enumParam2 = enumParam442;
-                case Talisman(enumParam443):
-                    enumParam2 = enumParam443;
-                case BagItem(enumParam444):
-                    enumParam2 = enumParam444;
+                case Weapon(id):
+                    enumParam2 = id;
+                case Active(id):
+                    enumParam2 = id;
+                case Talisman(id):
+                    enumParam2 = id;
+                case BagItem(id):
+                    enumParam2 = id;
                 case __D_Passive:
                     enumParam2 = null;
-                case Consumable(enumParam445):
-                    enumParam2 = enumParam445;
-                case PreciousLoot(enumParam446):
-                    enumParam2 = enumParam446;
-                case Meta(enumParam447):
-                    enumParam2 = enumParam447;
-                case Perk(enumParam448):
-                    enumParam2 = enumParam448;
-                case Skin(enumParam449):
-                    enumParam2 = enumParam449;
-                case Head(enumParam450):
-                    enumParam2 = enumParam450;
-                case Aspect(enumParam451):
-                    enumParam2 = enumParam451;
-                case BossRushStatueUnlock(enumParam452):
-                    enumParam2 = enumParam452;
+                case Consumable(id):
+                    enumParam2 = id;
+                case PreciousLoot(id):
+                    enumParam2 = id;
+                case Meta(id):
+                    enumParam2 = id;
+                case Perk(id):
+                    enumParam2 = id;
+                case Skin(id):
+                    enumParam2 = id;
+                case Head(id):
+                    enumParam2 = id;
+                case Aspect(id):
+                    enumParam2 = id;
+                case BossRushStatueUnlock(id):
+                    enumParam2 = id;
             }
             hasBr = enumParam2 == "QuarterUp";
         } else {
             hasBr = true;
         }
         switch (this.ii.kind) {
-            case Weapon(enumParam393):
-                enumParam2 = enumParam393;
-            case Active(enumParam394):
-                enumParam2 = enumParam394;
-            case Talisman(enumParam395):
-                enumParam2 = enumParam395;
-            case BagItem(enumParam396):
-                enumParam2 = enumParam396;
+            case Weapon(id):
+                enumParam2 = id;
+            case Active(id):
+                enumParam2 = id;
+            case Talisman(id):
+                enumParam2 = id;
+            case BagItem(id):
+                enumParam2 = id;
             case __D_Passive:
                 enumParam2 = null;
-            case Consumable(enumParam397):
-                enumParam2 = enumParam397;
-            case PreciousLoot(enumParam398):
-                enumParam2 = enumParam398;
-            case Meta(enumParam399):
-                enumParam2 = enumParam399;
-            case Perk(enumParam400):
-                enumParam2 = enumParam400;
-            case Skin(enumParam401):
-                enumParam2 = enumParam401;
-            case Head(enumParam402):
-                enumParam2 = enumParam402;
-            case Aspect(enumParam403):
-                enumParam2 = enumParam403;
-            case BossRushStatueUnlock(enumParam404):
-                enumParam2 = enumParam404;
+            case Consumable(id):
+                enumParam2 = id;
+            case PreciousLoot(id):
+                enumParam2 = id;
+            case Meta(id):
+                enumParam2 = id;
+            case Perk(id):
+                enumParam2 = id;
+            case Skin(id):
+                enumParam2 = id;
+            case Head(id):
+                enumParam2 = id;
+            case Aspect(id):
+                enumParam2 = id;
+            case BossRushStatueUnlock(id):
+                enumParam2 = id;
         }
         var enumParam3: String = "AnyUp";
         if (enumParam2 != "AnyUp") {
             switch (this.ii.kind) {
-                case Weapon(enumParam453):
-                    enumParam3 = enumParam453;
-                case Active(enumParam454):
-                    enumParam3 = enumParam454;
-                case Talisman(enumParam455):
-                    enumParam3 = enumParam455;
-                case BagItem(enumParam456):
-                    enumParam3 = enumParam456;
+                case Weapon(id):
+                    enumParam3 = id;
+                case Active(id):
+                    enumParam3 = id;
+                case Talisman(id):
+                    enumParam3 = id;
+                case BagItem(id):
+                    enumParam3 = id;
                 case __D_Passive:
                     enumParam3 = null;
-                case Consumable(enumParam457):
-                    enumParam3 = enumParam457;
-                case PreciousLoot(enumParam458):
-                    enumParam3 = enumParam458;
-                case Meta(enumParam459):
-                    enumParam3 = enumParam459;
-                case Perk(enumParam460):
-                    enumParam3 = enumParam460;
-                case Skin(enumParam461):
-                    enumParam3 = enumParam461;
-                case Head(enumParam462):
-                    enumParam3 = enumParam462;
-                case Aspect(enumParam463):
-                    enumParam3 = enumParam463;
-                case BossRushStatueUnlock(enumParam464):
-                    enumParam3 = enumParam464;
+                case Consumable(id):
+                    enumParam3 = id;
+                case PreciousLoot(id):
+                    enumParam3 = id;
+                case Meta(id):
+                    enumParam3 = id;
+                case Perk(id):
+                    enumParam3 = id;
+                case Skin(id):
+                    enumParam3 = id;
+                case Head(id):
+                    enumParam3 = id;
+                case Aspect(id):
+                    enumParam3 = id;
+                case BossRushStatueUnlock(id):
+                    enumParam3 = id;
             }
             flag3 = enumParam3 == "BTUp";
         } else {
@@ -2689,32 +2689,32 @@ class TierSelect extends Process {
         }
         if (!flag3) {
             switch (this.ii.kind) {
-                case Weapon(enumParam465):
-                    enumParam3 = enumParam465;
-                case Active(enumParam466):
-                    enumParam3 = enumParam466;
-                case Talisman(enumParam467):
-                    enumParam3 = enumParam467;
-                case BagItem(enumParam468):
-                    enumParam3 = enumParam468;
+                case Weapon(id):
+                    enumParam3 = id;
+                case Active(id):
+                    enumParam3 = id;
+                case Talisman(id):
+                    enumParam3 = id;
+                case BagItem(id):
+                    enumParam3 = id;
                 case __D_Passive:
                     enumParam3 = null;
-                case Consumable(enumParam469):
-                    enumParam3 = enumParam469;
-                case PreciousLoot(enumParam470):
-                    enumParam3 = enumParam470;
-                case Meta(enumParam471):
-                    enumParam3 = enumParam471;
-                case Perk(enumParam472):
-                    enumParam3 = enumParam472;
-                case Skin(enumParam473):
-                    enumParam3 = enumParam473;
-                case Head(enumParam474):
-                    enumParam3 = enumParam474;
-                case Aspect(enumParam475):
-                    enumParam3 = enumParam475;
-                case BossRushStatueUnlock(enumParam476):
-                    enumParam3 = enumParam476;
+                case Consumable(id):
+                    enumParam3 = id;
+                case PreciousLoot(id):
+                    enumParam3 = id;
+                case Meta(id):
+                    enumParam3 = id;
+                case Perk(id):
+                    enumParam3 = id;
+                case Skin(id):
+                    enumParam3 = id;
+                case Head(id):
+                    enumParam3 = id;
+                case Aspect(id):
+                    enumParam3 = id;
+                case BossRushStatueUnlock(id):
+                    enumParam3 = id;
             }
             flag4 = enumParam3 == "TSUp";
         } else {
@@ -2722,94 +2722,94 @@ class TierSelect extends Process {
         }
         if (!flag4) {
             switch (this.ii.kind) {
-                case Weapon(enumParam477):
-                    enumParam3 = enumParam477;
-                case Active(enumParam478):
-                    enumParam3 = enumParam478;
-                case Talisman(enumParam479):
-                    enumParam3 = enumParam479;
-                case BagItem(enumParam480):
-                    enumParam3 = enumParam480;
+                case Weapon(id):
+                    enumParam3 = id;
+                case Active(id):
+                    enumParam3 = id;
+                case Talisman(id):
+                    enumParam3 = id;
+                case BagItem(id):
+                    enumParam3 = id;
                 case __D_Passive:
                     enumParam3 = null;
-                case Consumable(enumParam481):
-                    enumParam3 = enumParam481;
-                case PreciousLoot(enumParam482):
-                    enumParam3 = enumParam482;
-                case Meta(enumParam483):
-                    enumParam3 = enumParam483;
-                case Perk(enumParam484):
-                    enumParam3 = enumParam484;
-                case Skin(enumParam485):
-                    enumParam3 = enumParam485;
-                case Head(enumParam486):
-                    enumParam3 = enumParam486;
-                case Aspect(enumParam487):
-                    enumParam3 = enumParam487;
-                case BossRushStatueUnlock(enumParam488):
-                    enumParam3 = enumParam488;
+                case Consumable(id):
+                    enumParam3 = id;
+                case PreciousLoot(id):
+                    enumParam3 = id;
+                case Meta(id):
+                    enumParam3 = id;
+                case Perk(id):
+                    enumParam3 = id;
+                case Skin(id):
+                    enumParam3 = id;
+                case Head(id):
+                    enumParam3 = id;
+                case Aspect(id):
+                    enumParam3 = id;
+                case BossRushStatueUnlock(id):
+                    enumParam3 = id;
             }
             hasTa = enumParam3 == "QuarterUp";
         } else {
             hasTa = true;
         }
         switch (this.ii.kind) {
-            case Weapon(enumParam405):
-                enumParam3 = enumParam405;
-            case Active(enumParam406):
-                enumParam3 = enumParam406;
-            case Talisman(enumParam407):
-                enumParam3 = enumParam407;
-            case BagItem(enumParam408):
-                enumParam3 = enumParam408;
+            case Weapon(id):
+                enumParam3 = id;
+            case Active(id):
+                enumParam3 = id;
+            case Talisman(id):
+                enumParam3 = id;
+            case BagItem(id):
+                enumParam3 = id;
             case __D_Passive:
                 enumParam3 = null;
-            case Consumable(enumParam409):
-                enumParam3 = enumParam409;
-            case PreciousLoot(enumParam410):
-                enumParam3 = enumParam410;
-            case Meta(enumParam411):
-                enumParam3 = enumParam411;
-            case Perk(enumParam412):
-                enumParam3 = enumParam412;
-            case Skin(enumParam413):
-                enumParam3 = enumParam413;
-            case Head(enumParam414):
-                enumParam3 = enumParam414;
-            case Aspect(enumParam415):
-                enumParam3 = enumParam415;
-            case BossRushStatueUnlock(enumParam416):
-                enumParam3 = enumParam416;
+            case Consumable(id):
+                enumParam3 = id;
+            case PreciousLoot(id):
+                enumParam3 = id;
+            case Meta(id):
+                enumParam3 = id;
+            case Perk(id):
+                enumParam3 = id;
+            case Skin(id):
+                enumParam3 = id;
+            case Head(id):
+                enumParam3 = id;
+            case Aspect(id):
+                enumParam3 = id;
+            case BossRushStatueUnlock(id):
+                enumParam3 = id;
         }
         var enumParam4: String = "AnyUp";
         if (enumParam3 != "AnyUp") {
             switch (this.ii.kind) {
-                case Weapon(enumParam489):
-                    enumParam4 = enumParam489;
-                case Active(enumParam490):
-                    enumParam4 = enumParam490;
-                case Talisman(enumParam491):
-                    enumParam4 = enumParam491;
-                case BagItem(enumParam492):
-                    enumParam4 = enumParam492;
+                case Weapon(id):
+                    enumParam4 = id;
+                case Active(id):
+                    enumParam4 = id;
+                case Talisman(id):
+                    enumParam4 = id;
+                case BagItem(id):
+                    enumParam4 = id;
                 case __D_Passive:
                     enumParam4 = null;
-                case Consumable(enumParam493):
-                    enumParam4 = enumParam493;
-                case PreciousLoot(enumParam494):
-                    enumParam4 = enumParam494;
-                case Meta(enumParam495):
-                    enumParam4 = enumParam495;
-                case Perk(enumParam496):
-                    enumParam4 = enumParam496;
-                case Skin(enumParam497):
-                    enumParam4 = enumParam497;
-                case Head(enumParam498):
-                    enumParam4 = enumParam498;
-                case Aspect(enumParam499):
-                    enumParam4 = enumParam499;
-                case BossRushStatueUnlock(enumParam500):
-                    enumParam4 = enumParam500;
+                case Consumable(id):
+                    enumParam4 = id;
+                case PreciousLoot(id):
+                    enumParam4 = id;
+                case Meta(id):
+                    enumParam4 = id;
+                case Perk(id):
+                    enumParam4 = id;
+                case Skin(id):
+                    enumParam4 = id;
+                case Head(id):
+                    enumParam4 = id;
+                case Aspect(id):
+                    enumParam4 = id;
+                case BossRushStatueUnlock(id):
+                    enumParam4 = id;
             }
             flag5 = enumParam4 == "TSUp";
         } else {
@@ -2817,32 +2817,32 @@ class TierSelect extends Process {
         }
         if (!flag5) {
             switch (this.ii.kind) {
-                case Weapon(enumParam501):
-                    enumParam4 = enumParam501;
-                case Active(enumParam502):
-                    enumParam4 = enumParam502;
-                case Talisman(enumParam503):
-                    enumParam4 = enumParam503;
-                case BagItem(enumParam504):
-                    enumParam4 = enumParam504;
+                case Weapon(id):
+                    enumParam4 = id;
+                case Active(id):
+                    enumParam4 = id;
+                case Talisman(id):
+                    enumParam4 = id;
+                case BagItem(id):
+                    enumParam4 = id;
                 case __D_Passive:
                     enumParam4 = null;
-                case Consumable(enumParam505):
-                    enumParam4 = enumParam505;
-                case PreciousLoot(enumParam506):
-                    enumParam4 = enumParam506;
-                case Meta(enumParam507):
-                    enumParam4 = enumParam507;
-                case Perk(enumParam508):
-                    enumParam4 = enumParam508;
-                case Skin(enumParam509):
-                    enumParam4 = enumParam509;
-                case Head(enumParam510):
-                    enumParam4 = enumParam510;
-                case Aspect(enumParam511):
-                    enumParam4 = enumParam511;
-                case BossRushStatueUnlock(enumParam512):
-                    enumParam4 = enumParam512;
+                case Consumable(id):
+                    enumParam4 = id;
+                case PreciousLoot(id):
+                    enumParam4 = id;
+                case Meta(id):
+                    enumParam4 = id;
+                case Perk(id):
+                    enumParam4 = id;
+                case Skin(id):
+                    enumParam4 = id;
+                case Head(id):
+                    enumParam4 = id;
+                case Aspect(id):
+                    enumParam4 = id;
+                case BossRushStatueUnlock(id):
+                    enumParam4 = id;
             }
             flag6 = enumParam4 == "BSUp";
         } else {
@@ -2850,32 +2850,32 @@ class TierSelect extends Process {
         }
         if (!flag6) {
             switch (this.ii.kind) {
-                case Weapon(enumParam513):
-                    enumParam4 = enumParam513;
-                case Active(enumParam514):
-                    enumParam4 = enumParam514;
-                case Talisman(enumParam515):
-                    enumParam4 = enumParam515;
-                case BagItem(enumParam516):
-                    enumParam4 = enumParam516;
+                case Weapon(id):
+                    enumParam4 = id;
+                case Active(id):
+                    enumParam4 = id;
+                case Talisman(id):
+                    enumParam4 = id;
+                case BagItem(id):
+                    enumParam4 = id;
                 case __D_Passive:
                     enumParam4 = null;
-                case Consumable(enumParam517):
-                    enumParam4 = enumParam517;
-                case PreciousLoot(enumParam518):
-                    enumParam4 = enumParam518;
-                case Meta(enumParam519):
-                    enumParam4 = enumParam519;
-                case Perk(enumParam520):
-                    enumParam4 = enumParam520;
-                case Skin(enumParam521):
-                    enumParam4 = enumParam521;
-                case Head(enumParam522):
-                    enumParam4 = enumParam522;
-                case Aspect(enumParam523):
-                    enumParam4 = enumParam523;
-                case BossRushStatueUnlock(enumParam524):
-                    enumParam4 = enumParam524;
+                case Consumable(id):
+                    enumParam4 = id;
+                case PreciousLoot(id):
+                    enumParam4 = id;
+                case Meta(id):
+                    enumParam4 = id;
+                case Perk(id):
+                    enumParam4 = id;
+                case Skin(id):
+                    enumParam4 = id;
+                case Head(id):
+                    enumParam4 = id;
+                case Aspect(id):
+                    enumParam4 = id;
+                case BossRushStatueUnlock(id):
+                    enumParam4 = id;
             }
             hasSu = enumParam4 == "QuarterUp";
         } else {
@@ -2888,7 +2888,7 @@ class TierSelect extends Process {
             }
         }
         this.fTier.onBeforeReflow = function(): Void {
-            var enumParam5: String;
+            var kindId: String;
             var flag7: Bool;
             this.fTier.removeChildren();
             var fTier3: h2d.Flow = this.fTier;
@@ -2900,62 +2900,62 @@ class TierSelect extends Process {
             }
             var nativeArray: Float = customStageWidth * (cast(v02, Float) * 0.01);
             switch (this.ii.kind) {
-                case Weapon(enumParam128):
-                    enumParam5 = enumParam128;
-                case Active(enumParam129):
-                    enumParam5 = enumParam129;
-                case Talisman(enumParam130):
-                    enumParam5 = enumParam130;
-                case BagItem(enumParam131):
-                    enumParam5 = enumParam131;
+                case Weapon(id):
+                    kindId = id;
+                case Active(id):
+                    kindId = id;
+                case Talisman(id):
+                    kindId = id;
+                case BagItem(id):
+                    kindId = id;
                 case __D_Passive:
-                    enumParam5 = null;
-                case Consumable(enumParam132):
-                    enumParam5 = enumParam132;
-                case PreciousLoot(enumParam133):
-                    enumParam5 = enumParam133;
-                case Meta(enumParam134):
-                    enumParam5 = enumParam134;
-                case Perk(enumParam135):
-                    enumParam5 = enumParam135;
-                case Skin(enumParam136):
-                    enumParam5 = enumParam136;
-                case Head(enumParam137):
-                    enumParam5 = enumParam137;
-                case Aspect(enumParam138):
-                    enumParam5 = enumParam138;
-                case BossRushStatueUnlock(enumParam139):
-                    enumParam5 = enumParam139;
+                    kindId = null;
+                case Consumable(id):
+                    kindId = id;
+                case PreciousLoot(id):
+                    kindId = id;
+                case Meta(id):
+                    kindId = id;
+                case Perk(id):
+                    kindId = id;
+                case Skin(id):
+                    kindId = id;
+                case Head(id):
+                    kindId = id;
+                case Aspect(id):
+                    kindId = id;
+                case BossRushStatueUnlock(id):
+                    kindId = id;
             }
             var enumParam6: String = "AnyUp";
-            if (enumParam5 != "AnyUp") {
+            if (kindId != "AnyUp") {
                 switch (this.ii.kind) {
-                    case Weapon(enumParam140):
-                        enumParam6 = enumParam140;
-                    case Active(enumParam141):
-                        enumParam6 = enumParam141;
-                    case Talisman(enumParam142):
-                        enumParam6 = enumParam142;
-                    case BagItem(enumParam143):
-                        enumParam6 = enumParam143;
+                    case Weapon(id):
+                        enumParam6 = id;
+                    case Active(id):
+                        enumParam6 = id;
+                    case Talisman(id):
+                        enumParam6 = id;
+                    case BagItem(id):
+                        enumParam6 = id;
                     case __D_Passive:
                         enumParam6 = null;
-                    case Consumable(enumParam144):
-                        enumParam6 = enumParam144;
-                    case PreciousLoot(enumParam145):
-                        enumParam6 = enumParam145;
-                    case Meta(enumParam146):
-                        enumParam6 = enumParam146;
-                    case Perk(enumParam147):
-                        enumParam6 = enumParam147;
-                    case Skin(enumParam148):
-                        enumParam6 = enumParam148;
-                    case Head(enumParam149):
-                        enumParam6 = enumParam149;
-                    case Aspect(enumParam150):
-                        enumParam6 = enumParam150;
-                    case BossRushStatueUnlock(enumParam151):
-                        enumParam6 = enumParam151;
+                    case Consumable(id):
+                        enumParam6 = id;
+                    case PreciousLoot(id):
+                        enumParam6 = id;
+                    case Meta(id):
+                        enumParam6 = id;
+                    case Perk(id):
+                        enumParam6 = id;
+                    case Skin(id):
+                        enumParam6 = id;
+                    case Head(id):
+                        enumParam6 = id;
+                    case Aspect(id):
+                        enumParam6 = id;
+                    case BossRushStatueUnlock(id):
+                        enumParam6 = id;
                 }
                 flag7 = enumParam6 == "QuarterUp";
             } else {
@@ -2995,11 +2995,11 @@ class TierSelect extends Process {
     }
 
     public function get_tiersWid(): Int {
-        var enumParam: String;
+        var kindId: String;
         var flag: Bool;
-        enumParam = this.ii.getKindId();
+        kindId = this.ii.getKindId();
         var enumParam2: String = "AnyUp";
-        if (enumParam != "AnyUp") {
+        if (kindId != "AnyUp") {
             flag = this.ii.getKindId() == "QuarterUp";
         } else {
             flag = true;
@@ -3130,39 +3130,39 @@ class TierSelect extends Process {
     }
 
     public function validate(): Void {
-        var enumParam: String;
+        var kindId: String;
         this.select(this.curTierId);
         this.hero.applyItemPickEffect(this.sourceEnt, this.tiers[this.curTierId].ii);
         var iiKind: tool.InventItemKind = this.tiers[this.curTierId].ii.kind;
         switch (iiKind) {
-            case Weapon(enumParam88):
-                enumParam = enumParam88;
-            case Active(enumParam89):
-                enumParam = enumParam89;
-            case Talisman(enumParam90):
-                enumParam = enumParam90;
-            case BagItem(enumParam91):
-                enumParam = enumParam91;
+            case Weapon(id):
+                kindId = id;
+            case Active(id):
+                kindId = id;
+            case Talisman(id):
+                kindId = id;
+            case BagItem(id):
+                kindId = id;
             case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam92):
-                enumParam = enumParam92;
-            case PreciousLoot(enumParam93):
-                enumParam = enumParam93;
-            case Meta(enumParam94):
-                enumParam = enumParam94;
-            case Perk(enumParam95):
-                enumParam = enumParam95;
-            case Skin(enumParam96):
-                enumParam = enumParam96;
-            case Head(enumParam97):
-                enumParam = enumParam97;
-            case Aspect(enumParam98):
-                enumParam = enumParam98;
-            case BossRushStatueUnlock(enumParam99):
-                enumParam = enumParam99;
+                kindId = null;
+            case Consumable(id):
+                kindId = id;
+            case PreciousLoot(id):
+                kindId = id;
+            case Meta(id):
+                kindId = id;
+            case Perk(id):
+                kindId = id;
+            case Skin(id):
+                kindId = id;
+            case Head(id):
+                kindId = id;
+            case Aspect(id):
+                kindId = id;
+            case BossRushStatueUnlock(id):
+                kindId = id;
         }
-        pr.Game.ME.data.tierDistribution.registerPick(enumParam, null);
+        pr.Game.ME.data.tierDistribution.registerPick(kindId, null);
         this.closing = true;
         if (pr.Game.ME != null) {
             pr.Game.ME.hud.hideBuffs();
@@ -3395,7 +3395,7 @@ class TierSelect extends Process {
         var flag3: Bool;
         var flag4: Bool;
         var isDownDir: Bool;
-        var flag5: Bool;
+        var notIsDownDir: Bool;
     var rtMotionDefault: Bool;
         var controller2: tool.Controller.ControllerAccess = this.controller;
         var isDownDir2: Bool = controller2.isDownDir(13);
@@ -3403,8 +3403,8 @@ class TierSelect extends Process {
             var controller3: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction: Int = 11;
             isDownDir = controller3.isDownDir(11);
-            flag5 = !isDownDir;
-            isDownDir = flag5;
+            notIsDownDir = !isDownDir;
+            isDownDir = notIsDownDir;
         } else {
             rtMotionDefault = false;
             isDownDir = rtMotionDefault;

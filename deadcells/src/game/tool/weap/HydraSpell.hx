@@ -54,11 +54,11 @@ class HydraSpell extends tool.Cooldown.Weapon {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, super.get_curSkillInf().canCrit);
         var owner: en.Hero = this.owner;
-        var value: Null<Float> = 0.8 + Math.random() * 0.09999999999999998;
-        if (value == null) {
-            value = 1.0;
+        var rand: Null<Float> = 0.8 + Math.random() * 0.09999999999999998;
+        if (rand == null) {
+            rand = 1.0;
         }
-        var b: en.Bullet = new en.Bullet(owner, atk, ang, value, "smallArrow");
+        var b: en.Bullet = new en.Bullet(owner, atk, ang, rand, "smallArrow");
         b.init();
         if (super.get_cycle() == 6) {
             b.spr.get_anim().play("shamanicIncenseProjectileEnd", null, null).loop(null);
@@ -81,8 +81,8 @@ class HydraSpell extends tool.Cooldown.Weapon {
             value2 = 1.0;
         }
         b.removeAllLights(true);
-        var value3: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(glowColor, 1.2 * cast(value2, Float), 5.0 * value3, 0.35);
+        var rand2: Float = 0.9 + Math.random() * 0.20000000000000007;
+        b.createLight(glowColor, 1.2 * cast(value2, Float), 5.0 * rand2, 0.35);
         b.removeAmmoDrop();
         b.canStickInWall = false;
         b.onBlock = (e) -> b.destroy();
@@ -100,15 +100,15 @@ class HydraSpell extends tool.Cooldown.Weapon {
         }
         var assetsFxWeapon: SpriteLib = Assets.fxWeapon;
         var propsHitFx: String = super.get_curSkillInf().props.hitFx;
-        var n: Null<Int> = 1;
+        var plays: Null<Int> = 1;
         var isLastCycle: Null<Bool> = this.isLastCycle();
         var rtSmooth: Null<Bool> = null;
         var ownerSpr: h2d.Object = this.owner.spr;
         if (isLastCycle == null) {
             isLastCycle = false;
         }
-        if (n == null) {
-            n = 99999;
+        if (plays == null) {
+            plays = 99999;
         }
         var hSprite: HSprite = new HSprite(assetsFxWeapon, propsHitFx, 0);
         if (ownerSpr != null) {
@@ -122,7 +122,7 @@ class HydraSpell extends tool.Cooldown.Weapon {
         if (rtSmooth != null) {
             hSprite.smooth = rtSmooth;
         }
-        hSprite.get_anim().play(propsHitFx, n, null);
+        hSprite.get_anim().play(propsHitFx, plays, null);
         if (cast(isLastCycle, Bool)) {
             hSprite.get_anim().killAfterPlay();
         }

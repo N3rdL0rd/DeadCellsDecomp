@@ -38,12 +38,12 @@ class Heal extends Power {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
-        var value: Float = this.tick * this.cd.baseFps;
+        var frames: Float = this.tick * this.cd.baseFps;
         var flag: Bool;
         if (cd2.has("tick")) {
             flag = true;
         } else {
-            cd2.setF("tick", value, false);
+            cd2.setF("tick", frames, false);
             flag = false;
         }
         if (!flag) {

@@ -49,12 +49,12 @@ class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
             flag = false;
         } else {
             var cd2: tool.Cooldown = this.cd;
-            var value: Float = 0.03 * this.cd.baseFps;
+            var frames: Float = 0.03 * this.cd.baseFps;
             var flag2: Bool;
             if (cd2.has("wallFx")) {
                 flag2 = true;
             } else {
-                cd2.setF("wallFx", value, false);
+                cd2.setF("wallFx", frames, false);
                 flag2 = false;
             }
             flag = !flag2;

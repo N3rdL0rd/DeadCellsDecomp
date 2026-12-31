@@ -257,19 +257,19 @@ class GameCinematic extends Process {
             if (!dh.all[i].out) {
                 var item: Float;
                 item = cast(dh.all[i].item, Float);
-                var n2: Int;
-                n2 = Std.int(item / 24.0);
-                item3 = (item - n2 * 24) / 24.0;
+                var cx: Int;
+                cx = Std.int(item / 24.0);
+                item3 = (item - cx * 24) / 24.0;
                 var hasColl: Bool;
-                if (!(lMap.hasColl(n2, cy))) {
-                    var n3: Int;
-                    n3 = (item3 > 0.5 ? n2 + 1 : n2 - 1);
-                    hasColl = lMap.hasColl(n3, cy);
+                if (!(lMap.hasColl(cx, cy))) {
+                    var cx2: Int;
+                    cx2 = (item3 > 0.5 ? cx + 1 : cx - 1);
+                    hasColl = lMap.hasColl(cx2, cy);
                 } else {
                     hasColl = true;
                 }
                 if (!hasColl) {
-                    flag = !(lMap.hasColl(n2, cy + 1));
+                    flag = !(lMap.hasColl(cx, cy + 1));
                 } else {
                     flag = true;
                 }

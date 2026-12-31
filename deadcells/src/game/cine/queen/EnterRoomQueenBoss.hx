@@ -32,8 +32,8 @@ class EnterRoomQueenBoss extends GameCinematic {
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
         pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
         var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var n: Int = Std.int(customStageWidth - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
-        var rpX: Float = n;
+        var rpX2: Int = Std.int(customStageWidth - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+        var rpX: Float = rpX2;
         nameBossTxt.x = rpX;
         var customStageHeight: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         nameBossTxt.y = customStageHeight * 0.18;
@@ -49,12 +49,12 @@ class EnterRoomQueenBoss extends GameCinematic {
             if (queen2._infos == null) {
                 queen2._infos = Data.mob.byId.get(queen2.type);
             }
-            var get2: hxd.res.Sound = tool.MusicManager.get(queen2._infos.props.combatMusic, null);
+            var loop: hxd.res.Sound = tool.MusicManager.get(queen2._infos.props.combatMusic, null);
             var queen3: en.mob.boss.Queen = this.queen;
             if (queen3._infos == null) {
                 queen3._infos = Data.mob.byId.get(queen3.type);
             }
-            me.overrideMusic(get2, tool.MusicManager.get(queen3._infos.props.combatMusicIntro, null), null);
+            me.overrideMusic(loop, tool.MusicManager.get(queen3._infos.props.combatMusicIntro, null), null);
             musicChanged = true;
         }
         this.queen.setHeadPosition(en.mob.boss.HeadPosition.Normal, 0.5);
@@ -189,12 +189,12 @@ class EnterRoomQueenBoss extends GameCinematic {
         if (arg0Queen._infos == null) {
             arg0Queen._infos = Data.mob.byId.get(arg0Queen.type);
         }
-        var get2: hxd.res.Sound = tool.MusicManager.get(arg0Queen._infos.props.combatMusic, null);
+        var loop: hxd.res.Sound = tool.MusicManager.get(arg0Queen._infos.props.combatMusic, null);
         var arg0Queen2: en.mob.boss.Queen = this.queen;
         if (arg0Queen2._infos == null) {
             arg0Queen2._infos = Data.mob.byId.get(arg0Queen2.type);
         }
-        me2.overrideMusic(get2, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
+        me2.overrideMusic(loop, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
                     this.cm.__add(function(): Void {
         musicChanged = true;
@@ -256,12 +256,12 @@ class EnterRoomQueenBoss extends GameCinematic {
         if (arg0Queen._infos == null) {
             arg0Queen._infos = Data.mob.byId.get(arg0Queen.type);
         }
-        var get2: hxd.res.Sound = tool.MusicManager.get(arg0Queen._infos.props.combatMusic, null);
+        var loop: hxd.res.Sound = tool.MusicManager.get(arg0Queen._infos.props.combatMusic, null);
         var arg0Queen2: en.mob.boss.Queen = this.queen;
         if (arg0Queen2._infos == null) {
             arg0Queen2._infos = Data.mob.byId.get(arg0Queen2.type);
         }
-        me2.overrideMusic(get2, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
+        me2.overrideMusic(loop, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
                     this.cm.__add(function(): Void {
         musicChanged = true;
@@ -310,12 +310,12 @@ class EnterRoomQueenBoss extends GameCinematic {
         if (arg0Queen._infos == null) {
             arg0Queen._infos = Data.mob.byId.get(arg0Queen.type);
         }
-        var get2: hxd.res.Sound = tool.MusicManager.get(arg0Queen._infos.props.combatMusic, null);
+        var loop: hxd.res.Sound = tool.MusicManager.get(arg0Queen._infos.props.combatMusic, null);
         var arg0Queen2: en.mob.boss.Queen = this.queen;
         if (arg0Queen2._infos == null) {
             arg0Queen2._infos = Data.mob.byId.get(arg0Queen2.type);
         }
-        me2.overrideMusic(get2, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
+        me2.overrideMusic(loop, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
             }
             this.cm.__add(function(): Void {

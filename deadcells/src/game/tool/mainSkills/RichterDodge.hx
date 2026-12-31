@@ -37,12 +37,12 @@ class RichterDodge extends tool.mainSkills.Dodge {
                 var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
                 var cx2: Int;
                 cx2 = hero.cx;
-                var n: Int;
-                n = hero.cy + 1;
+                var belowHeroCy: Int;
+                belowHeroCy = hero.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[cx2 + n * levelMap2.wid] & 1 != 0 : true) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowHeroCy >= 0 && belowHeroCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowHeroCy * levelMap2.wid] & 1 != 0 : true) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
@@ -77,11 +77,11 @@ class RichterDodge extends tool.mainSkills.Dodge {
         var frames: Float = 1.0 - this.cd._getRatio(this.cd.key("active"));
         var flag: Bool;
         if (frames > 0.2) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("active"));
-            if (get2 == null) {
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("active"));
+            if (toolCdInst == null) {
                 frames = 0.0;
             } else {
-                frames = get2.frames;
+                frames = toolCdInst.frames;
             }
             frames /= this.cd.baseFps;
             flag = frames > 0.05;
@@ -113,8 +113,8 @@ class RichterDodge extends tool.mainSkills.Dodge {
             hero2.tutoTip.hide();
         }
         var heroController: tool.Controller.ControllerAccess = this.hero.controller;
-        var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-        var axisValue: Float = heroController.axisValue(11, 13, heroController.getMovementSticks(null), heroController.leftDeadZone, n);
+        var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+        var axisValue: Float = heroController.axisValue(11, 13, heroController.getMovementSticks(null), heroController.leftDeadZone, scale);
         if (axisValue < 0.0) {
             var hero5: en.Hero = this.hero;
             if (hero5.onDirChange != null && hero5.dir != -1) {
@@ -123,8 +123,8 @@ class RichterDodge extends tool.mainSkills.Dodge {
             @:bypassAccessor hero5.dir = -1;
         } else {
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
-            var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-            var axisValue2: Float = heroController2.axisValue(11, 13, heroController2.getMovementSticks(null), heroController2.leftDeadZone, n2);
+            var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var axisValue2: Float = heroController2.axisValue(11, 13, heroController2.getMovementSticks(null), heroController2.leftDeadZone, scale);
             if (axisValue2 > 0.0) {
                 var hero6: en.Hero;
                 hero6 = this.hero;
@@ -167,14 +167,14 @@ class RichterDodge extends tool.mainSkills.Dodge {
             }
         }
         if (flag) {
-            var map2: LevelMap = this.hero._level.map;
-            var n4: Int = this.hero.cx + (this.hero.cy - 3) * map2.wid;
+            var levelMap: LevelMap = this.hero._level.map;
+            var cellIdx: Int = this.hero.cx + (this.hero.cy - 3) * levelMap.wid;
             var flag2: Bool;
-            if (n4 >= map2.fastSpots.length) {
+            if (cellIdx >= levelMap.fastSpots.length) {
                 flag2 = false;
             } else {
                 var fastSpot: SpotFlags;
-                fastSpot = map2.fastSpots[n4];
+                fastSpot = levelMap.fastSpots[cellIdx];
                 var spotK: Int = 1;
                 if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag2 = true; } else { flag2 = false; }
             }
@@ -183,14 +183,14 @@ class RichterDodge extends tool.mainSkills.Dodge {
                 this.hero.cancelVelocities();
                 this.hero.dy = -0.5;
             }
-            var map3: LevelMap = this.hero._level.map;
-            var n5: Int = this.hero.cx + (this.hero.cy - 2) * map3.wid;
+            var levelMap2: LevelMap = this.hero._level.map;
+            var cellIdx2: Int = this.hero.cx + (this.hero.cy - 2) * levelMap2.wid;
             var flag3: Bool;
-            if (n5 >= map3.fastSpots.length) {
+            if (cellIdx2 >= levelMap2.fastSpots.length) {
                 flag3 = false;
             } else {
                 var fastSpot2: SpotFlags;
-                fastSpot2 = map3.fastSpots[n5];
+                fastSpot2 = levelMap2.fastSpots[cellIdx2];
                 var spotK2: Int = 1;
                 if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag3 = true; } else { flag3 = false; }
             }
@@ -246,21 +246,21 @@ class RichterDodge extends tool.mainSkills.Dodge {
                     if (e2 == null) {
                         flag = false;
                     } else {
-                        var value: Float;
+                        var distSq: Float;
                         if (e2 == null) {
-                            value = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var value2: Float;
-                            value2 = (hero3.cx + hero3.xr) * 24.0;
-                            var value3: Float;
-                            value3 = (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5;
-                            var value4: Float;
-                            value4 = (e2.cx + e2.xr) * 24.0;
-                            var value5: Float;
-                            value5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                            value = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5);
+                            var heroX: Float;
+                            heroX = (hero3.cx + hero3.xr) * 24.0;
+                            var heroCenterY: Float;
+                            heroCenterY = (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5;
+                            var eX: Float;
+                            eX = (e2.cx + e2.xr) * 24.0;
+                            var eCenterY: Float;
+                            eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                            distSq = (heroX - eX) * (heroX - eX) + (heroCenterY - eCenterY) * (heroCenterY - eCenterY);
                         }
-                        flag = value <= (hero3.radius + e2.radius) * (hero3.radius + e2.radius);
+                        flag = distSq <= (hero3.radius + e2.radius) * (hero3.radius + e2.radius);
                     }
                 } else {
                     flag = false;
@@ -272,25 +272,25 @@ class RichterDodge extends tool.mainSkills.Dodge {
                 }
             }
         }
-        var map2: LevelMap = this.hero._level.map;
+        var levelMap: LevelMap = this.hero._level.map;
         var heroCx: Int = this.hero.cx;
         var heroCy: Int = this.hero.cy;
         var flag2: Bool;
-        if (map2.hasColl(heroCx, heroCy)) {
-            var map3: LevelMap = this.hero._level.map;
+        if (levelMap.hasColl(heroCx, heroCy)) {
+            var levelMap: LevelMap = this.hero._level.map;
             var heroCx2: Int = this.hero.cx;
             var heroCy2: Int = this.hero.cy;
-            flag2 = heroCx2 >= 0 && heroCx2 < map3.wid && heroCy2 >= 0 && heroCy2 < map3.hei && map3.collisions[heroCx2 + heroCy2 * map3.wid] & 64 != 0;
+            flag2 = heroCx2 >= 0 && heroCx2 < levelMap.wid && heroCy2 >= 0 && heroCy2 < levelMap.hei && levelMap.collisions[heroCx2 + heroCy2 * levelMap.wid] & 64 != 0;
         } else {
             flag2 = false;
         }
         var hasCollEq: Bool;
         if (flag2) {
             this.extendDodgeRoll(0.1);
-            var map5: LevelMap = this.hero._level.map;
-            var n: Int = this.hero.cx + this.hero.dir;
+            var levelMap: LevelMap = this.hero._level.map;
+            var cx: Int = this.hero.cx + this.hero.dir;
             var heroCy3: Int = this.hero.cy;
-            hasCollEq = map5.hasCollEq(n, heroCy3, 225, 1);
+            hasCollEq = levelMap.hasCollEq(cx, heroCy3, 225, 1);
         } else {
             this.applyEndDodgeMovement();
             this.hero.hasGravity = true;
@@ -298,10 +298,10 @@ class RichterDodge extends tool.mainSkills.Dodge {
         }
         var flag3: Bool;
         if (hasCollEq) {
-            var map4: LevelMap = this.hero._level.map;
+            var levelMap: LevelMap = this.hero._level.map;
             var n2: Int = this.hero.cx + this.hero.dir;
             var heroCy4: Int = this.hero.cy;
-            flag3 = !(n2 >= 0 && n2 < map4.wid && heroCy4 >= 0 && heroCy4 < map4.hei && map4.collisions[n2 + heroCy4 * map4.wid] & 64 != 0);
+            flag3 = !(n2 >= 0 && n2 < levelMap.wid && heroCy4 >= 0 && heroCy4 < levelMap.hei && levelMap.collisions[n2 + heroCy4 * levelMap.wid] & 64 != 0);
         } else {
             flag3 = false;
         }
@@ -347,10 +347,10 @@ class RichterDodge extends tool.mainSkills.Dodge {
     }
 
     public function applyEndDodgeMovement(): Void {
-        var map: LevelMap = this.hero._level.map;
-        var n: Int = this.hero.cx + this.hero.dir;
+        var levelMap: LevelMap = this.hero._level.map;
+        var cx: Int = this.hero.cx + this.hero.dir;
         var heroCy: Int = this.hero.cy;
-        if (!(map.hasColl(n, heroCy))) {
+        if (!(levelMap.hasColl(cx, heroCy))) {
             var hero: en.Hero = this.hero;
             hero.dx *= 0.75;
         } else {
@@ -402,36 +402,36 @@ class RichterDodge extends tool.mainSkills.Dodge {
     public override function onPickItem(from: Entity, i: tool.InventItem): Void {
         super.onPickItem(from, i);
         var iKind: tool.InventItemKind = i.kind;
-        var enumParam: String;
+        var kindId: String;
         switch (iKind) {
-            case Weapon(enumParam38):
-                enumParam = enumParam38;
-            case Active(enumParam39):
-                enumParam = enumParam39;
-            case Talisman(enumParam40):
-                enumParam = enumParam40;
-            case BagItem(enumParam41):
-                enumParam = enumParam41;
+            case Weapon(id):
+                kindId = id;
+            case Active(id):
+                kindId = id;
+            case Talisman(id):
+                kindId = id;
+            case BagItem(id):
+                kindId = id;
             case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam42):
-                enumParam = enumParam42;
-            case PreciousLoot(enumParam43):
-                enumParam = enumParam43;
-            case Meta(enumParam44):
-                enumParam = enumParam44;
-            case Perk(enumParam45):
-                enumParam = enumParam45;
-            case Skin(enumParam46):
-                enumParam = enumParam46;
-            case Head(enumParam47):
-                enumParam = enumParam47;
-            case Aspect(enumParam48):
-                enumParam = enumParam48;
-            case BossRushStatueUnlock(enumParam49):
-                enumParam = enumParam49;
+                kindId = null;
+            case Consumable(id):
+                kindId = id;
+            case PreciousLoot(id):
+                kindId = id;
+            case Meta(id):
+                kindId = id;
+            case Perk(id):
+                kindId = id;
+            case Skin(id):
+                kindId = id;
+            case Head(id):
+                kindId = id;
+            case Aspect(id):
+                kindId = id;
+            case BossRushStatueUnlock(id):
+                kindId = id;
         }
-        if (enumParam == this.skillInfos.requiredItem && this.hero._level.game.user.tutorial.tryToStart("RichterDodge")) {
+        if (kindId == this.skillInfos.requiredItem && this.hero._level.game.user.tutorial.tryToStart("RichterDodge")) {
             this.hero.createTutoControlTip(1, Lang.t.get("DLCP_DASH_RUNE_NAME",null));
         }
     }
@@ -450,10 +450,10 @@ class RichterDodge extends tool.mainSkills.Dodge {
 
     public override function canPreventStuckInWall(cx: Int, cy: Int): Bool {
         if (super.isActive()) {
-            var map: LevelMap = this.hero._level.map;
+            var levelMap: LevelMap = this.hero._level.map;
             var collision: Int;
-            if (cx >= 0 && cx < map.wid && cy >= 0 && cy < map.hei) {
-                collision = map.collisions[cx + cy * map.wid];
+            if (cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
+                collision = levelMap.collisions[cx + cy * levelMap.wid];
             } else {
                 return false;
             }

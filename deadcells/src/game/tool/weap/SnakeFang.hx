@@ -31,12 +31,12 @@ class SnakeFang extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value3: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value4: Float;
+            var absDiff: Float;
             if (owner2.get_pf() == null) {
-                value4 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value5: Float;
-                value5 = owner2.cx + owner2.xr;
+                var ownerCellX: Float;
+                ownerCellX = owner2.cx + owner2.xr;
                 if (n == -1) {
                     left = owner2.get_pf().left;
                 } else {
@@ -44,11 +44,11 @@ class SnakeFang extends tool.Cooldown.Weapon {
                     pf = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value6: Float;
-                value6 = value5 - left;
-                value4 = (value6 < 0.0 ? -value6 : value6);
+                var diff: Float;
+                diff = ownerCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value3 < value4) {
+            if (value3 < absDiff) {
                 (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
@@ -217,10 +217,10 @@ class SnakeFang extends tool.Cooldown.Weapon {
                                 value17 = (relativeTo37.cy + relativeTo37.yr) * 24.0 - relativeTo37.hei * 0.5 + area.y;
                             }
                         }
-                        var value18 = (item.cx + item.xr) * 24.0;
-                        var value19: Float;
-                        value19 = (item.cy + item.yr) * 24.0 - item.hei * 0.5;
-                        flag = (value8 - value18) * (value8 - value18) + (value17 - value19) * (value17 - value19) <= (area.widPx / 24.0 * 24.0 * 0.5 + item.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + item.radius);
+                        var targetX = (item.cx + item.xr) * 24.0;
+                        var targetCenterY: Float;
+                        targetCenterY = (item.cy + item.yr) * 24.0 - item.hei * 0.5;
+                        flag = (value8 - targetX) * (value8 - targetX) + (value17 - targetCenterY) * (value17 - targetCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + item.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + item.radius);
                     } else {
                         var value20: Float;
                         if (area.relativeTo == null) {
@@ -290,24 +290,24 @@ class SnakeFang extends tool.Cooldown.Weapon {
             if (flag) {
                 var owner4: en.Hero;
                 owner4 = rtThis.owner;
-                var value24: Float;
+                var dist: Float;
                 if (item == null) {
-                    value24 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value25: Float;
+                    var distSq: Float;
                     if (item == null) {
-                        value25 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var rtFactor = 0.020833333333333332;
-                        var value26: Float;
-                        value26 = owner4.cx + owner4.xr - (item.cx + item.xr);
-                        var value27: Float;
-                        value27 = owner4.cy + owner4.yr - rtFactor * owner4.hei - (item.cy + item.yr - rtFactor * item.hei);
-                        value25 = value26 * value26 + value27 * value27;
+                        var dx: Float;
+                        dx = owner4.cx + owner4.xr - (item.cx + item.xr);
+                        var ownerCenterY: Float;
+                        ownerCenterY = owner4.cy + owner4.yr - rtFactor * owner4.hei - (item.cy + item.yr - rtFactor * item.hei);
+                        distSq = dx * dx + ownerCenterY * ownerCenterY;
                     }
-                    value24 = Math.sqrt(value25);
+                    dist = Math.sqrt(distSq);
                 }
-                flag9 = value24 <= cast(rtThis.itemInf.props.distance, Float);
+                flag9 = dist <= cast(rtThis.itemInf.props.distance, Float);
             } else {
                 flag9 = false;
             }
@@ -489,9 +489,9 @@ class SnakeFang extends tool.Cooldown.Weapon {
                     value34 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + arg0TpArea.y;
                 }
             }
-            var value38 = (e.cx + e.xr) * 24.0;
-            var value39 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            return (value2 - value38) * (value2 - value38) + (value34 - value39) * (value34 - value39) <= (arg0TpArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (arg0TpArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+            var eX = (e.cx + e.xr) * 24.0;
+            var eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            return (value2 - eX) * (value2 - eX) + (value34 - eCenterY) * (value34 - eCenterY) <= (arg0TpArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (arg0TpArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
         }
         if (arg0TpArea.relativeTo == null) {
             value8 = arg0TpArea.x;
@@ -550,9 +550,9 @@ class SnakeFang extends tool.Cooldown.Weapon {
             var rtIndex = 0;
             th.currents.sort((var0: { var e: Entity; var out: Bool; var score: Float; }, var1: { var e: Entity; var out: Bool; var score: Float; }) -> -Reflect.compare(var0.score, var1.score));
             var entitys: Array<Entity> = ([] : Array<Entity>);
-            for (value28 in th.currents) {
-                if (!value28.out) {
-                    entitys.push(value28.e);
+            for (current in th.currents) {
+                if (!current.out) {
+                    entitys.push(current.e);
                 }
             }
             for (e in entitys) {
@@ -578,8 +578,8 @@ class SnakeFang extends tool.Cooldown.Weapon {
             anyHit = true;
         }
         if (anyHit) {
-            var value40: Float = 60.0 * cast(this.itemInf.props.duration2, Float);
-            this.owner.spr.get_anim().suspendForF(value40);
+            var durationFrame: Float = 60.0 * cast(this.itemInf.props.duration2, Float);
+            this.owner.spr.get_anim().suspendForF(durationFrame);
         }
         return anyHit;
     }

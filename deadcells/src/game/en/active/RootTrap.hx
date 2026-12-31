@@ -52,8 +52,8 @@ class RootTrap extends en.Active {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.victim != null) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive"));
-            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive"));
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             if (frames / this.cd.baseFps <= 2.0 && !this.cd.hasSetS("blink", 0.2, false)) {
                 super.colorBlink(16711680, 0.5, 0.1);
             }
@@ -109,22 +109,22 @@ class RootTrap extends en.Active {
             var flag: Bool;
             if (!exists2) {
                 var victim6: en.Mob = this.victim;
-                var value: Float;
+                var dist: Float;
                 if (victim6 == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (victim6 == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var ctlHalf = 0.020833333333333332;
-                        var value3: Float = this.cx + this.xr - (victim6.cx + victim6.xr);
-                        var value4: Float = this.cy + this.yr - ctlHalf * this.hei - (victim6.cy + victim6.yr - ctlHalf * victim6.hei);
-                        value2 = value3 * value3 + value4 * value4;
+                        var dx: Float = this.cx + this.xr - (victim6.cx + victim6.xr);
+                        var centerY: Float = this.cy + this.yr - ctlHalf * this.hei - (victim6.cy + victim6.yr - ctlHalf * victim6.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
-                flag = value >= 3.0;
+                flag = dist >= 3.0;
             } else {
                 flag = false;
             }
@@ -166,71 +166,71 @@ class RootTrap extends en.Active {
                     var tr0_var361_2: Bool;
                     if (exists3 && e.canBeHitBy(this)) {
                         var is2: Bool;
-                        var tr0_var9: level.LevelMap;
-                        var tr0_var129: level.LevelMap;
-                        var tr0_var16: level.LevelMap;
-                        var tr0_var215: level.LevelMap;
-                        var tr0_var41: level.LevelTypes.SpotFlags;
-                        var tr0_var231: level.LevelMap;
-                        var tr0_var35: level.LevelMap;
-                        var tr0_var322: level.LevelMap;
-                        var tr0_var332: level.LevelTypes.SpotFlags;
+                        var levelMap: level.LevelMap;
+                        var levelMap2: level.LevelMap;
+                        var levelMap3: level.LevelMap;
+                        var levelMap4: level.LevelMap;
+                        var fastSpot: level.LevelTypes.SpotFlags;
+                        var levelMap5: level.LevelMap;
+                        var levelMap6: level.LevelMap;
+                        var levelMap7: level.LevelMap;
+                        var fastSpot2: level.LevelTypes.SpotFlags;
                         var tr0_var354: Int;
-                        var tr0_var364: level.LevelMap;
-                        var tr0_var397: level.LevelMap;
-                        var tr0_var451: level.LevelMap;
-                        var tr0_var461: level.LevelTypes.SpotFlags;
-                        var tr0_var480: level.LevelMap;
-                        var tr0_var516: level.LevelMap;
-                        var tr0_var573: level.LevelMap;
-                        var tr0_var584: level.LevelTypes.SpotFlags;
+                        var levelMap8: level.LevelMap;
+                        var levelMap9: level.LevelMap;
+                        var levelMap10: level.LevelMap;
+                        var fastSpot3: level.LevelTypes.SpotFlags;
+                        var levelMap11: level.LevelMap;
+                        var levelMap12: level.LevelMap;
+                        var levelMap13: level.LevelMap;
+                        var fastSpot4: level.LevelTypes.SpotFlags;
                         var tr0_var615: Int;
                         var tr0_rtFlag0:Bool = false;
                         var tr0_rtLimit0:Null<Int> = null;
                         var tr0_rtOwner0:Entity = this;
-                        var tr0_var13: Bool;
+                        var hasColl: Bool;
                         if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                             if (this._level == null) {
-                                tr0_var9 = null;
+                                levelMap = null;
                             } else {
-                                tr0_var9 = this._level.map;
+                                levelMap = this._level.map;
                             }
                             var tr0_eCx: Int = e.cx;
                             var tr0_eCy: Int = e.cy;
-                            tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                            hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
                         } else {
-                            tr0_var13 = false;
+                            hasColl = false;
                         }
-                        if (tr0_var13) {
+                        if (hasColl) {
                             tr0_var361_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                         } else {
-                            var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                            var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                            var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                            var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                            var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                            var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                            var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                            var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                             if (tr0_rtLimit0 != null) {
-                                var tr0_var127: Int = tr0_var95;
-                                var tr0_var29: Int = tr0_var106;
-                                var tr0_var30: Int = tr0_var115;
-                                var tr0_var31: Int = tr0_var126;
+                                var tr0_var127: Int = cx;
+                                var tr0_var29: Int = centerCy;
+                                var tr0_var30: Int = eCx;
+                                var tr0_var31: Int = eCenterCy;
                                 if ((this : Entity)._level == null) {
-                                    tr0_var129 = null;
+                                    levelMap2 = null;
                                 } else {
-                                    tr0_var129 = (this : Entity)._level.map;
+                                    levelMap2 = (this : Entity)._level.map;
                                 }
                                 var tr0_var37: Bool;
-                                if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                                if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
                                         if ((this : Entity)._level == null) {
-                                            tr0_var16 = null;
+                                            levelMap3 = null;
                                         } else {
-                                            tr0_var16 = (this : Entity)._level.map;
+                                            levelMap3 = (this : Entity)._level.map;
                                         }
-                                        if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                            if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                                if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                                    var tr0_rtIndex = tr0_var106 - 1;
-                                                    tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                                        if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                            if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                                if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                                    var tr0_rtIndex = centerCy - 1;
+                                                    tr0_var37 = cx >= 0 && cx < levelMap3.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap3.hei && levelMap3.collisions[cx + (tr0_rtIndex) * levelMap3.wid] & 512 != 0;
                                                 } else {
                                                     tr0_var37 = true;
                                                 }
@@ -249,17 +249,17 @@ class RootTrap extends en.Active {
                                 var tr0_var40: Bool;
                                 if (!tr0_var37) {
                                     if ((this : Entity)._level == null) {
-                                        tr0_var215 = null;
+                                        levelMap4 = null;
                                     } else {
-                                        tr0_var215 = (this : Entity)._level.map;
+                                        levelMap4 = (this : Entity)._level.map;
                                     }
                                     var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                                    var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                                    if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                                    var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                                    if (cellIdx >= levelMap4.fastSpots.length) {
                                         tr0_var40 = false;
                                     } else {
-                                        tr0_var41 = tr0_var215.fastSpots[tr0_var220];
-                                        if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                        fastSpot = levelMap4.fastSpots[cellIdx];
+                                        if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                                     }
                                 } else {
                                     tr0_var40 = true;
@@ -267,23 +267,23 @@ class RootTrap extends en.Active {
                                 var tr0_var341: Bool;
                                 if (tr0_var40) {
                                     if ((this : Entity)._level == null) {
-                                        tr0_var231 = null;
+                                        levelMap5 = null;
                                     } else {
-                                        tr0_var231 = (this : Entity)._level.map;
+                                        levelMap5 = (this : Entity)._level.map;
                                     }
                                     var tr0_var44: Bool;
-                                    if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                                    if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
                                             if ((this : Entity)._level == null) {
-                                                tr0_var35 = null;
+                                                levelMap6 = null;
                                             } else {
-                                                tr0_var35 = (this : Entity)._level.map;
+                                                levelMap6 = (this : Entity)._level.map;
                                             }
-                                            if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                                if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                                    if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                                        var tr0_rtIndex = tr0_var126 - 1;
-                                                        tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                            if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                                                if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                                    if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                                        var tr0_rtIndex = eCenterCy - 1;
+                                                        tr0_var44 = eCx >= 0 && eCx < levelMap6.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (tr0_rtIndex) * levelMap6.wid] & 512 != 0;
                                                     } else {
                                                         tr0_var44 = true;
                                                     }
@@ -302,17 +302,17 @@ class RootTrap extends en.Active {
                                     var tr0_var45: Bool;
                                     if (!tr0_var44) {
                                         if ((this : Entity)._level == null) {
-                                            tr0_var322 = null;
+                                            levelMap7 = null;
                                         } else {
-                                            tr0_var322 = (this : Entity)._level.map;
+                                            levelMap7 = (this : Entity)._level.map;
                                         }
                                         var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                                        var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                                        if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                                        var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
+                                        if (cellIdx >= levelMap7.fastSpots.length) {
                                             tr0_var45 = false;
                                         } else {
-                                            tr0_var332 = tr0_var322.fastSpots[tr0_var327];
-                                            if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                            fastSpot2 = levelMap7.fastSpots[cellIdx];
+                                            if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                                         }
                                     } else {
                                         tr0_var45 = true;
@@ -324,16 +324,16 @@ class RootTrap extends en.Active {
                                 if (tr0_var341) {
                                     tr0_var361_2 = false;
                                 } else {
-                                    var tr0_var344: Int = tr0_var126 - tr0_var106;
-                                    var tr0_var345: Int = tr0_var115 - tr0_var95;
-                                    var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                                    var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                                    var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                                    var diff: Int = eCenterCy - centerCy;
+                                    var diff2: Int = eCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var tr0_var350: Bool = absDiff > absDiff2;
                                     if (tr0_var350) {
-                                        tr0_var127 = tr0_var106;
-                                        tr0_var29 = tr0_var95;
-                                        tr0_var30 = tr0_var126;
-                                        tr0_var31 = tr0_var115;
+                                        tr0_var127 = centerCy;
+                                        tr0_var29 = cx;
+                                        tr0_var30 = eCenterCy;
+                                        tr0_var31 = eCx;
                                     }
                                     if (tr0_var30 < tr0_var127) {
                                         var tr0_var351: Int = tr0_var127;
@@ -343,34 +343,34 @@ class RootTrap extends en.Active {
                                         tr0_var29 = tr0_var31;
                                         tr0_var31 = tr0_var352;
                                     }
-                                    var tr0_var353: Int = tr0_var30 - tr0_var127;
-                                    var tr0_var354: Int = tr0_var31 - tr0_var29;
-                                    var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                                    var tr0_var356: Int = Math.floor(tr0_var356T);
-                                    var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                                    var diff3: Int = tr0_var30 - tr0_var127;
+                                    var diff4: Int = tr0_var31 - tr0_var29;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var tr0_var360: Int = Math.floor(diff3 / 2.0);
                                     var tr0_var49: Int = tr0_var29;
                                     var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                                     var tr0_var361: Bool = true;
                                     if (tr0_var350) {
-                                        for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
+                                        for (i in tr0_var127...(tr0_var30 + 1)) {
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var364 = null;
+                                                levelMap8 = null;
                                             } else {
-                                                tr0_var364 = tr0_rtOwner0._level.map;
+                                                levelMap8 = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var58: Bool;
-                                            if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                            if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
                                                     if (tr0_rtOwner0._level == null) {
-                                                        tr0_var397 = null;
+                                                        levelMap9 = null;
                                                     } else {
-                                                        tr0_var397 = tr0_rtOwner0._level.map;
+                                                        levelMap9 = tr0_rtOwner0._level.map;
                                                     }
-                                                    if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                                        if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                            if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                                var tr0_rtIndex = tr0_var362 - 1;
-                                                                tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                                    if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                                        if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
+                                                            if (levelMap9.hasColl(tr0_var49, i + 1)) {
+                                                                var tr0_rtIndex = i - 1;
+                                                                tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap9.hei && levelMap9.collisions[tr0_var49 + (tr0_rtIndex) * levelMap9.wid] & 512 != 0;
                                                             } else {
                                                                 tr0_var58 = true;
                                                             }
@@ -389,17 +389,17 @@ class RootTrap extends en.Active {
                                             var tr0_var60: Bool;
                                             if (!tr0_var58) {
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var451 = null;
+                                                    levelMap10 = null;
                                                 } else {
-                                                    tr0_var451 = tr0_rtOwner0._level.map;
+                                                    levelMap10 = tr0_rtOwner0._level.map;
                                                 }
                                                 var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                                var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                                if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                                var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
+                                                if (cellIdx >= levelMap10.fastSpots.length) {
                                                     tr0_var60 = false;
                                                 } else {
-                                                    tr0_var461 = tr0_var451.fastSpots[tr0_var456];
-                                                    if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                    fastSpot3 = levelMap10.fastSpots[cellIdx];
+                                                    if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                                 }
                                             } else {
                                                 tr0_var60 = true;
@@ -408,33 +408,33 @@ class RootTrap extends en.Active {
                                                 tr0_var361 = false;
                                                 break;
                                             }
-                                            var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                            tr0_var360 = tr0_var471;
-                                            if (tr0_var471 < 0) {
+                                            var diff: Int = tr0_var360 - absDiff4;
+                                            tr0_var360 = diff;
+                                            if (diff < 0) {
                                                 tr0_var49 += tr0_var50;
-                                                tr0_var360 += tr0_var353;
+                                                tr0_var360 += diff3;
                                             }
                                         }
                                     } else {
-                                        for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
+                                        for (i in tr0_var127...(tr0_var30 + 1)) {
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var480 = null;
+                                                levelMap11 = null;
                                             } else {
-                                                tr0_var480 = tr0_rtOwner0._level.map;
+                                                levelMap11 = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var571: Bool;
-                                            if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                            if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
                                                     if (tr0_rtOwner0._level == null) {
-                                                        tr0_var516 = null;
+                                                        levelMap12 = null;
                                                     } else {
-                                                        tr0_var516 = tr0_rtOwner0._level.map;
+                                                        levelMap12 = tr0_rtOwner0._level.map;
                                                     }
-                                                    if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                                        if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                            if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                                    if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
+                                                        if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
+                                                            if (levelMap12.hasColl(i, tr0_var49 + 1)) {
                                                                 var tr0_rtIndex = tr0_var49 - 1;
-                                                                tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                                tr0_var571 = i >= 0 && i < levelMap12.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap12.hei && levelMap12.collisions[i + (tr0_rtIndex) * levelMap12.wid] & 512 != 0;
                                                             } else {
                                                                 tr0_var571 = true;
                                                             }
@@ -453,17 +453,17 @@ class RootTrap extends en.Active {
                                             var tr0_var581: Bool;
                                             if (!tr0_var571) {
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var573 = null;
+                                                    levelMap13 = null;
                                                 } else {
-                                                    tr0_var573 = tr0_rtOwner0._level.map;
+                                                    levelMap13 = tr0_rtOwner0._level.map;
                                                 }
                                                 var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                                var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                                if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                                var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
+                                                if (cellIdx >= levelMap13.fastSpots.length) {
                                                     tr0_var581 = false;
                                                 } else {
-                                                    tr0_var584 = tr0_var573.fastSpots[tr0_var578];
-                                                    if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                    fastSpot4 = levelMap13.fastSpots[cellIdx];
+                                                    if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                                 }
                                             } else {
                                                 tr0_var581 = true;
@@ -472,35 +472,35 @@ class RootTrap extends en.Active {
                                                 tr0_var361 = false;
                                                 break;
                                             }
-                                            var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                            tr0_var360 = tr0_var594;
-                                            if (tr0_var594 < 0) {
+                                            var diff: Int = tr0_var360 - absDiff4;
+                                            tr0_var360 = diff;
+                                            if (diff < 0) {
                                                 tr0_var49 += tr0_var50;
-                                                tr0_var360 += tr0_var353;
+                                                tr0_var360 += diff3;
                                             }
                                         }
                                     }
                                     tr0_var361_2 = tr0_var361;
                                 }
                             } else {
-                                var tr0_var598: Int = tr0_var95;
-                                var tr0_var599: Int = tr0_var106;
-                                var tr0_var600: Int = tr0_var115;
-                                var tr0_var601: Int = tr0_var126;
+                                var tr0_var598: Int = cx;
+                                var tr0_var599: Int = centerCy;
+                                var tr0_var600: Int = eCx;
+                                var tr0_var601: Int = eCenterCy;
                                 var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                                if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                                if (!(tr0_var61(cx, centerCy) && tr0_var61(eCx, eCenterCy))) {
                                     tr0_var361_2 = false;
                                 } else {
-                                    var tr0_var605: Int = tr0_var126 - tr0_var106;
-                                    var tr0_var606: Int = tr0_var115 - tr0_var95;
-                                    var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                                    var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                                    var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                                    var diff: Int = eCenterCy - centerCy;
+                                    var diff2: Int = eCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var tr0_var611: Bool = absDiff > absDiff2;
                                     if (tr0_var611) {
-                                        tr0_var598 = tr0_var106;
-                                        tr0_var599 = tr0_var95;
-                                        tr0_var600 = tr0_var126;
-                                        tr0_var601 = tr0_var115;
+                                        tr0_var598 = centerCy;
+                                        tr0_var599 = cx;
+                                        tr0_var600 = eCenterCy;
+                                        tr0_var601 = eCx;
                                     }
                                     if (tr0_var600 < tr0_var598) {
                                         var tr0_var612: Int = tr0_var598;
@@ -510,38 +510,38 @@ class RootTrap extends en.Active {
                                         tr0_var599 = tr0_var601;
                                         tr0_var601 = tr0_var613;
                                     }
-                                    var tr0_var614: Int = tr0_var600 - tr0_var598;
-                                    var tr0_var615: Int = tr0_var601 - tr0_var599;
-                                    var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                                    var tr0_var619: Int = Math.floor(tr0_var619T);
-                                    var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                                    var diff3: Int = tr0_var600 - tr0_var598;
+                                    var diff4: Int = tr0_var601 - tr0_var599;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var tr0_var623: Int = Math.floor(diff3 / 2.0);
                                     var tr0_var624: Int = tr0_var599;
                                     var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                                     var tr0_var626: Bool = true;
                                     if (tr0_var611) {
-                                        for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                            if (!tr0_var61(tr0_var624, tr0_var630)) {
+                                        for (i in tr0_var598...(tr0_var600 + 1)) {
+                                            if (!tr0_var61(tr0_var624, i)) {
                                                 tr0_var626 = false;
                                                 break;
                                             }
-                                            var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                            tr0_var623 = tr0_var633;
-                                            if (tr0_var633 < 0) {
+                                            var diff: Int = tr0_var623 - absDiff4;
+                                            tr0_var623 = diff;
+                                            if (diff < 0) {
                                                 tr0_var624 += tr0_var625;
-                                                tr0_var623 += tr0_var614;
+                                                tr0_var623 += diff3;
                                             }
                                         }
                                     } else {
-                                        for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                            if (!tr0_var61(tr0_var640, tr0_var624)) {
+                                        for (i in tr0_var598...(tr0_var600 + 1)) {
+                                            if (!tr0_var61(i, tr0_var624)) {
                                                 tr0_var626 = false;
                                                 break;
                                             }
-                                            var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                            tr0_var623 = tr0_var643;
-                                            if (tr0_var643 < 0) {
+                                            var diff: Int = tr0_var623 - absDiff4;
+                                            tr0_var623 = diff;
+                                            if (diff < 0) {
                                                 tr0_var624 += tr0_var625;
-                                                tr0_var623 += tr0_var614;
+                                                tr0_var623 += diff3;
                                             }
                                         }
                                     }
@@ -580,32 +580,32 @@ class RootTrap extends en.Active {
                                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                 var kind2: tool.InventItemKind = item3.kind;
                                 switch (kind2) {
-                                    case Weapon(enumParam1141):
-                                        enumParam = enumParam1141;
-                                    case Active(enumParam1142):
-                                        enumParam = enumParam1142;
-                                    case Talisman(enumParam1143):
-                                        enumParam = enumParam1143;
-                                    case BagItem(enumParam1144):
-                                        enumParam = enumParam1144;
+                                    case Weapon(id):
+                                        enumParam = id;
+                                    case Active(id):
+                                        enumParam = id;
+                                    case Talisman(id):
+                                        enumParam = id;
+                                    case BagItem(id):
+                                        enumParam = id;
                                     case __D_Passive:
                                         enumParam = null;
-                                    case Consumable(enumParam1145):
-                                        enumParam = enumParam1145;
-                                    case PreciousLoot(enumParam1146):
-                                        enumParam = enumParam1146;
-                                    case Meta(enumParam1147):
-                                        enumParam = enumParam1147;
-                                    case Perk(enumParam1148):
-                                        enumParam = enumParam1148;
-                                    case Skin(enumParam1149):
-                                        enumParam = enumParam1149;
-                                    case Head(enumParam1150):
-                                        enumParam = enumParam1150;
-                                    case Aspect(enumParam1151):
-                                        enumParam = enumParam1151;
-                                    case BossRushStatueUnlock(enumParam1152):
-                                        enumParam = enumParam1152;
+                                    case Consumable(id):
+                                        enumParam = id;
+                                    case PreciousLoot(id):
+                                        enumParam = id;
+                                    case Meta(id):
+                                        enumParam = id;
+                                    case Perk(id):
+                                        enumParam = id;
+                                    case Skin(id):
+                                        enumParam = id;
+                                    case Head(id):
+                                        enumParam = id;
+                                    case Aspect(id):
+                                        enumParam = id;
+                                    case BossRushStatueUnlock(id):
+                                        enumParam = id;
                                 }
                                 item3._itemData = dataItem.byId.get(enumParam);
                             }
@@ -619,18 +619,18 @@ class RootTrap extends en.Active {
                         var ffloor: Float = Math.ffloor(value5 * cd2.baseFps * 1000.0);
                         var frames: Float = ffloor / 1000.0;
 
-                        var get2: Dynamic = cd3.fastCheck.get(cd3.key("alive"));
-                        var get3: tool.Cooldown.ToolCdInst = get2;
-                        if (get3 == null || !(frames < get3.frames) || !false) {
-                            if (frames <= 0.0 && get3 != null) {
-                                if (get3 != null) {
-                                    cd3.cdList.remove(get3);
-                                    get3.frames = 0.0;
-                                    cd3.fastCheck.remove(get3.k);
+                        var toolCdInst: Dynamic = cd3.fastCheck.get(cd3.key("alive"));
+                        var toolCdInst2: tool.Cooldown.ToolCdInst = toolCdInst;
+                        if (toolCdInst2 == null || !(frames < toolCdInst2.frames) || !false) {
+                            if (frames <= 0.0 && toolCdInst2 != null) {
+                                if (toolCdInst2 != null) {
+                                    cd3.cdList.remove(toolCdInst2);
+                                    toolCdInst2.frames = 0.0;
+                                    cd3.fastCheck.remove(toolCdInst2.k);
                                 }
                             } else {
-                                if (get3 != null) {
-                                    get3.frames = frames;
+                                if (toolCdInst2 != null) {
+                                    toolCdInst2.frames = frames;
                                 } else {
                                     var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(132120576, frames);
                                     cd3.fastCheck.set(cd3.key("alive"), cdInst);
@@ -660,32 +660,32 @@ class RootTrap extends en.Active {
                     var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var kind3: tool.InventItemKind = item4.kind;
                     switch (kind3) {
-                        case Weapon(enumParam1153):
-                            enumParam = enumParam1153;
-                        case Active(enumParam1154):
-                            enumParam = enumParam1154;
-                        case Talisman(enumParam1155):
-                            enumParam = enumParam1155;
-                        case BagItem(enumParam1156):
-                            enumParam = enumParam1156;
+                        case Weapon(id):
+                            enumParam = id;
+                        case Active(id):
+                            enumParam = id;
+                        case Talisman(id):
+                            enumParam = id;
+                        case BagItem(id):
+                            enumParam = id;
                         case __D_Passive:
                             enumParam = null;
-                        case Consumable(enumParam1157):
-                            enumParam = enumParam1157;
-                        case PreciousLoot(enumParam1158):
-                            enumParam = enumParam1158;
-                        case Meta(enumParam1159):
-                            enumParam = enumParam1159;
-                        case Perk(enumParam1160):
-                            enumParam = enumParam1160;
-                        case Skin(enumParam1161):
-                            enumParam = enumParam1161;
-                        case Head(enumParam1162):
-                            enumParam = enumParam1162;
-                        case Aspect(enumParam1163):
-                            enumParam = enumParam1163;
-                        case BossRushStatueUnlock(enumParam1164):
-                            enumParam = enumParam1164;
+                        case Consumable(id):
+                            enumParam = id;
+                        case PreciousLoot(id):
+                            enumParam = id;
+                        case Meta(id):
+                            enumParam = id;
+                        case Perk(id):
+                            enumParam = id;
+                        case Skin(id):
+                            enumParam = id;
+                        case Head(id):
+                            enumParam = id;
+                        case Aspect(id):
+                            enumParam = id;
+                        case BossRushStatueUnlock(id):
+                            enumParam = id;
                     }
                     item4._itemData = dataItem2.byId.get(enumParam);
                 }
@@ -726,32 +726,32 @@ class RootTrap extends en.Active {
                     var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var kind4: tool.InventItemKind = item5.kind;
                     switch (kind4) {
-                        case Weapon(enumParam1165):
-                            enumParam = enumParam1165;
-                        case Active(enumParam1166):
-                            enumParam = enumParam1166;
-                        case Talisman(enumParam1167):
-                            enumParam = enumParam1167;
-                        case BagItem(enumParam1168):
-                            enumParam = enumParam1168;
+                        case Weapon(id):
+                            enumParam = id;
+                        case Active(id):
+                            enumParam = id;
+                        case Talisman(id):
+                            enumParam = id;
+                        case BagItem(id):
+                            enumParam = id;
                         case __D_Passive:
                             enumParam = null;
-                        case Consumable(enumParam1169):
-                            enumParam = enumParam1169;
-                        case PreciousLoot(enumParam1170):
-                            enumParam = enumParam1170;
-                        case Meta(enumParam1171):
-                            enumParam = enumParam1171;
-                        case Perk(enumParam1172):
-                            enumParam = enumParam1172;
-                        case Skin(enumParam1173):
-                            enumParam = enumParam1173;
-                        case Head(enumParam1174):
-                            enumParam = enumParam1174;
-                        case Aspect(enumParam1175):
-                            enumParam = enumParam1175;
-                        case BossRushStatueUnlock(enumParam1176):
-                            enumParam = enumParam1176;
+                        case Consumable(id):
+                            enumParam = id;
+                        case PreciousLoot(id):
+                            enumParam = id;
+                        case Meta(id):
+                            enumParam = id;
+                        case Perk(id):
+                            enumParam = id;
+                        case Skin(id):
+                            enumParam = id;
+                        case Head(id):
+                            enumParam = id;
+                        case Aspect(id):
+                            enumParam = id;
+                        case BossRushStatueUnlock(id):
+                            enumParam = id;
                     }
                     item5._itemData = dataItem3.byId.get(enumParam);
                 }
@@ -765,13 +765,13 @@ class RootTrap extends en.Active {
             var victim11: en.Mob = this.victim;
             victim11.bdx *= 0.4;
             var victim12: en.Mob = this.victim;
-            var value6: Float = (this.cx + this.xr) * 24.0 - (victim12.cx + victim12.xr) * 24.0;
-            if ((value6 < 0.0 ? -value6 : value6) >= 2.0) {
+            var dx: Float = (this.cx + this.xr) * 24.0 - (victim12.cx + victim12.xr) * 24.0;
+            if ((dx < 0.0 ? -dx : dx) >= 2.0) {
                 var victim13: en.Mob = this.victim;
                 var victim2: en.Mob = this.victim;
-                var value7: Float = (this.cx + this.xr) * 24.0 - (victim2.cx + victim2.xr) * 24.0;
+                var dx: Float = (this.cx + this.xr) * 24.0 - (victim2.cx + victim2.xr) * 24.0;
                 var victim3: en.Mob = this.victim;
-                victim3.dx += ((this.cx + this.xr) * 24.0 < (victim13.cx + victim13.xr) * 24.0 ? -1 : 1) * (value7 < 0.0 ? -value7 : value7) / 24.0 * 0.4;
+                victim3.dx += ((this.cx + this.xr) * 24.0 < (victim13.cx + victim13.xr) * 24.0 ? -1 : 1) * (dx < 0.0 ? -dx : dx) / 24.0 * 0.4;
             }
         }
     }

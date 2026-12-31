@@ -120,11 +120,11 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             if (owner.life > 0 && !owner.destroyed) {
                 var n2: Int = (value3 > 0.0 ? 1 : -1);
                 var value4: Float = 0.5 + (owner.dx + owner.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
-                var value5: Float;
+                var absDiff: Float;
                 if (owner.get_pf() == null) {
-                    value5 = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value6: Float = owner.cx + owner.xr;
+                    var ownerCellX: Float = owner.cx + owner.xr;
                     var left: Int;
                     if (n2 == -1) {
                         left = owner.get_pf().left;
@@ -132,10 +132,10 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
                         var pf: Platform = owner.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var value7: Float = value6 - left;
-                    value5 = (value7 < 0.0 ? -value7 : value7);
+                    var diff: Float = ownerCellX - left;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                if (value4 < value5) {
+                if (value4 < absDiff) {
                     (cast owner : Entity).bump(value3, 0.0, true);
                 }
             }

@@ -79,31 +79,31 @@ class DookuInteractionTurnMobIntoElite extends en.dookuInteractions.DookuInterac
         var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast this.possibleMobs : Array<en.Mob>));
         dh.score(function(element1) {
             var parentHero: en.Hero = this.parent.hero;
-            var value: Float;
+            var dist: Float;
             if (parentHero == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float = (element1.cx + element1.xr) * 24.0;
-                var value3: Float = (element1.cy + element1.yr) * 24.0 - element1.hei * 0.5;
-                var value4: Float = (parentHero.cx + parentHero.xr) * 24.0;
-                var value5: Float = (parentHero.cy + parentHero.yr) * 24.0 - parentHero.hei * 0.5;
-                value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
+                var elementX: Float = (element1.cx + element1.xr) * 24.0;
+                var elementCenterY: Float = (element1.cy + element1.yr) * 24.0 - element1.hei * 0.5;
+                var parentHeroX: Float = (parentHero.cx + parentHero.xr) * 24.0;
+                var parentHeroCenterY: Float = (parentHero.cy + parentHero.yr) * 24.0 - parentHero.hei * 0.5;
+                dist = Math.sqrt((elementX - parentHeroX) * (elementX - parentHeroX) + (elementCenterY - parentHeroCenterY) * (elementCenterY - parentHeroCenterY));
             }
-            return value > 3.0 ? -1000.0 : 0.0;
+            return dist > 3.0 ? -1000.0 : 0.0;
         });
         dh.score(function(element2) {
             var parentHero2: en.Hero = this.parent.hero;
-            var value6: Float;
+            var dist: Float;
             if (parentHero2 == null) {
-                value6 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value7: Float = (element2.cx + element2.xr) * 24.0;
-                var value8: Float = (element2.cy + element2.yr) * 24.0 - element2.hei * 0.5;
-                var value9: Float = (parentHero2.cx + parentHero2.xr) * 24.0;
-                var value10: Float = (parentHero2.cy + parentHero2.yr) * 24.0 - parentHero2.hei * 0.5;
-                value6 = Math.sqrt((value7 - value9) * (value7 - value9) + (value8 - value10) * (value8 - value10));
+                var elementX: Float = (element2.cx + element2.xr) * 24.0;
+                var elementCenterY: Float = (element2.cy + element2.yr) * 24.0 - element2.hei * 0.5;
+                var parentHeroX: Float = (parentHero2.cx + parentHero2.xr) * 24.0;
+                var parentHeroCenterY: Float = (parentHero2.cy + parentHero2.yr) * 24.0 - parentHero2.hei * 0.5;
+                dist = Math.sqrt((elementX - parentHeroX) * (elementX - parentHeroX) + (elementCenterY - parentHeroCenterY) * (elementCenterY - parentHeroCenterY));
             }
-            return -value6;
+            return -dist;
         });
         return dh.getBest();
     }

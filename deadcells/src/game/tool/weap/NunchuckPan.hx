@@ -55,11 +55,11 @@ class NunchuckPan extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var absDiff: Float;
             if (owner2.get_pf() == null) {
-                value3 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value4: Float = owner2.cx + owner2.xr;
+                var ownerCellX: Float = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
@@ -67,10 +67,10 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                     var pf: Platform = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float = value4 - left;
-                value3 = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float = ownerCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value2 < value3) {
+            if (value2 < absDiff) {
                 (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
@@ -318,11 +318,11 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                             value10 = (areaRelativeTo15.cy + areaRelativeTo15.yr) * 24.0 - areaRelativeTo15.hei * 0.5 + area.y;
                         }
                     }
-                    var value11: Float;
-                    value11 = (e.cx + e.xr) * 24.0;
-                    var value12: Float;
-                    value12 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    areaHits = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+                    var eX: Float;
+                    eX = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float;
+                    eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    areaHits = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                 } else {
                     var value13: Float;
                     if (area.relativeTo == null) {
@@ -401,10 +401,10 @@ class NunchuckPan extends tool.Cooldown.Weapon {
         }
             var flag8: Bool;
         if (flag7 && areaHits && e.canBeHit()) {
-            var map: LevelMap = this.owner._level.map;
+            var levelMap: LevelMap = this.owner._level.map;
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
-            if (!(map.hasColl(eCx, eCy))) {
+            if (!(levelMap.hasColl(eCx, eCy))) {
                 var owner3: en.Hero;
                 owner3 = this.owner;
                 var hasColl: Bool;
@@ -424,38 +424,38 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                 if (hasColl) {
                     flag8 = owner3.sightCheckCase(e.cx - 1, e.cy, (null:Null<Int>)) || owner3.sightCheckCase(e.cx + 1, e.cy, (null:Null<Int>));
                 } else {
-                    var n2: Int;
-                    n2 = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
-                    var n3: Int;
-                    n3 = Std.int(((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5) / 24.0);
-                    var n4: Int;
-                    n4 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                    var n5: Int;
-                    n5 = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                    var ownerCx: Int;
+                    ownerCx = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
+                    var ownerCenterCy: Int;
+                    ownerCenterCy = Std.int(((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5) / 24.0);
+                    var eCx: Int;
+                    eCx = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var eCenterCy: Int;
+                    eCenterCy = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                     if (rtLimit != null) {
                         var n6: Int;
-                        n6 = n2;
+                        n6 = ownerCx;
                         var n: Int;
-                        n = n3;
+                        n = ownerCenterCy;
                         var n7: Int;
-                        n7 = n4;
+                        n7 = eCx;
                         var n8: Int;
-                        n8 = n5;
+                        n8 = eCenterCy;
                         var levelMap2: LevelMap = (owner3._level == null ? null : owner3._level.map);
                         var levelMap3: LevelMap;
                         var flag10: Bool;
-                        if (!(n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) || levelMap2.hasColl(n2, n3) && levelMap2.collisions[n2 + n3 * levelMap2.wid] & 4 == 0) {
+                        if (!(ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) || levelMap2.hasColl(ownerCx, ownerCenterCy) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0) {
                             if (rtFlag) {
                                 if (owner3._level == null) {
                                     levelMap3 = null;
                                 } else {
                                     levelMap3 = owner3._level.map;
                                 }
-                                if (n2 >= 0 && n2 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) {
-                                    if (levelMap3.collisions[n2 + n3 * levelMap3.wid] & 8 != 0) {
-                                        if (levelMap3.hasColl(n2, n3 + 1)) {
-                                            var rtIndex = n3 - 1;
-                                            flag10 = n2 >= 0 && n2 < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n2 + (rtIndex) * levelMap3.wid] & 512 != 0;
+                                if (ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) {
+                                    if (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0) {
+                                        if (levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) {
+                                            var rtIndex = ownerCenterCy - 1;
+                                            flag10 = ownerCx >= 0 && ownerCx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[ownerCx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                         } else {
                                             flag10 = true;
                                         }
@@ -476,13 +476,13 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                             var levelMap4: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var rtLimit2: Int;
                             rtLimit2 = cast(rtLimit, Int);
-                            var n9: Int;
-                            n9 = n2 + n3 * levelMap4.wid;
-                            if (n9 >= levelMap4.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = ownerCx + ownerCenterCy * levelMap4.wid;
+                            if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag11 = false;
                             } else {
                                 var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[n9];
+                                fastSpot = levelMap4.fastSpots[cellIdx];
                                 if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag11 = true; } else { flag11 = false; }
                             }
                         } else {
@@ -493,18 +493,18 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                             var levelMap5: LevelMap = (owner3._level == null ? null : owner3._level.map);
                             var levelMap6: LevelMap;
                             var flag13: Bool;
-                            if (!(n4 >= 0 && n4 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) || levelMap5.hasColl(n4, n5) && levelMap5.collisions[n4 + n5 * levelMap5.wid] & 4 == 0) {
+                            if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (rtFlag) {
                                     if (owner3._level == null) {
                                         levelMap6 = null;
                                     } else {
                                         levelMap6 = owner3._level.map;
                                     }
-                                    if (n4 >= 0 && n4 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) {
-                                        if (levelMap6.collisions[n4 + n5 * levelMap6.wid] & 8 != 0) {
-                                            if (levelMap6.hasColl(n4, n5 + 1)) {
-                                                var rtIndex = n5 - 1;
-                                                flag13 = n4 >= 0 && n4 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n4 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                                    if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                                        if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                            if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                                var rtIndex = eCenterCy - 1;
+                                                flag13 = eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                             } else {
                                                 flag13 = true;
                                             }
@@ -525,13 +525,13 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                 var levelMap7: LevelMap = (owner3._level == null ? null : owner3._level.map);
                                 var rtLimit3: Int;
                                 rtLimit3 = cast(rtLimit, Int);
-                                var n10: Int;
-                                n10 = n4 + n5 * levelMap7.wid;
-                                if (n10 >= levelMap7.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = eCx + eCenterCy * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag14 = false;
                                 } else {
                                     var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[n10];
+                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
                                     if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag14 = true; } else { flag14 = false; }
                                 }
                             } else {
@@ -544,21 +544,21 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                         if (flag12) {
                             flag8 = false;
                         } else {
-                            var n11: Int;
-                            n11 = n5 - n3;
-                            var n12: Int;
-                            n12 = n4 - n2;
-                            var n13: Int;
-                            n13 = (n11 < 0 ? -n11 : n11);
-                            var n14: Int;
-                            n14 = (n12 < 0 ? -n12 : n12);
+                            var diff: Int;
+                            diff = eCenterCy - ownerCenterCy;
+                            var diff2: Int;
+                            diff2 = eCx - ownerCx;
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int;
+                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                             var flag15: Bool;
-                            flag15 = n13 > n14;
+                            flag15 = absDiff > absDiff2;
                             if (flag15) {
-                                n6 = n3;
-                                n = n2;
-                                n7 = n5;
-                                n8 = n4;
+                                n6 = ownerCenterCy;
+                                n = ownerCx;
+                                n7 = eCenterCy;
+                                n8 = eCx;
                             }
                             if (n7 < n6) {
                                 var n15: Int;
@@ -570,15 +570,15 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                 n = n8;
                                 n8 = n16;
                             }
-                            var n17: Int;
-                            n17 = n7 - n6;
-                            var n18: Int;
-                            n18 = n8 - n;
-                            var n19: Int;
-                            var n20: Int = (n18 < 0 ? -n18 : n18);
-                            n19 = Math.floor(n20);
+                            var diff3: Int;
+                            diff3 = n7 - n6;
+                            var diff4: Int;
+                            diff4 = n8 - n;
+                            var absDiff4: Int;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            absDiff4 = Math.floor(absDiff3);
                             var n21: Int;
-                            n21 = Math.floor(n17 / 2.0);
+                            n21 = Math.floor(diff3 / 2.0);
                             var n22: Int;
                             n22 = n;
                             var n23: Int;
@@ -629,14 +629,14 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                         var rtLimit4: Int;
                                         rtLimit4 = cast(rtLimit, Int);
                                         var wid4: Int;
-                                        var n27: Int;
-                                        n27 = n22 + i * levelMap10.wid;
-                                        if (n27 >= levelMap10.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = n22 + i * levelMap10.wid;
+                                        if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag17 = false;
                                         } else {
                                             var fastSpots2: Array<SpotFlags>;
                                             var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[n27];
+                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
                                             if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag17 = true; } else { flag17 = false; }
                                         }
                                     } else {
@@ -646,12 +646,12 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                         flag16 = false;
                                         break;
                                     }
-                                    var n28: Int;
-                                    n28 = n21 - n19;
-                                    n21 = n28;
-                                    if (n28 < 0) {
+                                    var diff: Int;
+                                    diff = n21 - absDiff4;
+                                    n21 = diff;
+                                    if (diff < 0) {
                                         n22 += n23;
-                                        n21 += n17;
+                                        n21 += diff3;
                                     }
                                 }
                             } else {
@@ -698,14 +698,14 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                         var rtLimit5: Int;
                                         rtLimit5 = cast(rtLimit, Int);
                                         var wid7: Int;
-                                        var n32: Int;
-                                        n32 = i2 + n22 * levelMap13.wid;
-                                        if (n32 >= levelMap13.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = i2 + n22 * levelMap13.wid;
+                                        if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag19 = false;
                                         } else {
                                             var fastSpots3: Array<SpotFlags>;
                                             var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[n32];
+                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
                                             if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag19 = true; } else { flag19 = false; }
                                         }
                                     } else {
@@ -715,12 +715,12 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                         flag16 = false;
                                         break;
                                     }
-                                    var n33: Int;
-                                    n33 = n21 - n19;
-                                    n21 = n33;
-                                    if (n33 < 0) {
+                                    var diff: Int;
+                                    diff = n21 - absDiff4;
+                                    n21 = diff;
+                                    if (diff < 0) {
                                         n22 += n23;
-                                        n21 += n17;
+                                        n21 += diff3;
                                     }
                                 }
                             }
@@ -728,32 +728,32 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                         }
                     } else {
                         var n34: Int;
-                        n34 = n2;
+                        n34 = ownerCx;
                         var n35: Int;
-                        n35 = n3;
+                        n35 = ownerCenterCy;
                         var n36: Int;
-                        n36 = n4;
+                        n36 = eCx;
                         var n37: Int;
-                        n37 = n5;
+                        n37 = eCenterCy;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
-                        if (!(isPositionEmptyWithoutOneWay(n2, n3) && isPositionEmptyWithoutOneWay(n4, n5))) {
+                        if (!(isPositionEmptyWithoutOneWay(ownerCx, ownerCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                             flag8 = false;
                         } else {
-                            var n38: Int;
-                            n38 = n5 - n3;
-                            var n39: Int;
-                            n39 = n4 - n2;
-                            var n40: Int;
-                            n40 = (n38 < 0 ? -n38 : n38);
-                            var n41: Int;
-                            n41 = (n39 < 0 ? -n39 : n39);
+                            var diff: Int;
+                            diff = eCenterCy - ownerCenterCy;
+                            var diff2: Int;
+                            diff2 = eCx - ownerCx;
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int;
+                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                             var flag20: Bool;
-                            flag20 = n40 > n41;
+                            flag20 = absDiff > absDiff2;
                             if (flag20) {
-                                n34 = n3;
-                                n35 = n2;
-                                n36 = n5;
-                                n37 = n4;
+                                n34 = ownerCenterCy;
+                                n35 = ownerCx;
+                                n36 = eCenterCy;
+                                n37 = eCx;
                             }
                             if (n36 < n34) {
                                 var n42: Int;
@@ -765,15 +765,15 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                                 n35 = n37;
                                 n37 = n43;
                             }
-                            var n44: Int;
-                            n44 = n36 - n34;
-                            var n45: Int;
-                            n45 = n37 - n35;
-                            var n46: Int;
-                            var n47: Int = (n45 < 0 ? -n45 : n45);
-                            n46 = Math.floor(n47);
+                            var diff3: Int;
+                            diff3 = n36 - n34;
+                            var diff4: Int;
+                            diff4 = n37 - n35;
+                            var absDiff4: Int;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            absDiff4 = Math.floor(absDiff3);
                             var n48: Int;
-                            n48 = Math.floor(n44 / 2.0);
+                            n48 = Math.floor(diff3 / 2.0);
                             var n49: Int;
                             n49 = n35;
                             var n50: Int;
@@ -783,35 +783,35 @@ class NunchuckPan extends tool.Cooldown.Weapon {
                             if (flag20) {
                                 var n51: Int;
                                 for (i3 in n34...(n36 + 1)) {
-                                    var flag22: Bool;
-                                    flag22 = isPositionEmptyWithoutOneWay(n49, i3);
-                                    if (!flag22) {
+                                    var isPositionEmptyWithoutOneWay2: Bool;
+                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n49, i3);
+                                    if (!isPositionEmptyWithoutOneWay2) {
                                         flag21 = false;
                                         break;
                                     }
-                                    var n52: Int;
-                                    n52 = n48 - n46;
-                                    n48 = n52;
-                                    if (n52 < 0) {
+                                    var diff: Int;
+                                    diff = n48 - absDiff4;
+                                    n48 = diff;
+                                    if (diff < 0) {
                                         n49 += n50;
-                                        n48 += n44;
+                                        n48 += diff3;
                                     }
                                 }
                             } else {
                                 var n53: Int;
                                 for (i4 in n34...(n36 + 1)) {
-                                    var flag23: Bool;
-                                    flag23 = isPositionEmptyWithoutOneWay(i4, n49);
-                                    if (!flag23) {
+                                    var isPositionEmptyWithoutOneWay2: Bool;
+                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n49);
+                                    if (!isPositionEmptyWithoutOneWay2) {
                                         flag21 = false;
                                         break;
                                     }
-                                    var n54: Int;
-                                    n54 = n48 - n46;
-                                    n48 = n54;
-                                    if (n54 < 0) {
+                                    var diff: Int;
+                                    diff = n48 - absDiff4;
+                                    n48 = diff;
+                                    if (diff < 0) {
                                         n49 += n50;
-                                        n48 += n44;
+                                        n48 += diff3;
                                     }
                                 }
                             }

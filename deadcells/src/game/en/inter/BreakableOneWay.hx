@@ -100,16 +100,16 @@ class BreakableOneWay extends en.Interactive {
         var flag2: Bool;
         var flag3: Bool;
         var currentGroup: LibGroup;
-        var map2: LevelMap = this._level.map;
+        var levelMap: LevelMap = this._level.map;
         var lx: Int = cx - 1;
-        var leftFree: Bool = lx >= 0 && lx < map2.wid && cy >= 0 && cy < map2.hei ? map2.collisions[lx + cy * map2.wid] & 225 == 1 : true;
+        var leftFree: Bool = lx >= 0 && lx < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.collisions[lx + cy * levelMap.wid] & 225 == 1 : true;
         if (leftFree) {
-            var map3: LevelMap = this._level.map;
-            var n: Int = cx - 1;
-            if (n >= 0 && n < map3.wid && cy >= 0 && cy < map3.hei) {
-                if (map3.collisions[n + cy * map3.wid] & 8 != 0) {
-                    if (map3.hasColl(n, cy + 1)) {
-                        flag = ({ var probeY: Int = cy - 1; n >= 0 && n < map3.wid && probeY >= 0 && probeY < map3.hei && map3.collisions[n + probeY * map3.wid] & 512 != 0; });
+            var levelMap: LevelMap = this._level.map;
+            var leftCx: Int = cx - 1;
+            if (leftCx >= 0 && leftCx < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
+                if (levelMap.collisions[leftCx + cy * levelMap.wid] & 8 != 0) {
+                    if (levelMap.hasColl(leftCx, cy + 1)) {
+                        flag = ({ var probeY: Int = cy - 1; leftCx >= 0 && leftCx < levelMap.wid && probeY >= 0 && probeY < levelMap.hei && levelMap.collisions[leftCx + probeY * levelMap.wid] & 512 != 0; });
                     } else {
                         flag = true;
                     }
@@ -123,16 +123,16 @@ class BreakableOneWay extends en.Interactive {
         } else {
             var leftCorner: Bool = false;
         }
-        var map6: LevelMap = this._level.map;
-        var n2: Int = cx + 1;
-        var rightFree: Bool = n2 >= 0 && n2 < map6.wid && cy >= 0 && cy < map6.hei ? map6.collisions[n2 + cy * map6.wid] & 225 == 1 : true;
+        var levelMap2: LevelMap = this._level.map;
+        var rightCx: Int = cx + 1;
+        var rightFree: Bool = rightCx >= 0 && rightCx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei ? levelMap2.collisions[rightCx + cy * levelMap2.wid] & 225 == 1 : true;
         if (rightFree) {
-            var map4: LevelMap = this._level.map;
-            var n3: Int = cx + 1;
-            if (n3 >= 0 && n3 < map4.wid && cy >= 0 && cy < map4.hei) {
-                if (map4.collisions[n3 + cy * map4.wid] & 8 != 0) {
-                    if (map4.hasColl(n3, cy + 1)) {
-                        flag2 = ({ var probeY: Int = cy - 1; n3 >= 0 && n3 < map4.wid && probeY >= 0 && probeY < map4.hei && map4.collisions[n3 + probeY * map4.wid] & 512 != 0; });
+            var levelMap: LevelMap = this._level.map;
+            var rightCx: Int = cx + 1;
+            if (rightCx >= 0 && rightCx < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
+                if (levelMap.collisions[rightCx + cy * levelMap.wid] & 8 != 0) {
+                    if (levelMap.hasColl(rightCx, cy + 1)) {
+                        flag2 = ({ var probeY: Int = cy - 1; rightCx >= 0 && rightCx < levelMap.wid && probeY >= 0 && probeY < levelMap.hei && levelMap.collisions[rightCx + probeY * levelMap.wid] & 512 != 0; });
                     } else {
                         flag2 = true;
                     }
@@ -151,18 +151,18 @@ class BreakableOneWay extends en.Interactive {
         if (isLadder) {
             t = "ladderPlatform";
         } else {
-            var map7: LevelMap = this._level.map;
+            var levelMap: LevelMap = this._level.map;
             var nx: Int = cx - 1;
-            if (nx >= 0 && nx < map7.wid && cy >= 0 && cy < map7.hei) {
-                flag3 = map7.collisions[nx + cy * map7.wid] & 1 != 0;
+            if (nx >= 0 && nx < levelMap.wid && cy >= 0 && cy < levelMap.hei) {
+                flag3 = levelMap.collisions[nx + cy * levelMap.wid] & 1 != 0;
             } else {
                 flag3 = true;
             }
             if (!flag3) {
                 t = t + "_left";
             } else {
-                var map5: LevelMap = this._level.map;
-                if (!(map5.hasColl(cx + 1, cy))) {
+                var levelMap: LevelMap = this._level.map;
+                if (!(levelMap.hasColl(cx + 1, cy))) {
                     t = t + "_right";
                 }
             }
@@ -248,20 +248,20 @@ class BreakableOneWay extends en.Interactive {
             var n2: Int;
             n2 = this.cx + this.cwid;
             for (cx in this.cx...n2) {
-                var map2: LevelMap;
-                map2 = this._level.map;
+                var levelMap: LevelMap;
+                levelMap = this._level.map;
                 var wid2: Int;
-                wid2 = map2.wid;
+                wid2 = levelMap.wid;
                 var cdat: Int;
-                cdat = map2.collisions[cx + cy * map2.wid];
+                cdat = levelMap.collisions[cx + cy * levelMap.wid];
                 cdat = cdat & -2 & -129 & -3 & -9 | 4;
-                var map3: LevelMap;
-                map3 = this._level.map;
+                var levelMap2: LevelMap;
+                levelMap2 = this._level.map;
                 var collisions: Array<Int>;
-                collisions = cast map3.collisions;
+                collisions = cast levelMap2.collisions;
                 var wid3: Int;
-                wid3 = map3.wid;
-                collisions[cx + cy * map3.wid] = cdat;
+                wid3 = levelMap2.wid;
+                collisions[cx + cy * levelMap2.wid] = cdat;
             }
         }
         var n3: Int = this.cx + this.cwid;

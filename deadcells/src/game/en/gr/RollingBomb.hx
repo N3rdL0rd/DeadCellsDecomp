@@ -65,7 +65,7 @@ class RollingBomb extends en.Grenade {
         var levelMap3: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -140,20 +140,20 @@ class RollingBomb extends en.Grenade {
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
             var level2: pr.Level = rtCaptured._level;
-            var value: Float = 0.7 + Math.random() * 0.5;
+            var rand: Float = 0.7 + Math.random() * 0.5;
             var value2: Float = (rtCaptured.brutalityTier + rtCaptured.survivalTier + rtCaptured.tacticTier) / 3.0;
-            level2.addAreaAffectS(inf, var2, value * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value2)) * rtCaptured.dmgMul, null);
+            level2.addAreaAffectS(inf, var2, rand * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value2)) * rtCaptured.dmgMul, null);
         }
         return;
     });
             }
             if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast((cast Data.affix.byId.get("MiracleOfLife") : Rows.AffixRow).props.prct, Float)) {
-                var get4: Rows.MobRow;
-                get4 = Data.mob.byId.get("S_HeroChicken");
-                var get6: Rows.AffixRow;
-                get6 = Data.affix.byId.get("MiracleOfLife");
+                var mobData: Rows.MobRow;
+                mobData = Data.mob.byId.get("S_HeroChicken");
+                var affixData: Rows.AffixRow;
+                affixData = Data.affix.byId.get("MiracleOfLife");
                 var propsPower: Dynamic;
-                propsPower = get6.props.power;
+                propsPower = affixData.props.power;
                 var propsPower2: Float;
                 var rand: libs.Rand;
                 rand = null;
@@ -214,19 +214,19 @@ class RollingBomb extends en.Grenade {
                 n = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
                 var hero: en.Hero;
                 hero = pr.Game.ME.hero;
-                var n2: Int;
-                n2 = 0;
+                var i: Int;
+                i = 0;
                 var rtBound:Int = n;
-                while (n2 < rtBound) {
-                    n2++;
+                while (i < rtBound) {
+                    i++;
                     var create: en.mob.S_HeroChicken;
-                    create = (cast en.Mob.create(get4.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
+                    create = (cast en.Mob.create(mobData.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                     hero.addSideKick(create);
                     create.set_team(hero._team);
                     create.parent = hero;
                     create.dx = 0.2 * hero.dir;
                     create.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);
-                    create.setDurationS(cast(get6.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
+                    create.setDurationS(cast(affixData.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
                 }
             }
             if (this.explodeSound != null) {
@@ -271,8 +271,8 @@ class RollingBomb extends en.Grenade {
                         if (power == null) {
                             power2 = 0.0;
                         } else {
-                            var value: Type.ValueType = Type.typeof(power);
-                            switch (value) {
+                            var valueType: Type.ValueType = Type.typeof(power);
+                            switch (valueType) {
                                 case TInt, TFloat:
                                     power2 = cast(power, Float);
                                 case TBool:
@@ -291,7 +291,7 @@ class RollingBomb extends en.Grenade {
                                                 value2 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                             }
                                             var value3: Float = power4 * value2;
-                                            var value4:Float = if(Type.typeof(power3[0])==Type.ValueType.TInt) Std.int((value3>0.?value3+0.5:(value3<0.?value3-0.5:0.))) else value3;power2=value4;
+                                            var power:Float = if(Type.typeof(power3[0])==Type.ValueType.TInt) Std.int((value3>0.?value3+0.5:(value3<0.?value3-0.5:0.))) else value3;power2=power;
                                         }
                                     } else {
                                         if (average) {
@@ -320,13 +320,13 @@ class RollingBomb extends en.Grenade {
                         for(idx in 0...n){
                             var value5: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
                             var value6=en.Mob.create(mob.id,this._level,this.cx,this.cy,Std.int(value5));
-                            var value7: en.mob.S_HeroChicken = (cast value6 : en.mob.S_HeroChicken);
-                            hero.addSideKick(value7);
-                            value7.set_team(hero._team);
-                            value7.parent = hero;
-                            value7.dx = 0.2 * hero.dir;
-                            value7.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);
-                            value7.setDurationS(cast(affix3.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
+                            var sKick: en.mob.S_HeroChicken = (cast value6 : en.mob.S_HeroChicken);
+                            hero.addSideKick(sKick);
+                            sKick.set_team(hero._team);
+                            sKick.parent = hero;
+                            sKick.dx = 0.2 * hero.dir;
+                            sKick.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);
+                            sKick.setDurationS(cast(affix3.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
                         }
                     }
                     if (this.explodeSound != null) {
@@ -348,8 +348,8 @@ class RollingBomb extends en.Grenade {
         }
         var flag: Bool;
         if (!this.announced) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("explode"));
-            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("explode"));
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             flag = frames / this.cd.baseFps <= this.announcedTime;
         } else {
             flag = false;
@@ -386,20 +386,20 @@ class RollingBomb extends en.Grenade {
                     Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
             var level2: pr.Level = rtCaptured._level;
-            var value: Float = 0.7 + Math.random() * 0.5;
+            var rand: Float = 0.7 + Math.random() * 0.5;
             var value2: Float = (rtCaptured.brutalityTier + rtCaptured.survivalTier + rtCaptured.tacticTier) / 3.0;
-            level2.addAreaAffectS(inf, var2, value * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value2)) * rtCaptured.dmgMul, null);
+            level2.addAreaAffectS(inf, var2, rand * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value2)) * rtCaptured.dmgMul, null);
         }
         return;
     });
                 }
                 if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast((cast Data.affix.byId.get("MiracleOfLife") : Rows.AffixRow).props.prct, Float)) {
-                    var get4: Rows.MobRow;
-                    get4 = Data.mob.byId.get("S_HeroChicken");
-                    var get6: Rows.AffixRow;
-                    get6 = Data.affix.byId.get("MiracleOfLife");
+                    var mobData: Rows.MobRow;
+                    mobData = Data.mob.byId.get("S_HeroChicken");
+                    var affixData: Rows.AffixRow;
+                    affixData = Data.affix.byId.get("MiracleOfLife");
                     var propsPower: Dynamic;
-                    propsPower = get6.props.power;
+                    propsPower = affixData.props.power;
                     var propsPower2: Float;
                     var rand: libs.Rand;
                     rand = null;
@@ -460,19 +460,19 @@ class RollingBomb extends en.Grenade {
                     n = Std.int((propsPower2 > 0.0 ? propsPower2 + 0.5 : (propsPower2 < 0.0 ? propsPower2 - 0.5 : 0.0)));
                     var hero: en.Hero;
                     hero = pr.Game.ME.hero;
-                    var n2: Int;
-                    n2 = 0;
+                    var i: Int;
+                    i = 0;
                     var rtBound:Int = n;
-                    while (n2 < rtBound) {
-                        n2++;
+                    while (i < rtBound) {
+                        i++;
                         var create: en.mob.S_HeroChicken;
-                        create = (cast en.Mob.create(get4.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
+                        create = (cast en.Mob.create(mobData.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                         hero.addSideKick(create);
                         create.set_team(hero._team);
                         create.parent = hero;
                         create.dx = 0.2 * hero.dir;
                         create.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);
-                        create.setDurationS(cast(get6.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
+                        create.setDurationS(cast(affixData.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
                     }
                 }
                 if (this.explodeSound != null) {
@@ -499,13 +499,13 @@ class RollingBomb extends en.Grenade {
         var reflectLight: HSprite = this.reflectLight;
         reflectLight.x = this.spr.x;
         reflectLight.y = this.spr.y;
-        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("explode"));
-        var frames: Float = (get2 == null ? 0.0 : get2.frames);
+        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("explode"));
+        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
         if (frames / this.cd.baseFps < this.triggerDelay * 0.25 && !this.cd.hasSetS("blink", 0.1, false)) {
             super.colorBlink(16777215, null, null);
         } else {
-            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("explode"));
-            var frames2: Float = (get4 == null ? 0.0 : get4.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("explode"));
+            var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             if (frames2 / this.cd.baseFps < this.triggerDelay * 0.5 && !this.cd.hasSetS("blink", 0.3, false)) {
                 super.colorBlink(16777215, null, null);
             }

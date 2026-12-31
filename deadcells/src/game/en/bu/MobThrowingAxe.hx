@@ -196,30 +196,30 @@ class MobThrowingAxe extends en.Bullet {
         } else {
             flag = false;
         }
-        var flag2: Bool;
+        var inRange: Bool;
         if (flag && this.comingBack) {
             var parent3: Entity = this.parent;
-            var value: Float;
+            var dist: Float;
             if (parent3 == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (parent3 == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (parent3.cx + parent3.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent3.cy + parent3.yr - 0.020833333333333332 * parent3.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (parent3.cx + parent3.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent3.cy + parent3.yr - 0.020833333333333332 * parent3.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            flag2 = value <= 1.3;
+            inRange = dist <= 1.3;
         } else {
-            flag2 = false;
+            inRange = false;
         }
-        if (flag2 && !this.parent.isUnconscious()) {
+        if (inRange && !this.parent.isUnconscious()) {
             if (this.parent.affects[23].length <= 0) {
                 (cast this.parent : en.mob.AxeThrower).onCatch(this);
                 super.destroy();

@@ -78,11 +78,11 @@ class FlowBox extends h2d.Flow {
             if (value == null) {
                 value = 1.0;
             }
-            var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-            blackBGColor.x = (n >> 16 & 255) / 255.0;
-            blackBGColor.y = (n >> 8 & 255) / 255.0;
-            blackBGColor.z = (n & 255) / 255.0;
-            blackBGColor.w = (n >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+            blackBGColor.x = (color >> 16 & 255) / 255.0;
+            blackBGColor.y = (color >> 8 & 255) / 255.0;
+            blackBGColor.z = (color & 255) / 255.0;
+            blackBGColor.w = (color >>> 24) / 255.0;
             fb.addChild(fb.blackBG);
             fb.getProperties(fb.blackBG).set_isAbsolute(true);
         }

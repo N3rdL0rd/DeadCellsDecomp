@@ -41,12 +41,12 @@ class TimedShooter extends en.LevelTrap {
             }
             var end3: tool.CPoint = this.end;
             var cx2: Int = end3.cx;
-            var value: Float = Math.cos(this.ang);
-            end3.cx = cx2 + Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
+            var cosVal: Float = Math.cos(this.ang);
+            end3.cx = cx2 + Std.int((cosVal > 0.0 ? cosVal + 0.5 : (cosVal < 0.0 ? cosVal - 0.5 : 0.0)));
             var end2: tool.CPoint = this.end;
             var cy2: Int = end2.cy;
-            var value2: Float = Math.sin(this.ang);
-            end2.cy = cy2 + Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
+            var sinVal: Float = Math.sin(this.ang);
+            end2.cy = cy2 + Std.int((sinVal > 0.0 ? sinVal + 0.5 : (sinVal < 0.0 ? sinVal - 0.5 : 0.0)));
         }
     }
 
@@ -100,19 +100,19 @@ class TimedShooter extends en.LevelTrap {
     public override function _isOnScreen(): Bool {
         var viewport3: Viewport;
         var n: Int;
-        var value: Float;
+        var absDx: Float;
         if (pr.Game.ME.curLevel == this._level && this._level.viewport != null) {
             viewport3 = this._level.viewport;
             n = 100;
-            var value2: Float = (this.cx + this.xr) * 24.0 - viewport3.x;
-            value = (value2 < 0.0 ? -value2 : value2);
+            var dx: Float = (this.cx + this.xr) * 24.0 - viewport3.x;
+            absDx = (dx < 0.0 ? -dx : dx);
         } else {
             return false;
         }
         var flag: Bool;
-        if ((viewport3.wid >> 1) + n >= value) {
-            var value3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport3.y;
-            flag = (value3 < 0.0 ? -value3 : value3) <= ((viewport3.hei >> 1) + n : Float);
+        if ((viewport3.wid >> 1) + n >= absDx) {
+            var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport3.y;
+            flag = (dy < 0.0 ? -dy : dy) <= ((viewport3.hei >> 1) + n : Float);
         } else {
             flag = false;
         }

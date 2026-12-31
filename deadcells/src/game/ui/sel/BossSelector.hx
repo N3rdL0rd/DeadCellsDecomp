@@ -354,11 +354,11 @@ class BossSelector extends GridSelector {
         if (value == null) {
             value = 1.0;
         }
-        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-        bossColor.x = (n >> 16 & 255) / 255.0;
-        bossColor.y = (n >> 8 & 255) / 255.0;
-        bossColor.z = (n & 255) / 255.0;
-        bossColor.w = (n >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+        bossColor.x = (color >> 16 & 255) / 255.0;
+        bossColor.y = (color >> 8 & 255) / 255.0;
+        bossColor.z = (color & 255) / 255.0;
+        bossColor.w = (color >>> 24) / 255.0;
         layer.addChildAt(boss, 1);
         var lock: HSprite = new HSprite(Assets.ui, "locked", 0, null);
         var zzParent: h2d.Object = null;
@@ -659,9 +659,9 @@ class BossSelector extends GridSelector {
                 sectionIndex = this.getSectionIndex(entry.idx);
                 var entryState: Int;
                 entryState = entry.state;
-                var get2: Rows.BossRushBossesRow;
-                get2 = this.bossEntry.get(entry.idx);
-                choosedBosses.push({ tier: sectionIndex, state: entryState, bossData: get2 });
+                var bossRushBosses: Rows.BossRushBossesRow;
+                bossRushBosses = this.bossEntry.get(entry.idx);
+                choosedBosses.push({ tier: sectionIndex, state: entryState, bossData: bossRushBosses });
             }
         }
         if (choosedBosses.length == 0) {

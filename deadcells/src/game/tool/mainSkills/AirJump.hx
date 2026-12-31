@@ -43,12 +43,12 @@ class AirJump extends tool.Cooldown.HeroMainSkill {
                 var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
                 var cx2: Int;
                 cx2 = hero.cx;
-                var n: Int;
-                n = hero.cy + 1;
+                var belowHeroCy: Int;
+                belowHeroCy = hero.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[cx2 + n * levelMap2.wid] & 1 != 0 : true) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowHeroCy >= 0 && belowHeroCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowHeroCy * levelMap2.wid] & 1 != 0 : true) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {

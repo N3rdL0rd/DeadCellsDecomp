@@ -215,10 +215,10 @@ class GardenerStage extends Cliff {
             var y: Float = y2 + hei;
             var emitter2: libs.heaps.HParticle.Emitter = e;
             var y4: Float = emitter2.y;
-            var value3: Float = y - emitter2.y;
+            var dy: Float = y - emitter2.y;
             var emitter3: libs.heaps.HParticle.Emitter = e;
             var hei3: Float = emitter3.hei;
-            var z: Float = value3 / emitter3.hei;
+            var z: Float = dy / emitter3.hei;
             var this4: level.disp.GardenerStage = this;
             var level4: pr.Level = this4.level;
             this4.level.fx.waterWave(this.sbWaterFx, x, y, z);
@@ -646,16 +646,16 @@ class GardenerStage extends Cliff {
         tileRoses = cast this.tileRoses;
         var i: Int;
         for (e in tileRoses) {
-            var value: Float;
-            value = (hero.cx + hero.xr) * 24.0;
-            var value2: Float;
-            value2 = (hero.cy + hero.yr) * 24.0;
+            var heroX: Float;
+            heroX = (hero.cx + hero.xr) * 24.0;
+            var heroY: Float;
+            heroY = (hero.cy + hero.yr) * 24.0;
             var eX: Float;
             eX = e.x;
             var value3: Float;
             value3 = e.y + 10.0;
             var dist: Float;
-            dist = Math.sqrt((value - eX) * (value - eX) + (value2 - value3) * (value2 - value3));
+            dist = Math.sqrt((heroX - eX) * (heroX - eX) + (heroY - value3) * (heroY - value3));
             if (dist > 16.0) {
                 continue;
             }
@@ -667,12 +667,12 @@ class GardenerStage extends Cliff {
                         var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
                         var heroCx: Int;
                         heroCx = hero.cx;
-                        var n: Int;
-                        n = hero.cy + 1;
+                        var belowHeroCy: Int;
+                        belowHeroCy = hero.cy + 1;
                         var levelMap3: LevelMap;
                         var cx2: Int;
                         var cy2: Int;
-                        if ((levelMap2.hasColl(heroCx, n)) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
+                        if ((levelMap2.hasColl(heroCx, belowHeroCy)) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
                             flag = true;
                         } else {
                             if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
@@ -762,11 +762,11 @@ class GardenerStage extends Cliff {
             while (i < nbGouttes) {
                 i++;
                 cx = Std.random(indexX + 1);
-                var n3: Int;
-                n3 = Std.int(this.water.yMin + 1.0);
+                var nextYMin: Int;
+                nextYMin = Std.int(this.water.yMin + 1.0);
                 var random3: Int;
-                random3 = Std.random(Std.int(this.water.yMax) - n3 + 1);
-                cy = n3 + random3;
+                random3 = Std.random(Std.int(this.water.yMax) - nextYMin + 1);
+                cy = nextYMin + random3;
                 this.level.fx.waterSmallHit(cx * 24, cy * 24, false);
             }
         }

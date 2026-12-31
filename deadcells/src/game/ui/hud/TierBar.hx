@@ -173,9 +173,9 @@ class Tier extends h2d.Object {
             var textX: Float = this.text.x;
             var text: Text = this.text;
             var x: Float = textX + Std.int(text.get_textWidth() * text.scaleX);
-            var value: Float = this.hei - this.tierIcon.getSize(null).yMax;
+            var diff: Float = this.hei - this.tierIcon.getSize(null).yMax;
             tierIcon4.x = x;
-            tierIcon4.y = value * 0.5;
+            tierIcon4.y = diff * 0.5;
         }
     }
 

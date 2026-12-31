@@ -887,10 +887,10 @@ class ReplaceItemWithDual extends Process {
             var flag7: Bool;
             if (!isDown2) {
                 var controller8: tool.Controller.ControllerAccess = this.controller;
-                var n7: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int> = controller8.getCameraSticks(true);
                 var rightDeadZone2: Null<Float> = controller8.rightDeadZone;
-                var axisValue: Float = controller8.axisValue(31, 29, cameraSticks, rightDeadZone2, n7);
+                var axisValue: Float = controller8.axisValue(31, 29, cameraSticks, rightDeadZone2, scale);
                 flag7 = axisValue < 0.0;
             } else {
                 flag7 = true;
@@ -969,10 +969,10 @@ class ReplaceItemWithDual extends Process {
             var flag8: Bool;
             if (!isDown4) {
                 var controller10: tool.Controller.ControllerAccess = this.controller;
-                var n8: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int> = controller10.getCameraSticks(true);
                 var rightDeadZone3: Null<Float> = controller10.rightDeadZone;
-                var axisValue2: Float = controller10.axisValue(31, 29, cameraSticks2, rightDeadZone3, n8);
+                var axisValue2: Float = controller10.axisValue(31, 29, cameraSticks2, rightDeadZone3, scale);
                 flag8 = axisValue2 > 0.0;
             } else {
                 flag8 = true;

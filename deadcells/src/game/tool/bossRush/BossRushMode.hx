@@ -256,7 +256,7 @@ class BossRushMode {
 
     public function getAvailableBosses(): Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }> {
         var length: Int;
-        var list: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>;
+        var currentTierBosses2: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>;
         var result: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>;
         if (this.isOver()) {
             return ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; }>);
@@ -268,13 +268,13 @@ class BossRushMode {
             if (this.customRoute.length > 0) {
                 var currentTierBosses: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }> = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>);
                 for (i in this.skippedStage + this.currentStage...(cast Data.bossRush.all : Array<{ var id: String; }>).length) {
-                    list = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>);
+                    currentTierBosses2 = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>);
                     for (item in this.customRoute) {
                         if (item.tier == i) {
-                            list.push(item);
+                            currentTierBosses2.push(item);
                         }
                     }
-                    currentTierBosses = list;
+                    currentTierBosses = currentTierBosses2;
                     if (currentTierBosses.length > 0) {
                         break;
                     }

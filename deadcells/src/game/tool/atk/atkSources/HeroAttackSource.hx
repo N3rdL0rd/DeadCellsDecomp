@@ -152,8 +152,8 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
     }
 
     public function computePerksBonusMul(atk: tool.atk.AttackData, target: Entity): Float {
-        var value: Float;
-        var value2: Float;
+        var dist: Float;
+        var distSq: Float;
         var isCloseRange: Bool;
         var inf: Rows.ItemRow2;
         var flag: Bool;
@@ -187,19 +187,19 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         if (target != null) {
             var parent2: en.Hero = this.parent;
             if (target == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
                 if (target == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value3: Float = parent2.cx + parent2.xr - (target.cx + target.xr);
+                    var dx: Float = parent2.cx + parent2.xr - (target.cx + target.xr);
                     var footOffset: Float = 0.020833333333333332;
-                    var value4: Float = parent2.cy + parent2.yr - footOffset * parent2.hei - (target.cy + target.yr - footOffset * target.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var parentCenterY: Float = parent2.cy + parent2.yr - footOffset * parent2.hei - (target.cy + target.yr - footOffset * target.hei);
+                    distSq = dx * dx + parentCenterY * parentCenterY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            isCloseRange = value <= (cast 4);
+            isCloseRange = dist <= (cast 4);
         } else {
             isCloseRange = false;
         }
@@ -218,11 +218,11 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         }
         if (flag) {
             inf = Data.item.byId.get("P_DemonicForce");
-            var n: Int = this.parent.curseCounter - 1;
+            var prevCurseCounter: Int = this.parent.curseCounter - 1;
             var propsCount: Int = cast(inf.props.count, Int);
             var propsPrct: Float = cast(inf.props.prct, Float);
             var propsPrct2: Float = cast(inf.props.prct2, Float);
-            var propsCount2: Int = (n < 0 ? 0 : (propsCount < n ? propsCount : n));
+            var propsCount2: Int = (prevCurseCounter < 0 ? 0 : (propsCount < prevCurseCounter ? propsCount : prevCurseCounter));
             dmgBonusMulPerks += propsPrct + propsPrct2 * propsCount2;
         }
         return dmgBonusMulPerks;
@@ -325,9 +325,9 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                                             value = 0.9 + rangeRng.rand() * 0.20000000000000007;
                                         }
                                         value2 = propsPower4 * value;
-                                        var value3: Float;
-                                        value3 = (Type.typeof(propsPower3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                                        propsPower2 = value3;
+                                        var propsPower: Float;
+                                        propsPower = (Type.typeof(propsPower3[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
+                                        propsPower2 = propsPower;
                                     }
                                 } else {
                                     if (rangeDeterministic) {
@@ -360,12 +360,12 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             var flag: Bool = !(!atk.hasTag(18) && (atk.source == null || atk.carrier != null || atk.hasTag(14) || atk.hasTag(29)) || (cast target : en.Mob).isTrashMob() || !this.parent.inventory.hasItem("P_HealOnParry")) && !({
                 var cd3: tool.Cooldown = this.parent.cd;
                 var n: Int = -1776287744 | (target.__uid & 2097151);
-                var value4: Float = cast(inf.props.duration, Float) * this.parent.cd.baseFps;
+                var frames: Float = cast(inf.props.duration, Float) * this.parent.cd.baseFps;
                 var flag2: Bool;
                 if (cd3.fastCheck.exists(n)) {
                     flag2 = true;
                 } else {
-                    cd3._setF(n, value4, false);
+                    cd3._setF(n, frames, false);
                     flag2 = false;
                 }
                 flag2;
@@ -398,9 +398,9 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                                             value5 = 0.9 + rangeRng2.rand() * 0.20000000000000007;
                                         }
                                         var value6: Float = propsPrct4 * value5;
-                                        var value7: Float;
-                                        value7 = (Type.typeof(propsPrct3[0]) == Type.ValueType.TInt ? Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) : value6);
-                                        propsPrct2 = value7;
+                                        var propsPrct: Float;
+                                        propsPrct = (Type.typeof(propsPrct3[0]) == Type.ValueType.TInt ? Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) : value6);
+                                        propsPrct2 = propsPrct;
                                     }
                                 } else {
                                     if (rangeDeterministic2) {
@@ -470,15 +470,15 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             parent4.reduceAllActiveCooldowns((value10 < scaledValueCap2 ? value10 : scaledValueCap2));
         }
         if (!this.parent.inventory.hasItem("P_Health")) {
-            var flag3: Bool;
+            var parentAlive: Bool;
             if (atk.hasAffix("Leech") && (atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && targetIsMob) {
                 var parent5: en.Hero = this.parent;
-                flag3 = parent5.life > 0 && !parent5.destroyed;
+                parentAlive = parent5.life > 0 && !parent5.destroyed;
             } else {
-                flag3 = false;
+                parentAlive = false;
             }
             var a: Rows.AffixRow;
-            if (flag3 && !this.parent.cd.has("leechAffix") && atk.hitResult != HitResult.Block) {
+            if (parentAlive && !this.parent.cd.has("leechAffix") && atk.hitResult != HitResult.Block) {
                 a = Data.affix.byId.get("Leech");
                 var parent6: en.Hero = this.parent;
                 var value11: Float = cast(a.props.prct, Float) * this.parent.maxLife;
@@ -498,14 +498,14 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 var cd5: tool.Cooldown = this.parent.cd;
                 cd5.setF("leechAffix", cast(a.props.coolDown, Float) * this.parent.cd.baseFps, false);
             }
-            var flag4: Bool;
+            var parentAlive2: Bool;
             if (this.parent.affects[78].length > 0 && (atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && targetIsMob) {
                 var parent7: en.Hero = this.parent;
-                flag4 = parent7.life > 0 && !parent7.destroyed;
+                parentAlive2 = parent7.life > 0 && !parent7.destroyed;
             } else {
-                flag4 = false;
+                parentAlive2 = false;
             }
-            if (flag4 && !this.parent.cd.has("leechBuffCd") && atk.hitResult != HitResult.Block) {
+            if (parentAlive2 && !this.parent.cd.has("leechBuffCd") && atk.hitResult != HitResult.Block) {
                 var itemStat: Rows.ItemRow2;
                 itemStat = Data.item.byId.get("LeechBuff");
                 a = Data.affix.byId.get("Leech");
@@ -552,15 +552,15 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 cd6 = this.parent.cd;
                 cd6.setF("leechBuffCd", cast(a.props.coolDown, Float) * this.parent.cd.baseFps, false);
             }
-            var flag5: Bool;
+            var parentAlive3: Bool;
             if (atk.hasAffix("HealMidLife") && (atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && targetIsMob) {
                 var parent10: en.Hero;
                 parent10 = this.parent;
-                flag5 = parent10.life > 0 && !parent10.destroyed;
+                parentAlive3 = parent10.life > 0 && !parent10.destroyed;
             } else {
-                flag5 = false;
+                parentAlive3 = false;
             }
-            if (flag5 && !this.parent.cd.has("leechAffix") && atk.hitResult != HitResult.Block) {
+            if (parentAlive3 && !this.parent.cd.has("leechAffix") && atk.hitResult != HitResult.Block) {
                 a = Data.affix.byId.get("HealMidLife");
                 var value14: Float;
                 value14 = this.parent.maxLife * cast(a.props.prct2, Float);
@@ -589,10 +589,10 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                         n14 = 0;
                     }
                 }
-                var n17: Int;
-                n17 = maxLife - this.parent.life;
+                var diff: Int;
+                diff = maxLife - this.parent.life;
                 var n18: Int;
-                n18 = (n17 > 0 ? n17 : 0);
+                n18 = (diff > 0 ? diff : 0);
                 var heal: Int;
                 heal = (n14 < n18 ? n14 : n18);
                 this.parent.heal(heal);
@@ -611,24 +611,24 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         var isCloseRange: Bool;
         if (!atk.hasTag(18) && (atk.source == null || atk.carrier != null || atk.hasTag(14) || atk.hasTag(29))) {
             var parent11: en.Hero = this.parent;
-            var value18: Float;
+            var dist: Float;
             if (target == null) {
-                value18 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value19: Float;
+                var distSq: Float;
                 if (target == null) {
-                    value19 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var k: Float = 0.020833333333333332;
-                    var value20: Float;
-                    value20 = parent11.cx + parent11.xr - (target.cx + target.xr);
-                    var value21: Float;
-                    value21 = parent11.cy + parent11.yr - k * parent11.hei - (target.cy + target.yr - k * target.hei);
-                    value19 = value20 * value20 + value21 * value21;
+                    var dx: Float;
+                    dx = parent11.cx + parent11.xr - (target.cx + target.xr);
+                    var parentCenterY: Float;
+                    parentCenterY = parent11.cy + parent11.yr - k * parent11.hei - (target.cy + target.yr - k * target.hei);
+                    distSq = dx * dx + parentCenterY * parentCenterY;
                 }
-                value18 = Math.sqrt(value19);
+                dist = Math.sqrt(distSq);
             }
-            isCloseRange = value18 <= (cast 4);
+            isCloseRange = dist <= (cast 4);
         } else {
             isCloseRange = true;
         }
@@ -657,9 +657,9 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             if (heal2 >= 0.0) {
                 value25 = Std.int(heal2);
             } else {
-                var value26: Int;
-                value26 = Std.int(heal2);
-                value25 = (heal2 == value26 ? value26 : value26 - 1);
+                var heal: Int;
+                heal = Std.int(heal2);
+                value25 = (heal2 == heal ? heal : heal - 1);
             }
             var heal3: Int = Const.getIdealMobTier(value25);
             var value27: Float = this.parent.life + heal3;
@@ -682,7 +682,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
     public function extraDamageEffects(atk: tool.atk.AttackData, target: Entity): Void {
         var inf: Rows.ItemRow2;
         var f: Float;
-        var value: Float;
+        var sec: Float;
         var scaleHeroValueToTier: Float;
         var targetCd: tool.Cooldown;
         var a: tool.atk.AttackData;
@@ -710,10 +710,10 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             if (this.parent.inventory.hasItem("P_Bleed") && !target.cd.has("bleedPerkLimit")) {
                 inf = Data.item.byId.get("P_Bleed");
                 f = target.getDiminishingFactor(36, Std.int(cast(inf.props.count, Int) * 0.66), cast(inf.props.count, Int), null);
-                value = cast(inf.props.duration, Float) * (0.2 + 0.8 * f);
+                sec = cast(inf.props.duration, Float) * (0.2 + 0.8 * f);
                 scaleHeroValueToTier = Const.scaleHeroValueToTier(inf.props.dps, atk.sourceTier);
                 scaleHeroValueToTier *= atk.dmgMultiplier;
-                target.setAffectS(89, value, scaleHeroValueToTier, null);
+                target.setAffectS(89, sec, scaleHeroValueToTier, null);
                 targetCd = target.cd;
                 targetCd.setF("bleedPerkLimit", cast(inf.props.effectCD, Float) * target.cd.baseFps, false);
             }

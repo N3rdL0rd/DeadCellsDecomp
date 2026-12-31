@@ -70,15 +70,15 @@ class Billboard extends en.inter.Exit {
             gadd.y = (this.cy + this.yr) * 24.0;
             var destColor3: Int = cast(this.destColor, Int);
             var ratio: Float = 1.0;
-            var value: Float = (16777215 >>> 16 : UInt);
-            var value2: Float = value + ((destColor3 >>> 16 : UInt) - value) * ratio;
-            gadd.r = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) / 255.0;
-            var value3: Float = ((16777215 >>> 8 & 255) : UInt);
-            var value4: Float = value3 + ((destColor3 >>> 8 & 255 : UInt) - value3) * ratio;
-            gadd.g = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
-            var value5: Float = ((16777215 & 255) : UInt);
-            var value6: Float = value5 + ((destColor3 & 255 : UInt) - value5) * ratio;
-            gadd.b = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
+            var red: Float = (16777215 >>> 16 : UInt);
+            var mixedRed: Float = red + ((destColor3 >>> 16 : UInt) - red) * ratio;
+            gadd.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+            var green: Float = ((16777215 >>> 8 & 255) : UInt);
+            var mixedGreen: Float = green + ((destColor3 >>> 8 & 255 : UInt) - green) * ratio;
+            gadd.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+            var blue: Float = ((16777215 & 255) : UInt);
+            var mixedBlue: Float = blue + ((destColor3 & 255 : UInt) - blue) * ratio;
+            gadd.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
             gadd.a = 1.0;
         }
     }
@@ -204,12 +204,12 @@ class Billboard extends en.inter.Exit {
                 var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
                 var byCx: Int;
                 byCx = by.cx;
-                var n: Int;
-                n = by.cy + 1;
+                var belowByCy: Int;
+                belowByCy = by.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((byCx >= 0 && byCx < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[byCx + n * levelMap2.wid] & 1 != 0 : true) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+                if ((byCx >= 0 && byCx < levelMap2.wid && belowByCy >= 0 && belowByCy < levelMap2.hei ? levelMap2.collisions[byCx + belowByCy * levelMap2.wid] & 1 != 0 : true) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {

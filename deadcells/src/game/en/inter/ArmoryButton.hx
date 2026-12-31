@@ -64,9 +64,9 @@ class ArmoryButton extends en.Interactive {
         }
         for (item in (cast this._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
             if ((item._level == null ? null : (item._level == null ? null : item._level.map).getRoomAt(item.cx, item.cy)) == (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy))) {
-                var value: Float;
-                value = item.cx + item.xr - (this.cx + this.xr);
-                if ((value < 0.0 ? -value : value) < 3.0) {
+                var dx: Float;
+                dx = item.cx + item.xr - (this.cx + this.xr);
+                if ((dx < 0.0 ? -dx : dx) < 3.0) {
                     item.inArmory = false;
                     item.hasGravity = true;
                     item.deinterlaceBumpStrength = 0.5;

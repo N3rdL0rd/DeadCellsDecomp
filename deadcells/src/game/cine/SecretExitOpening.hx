@@ -133,31 +133,31 @@ class SecretExitOpening extends GameCinematic {
         var rtMeta: Null<Int> = null;
         var rtVisual: Null<Int> = null;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = curLevelMap.infos.flagsProps;
-        var flag: Bool;
+        var hasFlag: Bool;
         if (rtGen != null) {
-            flag = infosFlagsProps.genFlags & 1 << cast(rtGen, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags & 1 << cast(rtGen, Int) != 0;
         } else {
             if (rtLoot != null) {
-                flag = infosFlagsProps.lootFlags & 1 << cast(rtLoot, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags & 1 << cast(rtLoot, Int) != 0;
             } else {
                 if (n != null) {
-                    flag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
                 } else {
                     if (rtMeta != null) {
-                        flag = infosFlagsProps.metaFlags & 1 << cast(rtMeta, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(rtMeta, Int) != 0;
                     } else {
-                        flag = rtVisual == null || infosFlagsProps.visualFlags & 1 << cast(rtVisual, Int) != 0;
+                        hasFlag = rtVisual == null || infosFlagsProps.visualFlags & 1 << cast(rtVisual, Int) != 0;
                     }
                 }
             }
         }
-        if (flag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && curLevelMap.infos.group != 3 && curLevelMap.infos.group != 1) {
+        if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && curLevelMap.infos.group != 3 && curLevelMap.infos.group != 1) {
             this.cm.__add(function() {
-        var value: Null<Bool> = true;
-        if (value == null) {
-            value = false;
+        var perma: Null<Bool> = true;
+        if (perma == null) {
+            perma = false;
         }
-        (new en.inter.DarknessRemover(pr.Game.ME.curLevel, lever.cx, lever.cy, cast 5, value)).init();
+        (new en.inter.DarknessRemover(pr.Game.ME.curLevel, lever.cx, lever.cy, cast 5, perma)).init();
     }, 0, null);
         }
         this.cm.__add(function(): Void {

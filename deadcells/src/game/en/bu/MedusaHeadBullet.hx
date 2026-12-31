@@ -80,11 +80,11 @@ class MedusaHeadBullet extends en.Bullet {
         }
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
-        var flag6: Bool = cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei && levelMap.collisions[cx2 + cy2 * levelMap.wid] & 512 != 0;
-        if (flag6) {
-            var flag7: Bool = cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei && levelMap.collisions[cx2 + cy2 * levelMap.wid] & 512 != 0;
+        var tileTest: Bool = cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei && levelMap.collisions[cx2 + cy2 * levelMap.wid] & 512 != 0;
+        if (tileTest) {
+            var tileTest: Bool = cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei && levelMap.collisions[cx2 + cy2 * levelMap.wid] & 512 != 0;
             var flag8: Bool = ({ var ny: Int = cy2 + 1; cx2 >= 0 && cx2 < levelMap.wid && ny >= 0 && ny < levelMap.hei && levelMap.collisions[cx2 + (cy2 + 1) * levelMap.wid] & 8 != 0; });
-            if (flag7) {
+            if (tileTest) {
                 if (levelMap.collisions[cx2 + cy2 * levelMap.wid] & 1024 != 0) {
                     flag = ({ var nx: Int = cx2 - 1; nx >= 0 && nx < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei && levelMap.collisions[cx2 - 1 + cy2 * levelMap.wid] & 8 != 0; });
                 } else {
@@ -93,7 +93,7 @@ class MedusaHeadBullet extends en.Bullet {
             } else {
                 flag = false;
             }
-            flag2 = !(flag7 && (flag8 || flag));
+            flag2 = !(tileTest && (flag8 || flag));
         } else {
             flag2 = false;
         }
@@ -112,21 +112,21 @@ class MedusaHeadBullet extends en.Bullet {
                 levelMap3 = this._level.map;
             }
             var cx3: Int = this.cx;
-            var n: Int = this.cy - 1;
-            var isSlope: Bool = cx3 >= 0 && cx3 < levelMap3.wid && n >= 0 && n < levelMap3.hei && levelMap3.collisions[cx3 + n * levelMap3.wid] & 512 != 0;
+            var aboveCy: Int = this.cy - 1;
+            var isSlope: Bool = cx3 >= 0 && cx3 < levelMap3.wid && aboveCy >= 0 && aboveCy < levelMap3.hei && levelMap3.collisions[cx3 + aboveCy * levelMap3.wid] & 512 != 0;
             if (isSlope) {
-                var flag9: Bool = cx3 >= 0 && cx3 < levelMap3.wid && n >= 0 && n < levelMap3.hei && levelMap3.collisions[cx3 + n * levelMap3.wid] & 512 != 0;
-                var flag10: Bool = ({ var ny: Int = n + 1; cx3 >= 0 && cx3 < levelMap3.wid && ny >= 0 && ny < levelMap3.hei && levelMap3.collisions[cx3 + (n + 1) * levelMap3.wid] & 8 != 0; });
-                if (flag9) {
-                    if (levelMap3.collisions[cx3 + n * levelMap3.wid] & 1024 != 0) {
-                        flag3 = ({ var nx: Int = cx3 - 1; nx >= 0 && nx < levelMap3.wid && n >= 0 && n < levelMap3.hei && levelMap3.collisions[cx3 - 1 + n * levelMap3.wid] & 8 != 0; });
+                var tileTest: Bool = cx3 >= 0 && cx3 < levelMap3.wid && aboveCy >= 0 && aboveCy < levelMap3.hei && levelMap3.collisions[cx3 + aboveCy * levelMap3.wid] & 512 != 0;
+                var flag10: Bool = ({ var ny: Int = aboveCy + 1; cx3 >= 0 && cx3 < levelMap3.wid && ny >= 0 && ny < levelMap3.hei && levelMap3.collisions[cx3 + (aboveCy + 1) * levelMap3.wid] & 8 != 0; });
+                if (tileTest) {
+                    if (levelMap3.collisions[cx3 + aboveCy * levelMap3.wid] & 1024 != 0) {
+                        flag3 = ({ var nx: Int = cx3 - 1; nx >= 0 && nx < levelMap3.wid && aboveCy >= 0 && aboveCy < levelMap3.hei && levelMap3.collisions[cx3 - 1 + aboveCy * levelMap3.wid] & 8 != 0; });
                     } else {
-                        flag3 = ({ var nx: Int = cx3 + 1; nx >= 0 && nx < levelMap3.wid && n >= 0 && n < levelMap3.hei && levelMap3.collisions[cx3 + 1 + n * levelMap3.wid] & 8 != 0; });
+                        flag3 = ({ var nx: Int = cx3 + 1; nx >= 0 && nx < levelMap3.wid && aboveCy >= 0 && aboveCy < levelMap3.hei && levelMap3.collisions[cx3 + 1 + aboveCy * levelMap3.wid] & 8 != 0; });
                     }
                 } else {
                     flag3 = false;
                 }
-                flag4 = flag9 && (flag10 || flag3);
+                flag4 = tileTest && (flag10 || flag3);
                 flag5 = !flag4;
             } else {
                 flag5 = false;
@@ -165,7 +165,7 @@ class MedusaHeadBullet extends en.Bullet {
         var levelMap3: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -176,8 +176,8 @@ class MedusaHeadBullet extends en.Bullet {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/MedusaHead.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.MedusaHead0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/MedusaHead.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.MedusaHead0_n));
         var sprPivot: SpritePivot = this.spr.pivot;
         sprPivot.centerFactorX = 0.5;
         sprPivot.centerFactorY = 0.5;
@@ -206,11 +206,11 @@ class MedusaHeadBullet extends en.Bullet {
     }
 
     public override function getCoveredDistSqr(): Float {
-        var value: Float = (this.cx + this.xr) * 24.0;
-        var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = (this.cx + this.xr) * 24.0;
+        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var fakeOriginX2: Float = this.fakeOriginX;
         var fakeOriginY2: Float = this.fakeOriginY;
-        return (value - fakeOriginX2) * (value - fakeOriginX2) + (value2 - fakeOriginY2) * (value2 - fakeOriginY2) + this.storedCoveredDist;
+        return (xPx - fakeOriginX2) * (xPx - fakeOriginX2) + (centerY - fakeOriginY2) * (centerY - fakeOriginY2) + this.storedCoveredDist;
     }
 
     public override function onTouchValidTarget(e: Entity): Void {
@@ -484,11 +484,11 @@ class MedusaHeadBullet extends en.Bullet {
                                     value12 = (aoeAreaRelativeTo15.cy + aoeAreaRelativeTo15.yr) * 24.0 - aoeAreaRelativeTo15.hei * 0.5 + aoeArea.y;
                                 }
                             }
-                            var value13: Float;
-                            value13 = (e.cx + e.xr) * 24.0;
-                            var value14: Float;
-                            value14 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                            flag = (value11 - value13) * (value11 - value13) + (value12 - value14) * (value12 - value14) <= (aoeArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (aoeArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+                            var eX: Float;
+                            eX = (e.cx + e.xr) * 24.0;
+                            var eCenterY: Float;
+                            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                            flag = (value11 - eX) * (value11 - eX) + (value12 - eCenterY) * (value12 - eCenterY) <= (aoeArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (aoeArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                         } else {
                             var value15: Float;
                             if (aoeArea.relativeTo == null) {

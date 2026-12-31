@@ -90,7 +90,7 @@ class SewerCreature extends en.inter.Npc {
         this.spr.get_anim().registerStateAnim("gollumIdle", 0, 0.2, null);
         this.spr.get_anim().registerStateAnim("gollumOff", 99, 0.2, () -> !this.isPresent);
         this.spr.get_anim().registerTransition("idle", "gollumGrabStart", "gollumGrab", null, null, null);
-        var get2: SpriteLib = Assets.lib.get("atlas/gollum.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/gollum.atlas");
         var centerFactorX: Null<Float> = 0.5;
         var centerFactorY: Null<Float> = cast 1;
         if (centerFactorY == null) {
@@ -99,7 +99,7 @@ class SewerCreature extends en.inter.Npc {
         if (centerFactorX == null) {
             centerFactorX = 0.0;
         }
-        var hSprite: HSprite = new HSprite(get2, "gollumWall", 0, null);
+        var hSprite: HSprite = new HSprite(lib, "gollumWall", 0, null);
         if (__dcNp != null) {
             __dcNp.addChild(hSprite);
         }
@@ -167,9 +167,9 @@ class SewerCreature extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -194,9 +194,9 @@ class SewerCreature extends en.inter.Npc {
                             cd4 = this.cd;
                             var cd5: tool.Cooldown;
                             cd5 = this.cd;
-                            var get4: tool.Cooldown.ToolCdInst;
-                            get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                            var frames2: Float = (get4 == null ? 0.0 : get4.frames);
+                            var toolCdInst: tool.Cooldown.ToolCdInst;
+                            toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                            var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                             cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
@@ -214,9 +214,9 @@ class SewerCreature extends en.inter.Npc {
                     cd6 = h2.cd;
                     var cd7: tool.Cooldown;
                     cd7 = h2.cd;
-                    var get6: tool.Cooldown.ToolCdInst;
-                    get6 = h2.cd.fastCheck.get(h2.cd.key("keepSaying"));
-                    var frames3: Float = (get6 == null ? 0.0 : get6.frames);
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = h2.cd.fastCheck.get(h2.cd.key("keepSaying"));
+                    var frames3: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                     cd6.setF("keepSaying", frames3 / h2.cd.baseFps * 0.7 * cd7.baseFps, false);
                     h2.lastSay.hideBg();
                     h2.lastSay.tf.set_textColor(16777215);
@@ -266,21 +266,21 @@ class SewerCreature extends en.inter.Npc {
                     gc.cm.__add(function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         var arg0H: en.Hero = this.h;
-        var get5: tool.Cooldown.ToolCdInst;
-        var get5: String = Lang.t.get("Il n'y a personne...",null);
+        var toolCdInst2: tool.Cooldown.ToolCdInst;
+        var label: String = Lang.t.get("Il n'y a personne...",null);
         if (arg0H.life > 0 && !arg0H.destroyed) {
-            arg0H.say(get5, null, null, null);
+            arg0H.say(label, null, null, null);
             if (arg0H.lastSay != null) {
                 cd2 = arg0H.cd;
                 cd3 = arg0H.cd;
-                get2 = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
-                if (get2 == null) {
+                toolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
+                if (toolCdInst == null) {
                     frames = 0.0;
                 } else {
-                    frames = get2.frames;
+                    frames = toolCdInst.frames;
                 }
                 cd2.setF("keepSaying", frames / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                 arg0H.lastSay.hideBg();
@@ -307,9 +307,9 @@ class SewerCreature extends en.inter.Npc {
                         cd4 = h2.cd;
                         var cd5: tool.Cooldown;
                         cd5 = h2.cd;
-                        var get4: tool.Cooldown.ToolCdInst;
-                        get4 = h2.cd.fastCheck.get(h2.cd.key("keepSaying"));
-                        var frames2: Float = (get4 == null ? 0.0 : get4.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = h2.cd.fastCheck.get(h2.cd.key("keepSaying"));
+                        var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd4.setF("keepSaying", frames2 / h2.cd.baseFps * 0.7 * cd5.baseFps, false);
                         h2.lastSay.hideBg();
                         h2.lastSay.tf.set_textColor(16777215);
@@ -330,12 +330,12 @@ class SewerCreature extends en.inter.Npc {
                     var levelMap2: LevelMap = (h._level == null ? null : h._level.map);
                     var hCx: Int;
                     hCx = h.cx;
-                    var n: Int;
-                    n = h.cy + 1;
+                    var belowHCy: Int;
+                    belowHCy = h.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((hCx >= 0 && hCx < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[hCx + n * levelMap2.wid] & 1 != 0 : true) && h.yr >= (h._level == null ? null : h._level.map).getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0) {
+                    if ((hCx >= 0 && hCx < levelMap2.wid && belowHCy >= 0 && belowHCy < levelMap2.hei ? levelMap2.collisions[hCx + belowHCy * levelMap2.wid] & 1 != 0 : true) && h.yr >= (h._level == null ? null : h._level.map).getGroundYr(h.cx, h.cy, h.xr, h.yr) && h.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!h.ignoreSlopes && Math.abs(h.dy) < 0.1) {
@@ -612,31 +612,31 @@ class SewerCreature extends en.inter.Npc {
     }
 
     public override function fixedUpdate(): Void {
-        var value: Float;
-        var value2: Float;
+        var dist: Float;
+        var distSq: Float;
         var flag: Bool;
         var value3: Float;
-        var value4: Float;
+        var distSq2: Float;
         var flag2: Bool;
         var value5: Float;
-        var value6: Float;
+        var distSq3: Float;
         var flag3: Bool;
         super.fixedUpdate();
         if (this.cd.has("greet")) {
             var gameHero: en.Hero = this._level.game.hero;
             if (gameHero == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
                 if (gameHero == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value7: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var value8: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-                    value2 = value7 * value7 + value8 * value8;
+                    var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            flag = value >= this.greetDistance * 1.5;
+            flag = dist >= this.greetDistance * 1.5;
         } else {
             flag = false;
         }
@@ -650,13 +650,13 @@ class SewerCreature extends en.inter.Npc {
                 value3 = 99999.0;
             } else {
                 if (gameHero2 == null) {
-                    value4 = 99999.0;
+                    distSq2 = 99999.0;
                 } else {
-                    var value9: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                    var value10: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
-                    value4 = value9 * value9 + value10 * value10;
+                    var dx: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
+                    distSq2 = dx * dx + centerY * centerY;
                 }
-                value3 = Math.sqrt(value4);
+                value3 = Math.sqrt(distSq2);
             }
             flag2 = value3 >= 8.0;
         } else {
@@ -678,13 +678,13 @@ class SewerCreature extends en.inter.Npc {
                 value5 = 99999.0;
             } else {
                 if (gameHero3 == null) {
-                    value6 = 99999.0;
+                    distSq3 = 99999.0;
                 } else {
-                    var value11: Float = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
-                    var value12: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero3.cy + gameHero3.yr - 0.020833333333333332 * gameHero3.hei);
-                    value6 = value11 * value11 + value12 * value12;
+                    var dx: Float = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
+                    var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero3.cy + gameHero3.yr - 0.020833333333333332 * gameHero3.hei);
+                    distSq3 = dx * dx + centerY * centerY;
                 }
-                value5 = Math.sqrt(value6);
+                value5 = Math.sqrt(distSq3);
             }
             flag3 = value5 < 5.0;
         } else {

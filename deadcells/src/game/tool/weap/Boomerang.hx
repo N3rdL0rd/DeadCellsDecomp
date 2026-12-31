@@ -12,14 +12,14 @@ class Boomerang extends tool.Cooldown.Weapon {
         } else {
             flag = item.getKindId() != null;
         }
-        var flag2: Bool;
+        var hasAmmo: Bool;
         if (flag) {
-            flag2 = item.getItemData().commonProps.ammo != null;
+            hasAmmo = item.getItemData().commonProps.ammo != null;
         } else {
-            flag2 = false;
+            hasAmmo = false;
         }
         var maxAmmo3: Int;
-        if (flag2) {
+        if (hasAmmo) {
             var maxAmmo2: Int = item.getMaxAmmo();
             var maxAmmo4: Int;
             if (maxAmmo < 0) {

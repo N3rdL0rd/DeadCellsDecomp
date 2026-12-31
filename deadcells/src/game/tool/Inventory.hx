@@ -112,36 +112,36 @@ class Inventory implements hxbit.Serializable {
         var i: Int = 0;
         while (i < this.items.length) {
             var kind: tool.InventItemKind = this.items[i].kind;
-            var enumParam: String;
+            var kindId: String;
             switch (kind) {
-                case Weapon(enumParam33):
-                    enumParam = enumParam33;
-                case Active(enumParam34):
-                    enumParam = enumParam34;
-                case Talisman(enumParam35):
-                    enumParam = enumParam35;
-                case BagItem(enumParam36):
-                    enumParam = enumParam36;
+                case Weapon(id):
+                    kindId = id;
+                case Active(id):
+                    kindId = id;
+                case Talisman(id):
+                    kindId = id;
+                case BagItem(id):
+                    kindId = id;
                 case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam37):
-                    enumParam = enumParam37;
-                case PreciousLoot(enumParam38):
-                    enumParam = enumParam38;
-                case Meta(enumParam39):
-                    enumParam = enumParam39;
-                case Perk(enumParam40):
-                    enumParam = enumParam40;
-                case Skin(enumParam41):
-                    enumParam = enumParam41;
-                case Head(enumParam42):
-                    enumParam = enumParam42;
-                case Aspect(enumParam43):
-                    enumParam = enumParam43;
-                case BossRushStatueUnlock(enumParam44):
-                    enumParam = enumParam44;
+                    kindId = null;
+                case Consumable(id):
+                    kindId = id;
+                case PreciousLoot(id):
+                    kindId = id;
+                case Meta(id):
+                    kindId = id;
+                case Perk(id):
+                    kindId = id;
+                case Skin(id):
+                    kindId = id;
+                case Head(id):
+                    kindId = id;
+                case Aspect(id):
+                    kindId = id;
+                case BossRushStatueUnlock(id):
+                    kindId = id;
             }
-            if (enumParam == k) {
+            if (kindId == k) {
                 this.remove(this.items[i]);
             } else {
                 i++;
@@ -197,36 +197,36 @@ class Inventory implements hxbit.Serializable {
         for (i in this.items) {
             var iKind: tool.InventItemKind;
             iKind = i.kind;
-            var enumParam: String;
+            var kindId: String;
             switch (iKind) {
-                case Weapon(enumParam29):
-                    enumParam = enumParam29;
-                case Active(enumParam30):
-                    enumParam = enumParam30;
-                case Talisman(enumParam31):
-                    enumParam = enumParam31;
-                case BagItem(enumParam32):
-                    enumParam = enumParam32;
+                case Weapon(id):
+                    kindId = id;
+                case Active(id):
+                    kindId = id;
+                case Talisman(id):
+                    kindId = id;
+                case BagItem(id):
+                    kindId = id;
                 case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam33):
-                    enumParam = enumParam33;
-                case PreciousLoot(enumParam34):
-                    enumParam = enumParam34;
-                case Meta(enumParam35):
-                    enumParam = enumParam35;
-                case Perk(enumParam36):
-                    enumParam = enumParam36;
-                case Skin(enumParam37):
-                    enumParam = enumParam37;
-                case Head(enumParam38):
-                    enumParam = enumParam38;
-                case Aspect(enumParam39):
-                    enumParam = enumParam39;
-                case BossRushStatueUnlock(enumParam40):
-                    enumParam = enumParam40;
+                    kindId = null;
+                case Consumable(id):
+                    kindId = id;
+                case PreciousLoot(id):
+                    kindId = id;
+                case Meta(id):
+                    kindId = id;
+                case Perk(id):
+                    kindId = id;
+                case Skin(id):
+                    kindId = id;
+                case Head(id):
+                    kindId = id;
+                case Aspect(id):
+                    kindId = id;
+                case BossRushStatueUnlock(id):
+                    kindId = id;
             }
-            if (enumParam == k) {
+            if (kindId == k) {
                 this.remove(i);
                 return true;
             }
@@ -253,23 +253,23 @@ class Inventory implements hxbit.Serializable {
                     }
                     tool.log.LogUtils.logFatal(logMessage + "}", cast { fileName: "src/tool/Inventory.hx", lineNumber: 206, className: "tool.Inventory", methodName: "equip" });
                     var giKind3: tool.InventItemKind = gi.kind;
-                    var enumParam2: String;
+                    var kindId: String;
                     switch (giKind3) {
-                        case Weapon(enumParam122): enumParam2 = enumParam122;
-                        case Active(enumParam123): enumParam2 = enumParam123;
-                        case Talisman(enumParam124): enumParam2 = enumParam124;
-                        case BagItem(enumParam125): enumParam2 = enumParam125;
-                        case __D_Passive: enumParam2 = null;
-                        case Consumable(enumParam126): enumParam2 = enumParam126;
-                        case PreciousLoot(enumParam127): enumParam2 = enumParam127;
-                        case Meta(enumParam128): enumParam2 = enumParam128;
-                        case Perk(enumParam129): enumParam2 = enumParam129;
-                        case Skin(enumParam130): enumParam2 = enumParam130;
-                        case Head(enumParam131): enumParam2 = enumParam131;
-                        case Aspect(enumParam132): enumParam2 = enumParam132;
-                        case BossRushStatueUnlock(enumParam133): enumParam2 = enumParam133;
+                        case Weapon(id): kindId = id;
+                        case Active(id): kindId = id;
+                        case Talisman(id): kindId = id;
+                        case BagItem(id): kindId = id;
+                        case __D_Passive: kindId = null;
+                        case Consumable(id): kindId = id;
+                        case PreciousLoot(id): kindId = id;
+                        case Meta(id): kindId = id;
+                        case Perk(id): kindId = id;
+                        case Skin(id): kindId = id;
+                        case Head(id): kindId = id;
+                        case Aspect(id): kindId = id;
+                        case BossRushStatueUnlock(id): kindId = id;
                     }
-                    throw "You can't stock Weapon : " + enumParam2 + " - Use ReplaceItem UI";
+                    throw "You can't stock Weapon : " + kindId + " - Use ReplaceItem UI";
                 }
             case Active(_):
                 for (i in 0...this.nbActives) {
@@ -284,23 +284,23 @@ class Inventory implements hxbit.Serializable {
                 }
                 tool.log.LogUtils.logFatal(logMessage + "}", cast { fileName: "src/tool/Inventory.hx", lineNumber: 225, className: "tool.Inventory", methodName: "equip" });
                 var giKind4: tool.InventItemKind = gi.kind;
-                var enumParam3: String;
+                var kindId: String;
                 switch (giKind4) {
-                    case Weapon(enumParam134): enumParam3 = enumParam134;
-                    case Active(enumParam135): enumParam3 = enumParam135;
-                    case Talisman(enumParam136): enumParam3 = enumParam136;
-                    case BagItem(enumParam137): enumParam3 = enumParam137;
-                    case __D_Passive: enumParam3 = null;
-                    case Consumable(enumParam138): enumParam3 = enumParam138;
-                    case PreciousLoot(enumParam139): enumParam3 = enumParam139;
-                    case Meta(enumParam140): enumParam3 = enumParam140;
-                    case Perk(enumParam141): enumParam3 = enumParam141;
-                    case Skin(enumParam142): enumParam3 = enumParam142;
-                    case Head(enumParam143): enumParam3 = enumParam143;
-                    case Aspect(enumParam144): enumParam3 = enumParam144;
-                    case BossRushStatueUnlock(enumParam145): enumParam3 = enumParam145;
+                    case Weapon(id): kindId = id;
+                    case Active(id): kindId = id;
+                    case Talisman(id): kindId = id;
+                    case BagItem(id): kindId = id;
+                    case __D_Passive: kindId = null;
+                    case Consumable(id): kindId = id;
+                    case PreciousLoot(id): kindId = id;
+                    case Meta(id): kindId = id;
+                    case Perk(id): kindId = id;
+                    case Skin(id): kindId = id;
+                    case Head(id): kindId = id;
+                    case Aspect(id): kindId = id;
+                    case BossRushStatueUnlock(id): kindId = id;
                 }
-                throw "You can't stock Actives : " + enumParam3 + " - Use ReplaceItem UI";
+                throw "You can't stock Actives : " + kindId + " - Use ReplaceItem UI";
             case Talisman(_):
             case BagItem(_):
             case __D_Passive:
@@ -451,36 +451,36 @@ class Inventory implements hxbit.Serializable {
         for (i in this.items) {
             var iKind: tool.InventItemKind;
             iKind = i.kind;
-            var enumParam: String;
+            var kindId: String;
             switch (iKind) {
-                case Weapon(enumParam26):
-                    enumParam = enumParam26;
-                case Active(enumParam27):
-                    enumParam = enumParam27;
-                case Talisman(enumParam28):
-                    enumParam = enumParam28;
-                case BagItem(enumParam29):
-                    enumParam = enumParam29;
+                case Weapon(id):
+                    kindId = id;
+                case Active(id):
+                    kindId = id;
+                case Talisman(id):
+                    kindId = id;
+                case BagItem(id):
+                    kindId = id;
                 case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam30):
-                    enumParam = enumParam30;
-                case PreciousLoot(enumParam31):
-                    enumParam = enumParam31;
-                case Meta(enumParam32):
-                    enumParam = enumParam32;
-                case Perk(enumParam33):
-                    enumParam = enumParam33;
-                case Skin(enumParam34):
-                    enumParam = enumParam34;
-                case Head(enumParam35):
-                    enumParam = enumParam35;
-                case Aspect(enumParam36):
-                    enumParam = enumParam36;
-                case BossRushStatueUnlock(enumParam37):
-                    enumParam = enumParam37;
+                    kindId = null;
+                case Consumable(id):
+                    kindId = id;
+                case PreciousLoot(id):
+                    kindId = id;
+                case Meta(id):
+                    kindId = id;
+                case Perk(id):
+                    kindId = id;
+                case Skin(id):
+                    kindId = id;
+                case Head(id):
+                    kindId = id;
+                case Aspect(id):
+                    kindId = id;
+                case BossRushStatueUnlock(id):
+                    kindId = id;
             }
-            if (enumParam == ik) {
+            if (kindId == ik) {
                 n++;
             }
         }
@@ -516,32 +516,32 @@ class Inventory implements hxbit.Serializable {
             iKind = i.kind;
             var ik: String;
             switch (iKind) {
-                case Weapon(enumParam32):
-                    ik = enumParam32;
-                case Active(enumParam33):
-                    ik = enumParam33;
-                case Talisman(enumParam34):
-                    ik = enumParam34;
-                case BagItem(enumParam35):
-                    ik = enumParam35;
+                case Weapon(id):
+                    ik = id;
+                case Active(id):
+                    ik = id;
+                case Talisman(id):
+                    ik = id;
+                case BagItem(id):
+                    ik = id;
                 case __D_Passive:
                     ik = null;
-                case Consumable(enumParam36):
-                    ik = enumParam36;
-                case PreciousLoot(enumParam37):
-                    ik = enumParam37;
-                case Meta(enumParam38):
-                    ik = enumParam38;
-                case Perk(enumParam39):
-                    ik = enumParam39;
-                case Skin(enumParam40):
-                    ik = enumParam40;
-                case Head(enumParam41):
-                    ik = enumParam41;
-                case Aspect(enumParam42):
-                    ik = enumParam42;
-                case BossRushStatueUnlock(enumParam43):
-                    ik = enumParam43;
+                case Consumable(id):
+                    ik = id;
+                case PreciousLoot(id):
+                    ik = id;
+                case Meta(id):
+                    ik = id;
+                case Perk(id):
+                    ik = id;
+                case Skin(id):
+                    ik = id;
+                case Head(id):
+                    ik = id;
+                case Aspect(id):
+                    ik = id;
+                case BossRushStatueUnlock(id):
+                    ik = id;
             }
             if (ik != null && (cast Data.item.byId.get(ik) : Rows.ItemRow2).group == g) {
                 n++;
@@ -557,32 +557,32 @@ class Inventory implements hxbit.Serializable {
             iKind = i.kind;
             var ik: String;
             switch (iKind) {
-                case Weapon(enumParam36):
-                    ik = enumParam36;
-                case Active(enumParam37):
-                    ik = enumParam37;
-                case Talisman(enumParam38):
-                    ik = enumParam38;
-                case BagItem(enumParam39):
-                    ik = enumParam39;
+                case Weapon(id):
+                    ik = id;
+                case Active(id):
+                    ik = id;
+                case Talisman(id):
+                    ik = id;
+                case BagItem(id):
+                    ik = id;
                 case __D_Passive:
                     ik = null;
-                case Consumable(enumParam40):
-                    ik = enumParam40;
-                case PreciousLoot(enumParam41):
-                    ik = enumParam41;
-                case Meta(enumParam42):
-                    ik = enumParam42;
-                case Perk(enumParam43):
-                    ik = enumParam43;
-                case Skin(enumParam44):
-                    ik = enumParam44;
-                case Head(enumParam45):
-                    ik = enumParam45;
-                case Aspect(enumParam46):
-                    ik = enumParam46;
-                case BossRushStatueUnlock(enumParam47):
-                    ik = enumParam47;
+                case Consumable(id):
+                    ik = id;
+                case PreciousLoot(id):
+                    ik = id;
+                case Meta(id):
+                    ik = id;
+                case Perk(id):
+                    ik = id;
+                case Skin(id):
+                    ik = id;
+                case Head(id):
+                    ik = id;
+                case Aspect(id):
+                    ik = id;
+                case BossRushStatueUnlock(id):
+                    ik = id;
             }
             if (ik != null && (cast Data.item.byId.get(ik) : Rows.ItemRow2).group == g) {
                 out.push(i);
@@ -1009,36 +1009,36 @@ class Inventory implements hxbit.Serializable {
         for (i in this.items) {
             var iKind: tool.InventItemKind;
             iKind = i.kind;
-            var enumParam: String;
+            var kindId: String;
             switch (iKind) {
-                case Weapon(enumParam27):
-                    enumParam = enumParam27;
-                case Active(enumParam28):
-                    enumParam = enumParam28;
-                case Talisman(enumParam29):
-                    enumParam = enumParam29;
-                case BagItem(enumParam30):
-                    enumParam = enumParam30;
+                case Weapon(id):
+                    kindId = id;
+                case Active(id):
+                    kindId = id;
+                case Talisman(id):
+                    kindId = id;
+                case BagItem(id):
+                    kindId = id;
                 case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam31):
-                    enumParam = enumParam31;
-                case PreciousLoot(enumParam32):
-                    enumParam = enumParam32;
-                case Meta(enumParam33):
-                    enumParam = enumParam33;
-                case Perk(enumParam34):
-                    enumParam = enumParam34;
-                case Skin(enumParam35):
-                    enumParam = enumParam35;
-                case Head(enumParam36):
-                    enumParam = enumParam36;
-                case Aspect(enumParam37):
-                    enumParam = enumParam37;
-                case BossRushStatueUnlock(enumParam38):
-                    enumParam = enumParam38;
+                    kindId = null;
+                case Consumable(id):
+                    kindId = id;
+                case PreciousLoot(id):
+                    kindId = id;
+                case Meta(id):
+                    kindId = id;
+                case Perk(id):
+                    kindId = id;
+                case Skin(id):
+                    kindId = id;
+                case Head(id):
+                    kindId = id;
+                case Aspect(id):
+                    kindId = id;
+                case BossRushStatueUnlock(id):
+                    kindId = id;
             }
-            if (enumParam == k) {
+            if (kindId == k) {
                 return true;
             }
         }
@@ -1057,18 +1057,18 @@ class Inventory implements hxbit.Serializable {
             ignoreLegendary = false;
         }
         var i: tool.InventItem = null;
-        var enumParam: String;
+        var kindId: String;
         var altItem: Rows.ItemRow2;
         for (i2 in this.items) {
             i = i2;
             if (cast(ignoreLegendary, Bool) && i.hasAffix("Legendary")) {
                 continue;
             }
-            enumParam = i.getKindId();
+            kindId = i.getKindId();
             var str: String;
             str = k;
             var flag: Bool;
-            if (enumParam != k) {
+            if (kindId != k) {
                 altItem = (i.getItemData().commonProps : Data.Item_commonProps).item;
                 flag = altItem != null && altItem.id == k;
             } else {
@@ -1085,11 +1085,11 @@ class Inventory implements hxbit.Serializable {
                     if (cast(ignoreLegendary, Bool) && i.hasAffix("Legendary")) {
                         continue;
                     }
-                    enumParam = i.getKindId();
+                    kindId = i.getKindId();
                     var item2: String;
                     item2 = links.item;
                     var flag2: Bool;
-                    if (enumParam != item2) {
+                    if (kindId != item2) {
                         altItem = (i.getItemData().commonProps : Data.Item_commonProps).item;
                         flag2 = altItem != null && altItem.id == links.item;
                     } else {
@@ -1183,32 +1183,32 @@ class Inventory implements hxbit.Serializable {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var itemKind2: tool.InventItemKind = item.kind;
             switch (itemKind2) {
-                case Weapon(enumParam165):
-                    enumParam = enumParam165;
-                case Active(enumParam166):
-                    enumParam = enumParam166;
-                case Talisman(enumParam167):
-                    enumParam = enumParam167;
-                case BagItem(enumParam168):
-                    enumParam = enumParam168;
+                case Weapon(id):
+                    enumParam = id;
+                case Active(id):
+                    enumParam = id;
+                case Talisman(id):
+                    enumParam = id;
+                case BagItem(id):
+                    enumParam = id;
                 case __D_Passive:
                     enumParam = null;
-                case Consumable(enumParam169):
-                    enumParam = enumParam169;
-                case PreciousLoot(enumParam170):
-                    enumParam = enumParam170;
-                case Meta(enumParam171):
-                    enumParam = enumParam171;
-                case Perk(enumParam172):
-                    enumParam = enumParam172;
-                case Skin(enumParam173):
-                    enumParam = enumParam173;
-                case Head(enumParam174):
-                    enumParam = enumParam174;
-                case Aspect(enumParam175):
-                    enumParam = enumParam175;
-                case BossRushStatueUnlock(enumParam176):
-                    enumParam = enumParam176;
+                case Consumable(id):
+                    enumParam = id;
+                case PreciousLoot(id):
+                    enumParam = id;
+                case Meta(id):
+                    enumParam = id;
+                case Perk(id):
+                    enumParam = id;
+                case Skin(id):
+                    enumParam = id;
+                case Head(id):
+                    enumParam = id;
+                case Aspect(id):
+                    enumParam = id;
+                case BossRushStatueUnlock(id):
+                    enumParam = id;
             }
             item._itemData = dataItem.byId.get(enumParam);
         }
@@ -1216,32 +1216,32 @@ class Inventory implements hxbit.Serializable {
         if (item._itemData.group == 7 && this.hasTalisman()) {
             var kind: tool.InventItemKind = this.getTalisman().kind;
             switch (kind) {
-                case Weapon(enumParam177):
-                    enumParam = enumParam177;
-                case Active(enumParam178):
-                    enumParam = enumParam178;
-                case Talisman(enumParam179):
-                    enumParam = enumParam179;
-                case BagItem(enumParam180):
-                    enumParam = enumParam180;
+                case Weapon(id):
+                    enumParam = id;
+                case Active(id):
+                    enumParam = id;
+                case Talisman(id):
+                    enumParam = id;
+                case BagItem(id):
+                    enumParam = id;
                 case __D_Passive:
                     enumParam = null;
-                case Consumable(enumParam181):
-                    enumParam = enumParam181;
-                case PreciousLoot(enumParam182):
-                    enumParam = enumParam182;
-                case Meta(enumParam183):
-                    enumParam = enumParam183;
-                case Perk(enumParam184):
-                    enumParam = enumParam184;
-                case Skin(enumParam185):
-                    enumParam = enumParam185;
-                case Head(enumParam186):
-                    enumParam = enumParam186;
-                case Aspect(enumParam187):
-                    enumParam = enumParam187;
-                case BossRushStatueUnlock(enumParam188):
-                    enumParam = enumParam188;
+                case Consumable(id):
+                    enumParam = id;
+                case PreciousLoot(id):
+                    enumParam = id;
+                case Meta(id):
+                    enumParam = id;
+                case Perk(id):
+                    enumParam = id;
+                case Skin(id):
+                    enumParam = id;
+                case Head(id):
+                    enumParam = id;
+                case Aspect(id):
+                    enumParam = id;
+                case BossRushStatueUnlock(id):
+                    enumParam = id;
             }
             flag = enumParam != "PrisonerCloth";
         } else {
@@ -1255,32 +1255,32 @@ class Inventory implements hxbit.Serializable {
                 var itemKind3: tool.InventItemKind;
                 itemKind3 = item.kind;
                 switch (itemKind3) {
-                    case Weapon(enumParam189):
-                        enumParam = enumParam189;
-                    case Active(enumParam190):
-                        enumParam = enumParam190;
-                    case Talisman(enumParam191):
-                        enumParam = enumParam191;
-                    case BagItem(enumParam192):
-                        enumParam = enumParam192;
+                    case Weapon(id):
+                        enumParam = id;
+                    case Active(id):
+                        enumParam = id;
+                    case Talisman(id):
+                        enumParam = id;
+                    case BagItem(id):
+                        enumParam = id;
                     case __D_Passive:
                         enumParam = null;
-                    case Consumable(enumParam193):
-                        enumParam = enumParam193;
-                    case PreciousLoot(enumParam194):
-                        enumParam = enumParam194;
-                    case Meta(enumParam195):
-                        enumParam = enumParam195;
-                    case Perk(enumParam196):
-                        enumParam = enumParam196;
-                    case Skin(enumParam197):
-                        enumParam = enumParam197;
-                    case Head(enumParam198):
-                        enumParam = enumParam198;
-                    case Aspect(enumParam199):
-                        enumParam = enumParam199;
-                    case BossRushStatueUnlock(enumParam200):
-                        enumParam = enumParam200;
+                    case Consumable(id):
+                        enumParam = id;
+                    case PreciousLoot(id):
+                        enumParam = id;
+                    case Meta(id):
+                        enumParam = id;
+                    case Perk(id):
+                        enumParam = id;
+                    case Skin(id):
+                        enumParam = id;
+                    case Head(id):
+                        enumParam = id;
+                    case Aspect(id):
+                        enumParam = id;
+                    case BossRushStatueUnlock(id):
+                        enumParam = id;
                 }
                 item._itemData = dataItem2.byId.get(enumParam);
             }
@@ -1297,32 +1297,32 @@ class Inventory implements hxbit.Serializable {
                 var itemKind4: tool.InventItemKind;
                 itemKind4 = item.kind;
                 switch (itemKind4) {
-                    case Weapon(enumParam201):
-                        enumParam = enumParam201;
-                    case Active(enumParam202):
-                        enumParam = enumParam202;
-                    case Talisman(enumParam203):
-                        enumParam = enumParam203;
-                    case BagItem(enumParam204):
-                        enumParam = enumParam204;
+                    case Weapon(id):
+                        enumParam = id;
+                    case Active(id):
+                        enumParam = id;
+                    case Talisman(id):
+                        enumParam = id;
+                    case BagItem(id):
+                        enumParam = id;
                     case __D_Passive:
                         enumParam = null;
-                    case Consumable(enumParam205):
-                        enumParam = enumParam205;
-                    case PreciousLoot(enumParam206):
-                        enumParam = enumParam206;
-                    case Meta(enumParam207):
-                        enumParam = enumParam207;
-                    case Perk(enumParam208):
-                        enumParam = enumParam208;
-                    case Skin(enumParam209):
-                        enumParam = enumParam209;
-                    case Head(enumParam210):
-                        enumParam = enumParam210;
-                    case Aspect(enumParam211):
-                        enumParam = enumParam211;
-                    case BossRushStatueUnlock(enumParam212):
-                        enumParam = enumParam212;
+                    case Consumable(id):
+                        enumParam = id;
+                    case PreciousLoot(id):
+                        enumParam = id;
+                    case Meta(id):
+                        enumParam = id;
+                    case Perk(id):
+                        enumParam = id;
+                    case Skin(id):
+                        enumParam = id;
+                    case Head(id):
+                        enumParam = id;
+                    case Aspect(id):
+                        enumParam = id;
+                    case BossRushStatueUnlock(id):
+                        enumParam = id;
                 }
                 item._itemData = dataItem3.byId.get(enumParam);
             }
@@ -1338,32 +1338,32 @@ class Inventory implements hxbit.Serializable {
                 var itemKind5: tool.InventItemKind;
                 itemKind5 = item.kind;
                 switch (itemKind5) {
-                    case Weapon(enumParam213):
-                        enumParam = enumParam213;
-                    case Active(enumParam214):
-                        enumParam = enumParam214;
-                    case Talisman(enumParam215):
-                        enumParam = enumParam215;
-                    case BagItem(enumParam216):
-                        enumParam = enumParam216;
+                    case Weapon(id):
+                        enumParam = id;
+                    case Active(id):
+                        enumParam = id;
+                    case Talisman(id):
+                        enumParam = id;
+                    case BagItem(id):
+                        enumParam = id;
                     case __D_Passive:
                         enumParam = null;
-                    case Consumable(enumParam217):
-                        enumParam = enumParam217;
-                    case PreciousLoot(enumParam218):
-                        enumParam = enumParam218;
-                    case Meta(enumParam219):
-                        enumParam = enumParam219;
-                    case Perk(enumParam220):
-                        enumParam = enumParam220;
-                    case Skin(enumParam221):
-                        enumParam = enumParam221;
-                    case Head(enumParam222):
-                        enumParam = enumParam222;
-                    case Aspect(enumParam223):
-                        enumParam = enumParam223;
-                    case BossRushStatueUnlock(enumParam224):
-                        enumParam = enumParam224;
+                    case Consumable(id):
+                        enumParam = id;
+                    case PreciousLoot(id):
+                        enumParam = id;
+                    case Meta(id):
+                        enumParam = id;
+                    case Perk(id):
+                        enumParam = id;
+                    case Skin(id):
+                        enumParam = id;
+                    case Head(id):
+                        enumParam = id;
+                    case Aspect(id):
+                        enumParam = id;
+                    case BossRushStatueUnlock(id):
+                        enumParam = id;
                 }
                 item._itemData = dataItem4.byId.get(enumParam);
             }
@@ -1411,36 +1411,36 @@ class Inventory implements hxbit.Serializable {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
             var kind: tool.InventItemKind = this.items[i].kind;
-            var enumParam: String;
+            var kindId: String;
             switch (kind) {
-                case Weapon(enumParam76):
-                    enumParam = enumParam76;
-                case Active(enumParam77):
-                    enumParam = enumParam77;
-                case Talisman(enumParam78):
-                    enumParam = enumParam78;
-                case BagItem(enumParam79):
-                    enumParam = enumParam79;
+                case Weapon(id):
+                    kindId = id;
+                case Active(id):
+                    kindId = id;
+                case Talisman(id):
+                    kindId = id;
+                case BagItem(id):
+                    kindId = id;
                 case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam80):
-                    enumParam = enumParam80;
-                case PreciousLoot(enumParam81):
-                    enumParam = enumParam81;
-                case Meta(enumParam82):
-                    enumParam = enumParam82;
-                case Perk(enumParam83):
-                    enumParam = enumParam83;
-                case Skin(enumParam84):
-                    enumParam = enumParam84;
-                case Head(enumParam85):
-                    enumParam = enumParam85;
-                case Aspect(enumParam86):
-                    enumParam = enumParam86;
-                case BossRushStatueUnlock(enumParam87):
-                    enumParam = enumParam87;
+                    kindId = null;
+                case Consumable(id):
+                    kindId = id;
+                case PreciousLoot(id):
+                    kindId = id;
+                case Meta(id):
+                    kindId = id;
+                case Perk(id):
+                    kindId = id;
+                case Skin(id):
+                    kindId = id;
+                case Head(id):
+                    kindId = id;
+                case Aspect(id):
+                    kindId = id;
+                case BossRushStatueUnlock(id):
+                    kindId = id;
             }
-            var dataItemData: Rows.ItemRow2 = (cast dataItem.byId.get(enumParam) : Rows.ItemRow2);
+            var dataItemData: Rows.ItemRow2 = (cast dataItem.byId.get(kindId) : Rows.ItemRow2);
             if (dataItemData != null) {
                 var item: tool.InventItem = this.items[i];
                 if (!item.hasTag("Deprecated")) {

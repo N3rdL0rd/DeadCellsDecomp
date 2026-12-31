@@ -38,15 +38,15 @@ class PirateChief extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/pirate.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.pirate_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/pirate.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.pirate_n));
         var spr: HSprite = this.spr;
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
         spr.scaleY = scaleX;
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -56,11 +56,11 @@ class PirateChief extends en.Mob {
         var flag2: Bool;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                levelMap4 = null;
             } else {
-                get2 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (get2 != null) {
+            if (levelMap4 != null) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -114,7 +114,7 @@ class PirateChief extends en.Mob {
         return !flag2;
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -123,11 +123,11 @@ class PirateChief extends en.Mob {
         var levelMap3: LevelMap;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                levelMap4 = null;
             } else {
-                get2 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (get2 != null) {
+            if (levelMap4 != null) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -179,7 +179,7 @@ class PirateChief extends en.Mob {
         return false;
     });
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -189,11 +189,11 @@ class PirateChief extends en.Mob {
         var flag3: Bool;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                levelMap4 = null;
             } else {
-                get2 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (get2 != null) {
+            if (levelMap4 != null) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -270,18 +270,18 @@ class PirateChief extends en.Mob {
                 cd3 = this.cd;
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(this.cd.key("slashHit"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.cd.fastCheck.get(this.cd.key("slashHit"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd3.setF("slashHit", frames / this.cd.baseFps / super.get_slowFactor() * cd2.baseFps, false);
             } else {
                 var cd4: tool.Cooldown;
                 cd4 = this.cd;
                 var cd5: tool.Cooldown;
                 cd5 = this.cd;
-                var get4: tool.Cooldown.ToolCdInst;
-                get4 = this.cd.fastCheck.get(this.cd.key("slashHit"));
-                var frames2: Float = (get4 == null ? 0.0 : get4.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.cd.fastCheck.get(this.cd.key("slashHit"));
+                var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd4.setF("slashHit", frames2 / this.cd.baseFps * super.get_slowFactor() * cd5.baseFps, false);
             }
         }
@@ -432,33 +432,33 @@ class PirateChief extends en.Mob {
             if (hasColl) {
                 flag = super.sightCheckCase(source.cx - 1, source.cy, (null : Null<Int>)) || super.sightCheckCase(source.cx + 1, source.cy, (null : Null<Int>));
             } else {
-                var n13: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var n14: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var n15: Int = Std.int((source.cx + source.xr) * 24.0 / 24.0);
-                var n16: Int = Std.int(((source.cy + source.yr) * 24.0 - source.hei * 0.5) / 24.0);
+                var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var sourceCx: Int = Std.int((source.cx + source.xr) * 24.0 / 24.0);
+                var sourceCenterCy: Int = Std.int(((source.cy + source.yr) * 24.0 - source.hei * 0.5) / 24.0);
                 if (rtLimit != null) {
-                    var n17: Int = n13;
-                    var n2: Int = n14;
-                    var n3: Int = n15;
-                    var n18: Int = n16;
+                    var n17: Int = cx;
+                    var n2: Int = centerCy;
+                    var n3: Int = sourceCx;
+                    var n18: Int = sourceCenterCy;
                     if ((this : Entity)._level == null) {
                         levelMap2 = null;
                     } else {
                         levelMap2 = (this : Entity)._level.map;
                     }
                     var flag3: Bool;
-                    if (!(n13 >= 0 && n13 < levelMap2.wid && n14 >= 0 && n14 < levelMap2.hei) || levelMap2.hasColl(n13, n14) && levelMap2.collisions[n13 + n14 * levelMap2.wid] & 4 == 0) {
+                    if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
                             if ((this : Entity)._level == null) {
                                 levelMap3 = null;
                             } else {
                                 levelMap3 = (this : Entity)._level.map;
                             }
-                            if (n13 >= 0 && n13 < levelMap3.wid && n14 >= 0 && n14 < levelMap3.hei) {
-                                if (levelMap3.collisions[n13 + n14 * levelMap3.wid] & 8 != 0) {
-                                    if (levelMap3.hasColl(n13, n14 + 1)) {
-                                        var rtIndex = n14 - 1;
-                                        flag3 = n13 >= 0 && n13 < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n13 + (rtIndex) * levelMap3.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                        var rtIndex = centerCy - 1;
+                                        flag3 = cx >= 0 && cx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[cx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         flag3 = true;
                                     }
@@ -482,11 +482,11 @@ class PirateChief extends en.Mob {
                             levelMap4 = (this : Entity)._level.map;
                         }
                         var rtLimit2: Int = cast(rtLimit, Int);
-                        var n19: Int = n13 + n14 * levelMap4.wid;
-                        if (n19 >= levelMap4.fastSpots.length) {
+                        var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             flag8 = false;
                         } else {
-                            fastSpot = levelMap4.fastSpots[n19];
+                            fastSpot = levelMap4.fastSpots[cellIdx];
                             if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag8 = true; } else { flag8 = false; }
                         }
                     } else {
@@ -500,18 +500,18 @@ class PirateChief extends en.Mob {
                             levelMap5 = (this : Entity)._level.map;
                         }
                         var flag10: Bool;
-                        if (!(n15 >= 0 && n15 < levelMap5.wid && n16 >= 0 && n16 < levelMap5.hei) || levelMap5.hasColl(n15, n16) && levelMap5.collisions[n15 + n16 * levelMap5.wid] & 4 == 0) {
+                        if (!(sourceCx >= 0 && sourceCx < levelMap5.wid && sourceCenterCy >= 0 && sourceCenterCy < levelMap5.hei) || levelMap5.hasColl(sourceCx, sourceCenterCy) && levelMap5.collisions[sourceCx + sourceCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
                                 if ((this : Entity)._level == null) {
                                     levelMap6 = null;
                                 } else {
                                     levelMap6 = (this : Entity)._level.map;
                                 }
-                                if (n15 >= 0 && n15 < levelMap6.wid && n16 >= 0 && n16 < levelMap6.hei) {
-                                    if (levelMap6.collisions[n15 + n16 * levelMap6.wid] & 8 != 0) {
-                                        if (levelMap6.hasColl(n15, n16 + 1)) {
-                                            var rtIndex = n16 - 1;
-                                            flag10 = n15 >= 0 && n15 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n15 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                                if (sourceCx >= 0 && sourceCx < levelMap6.wid && sourceCenterCy >= 0 && sourceCenterCy < levelMap6.hei) {
+                                    if (levelMap6.collisions[sourceCx + sourceCenterCy * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(sourceCx, sourceCenterCy + 1)) {
+                                            var rtIndex = sourceCenterCy - 1;
+                                            flag10 = sourceCx >= 0 && sourceCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[sourceCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             flag10 = true;
                                         }
@@ -535,11 +535,11 @@ class PirateChief extends en.Mob {
                                 levelMap7 = (this : Entity)._level.map;
                             }
                             var rtLimit3: Int = cast(rtLimit, Int);
-                            var n20: Int = n15 + n16 * levelMap7.wid;
-                            if (n20 >= levelMap7.fastSpots.length) {
+                            var cellIdx: Int = sourceCx + sourceCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag4 = false;
                             } else {
-                                fastSpot2 = levelMap7.fastSpots[n20];
+                                fastSpot2 = levelMap7.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag4 = true; } else { flag4 = false; }
                             }
                         } else {
@@ -552,16 +552,16 @@ class PirateChief extends en.Mob {
                     if (flag9) {
                         flag = false;
                     } else {
-                        var n21: Int = n16 - n14;
-                        var n22: Int = n15 - n13;
-                        var n23: Int = (n21 < 0 ? -n21 : n21);
-                        var n24: Int = (n22 < 0 ? -n22 : n22);
-                        var flag11: Bool = n23 > n24;
+                        var diff: Int = sourceCenterCy - centerCy;
+                        var diff2: Int = sourceCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag11: Bool = absDiff > absDiff2;
                         if (flag11) {
-                            n17 = n14;
-                            n2 = n13;
-                            n3 = n16;
-                            n18 = n15;
+                            n17 = centerCy;
+                            n2 = cx;
+                            n3 = sourceCenterCy;
+                            n18 = sourceCx;
                         }
                         if (n3 < n17) {
                             var n25: Int = n17;
@@ -571,11 +571,11 @@ class PirateChief extends en.Mob {
                             n2 = n18;
                             n18 = n26;
                         }
-                        var n27: Int = n3 - n17;
-                        var n5: Int = n18 - n2;
-                        var n28: Int = (n5 < 0 ? -n5 : n5);
-                        var n29: Int = Math.floor(n28);
-                        var n30: Int = Math.floor(n27 / 2.0);
+                        var diff3: Int = n3 - n17;
+                        var diff4: Int = n18 - n2;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var n30: Int = Math.floor(diff3 / 2.0);
                         var n31: Int = n2;
                         var n32: Int = (n2 < n18 ? 1 : -1);
                         var flag12: Bool = true;
@@ -622,11 +622,11 @@ class PirateChief extends en.Mob {
                                         levelMap10 = rtOwner._level.map;
                                     }
                                     var rtLimit4: Int = cast(rtLimit, Int);
-                                    var n33: Int = n31 + i * levelMap10.wid;
-                                    if (n33 >= levelMap10.fastSpots.length) {
+                                    var cellIdx: Int = n31 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag7 = false;
                                     } else {
-                                        fastSpot3 = levelMap10.fastSpots[n33];
+                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
                                         if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag7 = true; } else { flag7 = false; }
                                     }
                                 } else {
@@ -636,11 +636,11 @@ class PirateChief extends en.Mob {
                                     flag12 = false;
                                     break;
                                 }
-                                var n34: Int = n30 - n29;
-                                n30 = n34;
-                                if (n34 < 0) {
+                                var diff: Int = n30 - absDiff4;
+                                n30 = diff;
+                                if (diff < 0) {
                                     n31 += n32;
-                                    n30 += n27;
+                                    n30 += diff3;
                                 }
                             }
                         } else {
@@ -686,11 +686,11 @@ class PirateChief extends en.Mob {
                                         levelMap13 = rtOwner._level.map;
                                     }
                                     var rtLimit5: Int = cast(rtLimit, Int);
-                                    var n35: Int = i2 + n31 * levelMap13.wid;
-                                    if (n35 >= levelMap13.fastSpots.length) {
+                                    var cellIdx: Int = i2 + n31 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag14 = false;
                                     } else {
-                                        fastSpot4 = levelMap13.fastSpots[n35];
+                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
                                         if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag14 = true; } else { flag14 = false; }
                                     }
                                 } else {
@@ -700,35 +700,35 @@ class PirateChief extends en.Mob {
                                     flag12 = false;
                                     break;
                                 }
-                                var n36: Int = n30 - n29;
-                                n30 = n36;
-                                if (n36 < 0) {
+                                var diff: Int = n30 - absDiff4;
+                                n30 = diff;
+                                if (diff < 0) {
                                     n31 += n32;
-                                    n30 += n27;
+                                    n30 += diff3;
                                 }
                             }
                         }
                         flag = flag12;
                     }
                 } else {
-                    var n37: Int = n13;
-                    var n38: Int = n14;
-                    var n39: Int = n15;
-                    var n40: Int = n16;
+                    var n37: Int = cx;
+                    var n38: Int = centerCy;
+                    var n39: Int = sourceCx;
+                    var n40: Int = sourceCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (!(isPositionEmptyWithoutOneWay(n13, n14) && isPositionEmptyWithoutOneWay(n15, n16))) {
+                    if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(sourceCx, sourceCenterCy))) {
                         flag = false;
                     } else {
-                        var n41: Int = n16 - n14;
-                        var n42: Int = n15 - n13;
-                        var n43: Int = (n41 < 0 ? -n41 : n41);
-                        var n44: Int = (n42 < 0 ? -n42 : n42);
-                        var flag15: Bool = n43 > n44;
+                        var diff: Int = sourceCenterCy - centerCy;
+                        var diff2: Int = sourceCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag15: Bool = absDiff > absDiff2;
                         if (flag15) {
-                            n37 = n14;
-                            n38 = n13;
-                            n39 = n16;
-                            n40 = n15;
+                            n37 = centerCy;
+                            n38 = cx;
+                            n39 = sourceCenterCy;
+                            n40 = sourceCx;
                         }
                         if (n39 < n37) {
                             var n45: Int = n37;
@@ -738,11 +738,11 @@ class PirateChief extends en.Mob {
                             n38 = n40;
                             n40 = n46;
                         }
-                        var n47: Int = n39 - n37;
-                        var n10: Int = n40 - n38;
-                        var n48: Int = (n10 < 0 ? -n10 : n10);
-                        var n49: Int = Math.floor(n48);
-                        var n50: Int = Math.floor(n47 / 2.0);
+                        var diff3: Int = n39 - n37;
+                        var diff4: Int = n40 - n38;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var n50: Int = Math.floor(diff3 / 2.0);
                         var n51: Int = n38;
                         var n52: Int = (n38 < n40 ? 1 : -1);
                         var flag16: Bool = true;
@@ -752,11 +752,11 @@ class PirateChief extends en.Mob {
                                     flag16 = false;
                                     break;
                                 }
-                                var n53: Int = n50 - n49;
-                                n50 = n53;
-                                if (n53 < 0) {
+                                var diff: Int = n50 - absDiff4;
+                                n50 = diff;
+                                if (diff < 0) {
                                     n51 += n52;
-                                    n50 += n47;
+                                    n50 += diff3;
                                 }
                             }
                         } else {
@@ -765,11 +765,11 @@ class PirateChief extends en.Mob {
                                     flag16 = false;
                                     break;
                                 }
-                                var n54: Int = n50 - n49;
-                                n50 = n54;
-                                if (n54 < 0) {
+                                var diff: Int = n50 - absDiff4;
+                                n50 = diff;
+                                if (diff < 0) {
                                     n51 += n52;
-                                    n50 += n47;
+                                    n50 += diff3;
                                 }
                             }
                         }
@@ -787,8 +787,8 @@ class PirateChief extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var value: Float;
-        var value2: Float;
+        var dist: Float;
+        var distSq: Float;
         var levelMap: LevelMap;
         var flag: Bool;
         var levelMap2: LevelMap;
@@ -827,19 +827,19 @@ class PirateChief extends en.Mob {
         var n11: Int;
         var levelMap14: LevelMap;
         if (e == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
             if (e == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float = this.cx + this.xr - (e.cx + e.xr);
+                var dx: Float = this.cx + this.xr - (e.cx + e.xr);
                 var roundtripScale:Float = 0.020833333333333332;
-                var value4: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        if ((cast 15) >= value) {
+        if ((cast 15) >= dist) {
             var rtFlag:Bool = false;
             var rtLimit:Null<Int> = null;
             var rtOwner:Entity = this;
@@ -859,33 +859,33 @@ class PirateChief extends en.Mob {
             if (hasColl) {
                 flag = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
-                var n12: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var n13: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var n14: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                var n15: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                 if (rtLimit != null) {
-                    var n16: Int = n12;
-                    var n17: Int = n13;
-                    var n18: Int = n14;
-                    var n19: Int = n15;
+                    var n16: Int = cx;
+                    var n17: Int = centerCy;
+                    var n18: Int = eCx;
+                    var n19: Int = eCenterCy;
                     if ((this : Entity)._level == null) {
                         levelMap2 = null;
                     } else {
                         levelMap2 = (this : Entity)._level.map;
                     }
                     var flag2: Bool;
-                    if (!(n12 >= 0 && n12 < levelMap2.wid && n13 >= 0 && n13 < levelMap2.hei) || levelMap2.hasColl(n12, n13) && levelMap2.collisions[n12 + n13 * levelMap2.wid] & 4 == 0) {
+                    if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
                             if ((this : Entity)._level == null) {
                                 levelMap3 = null;
                             } else {
                                 levelMap3 = (this : Entity)._level.map;
                             }
-                            if (n12 >= 0 && n12 < levelMap3.wid && n13 >= 0 && n13 < levelMap3.hei) {
-                                if (levelMap3.collisions[n12 + n13 * levelMap3.wid] & 8 != 0) {
-                                    if (levelMap3.hasColl(n12, n13 + 1)) {
-                                        var rtIndex = n13 - 1;
-                                        flag2 = n12 >= 0 && n12 < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n12 + (rtIndex) * levelMap3.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                        var rtIndex = centerCy - 1;
+                                        flag2 = cx >= 0 && cx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[cx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         flag2 = true;
                                     }
@@ -909,11 +909,11 @@ class PirateChief extends en.Mob {
                             levelMap4 = (this : Entity)._level.map;
                         }
                         var rtLimit2: Int = cast(rtLimit, Int);
-                        var n20: Int = n12 + n13 * levelMap4.wid;
-                        if (n20 >= levelMap4.fastSpots.length) {
+                        var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             flag4 = false;
                         } else {
-                            fastSpot = levelMap4.fastSpots[n20];
+                            fastSpot = levelMap4.fastSpots[cellIdx];
                             if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag4 = true; } else { flag4 = false; }
                         }
                     } else {
@@ -927,18 +927,18 @@ class PirateChief extends en.Mob {
                             levelMap5 = (this : Entity)._level.map;
                         }
                         var flag8: Bool;
-                        if (!(n14 >= 0 && n14 < levelMap5.wid && n15 >= 0 && n15 < levelMap5.hei) || levelMap5.hasColl(n14, n15) && levelMap5.collisions[n14 + n15 * levelMap5.wid] & 4 == 0) {
+                        if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
                                 if ((this : Entity)._level == null) {
                                     levelMap6 = null;
                                 } else {
                                     levelMap6 = (this : Entity)._level.map;
                                 }
-                                if (n14 >= 0 && n14 < levelMap6.wid && n15 >= 0 && n15 < levelMap6.hei) {
-                                    if (levelMap6.collisions[n14 + n15 * levelMap6.wid] & 8 != 0) {
-                                        if (levelMap6.hasColl(n14, n15 + 1)) {
-                                            var rtIndex = n15 - 1;
-                                            flag8 = n14 >= 0 && n14 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n14 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                                if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                                    if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                            var rtIndex = eCenterCy - 1;
+                                            flag8 = eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             flag8 = true;
                                         }
@@ -962,11 +962,11 @@ class PirateChief extends en.Mob {
                                 levelMap7 = (this : Entity)._level.map;
                             }
                             var rtLimit3: Int = cast(rtLimit, Int);
-                            var n21: Int = n14 + n15 * levelMap7.wid;
-                            if (n21 >= levelMap7.fastSpots.length) {
+                            var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag9 = false;
                             } else {
-                                fastSpot2 = levelMap7.fastSpots[n21];
+                                fastSpot2 = levelMap7.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag9 = true; } else { flag9 = false; }
                             }
                         } else {
@@ -979,16 +979,16 @@ class PirateChief extends en.Mob {
                     if (flag7) {
                         flag = false;
                     } else {
-                        var n22: Int = n15 - n13;
-                        var n23: Int = n14 - n12;
-                        var n24: Int = (n22 < 0 ? -n22 : n22);
-                        var n25: Int = (n23 < 0 ? -n23 : n23);
-                        var flag10: Bool = n24 > n25;
+                        var diff: Int = eCenterCy - centerCy;
+                        var diff2: Int = eCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag10: Bool = absDiff > absDiff2;
                         if (flag10) {
-                            n16 = n13;
-                            n17 = n12;
-                            n18 = n15;
-                            n19 = n14;
+                            n16 = centerCy;
+                            n17 = cx;
+                            n18 = eCenterCy;
+                            n19 = eCx;
                         }
                         if (n18 < n16) {
                             var n26: Int = n16;
@@ -998,11 +998,11 @@ class PirateChief extends en.Mob {
                             n17 = n19;
                             n19 = n27;
                         }
-                        var n28: Int = n18 - n16;
-                        var n3: Int = n19 - n17;
-                        var n29: Int = (n3 < 0 ? -n3 : n3);
-                        var n30: Int = Math.floor(n29);
-                        var n31: Int = Math.floor(n28 / 2.0);
+                        var diff3: Int = n18 - n16;
+                        var diff4: Int = n19 - n17;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var n31: Int = Math.floor(diff3 / 2.0);
                         var n32: Int = n17;
                         var n7: Int = (n17 < n19 ? 1 : -1);
                         var flag11: Bool = true;
@@ -1049,11 +1049,11 @@ class PirateChief extends en.Mob {
                                         levelMap10 = rtOwner._level.map;
                                     }
                                     var rtLimit4: Int = cast(rtLimit, Int);
-                                    var n33: Int = n32 + i * levelMap10.wid;
-                                    if (n33 >= levelMap10.fastSpots.length) {
+                                    var cellIdx: Int = n32 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag6 = false;
                                     } else {
-                                        fastSpot3 = levelMap10.fastSpots[n33];
+                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
                                         if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag6 = true; } else { flag6 = false; }
                                     }
                                 } else {
@@ -1063,11 +1063,11 @@ class PirateChief extends en.Mob {
                                     flag11 = false;
                                     break;
                                 }
-                                var n34: Int = n31 - n30;
-                                n31 = n34;
-                                if (n34 < 0) {
+                                var diff: Int = n31 - absDiff4;
+                                n31 = diff;
+                                if (diff < 0) {
                                     n32 += n7;
-                                    n31 += n28;
+                                    n31 += diff3;
                                 }
                             }
                         } else {
@@ -1113,11 +1113,11 @@ class PirateChief extends en.Mob {
                                         levelMap13 = rtOwner._level.map;
                                     }
                                     var rtLimit5: Int = cast(rtLimit, Int);
-                                    var n35: Int = i2 + n32 * levelMap13.wid;
-                                    if (n35 >= levelMap13.fastSpots.length) {
+                                    var cellIdx: Int = i2 + n32 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag14 = false;
                                     } else {
-                                        fastSpot4 = levelMap13.fastSpots[n35];
+                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
                                         if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag14 = true; } else { flag14 = false; }
                                     }
                                 } else {
@@ -1127,35 +1127,35 @@ class PirateChief extends en.Mob {
                                     flag11 = false;
                                     break;
                                 }
-                                var n36: Int = n31 - n30;
-                                n31 = n36;
-                                if (n36 < 0) {
+                                var diff: Int = n31 - absDiff4;
+                                n31 = diff;
+                                if (diff < 0) {
                                     n32 += n7;
-                                    n31 += n28;
+                                    n31 += diff3;
                                 }
                             }
                         }
                         flag = flag11;
                     }
                 } else {
-                    var n37: Int = n12;
-                    var n38: Int = n13;
-                    var n39: Int = n14;
-                    var n40: Int = n15;
+                    var n37: Int = cx;
+                    var n38: Int = centerCy;
+                    var n39: Int = eCx;
+                    var n40: Int = eCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (!(isPositionEmptyWithoutOneWay(n12, n13) && isPositionEmptyWithoutOneWay(n14, n15))) {
+                    if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                         flag = false;
                     } else {
-                        var n41: Int = n15 - n13;
-                        var n42: Int = n14 - n12;
-                        var n43: Int = (n41 < 0 ? -n41 : n41);
-                        var n44: Int = (n42 < 0 ? -n42 : n42);
-                        var flag15: Bool = n43 > n44;
+                        var diff: Int = eCenterCy - centerCy;
+                        var diff2: Int = eCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag15: Bool = absDiff > absDiff2;
                         if (flag15) {
-                            n37 = n13;
-                            n38 = n12;
-                            n39 = n15;
-                            n40 = n14;
+                            n37 = centerCy;
+                            n38 = cx;
+                            n39 = eCenterCy;
+                            n40 = eCx;
                         }
                         if (n39 < n37) {
                             var n45: Int = n37;
@@ -1165,11 +1165,11 @@ class PirateChief extends en.Mob {
                             n38 = n40;
                             n40 = n46;
                         }
-                        var n47: Int = n39 - n37;
-                        var n9: Int = n40 - n38;
-                        var n48: Int = (n9 < 0 ? -n9 : n9);
-                        var n49: Int = Math.floor(n48);
-                        var n50: Int = Math.floor(n47 / 2.0);
+                        var diff3: Int = n39 - n37;
+                        var diff4: Int = n40 - n38;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var n50: Int = Math.floor(diff3 / 2.0);
                         var n51: Int = n38;
                         var n52: Int = (n38 < n40 ? 1 : -1);
                         var flag16: Bool = true;
@@ -1179,11 +1179,11 @@ class PirateChief extends en.Mob {
                                     flag16 = false;
                                     break;
                                 }
-                                var n53: Int = n50 - n49;
-                                n50 = n53;
-                                if (n53 < 0) {
+                                var diff: Int = n50 - absDiff4;
+                                n50 = diff;
+                                if (diff < 0) {
                                     n51 += n52;
-                                    n50 += n47;
+                                    n50 += diff3;
                                 }
                             }
                         } else {
@@ -1192,11 +1192,11 @@ class PirateChief extends en.Mob {
                                     flag16 = false;
                                     break;
                                 }
-                                var n54: Int = n50 - n49;
-                                n50 = n54;
-                                if (n54 < 0) {
+                                var diff: Int = n50 - absDiff4;
+                                n50 = diff;
+                                if (diff < 0) {
                                     n51 += n52;
-                                    n50 += n47;
+                                    n50 += diff3;
                                 }
                             }
                         }
@@ -1240,19 +1240,19 @@ class PirateChief extends en.Mob {
         while (e.hasNext()) {
             var e2: Entity;
             e2 = e.next();
-            var value: Float;
+            var dist: Float;
             if (e2 == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float = (g.cx + g.xr) * 24.0;
-                var value3: Float = ((g.cy + g.yr) * 24.0) - g.hei * 0.5;
-                var value4: Float = (e2.cx + e2.xr) * 24.0;
-                var value5: Float = (e2.cy + e2.yr) * 24.0;
+                var gX: Float = (g.cx + g.xr) * 24.0;
+                var gCenterY: Float = ((g.cy + g.yr) * 24.0) - g.hei * 0.5;
+                var eX: Float = (e2.cx + e2.xr) * 24.0;
+                var eY: Float = (e2.cy + e2.yr) * 24.0;
                 var value6: Float = e2.hei * 0.5;
-                value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - (value5 - value6)) * (value3 - (value5 - value6)));
+                dist = Math.sqrt((gX - eX) * (gX - eX) + (gCenterY - (eY - value6)) * (gCenterY - (eY - value6)));
             }
             var flag: Bool;
-            if (r >= value) {
+            if (r >= dist) {
                 var flag2: Bool;
                 if (!Std.is(e2, en.inter.Door) && !Std.is(e2, en.active.EtheralDoorSocle)) {
                     flag2 = false;
@@ -1272,38 +1272,38 @@ class PirateChief extends en.Mob {
                 if (flag2) {
                     flag = g.sightCheckCase((e2.cx - 1), e2.cy, (null : Null<Int>)) || g.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                 } else {
-                    var n: Int;
-                    n = Std.int((g.cx + g.xr) * 24.0 / 24.0);
-                    var n2: Int;
-                    n2 = Std.int((((g.cy + g.yr) * 24.0) - g.hei * 0.5) / 24.0);
-                    var n3: Int;
-                    n3 = Std.int((e2.cx + e2.xr) * 24.0 / 24.0);
-                    var n4: Int;
-                    n4 = Std.int((((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5) / 24.0);
+                    var gCx: Int;
+                    gCx = Std.int((g.cx + g.xr) * 24.0 / 24.0);
+                    var gCenterCy: Int;
+                    gCenterCy = Std.int((((g.cy + g.yr) * 24.0) - g.hei * 0.5) / 24.0);
+                    var eCx: Int;
+                    eCx = Std.int((e2.cx + e2.xr) * 24.0 / 24.0);
+                    var eCenterCy: Int;
+                    eCenterCy = Std.int((((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n5: Int;
-                        n5 = n;
+                        n5 = gCx;
                         var n6: Int;
-                        n6 = n2;
+                        n6 = gCenterCy;
                         var n7: Int;
-                        n7 = n3;
+                        n7 = eCx;
                         var n8: Int;
-                        n8 = n4;
+                        n8 = eCenterCy;
                         var levelMap2: LevelMap = (g._level == null ? null : g._level.map);
                         var levelMap3: LevelMap;
                         var flag3: Bool;
-                        if (!(n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei) || (n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei ? levelMap2.collisions[n + n2 * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[n + n2 * levelMap2.wid] & 4 == 0) {
+                        if (!(gCx >= 0 && gCx < levelMap2.wid && gCenterCy >= 0 && gCenterCy < levelMap2.hei) || (gCx >= 0 && gCx < levelMap2.wid && gCenterCy >= 0 && gCenterCy < levelMap2.hei ? levelMap2.collisions[gCx + gCenterCy * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[gCx + gCenterCy * levelMap2.wid] & 4 == 0) {
                             if (pickFlag) {
                                 if (g._level == null) {
                                     levelMap3 = null;
                                 } else {
                                     levelMap3 = g._level.map;
                                 }
-                                if (n >= 0 && n < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
-                                    if (levelMap3.collisions[n + n2 * levelMap3.wid] & 8 != 0) {
-                                        if (levelMap3.hasColl(n, n2 + 1)) {
-                                            var rtIndex = n2 - 1;
-                                            flag3 = n >= 0 && n < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n + (rtIndex) * levelMap3.wid] & 512 != 0;
+                                if (gCx >= 0 && gCx < levelMap3.wid && gCenterCy >= 0 && gCenterCy < levelMap3.hei) {
+                                    if (levelMap3.collisions[gCx + gCenterCy * levelMap3.wid] & 8 != 0) {
+                                        if (levelMap3.hasColl(gCx, gCenterCy + 1)) {
+                                            var rtIndex = gCenterCy - 1;
+                                            flag3 = gCx >= 0 && gCx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[gCx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                         } else {
                                             flag3 = true;
                                         }
@@ -1325,14 +1325,14 @@ class PirateChief extends en.Mob {
                             var pickLimit2: Int;
                             pickLimit2 = cast(pickLimit, Int);
                             var wid6: Int;
-                            var n9: Int;
-                            n9 = n + n2 * levelMap4.wid;
-                            if (n9 >= levelMap4.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = gCx + gCenterCy * levelMap4.wid;
+                            if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag4 = false;
                             } else {
                                 var fastSpots2: Array<SpotFlags>;
                                 var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[n9];
+                                fastSpot = levelMap4.fastSpots[cellIdx];
                                 if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag4 = true; } else { flag4 = false; }
                             }
                         } else {
@@ -1343,18 +1343,18 @@ class PirateChief extends en.Mob {
                             var levelMap5: LevelMap = (g._level == null ? null : g._level.map);
                             var levelMap6: LevelMap;
                             var flag6: Bool;
-                            if (!(n3 >= 0 && n3 < levelMap5.wid && n4 >= 0 && n4 < levelMap5.hei) || (n3 >= 0 && n3 < levelMap5.wid && n4 >= 0 && n4 < levelMap5.hei ? levelMap5.collisions[n3 + n4 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[n3 + n4 * levelMap5.wid] & 4 == 0) {
+                            if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || (eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei ? levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (pickFlag) {
                                     if (g._level == null) {
                                         levelMap6 = null;
                                     } else {
                                         levelMap6 = g._level.map;
                                     }
-                                    if (n3 >= 0 && n3 < levelMap6.wid && n4 >= 0 && n4 < levelMap6.hei) {
-                                        if (levelMap6.collisions[n3 + n4 * levelMap6.wid] & 8 != 0) {
-                                            if (levelMap6.hasColl(n3, n4 + 1)) {
-                                                var rtIndex = n4 - 1;
-                                                flag6 = n3 >= 0 && n3 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n3 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                                    if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                                        if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                            if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                                var rtIndex = eCenterCy - 1;
+                                                flag6 = eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                             } else {
                                                 flag6 = true;
                                             }
@@ -1376,14 +1376,14 @@ class PirateChief extends en.Mob {
                                 var pickLimit3: Int;
                                 pickLimit3 = cast(pickLimit, Int);
                                 var wid9: Int;
-                                var n10: Int;
-                                n10 = n3 + n4 * levelMap7.wid;
-                                if (n10 >= levelMap7.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = eCx + eCenterCy * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag7 = false;
                                 } else {
                                     var fastSpots3: Array<SpotFlags>;
                                     var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[n10];
+                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
                                     if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag7 = true; } else { flag7 = false; }
                                 }
                             } else {
@@ -1396,21 +1396,21 @@ class PirateChief extends en.Mob {
                         if (flag5) {
                             flag = false;
                         } else {
-                            var n11: Int;
-                            n11 = n4 - n2;
-                            var n12: Int;
-                            n12 = n3 - n;
-                            var n13: Int;
-                            n13 = (n11 < 0 ? -n11 : n11);
-                            var n14: Int;
-                            n14 = (n12 < 0 ? -n12 : n12);
+                            var diff: Int;
+                            diff = eCenterCy - gCenterCy;
+                            var diff2: Int;
+                            diff2 = eCx - gCx;
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int;
+                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                             var flag8: Bool;
-                            flag8 = n13 > n14;
+                            flag8 = absDiff > absDiff2;
                             if (flag8) {
-                                n5 = n2;
-                                n6 = n;
-                                n7 = n4;
-                                n8 = n3;
+                                n5 = gCenterCy;
+                                n6 = gCx;
+                                n7 = eCenterCy;
+                                n8 = eCx;
                             }
                             if (n7 < n5) {
                                 var swapA: Int = n5;
@@ -1420,14 +1420,14 @@ class PirateChief extends en.Mob {
                                 n6 = n8;
                                 n8 = swapB;
                             }
-                            var n15: Int;
-                            n15 = n7 - n5;
-                            var n16: Int;
-                            n16 = n8 - n6;
-                            var n17: Int;
-                            n17 = Math.floor((((n16 < 0 ? -n16 : n16) : Int)));
+                            var diff3: Int;
+                            diff3 = n7 - n5;
+                            var diff4: Int;
+                            diff4 = n8 - n6;
+                            var absDiff3: Int;
+                            absDiff3 = Math.floor((((diff4 < 0 ? -diff4 : diff4) : Int)));
                             var n18: Int;
-                            n18 = Math.floor(n15 / 2.0);
+                            n18 = Math.floor(diff3 / 2.0);
                             var n19: Int;
                             n19 = n6;
                             var n20: Int;
@@ -1472,14 +1472,14 @@ class PirateChief extends en.Mob {
                                         var pickLimit4: Int;
                                         pickLimit4 = cast(pickLimit, Int);
                                         var wid11: Int;
-                                        var n21: Int;
-                                        n21 = n19 + i * levelMap10.wid;
-                                        if (n21 >= levelMap10.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = n19 + i * levelMap10.wid;
+                                        if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag11 = false;
                                         } else {
                                             var fastSpots4: Array<SpotFlags>;
                                             var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[n21];
+                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
                                             if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag11 = true; } else { flag11 = false; }
                                         }
                                     } else {
@@ -1489,12 +1489,12 @@ class PirateChief extends en.Mob {
                                         flag9 = false;
                                         break;
                                     }
-                                    var n22: Int;
-                                    n22 = n18 - n17;
-                                    n18 = n22;
-                                    if (n22 < 0) {
+                                    var diff: Int;
+                                    diff = n18 - absDiff3;
+                                    n18 = diff;
+                                    if (diff < 0) {
                                         n19 += n20;
-                                        n18 += n15;
+                                        n18 += diff3;
                                     }
                                 }
                             } else {
@@ -1535,14 +1535,14 @@ class PirateChief extends en.Mob {
                                         var pickLimit5: Int;
                                         pickLimit5 = cast(pickLimit, Int);
                                         var wid14: Int;
-                                        var n23: Int;
-                                        n23 = i2 + n19 * levelMap13.wid;
-                                        if (n23 >= levelMap13.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = i2 + n19 * levelMap13.wid;
+                                        if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag13 = false;
                                         } else {
                                             var fastSpots5: Array<SpotFlags>;
                                             var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[n23];
+                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
                                             if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag13 = true; } else { flag13 = false; }
                                         }
                                     } else {
@@ -1552,12 +1552,12 @@ class PirateChief extends en.Mob {
                                         flag9 = false;
                                         break;
                                     }
-                                    var n24: Int;
-                                    n24 = n18 - n17;
-                                    n18 = n24;
-                                    if (n24 < 0) {
+                                    var diff: Int;
+                                    diff = n18 - absDiff3;
+                                    n18 = diff;
+                                    if (diff < 0) {
                                         n19 += n20;
-                                        n18 += n15;
+                                        n18 += diff3;
                                     }
                                 }
                             }
@@ -1565,32 +1565,32 @@ class PirateChief extends en.Mob {
                         }
                     } else {
                         var n25: Int;
-                        n25 = n;
+                        n25 = gCx;
                         var n26: Int;
-                        n26 = n2;
+                        n26 = gCenterCy;
                         var n27: Int;
-                        n27 = n3;
+                        n27 = eCx;
                         var n28: Int;
-                        n28 = n4;
+                        n28 = eCenterCy;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? g.isPositionEmptyWithoutOneWay : g.isPositionEmpty);
-                        if (!(isPositionEmptyWithoutOneWay(n, n2) && isPositionEmptyWithoutOneWay(n3, n4))) {
+                        if (!(isPositionEmptyWithoutOneWay(gCx, gCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                             flag = false;
                         } else {
-                            var n29: Int;
-                            n29 = n4 - n2;
-                            var n30: Int;
-                            n30 = n3 - n;
-                            var n31: Int;
-                            n31 = (n29 < 0 ? -n29 : n29);
-                            var n32: Int;
-                            n32 = (n30 < 0 ? -n30 : n30);
+                            var diff: Int;
+                            diff = eCenterCy - gCenterCy;
+                            var diff2: Int;
+                            diff2 = eCx - gCx;
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int;
+                            absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                             var flag14: Bool;
-                            flag14 = n31 > n32;
+                            flag14 = absDiff > absDiff2;
                             if (flag14) {
-                                n25 = n2;
-                                n26 = n;
-                                n27 = n4;
-                                n28 = n3;
+                                n25 = gCenterCy;
+                                n26 = gCx;
+                                n27 = eCenterCy;
+                                n28 = eCx;
                             }
                             if (n27 < n25) {
                                 var swapA: Int = n25;
@@ -1600,14 +1600,14 @@ class PirateChief extends en.Mob {
                                 n26 = n28;
                                 n28 = swapB;
                             }
-                            var n33: Int;
-                            n33 = n27 - n25;
-                            var n34: Int;
-                            n34 = n28 - n26;
-                            var n35: Int;
-                            n35 = Math.floor((((n34 < 0 ? -n34 : n34) : Int)));
+                            var diff3: Int;
+                            diff3 = n27 - n25;
+                            var diff4: Int;
+                            diff4 = n28 - n26;
+                            var absDiff3: Int;
+                            absDiff3 = Math.floor((((diff4 < 0 ? -diff4 : diff4) : Int)));
                             var n36: Int;
-                            n36 = Math.floor(n33 / 2.0);
+                            n36 = Math.floor(diff3 / 2.0);
                             var n37: Int;
                             n37 = n26;
                             var n38: Int;
@@ -1620,12 +1620,12 @@ class PirateChief extends en.Mob {
                                         flag15 = false;
                                         break;
                                     }
-                                    var n39: Int;
-                                    n39 = n36 - n35;
-                                    n36 = n39;
-                                    if (n39 < 0) {
+                                    var diff: Int;
+                                    diff = n36 - absDiff3;
+                                    n36 = diff;
+                                    if (diff < 0) {
                                         n37 += n38;
-                                        n36 += n33;
+                                        n36 += diff3;
                                     }
                                 }
                             } else {
@@ -1634,12 +1634,12 @@ class PirateChief extends en.Mob {
                                         flag15 = false;
                                         break;
                                     }
-                                    var n40: Int;
-                                    n40 = n36 - n35;
-                                    n36 = n40;
-                                    if (n40 < 0) {
+                                    var diff: Int;
+                                    diff = n36 - absDiff3;
+                                    n36 = diff;
+                                    if (diff < 0) {
                                         n37 += n38;
-                                        n36 += n33;
+                                        n36 += diff3;
                                     }
                                 }
                             }
@@ -1697,31 +1697,31 @@ class PirateChief extends en.Mob {
         }
         if (!(0.0 >= infPower3) && g._level != null) {
             for (listCurrentQuadElement in g._level.listCurrentQuadElements) {
-                var value7: Float;
+                var dist: Float;
                 if (listCurrentQuadElement == null) {
-                    value7 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value8: Float;
+                    var distSq: Float;
                     if (listCurrentQuadElement == null) {
-                        value8 = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        var value9: Float;
-                        value9 = (g.cx + g.xr) - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
-                        var value10: Float;
+                        var dx: Float;
+                        dx = (g.cx + g.xr) - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
+                        var gCenterY: Float;
                         var footOffset: Float = 0.020833333333333332;
-                        value10 = (g.cy + g.yr) - footOffset * g.hei;
-                        var value11: Float;
-                        value11 = (listCurrentQuadElement.cy + listCurrentQuadElement.yr) - footOffset * listCurrentQuadElement.hei;
-                        var deltaY: Float = value10 - value11;
-                        value8 = value9 * value9 + deltaY * deltaY;
+                        gCenterY = (g.cy + g.yr) - footOffset * g.hei;
+                        var listCurrentQuadElementCenterY: Float;
+                        listCurrentQuadElementCenterY = (listCurrentQuadElement.cy + listCurrentQuadElement.yr) - footOffset * listCurrentQuadElement.hei;
+                        var deltaY: Float = gCenterY - listCurrentQuadElementCenterY;
+                        distSq = dx * dx + deltaY * deltaY;
                     }
-                    value7 = Math.sqrt(value8);
+                    dist = Math.sqrt(distSq);
                 }
-                if (value7 < infRadius) {
+                if (dist < infRadius) {
                     var intensityFromDist: Float;
                     intensityFromDist = g.getIntensityFromDist(listCurrentQuadElement, infRadius);
-                    var value12: Float;
-                    value12 = infPower3 * intensityFromDist;
+                    var baseDmg: Float;
+                    baseDmg = infPower3 * intensityFromDist;
                     if (infPower3 * intensityFromDist <= 0.0) {
                         continue;
                     }
@@ -1731,9 +1731,9 @@ class PirateChief extends en.Mob {
                         is2 = Std.is(g.parent, en.Hero);
                     }
                     if (is2) {
-                        tool.atk.AttackUtils.createFromHeroAndHit(g.parent, value12, null, listCurrentQuadElement);
+                        tool.atk.AttackUtils.createFromHeroAndHit(g.parent, baseDmg, null, listCurrentQuadElement);
                     } else {
-                        tool.atk.AttackUtils.createFromMobAndHit(g.parent, value12, null, listCurrentQuadElement);
+                        tool.atk.AttackUtils.createFromMobAndHit(g.parent, baseDmg, null, listCurrentQuadElement);
                     }
                 }
             }
@@ -1747,11 +1747,11 @@ class PirateChief extends en.Mob {
         this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 40, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, (this.affects[133].length > 0 ? super.get_slowFactor() : cast 1), null);
         this.bashAtk.playReleaseSfx(null, null);
         var dir3: Int = this.dir;
-        var value: Float;
+        var absDiff: Float;
         if (super.get_pf() == null) {
-            value = 0.0;
+            absDiff = 0.0;
         } else {
-            var value2: Float = this.cx + this.xr;
+            var cellX: Float = this.cx + this.xr;
             var left: Int;
             if (dir3 == -1) {
                 left = super.get_pf().left;
@@ -1760,10 +1760,10 @@ class PirateChief extends en.Mob {
                 pf = super.get_pf();
                 left = pf.left + pf.wid - 1 + 1;
             }
-            var value3: Float = value2 - left;
-            value = (value3 < 0.0 ? -value3 : value3);
+            var diff: Float = cellX - left;
+            absDiff = (diff < 0.0 ? -diff : diff);
         }
-        if (value > 1.6) {
+        if (absDiff > 1.6) {
             this.bdx = this.dx = 0.0;
             this.dx = this.dir;
         }
@@ -1815,12 +1815,12 @@ class PirateChief extends en.Mob {
                             value6 = (e1Cx2 + e.xr) * 24.0;
                             var e1Radius: Float;
                             e1Radius = e.radius;
-                            var value7: Float;
-                            value7 = value6 - e.radius;
+                            var diff: Float;
+                            diff = value6 - e.radius;
                             var widPx2: Float;
                             widPx2 = hitArea.widPx;
                             var flag2: Bool;
-                            if (value4 >= value7 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value4 >= diff - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value8: Float;
                                 if (hitArea.relativeTo == null) {
                                     value8 = hitArea.x;
@@ -2005,12 +2005,12 @@ class PirateChief extends en.Mob {
                             value26 = (e1Cx6 + e.xr) * 24.0;
                             var e1Radius3: Float;
                             e1Radius3 = e.radius;
-                            var value27: Float;
-                            value27 = value26 - e.radius;
+                            var diff: Float;
+                            diff = value26 - e.radius;
                             var widPx6: Float;
                             widPx6 = hitArea.widPx;
                             var flag4: Bool;
-                            if (value24 >= value27 - hitArea.widPx * 0.5) {
+                            if (value24 >= diff - hitArea.widPx * 0.5) {
                                 var value28: Float;
                                 if (hitArea.relativeTo == null) {
                                     value28 = hitArea.x;
@@ -2253,11 +2253,11 @@ class PirateChief extends en.Mob {
                             value53 = value52 + e.radius;
                             var widPx9: Float;
                             widPx9 = hitArea.widPx;
-                            var value54: Float;
-                            value54 = hitArea.widPx / 24.0;
+                            var wid: Float;
+                            wid = hitArea.widPx / 24.0;
                             var e1Radius6: Float;
                             e1Radius6 = e.radius;
-                            flag = (value44 - value49) * (value44 - value49) + (value46 - value51) * (value46 - value51) <= value53 * (value54 * 24.0 * 0.5 + e.radius);
+                            flag = (value44 - value49) * (value44 - value49) + (value46 - value51) * (value46 - value51) <= value53 * (wid * 24.0 * 0.5 + e.radius);
                         } else {
                             var value55: Float;
                             if (hitArea.relativeTo == null) {
@@ -2479,11 +2479,11 @@ class PirateChief extends en.Mob {
                 if (flag13) {
                     var e1Cx16: Int;
                     e1Cx16 = e.cx;
-                    var n6: Int;
-                    n6 = e.cx - 1;
+                    var leftECx: Int;
+                    leftECx = e.cx - 1;
                     var e1Cy16: Int;
                     e1Cy16 = e.cy;
-                    flag12 = super.sightCheckCase(n6, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
+                    flag12 = super.sightCheckCase(leftECx, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var cx16: Int;
                     cx16 = this.cx;
@@ -2503,8 +2503,8 @@ class PirateChief extends en.Mob {
                     value75 = (cy31 + this.yr) * 24.0;
                     var hei9: Float;
                     hei9 = this.hei;
-                    var n8: Int;
-                    n8 = Std.int((value75 - this.hei * 0.5) / 24.0);
+                    var y: Int;
+                    y = Std.int((value75 - this.hei * 0.5) / 24.0);
                     var e1Cx17: Int;
                     e1Cx17 = e.cx;
                     var e1Cx18: Float;
@@ -2523,17 +2523,17 @@ class PirateChief extends en.Mob {
                     value76 = (e1Cy18 + e.yr) * 24.0;
                     var e1Hei12: Float;
                     e1Hei12 = e.hei;
-                    var n10: Int;
-                    n10 = Std.int((value76 - e.hei * 0.5) / 24.0);
+                    var y2: Int;
+                    y2 = Std.int((value76 - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n11: Int;
                         n11 = n7;
                         var n: Int;
-                        n = n8;
+                        n = y;
                         var n2: Int;
                         n2 = n9;
                         var n3: Int;
-                        n3 = n10;
+                        n3 = y2;
                         var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                         var levelMap2: LevelMap;
                         var collisions: Array<Int>;
@@ -2541,33 +2541,33 @@ class PirateChief extends en.Mob {
                         var n12: Int;
                         var collision: Int;
                         var flag7: Bool;
-                        if (n7 >= 0 && n7 < levelMap4.wid && n8 >= 0 && n8 < levelMap4.hei) {
+                        if (n7 >= 0 && n7 < levelMap4.wid && y >= 0 && y < levelMap4.hei) {
                             var flag16: Bool;
-                            if (n7 >= 0 && n7 < levelMap4.wid && n8 >= 0 && n8 < levelMap4.hei) {
+                            if (n7 >= 0 && n7 < levelMap4.wid && y >= 0 && y < levelMap4.hei) {
                                 var wid3: Int;
                                 wid3 = levelMap4.wid;
-                                flag16 = levelMap4.collisions[n7 + n8 * levelMap4.wid] & 1 != 0;
+                                flag16 = levelMap4.collisions[n7 + y * levelMap4.wid] & 1 != 0;
                             } else {
                                 flag16 = true;
                             }
                             if (flag16) {
                                 var wid5: Int;
                                 wid5 = levelMap4.wid;
-                                if (levelMap4.collisions[n7 + n8 * levelMap4.wid] & 4 == 0) {
+                                if (levelMap4.collisions[n7 + y * levelMap4.wid] & 4 == 0) {
                                     if (pickFlag) {
                                         if (this._level == null) {
                                             levelMap2 = null;
                                         } else {
                                             levelMap2 = this._level.map;
                                         }
-                                        if (n7 >= 0 && n7 < levelMap2.wid && n8 >= 0 && n8 < levelMap2.hei) {
+                                        if (n7 >= 0 && n7 < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
                                             collisions = cast levelMap2.collisions;
                                             wid = levelMap2.wid;
-                                            n12 = n7 + n8 * wid;
+                                            n12 = n7 + y * wid;
                                             collision = collisions[n12];
                                             if (collision & 8 != 0) {
-                                                if (levelMap2.hasColl(n7, n8 + 1)) {
-                                                    flag7 = ({ var probeY: Int = n8 - 1; n7 >= 0 && n7 < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[n7 + probeY * levelMap2.wid] & 512 != 0; });
+                                                if (levelMap2.hasColl(n7, y + 1)) {
+                                                    flag7 = ({ var probeY: Int = y - 1; n7 >= 0 && n7 < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[n7 + probeY * levelMap2.wid] & 512 != 0; });
                                                 } else {
                                                     flag7 = true;
                                                 }
@@ -2593,14 +2593,14 @@ class PirateChief extends en.Mob {
                                 } else {
                                     levelMap2 = this._level.map;
                                 }
-                                if (n7 >= 0 && n7 < levelMap2.wid && n8 >= 0 && n8 < levelMap2.hei) {
+                                if (n7 >= 0 && n7 < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
                                     collisions = cast levelMap2.collisions;
                                     wid = levelMap2.wid;
-                                    n12 = n7 + n8 * wid;
+                                    n12 = n7 + y * wid;
                                     collision = collisions[n12];
                                     if (collision & 8 != 0) {
-                                        if (levelMap2.hasColl(n7, n8 + 1)) {
-                                            flag7 = ({ var probeY: Int = n8 - 1; n7 >= 0 && n7 < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[n7 + probeY * levelMap2.wid] & 512 != 0; });
+                                        if (levelMap2.hasColl(n7, y + 1)) {
+                                            flag7 = ({ var probeY: Int = y - 1; n7 >= 0 && n7 < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[n7 + probeY * levelMap2.wid] & 512 != 0; });
                                         } else {
                                             flag7 = true;
                                         }
@@ -2621,15 +2621,15 @@ class PirateChief extends en.Mob {
                             pickLimit2 = cast(pickLimit, Int);
                             var wid6: Int;
                             wid6 = levelMap5.wid;
-                            var n13: Int;
-                            n13 = n7 + n8 * levelMap5.wid;
-                            if (n13 >= levelMap5.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = n7 + y * levelMap5.wid;
+                            if (cellIdx >= levelMap5.fastSpots.length) {
                                 flag9 = false;
                             } else {
                                 var fastSpots2: Array<SpotFlags>;
                                 fastSpots2 = cast levelMap5.fastSpots;
                                 var fastSpot: SpotFlags;
-                                fastSpot = levelMap5.fastSpots[n13];
+                                fastSpot = levelMap5.fastSpots[cellIdx];
                                 if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag9 = true; } else { flag9 = false; }
                             }
                         } else {
@@ -2644,33 +2644,33 @@ class PirateChief extends en.Mob {
                             var n14: Int;
                             var collision2: Int;
                             var flag10: Bool;
-                            if (n9 >= 0 && n9 < levelMap6.wid && n10 >= 0 && n10 < levelMap6.hei) {
+                            if (n9 >= 0 && n9 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
                                 var flag18: Bool;
-                                if (n9 >= 0 && n9 < levelMap6.wid && n10 >= 0 && n10 < levelMap6.hei) {
+                                if (n9 >= 0 && n9 < levelMap6.wid && y2 >= 0 && y2 < levelMap6.hei) {
                                     var wid7: Int;
                                     wid7 = levelMap6.wid;
-                                    flag18 = levelMap6.collisions[n9 + n10 * levelMap6.wid] & 1 != 0;
+                                    flag18 = levelMap6.collisions[n9 + y2 * levelMap6.wid] & 1 != 0;
                                 } else {
                                     flag18 = true;
                                 }
                                 if (flag18) {
                                     var wid8: Int;
                                     wid8 = levelMap6.wid;
-                                    if (levelMap6.collisions[n9 + n10 * levelMap6.wid] & 4 == 0) {
+                                    if (levelMap6.collisions[n9 + y2 * levelMap6.wid] & 4 == 0) {
                                         if (pickFlag) {
                                             if (this._level == null) {
                                                 levelMap3 = null;
                                             } else {
                                                 levelMap3 = this._level.map;
                                             }
-                                            if (n9 >= 0 && n9 < levelMap3.wid && n10 >= 0 && n10 < levelMap3.hei) {
+                                            if (n9 >= 0 && n9 < levelMap3.wid && y2 >= 0 && y2 < levelMap3.hei) {
                                                 collisions2 = cast levelMap3.collisions;
                                                 wid15 = levelMap3.wid;
-                                                n14 = n9 + n10 * wid15;
+                                                n14 = n9 + y2 * wid15;
                                                 collision2 = collisions2[n14];
                                                 if (collision2 & 8 != 0) {
-                                                    if (levelMap3.hasColl(n9, n10 + 1)) {
-                                                        flag10 = ({ var probeY: Int = n10 - 1; n9 >= 0 && n9 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n9 + probeY * levelMap3.wid] & 512 != 0; });
+                                                    if (levelMap3.hasColl(n9, y2 + 1)) {
+                                                        flag10 = ({ var probeY: Int = y2 - 1; n9 >= 0 && n9 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n9 + probeY * levelMap3.wid] & 512 != 0; });
                                                     } else {
                                                         flag10 = true;
                                                     }
@@ -2696,14 +2696,14 @@ class PirateChief extends en.Mob {
                                     } else {
                                         levelMap3 = this._level.map;
                                     }
-                                    if (n9 >= 0 && n9 < levelMap3.wid && n10 >= 0 && n10 < levelMap3.hei) {
+                                    if (n9 >= 0 && n9 < levelMap3.wid && y2 >= 0 && y2 < levelMap3.hei) {
                                         collisions2 = cast levelMap3.collisions;
                                         wid15 = levelMap3.wid;
-                                        n14 = n9 + n10 * wid15;
+                                        n14 = n9 + y2 * wid15;
                                         collision2 = collisions2[n14];
                                         if (collision2 & 8 != 0) {
-                                            if (levelMap3.hasColl(n9, n10 + 1)) {
-                                                flag10 = ({ var probeY: Int = n10 - 1; n9 >= 0 && n9 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n9 + probeY * levelMap3.wid] & 512 != 0; });
+                                            if (levelMap3.hasColl(n9, y2 + 1)) {
+                                                flag10 = ({ var probeY: Int = y2 - 1; n9 >= 0 && n9 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n9 + probeY * levelMap3.wid] & 512 != 0; });
                                             } else {
                                                 flag10 = true;
                                             }
@@ -2724,15 +2724,15 @@ class PirateChief extends en.Mob {
                                 pickLimit3 = cast(pickLimit, Int);
                                 var wid9: Int;
                                 wid9 = levelMap7.wid;
-                                var n15: Int;
-                                n15 = n9 + n10 * levelMap7.wid;
-                                if (n15 >= levelMap7.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = n9 + y2 * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag11 = false;
                                 } else {
                                     var fastSpots3: Array<SpotFlags>;
                                     fastSpots3 = cast levelMap7.fastSpots;
                                     var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[n15];
+                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
                                     if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag11 = true; } else { flag11 = false; }
                                 }
                             } else {
@@ -2745,20 +2745,20 @@ class PirateChief extends en.Mob {
                         if (flag17) {
                             flag12 = false;
                         } else {
-                            var n16: Int;
-                            n16 = n10 - n8;
-                            var n17: Int;
-                            n17 = n9 - n7;
-                            var n18: Int;
-                            n18 = (n16 < 0 ? -n16 : n16);
-                            var n19: Int;
-                            n19 = (n17 < 0 ? -n17 : n17);
+                            var dy: Int;
+                            dy = y2 - y;
+                            var diff: Int;
+                            diff = n9 - n7;
+                            var absDy: Int;
+                            absDy = (dy < 0 ? -dy : dy);
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
                             var flag19: Bool;
-                            flag19 = n18 > n19;
+                            flag19 = absDy > absDiff;
                             if (flag19) {
-                                n11 = n8;
+                                n11 = y;
                                 n = n7;
-                                n2 = n10;
+                                n2 = y2;
                                 n3 = n9;
                             }
                             if (n2 < n11) {
@@ -2771,15 +2771,15 @@ class PirateChief extends en.Mob {
                                 n = n3;
                                 n3 = n21;
                             }
-                            var n22: Int;
-                            n22 = n2 - n11;
-                            var n23: Int;
-                            n23 = n3 - n;
-                            var n24: Int;
-                            var n25: Int = (n23 < 0 ? -n23 : n23);
-                            n24 = Math.floor(n25);
+                            var diff2: Int;
+                            diff2 = n2 - n11;
+                            var diff3: Int;
+                            diff3 = n3 - n;
+                            var absDiff3: Int;
+                            var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                            absDiff3 = Math.floor(absDiff2);
                             var n26: Int;
-                            n26 = Math.floor(n22 / 2.0);
+                            n26 = Math.floor(diff2 / 2.0);
                             var n27: Int;
                             n27 = n;
                             var n4: Int;
@@ -2877,15 +2877,15 @@ class PirateChief extends en.Mob {
                                         pickLimit4 = cast(pickLimit, Int);
                                         var wid11: Int;
                                         wid11 = levelMap10.wid;
-                                        var n29: Int;
-                                        n29 = n27 + i * levelMap10.wid;
-                                        if (n29 >= levelMap10.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = n27 + i * levelMap10.wid;
+                                        if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag15 = false;
                                         } else {
                                             var fastSpots4: Array<SpotFlags>;
                                             fastSpots4 = cast levelMap10.fastSpots;
                                             var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[n29];
+                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
                                             if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag15 = true; } else { flag15 = false; }
                                         }
                                     } else {
@@ -2895,12 +2895,12 @@ class PirateChief extends en.Mob {
                                         flag20 = false;
                                         break;
                                     }
-                                    var n30: Int;
-                                    n30 = n26 - n24;
-                                    n26 = n30;
-                                    if (n30 < 0) {
+                                    var diff: Int;
+                                    diff = n26 - absDiff3;
+                                    n26 = diff;
+                                    if (diff < 0) {
                                         n27 += n4;
-                                        n26 += n22;
+                                        n26 += diff2;
                                     }
                                 }
                             } else {
@@ -2994,15 +2994,15 @@ class PirateChief extends en.Mob {
                                         pickLimit5 = cast(pickLimit, Int);
                                         var wid14: Int;
                                         wid14 = levelMap13.wid;
-                                        var n33: Int;
-                                        n33 = i2 + n27 * levelMap13.wid;
-                                        if (n33 >= levelMap13.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = i2 + n27 * levelMap13.wid;
+                                        if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag24 = false;
                                         } else {
                                             var fastSpots5: Array<SpotFlags>;
                                             fastSpots5 = cast levelMap13.fastSpots;
                                             var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[n33];
+                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
                                             if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag24 = true; } else { flag24 = false; }
                                         }
                                     } else {
@@ -3012,12 +3012,12 @@ class PirateChief extends en.Mob {
                                         flag20 = false;
                                         break;
                                     }
-                                    var n34: Int;
-                                    n34 = n26 - n24;
-                                    n26 = n34;
-                                    if (n34 < 0) {
+                                    var diff: Int;
+                                    diff = n26 - absDiff3;
+                                    n26 = diff;
+                                    if (diff < 0) {
                                         n27 += n4;
-                                        n26 += n22;
+                                        n26 += diff2;
                                     }
                                 }
                             }
@@ -3027,27 +3027,27 @@ class PirateChief extends en.Mob {
                         var n35: Int;
                         n35 = n7;
                         var n36: Int;
-                        n36 = n8;
+                        n36 = y;
                         var n37: Int;
                         n37 = n9;
                         var n38: Int;
-                        n38 = n10;
+                        n38 = y2;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                        if (isPositionEmptyWithoutOneWay(n7, n8) && isPositionEmptyWithoutOneWay(n9, n10)) {
-                            var n39: Int;
-                            n39 = n10 - n8;
-                            var n40: Int;
-                            n40 = n9 - n7;
-                            var n41: Int;
-                            n41 = (n39 < 0 ? -n39 : n39);
-                            var n42: Int;
-                            n42 = (n40 < 0 ? -n40 : n40);
+                        if (isPositionEmptyWithoutOneWay(n7, y) && isPositionEmptyWithoutOneWay(n9, y2)) {
+                            var dy: Int;
+                            dy = y2 - y;
+                            var diff: Int;
+                            diff = n9 - n7;
+                            var absDy: Int;
+                            absDy = (dy < 0 ? -dy : dy);
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
                             var flag25: Bool;
-                            flag25 = n41 > n42;
+                            flag25 = absDy > absDiff;
                             if (flag25) {
-                                n35 = n8;
+                                n35 = y;
                                 n36 = n7;
-                                n37 = n10;
+                                n37 = y2;
                                 n38 = n9;
                             }
                             if (n37 < n35) {
@@ -3060,15 +3060,15 @@ class PirateChief extends en.Mob {
                                 n36 = n38;
                                 n38 = n44;
                             }
-                            var n45: Int;
-                            n45 = n37 - n35;
-                            var n46: Int;
-                            n46 = n38 - n36;
-                            var n47: Int;
-                            var n48: Int = (n46 < 0 ? -n46 : n46);
-                            n47 = Math.floor(n48);
+                            var diff2: Int;
+                            diff2 = n37 - n35;
+                            var diff3: Int;
+                            diff3 = n38 - n36;
+                            var absDiff3: Int;
+                            var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                            absDiff3 = Math.floor(absDiff2);
                             var n49: Int;
-                            n49 = Math.floor(n45 / 2.0);
+                            n49 = Math.floor(diff2 / 2.0);
                             var n50: Int;
                             n50 = n36;
                             var n51: Int;
@@ -3079,36 +3079,36 @@ class PirateChief extends en.Mob {
                                 var n52: Int;
                                 n52 = n37 + 1;
                                 for (i3 in n35...n52) {
-                                    var flag27: Bool;
-                                    flag27 = isPositionEmptyWithoutOneWay(n50, i3);
-                                    if (!flag27) {
+                                    var isPositionEmptyWithoutOneWay2: Bool;
+                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n50, i3);
+                                    if (!isPositionEmptyWithoutOneWay2) {
                                         flag26 = false;
                                         break;
                                     }
-                                    var n53: Int;
-                                    n53 = n49 - n47;
-                                    n49 = n53;
-                                    if (n53 < 0) {
+                                    var diff: Int;
+                                    diff = n49 - absDiff3;
+                                    n49 = diff;
+                                    if (diff < 0) {
                                         n50 += n51;
-                                        n49 += n45;
+                                        n49 += diff2;
                                     }
                                 }
                             } else {
                                 var n54: Int;
                                 n54 = n37 + 1;
                                 for (i4 in n35...n54) {
-                                    var flag28: Bool;
-                                    flag28 = isPositionEmptyWithoutOneWay(i4, n50);
-                                    if (!flag28) {
+                                    var isPositionEmptyWithoutOneWay2: Bool;
+                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n50);
+                                    if (!isPositionEmptyWithoutOneWay2) {
                                         flag26 = false;
                                         break;
                                     }
-                                    var n55: Int;
-                                    n55 = n49 - n47;
-                                    n49 = n55;
-                                    if (n55 < 0) {
+                                    var diff: Int;
+                                    diff = n49 - absDiff3;
+                                    n49 = diff;
+                                    if (diff < 0) {
                                         n50 += n51;
-                                        n49 += n45;
+                                        n49 += diff2;
                                     }
                                 }
                             }
@@ -3162,11 +3162,11 @@ class PirateChief extends en.Mob {
                     if (aTarget3 == null) {
                         value = 99999.0;
                     } else {
-                        var value3: Float;
-                        value3 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                        var value4: Float;
-                        value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
-                        value = value3 * value3 + value4 * value4;
+                        var dx: Float;
+                        dx = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                        var centerY: Float;
+                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
+                        value = dx * dx + centerY * centerY;
                     }
                     value2 = Math.sqrt(value);
                 }
@@ -3175,71 +3175,71 @@ class PirateChief extends en.Mob {
                     var aTarget2: Entity;
                     aTarget2 = this.aTarget;
                     var flag2: Bool;
-                    var tr0_var9: level.LevelMap;
-                    var tr0_var129: level.LevelMap;
-                    var tr0_var16: level.LevelMap;
-                    var tr0_var215: level.LevelMap;
-                    var tr0_var41: level.LevelTypes.SpotFlags;
-                    var tr0_var231: level.LevelMap;
-                    var tr0_var35: level.LevelMap;
-                    var tr0_var322: level.LevelMap;
-                    var tr0_var332: level.LevelTypes.SpotFlags;
+                    var levelMap: level.LevelMap;
+                    var levelMap2: level.LevelMap;
+                    var levelMap3: level.LevelMap;
+                    var levelMap4: level.LevelMap;
+                    var fastSpot: level.LevelTypes.SpotFlags;
+                    var levelMap5: level.LevelMap;
+                    var levelMap6: level.LevelMap;
+                    var levelMap7: level.LevelMap;
+                    var fastSpot2: level.LevelTypes.SpotFlags;
                     var tr0_var354: Int;
-                    var tr0_var364: level.LevelMap;
-                    var tr0_var397: level.LevelMap;
-                    var tr0_var451: level.LevelMap;
-                    var tr0_var461: level.LevelTypes.SpotFlags;
-                    var tr0_var480: level.LevelMap;
-                    var tr0_var516: level.LevelMap;
-                    var tr0_var573: level.LevelMap;
-                    var tr0_var584: level.LevelTypes.SpotFlags;
+                    var levelMap8: level.LevelMap;
+                    var levelMap9: level.LevelMap;
+                    var levelMap10: level.LevelMap;
+                    var fastSpot3: level.LevelTypes.SpotFlags;
+                    var levelMap11: level.LevelMap;
+                    var levelMap12: level.LevelMap;
+                    var levelMap13: level.LevelMap;
+                    var fastSpot4: level.LevelTypes.SpotFlags;
                     var tr0_var615: Int;
                     var tr0_rtFlag0:Bool = false;
                     var tr0_rtLimit0:Null<Int> = null;
                     var tr0_rtOwner0:Entity = this;
-                    var tr0_var13: Bool;
+                    var hasColl: Bool;
                     if (Std.is(aTarget2, en.inter.Door) || Std.is(aTarget2, en.active.EtheralDoorSocle)) {
                         if (this._level == null) {
-                            tr0_var9 = null;
+                            levelMap = null;
                         } else {
-                            tr0_var9 = this._level.map;
+                            levelMap = this._level.map;
                         }
                         var tr0_eCx: Int = aTarget2.cx;
                         var tr0_eCy: Int = aTarget2.cy;
-                        tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                        hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
                     } else {
-                        tr0_var13 = false;
+                        hasColl = false;
                     }
-                    if (tr0_var13) {
+                    if (hasColl) {
                         tr0_var361_2 = super.sightCheckCase(aTarget2.cx - 1, aTarget2.cy, (null : Null<Int>)) || super.sightCheckCase(aTarget2.cx + 1, aTarget2.cy, (null : Null<Int>));
                     } else {
-                        var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                        var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                        var tr0_var115: Int = Std.int((aTarget2.cx + aTarget2.xr) * 24.0 / 24.0);
-                        var tr0_var126: Int = Std.int(((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5) / 24.0);
+                        var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                        var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                        var aTargetCx: Int = Std.int((aTarget2.cx + aTarget2.xr) * 24.0 / 24.0);
+                        var aTargetCenterCy: Int = Std.int(((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5) / 24.0);
                         if (tr0_rtLimit0 != null) {
-                            var tr0_var127: Int = tr0_var95;
-                            var tr0_var29: Int = tr0_var106;
-                            var tr0_var30: Int = tr0_var115;
-                            var tr0_var31: Int = tr0_var126;
+                            var tr0_var127: Int = cx;
+                            var tr0_var29: Int = centerCy;
+                            var tr0_var30: Int = aTargetCx;
+                            var tr0_var31: Int = aTargetCenterCy;
                             if ((this : Entity)._level == null) {
-                                tr0_var129 = null;
+                                levelMap2 = null;
                             } else {
-                                tr0_var129 = (this : Entity)._level.map;
+                                levelMap2 = (this : Entity)._level.map;
                             }
                             var tr0_var37: Bool;
-                            if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                            if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
                                     if ((this : Entity)._level == null) {
-                                        tr0_var16 = null;
+                                        levelMap3 = null;
                                     } else {
-                                        tr0_var16 = (this : Entity)._level.map;
+                                        levelMap3 = (this : Entity)._level.map;
                                     }
-                                    if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                        if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                            if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                                var tr0_rtIndex = tr0_var106 - 1;
-                                                tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                                    if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                        if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                            if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                                var tr0_rtIndex = centerCy - 1;
+                                                tr0_var37 = cx >= 0 && cx < levelMap3.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap3.hei && levelMap3.collisions[cx + (tr0_rtIndex) * levelMap3.wid] & 512 != 0;
                                             } else {
                                                 tr0_var37 = true;
                                             }
@@ -3258,17 +3258,17 @@ class PirateChief extends en.Mob {
                             var tr0_var40: Bool;
                             if (!tr0_var37) {
                                 if ((this : Entity)._level == null) {
-                                    tr0_var215 = null;
+                                    levelMap4 = null;
                                 } else {
-                                    tr0_var215 = (this : Entity)._level.map;
+                                    levelMap4 = (this : Entity)._level.map;
                                 }
                                 var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                                var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                                if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                                var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                                if (cellIdx >= levelMap4.fastSpots.length) {
                                     tr0_var40 = false;
                                 } else {
-                                    tr0_var41 = tr0_var215.fastSpots[tr0_var220];
-                                    if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                    fastSpot = levelMap4.fastSpots[cellIdx];
+                                    if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                                 }
                             } else {
                                 tr0_var40 = true;
@@ -3276,23 +3276,23 @@ class PirateChief extends en.Mob {
                             var tr0_var341: Bool;
                             if (tr0_var40) {
                                 if ((this : Entity)._level == null) {
-                                    tr0_var231 = null;
+                                    levelMap5 = null;
                                 } else {
-                                    tr0_var231 = (this : Entity)._level.map;
+                                    levelMap5 = (this : Entity)._level.map;
                                 }
                                 var tr0_var44: Bool;
-                                if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                                if (!(aTargetCx >= 0 && aTargetCx < levelMap5.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap5.hei) || levelMap5.hasColl(aTargetCx, aTargetCenterCy) && levelMap5.collisions[aTargetCx + aTargetCenterCy * levelMap5.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
                                         if ((this : Entity)._level == null) {
-                                            tr0_var35 = null;
+                                            levelMap6 = null;
                                         } else {
-                                            tr0_var35 = (this : Entity)._level.map;
+                                            levelMap6 = (this : Entity)._level.map;
                                         }
-                                        if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                            if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                                if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                                    var tr0_rtIndex = tr0_var126 - 1;
-                                                    tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                        if (aTargetCx >= 0 && aTargetCx < levelMap6.wid && aTargetCenterCy >= 0 && aTargetCenterCy < levelMap6.hei) {
+                                            if (levelMap6.collisions[aTargetCx + aTargetCenterCy * levelMap6.wid] & 8 != 0) {
+                                                if (levelMap6.hasColl(aTargetCx, aTargetCenterCy + 1)) {
+                                                    var tr0_rtIndex = aTargetCenterCy - 1;
+                                                    tr0_var44 = aTargetCx >= 0 && aTargetCx < levelMap6.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap6.hei && levelMap6.collisions[aTargetCx + (tr0_rtIndex) * levelMap6.wid] & 512 != 0;
                                                 } else {
                                                     tr0_var44 = true;
                                                 }
@@ -3311,17 +3311,17 @@ class PirateChief extends en.Mob {
                                 var tr0_var45: Bool;
                                 if (!tr0_var44) {
                                     if ((this : Entity)._level == null) {
-                                        tr0_var322 = null;
+                                        levelMap7 = null;
                                     } else {
-                                        tr0_var322 = (this : Entity)._level.map;
+                                        levelMap7 = (this : Entity)._level.map;
                                     }
                                     var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                                    var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                                    if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                                    var cellIdx: Int = aTargetCx + aTargetCenterCy * levelMap7.wid;
+                                    if (cellIdx >= levelMap7.fastSpots.length) {
                                         tr0_var45 = false;
                                     } else {
-                                        tr0_var332 = tr0_var322.fastSpots[tr0_var327];
-                                        if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                        fastSpot2 = levelMap7.fastSpots[cellIdx];
+                                        if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                                     }
                                 } else {
                                     tr0_var45 = true;
@@ -3333,16 +3333,16 @@ class PirateChief extends en.Mob {
                             if (tr0_var341) {
                                 tr0_var361_2 = false;
                             } else {
-                                var tr0_var344: Int = tr0_var126 - tr0_var106;
-                                var tr0_var345: Int = tr0_var115 - tr0_var95;
-                                var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                                var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                                var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                                var diff: Int = aTargetCenterCy - centerCy;
+                                var diff2: Int = aTargetCx - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var tr0_var350: Bool = absDiff > absDiff2;
                                 if (tr0_var350) {
-                                    tr0_var127 = tr0_var106;
-                                    tr0_var29 = tr0_var95;
-                                    tr0_var30 = tr0_var126;
-                                    tr0_var31 = tr0_var115;
+                                    tr0_var127 = centerCy;
+                                    tr0_var29 = cx;
+                                    tr0_var30 = aTargetCenterCy;
+                                    tr0_var31 = aTargetCx;
                                 }
                                 if (tr0_var30 < tr0_var127) {
                                     var tr0_var351: Int = tr0_var127;
@@ -3352,34 +3352,34 @@ class PirateChief extends en.Mob {
                                     tr0_var29 = tr0_var31;
                                     tr0_var31 = tr0_var352;
                                 }
-                                var tr0_var353: Int = tr0_var30 - tr0_var127;
-                                var tr0_var354: Int = tr0_var31 - tr0_var29;
-                                var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                                var tr0_var356: Int = Math.floor(tr0_var356T);
-                                var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                                var diff3: Int = tr0_var30 - tr0_var127;
+                                var diff4: Int = tr0_var31 - tr0_var29;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                var absDiff4: Int = Math.floor(absDiff3);
+                                var tr0_var360: Int = Math.floor(diff3 / 2.0);
                                 var tr0_var49: Int = tr0_var29;
                                 var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                                 var tr0_var361: Bool = true;
                                 if (tr0_var350) {
-                                    for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
+                                    for (i in tr0_var127...(tr0_var30 + 1)) {
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var364 = null;
+                                            levelMap8 = null;
                                         } else {
-                                            tr0_var364 = tr0_rtOwner0._level.map;
+                                            levelMap8 = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var58: Bool;
-                                        if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                        if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var397 = null;
+                                                    levelMap9 = null;
                                                 } else {
-                                                    tr0_var397 = tr0_rtOwner0._level.map;
+                                                    levelMap9 = tr0_rtOwner0._level.map;
                                                 }
-                                                if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                                    if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                        if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                            var tr0_rtIndex = tr0_var362 - 1;
-                                                            tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                                if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                                    if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
+                                                        if (levelMap9.hasColl(tr0_var49, i + 1)) {
+                                                            var tr0_rtIndex = i - 1;
+                                                            tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap9.hei && levelMap9.collisions[tr0_var49 + (tr0_rtIndex) * levelMap9.wid] & 512 != 0;
                                                         } else {
                                                             tr0_var58 = true;
                                                         }
@@ -3398,17 +3398,17 @@ class PirateChief extends en.Mob {
                                         var tr0_var60: Bool;
                                         if (!tr0_var58) {
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var451 = null;
+                                                levelMap10 = null;
                                             } else {
-                                                tr0_var451 = tr0_rtOwner0._level.map;
+                                                levelMap10 = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                            var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                            if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                            var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
+                                            if (cellIdx >= levelMap10.fastSpots.length) {
                                                 tr0_var60 = false;
                                             } else {
-                                                tr0_var461 = tr0_var451.fastSpots[tr0_var456];
-                                                if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                fastSpot3 = levelMap10.fastSpots[cellIdx];
+                                                if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                             }
                                         } else {
                                             tr0_var60 = true;
@@ -3417,33 +3417,33 @@ class PirateChief extends en.Mob {
                                             tr0_var361 = false;
                                             break;
                                         }
-                                        var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                        tr0_var360 = tr0_var471;
-                                        if (tr0_var471 < 0) {
+                                        var diff: Int = tr0_var360 - absDiff4;
+                                        tr0_var360 = diff;
+                                        if (diff < 0) {
                                             tr0_var49 += tr0_var50;
-                                            tr0_var360 += tr0_var353;
+                                            tr0_var360 += diff3;
                                         }
                                     }
                                 } else {
-                                    for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
+                                    for (i in tr0_var127...(tr0_var30 + 1)) {
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var480 = null;
+                                            levelMap11 = null;
                                         } else {
-                                            tr0_var480 = tr0_rtOwner0._level.map;
+                                            levelMap11 = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var571: Bool;
-                                        if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                        if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                             if (tr0_rtFlag0) {
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var516 = null;
+                                                    levelMap12 = null;
                                                 } else {
-                                                    tr0_var516 = tr0_rtOwner0._level.map;
+                                                    levelMap12 = tr0_rtOwner0._level.map;
                                                 }
-                                                if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                                    if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                        if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                                if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
+                                                    if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
+                                                        if (levelMap12.hasColl(i, tr0_var49 + 1)) {
                                                             var tr0_rtIndex = tr0_var49 - 1;
-                                                            tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                            tr0_var571 = i >= 0 && i < levelMap12.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap12.hei && levelMap12.collisions[i + (tr0_rtIndex) * levelMap12.wid] & 512 != 0;
                                                         } else {
                                                             tr0_var571 = true;
                                                         }
@@ -3462,17 +3462,17 @@ class PirateChief extends en.Mob {
                                         var tr0_var581: Bool;
                                         if (!tr0_var571) {
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var573 = null;
+                                                levelMap13 = null;
                                             } else {
-                                                tr0_var573 = tr0_rtOwner0._level.map;
+                                                levelMap13 = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                            var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                            if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                            var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
+                                            if (cellIdx >= levelMap13.fastSpots.length) {
                                                 tr0_var581 = false;
                                             } else {
-                                                tr0_var584 = tr0_var573.fastSpots[tr0_var578];
-                                                if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                fastSpot4 = levelMap13.fastSpots[cellIdx];
+                                                if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                             }
                                         } else {
                                             tr0_var581 = true;
@@ -3481,35 +3481,35 @@ class PirateChief extends en.Mob {
                                             tr0_var361 = false;
                                             break;
                                         }
-                                        var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                        tr0_var360 = tr0_var594;
-                                        if (tr0_var594 < 0) {
+                                        var diff: Int = tr0_var360 - absDiff4;
+                                        tr0_var360 = diff;
+                                        if (diff < 0) {
                                             tr0_var49 += tr0_var50;
-                                            tr0_var360 += tr0_var353;
+                                            tr0_var360 += diff3;
                                         }
                                     }
                                 }
                                 tr0_var361_2 = tr0_var361;
                             }
                         } else {
-                            var tr0_var598: Int = tr0_var95;
-                            var tr0_var599: Int = tr0_var106;
-                            var tr0_var600: Int = tr0_var115;
-                            var tr0_var601: Int = tr0_var126;
+                            var tr0_var598: Int = cx;
+                            var tr0_var599: Int = centerCy;
+                            var tr0_var600: Int = aTargetCx;
+                            var tr0_var601: Int = aTargetCenterCy;
                             var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                            if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                            if (!(tr0_var61(cx, centerCy) && tr0_var61(aTargetCx, aTargetCenterCy))) {
                                 tr0_var361_2 = false;
                             } else {
-                                var tr0_var605: Int = tr0_var126 - tr0_var106;
-                                var tr0_var606: Int = tr0_var115 - tr0_var95;
-                                var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                                var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                                var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                                var diff: Int = aTargetCenterCy - centerCy;
+                                var diff2: Int = aTargetCx - cx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var tr0_var611: Bool = absDiff > absDiff2;
                                 if (tr0_var611) {
-                                    tr0_var598 = tr0_var106;
-                                    tr0_var599 = tr0_var95;
-                                    tr0_var600 = tr0_var126;
-                                    tr0_var601 = tr0_var115;
+                                    tr0_var598 = centerCy;
+                                    tr0_var599 = cx;
+                                    tr0_var600 = aTargetCenterCy;
+                                    tr0_var601 = aTargetCx;
                                 }
                                 if (tr0_var600 < tr0_var598) {
                                     var tr0_var612: Int = tr0_var598;
@@ -3519,38 +3519,38 @@ class PirateChief extends en.Mob {
                                     tr0_var599 = tr0_var601;
                                     tr0_var601 = tr0_var613;
                                 }
-                                var tr0_var614: Int = tr0_var600 - tr0_var598;
-                                var tr0_var615: Int = tr0_var601 - tr0_var599;
-                                var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                                var tr0_var619: Int = Math.floor(tr0_var619T);
-                                var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                                var diff3: Int = tr0_var600 - tr0_var598;
+                                var diff4: Int = tr0_var601 - tr0_var599;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                var absDiff4: Int = Math.floor(absDiff3);
+                                var tr0_var623: Int = Math.floor(diff3 / 2.0);
                                 var tr0_var624: Int = tr0_var599;
                                 var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                                 var tr0_var626: Bool = true;
                                 if (tr0_var611) {
-                                    for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                        if (!tr0_var61(tr0_var624, tr0_var630)) {
+                                    for (i in tr0_var598...(tr0_var600 + 1)) {
+                                        if (!tr0_var61(tr0_var624, i)) {
                                             tr0_var626 = false;
                                             break;
                                         }
-                                        var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                        tr0_var623 = tr0_var633;
-                                        if (tr0_var633 < 0) {
+                                        var diff: Int = tr0_var623 - absDiff4;
+                                        tr0_var623 = diff;
+                                        if (diff < 0) {
                                             tr0_var624 += tr0_var625;
-                                            tr0_var623 += tr0_var614;
+                                            tr0_var623 += diff3;
                                         }
                                     }
                                 } else {
-                                    for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                        if (!tr0_var61(tr0_var640, tr0_var624)) {
+                                    for (i in tr0_var598...(tr0_var600 + 1)) {
+                                        if (!tr0_var61(i, tr0_var624)) {
                                             tr0_var626 = false;
                                             break;
                                         }
-                                        var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                        tr0_var623 = tr0_var643;
-                                        if (tr0_var643 < 0) {
+                                        var diff: Int = tr0_var623 - absDiff4;
+                                        tr0_var623 = diff;
+                                        if (diff < 0) {
                                             tr0_var624 += tr0_var625;
-                                            tr0_var623 += tr0_var614;
+                                            tr0_var623 += diff3;
                                         }
                                     }
                                 }
@@ -3571,28 +3571,28 @@ class PirateChief extends en.Mob {
                     if (aTarget4 == null) {
                         value = 99999.0;
                     } else {
-                        var value5: Float;
+                        var distSq: Float;
                         if (aTarget4 == null) {
-                            value5 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var value6: Float;
-                            value6 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
-                            var value7: Float;
-                            value7 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
-                            value5 = value6 * value6 + value7 * value7;
+                            var dx: Float;
+                            dx = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                            var centerY: Float;
+                            centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value = Math.sqrt(value5);
+                        value = Math.sqrt(distSq);
                     }
                     if (cast(range, Float) < value) {
                         var aTarget5: Entity;
                         aTarget5 = this.aTarget;
                         var dir: Int = (aTarget5 == null ? this.dir : ((aTarget5.cx + aTarget5.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                        var value8: Float;
+                        var absDiff: Float;
                         if (super.get_pf() == null) {
-                            value8 = 0.0;
+                            absDiff = 0.0;
                         } else {
-                            var value9: Float;
-                            value9 = this.cx + this.xr;
+                            var cellX: Float;
+                            cellX = this.cx + this.xr;
                             var left: Int;
                             if (dir == -1) {
                                 left = super.get_pf().left;
@@ -3601,11 +3601,11 @@ class PirateChief extends en.Mob {
                                 pf2 = super.get_pf();
                                 left = pf2.left + pf2.wid - 1 + 1;
                             }
-                            var value10: Float;
-                            value10 = value9 - left;
-                            value8 = (value10 < 0.0 ? -value10 : value10);
+                            var diff: Float;
+                            diff = cellX - left;
+                            absDiff = (diff < 0.0 ? -diff : diff);
                         }
-                        if (value8 <= 1.0) {
+                        if (absDiff <= 1.0) {
                             super.lookAtDelayed(this.aTarget);
                             this.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
                         } else {
@@ -3785,11 +3785,11 @@ class PirateChief extends en.Mob {
                                     value20 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + hitArea.y;
                                 }
                             }
-                            var value21: Float;
-                            value21 = (aTarget7.cx + aTarget7.xr) * 24.0;
-                            var value22: Float;
-                            value22 = (aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5;
-                            flag4 = (value19 - value21) * (value19 - value21) + (value20 - value22) * (value20 - value22) <= (hitArea.widPx / 24.0 * 24.0 * 0.5 + aTarget7.radius) * (hitArea.widPx / 24.0 * 24.0 * 0.5 + aTarget7.radius);
+                            var aTargetX: Float;
+                            aTargetX = (aTarget7.cx + aTarget7.xr) * 24.0;
+                            var aTargetCenterY: Float;
+                            aTargetCenterY = (aTarget7.cy + aTarget7.yr) * 24.0 - aTarget7.hei * 0.5;
+                            flag4 = (value19 - aTargetX) * (value19 - aTargetX) + (value20 - aTargetCenterY) * (value20 - aTargetCenterY) <= (hitArea.widPx / 24.0 * 24.0 * 0.5 + aTarget7.radius) * (hitArea.widPx / 24.0 * 24.0 * 0.5 + aTarget7.radius);
                         } else {
                             var value23: Float;
                             if (hitArea.relativeTo == null) {

@@ -110,12 +110,12 @@ class Crow extends Critter {
         spr6._animManager.stopWithStateAnims();
         var spr7: HSpriteBE = this.spr;
         var rtChannelWeight: Float = 1.0;
-        var value: Float = (((16777215 : UInt) >>> 16) : UInt);
-        spr7.r = libs.MLib.round(value + ((((0 : UInt) >>> 16) : UInt) - value) * rtChannelWeight) / 255.0;
-        var value2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        spr7.g = libs.MLib.round(value2 + ((((0 : UInt) >>> 8 & 255) : UInt) - value2) * rtChannelWeight) / 255.0;
-        var value3: Float = (((16777215 : UInt) & 255) : UInt);
-        spr7.b = libs.MLib.round(value3 + ((((0 : UInt) & 255) : UInt) - value3) * rtChannelWeight) / 255.0;
+        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+        spr7.r = libs.MLib.round(red + ((((0 : UInt) >>> 16) : UInt) - red) * rtChannelWeight) / 255.0;
+        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        spr7.g = libs.MLib.round(green + ((((0 : UInt) >>> 8 & 255) : UInt) - green) * rtChannelWeight) / 255.0;
+        var blue: Float = (((16777215 : UInt) & 255) : UInt);
+        spr7.b = libs.MLib.round(blue + ((((0 : UInt) & 255) : UInt) - blue) * rtChannelWeight) / 255.0;
         if (Crow.flySounds == null) {
             Crow.flySounds = [hxd.Res.sfx.env.bird_fly1, hxd.Res.sfx.env.bird_fly2];
         }
@@ -127,8 +127,8 @@ class Crow extends Critter {
         if (this.dy >= 0.0 && this.yr >= 1.0) {
             var levelMap: LevelMap = this.level.map;
             var cx2: Int = this.cx;
-            var n: Int = this.cy + 1;
-            hasColl = levelMap.hasColl(cx2, n);
+            var belowCy: Int = this.cy + 1;
+            hasColl = levelMap.hasColl(cx2, belowCy);
         } else {
             hasColl = false;
         }
@@ -293,8 +293,8 @@ class Crow extends Critter {
                     if (this.yr == 1.0) {
                         var levelMap: LevelMap = this.level.map;
                         var cx3: Int = this.cx;
-                        var n4: Int = this.cy + 1;
-                        hasColl = levelMap.hasColl(cx3, n4);
+                        var belowCy: Int = this.cy + 1;
+                        hasColl = levelMap.hasColl(cx3, belowCy);
                     } else {
                         hasColl = false;
                     }
@@ -315,8 +315,8 @@ class Crow extends Critter {
                 if (this.yr == 1.0) {
                     var levelMap2: LevelMap = this.level.map;
                     var cx4: Int = this.cx;
-                    var n5: Int = this.cy + 1;
-                    hasColl2 = levelMap2.hasColl(cx4, n5);
+                    var belowCy: Int = this.cy + 1;
+                    hasColl2 = levelMap2.hasColl(cx4, belowCy);
                 } else {
                     hasColl2 = false;
                 }
@@ -332,8 +332,8 @@ class Crow extends Critter {
             if (this.yr == 1.0) {
                 var levelMap3: LevelMap = this.level.map;
                 var cx5: Int = this.cx;
-                var n6: Int = this.cy + 1;
-                hasColl3 = levelMap3.hasColl(cx5, n6);
+                var belowCy: Int = this.cy + 1;
+                hasColl3 = levelMap3.hasColl(cx5, belowCy);
             } else {
                 hasColl3 = false;
             }
@@ -348,11 +348,11 @@ class Crow extends Critter {
 
                 cd13.setF("proxCheck", 0.3 * this.cd.baseFps, true, null);
                 for (e in this.level.teamHero.members) {
-                    var value12: Float = this.cx + this.xr;
+                    var cellX: Float = this.cx + this.xr;
                     var value13: Float = this.cy + this.yr - this.radius / 24.0;
-                    var value14: Float = e.cx + e.xr;
-                    var value15: Float = e.cy + e.yr - 0.5 * e.hei / 24.0;
-                    var rpDist = (value12 - value14) * (value12 - value14) + (value13 - value15) * (value13 - value15);
+                    var eCellX: Float = e.cx + e.xr;
+                    var eCenterY: Float = e.cy + e.yr - 0.5 * e.hei / 24.0;
+                    var rpDist = (cellX - eCellX) * (cellX - eCellX) + (value13 - eCenterY) * (value13 - eCenterY);
                 if (this.fleeDist2 >= rpDist && e.canBeDetected()) {
                         var dir: Int = (Std.random(100) < 70 ? { var rpEx = (e.cx + e.xr) * 24.0; -((this.cx + this.xr) * 24.0 < rpEx ? 1 : -1); } : this.dir);
                         this.flee(dir);

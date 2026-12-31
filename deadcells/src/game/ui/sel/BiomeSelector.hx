@@ -98,29 +98,29 @@ class BiomeSelector extends GridSelector {
         if (inGroup) {
             var n: Null<Int> = 16;
             var level_FlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = level.flagsProps;
-            var flag2: Bool;
+            var hasFlag: Bool;
             if (n != null) {
-                flag2 = level_FlagsProps.genFlags & 1 << cast(n, Int) != 0;
+                hasFlag = level_FlagsProps.genFlags & 1 << cast(n, Int) != 0;
             } else {
                 var zzShiftLoot: Null<Int> = null;
                 var zzShiftGameplay: Null<Int> = null;
                 var zzShiftMeta: Null<Int> = null;
                 var zzShiftVisual: Null<Int> = null;
                 if (zzShiftLoot != null) {
-                    flag2 = level_FlagsProps.lootFlags & 1 << cast(zzShiftLoot, Int) != 0;
+                    hasFlag = level_FlagsProps.lootFlags & 1 << cast(zzShiftLoot, Int) != 0;
                 } else {
                     if (zzShiftGameplay != null) {
-                        flag2 = level_FlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay, Int) != 0;
+                        hasFlag = level_FlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay, Int) != 0;
                     } else {
                         if (zzShiftMeta != null) {
-                            flag2 = level_FlagsProps.metaFlags & 1 << cast(zzShiftMeta, Int) != 0;
+                            hasFlag = level_FlagsProps.metaFlags & 1 << cast(zzShiftMeta, Int) != 0;
                         } else {
-                            flag2 = zzShiftVisual == null || level_FlagsProps.visualFlags & 1 << cast(zzShiftVisual, Int) != 0;
+                            hasFlag = zzShiftVisual == null || level_FlagsProps.visualFlags & 1 << cast(zzShiftVisual, Int) != 0;
                         }
                     }
                 }
             }
-            flag = !flag2;
+            flag = !hasFlag;
         } else {
             flag = false;
         }

@@ -70,10 +70,10 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
         if (e.life > 0 && !e.destroyed) {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (e.dx + e.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var absDiff: Float;
             if (!(e.get_pf() == null)) {
-                var value4: Float;
-                value4 = e.cx + e.xr;
+                var eCellX: Float;
+                eCellX = e.cx + e.xr;
                 var left: Int;
                 if (n == -1) {
                     left = e.get_pf().left;
@@ -82,13 +82,13 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
                     pf = e.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float;
-                value5 = value4 - left;
-                value3 = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float;
+                diff = eCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             } else {
-                value3 = 0.0;
+                absDiff = 0.0;
             }
-            if (value2 < value3) {
+            if (value2 < absDiff) {
                 e.bump(value, cautiousBumpY2, true);
             }
         }
@@ -157,11 +157,11 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
             if (opponent2 == null) {
                 dist = 99999.0;
             } else {
-                var value: Float = (skillOwner2.cx + skillOwner2.xr) * 24.0;
-                var value2: Float = (skillOwner2.cy + skillOwner2.yr) * 24.0 - skillOwner2.hei * 0.5;
-                var value3: Float = (opponent2.cx + opponent2.xr) * 24.0;
-                var value4: Float = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5;
-                dist = Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4));
+                var skillOwnerX: Float = (skillOwner2.cx + skillOwner2.xr) * 24.0;
+                var skillOwnerCenterY: Float = (skillOwner2.cy + skillOwner2.yr) * 24.0 - skillOwner2.hei * 0.5;
+                var opponentX: Float = (opponent2.cx + opponent2.xr) * 24.0;
+                var opponentCenterY: Float = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5;
+                dist = Math.sqrt((skillOwnerX - opponentX) * (skillOwnerX - opponentX) + (skillOwnerCenterY - opponentCenterY) * (skillOwnerCenterY - opponentCenterY));
             }
             if (dist < closestDist) {
                 closestOpponent = opponent2;

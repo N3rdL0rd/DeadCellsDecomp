@@ -39,7 +39,7 @@ class ToxicCloud extends Power {
         }
         var r: Int = Std.int(cast(itemData.props.range, Float));
         Bresenham.iterateDisc(this.owner.cx, this.owner.cy, r, function(x: Int, y: Int) {
-        var flag: Bool;
+        var inRange: Bool;
         var itemData2: Rows.ItemRow2;
         var arg0Item: tool.InventItem;
         var kind5: Rows.ItemRow2;
@@ -55,11 +55,11 @@ class ToxicCloud extends Power {
             var value3: Float = arg0Owner.cy + arg0Owner.yr - 0.020833333333333332 * arg0Owner.hei;
             var value4: Float = x + 0.5;
             var value5: Float = y + 0.5;
-            flag = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5)) <= 4.0;
+            inRange = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5)) <= 4.0;
         } else {
-            flag = false;
+            inRange = false;
         }
-        if (flag || Std.random(100) < 50) {
+        if (inRange || Std.random(100) < 50) {
             var value6: Float = 0.8 + Math.random() * 0.3999999999999999;
             if (this.item == null) {
                 itemData2 = null;

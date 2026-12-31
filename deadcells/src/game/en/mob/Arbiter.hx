@@ -35,11 +35,11 @@ class Arbiter extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/arbiter.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.arbiter0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/arbiter.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.arbiter0_n));
         this.spr.get_anim().registerStateAnim("stun", 11, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -47,7 +47,7 @@ class Arbiter extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
@@ -58,7 +58,7 @@ class Arbiter extends en.Mob {
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -66,7 +66,7 @@ class Arbiter extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -138,14 +138,14 @@ class Arbiter extends en.Mob {
         var dir2: Int;
         var dir3: Int;
         var n: Int;
-        var value3: Float;
-        var value4: Float;
-        var value5: Float;
-        var value6: Float;
+        var dist: Float;
+        var distSq: Float;
+        var dx: Float;
+        var centerY: Float;
         var flag2: Bool;
         var eCd: tool.Cooldown;
         var frames: Float;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
@@ -155,15 +155,15 @@ class Arbiter extends en.Mob {
         if (!(aTarget2 != null && aTarget2.life > 0 && !aTarget2.destroyed)) {
             distAngMax = null;
         } else {
-            var value7: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
+            var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
             var dir: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
             var value8: Float = (dir == 1 ? 0.0 : 3.14);
-            var value9: Float = value7;
-            while (value9 < -3.141592653589793) {
-                value9 += 6.283185307179586;
+            var ang2: Float = ang;
+            while (ang2 < -3.141592653589793) {
+                ang2 += 6.283185307179586;
             }
-            while (value9 > 3.141592653589793) {
-                value9 -= 6.283185307179586;
+            while (ang2 > 3.141592653589793) {
+                ang2 -= 6.283185307179586;
             }
             var value10: Float = value8;
             while (value10 < -3.141592653589793) {
@@ -172,7 +172,7 @@ class Arbiter extends en.Mob {
             while (value10 > 3.141592653589793) {
                 value10 -= 6.283185307179586;
             }
-            var value11: Float = value9 - value10;
+            var value11: Float = ang2 - value10;
             while (value11 < -3.141592653589793) {
                 value11 += 6.283185307179586;
             }
@@ -180,7 +180,7 @@ class Arbiter extends en.Mob {
                 value11 -= 6.283185307179586;
             }
             if ((value11 < 0.0 ? -value11 : value11) < this.distAngMax) {
-                distAngMax = value7;
+                distAngMax = ang;
             } else {
                 if ((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5) {
                     dir2 = this.dir;
@@ -208,36 +208,36 @@ class Arbiter extends en.Mob {
         for (e in (cast this._level.entitiesByClass.get(41524) : Array<en.mob.Arbiter>)) {
             if (e != this && e.life > 0 && !e.destroyed) {
                 if (e == null) {
-                    value3 = 99999.0;
+                    dist = 99999.0;
                 } else {
                     if (e == null) {
-                        value4 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var roundtripScale:Float = 0.020833333333333332;
-                        value5 = this.cx + this.xr - (e.cx + e.xr);
-                        value6 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                        value4 = value5 * value5 + value6 * value6;
+                        dx = this.cx + this.xr - (e.cx + e.xr);
+                        centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value3 = Math.sqrt(value4);
+                    dist = Math.sqrt(distSq);
                 }
-                flag2 = value3 <= 30.0;
+                flag2 = dist <= 30.0;
             } else {
                 flag2 = false;
             }
             if (flag2) {
                 eCd = e.cd;
                 frames = Math.ffloor(cast(inf.props.lock, Float) * e.cd.baseFps * 1000.0) / 1000.0;
-                get2 = eCd.fastCheck.get(eCd.key("shootLock"));
-                if (!(get2 != null && frames < get2.frames && false)) {
-                    if (frames <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            eCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            eCd.fastCheck.remove(get2.k);
+                toolCdInst = eCd.fastCheck.get(eCd.key("shootLock"));
+                if (!(toolCdInst != null && frames < toolCdInst.frames && false)) {
+                    if (frames <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            eCd.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            eCd.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get2 != null) {
-                            get2.frames = frames;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(-2128609280, frames);
                             eCd.fastCheck.set(eCd.key("shootLock"), cdInst);
@@ -339,15 +339,15 @@ class Arbiter extends en.Mob {
         if (!(aTarget2 != null && aTarget2.life > 0 && !aTarget2.destroyed)) {
             newAng = null;
         } else {
-            var value2: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
+            var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
             var dir4: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
             var value19: Float = (dir4 == 1 ? 0.0 : 3.14);
-            var value20: Float = value2;
-            while (value20 < -3.141592653589793) {
-                value20 += 6.283185307179586;
+            var ang2: Float = ang;
+            while (ang2 < -3.141592653589793) {
+                ang2 += 6.283185307179586;
             }
-            while (value20 > 3.141592653589793) {
-                value20 -= 6.283185307179586;
+            while (ang2 > 3.141592653589793) {
+                ang2 -= 6.283185307179586;
             }
             var value21: Float = value19;
             while (value21 < -3.141592653589793) {
@@ -356,7 +356,7 @@ class Arbiter extends en.Mob {
             while (value21 > 3.141592653589793) {
                 value21 -= 6.283185307179586;
             }
-            var dir: Float = value20 - value21;
+            var dir: Float = ang2 - value21;
             while (dir < -3.141592653589793) {
                 dir += 6.283185307179586;
             }
@@ -364,7 +364,7 @@ class Arbiter extends en.Mob {
                 dir -= 6.283185307179586;
             }
             if ((dir < 0.0 ? -dir : dir) < this.distAngMax) {
-                newAng = value2;
+                newAng = ang;
             } else {
                 if ((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5) {
                     dir2 = this.dir;
@@ -453,8 +453,8 @@ class Arbiter extends en.Mob {
         atk3.addSurroundingCircle(cast 11);
         atk3.dynOnChargeStart = () -> {
         atk3.playChargeSfx(null, null);
-        var value26: Float = 0.5 * cast(this.getOldSkillInfos("shoot0").props.ang, Float) * shootId / ((cast(this.getOldSkillInfos("shoot0").props.count, Int) : Int) - 1);
-        angDelta = value26;
+        var angDelta2: Float = 0.5 * cast(this.getOldSkillInfos("shoot0").props.ang, Float) * shootId / ((cast(this.getOldSkillInfos("shoot0").props.count, Int) : Int) - 1);
+        angDelta = angDelta2;
         return;
     };
         atk3.dynOnAttackAnim = () -> {
@@ -487,8 +487,8 @@ class Arbiter extends en.Mob {
         atk2.addSurroundingCircle(cast 11);
         atk2.dynOnChargeStart = () -> {
         atk2.playChargeSfx(null, null);
-        var value26: Float = 0.5 * cast(this.getOldSkillInfos("shoot0").props.ang, Float) * shootId / ((cast(this.getOldSkillInfos("shoot0").props.count, Int) : Int) - 1);
-        angDelta = value26;
+        var angDelta2: Float = 0.5 * cast(this.getOldSkillInfos("shoot0").props.ang, Float) * shootId / ((cast(this.getOldSkillInfos("shoot0").props.count, Int) : Int) - 1);
+        angDelta = angDelta2;
         return;
     };
         atk2.dynOnAttackAnim = () -> {
@@ -577,7 +577,7 @@ class Arbiter extends en.Mob {
         g.onFixedUpdate = () -> {
         var flag: Bool;
         var this2: Float;
-        var get3: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var flag2: Bool;
         var ang: Float;
@@ -598,8 +598,8 @@ class Arbiter extends en.Mob {
         var value2: Float;
         var grenade6: en.Grenade;
         var hei: Float;
-        var get2: tool.Cooldown.ToolCdInst = g.cd.fastCheck.get(g.cd.key("gTimer"));
-        var frames: Float = (get2 == null ? 0.0 : get2.frames);
+        var toolCdInst2: tool.Cooldown.ToolCdInst = g.cd.fastCheck.get(g.cd.key("gTimer"));
+        var frames: Float = (toolCdInst2 == null ? 0.0 : toolCdInst2.frames);
         var value3: Float = frames / g.cd.baseFps;
         if (t >= value3) {
             var cd2: tool.Cooldown = g.cd;
@@ -608,17 +608,17 @@ class Arbiter extends en.Mob {
                 flag = true;
             } else {
                 this2 = Math.ffloor(value4 * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(cd2.key("grenadeWarn"));
-                if (get3 == null || !(this2 < get3.frames) || !false) {
-                    if (this2 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
+                toolCdInst = cd2.fastCheck.get(cd2.key("grenadeWarn"));
+                if (toolCdInst == null || !(this2 < toolCdInst.frames) || !false) {
+                    if (this2 <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            cd2.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            cd2.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get3 != null) {
-                            get3.frames = this2;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = this2;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(-2124414976, this2);
                             cd2.fastCheck.set(cd2.key("grenadeWarn"), cdInst);
@@ -717,9 +717,9 @@ class Arbiter extends en.Mob {
                 roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
             }
             if (roomAt2 != null) {
-                var n: Int;
+                var cellToRoom2: Int;
                 if (this._level == null) {
-                    n = -1;
+                    cellToRoom2 = -1;
                 } else {
                     var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
@@ -727,11 +727,11 @@ class Arbiter extends en.Mob {
                     var cy2: Int;
                     cy2 = this.cy;
                     var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei ? levelMap3.cellToRoom[cx2 + cy2 * levelMap3.wid] : -1);
-                    n = cellToRoom;
+                    cellToRoom2 = cellToRoom;
                 }
-                var n2: Int;
+                var cellToRoom: Int;
                 if (e._level == null) {
-                    n2 = -1;
+                    cellToRoom = -1;
                 } else {
                     var levelMap4: LevelMap = (e._level == null ? null : e._level.map);
                     var eCx: Int;
@@ -739,42 +739,42 @@ class Arbiter extends en.Mob {
                     var eCy: Int;
                     eCy = e.cy;
                     var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap4.wid && eCy >= 0 && eCy < levelMap4.hei ? levelMap4.cellToRoom[eCx + eCy * levelMap4.wid] : -1);
-                    n2 = cellToRoom2;
+                    cellToRoom = cellToRoom2;
                 }
-                flag = n == n2 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
+                flag = cellToRoom2 == cellToRoom || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
             } else {
                 flag = false;
             }
         } else {
             flag = false;
         }
-        var value: Float;
+        var dist: Float;
         if (flag) {
             if (e == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (e.cx + e.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
 
         var value5: Float;
         if (this.affects[33].length > 0) {
-            var value6: Float = this.cy - e.cy;
-            value5 = ((value6 < 0.0 ? -value6 : value6) <= 3.0 ? 0.75 : 0.4);
+            var dy: Float = this.cy - e.cy;
+            value5 = ((dy < 0.0 ? -dy : dy) <= 3.0 ? 0.75 : 0.4);
         } else {
             value5 = 1.0;
         }
-        return value <= (cast 15) * value5;
+        return dist <= (cast 15) * value5;
         } else {
             return false;
         }
@@ -821,24 +821,24 @@ class Arbiter extends en.Mob {
             super.behaviour_platformPatrol();
         } else {
             var aTarget3: Entity = this.aTarget;
-            var value: Float;
+            var dist: Float;
             if (aTarget3 == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (aTarget3 == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - roundtripScale * this.hei - (aTarget3.cy + aTarget3.yr - roundtripScale * aTarget3.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget3.cy + aTarget3.yr - roundtripScale * aTarget3.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            if ((cast 11) >= value) {
+            if ((cast 11) >= dist) {
                 var oldSkill: OldSkill;
                 oldSkill = super.getOldSkill("shoot0");
                 var a: tool.skill.OldMobSkill;
@@ -872,34 +872,34 @@ class Arbiter extends en.Mob {
                 inf = super.getOldSkillInfos("dodge");
                 var aTarget6: Entity;
                 aTarget6 = this.aTarget;
-                var value5: Float;
+                var dist: Float;
                 if (aTarget6 == null) {
-                    value5 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value6: Float;
+                    var distSq: Float;
                     if (aTarget6 == null) {
-                        value6 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var roundtripScale:Float = 0.020833333333333332;
-                        var value7: Float;
-                        value7 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                        var value8: Float;
-                        value8 = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
-                        value6 = value7 * value7 + value8 * value8;
+                        var dx: Float;
+                        dx = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                        var centerY: Float;
+                        centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value5 = Math.sqrt(value6);
+                    dist = Math.sqrt(distSq);
                 }
                 var flag3: Bool;
-                if ((cast 11) - cast(inf.props.distance, Float) >= value5) {
+                if ((cast 11) - cast(inf.props.distance, Float) >= dist) {
                     var aTarget2: Entity;
                     aTarget2 = this.aTarget;
                     var dir2: Int = (aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1));
-                    var value9: Float;
+                    var absDiff: Float;
                     if (super.get_pf() == null) {
-                        value9 = 0.0;
+                        absDiff = 0.0;
                     } else {
-                        var value10: Float;
-                        value10 = this.cx + this.xr;
+                        var cellX: Float;
+                        cellX = this.cx + this.xr;
                         var left: Int;
                         if (dir2 == -1) {
                             left = super.get_pf().left;
@@ -908,11 +908,11 @@ class Arbiter extends en.Mob {
                             pf3 = super.get_pf();
                             left = pf3.left + pf3.wid - 1 + 1;
                         }
-                        var value11: Float;
-                        value11 = value10 - left;
-                        value9 = (value11 < 0.0 ? -value11 : value11);
+                        var diff: Float;
+                        diff = cellX - left;
+                        absDiff = (diff < 0.0 ? -diff : diff);
                     }
-                    flag3 = value9 < cast(inf.props.distance, Float);
+                    flag3 = absDiff < cast(inf.props.distance, Float);
                 } else {
                     flag3 = false;
                 }
@@ -929,12 +929,12 @@ class Arbiter extends en.Mob {
                 var aTarget8: Entity;
                 aTarget8 = this.aTarget;
                 var dir3: Int = (aTarget8 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1));
-                var value12: Float;
+                var absDiff: Float;
                 if (super.get_pf() == null) {
-                    value12 = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value13: Float;
-                    value13 = this.cx + this.xr;
+                    var cellX: Float;
+                    cellX = this.cx + this.xr;
                     var left2: Int;
                     if (dir3 == -1) {
                         left2 = super.get_pf().left;
@@ -943,11 +943,11 @@ class Arbiter extends en.Mob {
                         pf4 = super.get_pf();
                         left2 = pf4.left + pf4.wid - 1 + 1;
                     }
-                    var value14: Float;
-                    value14 = value13 - left2;
-                    value12 = (value14 < 0.0 ? -value14 : value14);
+                    var diff: Float;
+                    diff = cellX - left2;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                if (value12 <= 1.0) {
+                if (absDiff <= 1.0) {
                     super.lookAtDelayed(this.aTarget);
                     super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
                 } else {

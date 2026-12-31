@@ -157,24 +157,24 @@ class Pointer extends Process {
                 if (!this.killOnReach) {
                     var e3: Entity;
                     e3 = this.e;
-                    var value: Float;
+                    var dist: Float;
                     if (e3 == null) {
-                        value = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value2: Float;
+                        var distSq: Float;
                         if (e3 == null) {
-                            value2 = 99999.0;
+                            distSq = 99999.0;
                         } else {
                             var feet: Float = 0.020833333333333332;
-                            var value3: Float = from.cx + from.xr - (e3.cx + e3.xr);
+                            var dx: Float = from.cx + from.xr - (e3.cx + e3.xr);
                             var y1: Float = from.cy + from.yr - feet * from.hei;
                             var y2: Float = e3.cy + e3.yr - feet * e3.hei;
-                            var value4: Float = y1 - y2;
-                            value2 = value3 * value3 + value4 * value4;
+                            var dy: Float = y1 - y2;
+                            distSq = dx * dx + dy * dy;
                         }
-                        value = Math.sqrt(value2);
+                        dist = Math.sqrt(distSq);
                     }
-                    flag = value > this.closeDistCase;
+                    flag = dist > this.closeDistCase;
                 } else {
                     flag = true;
                 }
@@ -185,24 +185,24 @@ class Pointer extends Process {
             var value5: Float = 0.2 * this.tmod;
             var spd: Float = (value5 < 0.8 ? value5 : 0.8);
             var e4: Entity = this.e;
-            var value6: Float;
+            var dist: Float;
             if (e4 == null) {
-                value6 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value7: Float;
+                var distSq: Float;
                 if (e4 == null) {
-                    value7 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var feet: Float = 0.020833333333333332;
-                    var value8: Float = from.cx + from.xr - (e4.cx + e4.xr);
+                    var dx: Float = from.cx + from.xr - (e4.cx + e4.xr);
                     var y1: Float = from.cy + from.yr - feet * from.hei;
                     var y2: Float = e4.cy + e4.yr - feet * e4.hei;
-                    var value9: Float = y1 - y2;
-                    value7 = value8 * value8 + value9 * value9;
+                    var dy: Float = y1 - y2;
+                    distSq = dx * dx + dy * dy;
                 }
-                value6 = Math.sqrt(value7);
+                dist = Math.sqrt(distSq);
             }
-            var d: Float = ({ var v: Float = value6 * 0.5; v < 5.0 ? v : 5.0; }) * 24.0 * this.get_pixelScale();
+            var d: Float = ({ var v: Float = dist * 0.5; v < 5.0 ? v : 5.0; }) * 24.0 * this.get_pixelScale();
             this.x += ((fx + Math.cos(a) * d - this.x) * spd);
             this.y += (fy + Math.sin(a) * d - this.y) * spd;
             var arrow2: HSprite = this.arrow;
@@ -261,24 +261,24 @@ class Pointer extends Process {
         var flag3: Bool;
         if (this.killOnReach) {
             var e10: Entity = this.e;
-            var value13: Float;
+            var dist: Float;
             if (e10 == null) {
-                value13 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value14: Float;
+                var distSq: Float;
                 if (e10 == null) {
-                    value14 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var feet: Float = 0.020833333333333332;
-                    var value15: Float = from.cx + from.xr - (e10.cx + e10.xr);
+                    var dx: Float = from.cx + from.xr - (e10.cx + e10.xr);
                     var y1: Float = from.cy + from.yr - feet * from.hei;
                     var y2: Float = e10.cy + e10.yr - feet * e10.hei;
-                    var value16: Float = y1 - y2;
-                    value14 = value15 * value15 + value16 * value16;
+                    var dy: Float = y1 - y2;
+                    distSq = dx * dx + dy * dy;
                 }
-                value13 = Math.sqrt(value14);
+                dist = Math.sqrt(distSq);
             }
-            flag3 = value13 <= this.closeDistCase;
+            flag3 = dist <= this.closeDistCase;
         } else {
             flag3 = false;
         }

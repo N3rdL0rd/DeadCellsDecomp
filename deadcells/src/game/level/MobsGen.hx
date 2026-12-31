@@ -194,11 +194,11 @@ class MobsGen {
                 var flag3: Bool;
                 if (!flag2) {
                     var bit: Int = 17;
-                    var n: Int = cx + cy * map.wid;
-                    if (n >= map.fastSpots.length) {
+                    var cellIdx: Int = cx + cy * map.wid;
+                    if (cellIdx >= map.fastSpots.length) {
                         flag3 = false;
                     } else {
-                        var fastSpot: SpotFlags = map.fastSpots[n];
+                        var fastSpot: SpotFlags = map.fastSpots[cellIdx];
                         if (fastSpot != null) {
                             var high: Int;
                             if (31 < bit) {
@@ -220,19 +220,19 @@ class MobsGen {
                 var leftRoom: Room = map.getRoomAt(cx - 1, cy);
                 var flag4: Bool;
                 if (!(map.hasColl(cx - 1, cy))) {
-                    var n2: Int = cx - 1;
-                    flag4 = !(map.hasColl(n2, cy + 1));
+                    var leftCx: Int = cx - 1;
+                    flag4 = !(map.hasColl(leftCx, cy + 1));
                 } else {
                     flag4 = true;
                 }
                 var flag5: Bool;
                 if (!flag4) {
                     var bit: Int = 3;
-                    var n3: Int = cx - 1 + cy * map.wid;
-                    if (n3 >= map.fastSpots.length) {
+                    var idx: Int = cx - 1 + cy * map.wid;
+                    if (idx >= map.fastSpots.length) {
                         flag5 = false;
                     } else {
-                        var fastSpot2: SpotFlags = map.fastSpots[n3];
+                        var fastSpot2: SpotFlags = map.fastSpots[idx];
                         if (fastSpot2 != null) {
                             var high2: Int;
                             if (31 < bit) {
@@ -261,20 +261,20 @@ class MobsGen {
                     }
                     var hasColl: Bool;
                     if (flag6) {
-                        var n4: Int = cx + wid;
-                        hasColl = map.hasColl(n4, cy + 1);
+                        var cx: Int = cx + wid;
+                        hasColl = map.hasColl(cx, cy + 1);
                     } else {
                         hasColl = false;
                     }
                     var flag7: Bool;
                     if (hasColl) {
                         var bit: Int = 3;
-                        var n5: Int = cx + wid + cy * map.wid;
+                        var idx: Int = cx + wid + cy * map.wid;
                         var flag8: Bool;
-                        if (n5 >= map.fastSpots.length) {
+                        if (idx >= map.fastSpots.length) {
                             flag8 = false;
                         } else {
-                            var fastSpot3: SpotFlags = map.fastSpots[n5];
+                            var fastSpot3: SpotFlags = map.fastSpots[idx];
                             if (fastSpot3 != null) {
                                 var high3: Int;
                                 if (31 < bit) {
@@ -346,47 +346,47 @@ class MobsGen {
                         var metaFlag: Null<Int> = null;
                         var visualFlag: Null<Int> = null;
                         infosFlagsProps = map.infos.flagsProps;
-                        var flag: Bool;
+                        var hasFlag: Bool;
                         if (genFlag != null) {
-                            flag = infosFlagsProps.genFlags & 1 << cast(genFlag, Int) != 0;
+                            hasFlag = infosFlagsProps.genFlags & 1 << cast(genFlag, Int) != 0;
                         } else {
                             if (lootFlag != null) {
-                                flag = infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
+                                hasFlag = infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
                             } else {
                                 if (n2 != null) {
-                                    flag = infosFlagsProps.gameplayFlags & 1 << cast(n2, Int) != 0;
+                                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n2, Int) != 0;
                                 } else {
                                     if (metaFlag != null) {
-                                        flag = infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
+                                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
                                     } else {
-                                        flag = visualFlag != null ? infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0 : true;
+                                        hasFlag = visualFlag != null ? infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0 : true;
                                     }
                                 }
                             }
                         }
-                        var flag2: Bool;
-                        if (flag) {
+                        var hasFlag2: Bool;
+                        if (hasFlag) {
                             var spotK4: Int = 5;
-                            var n3: Int = p.left + p.walkY * (map.wid : Int);
-                            if (n3 >= map.fastSpots.length) {
-                                flag2 = false;
+                            var cellIdx: Int = p.left + p.walkY * (map.wid : Int);
+                            if (cellIdx >= map.fastSpots.length) {
+                                hasFlag2 = false;
                             } else {
-                                var fastSpot: SpotFlags = map.fastSpots[n3];
-                                if (fastSpot != null && (spotK4 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK4 != 0) { flag2 = true; } else { flag2 = false; }
+                                var fastSpot: SpotFlags = map.fastSpots[cellIdx];
+                                if (fastSpot != null && (spotK4 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK4 != 0) { hasFlag2 = true; } else { hasFlag2 = false; }
                             }
                         } else {
-                            flag2 = false;
+                            hasFlag2 = false;
                         }
-                        if (flag2) {
+                        if (hasFlag2) {
                             continue;
                         }
                         var spotK5: Int = 26;
-                        var n4: Int = p.left + p.walkY * (map.wid : Int);
+                        var cellIdx: Int = p.left + p.walkY * (map.wid : Int);
                         var flag3: Bool;
-                        if (n4 >= map.fastSpots.length) {
+                        if (cellIdx >= map.fastSpots.length) {
                             flag3 = false;
                         } else {
-                            var fastSpot2: SpotFlags = map.fastSpots[n4];
+                            var fastSpot2: SpotFlags = map.fastSpots[cellIdx];
                             if (fastSpot2 != null && (spotK5 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK5 != 0) { flag3 = true; } else { flag3 = false; }
                         }
                         if (flag3) {
@@ -417,7 +417,7 @@ class MobsGen {
             }
         }
         this.minMobs = 0.0;
-        var flag4: Bool;
+        var noFlag: Bool;
         if (this.lInfos.group != 1) {
             var genFlag1: Null<Int> = null;
             var lootFlag1: Null<Int> = null;
@@ -425,29 +425,29 @@ class MobsGen {
             var n7: Null<Int> = 0;
             var visualFlag1: Null<Int> = null;
             var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
-            var flag5: Bool;
+            var hasFlag: Bool;
             if (genFlag1 != null) {
-                flag5 = lInfosFlagsProps.genFlags & 1 << cast(genFlag1, Int) != 0;
+                hasFlag = lInfosFlagsProps.genFlags & 1 << cast(genFlag1, Int) != 0;
             } else {
                 if (lootFlag1 != null) {
-                    flag5 = lInfosFlagsProps.lootFlags & 1 << cast(lootFlag1, Int) != 0;
+                    hasFlag = lInfosFlagsProps.lootFlags & 1 << cast(lootFlag1, Int) != 0;
                 } else {
                     if (gameplayFlag != null) {
-                        flag5 = lInfosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
+                        hasFlag = lInfosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
                     } else {
                         if (n7 != null) {
-                            flag5 = lInfosFlagsProps.metaFlags & 1 << cast(n7, Int) != 0;
+                            hasFlag = lInfosFlagsProps.metaFlags & 1 << cast(n7, Int) != 0;
                         } else {
-                            flag5 = visualFlag1 != null ? lInfosFlagsProps.visualFlags & 1 << cast(visualFlag1, Int) != 0 : true;
+                            hasFlag = visualFlag1 != null ? lInfosFlagsProps.visualFlags & 1 << cast(visualFlag1, Int) != 0 : true;
                         }
                     }
                 }
             }
-            flag4 = !flag5;
+            noFlag = !hasFlag;
         } else {
-            flag4 = false;
+            noFlag = false;
         }
-        if (flag4) {
+        if (noFlag) {
             this.minMobs = Std.int(cast 60);
             if (this.lInfos.props.minPerfectKillsMobCount != null) {
                 this.minMobs *= cast(this.lInfos.props.minPerfectKillsMobCount, Float);
@@ -549,7 +549,7 @@ class MobsGen {
         }
         if (this.lInfos.dlc == "Purple" && (m : Data.Level_mobs).mob.dlc != "Purple") {
             var hasCompletedLevel = false;
-            var levels = this.lInfos.nextLevels; var n = 0; while(n < levels.length) { var nl = levels[n++];
+            var levels = this.lInfos.nextLevels; var i = 0; while(i < levels.length) { var nl = levels[i++];
                 if (this.user.userStats.hasSeenLevel(nl.level)) {
                     hasCompletedLevel = true;
                     break;
@@ -808,11 +808,11 @@ class MobsGen {
 				cx += -1 + ((Std.int(seed) & 1073741823) : Int) % 3;
 			}
 			var cy: Int = pf.walkY;
-			var get2: Dynamic = Data.mob.byId.get(m.mobId);
-			var get3: Rows.MobRow;
-			get3 = get2;
-			var genTags: Int = get3.genTags;
-			if (get3.genTags & (1 << 4) != 0) {
+			var mobData: Dynamic = Data.mob.byId.get(m.mobId);
+			var mobData2: Rows.MobRow;
+			mobData2 = mobData;
+			var genTags: Int = mobData2.genTags;
+			if (mobData2.genTags & (1 << 4) != 0) {
 				cy = pf.lMap.getCeilY(cx, cy, false, false);
 			}
 			var n: Int = m.getPackCount(this.rseed.random);
@@ -948,59 +948,59 @@ class MobsGen {
                 for (eliteSpot in eliteSpots) {
                     var mCx3: Null<Float> = (item5.m.cx : Float);
                     var mCy: Null<Float> = (item5.m.cy : Float);
-                    var value: Float;
+                    var dist: Float;
                     if (null != null) {
                         var cx3: Float = eliteSpot.cx;
                         var cy2: Float = eliteSpot.cy;
                         var cx2: Float = null.cx;
                         var cy3: Float = null.cy;
-                        value = Math.sqrt((cx3 - cx2) * (cx3 - cx2) + (cy2 - cy3) * (cy2 - cy3));
+                        dist = Math.sqrt((cx3 - cx2) * (cx3 - cx2) + (cy2 - cy3) * (cy2 - cy3));
                     } else {
                         var cx4: Float = eliteSpot.cx;
                         var cy4: Float = eliteSpot.cy;
                         var mCx4: Float = cast(mCx3, Float);
                         var mCy4: Float = cast(mCy, Float);
-                        value = Math.sqrt((cx4 - mCx4) * (cx4 - mCx4) + (cy4 - mCy4) * (cy4 - mCy4));
+                        dist = Math.sqrt((cx4 - mCx4) * (cx4 - mCx4) + (cy4 - mCy4) * (cy4 - mCy4));
                     }
-                    if (value <= 10.0) {
+                    if (dist <= 10.0) {
                         result += -100.0;
                     } else {
                         var mCx: Null<Float> = (item5.m.cx : Float);
                         var mCy2: Null<Float> = (item5.m.cy : Float);
-                        var value2: Float;
+                        var dist: Float;
                         if (null != null) {
                             var cx5: Float = eliteSpot.cx;
                             var cy5: Float = eliteSpot.cy;
                             var cx6: Float = null.cx;
                             var cy6: Float = null.cy;
-                            value2 = Math.sqrt((cx5 - cx6) * (cx5 - cx6) + (cy5 - cy6) * (cy5 - cy6));
+                            dist = Math.sqrt((cx5 - cx6) * (cx5 - cx6) + (cy5 - cy6) * (cy5 - cy6));
                         } else {
                             var cx7: Float = eliteSpot.cx;
                             var cy7: Float = eliteSpot.cy;
                             var mCx5: Float = cast(mCx, Float);
                             var mCy5: Float = cast(mCy2, Float);
-                            value2 = Math.sqrt((cx7 - mCx5) * (cx7 - mCx5) + (cy7 - mCy5) * (cy7 - mCy5));
+                            dist = Math.sqrt((cx7 - mCx5) * (cx7 - mCx5) + (cy7 - mCy5) * (cy7 - mCy5));
                         }
-                        if (value2 <= 20.0) {
+                        if (dist <= 20.0) {
                             result += -20.0;
                         } else {
                             var mCx2: Null<Float> = (item5.m.cx : Float);
                             var mCy3: Null<Float> = (item5.m.cy : Float);
-                            var value3: Float;
+                            var dist: Float;
                             if (null != null) {
                                 var cx8: Float = eliteSpot.cx;
                                 var cy8: Float = eliteSpot.cy;
                                 var cx9: Float = null.cx;
                                 var cy9: Float = null.cy;
-                                value3 = Math.sqrt((cx8 - cx9) * (cx8 - cx9) + (cy8 - cy9) * (cy8 - cy9));
+                                dist = Math.sqrt((cx8 - cx9) * (cx8 - cx9) + (cy8 - cy9) * (cy8 - cy9));
                             } else {
                                 var cx10: Float = eliteSpot.cx;
                                 var cy10: Float = eliteSpot.cy;
                                 var mCx6: Float = cast(mCx2, Float);
                                 var mCy6: Float = cast(mCy3, Float);
-                                value3 = Math.sqrt((cx10 - mCx6) * (cx10 - mCx6) + (cy10 - mCy6) * (cy10 - mCy6));
+                                dist = Math.sqrt((cx10 - mCx6) * (cx10 - mCx6) + (cy10 - mCy6) * (cy10 - mCy6));
                             }
-                            if (value3 <= 40.0) {
+                            if (dist <= 40.0) {
                                 result += -5.0;
                             }
                         }

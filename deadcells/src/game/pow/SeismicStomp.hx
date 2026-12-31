@@ -28,8 +28,8 @@ class SeismicStomp extends Power {
             if (o._level != null && (o._level == null ? null : o._level.map) != null) {
                 var levelMap: LevelMap = (o._level == null ? null : o._level.map);
                 var oCx: Int = o.cx;
-                var n: Int = o.cy + 1;
-                if (!(levelMap.hasColl(oCx, n) && o.yr >= (o._level == null ? null : o._level.map).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0)) {
+                var belowOCy: Int = o.cy + 1;
+                if (!(levelMap.hasColl(oCx, belowOCy) && o.yr >= (o._level == null ? null : o._level.map).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0)) {
                     if (!o.ignoreSlopes && Math.abs(o.dy) < 0.1) {
                         var levelMap2: LevelMap = (o._level == null ? null : o._level.map);
                         var cx: Int = o.cx;
@@ -150,30 +150,30 @@ class SeismicStomp extends Power {
         this.stompY = this.owner.cy;
         var ownerCx: Int = this.owner.cx;
         this.stompLeft = this.stompRight = ownerCx + 0.5;
-        var map2: LevelMap = this.owner._level.map;
-        var n: Int = this.owner.cx - 1;
+        var levelMap: LevelMap = this.owner._level.map;
+        var leftOwnerCx: Int = this.owner.cx - 1;
         var stompY2: Int = this.stompY;
         var flag: Bool;
-        if (!(map2.hasColl(n, stompY2))) {
-            var map3: LevelMap = this.owner._level.map;
-            var n2: Int = this.owner.cx - 1;
-            var n3: Int = this.stompY + 1;
-            flag = !(map3.hasColl(n2, n3));
+        if (!(levelMap.hasColl(leftOwnerCx, stompY2))) {
+            var levelMap: LevelMap = this.owner._level.map;
+            var leftOwnerCx: Int = this.owner.cx - 1;
+            var belowStompY: Int = this.stompY + 1;
+            flag = !(levelMap.hasColl(leftOwnerCx, belowStompY));
         } else {
             flag = true;
         }
         if (flag) {
             this.stompLeft = -1.0;
         }
-        var map5: LevelMap = this.owner._level.map;
-        var n4: Int = this.owner.cx + 1;
+        var levelMap2: LevelMap = this.owner._level.map;
+        var rightOwnerCx: Int = this.owner.cx + 1;
         var stompY3: Int = this.stompY;
         var flag2: Bool;
-        if (!(map5.hasColl(n4, stompY3))) {
-            var map4: LevelMap = this.owner._level.map;
-            var n5: Int = this.owner.cx + 1;
-            var n6: Int = this.stompY + 1;
-            flag2 = !(map4.hasColl(n5, n6));
+        if (!(levelMap2.hasColl(rightOwnerCx, stompY3))) {
+            var levelMap: LevelMap = this.owner._level.map;
+            var rightOwnerCx: Int = this.owner.cx + 1;
+            var belowStompY: Int = this.stompY + 1;
+            flag2 = !(levelMap.hasColl(rightOwnerCx, belowStompY));
         } else {
             flag2 = true;
         }
@@ -205,8 +205,8 @@ class SeismicStomp extends Power {
             var prevDx: Float = this.owner.dx;
             var prevBdx: Float = this.owner.bdx;
             var owner5: Entity = this.owner;
-            var value: Float = this.startY - (owner5.cy + owner5.yr) * 24.0;
-            var dist: Float = (value < 0.0 ? -value : value);
+            var dy: Float = this.startY - (owner5.cy + owner5.yr) * 24.0;
+            var dist: Float = (dy < 0.0 ? -dy : dy);
             var itemData: Rows.ItemRow2;
             if (this.item == null) {
                 itemData = null;
@@ -276,12 +276,12 @@ class SeismicStomp extends Power {
                 item8 = this.item;
                 itemData6 = (cast item8.getItemData());
             }
-            var value2: Float = cast(itemData6.props.tick, Float) * cd5.baseFps;
+            var frames: Float = cast(itemData6.props.tick, Float) * cd5.baseFps;
             var flag2: Bool;
             if (cd4.has("stompProgress")) {
                 flag2 = true;
             } else {
-                cd4.setF("stompProgress", value2, false);
+                cd4.setF("stompProgress", frames, false);
                 flag2 = false;
             }
             flag = !flag2;
@@ -334,25 +334,25 @@ class SeismicStomp extends Power {
                 }
                 var flag3: Bool;
                 if (!(stompStart2 - cast(itemData10.props.distance, Float) >= stompLeft3)) {
-                    var map2: LevelMap;
-                    map2 = this.owner._level.map;
+                    var levelMap: LevelMap;
+                    levelMap = this.owner._level.map;
                     var stompLeft4: Int;
                     stompLeft4 = Std.int(this.stompLeft);
                     var stompY2: Int;
                     stompY2 = this.stompY;
-                    flag3 = map2.hasColl(stompLeft4, stompY2) && !this.checkIfCanDestroyCollision(Std.int(this.stompLeft), this.stompY);
+                    flag3 = levelMap.hasColl(stompLeft4, stompY2) && !this.checkIfCanDestroyCollision(Std.int(this.stompLeft), this.stompY);
                 } else {
                     flag3 = true;
                 }
                 var flag4: Bool;
                 if (!flag3) {
-                    var map3: LevelMap;
-                    map3 = this.owner._level.map;
+                    var levelMap: LevelMap;
+                    levelMap = this.owner._level.map;
                     var stompLeft5: Int;
                     stompLeft5 = Std.int(this.stompLeft);
-                    var n: Int;
-                    n = this.stompY + 1;
-                    flag4 = !(map3.hasColl(stompLeft5, n));
+                    var belowStompY: Int;
+                    belowStompY = this.stompY + 1;
+                    flag4 = !(levelMap.hasColl(stompLeft5, belowStompY));
                 } else {
                     flag4 = true;
                 }
@@ -387,25 +387,25 @@ class SeismicStomp extends Power {
                 }
                 var flag5: Bool;
                 if (!(stompRight3 >= stompStart3 + cast(itemData12.props.distance, Float))) {
-                    var map4: LevelMap;
-                    map4 = this.owner._level.map;
+                    var levelMap: LevelMap;
+                    levelMap = this.owner._level.map;
                     var stompRight4: Int;
                     stompRight4 = Std.int(this.stompRight);
                     var stompY3: Int;
                     stompY3 = this.stompY;
-                    flag5 = map4.hasColl(stompRight4, stompY3) && !this.checkIfCanDestroyCollision(Std.int(this.stompRight), this.stompY);
+                    flag5 = levelMap.hasColl(stompRight4, stompY3) && !this.checkIfCanDestroyCollision(Std.int(this.stompRight), this.stompY);
                 } else {
                     flag5 = true;
                 }
                 var flag6: Bool;
                 if (!flag5) {
-                    var map5: LevelMap;
-                    map5 = this.owner._level.map;
+                    var levelMap: LevelMap;
+                    levelMap = this.owner._level.map;
                     var stompRight5: Int;
                     stompRight5 = Std.int(this.stompRight);
-                    var n2: Int;
-                    n2 = this.stompY + 1;
-                    flag6 = !(map5.hasColl(stompRight5, n2));
+                    var belowStompY: Int;
+                    belowStompY = this.stompY + 1;
+                    flag6 = !(levelMap.hasColl(stompRight5, belowStompY));
                 } else {
                     flag6 = true;
                 }
@@ -488,9 +488,9 @@ class SeismicStomp extends Power {
 
     public function stompHit(inf: Rows.ItemRow2, scx: Float, scy: Int, dir: Int): Void {
         if (inf.props.distance != null) {
-            var value: Float = scx - this.stompStart;
+            var diff: Float = scx - this.stompStart;
             var varPow: Float;
-            var pow: Float = 1.0 - (value < 0.0 ? -value : value) / cast(inf.props.distance, Float);
+            var pow: Float = 1.0 - (diff < 0.0 ? -diff : diff) / cast(inf.props.distance, Float);
             varPow = pow;
         }
         this.owner._level.fx.khStomp((scx + 0.5) * 24.0, (scy + 1) * 24, this.fxRc, this.fxC, this.fxBigRockTile, this.fxSmallRockTile);
@@ -515,14 +515,14 @@ class SeismicStomp extends Power {
                     e1Cd = e2.cd;
                     var n: Int;
                     n = 1386217472 | (this.item.permanentId & 2097151);
-                    var value3: Float;
-                    value3 = cast(inf.props.effectCD, Float) * e2.cd.baseFps;
+                    var frames: Float;
+                    frames = cast(inf.props.effectCD, Float) * e2.cd.baseFps;
                     var flag2: Bool;
                     if (e1Cd.fastCheck.exists(n)) {
                         flag2 = true;
                     } else {
                         var value4: Float;
-                        e1Cd._setF(n, value3, false);
+                        e1Cd._setF(n, frames, false);
                         flag2 = false;
                     }
                     flag = !flag2;
@@ -600,17 +600,17 @@ class SeismicStomp extends Power {
     public override function postUpdate(): Void {
         var flag: Bool;
         var value: Float;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var flag2: Bool;
         super.postUpdate();
         if (this.cd.has("SeismicDiveAttack")) {
             var cd2: tool.Cooldown = this.cd;
-            var value2: Float = 0.001 * this.cd.baseFps;
+            var frames: Float = 0.001 * this.cd.baseFps;
             if (cd2.has("fxOnionSkinFalling")) {
                 flag = true;
             } else {
-                cd2.setF("fxOnionSkinFalling", value2, false);
+                cd2.setF("fxOnionSkinFalling", frames, false);
                 flag = false;
             }
             flag2 = !flag;

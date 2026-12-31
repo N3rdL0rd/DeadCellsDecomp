@@ -240,7 +240,7 @@ class WorkshopManager {
                         tool.mod.CDBManager.instance.expand(jsonStr, filesContent, fileTree);
                         tool.mod.CDBManager.instance.parseOverloadedCDB(function(rpFolder: String, _subDirName: hxd.fmt.pak.FileSystem.PakEntry, _entry: String): Bool {
                             var cellCost: Dynamic;
-                            var flag: Bool;
+                            var warn3: Bool;
                             var toLowerCase: String = rpFolder.toLowerCase();
                             var rpItem = toLowerCase == "item/";
                             warn = rpItem;
@@ -250,8 +250,8 @@ class WorkshopManager {
                                 var newData: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(_subDirName.getBytes().toString())).doParse());
                                 try {
                                     cellCost = (newData : Dynamic).cellCost;
-                                    flag = cast(cellCost, Float) == 0.0 && cast((oldData : Dynamic).cellCost, Float) > 0.0 || (newData : Dynamic).tags != null && cast((((newData : Dynamic).tags : Dynamic).filter((tag) -> tag.tag == "CinematicBlueprint") : Dynamic).length, Float) >= 1.0 && ((oldData : Dynamic).tags == null || cast((((oldData : Dynamic).tags : Dynamic).filter((tag) -> tag.tag == "CinmaticBlueprint") : Dynamic).length, Float) == 0.0);
-                                    warn = flag;
+                                    warn3 = cast(cellCost, Float) == 0.0 && cast((oldData : Dynamic).cellCost, Float) > 0.0 || (newData : Dynamic).tags != null && cast((((newData : Dynamic).tags : Dynamic).filter((tag) -> tag.tag == "CinematicBlueprint") : Dynamic).length, Float) >= 1.0 && ((oldData : Dynamic).tags == null || cast((((oldData : Dynamic).tags : Dynamic).filter((tag) -> tag.tag == "CinmaticBlueprint") : Dynamic).length, Float) == 0.0);
+                                    warn = warn3;
                                 } catch (cellCost:Dynamic) {
                                     warn = true;
                                 }

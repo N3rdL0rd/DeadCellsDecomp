@@ -100,13 +100,13 @@ class ScoreTip extends Process {
     public override function postUpdate(): Void {
         super.postUpdate();
         this.root.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
-        var f2: h2d.Flow = this.f;
+        var flow: h2d.Flow = this.f;
         var x: Int = Std.int(-this.f.get_innerWidth() * 0.5);
-        f2.x = x;
+        flow.x = x;
         if (this.isTop) {
-            var f3: h2d.Flow = this.f;
+            var flow: h2d.Flow = this.f;
             var y: Int = Std.int(-this.offY * this.get_pixelScale() - this.f.get_outerHeight());
-            f3.y = y;
+            flow.y = y;
             var root2: h2d.Layers = this.root;
             var globalUiX: Float = this.e.get_globalUiX();
             root2.x = globalUiX;
@@ -114,9 +114,9 @@ class ScoreTip extends Process {
             var y2: Float = this.e.get_globalUiY() - 84.0 * this.get_pixelScale();
             root3.y = y2;
         } else {
-            var f4: h2d.Flow = this.f;
+            var flow: h2d.Flow = this.f;
             var y3: Int = Std.int(this.offY * this.get_pixelScale());
-            f4.y = y3;
+            flow.y = y3;
             var root4: h2d.Layers = this.root;
             var toGlobalX2: Float = this.level.toGlobalX(this.fromX);
             root4.x = toGlobalX2;
@@ -125,10 +125,10 @@ class ScoreTip extends Process {
             root5.y = y4;
         }
         if (!this.cd.has("delay")) {
-            var f5: h2d.Flow = this.f;
-            var alpha: Float = f5.alpha;
+            var flow: h2d.Flow = this.f;
+            var alpha: Float = flow.alpha;
             var value: Float = (0.0 - this.f.alpha) * 0.075;
-            f5.alpha = alpha + value * this.tmod;
+            flow.alpha = alpha + value * this.tmod;
             if (this.f.alpha <= 0.03) {
                 this.destroyed = true;
             }

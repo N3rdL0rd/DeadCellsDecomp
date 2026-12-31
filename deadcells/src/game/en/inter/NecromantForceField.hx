@@ -66,9 +66,9 @@ class NecromantForceField extends en.Interactive {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int;
             cx2 = this.cx;
-            var n: Int;
-            n = this.cy - this.cHei;
-            if (levelMap.hasColl(cx2, n)) {
+            var diff: Int;
+            diff = this.cy - this.cHei;
+            if (levelMap.hasColl(cx2, diff)) {
                 break;
             }
             this.cHei++;
@@ -150,9 +150,9 @@ class NecromantForceField extends en.Interactive {
             var cos: ((Float) -> Float) = Math.cos;
             var fx2: Fx = this._level.fx;
             var hitbox2: en.inter.NecromantForceField.Hitbox = this.hitbox;
-            var value: Float = (hitbox2.cx + hitbox2.xr) * 24.0;
+            var hitboxX: Float = (hitbox2.cx + hitbox2.xr) * 24.0;
             var hitbox3: en.inter.NecromantForceField.Hitbox = this.hitbox;
-            var value2: Float = (hitbox3.cy + hitbox3.yr) * 24.0 - hitbox3.hei * 0.5;
+            var hitboxCenterY: Float = (hitbox3.cy + hitbox3.yr) * 24.0 - hitbox3.hei * 0.5;
             var dirSourceToTarget: Int = a.dirSourceToTarget();
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             var colorMain: Int = 54783;
@@ -167,8 +167,8 @@ class NecromantForceField extends en.Interactive {
             var GRID: Int = 24;
             var colorMain2: Fx = fx2;
             var _assetsTile: tool.FxTileCache = assetsFxTile;
-            var y: Float = value2;
-            var x: Float = value;
+            var y: Float = hitboxCenterY;
+            var x: Float = hitboxX;
             var dir: Int = dirSourceToTarget;
             var i: Int = 0;
             var p: HParticle;
@@ -177,9 +177,9 @@ class NecromantForceField extends en.Interactive {
                 p = colorMain2.allocMid(_assetsTile._fxLineWhite[Std.random(_assetsTile._fxLineWhite.length)], x + rnd(10.0, 20.0) * dir, y + rnd(0.0, 10.0, true), (null : { var __alloc: Int; }));
                 colorizeWhite(p, colorMain);
                 var rnd2: Float = rnd(10.0, 25.0);
-                var value3: Float = Math.atan2((y - p.y : Float), x - p.x);
-                p.dx = -(Math.cos(value3) : Float) * rnd2;
-                p.dy = -(Math.sin(value3) : Float) * rnd2;
+                var ang: Float = Math.atan2((y - p.y : Float), x - p.x);
+                p.dx = -(Math.cos(ang) : Float) * rnd2;
+                p.dy = -(Math.sin(ang) : Float) * rnd2;
                 p.rotation = (Math.atan2(p.dy, p.dx) : Float);
                 p.scaleX = p.scaleY = rnd(1.0, 3.0);
                 p.scaleMul = rnd(0.8, 0.95);
@@ -199,9 +199,9 @@ class NecromantForceField extends en.Interactive {
                 p.rotation = rnd(0.0, 6.28);
                 p.dr = rnd(0.1, 0.3, true);
                 var rnd3: Float = rnd(5.0, 15.0);
-                var value4: Float = Math.atan2((y - p.y : Float), x - p.x);
-                p.dx = -(Math.cos(value4) : Float) * rnd3;
-                p.dy = -(Math.sin(value4) : Float) * rnd3;
+                var ang2: Float = Math.atan2((y - p.y : Float), x - p.x);
+                p.dx = -(Math.cos(ang2) : Float) * rnd3;
+                p.dy = -(Math.sin(ang2) : Float) * rnd3;
                 p.frictX = p.frictY = rnd(0.88, 0.98);
                 p.setFadeS(0.6, 0.0, 0.5);
                 p.set_lifeS(rnd(0.25, 0.5));
@@ -529,9 +529,9 @@ class NecromantForceField extends en.Interactive {
                 p.setFadeS(rnd(0.6, 1.0), rnd(0.1, 0.2), rnd(0.1, 0.2));
                 colorizeWhite(p, colorMain);
                 var value: Float = rnd(2.0, 3.0) * d;
-                var value2: Float = Math.atan2((y - p.y), x - p.x);
-                p.dx = Math.cos(value2) * value;
-                p.dy = Math.sin(value2) * value;
+                var ang: Float = Math.atan2((y - p.y), x - p.x);
+                p.dx = Math.cos(ang) * value;
+                p.dy = Math.sin(ang) * value;
                 var a: Float = atan2((y - 100.0 - p.y), x - p.x);
                 var s: Float = rnd(0.15, 0.3) * (1.0 - d);
                 p.gy = sin(a) * s;
@@ -564,9 +564,9 @@ class NecromantForceField extends en.Interactive {
                 p.setFadeS(rnd(0.6, 1.0), rnd(0.1, 0.2), rnd(0.1, 0.2));
                 colorizeWhite(p, colorMain);
                 var value3: Float = rnd(2.0, 3.0) * d;
-                var value4: Float = Math.atan2((topY - p.y), x - p.x);
-                p.dx = Math.cos(value4) * value3;
-                p.dy = Math.sin(value4) * value3;
+                var ang: Float = Math.atan2((topY - p.y), x - p.x);
+                p.dx = Math.cos(ang) * value3;
+                p.dy = Math.sin(ang) * value3;
                 var a: Float = atan2((topY - 100.0 - p.y), x - p.x);
                 var s: Float = rnd(0.15, 0.3) * (1.0 - d);
                 p.gy = -sin(a) * s;

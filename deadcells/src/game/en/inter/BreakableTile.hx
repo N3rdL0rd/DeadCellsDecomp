@@ -327,44 +327,44 @@ class BreakableTile extends en.Interactive {
         var dirTo: Int = (aSource == null ? this.dir : ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         this.shake = 1.5;
         this._level.fx.hitLines((this.cx + this.xr) * 24.0 + 24.0 * (this.cwid * 0.5) * dirTo, (this.cy + this.yr) * 24.0 - this.hei * 0.5, dirTo, 16777215, null, 5, 7);
-        var flag: Null<Bool> = true;
-        if (flag == null) {
-            flag = false;
+        var fastDestroy: Null<Bool> = true;
+        if (fastDestroy == null) {
+            fastDestroy = false;
         }
-        var e: en.GroundPart = new en.GroundPart(this._level, this.cx, this.cy, a.source, flag, true);
+        var e: en.GroundPart = new en.GroundPart(this._level, this.cx, this.cy, a.source, fastDestroy, true);
         e.init();
         e.xr = 0.25;
         e.yr = 0.5;
         var n: Int = this.lastHitDir * 2;
         var value: Float = Math.random() * 0.4;
         e.bump(n + (-0.2 + value), -0.2 + Math.random() * 0.4, null);
-        var flag2: Null<Bool> = true;
-        if (flag2 == null) {
-            flag2 = false;
+        var fastDestroy2: Null<Bool> = true;
+        if (fastDestroy2 == null) {
+            fastDestroy2 = false;
         }
-        var e2: en.GroundPart = new en.GroundPart(this._level, this.cx, this.cy, a.source, flag2, true);
+        var e2: en.GroundPart = new en.GroundPart(this._level, this.cx, this.cy, a.source, fastDestroy2, true);
         e2.init();
         e2.xr = 0.5;
         e2.yr = 0.5;
         var n2: Int = this.lastHitDir * 2;
         var value2: Float = Math.random() * 0.4;
         e2.bump(n2 + (-0.2 + value2), -0.2 + Math.random() * 0.4, null);
-        var flag3: Null<Bool> = true;
-        if (flag3 == null) {
-            flag3 = false;
+        var fastDestroy3: Null<Bool> = true;
+        if (fastDestroy3 == null) {
+            fastDestroy3 = false;
         }
-        var e3: en.GroundPart = new en.GroundPart(this._level, this.cx, this.cy, a.source, flag3, true);
+        var e3: en.GroundPart = new en.GroundPart(this._level, this.cx, this.cy, a.source, fastDestroy3, true);
         e3.init();
         e3.xr = 0.25;
         e3.yr = 1.0;
         var n3: Int = this.lastHitDir * 2;
         var value3: Float = Math.random() * 0.4;
         e3.bump(n3 + (-0.2 + value3), -0.2 + Math.random() * 0.4, null);
-        var flag4: Null<Bool> = true;
-        if (flag4 == null) {
-            flag4 = false;
+        var fastDestroy4: Null<Bool> = true;
+        if (fastDestroy4 == null) {
+            fastDestroy4 = false;
         }
-        e = new en.GroundPart(this._level, this.cx, this.cy, a.source, flag4, true);
+        e = new en.GroundPart(this._level, this.cx, this.cy, a.source, fastDestroy4, true);
         e.init();
         e.xr = 0.5;
         e.yr = 1.0;
@@ -380,13 +380,13 @@ class BreakableTile extends en.Interactive {
         this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_break, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         var x: Int = Std.int(this.cx);
         var y: Int = Std.int(this.cy);
-        var map2: LevelMap = this._level.map;
-        var cdat: Int = map2.collisions[x + y * map2.wid];
+        var levelMap: LevelMap = this._level.map;
+        var cdat: Int = levelMap.collisions[x + y * levelMap.wid];
         cdat = cdat & -2;
         cdat = cdat & -129;
         cdat = cdat & -3;
-        var map3: LevelMap = this._level.map;
-        map3.collisions[x + y * map3.wid] = cdat;
+        var levelMap2: LevelMap = this._level.map;
+        levelMap2.collisions[x + y * levelMap2.wid] = cdat;
         this._level.needReparsePlatforms(null);
         for (entity in this._level.listCurrentQuadElements) {
             if (Std.is(entity, en.inter.BreakableTile)) {
@@ -431,35 +431,35 @@ class BreakableTile extends en.Interactive {
                 decoCounter++;
             }
         }
-        var map7: LevelMap = this._level.map;
-        var n: Int = this.cx - 1;
+        var levelMap3: LevelMap = this._level.map;
+        var leftCx: Int = this.cx - 1;
         var cy2: Int = this.cy;
-        var flag: Bool = (n >= 0 && n < map7.wid && cy2 >= 0 && cy2 < map7.hei ? map7.collisions[n + cy2 * map7.wid] & 1 != 0 : true);
-        if (flag) {
+        var hasCollBit: Bool = (leftCx >= 0 && leftCx < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei ? levelMap3.collisions[leftCx + cy2 * levelMap3.wid] & 1 != 0 : true);
+        if (hasCollBit) {
             this.removeSpotLogic(this.cx - 1, this.cy);
             this.setColSpotLogic(this._level, this.cx - 1, this.cy);
         }
-        var map4: LevelMap = this._level.map;
-        var n2: Int = this.cx + 1;
+        var levelMap4: LevelMap = this._level.map;
+        var rightCx: Int = this.cx + 1;
         var cy3: Int = this.cy;
-        var flag2: Bool = (n2 >= 0 && n2 < map4.wid && cy3 >= 0 && cy3 < map4.hei ? map4.collisions[n2 + cy3 * map4.wid] & 1 != 0 : true);
-        if (flag2) {
+        var hasCollBit2: Bool = (rightCx >= 0 && rightCx < levelMap4.wid && cy3 >= 0 && cy3 < levelMap4.hei ? levelMap4.collisions[rightCx + cy3 * levelMap4.wid] & 1 != 0 : true);
+        if (hasCollBit2) {
             this.removeSpotLogic(this.cx + 1, this.cy);
             this.setColSpotLogic(this._level, this.cx + 1, this.cy);
         }
-        var map5: LevelMap = this._level.map;
+        var levelMap5: LevelMap = this._level.map;
         var cx2: Int = this.cx;
-        var n3: Int = this.cy - 1;
-        var flag3: Bool = (cx2 >= 0 && cx2 < map5.wid && n3 >= 0 && n3 < map5.hei ? map5.collisions[cx2 + n3 * map5.wid] & 1 != 0 : true);
-        if (flag3) {
+        var aboveCy: Int = this.cy - 1;
+        var hasCollBit3: Bool = (cx2 >= 0 && cx2 < levelMap5.wid && aboveCy >= 0 && aboveCy < levelMap5.hei ? levelMap5.collisions[cx2 + aboveCy * levelMap5.wid] & 1 != 0 : true);
+        if (hasCollBit3) {
             this.removeSpotLogic(this.cx, this.cy - 1);
             this.setColSpotLogic(this._level, this.cx, this.cy - 1);
         }
-        var map6: LevelMap = this._level.map;
+        var levelMap6: LevelMap = this._level.map;
         var cx3: Int = this.cx;
-        var n4: Int = this.cy + 1;
-        var flag4: Bool = (cx3 >= 0 && cx3 < map6.wid && n4 >= 0 && n4 < map6.hei ? map6.collisions[cx3 + n4 * map6.wid] & 1 != 0 : true);
-        if (flag4) {
+        var belowCy: Int = this.cy + 1;
+        var hasCollBit4: Bool = (cx3 >= 0 && cx3 < levelMap6.wid && belowCy >= 0 && belowCy < levelMap6.hei ? levelMap6.collisions[cx3 + belowCy * levelMap6.wid] & 1 != 0 : true);
+        if (hasCollBit4) {
             this.removeSpotLogic(this.cx, this.cy + 1);
             this.setColSpotLogic(this._level, this.cx, this.cy + 1);
         }
@@ -487,16 +487,16 @@ class BreakableTile extends en.Interactive {
             lvl.map.addSpot(20, cx - 1, cy);
         }
         var lvlMap7: LevelMap = lvl.map;
-        var flag: Bool;
+        var noColl: Bool;
         if (!(lvlMap7.hasColl(cx - 1, cy))) {
             var lvlMap2: LevelMap = lvl.map;
-            var n: Int = cx - 1;
-            flag = !(lvlMap2.hasColl(n, cy - 1));
+            var leftCx: Int = cx - 1;
+            noColl = !(lvlMap2.hasColl(leftCx, cy - 1));
         } else {
-            flag = false;
+            noColl = false;
         }
         var flag2: Bool;
-        if (flag) {
+        if (noColl) {
             var lvlMap8: LevelMap = lvl.map;
             flag2 = !(cx >= 0 && cx < lvlMap8.wid && cy >= 0 && cy < lvlMap8.hei && lvlMap8.collisions[cx + cy * lvlMap8.wid] & 512 != 0);
         } else {
@@ -506,16 +506,16 @@ class BreakableTile extends en.Interactive {
             lvl.map.addSpot(10, cx - 1, cy);
         }
         var lvlMap9: LevelMap = lvl.map;
-        var flag3: Bool;
+        var noColl2: Bool;
         if (!(lvlMap9.hasColl(cx + 1, cy))) {
             var lvlMap3: LevelMap = lvl.map;
-            var n2: Int = cx + 1;
-            flag3 = !(lvlMap3.hasColl(n2, cy - 1));
+            var rightCx: Int = cx + 1;
+            noColl2 = !(lvlMap3.hasColl(rightCx, cy - 1));
         } else {
-            flag3 = false;
+            noColl2 = false;
         }
         var flag4: Bool;
-        if (flag3) {
+        if (noColl2) {
             var lvlMap10: LevelMap = lvl.map;
             flag4 = !(cx >= 0 && cx < lvlMap10.wid && cy >= 0 && cy < lvlMap10.hei && lvlMap10.collisions[cx + cy * lvlMap10.wid] & 512 != 0);
         } else {
@@ -525,15 +525,15 @@ class BreakableTile extends en.Interactive {
             lvl.map.addSpot(9, cx + 1, cy);
         }
         var lvlMap11: LevelMap = lvl.map;
-        var flag5: Bool;
+        var noColl3: Bool;
         if (!(lvlMap11.hasColl(cx - 1, cy))) {
             var lvlMap4: LevelMap = lvl.map;
-            flag5 = !(lvlMap4.hasColl(cx, cy - 1));
+            noColl3 = !(lvlMap4.hasColl(cx, cy - 1));
         } else {
-            flag5 = false;
+            noColl3 = false;
         }
         var flag6: Bool;
-        if (flag5) {
+        if (noColl3) {
             var lvlMap12: LevelMap = lvl.map;
             flag6 = !(lvlMap12.hasColl(cx, cy - 2));
         } else {
@@ -545,15 +545,15 @@ class BreakableTile extends en.Interactive {
             lvl.map.addSpot(15, cx - 1, cy + 2);
         }
         var lvlMap13: LevelMap = lvl.map;
-        var flag7: Bool;
+        var noColl4: Bool;
         if (!(lvlMap13.hasColl(cx + 1, cy))) {
             var lvlMap5: LevelMap = lvl.map;
-            flag7 = !(lvlMap5.hasColl(cx, cy - 1));
+            noColl4 = !(lvlMap5.hasColl(cx, cy - 1));
         } else {
-            flag7 = false;
+            noColl4 = false;
         }
         var flag8: Bool;
-        if (flag7) {
+        if (noColl4) {
             var lvlMap14: LevelMap = lvl.map;
             flag8 = !(lvlMap14.hasColl(cx, cy - 2));
         } else {
@@ -593,9 +593,9 @@ class BreakableTile extends en.Interactive {
             var h: en.Hero = this._level.game.hero;
             if (h.life > 0 && !h.destroyed && h.canBreakTiles()) {
                 if (h.dir == ((this.cx + this.xr) * 24.0 < (h.cx + h.xr) * 24.0 ? -1 : 1) && h.cy == this.cy) {
-                    var value: Float;
-                    value = h.cx - this.cx;
-                    if ((value < 0.0 ? -value : value) <= 2.0 && !this.cd.hasSetF("rollHit", this.cd.baseFps, false)) {
+                    var dx: Float;
+                    dx = h.cx - this.cx;
+                    if ((dx < 0.0 ? -dx : dx) <= 2.0 && !this.cd.hasSetF("rollHit", this.cd.baseFps, false)) {
                         tool.atk.AttackUtils.createFromHeroAndHit(h, 1, Std.int((h.brutalityTier + h.survivalTier + h.tacticTier) / 3.0), this);
                         this.destroyBreakableAbove(null);
                     }

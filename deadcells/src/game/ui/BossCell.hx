@@ -311,8 +311,8 @@ class BossCell extends Pkg_libs_Process {
         coreLight2.x = x;
         coreLight2.y = y;
         this.coreLight.set_visible(this.hasShineFx && !this.inTube);
-        var value: Float = 0.7 + Math.random() * 0.30000000000000004;
-        this.coreLight.alpha = value * (this.inTube ? 0.3 : 1.0);
+        var rand: Float = 0.7 + Math.random() * 0.30000000000000004;
+        this.coreLight.alpha = rand * (this.inTube ? 0.3 : 1.0);
         var coreLight3: HSprite = this.coreLight;
         var scaleX2: Float = 1.8 + Math.random() * 0.19999999999999996;
         coreLight3.scaleX = scaleX2;
@@ -334,15 +334,15 @@ class BossCell extends Pkg_libs_Process {
         }
         for (i in 0...this.cores.length) {
             e = this.cores[i];
-            var value2: Float;
-            value2 = Math.cos(i * 2 + this.ftime * 0.03);
-            e.x = x + value2;
-            var value3: Float;
-            value3 = Math.sin(i * 2 + this.ftime * 0.03);
-            e.y = y + value3;
-            var value4: Float;
-            value4 = Math.cos(this.id + i + this.ftime * 0.1);
-            e.scaleX = 1.0 + 0.1 * value4;
+            var cosVal: Float;
+            cosVal = Math.cos(i * 2 + this.ftime * 0.03);
+            e.x = x + cosVal;
+            var sinVal: Float;
+            sinVal = Math.sin(i * 2 + this.ftime * 0.03);
+            e.y = y + sinVal;
+            var cosVal2: Float;
+            cosVal2 = Math.cos(this.id + i + this.ftime * 0.1);
+            e.scaleX = 1.0 + 0.1 * cosVal2;
             e.scaleY = 0.4 / e.scaleX;
         }
         var cd2: Cooldown = this.cd;

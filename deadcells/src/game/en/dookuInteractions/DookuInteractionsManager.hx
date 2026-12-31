@@ -44,8 +44,8 @@ class DookuInteractionsManager extends Entity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/DookuHumanoid.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.DookuHumanoid0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/DookuHumanoid.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.DookuHumanoid0_n));
         super.setColorMap("DookuHumanoid", "default", null);
         this.spr.get_anim().registerStateAnim("idle", 0, null, () -> true);
         this.spr.blendMode = h2d.BlendMode.Alpha;

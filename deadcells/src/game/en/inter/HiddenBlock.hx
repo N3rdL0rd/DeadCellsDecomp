@@ -247,11 +247,11 @@ class HiddenBlock extends en.Interactive {
             var spawnCx: Int = this.cx + this.dir;
             var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
             var groundY: Int = levelMap2.getGroundY(this.cx + this.dir, this.cy);
-            var flag4: Null<Bool> = true;
-            if (flag4 == null) {
-                flag4 = false;
+            var perma: Null<Bool> = true;
+            if (perma == null) {
+                perma = false;
             }
-            var e: en.inter.DarknessRemover = new en.inter.DarknessRemover(level2, spawnCx, groundY, cast 6, flag4);
+            var e: en.inter.DarknessRemover = new en.inter.DarknessRemover(level2, spawnCx, groundY, cast 6, perma);
             e.init();
             e.xr = (this.dir == 1 ? 0.75 : 0.25);
         }
@@ -269,32 +269,32 @@ class HiddenBlock extends en.Interactive {
         var text: String = Lang.t.get("Secret découvert",null);
         var itemKind: tool.InventItemKind = this.item.kind;
         switch (itemKind) {
-            case Weapon(enumParam417):
-                item3 = Assets.getItem(enumParam417);
-            case Active(enumParam418):
-                item3 = Assets.getItem(enumParam418);
-            case Talisman(enumParam419):
-                item3 = Assets.getItem(enumParam419);
-            case BagItem(enumParam420):
-                item3 = Assets.getItem(enumParam420);
+            case Weapon(id):
+                item3 = Assets.getItem(id);
+            case Active(id):
+                item3 = Assets.getItem(id);
+            case Talisman(id):
+                item3 = Assets.getItem(id);
+            case BagItem(id):
+                item3 = Assets.getItem(id);
             case __D_Passive:
                 item3 = null;
-            case Consumable(enumParam421):
-                item3 = Assets.getItem(enumParam421);
-            case PreciousLoot(enumParam422):
-                item3 = Assets.getItem(enumParam422);
-            case Meta(enumParam423):
-                item3 = Assets.getItem(enumParam423);
-            case Perk(enumParam424):
-                item3 = Assets.getItem(enumParam424);
-            case Skin(enumParam425):
-                item3 = Assets.getItem(enumParam425);
-            case Head(enumParam426):
-                item3 = Assets.getItem(enumParam426);
-            case Aspect(enumParam427):
-                item3 = Assets.getItem(enumParam427);
-            case BossRushStatueUnlock(enumParam428):
-                item3 = Assets.getItem(enumParam428);
+            case Consumable(id):
+                item3 = Assets.getItem(id);
+            case PreciousLoot(id):
+                item3 = Assets.getItem(id);
+            case Meta(id):
+                item3 = Assets.getItem(id);
+            case Perk(id):
+                item3 = Assets.getItem(id);
+            case Skin(id):
+                item3 = Assets.getItem(id);
+            case Head(id):
+                item3 = Assets.getItem(id);
+            case Aspect(id):
+                item3 = Assets.getItem(id);
+            case BossRushStatueUnlock(id):
+                item3 = Assets.getItem(id);
         }
         gameLog.text(text, 16777215, item3, 0.6);
         tool.vote.SecretTip.onSecretFound();
@@ -392,10 +392,10 @@ class HiddenBlock extends en.Interactive {
     }
 
     public function levelUpLoot(): Void {
-        var enumParam: String;
-        enumParam = this.item.getKindId();
-        if (enumParam != null) {
-            switch (enumParam) {
+        var kindId: String;
+        kindId = this.item.getKindId();
+        if (kindId != null) {
+            switch (kindId) {
                 case "BigGem":
                     this.item = tool.InventItem.fromItem("HugeGem", null);
                 case "HugeGem":
@@ -463,58 +463,58 @@ class HiddenBlock extends en.Interactive {
             while (e.hasNext()) {
                 var e2: Entity;
                 e2 = e.next();
-                var value: Float;
+                var distSq: Float;
                 if (e2 == null) {
-                    value = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value2: Float;
-                    value2 = this.cx + this.xr - (e2.cx + e2.xr);
-                    var value3: Float;
-                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
-                    value = value2 * value2 + value3 * value3;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (e2.cx + e2.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                if (max * max >= value) {
-                    var value4: Float;
+                if (max * max >= distSq) {
+                    var dist: Float;
                     if (e2 == null) {
-                        value4 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value5: Float;
+                        var distSq: Float;
                         if (e2 == null) {
-                            value5 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var value6: Float;
-                            value6 = this.cx + this.xr - (e2.cx + e2.xr);
-                            var value7: Float;
-                            value7 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
-                            value5 = value6 * value6 + value7 * value7;
+                            var dx: Float;
+                            dx = this.cx + this.xr - (e2.cx + e2.xr);
+                            var centerY: Float;
+                            centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value4 = Math.sqrt(value5);
+                        dist = Math.sqrt(distSq);
                     }
                     var value8: Float;
-                    value8 = 1.0 - value4 / max;
-                    var value9: Float = (value8 < int ? int : value8);
-                    int = value9;
+                    value8 = 1.0 - dist / max;
+                    var int2: Float = (value8 < int ? int : value8);
+                    int = int2;
                 }
             }
-            var value10: Float = Math.cos(pr.Game.ME.ftime * 0.12 * int);
-            this.rune.alpha = 0.4 * int + value10 * int * 0.1;
-            var value11: Float = 16711680 >>> 16;
-            var value12: Float = value11 + ((39929 >>> 16) - value11) * int;
-            var value13: Float = 16711680 >>> 8 & 255;
-            var value14: Float = value13 + ((39929 >>> 8 & 255) - value13) * int;
+            var cosVal: Float = Math.cos(pr.Game.ME.ftime * 0.12 * int);
+            this.rune.alpha = 0.4 * int + cosVal * int * 0.1;
+            var red: Float = 16711680 >>> 16;
+            var mixedRed: Float = red + ((39929 >>> 16) - red) * int;
+            var green: Float = 16711680 >>> 8 & 255;
+            var mixedGreen: Float = green + ((39929 >>> 8 & 255) - green) * int;
             var value15: Float = 16711680 & 255;
             var value16: Float = value15 + ((39929 & 255) - value15) * int;
-            var n: Int = Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) << 16 | Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) << 8 | Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0)));
+            var color: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0)));
             var runeColor: h3d.Vector = this.rune.color;
             var value17: Null<Float> = 1.0;
             if (value17 == null) {
                 value17 = 1.0;
             }
-            var n2: Int = Std.int(cast(value17, Float) * 255.0) << 24 | n;
-            runeColor.x = (n2 >> 16 & 255) / 255.0;
-            runeColor.y = (n2 >> 8 & 255) / 255.0;
-            runeColor.z = (n2 & 255) / 255.0;
-            runeColor.w = (n2 >>> 24) / 255.0;
+            var color2: Int = Std.int(cast(value17, Float) * 255.0) << 24 | color;
+            runeColor.x = (color2 >> 16 & 255) / 255.0;
+            runeColor.y = (color2 >> 8 & 255) / 255.0;
+            runeColor.z = (color2 & 255) / 255.0;
+            runeColor.w = (color2 >>> 24) / 255.0;
             if (this.outlineShader != null) {
                 this.outlineShader.color.w = int;
             }
@@ -562,23 +562,23 @@ class HiddenBlock extends en.Interactive {
                 if (this._level.game.hero.inventory.hasEquipedAffix("SecretHint")) {
                     var gameHero2: en.Hero;
                     gameHero2 = this._level.game.hero;
-                    var value18: Float;
+                    var dist: Float;
                     if (gameHero2 == null) {
-                        value18 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value19: Float;
+                        var distSq: Float;
                         if (gameHero2 == null) {
-                            value19 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var value20: Float;
-                            value20 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                            var value21: Float;
-                            value21 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
-                            value19 = value20 * value20 + value21 * value21;
+                            var dx: Float;
+                            dx = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                            var centerY: Float;
+                            centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value18 = Math.sqrt(value19);
+                        dist = Math.sqrt(distSq);
                     }
-                    if (value18 <= 6.0 && !this.cd.hasSetS("shineTip", 2.0, false)) {
+                    if (dist <= 6.0 && !this.cd.hasSetS("shineTip", 2.0, false)) {
                         this._level.fx.secretHint(this.rune.x, this.rune.y, 33023, 1.0);
                     }
                 }

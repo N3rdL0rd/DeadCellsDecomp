@@ -147,11 +147,11 @@ class Lava extends en.LevelTrap {
         if (value == null) {
             value = 1.0;
         }
-        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | cast(lavaBg, Int);
-        sprColor.x = (n >> 16 & 255) / 255.0;
-        sprColor.y = (n >> 8 & 255) / 255.0;
-        sprColor.z = (n & 255) / 255.0;
-        sprColor.w = (n >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | cast(lavaBg, Int);
+        sprColor.x = (color >> 16 & 255) / 255.0;
+        sprColor.y = (color >> 8 & 255) / 255.0;
+        sprColor.z = (color & 255) / 255.0;
+        sprColor.w = (color >>> 24) / 255.0;
         var hSprite: HSprite = new HSprite(Assets.gameElements, "lavaSurface", 0, null);
         if (null != null) {
             null.addChild(hSprite);
@@ -189,11 +189,11 @@ class Lava extends en.LevelTrap {
         if (value2 == null) {
             value2 = 1.0;
         }
-        var n2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | cast(lavaSurface, Int);
-        surfaceColor.x = (n2 >> 16 & 255) / 255.0;
-        surfaceColor.y = (n2 >> 8 & 255) / 255.0;
-        surfaceColor.z = (n2 & 255) / 255.0;
-        surfaceColor.w = (n2 >>> 24) / 255.0;
+        var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | cast(lavaSurface, Int);
+        surfaceColor.x = (color2 >> 16 & 255) / 255.0;
+        surfaceColor.y = (color2 >> 8 & 255) / 255.0;
+        surfaceColor.z = (color2 & 255) / 255.0;
+        surfaceColor.w = (color2 >>> 24) / 255.0;
         this.surface.blendMode = h2d.BlendMode.Add;
     }
 
@@ -208,7 +208,7 @@ class Lava extends en.LevelTrap {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        var n: Int = this.cwid * 24;
+        var cwidPx: Int = this.cwid * 24;
         var spr3: HSprite = this.spr;
         var iPoint: h2d.col.IPoint;
         if (!spr3.destroyed && spr3.lib != null && spr3.groupName != null && spr3.frameData != null) {
@@ -245,7 +245,7 @@ class Lava extends en.LevelTrap {
         }
         spr3.rawTile.dx = iPoint.x;
         spr3.rawTile.dy = iPoint.y;
-        spr2.scaleX = n / spr3.rawTile.width;
+        spr2.scaleX = cwidPx / spr3.rawTile.width;
         var spr4: HSprite = this.spr;
         var n2: Int = this.chei * 24 - 5;
         var spr5: HSprite = this.spr;
@@ -289,7 +289,7 @@ class Lava extends en.LevelTrap {
         surface2.x = ((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0));
         surface2.y = ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0));
         var surface3: HSprite = this.surface;
-        var n3: Int = this.cwid * 24;
+        var cwidPx2: Int = this.cwid * 24;
         var surface4: HSprite = this.surface;
         var iPoint3: h2d.col.IPoint;
         if (!surface4.destroyed && surface4.lib != null && surface4.groupName != null && surface4.frameData != null) {
@@ -326,7 +326,7 @@ class Lava extends en.LevelTrap {
         }
         surface4.rawTile.dx = iPoint3.x;
         surface4.rawTile.dy = iPoint3.y;
-        surface3.scaleX = n3 / surface4.rawTile.width;
+        surface3.scaleX = cwidPx2 / surface4.rawTile.width;
         if (!this.cd.hasSetS("lavaFx", 0.1, false)) {
             this._level.fx.lava(((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)), (this.cwid * 24), (this.chei * 24), cast(((((this._level == null ? null : this._level.map)) != null ? (((this._level == null ? null : this._level.map)).biome != null ? (((this._level == null ? null : this._level.map)).biome.lavaBg == null ? 16567075 : ((this._level == null ? null : this._level.map)).biome.lavaSurface) : 16567075) : 16567075)), Int), cast(((((this._level == null ? null : this._level.map)) != null ? (((this._level == null ? null : this._level.map)).biome != null ? (((this._level == null ? null : this._level.map)).biome.lavaBg == null ? 9115141 : ((this._level == null ? null : this._level.map)).biome.lavaBg) : 9115141) : 9115141)), Int));
         }
@@ -337,14 +337,14 @@ class Lava extends en.LevelTrap {
             if (this._level.viewport != null) {
                 var viewport: Viewport;
                 viewport = this._level.viewport;
-                var value: Float;
-                value = (this.cx + this.xr) * 24.0;
-                var value2: Float;
-                value2 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var xPx: Float;
+                xPx = (this.cx + this.xr) * 24.0;
+                var centerY: Float;
+                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 var onScreenPadding: Int;
                 onScreenPadding = this.onScreenPadding;
-                if (!(viewport.x + (viewport.wid >> 1) + onScreenPadding < value) && !(value + this.cwid * 24 < viewport.x - (viewport.wid >> 1) - onScreenPadding)) {
-                    if (!(viewport.y + (viewport.hei >> 1) + onScreenPadding < value2) && !(value2 + this.chei * 24 < viewport.y - (viewport.hei >> 1) - onScreenPadding)) {
+                if (!(viewport.x + (viewport.wid >> 1) + onScreenPadding < xPx) && !(xPx + this.cwid * 24 < viewport.x - (viewport.wid >> 1) - onScreenPadding)) {
+                    if (!(viewport.y + (viewport.hei >> 1) + onScreenPadding < centerY) && !(centerY + this.chei * 24 < viewport.y - (viewport.hei >> 1) - onScreenPadding)) {
                         return true;
                     }
                     return false;
@@ -359,13 +359,13 @@ class Lava extends en.LevelTrap {
 
     public function getRespawnPoint(e: Entity): { var x: Int; var y: Int; } {
         var ref: tool.CPoint = e.lastStablePt.clone();
-        var value: Float = ref.cy - this.cy;
-        if ((value < 0.0 ? -value : value) <= 2.0) {
+        var dy: Float = ref.cy - this.cy;
+        if ((dy < 0.0 ? -dy : dy) <= 2.0) {
             while (true) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var refCx: Int = ref.cx;
-                var n: Int = ref.cy - 1;
-                if (levelMap.hasColl(refCx, n)) {
+                var aboveRefCy: Int = ref.cy - 1;
+                if (levelMap.hasColl(refCx, aboveRefCy)) {
                     break;
                 }
                 ref.cy--;
@@ -377,8 +377,8 @@ class Lava extends en.LevelTrap {
             if (element1.y < this.cy) {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var x3: Int = element1.x;
-                var n2: Int = element1.y + 1;
-                hasColl = levelMap2.hasColl(x3, n2);
+                var belowElementY: Int = element1.y + 1;
+                hasColl = levelMap2.hasColl(x3, belowElementY);
             } else {
                 hasColl = false;
             }
@@ -394,16 +394,16 @@ class Lava extends en.LevelTrap {
             var result: Bool;
             if (flag) {
                 var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
-                var n3: Int = element1.x + element1.y * levelMap4.wid;
-                var flag2: Bool;
-                if (n3 >= levelMap4.fastSpots.length) {
-                    flag2 = false;
+                var cellIdx: Int = element1.x + element1.y * levelMap4.wid;
+                var notResult: Bool;
+                if (cellIdx >= levelMap4.fastSpots.length) {
+                    notResult = false;
                 } else {
-                    var fastSpot: SpotFlags = levelMap4.fastSpots[n3];
+                    var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
                     var spotK: Int = 27;
-                    if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag2 = true; } else { flag2 = false; }
+                    if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { notResult = true; } else { notResult = false; }
                 }
-                result = !flag2;
+                result = !notResult;
             } else {
                 result = false;
             }
@@ -413,28 +413,28 @@ class Lava extends en.LevelTrap {
         dh.score(function(element3) {
             var x2: Null<Float> = (element3.x : Float);
             var y2: Null<Float> = (element3.y : Float);
-            var value2: Float;
+            var dist: Float;
             if (null != null) {
                 var refCx2: Float = ref.cx;
                 var refCy: Float = ref.cy;
                 var cx2: Float = null.cx;
                 var cy2: Float = null.cy;
-                value2 = Math.sqrt((refCx2 - cx2) * (refCx2 - cx2) + (refCy - cy2) * (refCy - cy2));
+                dist = Math.sqrt((refCx2 - cx2) * (refCx2 - cx2) + (refCy - cy2) * (refCy - cy2));
             } else {
                 var refCx3: Float = ref.cx;
                 var refCy2: Float = ref.cy;
                 var x2_2: Float = cast(x2, Float);
                 var y2_2: Float = cast(y2, Float);
-                value2 = Math.sqrt((refCx3 - x2_2) * (refCx3 - x2_2) + (refCy2 - y2_2) * (refCy2 - y2_2));
+                dist = Math.sqrt((refCx3 - x2_2) * (refCx3 - x2_2) + (refCy2 - y2_2) * (refCy2 - y2_2));
             }
-            return -value2 * 0.3;
+            return -dist * 0.3;
         });
         dh.score(function(element4) {
-            var value3: Float = e.cx + e.xr;
-            var value4: Float = e.cy + e.yr - 0.020833333333333332 * e.hei;
+            var eCellX: Float = e.cx + e.xr;
+            var eCenterY: Float = e.cy + e.yr - 0.020833333333333332 * e.hei;
             var value5: Float = element4.x + 0.5;
             var value6: Float = element4.y + 0.5;
-            return -Math.sqrt((value3 - value5) * (value3 - value5) + (value4 - value6) * (value4 - value6)) * 0.1;
+            return -Math.sqrt((eCellX - value5) * (eCellX - value5) + (eCenterY - value6) * (eCenterY - value6)) * 0.1;
         });
         return cast dh.getBest();
     }

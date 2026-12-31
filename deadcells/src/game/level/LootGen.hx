@@ -262,15 +262,15 @@ class LootGen {
         var hasColl: Bool;
         if (dir == -1) {
             var pfLMap: LevelMap = pf.lMap;
-            var n: Int = pf.left - 1;
+            var prevLeft: Int = pf.left - 1;
             var pfWalkY: Int = pf.walkY;
-            hasColl = (pfLMap.hasColl(n, pfWalkY));
+            hasColl = (pfLMap.hasColl(prevLeft, pfWalkY));
             hasColl = !hasColl;
         } else {
             var pfLMap2: LevelMap = pf.lMap;
-            var n2: Int = pf.left + pf.wid - 1 + 1;
+            var cx: Int = pf.left + pf.wid - 1 + 1;
             var pfWalkY2: Int = pf.walkY;
-            hasColl = (pfLMap2.hasColl(n2, pfWalkY2));
+            hasColl = (pfLMap2.hasColl(cx, pfWalkY2));
             hasColl = !hasColl;
         }
         if (hasColl) {
@@ -284,12 +284,12 @@ class LootGen {
         if (map.getRoomAt(cx, pf.walkY) != null && !this.isTrapRoom(map, cx, pf.walkY)) {
             var hasSpot: ((Int, Int) -> Bool) = (spot, cy) -> {
                 var high: Int;
-                var n3: Int = cx + cy * map.wid;
+                var cellIdx: Int = cx + cy * map.wid;
                 var fastSpots = map.fastSpots;
-                if (n3 >= fastSpots.length) {
+                if (cellIdx >= fastSpots.length) {
                     return false;
                 }
-                var fastSpot: SpotFlags = map.fastSpots[n3];
+                var fastSpot: SpotFlags = map.fastSpots[cellIdx];
                 if (fastSpot != null) {
                     if (spot > 31) {
                         high = fastSpot.high;
@@ -313,12 +313,12 @@ class LootGen {
         for (pf in this.platforms) {
             var pfLMap: LevelMap;
             pfLMap = pf.lMap;
-            var n: Int;
-            n = (pf.left : Int) - 1;
+            var prevLeft: Int;
+            prevLeft = (pf.left : Int) - 1;
             var pfWalkY: Int;
             pfWalkY = pf.walkY;
             var flag: Bool;
-            if (!(pfLMap.hasColl(n, pfWalkY))) {
+            if (!(pfLMap.hasColl(prevLeft, pfWalkY))) {
                 var pfLMap2: LevelMap;
                 pfLMap2 = pf.lMap;
                 var n2: Int;
@@ -342,14 +342,14 @@ class LootGen {
             pfLMap6 = pf.lMap;
             var wid: Int;
             wid = pfLMap6.wid;
-            var n3: Int;
-            n3 = pf.left + (pf.walkY : Int) * pfLMap6.wid;
+            var cellIdx: Int;
+            cellIdx = pf.left + (pf.walkY : Int) * pfLMap6.wid;
             var flag3: Bool;
-            if (n3 >= pfLMap6.fastSpots.length) {
+            if (cellIdx >= pfLMap6.fastSpots.length) {
                 flag3 = false;
             } else {
                 var fastSpot: SpotFlags;
-                fastSpot = pfLMap6.fastSpots[n3];
+                fastSpot = pfLMap6.fastSpots[cellIdx];
                 var spotK: Int = 5;
                 if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag3 = true; } else { flag3 = false; }
             }
@@ -357,13 +357,13 @@ class LootGen {
             if (!flag3) {
                 var pfLMap3: LevelMap;
                 pfLMap3 = pf.lMap;
-                var n4: Int;
-                n4 = (pf.left : Int) - 2 + (pf.walkY : Int) * pfLMap3.wid;
-                if (n4 >= pfLMap3.fastSpots.length) {
+                var idx: Int;
+                idx = (pf.left : Int) - 2 + (pf.walkY : Int) * pfLMap3.wid;
+                if (idx >= pfLMap3.fastSpots.length) {
                     flag4 = false;
                 } else {
                     var fastSpot2: SpotFlags;
-                    fastSpot2 = pfLMap3.fastSpots[n4];
+                    fastSpot2 = pfLMap3.fastSpots[idx];
                     var spotK2: Int = 5;
                     if (fastSpot2 != null && (spotK2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK2 != 0) { flag4 = true; } else { flag4 = false; }
                 }
@@ -374,13 +374,13 @@ class LootGen {
             if (!flag4) {
                 var pfLMap7: LevelMap;
                 pfLMap7 = pf.lMap;
-                var n5: Int;
-                n5 = pf.left + pf.wid - 1 + (pf.walkY : Int) * pfLMap7.wid;
-                if (n5 >= pfLMap7.fastSpots.length) {
+                var idx: Int;
+                idx = pf.left + pf.wid - 1 + (pf.walkY : Int) * pfLMap7.wid;
+                if (idx >= pfLMap7.fastSpots.length) {
                     flag5 = false;
                 } else {
                     var fastSpot3: SpotFlags;
-                    fastSpot3 = pfLMap7.fastSpots[n5];
+                    fastSpot3 = pfLMap7.fastSpots[idx];
                     var spotK3: Int = 5;
                     if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag5 = true; } else { flag5 = false; }
                 }
@@ -391,13 +391,13 @@ class LootGen {
             if (!flag5) {
                 var pfLMap8: LevelMap;
                 pfLMap8 = pf.lMap;
-                var n6: Int;
-                n6 = pf.left + pf.wid - 1 + 2 + (pf.walkY : Int) * pfLMap8.wid;
-                if (n6 >= pfLMap8.fastSpots.length) {
+                var idx: Int;
+                idx = pf.left + pf.wid - 1 + 2 + (pf.walkY : Int) * pfLMap8.wid;
+                if (idx >= pfLMap8.fastSpots.length) {
                     flag6 = false;
                 } else {
                     var fastSpot4: SpotFlags;
-                    fastSpot4 = pfLMap8.fastSpots[n6];
+                    fastSpot4 = pfLMap8.fastSpots[idx];
                     var spotK4: Int = 5;
                     if (fastSpot4 != null && (spotK4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK4 != 0) { flag6 = true; } else { flag6 = false; }
                 }
@@ -435,14 +435,14 @@ class LootGen {
                     if ((pf.collY : Int) - ceilY >= 4 && (pf.collY : Int) - ceilY <= 6) {
                         var pfLMap9: LevelMap;
                         pfLMap9 = pf.lMap;
-                        var n7: Int;
-                        n7 = cx2 + (pf.walkY : Int) * pfLMap9.wid;
+                        var cellIdx: Int;
+                        cellIdx = cx2 + (pf.walkY : Int) * pfLMap9.wid;
                         var flag8: Bool;
-                        if (n7 >= pfLMap9.fastSpots.length) {
+                        if (cellIdx >= pfLMap9.fastSpots.length) {
                             flag8 = false;
                         } else {
                             var fastSpot5: SpotFlags;
-                            fastSpot5 = pfLMap9.fastSpots[n7];
+                            fastSpot5 = pfLMap9.fastSpots[cellIdx];
                             var spotK5: Int = 25;
                             if (fastSpot5 != null && (spotK5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK5 != 0) { flag8 = true; } else { flag8 = false; }
                         }
@@ -450,13 +450,13 @@ class LootGen {
                         if (!flag8) {
                             var pfLMap4: LevelMap;
                             pfLMap4 = pf.lMap;
-                            var n8: Int;
-                            n8 = cx2 + (pf.walkY : Int) * pfLMap4.wid;
-                            if (n8 >= pfLMap4.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = cx2 + (pf.walkY : Int) * pfLMap4.wid;
+                            if (cellIdx >= pfLMap4.fastSpots.length) {
                                 flag9 = false;
                             } else {
                                 var fastSpot6: SpotFlags;
-                                fastSpot6 = pfLMap4.fastSpots[n8];
+                                fastSpot6 = pfLMap4.fastSpots[cellIdx];
                                 var spotK6: Int = 17;
                                 if (fastSpot6 != null && (spotK6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK6 != 0) { flag9 = true; } else { flag9 = false; }
                             }
@@ -467,13 +467,13 @@ class LootGen {
                         if (!flag9) {
                             var pfLMap10: LevelMap;
                             pfLMap10 = pf.lMap;
-                            var n9: Int;
-                            n9 = cx2 + (pf.walkY : Int) * pfLMap10.wid;
-                            if (n9 >= pfLMap10.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = cx2 + (pf.walkY : Int) * pfLMap10.wid;
+                            if (cellIdx >= pfLMap10.fastSpots.length) {
                                 flag10 = false;
                             } else {
                                 var fastSpot7: SpotFlags;
-                                fastSpot7 = pfLMap10.fastSpots[n9];
+                                fastSpot7 = pfLMap10.fastSpots[cellIdx];
                                 var spotK7: Int = 27;
                                 if (fastSpot7 != null && (spotK7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << spotK7 != 0) { flag10 = true; } else { flag10 = false; }
                             }
@@ -485,12 +485,12 @@ class LootGen {
                         }
                         var pfLMap11: LevelMap;
                         pfLMap11 = pf.lMap;
-                        var n10: Int;
-                        n10 = ceilY - 1;
+                        var aboveCeilY: Int;
+                        aboveCeilY = ceilY - 1;
                         var flag11: Bool;
-                        if ((cx2 >= 0 && cx2 < pfLMap11.wid && ceilY - 1 >= 0 && ceilY - 1 < pfLMap11.hei) && (pfLMap11.collisions[cx2 + n10 * pfLMap11.wid] & 8 != 0)) {
-                            if (pfLMap11.hasColl(cx2, n10 + 1)) {
-                                flag11 = ({ var probeY: Int = n10 - 1; cx2 >= 0 && cx2 < pfLMap11.wid && probeY >= 0 && probeY < pfLMap11.hei && pfLMap11.collisions[cx2 + probeY * pfLMap11.wid] & 512 != 0; });
+                        if ((cx2 >= 0 && cx2 < pfLMap11.wid && ceilY - 1 >= 0 && ceilY - 1 < pfLMap11.hei) && (pfLMap11.collisions[cx2 + aboveCeilY * pfLMap11.wid] & 8 != 0)) {
+                            if (pfLMap11.hasColl(cx2, aboveCeilY + 1)) {
+                                flag11 = ({ var probeY: Int = aboveCeilY - 1; cx2 >= 0 && cx2 < pfLMap11.wid && probeY >= 0 && probeY < pfLMap11.hei && pfLMap11.collisions[cx2 + probeY * pfLMap11.wid] & 512 != 0; });
                             } else {
                                 flag11 = true;
                             }
@@ -501,13 +501,13 @@ class LootGen {
                         if (!flag11) {
                             var pfLMap5: LevelMap;
                             pfLMap5 = pf.lMap;
-                            var n11: Int;
-                            n11 = cx2 - 1;
-                            var n12: Int;
-                            n12 = ceilY - 1;
-                            if ((n11 >= 0 && n11 < pfLMap5.wid && ceilY - 1 >= 0 && ceilY - 1 < pfLMap5.hei) && (pfLMap5.collisions[n11 + n12 * pfLMap5.wid] & 8 != 0)) {
-                                if (pfLMap5.hasColl(n11, n12 + 1)) {
-                                    flag12 = ({ var probeY: Int = n12 - 1; n11 >= 0 && n11 < pfLMap5.wid && probeY >= 0 && probeY < pfLMap5.hei && pfLMap5.collisions[n11 + probeY * pfLMap5.wid] & 512 != 0; });
+                            var leftCx: Int;
+                            leftCx = cx2 - 1;
+                            var aboveCeilY: Int;
+                            aboveCeilY = ceilY - 1;
+                            if ((leftCx >= 0 && leftCx < pfLMap5.wid && ceilY - 1 >= 0 && ceilY - 1 < pfLMap5.hei) && (pfLMap5.collisions[leftCx + aboveCeilY * pfLMap5.wid] & 8 != 0)) {
+                                if (pfLMap5.hasColl(leftCx, aboveCeilY + 1)) {
+                                    flag12 = ({ var probeY: Int = aboveCeilY - 1; leftCx >= 0 && leftCx < pfLMap5.wid && probeY >= 0 && probeY < pfLMap5.hei && pfLMap5.collisions[leftCx + probeY * pfLMap5.wid] & 512 != 0; });
                                 } else {
                                     flag12 = true;
                                 }
@@ -521,13 +521,13 @@ class LootGen {
                         if (!flag12) {
                             var pfLMap12: LevelMap;
                             pfLMap12 = pf.lMap;
-                            var n13: Int;
-                            n13 = cx2 + 1;
-                            var n14: Int;
-                            n14 = ceilY - 1;
-                            if ((n13 >= 0 && n13 < pfLMap12.wid && ceilY - 1 >= 0 && ceilY - 1 < pfLMap12.hei) && (pfLMap12.collisions[n13 + n14 * pfLMap12.wid] & 8 != 0)) {
-                                if (pfLMap12.hasColl(n13, n14 + 1)) {
-                                    flag13 = ({ var probeY: Int = n14 - 1; n13 >= 0 && n13 < pfLMap12.wid && probeY >= 0 && probeY < pfLMap12.hei && pfLMap12.collisions[n13 + probeY * pfLMap12.wid] & 512 != 0; });
+                            var rightCx: Int;
+                            rightCx = cx2 + 1;
+                            var aboveCeilY: Int;
+                            aboveCeilY = ceilY - 1;
+                            if ((rightCx >= 0 && rightCx < pfLMap12.wid && ceilY - 1 >= 0 && ceilY - 1 < pfLMap12.hei) && (pfLMap12.collisions[rightCx + aboveCeilY * pfLMap12.wid] & 8 != 0)) {
+                                if (pfLMap12.hasColl(rightCx, aboveCeilY + 1)) {
+                                    flag13 = ({ var probeY: Int = aboveCeilY - 1; rightCx >= 0 && rightCx < pfLMap12.wid && probeY >= 0 && probeY < pfLMap12.hei && pfLMap12.collisions[rightCx + probeY * pfLMap12.wid] & 512 != 0; });
                                 } else {
                                     flag13 = true;
                                 }
@@ -545,26 +545,26 @@ class LootGen {
                         var pfWalkY3: Int;
                         pfWalkY3 = pf.walkY;
                         var lMap: LevelMap;
-                        var n15: Int;
+                        var leftCx: Int;
                         var walkY: Int;
-                        var flag14: Bool;
+                        var tileTest: Bool;
                         if ((cx2 >= 0 && cx2 < pfLMap13.wid && pfWalkY3 >= 0 && pfWalkY3 < pfLMap13.hei) && (pfLMap13.collisions[cx2 + pfWalkY3 * pfLMap13.wid] & 16 != 0)) {
-                            flag14 = true;
+                            tileTest = true;
                         } else {
                             lMap = pf.lMap;
-                            n15 = cx2 - 1;
+                            leftCx = cx2 - 1;
                             walkY = pf.walkY;
-                            flag14 = n15 >= 0 && n15 < lMap.wid && walkY >= 0 && walkY < lMap.hei && lMap.collisions[n15 + walkY * lMap.wid] & 16 != 0;
+                            tileTest = leftCx >= 0 && leftCx < lMap.wid && walkY >= 0 && walkY < lMap.hei && lMap.collisions[leftCx + walkY * lMap.wid] & 16 != 0;
                         }
                         var flag15: Bool;
-                        if (!flag14) {
+                        if (!tileTest) {
                             var pfLMap14: LevelMap;
                             pfLMap14 = pf.lMap;
-                            var n16: Int;
-                            n16 = cx2 + 1;
+                            var rightCx: Int;
+                            rightCx = cx2 + 1;
                             var pfWalkY4: Int;
                             pfWalkY4 = pf.walkY;
-                            flag15 = n16 >= 0 && n16 < pfLMap14.wid && pfWalkY4 >= 0 && pfWalkY4 < pfLMap14.hei && pfLMap14.collisions[n16 + pfWalkY4 * pfLMap14.wid] & 16 != 0;
+                            flag15 = rightCx >= 0 && rightCx < pfLMap14.wid && pfWalkY4 >= 0 && pfWalkY4 < pfLMap14.hei && pfLMap14.collisions[rightCx + pfWalkY4 * pfLMap14.wid] & 16 != 0;
                         } else {
                             flag15 = true;
                         }
@@ -655,12 +655,12 @@ class LootGen {
 
     public function initUps(): Array<tool.InventItem> {
         var tripleUpsCnt: Int;
-        var flag: Bool;
+        var hasFlag: Bool;
         var flag2: Bool;
         var ups: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
         if (this.isBank) {
-            var n: Int = this.lInfos.tripleUps - 1;
-            tripleUpsCnt = (n < 0 ? 0 : (n > 99999 ? 99999 : n));
+            var prevTripleUps: Int = this.lInfos.tripleUps - 1;
+            tripleUpsCnt = (prevTripleUps < 0 ? 0 : (prevTripleUps > 99999 ? 99999 : prevTripleUps));
         } else {
             tripleUpsCnt = this.lInfos.tripleUps;
         }
@@ -679,23 +679,23 @@ class LootGen {
         var visualFlag: Null<Int> = null;
         var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lInfos.flagsProps;
         if (n2 != null) {
-            flag = lInfosFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
+            hasFlag = lInfosFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
         } else {
             if (lootFlag != null) {
-                flag = lInfosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
+                hasFlag = lInfosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
             } else {
                 if (gameplayFlag != null) {
-                    flag = lInfosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
+                    hasFlag = lInfosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
                 } else {
                     if (metaFlag != null) {
-                        flag = lInfosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
+                        hasFlag = lInfosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
                     } else {
-                        flag = visualFlag == null || lInfosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
+                        hasFlag = visualFlag == null || lInfosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
                     }
                 }
             }
         }
-        if (flag) {
+        if (hasFlag) {
             return concat;
         }
         var quarterUpsCount: Int = this.lInfos.quarterUpsBC3 + this.lInfos.quarterUpsBC4;
@@ -727,35 +727,35 @@ class LootGen {
             length = mLoots.length;
             var hasLoot: Bool;
             hasLoot = mLoots.length > 0;
-            var flag: Bool;
+            var noFlag: Bool;
             if (this.lInfos.group != 4) {
                 var n: Null<Int>;
                 n = 3;
                 var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                 lInfosFlagsProps = this.lInfos.flagsProps;
-                var flag2: Bool;
+                var hasFlag: Bool;
                 if (null != null) {
-                    flag2 = lInfosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = lInfosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
                 } else {
                     if (n != null) {
-                        flag2 = lInfosFlagsProps.lootFlags & 1 << cast(n, Int) != 0;
+                        hasFlag = lInfosFlagsProps.lootFlags & 1 << cast(n, Int) != 0;
                     } else {
                         if (null != null) {
-                            flag2 = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                flag2 = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                                hasFlag = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                             } else {
-                                flag2 = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                                hasFlag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                             }
                         }
                     }
                 }
-                flag = !flag2;
+                noFlag = !hasFlag;
             } else {
-                flag = false;
+                noFlag = false;
             }
-            if (flag) {
+            if (noFlag) {
                 var count: Null<Int>;
                 count = (cast Data.mob.byId.get("GenericEliteInfos") : Rows.MobRow).props.cellLoot;
                 var i: Int;
@@ -809,19 +809,19 @@ class LootGen {
                 var itemKind: tool.InventItemKind = item.kind;
                 var enumParam: String;
                 switch (itemKind) {
-                    case Weapon(enumParam22): enumParam = enumParam22;
-                    case Active(enumParam23): enumParam = enumParam23;
-                    case Talisman(enumParam24): enumParam = enumParam24;
-                    case BagItem(enumParam25): enumParam = enumParam25;
+                    case Weapon(id): enumParam = id;
+                    case Active(id): enumParam = id;
+                    case Talisman(id): enumParam = id;
+                    case BagItem(id): enumParam = id;
                     case __D_Passive: enumParam = null;
-                    case Consumable(enumParam26): enumParam = enumParam26;
-                    case PreciousLoot(enumParam27): enumParam = enumParam27;
-                    case Meta(enumParam28): enumParam = enumParam28;
-                    case Perk(enumParam29): enumParam = enumParam29;
-                    case Skin(enumParam30): enumParam = enumParam30;
-                    case Head(enumParam31): enumParam = enumParam31;
-                    case Aspect(enumParam32): enumParam = enumParam32;
-                    case BossRushStatueUnlock(enumParam33): enumParam = enumParam33;
+                    case Consumable(id): enumParam = id;
+                    case PreciousLoot(id): enumParam = id;
+                    case Meta(id): enumParam = id;
+                    case Perk(id): enumParam = id;
+                    case Skin(id): enumParam = id;
+                    case Head(id): enumParam = id;
+                    case Aspect(id): enumParam = id;
+                    case BossRushStatueUnlock(id): enumParam = id;
                     default: enumParam = "";
                 }
                 return !pr.Game.ME.bossRush.isItemDisabled(enumParam);
@@ -960,10 +960,10 @@ class LootGen {
                 var total: Float = 0.0;
                 for(mob in mobPool) {
                     var mobById: haxe.ds.StringMap<Dynamic> = Data.mob.byId;
-                    var get2: Rows.MobRow;
-                    get2 = mobById.get(mob.m.kind);
+                    var mob2: Rows.MobRow;
+                    mob2 = mobById.get(mob.m.kind);
                     var props2: Rows.MobRowProps;
-                    props2 = get2.props;
+                    props2 = mob2.props;
                     var cellCount: Null<Float> = props2.cellRatioCount;
                     var cellCount2:Null<Float> = cellCount == null ? cast 1 : cellCount;
                     total += cast(cellCount2, Float);
@@ -1483,11 +1483,11 @@ class LootGen {
         var item: tool.InventItem;
         var gems: { var gems: Array<tool.InventItem>; var realVal: Int; };
         var genData: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-        var info: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+        var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
         var lInfos: Rows.LevelRow2;
         var props: Rows.LevelRowProps;
         var genData2: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-        var info2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+        var truelleData2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
         var lInfos10: Rows.LevelRow2;
         var props2: Rows.LevelRowProps;
         var lInfos11: Rows.LevelRow2;
@@ -1525,7 +1525,7 @@ class LootGen {
         var lastLog: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }>;
         var item7: h2d.Tile;
         var isSpotValid: (({ var pf: Platform; var pt: tool.CPoint; }) -> Bool);
-        var list8: Array<{ var pf: Platform; var pt: tool.CPoint; }>;
+        var filteredSpots2: Array<{ var pf: Platform; var pt: tool.CPoint; }>;
         var filteredSpots: Array<{ var pf: Platform; var pt: tool.CPoint; }>;
         var shopItems: Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>;
         var roomGenData8: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
@@ -1673,14 +1673,14 @@ class LootGen {
                         timedMultiTreasure2 = genData.timedMultiTreasure;
                         if (timedMultiTreasure2 == true) {
                             if (Data.truelle == null) {
-                                info = null;
+                                truelleData = null;
                             } else {
-                                info = Data.truelle.byId.get("TimedDoorItemUpgradeBonus");
+                                truelleData = Data.truelle.byId.get("TimedDoorItemUpgradeBonus");
                             }
-                            if (info == null) {
+                            if (truelleData == null) {
                                 rawBonuses = null;
                             } else {
-                                rawBonuses = info.value0;
+                                rawBonuses = truelleData.value0;
                             }
                             if(this.user.br_getDifficulty()>=rawBonuses.length){
                                 rawBonuse = rawBonuses[rawBonuses.length - 1];
@@ -1731,14 +1731,14 @@ class LootGen {
                             killsMultiTreasure2 = genData2.killsMultiTreasure;
                             if (killsMultiTreasure2 == true) {
                                 if (Data.truelle == null) {
-                                    info2 = null;
+                                    truelleData2 = null;
                                 } else {
-                                    info2 = Data.truelle.byId.get("TimedDoorItemUpgradeBonus");
+                                    truelleData2 = Data.truelle.byId.get("TimedDoorItemUpgradeBonus");
                                 }
-                                if (info2 == null) {
+                                if (truelleData2 == null) {
                                     rawBonuses = null;
                                 } else {
-                                    rawBonuses = info2.value0;
+                                    rawBonuses = truelleData2.value0;
                                 }
                                 if(this.user.br_getDifficulty()>=rawBonuses.length){
                                     rawBonuse2 = rawBonuses[rawBonuses.length - 1];
@@ -1988,13 +1988,13 @@ class LootGen {
                     }
                     return false;
                 };
-                list8 = ([] : Array<{ var pf: Platform; var pt: tool.CPoint; }>);
+                filteredSpots2 = ([] : Array<{ var pf: Platform; var pt: tool.CPoint; }>);
                 for (hiddenBlockSpot in this.hiddenBlockSpots) {
                     if (isSpotValid(hiddenBlockSpot)) {
-                        list8.push(hiddenBlockSpot);
+                        filteredSpots2.push(hiddenBlockSpot);
                     }
                 }
-                filteredSpots = list8;
+                filteredSpots = filteredSpots2;
                 this.rseed = new Rand(this.baseSeed + 9);
                 rlist = new RandList(this.rseed.random, cast (null:Array<Int>));
                 rlist.add(1, 200);
@@ -2168,16 +2168,16 @@ class LootGen {
                         this.talismanPool.draw();
                     };
                 case 4:
-                    var enumParam2:String;                    var n12: Int = 0;
+                    var kindId:String;                    var n12: Int = 0;
                     while (true) {
                         if (n12 >= ups.length) {
                             break;
                         }
                         item = ups[n12];
                         n12++;
-                        enumParam2 = item.getKindId();
+                        kindId = item.getKindId();
                         var value41=(pr.Game.ME != null && pr.Game.ME.data._twitchMode && pr.Game.ME != null && pr.Game.ME.data.twitchCommunityScroll)?"TwitchAnyUp":(this.lInfos.group==4?"AllUp":"AnyUp");
-                        if (enumParam2 == value41) {
+                        if (kindId == value41) {
                             ups.remove(item);
                             break;
                         }
@@ -2243,32 +2243,32 @@ class LootGen {
                 if(noItem!=null){
                     var kind4: tool.InventItemKind = noItem.kind;
                     switch (kind4) {
-                        case Weapon(enumParam4325):
-                            item7 = Assets.getItem(enumParam4325);
-                        case Active(enumParam4326):
-                            item7 = Assets.getItem(enumParam4326);
-                        case Talisman(enumParam4327):
-                            item7 = Assets.getItem(enumParam4327);
-                        case BagItem(enumParam4328):
-                            item7 = Assets.getItem(enumParam4328);
+                        case Weapon(id):
+                            item7 = Assets.getItem(id);
+                        case Active(id):
+                            item7 = Assets.getItem(id);
+                        case Talisman(id):
+                            item7 = Assets.getItem(id);
+                        case BagItem(id):
+                            item7 = Assets.getItem(id);
                         case __D_Passive:
                             item7 = null;
-                        case Consumable(enumParam4329):
-                            item7 = Assets.getItem(enumParam4329);
-                        case PreciousLoot(enumParam4330):
-                            item7 = Assets.getItem(enumParam4330);
-                        case Meta(enumParam4331):
-                            item7 = Assets.getItem(enumParam4331);
-                        case Perk(enumParam4332):
-                            item7 = Assets.getItem(enumParam4332);
-                        case Skin(enumParam4333):
-                            item7 = Assets.getItem(enumParam4333);
-                        case Head(enumParam4334):
-                            item7 = Assets.getItem(enumParam4334);
-                        case Aspect(enumParam4335):
-                            item7 = Assets.getItem(enumParam4335);
-                        case BossRushStatueUnlock(enumParam4336):
-                            item7 = Assets.getItem(enumParam4336);
+                        case Consumable(id):
+                            item7 = Assets.getItem(id);
+                        case PreciousLoot(id):
+                            item7 = Assets.getItem(id);
+                        case Meta(id):
+                            item7 = Assets.getItem(id);
+                        case Perk(id):
+                            item7 = Assets.getItem(id);
+                        case Skin(id):
+                            item7 = Assets.getItem(id);
+                        case Head(id):
+                            item7 = Assets.getItem(id);
+                        case Aspect(id):
+                            item7 = Assets.getItem(id);
+                        case BossRushStatueUnlock(id):
+                            item7 = Assets.getItem(id);
                     }
                 } else {
                     item7 = noIcon;
@@ -2283,32 +2283,32 @@ class LootGen {
                     if(noItem!=null){
                         var kind5: tool.InventItemKind = noItem.kind;
                         switch (kind5) {
-                            case Weapon(enumParam4337):
-                                item7 = Assets.getItem(enumParam4337);
-                            case Active(enumParam4338):
-                                item7 = Assets.getItem(enumParam4338);
-                            case Talisman(enumParam4339):
-                                item7 = Assets.getItem(enumParam4339);
-                            case BagItem(enumParam4340):
-                                item7 = Assets.getItem(enumParam4340);
+                            case Weapon(id):
+                                item7 = Assets.getItem(id);
+                            case Active(id):
+                                item7 = Assets.getItem(id);
+                            case Talisman(id):
+                                item7 = Assets.getItem(id);
+                            case BagItem(id):
+                                item7 = Assets.getItem(id);
                             case __D_Passive:
                                 item7 = null;
-                            case Consumable(enumParam4341):
-                                item7 = Assets.getItem(enumParam4341);
-                            case PreciousLoot(enumParam4342):
-                                item7 = Assets.getItem(enumParam4342);
-                            case Meta(enumParam4343):
-                                item7 = Assets.getItem(enumParam4343);
-                            case Perk(enumParam4344):
-                                item7 = Assets.getItem(enumParam4344);
-                            case Skin(enumParam4345):
-                                item7 = Assets.getItem(enumParam4345);
-                            case Head(enumParam4346):
-                                item7 = Assets.getItem(enumParam4346);
-                            case Aspect(enumParam4347):
-                                item7 = Assets.getItem(enumParam4347);
-                            case BossRushStatueUnlock(enumParam4348):
-                                item7 = Assets.getItem(enumParam4348);
+                            case Consumable(id):
+                                item7 = Assets.getItem(id);
+                            case PreciousLoot(id):
+                                item7 = Assets.getItem(id);
+                            case Meta(id):
+                                item7 = Assets.getItem(id);
+                            case Perk(id):
+                                item7 = Assets.getItem(id);
+                            case Skin(id):
+                                item7 = Assets.getItem(id);
+                            case Head(id):
+                                item7 = Assets.getItem(id);
+                            case Aspect(id):
+                                item7 = Assets.getItem(id);
+                            case BossRushStatueUnlock(id):
+                                item7 = Assets.getItem(id);
                         }
                     } else {
                         item7 = noIcon;
@@ -2325,32 +2325,32 @@ class LootGen {
                 if (i != null) {
                     var i1Kind: tool.InventItemKind = i.kind;
                     switch (i1Kind) {
-                        case Weapon(enumParam4349):
-                            item7 = Assets.getItem(enumParam4349);
-                        case Active(enumParam4350):
-                            item7 = Assets.getItem(enumParam4350);
-                        case Talisman(enumParam4351):
-                            item7 = Assets.getItem(enumParam4351);
-                        case BagItem(enumParam4352):
-                            item7 = Assets.getItem(enumParam4352);
+                        case Weapon(id):
+                            item7 = Assets.getItem(id);
+                        case Active(id):
+                            item7 = Assets.getItem(id);
+                        case Talisman(id):
+                            item7 = Assets.getItem(id);
+                        case BagItem(id):
+                            item7 = Assets.getItem(id);
                         case __D_Passive:
                             item7 = null;
-                        case Consumable(enumParam4353):
-                            item7 = Assets.getItem(enumParam4353);
-                        case PreciousLoot(enumParam4354):
-                            item7 = Assets.getItem(enumParam4354);
-                        case Meta(enumParam4355):
-                            item7 = Assets.getItem(enumParam4355);
-                        case Perk(enumParam4356):
-                            item7 = Assets.getItem(enumParam4356);
-                        case Skin(enumParam4357):
-                            item7 = Assets.getItem(enumParam4357);
-                        case Head(enumParam4358):
-                            item7 = Assets.getItem(enumParam4358);
-                        case Aspect(enumParam4359):
-                            item7 = Assets.getItem(enumParam4359);
-                        case BossRushStatueUnlock(enumParam4360):
-                            item7 = Assets.getItem(enumParam4360);
+                        case Consumable(id):
+                            item7 = Assets.getItem(id);
+                        case PreciousLoot(id):
+                            item7 = Assets.getItem(id);
+                        case Meta(id):
+                            item7 = Assets.getItem(id);
+                        case Perk(id):
+                            item7 = Assets.getItem(id);
+                        case Skin(id):
+                            item7 = Assets.getItem(id);
+                        case Head(id):
+                            item7 = Assets.getItem(id);
+                        case Aspect(id):
+                            item7 = Assets.getItem(id);
+                        case BossRushStatueUnlock(id):
+                            item7 = Assets.getItem(id);
                     }
                 } else {
                     item7=noIcon;
@@ -2371,14 +2371,14 @@ class LootGen {
             return false;
         };
         var scrollMobs: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
-        var list42: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
+        var scrollMobs2: Array<{ var m: Mob; var r: Room; }> = ([] : Array<{ var m: Mob; var r: Room; }>);
         for (mob in this.mobs) {
             var mobById: haxe.ds.StringMap<Dynamic> = Data.mob.byId;
             if ((cast mobById.get(mob.m.kind) : Rows.MobRow).canBeElite && !mob.m.inShrine && !mob.m.inEgg && !mob.m.inStone && !mob.m.boss && canHostScroll(mob.r)) {
-                list42.push(mob);
+                scrollMobs2.push(mob);
             }
         }
-        scrollMobs = list42;
+        scrollMobs = scrollMobs2;
         var scrollMobsCount=0;
         for (i in ups) {
             var tries: Int = 100;
@@ -2389,32 +2389,32 @@ class LootGen {
                     if(noItem!=null){
                         var kind6: tool.InventItemKind = noItem.kind;
                         switch (kind6) {
-                            case Weapon(enumParam4361):
-                                item7 = Assets.getItem(enumParam4361);
-                            case Active(enumParam4362):
-                                item7 = Assets.getItem(enumParam4362);
-                            case Talisman(enumParam4363):
-                                item7 = Assets.getItem(enumParam4363);
-                            case BagItem(enumParam4364):
-                                item7 = Assets.getItem(enumParam4364);
+                            case Weapon(id):
+                                item7 = Assets.getItem(id);
+                            case Active(id):
+                                item7 = Assets.getItem(id);
+                            case Talisman(id):
+                                item7 = Assets.getItem(id);
+                            case BagItem(id):
+                                item7 = Assets.getItem(id);
                             case __D_Passive:
                                 item7 = null;
-                            case Consumable(enumParam4365):
-                                item7 = Assets.getItem(enumParam4365);
-                            case PreciousLoot(enumParam4366):
-                                item7 = Assets.getItem(enumParam4366);
-                            case Meta(enumParam4367):
-                                item7 = Assets.getItem(enumParam4367);
-                            case Perk(enumParam4368):
-                                item7 = Assets.getItem(enumParam4368);
-                            case Skin(enumParam4369):
-                                item7 = Assets.getItem(enumParam4369);
-                            case Head(enumParam4370):
-                                item7 = Assets.getItem(enumParam4370);
-                            case Aspect(enumParam4371):
-                                item7 = Assets.getItem(enumParam4371);
-                            case BossRushStatueUnlock(enumParam4372):
-                                item7 = Assets.getItem(enumParam4372);
+                            case Consumable(id):
+                                item7 = Assets.getItem(id);
+                            case PreciousLoot(id):
+                                item7 = Assets.getItem(id);
+                            case Meta(id):
+                                item7 = Assets.getItem(id);
+                            case Perk(id):
+                                item7 = Assets.getItem(id);
+                            case Skin(id):
+                                item7 = Assets.getItem(id);
+                            case Head(id):
+                                item7 = Assets.getItem(id);
+                            case Aspect(id):
+                                item7 = Assets.getItem(id);
+                            case BossRushStatueUnlock(id):
+                                item7 = Assets.getItem(id);
                         }
                     } else {
                         item7 = noIcon;
@@ -2436,32 +2436,32 @@ class LootGen {
                             var kind2: tool.InventItemKind;
                             kind2=noItem.kind;
                             switch (kind2) {
-                                case Weapon(enumParam248):
-                                    item15 = Assets.getItem(enumParam248);
-                                case Active(enumParam249):
-                                    item15 = Assets.getItem(enumParam249);
-                                case Talisman(enumParam250):
-                                    item15 = Assets.getItem(enumParam250);
-                                case BagItem(enumParam251):
-                                    item15 = Assets.getItem(enumParam251);
+                                case Weapon(id):
+                                    item15 = Assets.getItem(id);
+                                case Active(id):
+                                    item15 = Assets.getItem(id);
+                                case Talisman(id):
+                                    item15 = Assets.getItem(id);
+                                case BagItem(id):
+                                    item15 = Assets.getItem(id);
                                 case __D_Passive:
                                     item15 = null;
-                                case Consumable(enumParam252):
-                                    item15 = Assets.getItem(enumParam252);
-                                case PreciousLoot(enumParam253):
-                                    item15 = Assets.getItem(enumParam253);
-                                case Meta(enumParam254):
-                                    item15 = Assets.getItem(enumParam254);
-                                case Perk(enumParam255):
-                                    item15 = Assets.getItem(enumParam255);
-                                case Skin(enumParam256):
-                                    item15 = Assets.getItem(enumParam256);
-                                case Head(enumParam257):
-                                    item15 = Assets.getItem(enumParam257);
-                                case Aspect(enumParam258):
-                                    item15 = Assets.getItem(enumParam258);
-                                case BossRushStatueUnlock(enumParam259):
-                                    item15 = Assets.getItem(enumParam259);
+                                case Consumable(id):
+                                    item15 = Assets.getItem(id);
+                                case PreciousLoot(id):
+                                    item15 = Assets.getItem(id);
+                                case Meta(id):
+                                    item15 = Assets.getItem(id);
+                                case Perk(id):
+                                    item15 = Assets.getItem(id);
+                                case Skin(id):
+                                    item15 = Assets.getItem(id);
+                                case Head(id):
+                                    item15 = Assets.getItem(id);
+                                case Aspect(id):
+                                    item15 = Assets.getItem(id);
+                                case BossRushStatueUnlock(id):
+                                    item15 = Assets.getItem(id);
                             }
                         } else {
                             item15=noIcon;
@@ -2495,32 +2495,32 @@ class LootGen {
                         if (i != null) {
                             var kind3: tool.InventItemKind = i.kind;
                             switch (kind3) {
-                                case Weapon(enumParam113):
-                                    item8 = Assets.getItem(enumParam113);
-                                case Active(enumParam114):
-                                    item8 = Assets.getItem(enumParam114);
-                                case Talisman(enumParam115):
-                                    item8 = Assets.getItem(enumParam115);
-                                case BagItem(enumParam116):
-                                    item8 = Assets.getItem(enumParam116);
+                                case Weapon(id):
+                                    item8 = Assets.getItem(id);
+                                case Active(id):
+                                    item8 = Assets.getItem(id);
+                                case Talisman(id):
+                                    item8 = Assets.getItem(id);
+                                case BagItem(id):
+                                    item8 = Assets.getItem(id);
                                 case __D_Passive:
                                     item8 = null;
-                                case Consumable(enumParam117):
-                                    item8 = Assets.getItem(enumParam117);
-                                case PreciousLoot(enumParam118):
-                                    item8 = Assets.getItem(enumParam118);
-                                case Meta(enumParam119):
-                                    item8 = Assets.getItem(enumParam119);
-                                case Perk(enumParam120):
-                                    item8 = Assets.getItem(enumParam120);
-                                case Skin(enumParam121):
-                                    item8 = Assets.getItem(enumParam121);
-                                case Head(enumParam122):
-                                    item8 = Assets.getItem(enumParam122);
-                                case Aspect(enumParam123):
-                                    item8 = Assets.getItem(enumParam123);
-                                case BossRushStatueUnlock(enumParam124):
-                                    item8 = Assets.getItem(enumParam124);
+                                case Consumable(id):
+                                    item8 = Assets.getItem(id);
+                                case PreciousLoot(id):
+                                    item8 = Assets.getItem(id);
+                                case Meta(id):
+                                    item8 = Assets.getItem(id);
+                                case Perk(id):
+                                    item8 = Assets.getItem(id);
+                                case Skin(id):
+                                    item8 = Assets.getItem(id);
+                                case Head(id):
+                                    item8 = Assets.getItem(id);
+                                case Aspect(id):
+                                    item8 = Assets.getItem(id);
+                                case BossRushStatueUnlock(id):
+                                    item8 = Assets.getItem(id);
                             }
                         } else {
                             item8=noIcon;
@@ -2658,35 +2658,35 @@ class LootGen {
                             var item: tool.InventItem = null;
                             if (this.user != null) {
                                 var all:Array<Rows.ItemRow2>=[];for(item9 in (cast Data.item.all:Array<Rows.ItemRow2>)){var flag5:Bool;if(item9.droppable&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked(item9.id))&&owner.user.itemMeta.hasUnlockedItem(item9.id)&&(item9.group==1||item9.group==3||item9.group==0)){var roomLoots:Array<RoomLoot>=[];for(loot2 in room.loots){var flag6:Bool;switch(loot2){
-                                                case FreeItem(enumParam4375,enumParam4374,var2899,check):var enumParam4:String;switch(var2899.kind){
-                                                    case Weapon(enumParam4376):
-                                                        enumParam4 = enumParam4376;
-                                                    case Active(enumParam4377):
-                                                        enumParam4 = enumParam4377;
-                                                    case Talisman(enumParam4378):
-                                                        enumParam4 = enumParam4378;
-                                                    case BagItem(enumParam4379):
-                                                        enumParam4 = enumParam4379;
+                                                case FreeItem(enumParam4375,enumParam4374,var2899,check):var kindId:String;switch(var2899.kind){
+                                                    case Weapon(id):
+                                                        kindId = id;
+                                                    case Active(id):
+                                                        kindId = id;
+                                                    case Talisman(id):
+                                                        kindId = id;
+                                                    case BagItem(id):
+                                                        kindId = id;
                                                     case __D_Passive:
-                                                        enumParam4 = null;
-                                                    case Consumable(enumParam4380):
-                                                        enumParam4 = enumParam4380;
-                                                    case PreciousLoot(enumParam4381):
-                                                        enumParam4 = enumParam4381;
-                                                    case Meta(enumParam4382):
-                                                        enumParam4 = enumParam4382;
-                                                    case Perk(enumParam4383):
-                                                        enumParam4 = enumParam4383;
-                                                    case Skin(enumParam4384):
-                                                        enumParam4 = enumParam4384;
-                                                    case Head(enumParam4385):
-                                                        enumParam4 = enumParam4385;
-                                                    case Aspect(enumParam4386):
-                                                        enumParam4 = enumParam4386;
-                                                    case BossRushStatueUnlock(enumParam4387):
-                                                        enumParam4 = enumParam4387;
+                                                        kindId = null;
+                                                    case Consumable(id):
+                                                        kindId = id;
+                                                    case PreciousLoot(id):
+                                                        kindId = id;
+                                                    case Meta(id):
+                                                        kindId = id;
+                                                    case Perk(id):
+                                                        kindId = id;
+                                                    case Skin(id):
+                                                        kindId = id;
+                                                    case Head(id):
+                                                        kindId = id;
+                                                    case Aspect(id):
+                                                        kindId = id;
+                                                    case BossRushStatueUnlock(id):
+                                                        kindId = id;
                                                 }
-                                                flag6 = enumParam4 == item9.id && cx == enumParam4375;
+                                                flag6 = kindId == item9.id && cx == enumParam4375;
                                                 default:
                                                     flag6 = false;
                                             }
@@ -2767,7 +2767,7 @@ class LootGen {
                             }}
                     case "StartCC":
                         if(this.user!=null&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked("RandomCC"))&&(this.user.itemMeta.hasUnlockedItem("RandomCC")||this.lInfos.group==4)&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).getPreset()!=CGPreset.GlassNinja)&&armoryCheck){
-                            var all:Array<Rows.ItemRow2>=[];for(e in (cast Data.item.all:Array<Rows.ItemRow2>)){if(e.droppable&&e.group==4&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked(e.id))&&(owner.armory||!level.LootGen.isDualWeapon(e)||(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null))&&(owner.user==null||owner.user.itemMeta.hasUnlockedItem(e.id)||owner.lInfos.group==4)){var canDrop=function():Bool{ var enumParam3: String; var lInfosGroup: Int = owner.lInfos.group; if (lInfosGroup != 4) { return true; } for (regLoot in owner.regLoots) { var iKind: tool.InventItemKind; iKind = regLoot.i.kind; switch (iKind) { case Weapon(enumParam35): enumParam3 = enumParam35; case Active(enumParam36): enumParam3 = enumParam36; case Talisman(enumParam37): enumParam3 = enumParam37; case BagItem(enumParam38): enumParam3 = enumParam38; case __D_Passive: enumParam3 = null; case Consumable(enumParam39): enumParam3 = enumParam39; case PreciousLoot(enumParam40): enumParam3 = enumParam40; case Meta(enumParam41): enumParam3 = enumParam41; case Perk(enumParam42): enumParam3 = enumParam42; case Skin(enumParam43): enumParam3 = enumParam43; case Head(enumParam44): enumParam3 = enumParam44; case Aspect(enumParam45): enumParam3 = enumParam45; case BossRushStatueUnlock(enumParam46): enumParam3 = enumParam46; } if (enumParam3 == e.id) { return false; } } return true;};if(canDrop()){all.push(e);}}}var allItems:Array<tool.InventItem>=[];for(ent in all)allItems.push(tool.InventItem.fromItem(ent.id,null));var dh=new tool.DecisionHelper<tool.InventItem>(allItems);dh.score(function(candidate)return !owner.isUnique(candidate)?-10.0:0.0);dh.score(function(candidate)return owner.rseed.rand());item=dh.getBest();
+                            var all:Array<Rows.ItemRow2>=[];for(e in (cast Data.item.all:Array<Rows.ItemRow2>)){if(e.droppable&&e.group==4&&(!(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)||!((pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null)?pr.Game.ME.data.cgData:null).itemIsLocked(e.id))&&(owner.armory||!level.LootGen.isDualWeapon(e)||(pr.Game.ME!=null&&pr.Game.ME.data.cgData!=null))&&(owner.user==null||owner.user.itemMeta.hasUnlockedItem(e.id)||owner.lInfos.group==4)){var canDrop=function():Bool{ var kindId: String; var lInfosGroup: Int = owner.lInfos.group; if (lInfosGroup != 4) { return true; } for (regLoot in owner.regLoots) { var iKind: tool.InventItemKind; iKind = regLoot.i.kind; switch (iKind) { case Weapon(id): kindId = id; case Active(id): kindId = id; case Talisman(id): kindId = id; case BagItem(id): kindId = id; case __D_Passive: kindId = null; case Consumable(id): kindId = id; case PreciousLoot(id): kindId = id; case Meta(id): kindId = id; case Perk(id): kindId = id; case Skin(id): kindId = id; case Head(id): kindId = id; case Aspect(id): kindId = id; case BossRushStatueUnlock(id): kindId = id; } if (kindId == e.id) { return false; } } return true;};if(canDrop()){all.push(e);}}}var allItems:Array<tool.InventItem>=[];for(ent in all)allItems.push(tool.InventItem.fromItem(ent.id,null));var dh=new tool.DecisionHelper<tool.InventItem>(allItems);dh.score(function(candidate)return !owner.isUnique(candidate)?-10.0:0.0);dh.score(function(candidate)return owner.rseed.rand());item=dh.getBest();
                             if (item != null) {
                                 this.finalizeItem(item, null, (null:Room), null);
                                 item.addAffix("StartItem");
@@ -2821,17 +2821,17 @@ class LootGen {
                     if (r <= 0.0) {
                         continue;
                     }
-                    var upLoots:Array<{var i:tool.InventItem;var r:Room;var tags:haxe.ds.StringMap<Dynamic>;}> = [];for(info33 in this.regLoots){if (info33.i.getUpgradeLevel() <= up && info33.i.canReceiveAffix("QualityUp") && !info33.i.hasAffix("Legendary") && !info33.i.hasAffix("Cursed") && !info33.i.hasTag("RustyItem") && !info33.i.hasTag("DualWeaponOffhand") && (maxUpLevelOnStartItems >= up || !info33.i.hasAffix("StartItem"))) {upLoots.push(info33);}}Lib.shuffleArray(upLoots,this.rseed.random);var n=Std.int(r*upLoots.length);
+                    var upLoots:Array<{var i:tool.InventItem;var r:Room;var tags:haxe.ds.StringMap<Dynamic>;}> = [];for(regLoot in this.regLoots){if (regLoot.i.getUpgradeLevel() <= up && regLoot.i.canReceiveAffix("QualityUp") && !regLoot.i.hasAffix("Legendary") && !regLoot.i.hasAffix("Cursed") && !regLoot.i.hasTag("RustyItem") && !regLoot.i.hasTag("DualWeaponOffhand") && (maxUpLevelOnStartItems >= up || !regLoot.i.hasAffix("StartItem"))) {upLoots.push(regLoot);}}Lib.shuffleArray(upLoots,this.rseed.random);var n=Std.int(r*upLoots.length);
                     {var value55="Applying upgrade "+up+" ("+Lang.getRawItemUpgradeSuffix(up,false)+") to "+n+"/"+upLoots.length+" items (";
                         value56 = r * 100.0;
-                        var digits:Null<Int>=1;if(digits==null)digits=2;var value14=cast(digits,Int);
-                        if (value14 <= 0) {
+                        var digits:Null<Int>=1;if(digits==null)digits=2;var digits2=cast(digits,Int);
+                        if (digits2 <= 0) {
                             value57 = (value56 > 0.0 ? value56 + 0.5 : (value56 < 0.0 ? value56 - 0.5 : 0.0));
                             var value3 = Std.int(value57);
                             value58 = value3;
                             value59 = value58;
                         } else {
-                            var value61=Math.pow(10.0,value14);
+                            var value61=Math.pow(10.0,digits2);
                             value62 = value56 * value61;
                             value63 = (value62 > 0.0 ? value62 + 0.5 : (value62 < 0.0 ? value62 - 0.5 : 0.0));
                             var value3 = Std.int(value63);
@@ -2846,32 +2846,32 @@ class LootGen {
                         if(noItem!=null){
                             kind = noItem.kind;
                             switch (kind) {
-                                case Weapon(enumParam4415):
-                                    item7 = Assets.getItem(enumParam4415);
-                                case Active(enumParam4416):
-                                    item7 = Assets.getItem(enumParam4416);
-                                case Talisman(enumParam4417):
-                                    item7 = Assets.getItem(enumParam4417);
-                                case BagItem(enumParam4418):
-                                    item7 = Assets.getItem(enumParam4418);
+                                case Weapon(id):
+                                    item7 = Assets.getItem(id);
+                                case Active(id):
+                                    item7 = Assets.getItem(id);
+                                case Talisman(id):
+                                    item7 = Assets.getItem(id);
+                                case BagItem(id):
+                                    item7 = Assets.getItem(id);
                                 case __D_Passive:
                                     item7 = null;
-                                case Consumable(enumParam4419):
-                                    item7 = Assets.getItem(enumParam4419);
-                                case PreciousLoot(enumParam4420):
-                                    item7 = Assets.getItem(enumParam4420);
-                                case Meta(enumParam4421):
-                                    item7 = Assets.getItem(enumParam4421);
-                                case Perk(enumParam4422):
-                                    item7 = Assets.getItem(enumParam4422);
-                                case Skin(enumParam4423):
-                                    item7 = Assets.getItem(enumParam4423);
-                                case Head(enumParam4424):
-                                    item7 = Assets.getItem(enumParam4424);
-                                case Aspect(enumParam4425):
-                                    item7 = Assets.getItem(enumParam4425);
-                                case BossRushStatueUnlock(enumParam4426):
-                                    item7 = Assets.getItem(enumParam4426);
+                                case Consumable(id):
+                                    item7 = Assets.getItem(id);
+                                case PreciousLoot(id):
+                                    item7 = Assets.getItem(id);
+                                case Meta(id):
+                                    item7 = Assets.getItem(id);
+                                case Perk(id):
+                                    item7 = Assets.getItem(id);
+                                case Skin(id):
+                                    item7 = Assets.getItem(id);
+                                case Head(id):
+                                    item7 = Assets.getItem(id);
+                                case Aspect(id):
+                                    item7 = Assets.getItem(id);
+                                case BossRushStatueUnlock(id):
+                                    item7 = Assets.getItem(id);
                             }
                         } else {
                             item7 = tile2;
@@ -2927,8 +2927,8 @@ class LootGen {
                 item.addAffix("Cursed");
             }
             if (item.canReceiveAffix("QualityUp")) {
-                var n: Int = (this.user.br_hasDifficultyBonus() ? Std.int(cast 3) : Std.int(cast 2));
-                this.upgradeAndRerollItem(item, n);
+                var upLevel: Int = (this.user.br_hasDifficultyBonus() ? Std.int(cast 3) : Std.int(cast 2));
+                this.upgradeAndRerollItem(item, upLevel);
             }
             content.push(item);
         } else {
@@ -2964,8 +2964,8 @@ class LootGen {
 
     public function fillSpecificLoreRoomTemplateWithLoots(room: Room): Void {
         var item: tool.InventItem;
-        var value: Float;
-        var value2: Float;
+        var cellIdx: Float;
+        var prevItemCount: Float;
         var roomRTemplate: String = room.rTemplate;
         switch (roomRTemplate) {
             case "TumulusSalleTresor":
@@ -2990,9 +2990,9 @@ class LootGen {
                         continue;
                     }
                     this.finalizeLegendaryItem(item, Std.int(cast 2), (null : level.Room), null);
-                    value = Std.int(rect.cx + rect.wid * 0.5);
-                    value2 = items.length - 1;
-                    this.addFreeItemAt(room, Std.int(value - wid * 0.5 + wid * j / (value2 < 1.0 ? 1.0 : value2)), rect.cy + rect.hei - 1, item, true);
+                    cellIdx = Std.int(rect.cx + rect.wid * 0.5);
+                    prevItemCount = items.length - 1;
+                    this.addFreeItemAt(room, Std.int(cellIdx - wid * 0.5 + wid * j / (prevItemCount < 1.0 ? 1.0 : prevItemCount)), rect.cy + rect.hei - 1, item, true);
                     j++;
                 }
         }
@@ -3143,8 +3143,8 @@ class LootGen {
                                                     }
                                                     var value2: Float;
                                                     value2 = cValue5 * value;
-                                                    var value3: Float = (Type.typeof(cValue4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                                                    cValue2 = value3;
+                                                    var cValue: Float = (Type.typeof(cValue4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
+                                                    cValue2 = cValue;
                                                 }
                                             } else {
                                                 if (rangeRng == null) {
@@ -3316,9 +3316,9 @@ class LootGen {
             if (item2.droppable) {
                 var group: Int = item2.group;
                 if (prevIi._itemData == null) {
-                    var enumParam:String;                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                    enumParam = prevIi.getKindId();
-                    prevIi._itemData = dataItem.byId.get(enumParam);
+                    var kindId:String;                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    kindId = prevIi.getKindId();
+                    prevIi._itemData = dataItem.byId.get(kindId);
                 }
                 flag = group == prevIi._itemData.group;
             } else {
@@ -3326,36 +3326,36 @@ class LootGen {
             }
             var flag2: Bool;
             if (flag) {
-                var enumParam:String;            var prevIiKind2: tool.InventItemKind = prevIi.kind;
+                var kindId:String;            var prevIiKind2: tool.InventItemKind = prevIi.kind;
                 switch (prevIiKind2) {
-                    case Weapon(enumParam271):
-                        enumParam = enumParam271;
-                    case Active(enumParam272):
-                        enumParam = enumParam272;
-                    case Talisman(enumParam273):
-                        enumParam = enumParam273;
-                    case BagItem(enumParam274):
-                        enumParam = enumParam274;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam275):
-                        enumParam = enumParam275;
-                    case PreciousLoot(enumParam276):
-                        enumParam = enumParam276;
-                    case Meta(enumParam277):
-                        enumParam = enumParam277;
-                    case Perk(enumParam278):
-                        enumParam = enumParam278;
-                    case Skin(enumParam279):
-                        enumParam = enumParam279;
-                    case Head(enumParam280):
-                        enumParam = enumParam280;
-                    case Aspect(enumParam281):
-                        enumParam = enumParam281;
-                    case BossRushStatueUnlock(enumParam282):
-                        enumParam = enumParam282;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                flag2 = item2.id != enumParam;
+                flag2 = item2.id != kindId;
             } else {
                 flag2 = false;
             }
@@ -3540,18 +3540,18 @@ class LootGen {
                 level.LootGen.LAST_LOG.push({ icon: null, str: " >>> WARNING: " + Std.string(obj), c: 12658701 });
             } else {
                 var pfLMap: LevelMap = s.pf.lMap;
-                var n2: Int = s.pt.cx - 1;
+                var leftPtCx: Int = s.pt.cx - 1;
                 var ptCy: Int = s.pt.cy;
-                var flag: Bool = (n2 >= 0 && n2 < pfLMap.wid && ptCy >= 0 && ptCy < pfLMap.hei ? pfLMap.collisions[n2 + ptCy * pfLMap.wid] & 1 != 0 : true);
+                var hasCollBit: Bool = (leftPtCx >= 0 && leftPtCx < pfLMap.wid && ptCy >= 0 && ptCy < pfLMap.hei ? pfLMap.collisions[leftPtCx + ptCy * pfLMap.wid] & 1 != 0 : true);
                 var inGround: Bool;
-                if (flag) {
+                if (hasCollBit) {
                     var pfLMap2: LevelMap;
                     pfLMap2 = s.pf.lMap;
-                    var n3: Int;
-                    n3 = s.pt.cx + 1;
+                    var rightPtCx: Int;
+                    rightPtCx = s.pt.cx + 1;
                     var ptCy2: Int;
                     ptCy2 = s.pt.cy;
-                    inGround = pfLMap2.hasColl(n3, ptCy2);
+                    inGround = pfLMap2.hasColl(rightPtCx, ptCy2);
                 } else {
                     inGround = false;
                 }
@@ -3589,12 +3589,12 @@ class LootGen {
                 r.loots.push(RoomLoot.HiddenBlock(s.pt.cx, y, dir, i));
                 var tmp: Array<{ var pf: Platform; var pt: tool.CPoint; }> = ([] : Array<{ var pf: Platform; var pt: tool.CPoint; }>);
                 for (spot in this.hiddenBlockSpots) {
-                    var flag3: Bool;
+                    var tooFar: Bool;
                     if (spot != s) {
                         var pt2: tool.CPoint = spot.pt;
                         var otherPt: tool.CPoint = null;
                         var ptCx: Null<Float> = (s.pt.cx : Float);
-                        var value: Float;
+                        var dist: Float;
                         if (otherPt != null) {
                             var cx2: Float;
                             cx2 = pt2.cx;
@@ -3604,7 +3604,7 @@ class LootGen {
                             cx3 = otherPt.cx;
                             var cy2: Float;
                             cy2 = otherPt.cy;
-                            value = Math.sqrt((cx2 - cx3) * (cx2 - cx3) + (cy3 - cy2) * (cy3 - cy2));
+                            dist = Math.sqrt((cx2 - cx3) * (cx2 - cx3) + (cy3 - cy2) * (cy3 - cy2));
                         } else {
                             var cx4: Float;
                             cx4 = pt2.cx;
@@ -3614,13 +3614,13 @@ class LootGen {
                             ptCx4 = cast(ptCx, Float);
                             var value2: Float;
                             value2 = y;
-                            value = Math.sqrt((cx4 - ptCx4) * (cx4 - ptCx4) + (cy4 - value2) * (cy4 - value2));
+                            dist = Math.sqrt((cx4 - ptCx4) * (cx4 - ptCx4) + (cy4 - value2) * (cy4 - value2));
                         }
-                        flag3 = value > 7.0;
+                        tooFar = dist > 7.0;
                     } else {
-                        flag3 = false;
+                        tooFar = false;
                     }
-                    if (flag3) {
+                    if (tooFar) {
                         tmp.push(spot);
                     }
                 }
@@ -3629,12 +3629,12 @@ class LootGen {
                 } else {
                     var tmp: Array<{ var pf: Platform; var pt: tool.CPoint; }> = ([] : Array<{ var pf: Platform; var pt: tool.CPoint; }>);
                     for (spot2 in this.hiddenBlockSpots) {
-                        var flag4: Bool;
+                        var tooFar: Bool;
                         if (spot2 != s) {
                             var pt3: tool.CPoint = spot2.pt;
                             var otherPt2: tool.CPoint = null;
                             var ptCx3: Null<Float> = (s.pt.cx : Float);
-                            var value3: Float;
+                            var dist: Float;
                             if (otherPt2 != null) {
                                 var cx5: Float;
                                 cx5 = pt3.cx;
@@ -3644,7 +3644,7 @@ class LootGen {
                                 cx6 = otherPt2.cx;
                                 var cy6: Float;
                                 cy6 = otherPt2.cy;
-                                value3 = Math.sqrt((cx5 - cx6) * (cx5 - cx6) + (cy5 - cy6) * (cy5 - cy6));
+                                dist = Math.sqrt((cx5 - cx6) * (cx5 - cx6) + (cy5 - cy6) * (cy5 - cy6));
                             } else {
                                 var cx7: Float;
                                 cx7 = pt3.cx;
@@ -3654,13 +3654,13 @@ class LootGen {
                                 ptCx5 = cast(ptCx3, Float);
                                 var value4: Float;
                                 value4 = y;
-                                value3 = Math.sqrt((cx7 - ptCx5) * (cx7 - ptCx5) + (cy7 - value4) * (cy7 - value4));
+                                dist = Math.sqrt((cx7 - ptCx5) * (cx7 - ptCx5) + (cy7 - value4) * (cy7 - value4));
                             }
-                            flag4 = value3 > 3.0;
+                            tooFar = dist > 3.0;
                         } else {
-                            flag4 = false;
+                            tooFar = false;
                         }
-                        if (flag4) {
+                        if (tooFar) {
                             tmp.push(spot2);
                         }
                     }
@@ -3686,11 +3686,11 @@ class LootGen {
     public function addItemInHiddenBlockAt(map: LevelMap, i: tool.InventItem, cx: Int, cy: Int): Void {
         var r: Room = map.getRoomAt(cx, cy);
         var dir: Int = (map.hasColl(cx + 1, cy) ? -1 : 1);
-        var n: Int = cx - 1;
+        var leftCx: Int = cx - 1;
         var hasColl: Bool;
-        if (!(map.hasColl(n, cy + 1))) {
-            var n2: Int = cx - 1;
-            hasColl = map.hasColl(n2, cy + 2);
+        if (!(map.hasColl(leftCx, cy + 1))) {
+            var leftCx: Int = cx - 1;
+            hasColl = map.hasColl(leftCx, cy + 2);
         } else {
             hasColl = true;
         }
@@ -3742,32 +3742,32 @@ class LootGen {
         if (alt != null) {
             var altKind: tool.InventItemKind = alt.kind;
             switch (altKind) {
-                case Weapon(enumParam143):
-                    item = Assets.getItem(enumParam143);
-                case Active(enumParam144):
-                    item = Assets.getItem(enumParam144);
-                case Talisman(enumParam145):
-                    item = Assets.getItem(enumParam145);
-                case BagItem(enumParam146):
-                    item = Assets.getItem(enumParam146);
+                case Weapon(id):
+                    item = Assets.getItem(id);
+                case Active(id):
+                    item = Assets.getItem(id);
+                case Talisman(id):
+                    item = Assets.getItem(id);
+                case BagItem(id):
+                    item = Assets.getItem(id);
                 case __D_Passive:
                     item = null;
-                case Consumable(enumParam147):
-                    item = Assets.getItem(enumParam147);
-                case PreciousLoot(enumParam148):
-                    item = Assets.getItem(enumParam148);
-                case Meta(enumParam149):
-                    item = Assets.getItem(enumParam149);
-                case Perk(enumParam150):
-                    item = Assets.getItem(enumParam150);
-                case Skin(enumParam151):
-                    item = Assets.getItem(enumParam151);
-                case Head(enumParam152):
-                    item = Assets.getItem(enumParam152);
-                case Aspect(enumParam153):
-                    item = Assets.getItem(enumParam153);
-                case BossRushStatueUnlock(enumParam154):
-                    item = Assets.getItem(enumParam154);
+                case Consumable(id):
+                    item = Assets.getItem(id);
+                case PreciousLoot(id):
+                    item = Assets.getItem(id);
+                case Meta(id):
+                    item = Assets.getItem(id);
+                case Perk(id):
+                    item = Assets.getItem(id);
+                case Skin(id):
+                    item = Assets.getItem(id);
+                case Head(id):
+                    item = Assets.getItem(id);
+                case Aspect(id):
+                    item = Assets.getItem(id);
+                case BossRushStatueUnlock(id):
+                    item = Assets.getItem(id);
             }
         } else {
             item = noIcon;
@@ -3821,7 +3821,7 @@ class LootGen {
     }
 
     public function addFreeItemAt(r: Room, cx: Int, cy: Int, i: tool.InventItem, onAltar: Null<Bool> = false): Void {
-        var flag: Bool;
+        var hasTier: Bool;
         var tierColor: Int;
         var tier: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
         var options: Options;
@@ -3857,11 +3857,11 @@ class LootGen {
         var obj3: Dynamic = i.toString();
         var noIcon: h2d.Tile = null;
         if (i.getItemData().tier1 == null) {
-            flag = i.getItemData().tier2 != null;
+            hasTier = i.getItemData().tier2 != null;
         } else {
-            flag = true;
+            hasTier = true;
         }
-        if (flag) {
+        if (hasTier) {
             if (i.getItemData().tier1 == null) {
                 tierColor = 11648214;
             } else {
@@ -3894,32 +3894,32 @@ class LootGen {
         if (i != null) {
             var iKind5: tool.InventItemKind = i.kind;
             switch (iKind5) {
-                case Weapon(enumParam323):
-                    item = Assets.getItem(enumParam323);
-                case Active(enumParam324):
-                    item = Assets.getItem(enumParam324);
-                case Talisman(enumParam325):
-                    item = Assets.getItem(enumParam325);
-                case BagItem(enumParam326):
-                    item = Assets.getItem(enumParam326);
+                case Weapon(id):
+                    item = Assets.getItem(id);
+                case Active(id):
+                    item = Assets.getItem(id);
+                case Talisman(id):
+                    item = Assets.getItem(id);
+                case BagItem(id):
+                    item = Assets.getItem(id);
                 case __D_Passive:
                     item = null;
-                case Consumable(enumParam327):
-                    item = Assets.getItem(enumParam327);
-                case PreciousLoot(enumParam328):
-                    item = Assets.getItem(enumParam328);
-                case Meta(enumParam329):
-                    item = Assets.getItem(enumParam329);
-                case Perk(enumParam330):
-                    item = Assets.getItem(enumParam330);
-                case Skin(enumParam331):
-                    item = Assets.getItem(enumParam331);
-                case Head(enumParam332):
-                    item = Assets.getItem(enumParam332);
-                case Aspect(enumParam333):
-                    item = Assets.getItem(enumParam333);
-                case BossRushStatueUnlock(enumParam334):
-                    item = Assets.getItem(enumParam334);
+                case Consumable(id):
+                    item = Assets.getItem(id);
+                case PreciousLoot(id):
+                    item = Assets.getItem(id);
+                case Meta(id):
+                    item = Assets.getItem(id);
+                case Perk(id):
+                    item = Assets.getItem(id);
+                case Skin(id):
+                    item = Assets.getItem(id);
+                case Head(id):
+                    item = Assets.getItem(id);
+                case Aspect(id):
+                    item = Assets.getItem(id);
+                case BossRushStatueUnlock(id):
+                    item = Assets.getItem(id);
             }
         } else {
             item = noIcon;
@@ -3960,9 +3960,9 @@ class LootGen {
         for (pf in pfs) {
             var flag: Bool;
             if (pf.wid >= 2) {
-                var n: Int;
-                n = pf.wid - pf.occupiedCount;
-                flag = (n < 0 ? 0 : n) < 2;
+                var diff: Int;
+                diff = pf.wid - pf.occupiedCount;
+                flag = (diff < 0 ? 0 : diff) < 2;
             } else {
                 flag = true;
             }
@@ -3979,14 +3979,14 @@ class LootGen {
                 rMap6 = r.map;
                 var wid2: Int;
                 wid2 = rMap6.wid;
-                var n2: Int;
-                n2 = cx + pf.walkY * rMap6.wid;
+                var cellIdx: Int;
+                cellIdx = cx + pf.walkY * rMap6.wid;
                 var flag2: Bool;
-                if (n2 >= rMap6.fastSpots.length) {
+                if (cellIdx >= rMap6.fastSpots.length) {
                     flag2 = false;
                 } else {
                     var fastSpot: SpotFlags;
-                    fastSpot = rMap6.fastSpots[n2];
+                    fastSpot = rMap6.fastSpots[cellIdx];
                     var spotK8: Int = 17;
                     if (fastSpot != null && (spotK8 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK8 != 0) { flag2 = true; } else { flag2 = false; }
                 }
@@ -3997,14 +3997,14 @@ class LootGen {
                 rMap = r.map;
                 var wid3: Int;
                 wid3 = rMap.wid;
-                var n3: Int;
-                n3 = cx + pf.walkY * rMap.wid;
+                var cellIdx2: Int;
+                cellIdx2 = cx + pf.walkY * rMap.wid;
                 var flag3: Bool;
-                if (n3 >= rMap.fastSpots.length) {
+                if (cellIdx2 >= rMap.fastSpots.length) {
                     flag3 = false;
                 } else {
                     var fastSpot2: SpotFlags;
-                    fastSpot2 = rMap.fastSpots[n3];
+                    fastSpot2 = rMap.fastSpots[cellIdx2];
                     var spotK9: Int = 23;
                     if (fastSpot2 != null && (spotK9 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << spotK9 != 0) { flag3 = true; } else { flag3 = false; }
                 }
@@ -4012,13 +4012,13 @@ class LootGen {
                 if (!flag3) {
                     var rMap2: LevelMap;
                     rMap2 = r.map;
-                    var n4: Int;
-                    n4 = cx + pf.collY * rMap2.wid;
-                    if (n4 >= rMap2.fastSpots.length) {
+                    var cellIdx: Int;
+                    cellIdx = cx + pf.collY * rMap2.wid;
+                    if (cellIdx >= rMap2.fastSpots.length) {
                         flag4 = false;
                     } else {
                         var fastSpot3: SpotFlags;
-                        fastSpot3 = rMap2.fastSpots[n4];
+                        fastSpot3 = rMap2.fastSpots[cellIdx];
                         var spotK10: Int = 23;
                         if (fastSpot3 != null && (spotK10 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK10 != 0) { flag4 = true; } else { flag4 = false; }
                     }
@@ -4030,14 +4030,14 @@ class LootGen {
                 }
                 var rMap7: LevelMap;
                 rMap7 = r.map;
-                var n5: Int;
-                n5 = cx + pf.collY * rMap7.wid;
+                var cellIdx3: Int;
+                cellIdx3 = cx + pf.collY * rMap7.wid;
                 var flag5: Bool;
-                if (n5 >= rMap7.fastSpots.length) {
+                if (cellIdx3 >= rMap7.fastSpots.length) {
                     flag5 = false;
                 } else {
                     var fastSpot4: SpotFlags;
-                    fastSpot4 = rMap7.fastSpots[n5];
+                    fastSpot4 = rMap7.fastSpots[cellIdx3];
                     var spotK11: Int = 22;
                     if (fastSpot4 != null && (spotK11 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << spotK11 != 0) { flag5 = true; } else { flag5 = false; }
                 }
@@ -4046,14 +4046,14 @@ class LootGen {
                 }
                 var rMap3: LevelMap;
                 rMap3 = r.map;
-                var n6: Int;
-                n6 = cx + pf.walkY * rMap3.wid;
+                var cellIdx4: Int;
+                cellIdx4 = cx + pf.walkY * rMap3.wid;
                 var flag6: Bool;
-                if (n6 >= rMap3.fastSpots.length) {
+                if (cellIdx4 >= rMap3.fastSpots.length) {
                     flag6 = false;
                 } else {
                     var fastSpot5: SpotFlags;
-                    fastSpot5 = rMap3.fastSpots[n6];
+                    fastSpot5 = rMap3.fastSpots[cellIdx4];
                     var spotK12: Int = 25;
                     if (fastSpot5 != null && (spotK12 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << spotK12 != 0) { flag6 = true; } else { flag6 = false; }
                 }
@@ -4061,13 +4061,13 @@ class LootGen {
                 if (!flag6) {
                     var rMap4: LevelMap;
                     rMap4 = r.map;
-                    var n7: Int;
-                    n7 = cx + pf.collY * rMap4.wid;
-                    if (n7 >= rMap4.fastSpots.length) {
+                    var cellIdx: Int;
+                    cellIdx = cx + pf.collY * rMap4.wid;
+                    if (cellIdx >= rMap4.fastSpots.length) {
                         flag7 = false;
                     } else {
                         var fastSpot6: SpotFlags;
-                        fastSpot6 = rMap4.fastSpots[n7];
+                        fastSpot6 = rMap4.fastSpots[cellIdx];
                         var spotK13: Int = 25;
                         if (fastSpot6 != null && (spotK13 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << spotK13 != 0) { flag7 = true; } else { flag7 = false; }
                     }
@@ -4079,14 +4079,14 @@ class LootGen {
                 }
                 var rMap8: LevelMap;
                 rMap8 = r.map;
-                var n8: Int;
-                n8 = cx + pf.walkY * rMap8.wid;
+                var cellIdx5: Int;
+                cellIdx5 = cx + pf.walkY * rMap8.wid;
                 var flag8: Bool;
-                if (n8 >= rMap8.fastSpots.length) {
+                if (cellIdx5 >= rMap8.fastSpots.length) {
                     flag8 = false;
                 } else {
                     var fastSpot7: SpotFlags;
-                    fastSpot7 = rMap8.fastSpots[n8];
+                    fastSpot7 = rMap8.fastSpots[cellIdx5];
                     var spotK14: Int = 2;
                     if (fastSpot7 != null && (spotK14 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << spotK14 != 0) { flag8 = true; } else { flag8 = false; }
                 }
@@ -4094,13 +4094,13 @@ class LootGen {
                 if (!flag8) {
                     var rMap5: LevelMap;
                     rMap5 = r.map;
-                    var n9: Int;
-                    n9 = cx + pf.walkY * rMap5.wid;
-                    if (n9 >= rMap5.fastSpots.length) {
+                    var cellIdx: Int;
+                    cellIdx = cx + pf.walkY * rMap5.wid;
+                    if (cellIdx >= rMap5.fastSpots.length) {
                         flag9 = false;
                     } else {
                         var fastSpot8: SpotFlags;
-                        fastSpot8 = rMap5.fastSpots[n9];
+                        fastSpot8 = rMap5.fastSpots[cellIdx];
                         var spotK15: Int = 1;
                         if (fastSpot8 != null && (spotK15 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << spotK15 != 0) { flag9 = true; } else { flag9 = false; }
                     }
@@ -4324,14 +4324,14 @@ class LootGen {
             i.addAffix("Colorless");
         }
         i.getItemData();
-        var flag: Bool;
+        var hasTier: Bool;
         if (i._itemData.tier1 == null) {
-            flag = i.getItemData().tier2 != null;
+            hasTier = i.getItemData().tier2 != null;
         } else {
-            flag = true;
+            hasTier = true;
         }
         var flag2: Bool;
-        if (!flag) {
+        if (!hasTier) {
             var itemData7: Rows.ItemRow2 = (cast i.getItemData());
             if (itemData7.group != 0 && itemData7.group != 1 && itemData7.group != 2 && itemData7.group != 3) {
                 itemData5 = (cast i.getItemData());
@@ -4375,7 +4375,7 @@ class LootGen {
         var bossRushMainTier: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind: tool.InventItemKind;
-        var enumParam: String;
+        var kindId: String;
         var tier: String;
         var bossRushMainTier2: String;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -4385,7 +4385,7 @@ class LootGen {
         var iKind3: tool.InventItemKind;
         var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iKind4: tool.InventItemKind;
-        var flag2: Bool;
+        var hasTier: Bool;
         var stay: Bool = true;
         if (!noFilterFunc && pr.Game.ME.bossRush.mainTier != null) {
             if (stay) {
@@ -4394,34 +4394,34 @@ class LootGen {
                     dataItem = Data.item;
                     iKind = i.kind;
                     switch (iKind) {
-                        case Weapon(enumParam128):
-                            enumParam = enumParam128;
-                        case Active(enumParam129):
-                            enumParam = enumParam129;
-                        case Talisman(enumParam130):
-                            enumParam = enumParam130;
-                        case BagItem(enumParam131):
-                            enumParam = enumParam131;
+                        case Weapon(id):
+                            kindId = id;
+                        case Active(id):
+                            kindId = id;
+                        case Talisman(id):
+                            kindId = id;
+                        case BagItem(id):
+                            kindId = id;
                         case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam132):
-                            enumParam = enumParam132;
-                        case PreciousLoot(enumParam133):
-                            enumParam = enumParam133;
-                        case Meta(enumParam134):
-                            enumParam = enumParam134;
-                        case Perk(enumParam135):
-                            enumParam = enumParam135;
-                        case Skin(enumParam136):
-                            enumParam = enumParam136;
-                        case Head(enumParam137):
-                            enumParam = enumParam137;
-                        case Aspect(enumParam138):
-                            enumParam = enumParam138;
-                        case BossRushStatueUnlock(enumParam139):
-                            enumParam = enumParam139;
+                            kindId = null;
+                        case Consumable(id):
+                            kindId = id;
+                        case PreciousLoot(id):
+                            kindId = id;
+                        case Meta(id):
+                            kindId = id;
+                        case Perk(id):
+                            kindId = id;
+                        case Skin(id):
+                            kindId = id;
+                        case Head(id):
+                            kindId = id;
+                        case Aspect(id):
+                            kindId = id;
+                        case BossRushStatueUnlock(id):
+                            kindId = id;
                     }
-                    i._itemData = dataItem.byId.get(enumParam);
+                    i._itemData = dataItem.byId.get(kindId);
                 }
                 tier = i._itemData.tier1;
                 bossRushMainTier2 = bossRushMainTier;
@@ -4430,32 +4430,32 @@ class LootGen {
                         dataItem2 = Data.item;
                         iKind2 = i.kind;
                         switch (iKind2) {
-                            case Weapon(enumParam140):
-                                bossRushMainTier2 = enumParam140;
-                            case Active(enumParam141):
-                                bossRushMainTier2 = enumParam141;
-                            case Talisman(enumParam142):
-                                bossRushMainTier2 = enumParam142;
-                            case BagItem(enumParam143):
-                                bossRushMainTier2 = enumParam143;
+                            case Weapon(id):
+                                bossRushMainTier2 = id;
+                            case Active(id):
+                                bossRushMainTier2 = id;
+                            case Talisman(id):
+                                bossRushMainTier2 = id;
+                            case BagItem(id):
+                                bossRushMainTier2 = id;
                             case __D_Passive:
                                 bossRushMainTier2 = null;
-                            case Consumable(enumParam144):
-                                bossRushMainTier2 = enumParam144;
-                            case PreciousLoot(enumParam145):
-                                bossRushMainTier2 = enumParam145;
-                            case Meta(enumParam146):
-                                bossRushMainTier2 = enumParam146;
-                            case Perk(enumParam147):
-                                bossRushMainTier2 = enumParam147;
-                            case Skin(enumParam148):
-                                bossRushMainTier2 = enumParam148;
-                            case Head(enumParam149):
-                                bossRushMainTier2 = enumParam149;
-                            case Aspect(enumParam150):
-                                bossRushMainTier2 = enumParam150;
-                            case BossRushStatueUnlock(enumParam151):
-                                bossRushMainTier2 = enumParam151;
+                            case Consumable(id):
+                                bossRushMainTier2 = id;
+                            case PreciousLoot(id):
+                                bossRushMainTier2 = id;
+                            case Meta(id):
+                                bossRushMainTier2 = id;
+                            case Perk(id):
+                                bossRushMainTier2 = id;
+                            case Skin(id):
+                                bossRushMainTier2 = id;
+                            case Head(id):
+                                bossRushMainTier2 = id;
+                            case Aspect(id):
+                                bossRushMainTier2 = id;
+                            case BossRushStatueUnlock(id):
+                                bossRushMainTier2 = id;
                         }
                         i._itemData = dataItem2.byId.get(bossRushMainTier2);
                     }
@@ -4470,32 +4470,32 @@ class LootGen {
                         dataItem3 = Data.item;
                         iKind3 = i.kind;
                         switch (iKind3) {
-                            case Weapon(enumParam152):
-                                bossRushMainTier2 = enumParam152;
-                            case Active(enumParam153):
-                                bossRushMainTier2 = enumParam153;
-                            case Talisman(enumParam154):
-                                bossRushMainTier2 = enumParam154;
-                            case BagItem(enumParam155):
-                                bossRushMainTier2 = enumParam155;
+                            case Weapon(id):
+                                bossRushMainTier2 = id;
+                            case Active(id):
+                                bossRushMainTier2 = id;
+                            case Talisman(id):
+                                bossRushMainTier2 = id;
+                            case BagItem(id):
+                                bossRushMainTier2 = id;
                             case __D_Passive:
                                 bossRushMainTier2 = null;
-                            case Consumable(enumParam156):
-                                bossRushMainTier2 = enumParam156;
-                            case PreciousLoot(enumParam157):
-                                bossRushMainTier2 = enumParam157;
-                            case Meta(enumParam158):
-                                bossRushMainTier2 = enumParam158;
-                            case Perk(enumParam159):
-                                bossRushMainTier2 = enumParam159;
-                            case Skin(enumParam160):
-                                bossRushMainTier2 = enumParam160;
-                            case Head(enumParam161):
-                                bossRushMainTier2 = enumParam161;
-                            case Aspect(enumParam162):
-                                bossRushMainTier2 = enumParam162;
-                            case BossRushStatueUnlock(enumParam163):
-                                bossRushMainTier2 = enumParam163;
+                            case Consumable(id):
+                                bossRushMainTier2 = id;
+                            case PreciousLoot(id):
+                                bossRushMainTier2 = id;
+                            case Meta(id):
+                                bossRushMainTier2 = id;
+                            case Perk(id):
+                                bossRushMainTier2 = id;
+                            case Skin(id):
+                                bossRushMainTier2 = id;
+                            case Head(id):
+                                bossRushMainTier2 = id;
+                            case Aspect(id):
+                                bossRushMainTier2 = id;
+                            case BossRushStatueUnlock(id):
+                                bossRushMainTier2 = id;
                         }
                         i._itemData = dataItem3.byId.get(bossRushMainTier2);
                     }
@@ -4505,41 +4505,41 @@ class LootGen {
                             dataItem4 = Data.item;
                             iKind4 = i.kind;
                             switch (iKind4) {
-                                case Weapon(enumParam164):
-                                    bossRushMainTier2 = enumParam164;
-                                case Active(enumParam165):
-                                    bossRushMainTier2 = enumParam165;
-                                case Talisman(enumParam166):
-                                    bossRushMainTier2 = enumParam166;
-                                case BagItem(enumParam167):
-                                    bossRushMainTier2 = enumParam167;
+                                case Weapon(id):
+                                    bossRushMainTier2 = id;
+                                case Active(id):
+                                    bossRushMainTier2 = id;
+                                case Talisman(id):
+                                    bossRushMainTier2 = id;
+                                case BagItem(id):
+                                    bossRushMainTier2 = id;
                                 case __D_Passive:
                                     bossRushMainTier2 = null;
-                                case Consumable(enumParam168):
-                                    bossRushMainTier2 = enumParam168;
-                                case PreciousLoot(enumParam169):
-                                    bossRushMainTier2 = enumParam169;
-                                case Meta(enumParam170):
-                                    bossRushMainTier2 = enumParam170;
-                                case Perk(enumParam171):
-                                    bossRushMainTier2 = enumParam171;
-                                case Skin(enumParam172):
-                                    bossRushMainTier2 = enumParam172;
-                                case Head(enumParam173):
-                                    bossRushMainTier2 = enumParam173;
-                                case Aspect(enumParam174):
-                                    bossRushMainTier2 = enumParam174;
-                                case BossRushStatueUnlock(enumParam175):
-                                    bossRushMainTier2 = enumParam175;
+                                case Consumable(id):
+                                    bossRushMainTier2 = id;
+                                case PreciousLoot(id):
+                                    bossRushMainTier2 = id;
+                                case Meta(id):
+                                    bossRushMainTier2 = id;
+                                case Perk(id):
+                                    bossRushMainTier2 = id;
+                                case Skin(id):
+                                    bossRushMainTier2 = id;
+                                case Head(id):
+                                    bossRushMainTier2 = id;
+                                case Aspect(id):
+                                    bossRushMainTier2 = id;
+                                case BossRushStatueUnlock(id):
+                                    bossRushMainTier2 = id;
                             }
                             i._itemData = dataItem4.byId.get(bossRushMainTier2);
                         }
                         tier = i._itemData.tier2;
-                        flag2 = tier != null;
+                        hasTier = tier != null;
                     } else {
-                        flag2 = true;
+                        hasTier = true;
                     }
-                    stay = !flag2;
+                    stay = !hasTier;
                 } else {
                     stay = true;
                 }
@@ -4550,32 +4550,32 @@ class LootGen {
         if (stay) {
             var iKind5: tool.InventItemKind = i.kind;
             switch (iKind5) {
-                case Weapon(enumParam176):
-                    tier = enumParam176;
-                case Active(enumParam177):
-                    tier = enumParam177;
-                case Talisman(enumParam178):
-                    tier = enumParam178;
-                case BagItem(enumParam179):
-                    tier = enumParam179;
+                case Weapon(id):
+                    tier = id;
+                case Active(id):
+                    tier = id;
+                case Talisman(id):
+                    tier = id;
+                case BagItem(id):
+                    tier = id;
                 case __D_Passive:
                     tier = null;
-                case Consumable(enumParam180):
-                    tier = enumParam180;
-                case PreciousLoot(enumParam181):
-                    tier = enumParam181;
-                case Meta(enumParam182):
-                    tier = enumParam182;
-                case Perk(enumParam183):
-                    tier = enumParam183;
-                case Skin(enumParam184):
-                    tier = enumParam184;
-                case Head(enumParam185):
-                    tier = enumParam185;
-                case Aspect(enumParam186):
-                    tier = enumParam186;
-                case BossRushStatueUnlock(enumParam187):
-                    tier = enumParam187;
+                case Consumable(id):
+                    tier = id;
+                case PreciousLoot(id):
+                    tier = id;
+                case Meta(id):
+                    tier = id;
+                case Perk(id):
+                    tier = id;
+                case Skin(id):
+                    tier = id;
+                case Head(id):
+                    tier = id;
+                case Aspect(id):
+                    tier = id;
+                case BossRushStatueUnlock(id):
+                    tier = id;
             }
             stay = !pr.Game.ME.bossRush.isItemDisabled(tier);
         } else {
@@ -4720,11 +4720,11 @@ class LootGen {
 		icon = tile;
 	}
 	lastLog.push({ icon: icon, str: Std.string(' -> Random spread: total=$total stacks=$nbStacks'), c: cast(n2, Int) });
-	var list: Array<Int> = ([] : Array<Int>);
+	var stacks2: Array<Int> = ([] : Array<Int>);
 	if (nbStacks > 0) {
-		list[nbStacks - 1] = cast(null, Int);
+		stacks2[nbStacks - 1] = cast(null, Int);
 	}
-	var stacks: Array<Int> = list;
+	var stacks: Array<Int> = stacks2;
 	for (i in 0...nbStacks) {
 		stacks[i] = 0;
 	}
@@ -4979,7 +4979,7 @@ class LootGen {
         var moneyDoorCosts: Float = 0.0;
         for (room in this.rooms) {
             var roomRType: String = room.rType;
-            var enumParam: String;
+            var kindId: String;
             var compensate: Float;
             var i: tool.InventItem;
             switch (roomRType) {
@@ -4997,34 +4997,34 @@ class LootGen {
                                 item = Data.item;
                                 kind = i.kind;
                                 switch (kind) {
-                                    case Weapon(enumParam218):
-                                        enumParam = enumParam218;
-                                    case Active(enumParam219):
-                                        enumParam = enumParam219;
-                                    case Talisman(enumParam220):
-                                        enumParam = enumParam220;
-                                    case BagItem(enumParam221):
-                                        enumParam = enumParam221;
+                                    case Weapon(id):
+                                        kindId = id;
+                                    case Active(id):
+                                        kindId = id;
+                                    case Talisman(id):
+                                        kindId = id;
+                                    case BagItem(id):
+                                        kindId = id;
                                     case __D_Passive:
-                                        enumParam = null;
-                                    case Consumable(enumParam222):
-                                        enumParam = enumParam222;
-                                    case PreciousLoot(enumParam223):
-                                        enumParam = enumParam223;
-                                    case Meta(enumParam224):
-                                        enumParam = enumParam224;
-                                    case Perk(enumParam225):
-                                        enumParam = enumParam225;
-                                    case Skin(enumParam226):
-                                        enumParam = enumParam226;
-                                    case Head(enumParam227):
-                                        enumParam = enumParam227;
-                                    case Aspect(enumParam228):
-                                        enumParam = enumParam228;
-                                    case BossRushStatueUnlock(enumParam229):
-                                        enumParam = enumParam229;
+                                        kindId = null;
+                                    case Consumable(id):
+                                        kindId = id;
+                                    case PreciousLoot(id):
+                                        kindId = id;
+                                    case Meta(id):
+                                        kindId = id;
+                                    case Perk(id):
+                                        kindId = id;
+                                    case Skin(id):
+                                        kindId = id;
+                                    case Head(id):
+                                        kindId = id;
+                                    case Aspect(id):
+                                        kindId = id;
+                                    case BossRushStatueUnlock(id):
+                                        kindId = id;
                                 }
-                                i._itemData = item.byId.get(enumParam);
+                                i._itemData = item.byId.get(kindId);
                             }
                             neverCompensateCost = cast(i._itemData.commonProps.neverCompensateCost, Bool);
                         } else {
@@ -5056,34 +5056,34 @@ class LootGen {
                                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                 var iKind: tool.InventItemKind = i.kind;
                                 switch (iKind) {
-                                    case Weapon(enumParam242):
-                                        enumParam = enumParam242;
-                                    case Active(enumParam243):
-                                        enumParam = enumParam243;
-                                    case Talisman(enumParam244):
-                                        enumParam = enumParam244;
-                                    case BagItem(enumParam245):
-                                        enumParam = enumParam245;
+                                    case Weapon(id):
+                                        kindId = id;
+                                    case Active(id):
+                                        kindId = id;
+                                    case Talisman(id):
+                                        kindId = id;
+                                    case BagItem(id):
+                                        kindId = id;
                                     case __D_Passive:
-                                        enumParam = null;
-                                    case Consumable(enumParam246):
-                                        enumParam = enumParam246;
-                                    case PreciousLoot(enumParam247):
-                                        enumParam = enumParam247;
-                                    case Meta(enumParam248):
-                                        enumParam = enumParam248;
-                                    case Perk(enumParam249):
-                                        enumParam = enumParam249;
-                                    case Skin(enumParam250):
-                                        enumParam = enumParam250;
-                                    case Head(enumParam251):
-                                        enumParam = enumParam251;
-                                    case Aspect(enumParam252):
-                                        enumParam = enumParam252;
-                                    case BossRushStatueUnlock(enumParam253):
-                                        enumParam = enumParam253;
+                                        kindId = null;
+                                    case Consumable(id):
+                                        kindId = id;
+                                    case PreciousLoot(id):
+                                        kindId = id;
+                                    case Meta(id):
+                                        kindId = id;
+                                    case Perk(id):
+                                        kindId = id;
+                                    case Skin(id):
+                                        kindId = id;
+                                    case Head(id):
+                                        kindId = id;
+                                    case Aspect(id):
+                                        kindId = id;
+                                    case BossRushStatueUnlock(id):
+                                        kindId = id;
                                 }
-                                i._itemData = dataItem.byId.get(enumParam);
+                                i._itemData = dataItem.byId.get(kindId);
                             }
                             compensate = (cast(i._itemData.commonProps.neverCompensateCost, Bool) ? 0.0 : 0.66);
                             var value4: Float;
@@ -5422,9 +5422,9 @@ class LootGen {
                     var x: Iterator<Int> = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
                     while (x.hasNext()) {
                         var x: Int = x.next();
-                        var n2: Int = x - pf.left;
+                        var diff: Int = x - pf.left;
                         var n3: Int = pf.left + pf.wid - 1 - x;
-                        var n4: Int = (n2 < n3 ? n2 : n3);
+                        var n4: Int = (diff < n3 ? diff : n3);
                         if (n4 <= 1) continue;
                         if (pf.occupations != null && pf.occupations.exists(x - 1 - pf.left) || pf.occupations != null && pf.occupations.exists(x - pf.left) || pf.occupations != null && pf.occupations.exists(x + 1 - pf.left)) {
                             continue;
@@ -5433,11 +5433,11 @@ class LootGen {
                         if (!room.hasMarkerAt("SubTeleport", x, pf.walkY) && !room.hasMarkerAt("RedTeleporter", x, pf.walkY) && !room.hasMarkerAt("ZDoor", x, pf.walkY)) {
                             var pfLMap: LevelMap = pf.lMap;
                             var spotK16: Int = 25;
-                            var n5: Int = x + pf.walkY * pfLMap.wid;
-                            if (n5 >= pfLMap.fastSpots.length) {
+                            var cellIdx: Int = x + pf.walkY * pfLMap.wid;
+                            if (cellIdx >= pfLMap.fastSpots.length) {
                                 flag2 = false;
                             } else {
-                                var fastSpot: SpotFlags = pfLMap.fastSpots[n5];
+                                var fastSpot: SpotFlags = pfLMap.fastSpots[cellIdx];
                                         if (fastSpot != null && (spotK16 > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK16 != 0) { flag2 = true; } else { flag2 = false; }
                             }
                         } else {
@@ -5465,11 +5465,11 @@ class LootGen {
                             item5 = dh.all[i6].item;
                             var pf2: Platform = item5.pf;
                             var x2: Int = item5.x;
-                            var n6: Int = x2 - pf2.left;
+                            var diff: Int = x2 - pf2.left;
                             var n7: Int = pf2.left + pf2.wid - 1 - x2;
                             var all5: tool.DecisionHelper.DecisionElement<{ var pf: Platform; var x: Int; }> = dh.all[i6];
                             var score3: Float = all5.score;
-                            var n8: Int = (n6 < n7 ? n6 : n7);
+                            var n8: Int = (diff < n7 ? diff : n7);
                             all5.score = score3 + (n8 >= 3 ? 1.0 : 0.0);
                         }
                     }
@@ -5522,8 +5522,8 @@ class LootGen {
             if (legendMobs.length > 0) {
                 var mob: { var m: Mob; var r: Room; };
                 mob = this.rseed.arraySplice(cast legendMobs);
-                var n9: Null<Int> = (mob.m.elite ? 2 : 0);
-                var item = this.createLegendaryItem(n9);
+                var levelBonus: Null<Int> = (mob.m.elite ? 2 : 0);
+                var item = this.createLegendaryItem(levelBonus);
                 mob.m.loots.push(LootType.InvItem(item));
                 if (pr.Game.ME != null) {
                     pr.Game.ME.data.legendaryMobBonus = -1.0;
@@ -5557,39 +5557,39 @@ class LootGen {
                                 item=this.getRandomItemFromGroups(pool,itemGroups,itemCounts,selected,t);
                             }else{
                                 item = pool.drawCond(function(i: tool.InventItem): Bool {
-                                    var enumParam:String;
+                                    var kindId:String;
                                     if (i._itemData == null) {
                                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                         var iKind: tool.InventItemKind = i.kind;
                                         switch (iKind) {
-                                            case Weapon(enumParam101):
-                                                enumParam = enumParam101;
-                                            case Active(enumParam102):
-                                                enumParam = enumParam102;
-                                            case Talisman(enumParam103):
-                                                enumParam = enumParam103;
-                                            case BagItem(enumParam104):
-                                                enumParam = enumParam104;
+                                            case Weapon(id):
+                                                kindId = id;
+                                            case Active(id):
+                                                kindId = id;
+                                            case Talisman(id):
+                                                kindId = id;
+                                            case BagItem(id):
+                                                kindId = id;
                                             case __D_Passive:
-                                                enumParam = null;
-                                            case Consumable(enumParam105):
-                                                enumParam = enumParam105;
-                                            case PreciousLoot(enumParam106):
-                                                enumParam = enumParam106;
-                                            case Meta(enumParam107):
-                                                enumParam = enumParam107;
-                                            case Perk(enumParam108):
-                                                enumParam = enumParam108;
-                                            case Skin(enumParam109):
-                                                enumParam = enumParam109;
-                                            case Head(enumParam110):
-                                                enumParam = enumParam110;
-                                            case Aspect(enumParam111):
-                                                enumParam = enumParam111;
-                                            case BossRushStatueUnlock(enumParam112):
-                                                enumParam = enumParam112;
+                                                kindId = null;
+                                            case Consumable(id):
+                                                kindId = id;
+                                            case PreciousLoot(id):
+                                                kindId = id;
+                                            case Meta(id):
+                                                kindId = id;
+                                            case Perk(id):
+                                                kindId = id;
+                                            case Skin(id):
+                                                kindId = id;
+                                            case Head(id):
+                                                kindId = id;
+                                            case Aspect(id):
+                                                kindId = id;
+                                            case BossRushStatueUnlock(id):
+                                                kindId = id;
                                         }
-                                        i._itemData = dataItem.byId.get(enumParam);
+                                        i._itemData = dataItem.byId.get(kindId);
                                     }
                                     var tier12: String = i._itemData.tier1;
                                     var str: String = t;
@@ -5599,32 +5599,32 @@ class LootGen {
                                             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                             var iKind2: tool.InventItemKind = i.kind;
                                             switch (iKind2) {
-                                                case Weapon(enumParam113):
-                                                    str = enumParam113;
-                                                case Active(enumParam114):
-                                                    str = enumParam114;
-                                                case Talisman(enumParam115):
-                                                    str = enumParam115;
-                                                case BagItem(enumParam116):
-                                                    str = enumParam116;
+                                                case Weapon(id):
+                                                    str = id;
+                                                case Active(id):
+                                                    str = id;
+                                                case Talisman(id):
+                                                    str = id;
+                                                case BagItem(id):
+                                                    str = id;
                                                 case __D_Passive:
                                                     str = null;
-                                                case Consumable(enumParam117):
-                                                    str = enumParam117;
-                                                case PreciousLoot(enumParam118):
-                                                    str = enumParam118;
-                                                case Meta(enumParam119):
-                                                    str = enumParam119;
-                                                case Perk(enumParam120):
-                                                    str = enumParam120;
-                                                case Skin(enumParam121):
-                                                    str = enumParam121;
-                                                case Head(enumParam122):
-                                                    str = enumParam122;
-                                                case Aspect(enumParam123):
-                                                    str = enumParam123;
-                                                case BossRushStatueUnlock(enumParam124):
-                                                    str = enumParam124;
+                                                case Consumable(id):
+                                                    str = id;
+                                                case PreciousLoot(id):
+                                                    str = id;
+                                                case Meta(id):
+                                                    str = id;
+                                                case Perk(id):
+                                                    str = id;
+                                                case Skin(id):
+                                                    str = id;
+                                                case Head(id):
+                                                    str = id;
+                                                case Aspect(id):
+                                                    str = id;
+                                                case BossRushStatueUnlock(id):
+                                                    str = id;
                                             }
                                             i._itemData = dataItem2.byId.get(str);
                                         }
@@ -5639,75 +5639,75 @@ class LootGen {
                                             var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                             var iKind3: tool.InventItemKind = i.kind;
                                             switch (iKind3) {
-                                                case Weapon(enumParam125):
-                                                    str = enumParam125;
-                                                case Active(enumParam126):
-                                                    str = enumParam126;
-                                                case Talisman(enumParam127):
-                                                    str = enumParam127;
-                                                case BagItem(enumParam128):
-                                                    str = enumParam128;
+                                                case Weapon(id):
+                                                    str = id;
+                                                case Active(id):
+                                                    str = id;
+                                                case Talisman(id):
+                                                    str = id;
+                                                case BagItem(id):
+                                                    str = id;
                                                 case __D_Passive:
                                                     str = null;
-                                                case Consumable(enumParam129):
-                                                    str = enumParam129;
-                                                case PreciousLoot(enumParam130):
-                                                    str = enumParam130;
-                                                case Meta(enumParam131):
-                                                    str = enumParam131;
-                                                case Perk(enumParam132):
-                                                    str = enumParam132;
-                                                case Skin(enumParam133):
-                                                    str = enumParam133;
-                                                case Head(enumParam134):
-                                                    str = enumParam134;
-                                                case Aspect(enumParam135):
-                                                    str = enumParam135;
-                                                case BossRushStatueUnlock(enumParam136):
-                                                    str = enumParam136;
+                                                case Consumable(id):
+                                                    str = id;
+                                                case PreciousLoot(id):
+                                                    str = id;
+                                                case Meta(id):
+                                                    str = id;
+                                                case Perk(id):
+                                                    str = id;
+                                                case Skin(id):
+                                                    str = id;
+                                                case Head(id):
+                                                    str = id;
+                                                case Aspect(id):
+                                                    str = id;
+                                                case BossRushStatueUnlock(id):
+                                                    str = id;
                                             }
                                             i._itemData = dataItem3.byId.get(str);
                                         }
-                                        var flag2: Bool;
+                                        var hasTier: Bool;
                                         if (i._itemData.tier1 == null) {
                                             if (i._itemData == null) {
                                                 var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                                 var iKind4: tool.InventItemKind = i.kind;
                                                 switch (iKind4) {
-                                                    case Weapon(enumParam137):
-                                                        str = enumParam137;
-                                                    case Active(enumParam138):
-                                                        str = enumParam138;
-                                                    case Talisman(enumParam139):
-                                                        str = enumParam139;
-                                                    case BagItem(enumParam140):
-                                                        str = enumParam140;
+                                                    case Weapon(id):
+                                                        str = id;
+                                                    case Active(id):
+                                                        str = id;
+                                                    case Talisman(id):
+                                                        str = id;
+                                                    case BagItem(id):
+                                                        str = id;
                                                     case __D_Passive:
                                                         str = null;
-                                                    case Consumable(enumParam141):
-                                                        str = enumParam141;
-                                                    case PreciousLoot(enumParam142):
-                                                        str = enumParam142;
-                                                    case Meta(enumParam143):
-                                                        str = enumParam143;
-                                                    case Perk(enumParam144):
-                                                        str = enumParam144;
-                                                    case Skin(enumParam145):
-                                                        str = enumParam145;
-                                                    case Head(enumParam146):
-                                                        str = enumParam146;
-                                                    case Aspect(enumParam147):
-                                                        str = enumParam147;
-                                                    case BossRushStatueUnlock(enumParam148):
-                                                        str = enumParam148;
+                                                    case Consumable(id):
+                                                        str = id;
+                                                    case PreciousLoot(id):
+                                                        str = id;
+                                                    case Meta(id):
+                                                        str = id;
+                                                    case Perk(id):
+                                                        str = id;
+                                                    case Skin(id):
+                                                        str = id;
+                                                    case Head(id):
+                                                        str = id;
+                                                    case Aspect(id):
+                                                        str = id;
+                                                    case BossRushStatueUnlock(id):
+                                                        str = id;
                                                 }
                                                 i._itemData = dataItem4.byId.get(str);
                                             }
-                                            flag2 = i._itemData.tier2 != null;
+                                            hasTier = i._itemData.tier2 != null;
                                         } else {
-                                            flag2 = true;
+                                            hasTier = true;
                                         }
-                                        return !flag2;
+                                        return !hasTier;
                                     }else return true;});
                             }
                             this._addToShop(shopItems,item,t,null);
@@ -5719,39 +5719,39 @@ class LootGen {
                                 item=this.getRandomItemFromGroups(pool,itemGroups,itemCounts,selected,t);
                             }else{
                                 item = pool.drawCond(function(i: tool.InventItem): Bool {
-                                    var enumParam:String;
+                                    var kindId:String;
                                     if (i._itemData == null) {
                                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                         var iKind: tool.InventItemKind = i.kind;
                                         switch (iKind) {
-                                            case Weapon(enumParam101):
-                                                enumParam = enumParam101;
-                                            case Active(enumParam102):
-                                                enumParam = enumParam102;
-                                            case Talisman(enumParam103):
-                                                enumParam = enumParam103;
-                                            case BagItem(enumParam104):
-                                                enumParam = enumParam104;
+                                            case Weapon(id):
+                                                kindId = id;
+                                            case Active(id):
+                                                kindId = id;
+                                            case Talisman(id):
+                                                kindId = id;
+                                            case BagItem(id):
+                                                kindId = id;
                                             case __D_Passive:
-                                                enumParam = null;
-                                            case Consumable(enumParam105):
-                                                enumParam = enumParam105;
-                                            case PreciousLoot(enumParam106):
-                                                enumParam = enumParam106;
-                                            case Meta(enumParam107):
-                                                enumParam = enumParam107;
-                                            case Perk(enumParam108):
-                                                enumParam = enumParam108;
-                                            case Skin(enumParam109):
-                                                enumParam = enumParam109;
-                                            case Head(enumParam110):
-                                                enumParam = enumParam110;
-                                            case Aspect(enumParam111):
-                                                enumParam = enumParam111;
-                                            case BossRushStatueUnlock(enumParam112):
-                                                enumParam = enumParam112;
+                                                kindId = null;
+                                            case Consumable(id):
+                                                kindId = id;
+                                            case PreciousLoot(id):
+                                                kindId = id;
+                                            case Meta(id):
+                                                kindId = id;
+                                            case Perk(id):
+                                                kindId = id;
+                                            case Skin(id):
+                                                kindId = id;
+                                            case Head(id):
+                                                kindId = id;
+                                            case Aspect(id):
+                                                kindId = id;
+                                            case BossRushStatueUnlock(id):
+                                                kindId = id;
                                         }
-                                        i._itemData = dataItem.byId.get(enumParam);
+                                        i._itemData = dataItem.byId.get(kindId);
                                     }
                                     var tier12: String = i._itemData.tier1;
                                     var str: String = t;
@@ -5761,32 +5761,32 @@ class LootGen {
                                             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                             var iKind2: tool.InventItemKind = i.kind;
                                             switch (iKind2) {
-                                                case Weapon(enumParam113):
-                                                    str = enumParam113;
-                                                case Active(enumParam114):
-                                                    str = enumParam114;
-                                                case Talisman(enumParam115):
-                                                    str = enumParam115;
-                                                case BagItem(enumParam116):
-                                                    str = enumParam116;
+                                                case Weapon(id):
+                                                    str = id;
+                                                case Active(id):
+                                                    str = id;
+                                                case Talisman(id):
+                                                    str = id;
+                                                case BagItem(id):
+                                                    str = id;
                                                 case __D_Passive:
                                                     str = null;
-                                                case Consumable(enumParam117):
-                                                    str = enumParam117;
-                                                case PreciousLoot(enumParam118):
-                                                    str = enumParam118;
-                                                case Meta(enumParam119):
-                                                    str = enumParam119;
-                                                case Perk(enumParam120):
-                                                    str = enumParam120;
-                                                case Skin(enumParam121):
-                                                    str = enumParam121;
-                                                case Head(enumParam122):
-                                                    str = enumParam122;
-                                                case Aspect(enumParam123):
-                                                    str = enumParam123;
-                                                case BossRushStatueUnlock(enumParam124):
-                                                    str = enumParam124;
+                                                case Consumable(id):
+                                                    str = id;
+                                                case PreciousLoot(id):
+                                                    str = id;
+                                                case Meta(id):
+                                                    str = id;
+                                                case Perk(id):
+                                                    str = id;
+                                                case Skin(id):
+                                                    str = id;
+                                                case Head(id):
+                                                    str = id;
+                                                case Aspect(id):
+                                                    str = id;
+                                                case BossRushStatueUnlock(id):
+                                                    str = id;
                                             }
                                             i._itemData = dataItem2.byId.get(str);
                                         }
@@ -5801,75 +5801,75 @@ class LootGen {
                                             var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                             var iKind3: tool.InventItemKind = i.kind;
                                             switch (iKind3) {
-                                                case Weapon(enumParam125):
-                                                    str = enumParam125;
-                                                case Active(enumParam126):
-                                                    str = enumParam126;
-                                                case Talisman(enumParam127):
-                                                    str = enumParam127;
-                                                case BagItem(enumParam128):
-                                                    str = enumParam128;
+                                                case Weapon(id):
+                                                    str = id;
+                                                case Active(id):
+                                                    str = id;
+                                                case Talisman(id):
+                                                    str = id;
+                                                case BagItem(id):
+                                                    str = id;
                                                 case __D_Passive:
                                                     str = null;
-                                                case Consumable(enumParam129):
-                                                    str = enumParam129;
-                                                case PreciousLoot(enumParam130):
-                                                    str = enumParam130;
-                                                case Meta(enumParam131):
-                                                    str = enumParam131;
-                                                case Perk(enumParam132):
-                                                    str = enumParam132;
-                                                case Skin(enumParam133):
-                                                    str = enumParam133;
-                                                case Head(enumParam134):
-                                                    str = enumParam134;
-                                                case Aspect(enumParam135):
-                                                    str = enumParam135;
-                                                case BossRushStatueUnlock(enumParam136):
-                                                    str = enumParam136;
+                                                case Consumable(id):
+                                                    str = id;
+                                                case PreciousLoot(id):
+                                                    str = id;
+                                                case Meta(id):
+                                                    str = id;
+                                                case Perk(id):
+                                                    str = id;
+                                                case Skin(id):
+                                                    str = id;
+                                                case Head(id):
+                                                    str = id;
+                                                case Aspect(id):
+                                                    str = id;
+                                                case BossRushStatueUnlock(id):
+                                                    str = id;
                                             }
                                             i._itemData = dataItem3.byId.get(str);
                                         }
-                                        var flag2: Bool;
+                                        var hasTier: Bool;
                                         if (i._itemData.tier1 == null) {
                                             if (i._itemData == null) {
                                                 var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                                 var iKind4: tool.InventItemKind = i.kind;
                                                 switch (iKind4) {
-                                                    case Weapon(enumParam137):
-                                                        str = enumParam137;
-                                                    case Active(enumParam138):
-                                                        str = enumParam138;
-                                                    case Talisman(enumParam139):
-                                                        str = enumParam139;
-                                                    case BagItem(enumParam140):
-                                                        str = enumParam140;
+                                                    case Weapon(id):
+                                                        str = id;
+                                                    case Active(id):
+                                                        str = id;
+                                                    case Talisman(id):
+                                                        str = id;
+                                                    case BagItem(id):
+                                                        str = id;
                                                     case __D_Passive:
                                                         str = null;
-                                                    case Consumable(enumParam141):
-                                                        str = enumParam141;
-                                                    case PreciousLoot(enumParam142):
-                                                        str = enumParam142;
-                                                    case Meta(enumParam143):
-                                                        str = enumParam143;
-                                                    case Perk(enumParam144):
-                                                        str = enumParam144;
-                                                    case Skin(enumParam145):
-                                                        str = enumParam145;
-                                                    case Head(enumParam146):
-                                                        str = enumParam146;
-                                                    case Aspect(enumParam147):
-                                                        str = enumParam147;
-                                                    case BossRushStatueUnlock(enumParam148):
-                                                        str = enumParam148;
+                                                    case Consumable(id):
+                                                        str = id;
+                                                    case PreciousLoot(id):
+                                                        str = id;
+                                                    case Meta(id):
+                                                        str = id;
+                                                    case Perk(id):
+                                                        str = id;
+                                                    case Skin(id):
+                                                        str = id;
+                                                    case Head(id):
+                                                        str = id;
+                                                    case Aspect(id):
+                                                        str = id;
+                                                    case BossRushStatueUnlock(id):
+                                                        str = id;
                                                 }
                                                 i._itemData = dataItem4.byId.get(str);
                                             }
-                                            flag2 = i._itemData.tier2 != null;
+                                            hasTier = i._itemData.tier2 != null;
                                         } else {
-                                            flag2 = true;
+                                            hasTier = true;
                                         }
-                                        return !flag2;
+                                        return !hasTier;
                                     }else return true;});
                             }
                             this._addToShop(shopItems,item,t,null);
@@ -5881,39 +5881,39 @@ class LootGen {
                                 item=this.getRandomItemFromGroups(pool,itemGroups,itemCounts,selected,t);
                             }else{
                                 item = pool.drawCond(function(i: tool.InventItem): Bool {
-                                    var enumParam:String;
+                                    var kindId:String;
                                     if (i._itemData == null) {
                                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                         var iKind: tool.InventItemKind = i.kind;
                                         switch (iKind) {
-                                            case Weapon(enumParam101):
-                                                enumParam = enumParam101;
-                                            case Active(enumParam102):
-                                                enumParam = enumParam102;
-                                            case Talisman(enumParam103):
-                                                enumParam = enumParam103;
-                                            case BagItem(enumParam104):
-                                                enumParam = enumParam104;
+                                            case Weapon(id):
+                                                kindId = id;
+                                            case Active(id):
+                                                kindId = id;
+                                            case Talisman(id):
+                                                kindId = id;
+                                            case BagItem(id):
+                                                kindId = id;
                                             case __D_Passive:
-                                                enumParam = null;
-                                            case Consumable(enumParam105):
-                                                enumParam = enumParam105;
-                                            case PreciousLoot(enumParam106):
-                                                enumParam = enumParam106;
-                                            case Meta(enumParam107):
-                                                enumParam = enumParam107;
-                                            case Perk(enumParam108):
-                                                enumParam = enumParam108;
-                                            case Skin(enumParam109):
-                                                enumParam = enumParam109;
-                                            case Head(enumParam110):
-                                                enumParam = enumParam110;
-                                            case Aspect(enumParam111):
-                                                enumParam = enumParam111;
-                                            case BossRushStatueUnlock(enumParam112):
-                                                enumParam = enumParam112;
+                                                kindId = null;
+                                            case Consumable(id):
+                                                kindId = id;
+                                            case PreciousLoot(id):
+                                                kindId = id;
+                                            case Meta(id):
+                                                kindId = id;
+                                            case Perk(id):
+                                                kindId = id;
+                                            case Skin(id):
+                                                kindId = id;
+                                            case Head(id):
+                                                kindId = id;
+                                            case Aspect(id):
+                                                kindId = id;
+                                            case BossRushStatueUnlock(id):
+                                                kindId = id;
                                         }
-                                        i._itemData = dataItem.byId.get(enumParam);
+                                        i._itemData = dataItem.byId.get(kindId);
                                     }
                                     var tier12: String = i._itemData.tier1;
                                     var str: String = t;
@@ -5923,32 +5923,32 @@ class LootGen {
                                             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                             var iKind2: tool.InventItemKind = i.kind;
                                             switch (iKind2) {
-                                                case Weapon(enumParam113):
-                                                    str = enumParam113;
-                                                case Active(enumParam114):
-                                                    str = enumParam114;
-                                                case Talisman(enumParam115):
-                                                    str = enumParam115;
-                                                case BagItem(enumParam116):
-                                                    str = enumParam116;
+                                                case Weapon(id):
+                                                    str = id;
+                                                case Active(id):
+                                                    str = id;
+                                                case Talisman(id):
+                                                    str = id;
+                                                case BagItem(id):
+                                                    str = id;
                                                 case __D_Passive:
                                                     str = null;
-                                                case Consumable(enumParam117):
-                                                    str = enumParam117;
-                                                case PreciousLoot(enumParam118):
-                                                    str = enumParam118;
-                                                case Meta(enumParam119):
-                                                    str = enumParam119;
-                                                case Perk(enumParam120):
-                                                    str = enumParam120;
-                                                case Skin(enumParam121):
-                                                    str = enumParam121;
-                                                case Head(enumParam122):
-                                                    str = enumParam122;
-                                                case Aspect(enumParam123):
-                                                    str = enumParam123;
-                                                case BossRushStatueUnlock(enumParam124):
-                                                    str = enumParam124;
+                                                case Consumable(id):
+                                                    str = id;
+                                                case PreciousLoot(id):
+                                                    str = id;
+                                                case Meta(id):
+                                                    str = id;
+                                                case Perk(id):
+                                                    str = id;
+                                                case Skin(id):
+                                                    str = id;
+                                                case Head(id):
+                                                    str = id;
+                                                case Aspect(id):
+                                                    str = id;
+                                                case BossRushStatueUnlock(id):
+                                                    str = id;
                                             }
                                             i._itemData = dataItem2.byId.get(str);
                                         }
@@ -5963,75 +5963,75 @@ class LootGen {
                                             var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                             var iKind3: tool.InventItemKind = i.kind;
                                             switch (iKind3) {
-                                                case Weapon(enumParam125):
-                                                    str = enumParam125;
-                                                case Active(enumParam126):
-                                                    str = enumParam126;
-                                                case Talisman(enumParam127):
-                                                    str = enumParam127;
-                                                case BagItem(enumParam128):
-                                                    str = enumParam128;
+                                                case Weapon(id):
+                                                    str = id;
+                                                case Active(id):
+                                                    str = id;
+                                                case Talisman(id):
+                                                    str = id;
+                                                case BagItem(id):
+                                                    str = id;
                                                 case __D_Passive:
                                                     str = null;
-                                                case Consumable(enumParam129):
-                                                    str = enumParam129;
-                                                case PreciousLoot(enumParam130):
-                                                    str = enumParam130;
-                                                case Meta(enumParam131):
-                                                    str = enumParam131;
-                                                case Perk(enumParam132):
-                                                    str = enumParam132;
-                                                case Skin(enumParam133):
-                                                    str = enumParam133;
-                                                case Head(enumParam134):
-                                                    str = enumParam134;
-                                                case Aspect(enumParam135):
-                                                    str = enumParam135;
-                                                case BossRushStatueUnlock(enumParam136):
-                                                    str = enumParam136;
+                                                case Consumable(id):
+                                                    str = id;
+                                                case PreciousLoot(id):
+                                                    str = id;
+                                                case Meta(id):
+                                                    str = id;
+                                                case Perk(id):
+                                                    str = id;
+                                                case Skin(id):
+                                                    str = id;
+                                                case Head(id):
+                                                    str = id;
+                                                case Aspect(id):
+                                                    str = id;
+                                                case BossRushStatueUnlock(id):
+                                                    str = id;
                                             }
                                             i._itemData = dataItem3.byId.get(str);
                                         }
-                                        var flag2: Bool;
+                                        var hasTier: Bool;
                                         if (i._itemData.tier1 == null) {
                                             if (i._itemData == null) {
                                                 var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                                 var iKind4: tool.InventItemKind = i.kind;
                                                 switch (iKind4) {
-                                                    case Weapon(enumParam137):
-                                                        str = enumParam137;
-                                                    case Active(enumParam138):
-                                                        str = enumParam138;
-                                                    case Talisman(enumParam139):
-                                                        str = enumParam139;
-                                                    case BagItem(enumParam140):
-                                                        str = enumParam140;
+                                                    case Weapon(id):
+                                                        str = id;
+                                                    case Active(id):
+                                                        str = id;
+                                                    case Talisman(id):
+                                                        str = id;
+                                                    case BagItem(id):
+                                                        str = id;
                                                     case __D_Passive:
                                                         str = null;
-                                                    case Consumable(enumParam141):
-                                                        str = enumParam141;
-                                                    case PreciousLoot(enumParam142):
-                                                        str = enumParam142;
-                                                    case Meta(enumParam143):
-                                                        str = enumParam143;
-                                                    case Perk(enumParam144):
-                                                        str = enumParam144;
-                                                    case Skin(enumParam145):
-                                                        str = enumParam145;
-                                                    case Head(enumParam146):
-                                                        str = enumParam146;
-                                                    case Aspect(enumParam147):
-                                                        str = enumParam147;
-                                                    case BossRushStatueUnlock(enumParam148):
-                                                        str = enumParam148;
+                                                    case Consumable(id):
+                                                        str = id;
+                                                    case PreciousLoot(id):
+                                                        str = id;
+                                                    case Meta(id):
+                                                        str = id;
+                                                    case Perk(id):
+                                                        str = id;
+                                                    case Skin(id):
+                                                        str = id;
+                                                    case Head(id):
+                                                        str = id;
+                                                    case Aspect(id):
+                                                        str = id;
+                                                    case BossRushStatueUnlock(id):
+                                                        str = id;
                                                 }
                                                 i._itemData = dataItem4.byId.get(str);
                                             }
-                                            flag2 = i._itemData.tier2 != null;
+                                            hasTier = i._itemData.tier2 != null;
                                         } else {
-                                            flag2 = true;
+                                            hasTier = true;
                                         }
-                                        return !flag2;
+                                        return !hasTier;
                                     }else return true;});
                             }
                             this._addToShop(shopItems,item,t,null);
@@ -6120,11 +6120,11 @@ class LootGen {
             Lib.shuffleArray((cast mItems : Array<Dynamic>), this.rseed.random);
             var i: Int = mItems.length - 1;
             while (i >= 0) {
-                var n2: Int;
-                n2 = i;
+                var idx: Int;
+                idx = i;
                 i--;
                 var item: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; };
-                item = mItems[n2];
+                item = mItems[idx];
                 if (item != null && item.i != null) {
                     this.finalizeItem(item.i, iLevelBonus, room, ["shop"]);
                     item.p = item.i.getDefaultPriceWithAffixes();

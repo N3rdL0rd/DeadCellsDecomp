@@ -589,10 +589,10 @@ class AsyncHttp {
             if (this.chunk_size > 0) {
                 api.writeBytes(buf, 0, this.chunk_size);
             }
-            var n: Int = len - end;
-            len = n;
+            var diff: Int = len - end;
+            len = diff;
             this.chunk_size = null;
-            if (n == 0) {
+            if (diff == 0) {
                 return true;
             }
             return this.readChunk(chunk_re, api, buf.sub(end, len), len);

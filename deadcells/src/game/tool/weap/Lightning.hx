@@ -69,12 +69,12 @@ class Lightning extends tool.Cooldown.Weapon {
     public function tick(): Void {
         var ownerCd: tool.Cooldown = this.owner.cd;
         var ownerCd2: tool.Cooldown = this.owner.cd;
-        var value: Float = cast(super.get_curSkillInf().props.tick, Float) * ownerCd2.baseFps;
+        var frames: Float = cast(super.get_curSkillInf().props.tick, Float) * ownerCd2.baseFps;
         var flag: Bool;
         if (ownerCd.has("lightningWeapon")) {
             flag = true;
         } else {
-            ownerCd.setF("lightningWeapon", value, false);
+            ownerCd.setF("lightningWeapon", frames, false);
             flag = false;
         }
         if (flag) {
@@ -123,28 +123,28 @@ class Lightning extends tool.Cooldown.Weapon {
         } else {
             var d: Int = 0;
             while (true) {
-                var flag2: Bool;
+                var noColl: Bool;
                 if (d < range) {
-                    var map2: LevelMap = this.owner._level.map;
-                    var n: Int = this.owner.cx + this.owner.dir * d;
-                    var n2: Int = Std.int(this.get_shootY() / 24.0);
-                    if (map2.hasColl(n, n2)) {
-                        var map3: LevelMap = this.owner._level.map;
+                    var levelMap: LevelMap = this.owner._level.map;
+                    var cx: Int = this.owner.cx + this.owner.dir * d;
+                    var shootCy: Int = Std.int(this.get_shootY() / 24.0);
+                    if (levelMap.hasColl(cx, shootCy)) {
+                        var levelMap: LevelMap = this.owner._level.map;
                     var spotK = 30;
-                        var n3: Int = this.owner.cx + this.owner.dir * d + Std.int(this.get_shootY() / 24.0) * map3.wid;
-                        if (n3 >= map3.fastSpots.length) {
-                            flag2 = false;
+                        var idx: Int = this.owner.cx + this.owner.dir * d + Std.int(this.get_shootY() / 24.0) * levelMap.wid;
+                        if (idx >= levelMap.fastSpots.length) {
+                            noColl = false;
                         } else {
-                            var fastSpot: SpotFlags = map3.fastSpots[n3];
-                            if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag2 = true; } else { flag2 = false; }
+                            var fastSpot: SpotFlags = levelMap.fastSpots[idx];
+                            if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { noColl = true; } else { noColl = false; }
                         }
                     } else {
-                        flag2 = true;
+                        noColl = true;
                     }
                 } else {
-                    flag2 = false;
+                    noColl = false;
                 }
-                if (!flag2) {
+                if (!noColl) {
                     break;
                 }
                 d++;
@@ -319,30 +319,30 @@ class Lightning extends tool.Cooldown.Weapon {
     }
 
     public function checkForQuadTreeElementsOnWay(startX: Float, startY: Float, endX: Float, endY: Float): Void {
-        var flag: Bool;
+        var hasFlag: Bool;
         var flag2: Bool;
         var a: tool.atk.AttackData;
         if (this.owner._level != null) {
             var n: Null<Int> = 5;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
             if (null != null) {
-                flag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    flag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                 } else {
                     if (n != null) {
-                        flag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                        hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
                     } else {
                         if (null != null) {
-                            flag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                         } else {
-                            flag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
             }
-            flag2 = !flag;
+            flag2 = !hasFlag;
         } else {
             flag2 = true;
         }

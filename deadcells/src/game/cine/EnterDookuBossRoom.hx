@@ -187,12 +187,12 @@ class EnterDookuBossRoom {
             if (boss2._infos == null) {
                 boss2._infos = Data.mob.byId.get(boss2.type);
             }
-            var get2: hxd.res.Sound = tool.MusicManager.get(boss2._infos.props.combatMusic, null);
+            var loop: hxd.res.Sound = tool.MusicManager.get(boss2._infos.props.combatMusic, null);
             var boss3: en.mob.Boss = this.boss;
             if (boss3._infos == null) {
                 boss3._infos = Data.mob.byId.get(boss3.type);
             }
-            me.overrideMusic(get2, tool.MusicManager.get(boss3._infos.props.combatMusicIntro, null), null);
+            me.overrideMusic(loop, tool.MusicManager.get(boss3._infos.props.combatMusicIntro, null), null);
         }
         this.boss._level.viewport.track(this.h, false);
         var viewportCd: Cooldown = this.boss._level.viewport.cd;

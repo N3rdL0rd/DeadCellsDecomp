@@ -172,7 +172,7 @@ class BatVolley extends Power {
             itemData6 = (cast item9.getItemData());
         }
         var diffHeight: Float = (value - cast(itemData6.props.offsetY, Float)) * 24.0;
-        var value2: Float = b.cx + b.xr;
+        var bCellX: Float = b.cx + b.xr;
         var itemData7: Rows.ItemRow2;
         if (this.item == null) {
             itemData7 = null;
@@ -180,7 +180,7 @@ class BatVolley extends Power {
             var item10: tool.InventItem = this.item;
             itemData7 = (cast item10.getItemData());
         }
-        b.setPosPixel(value2 * 24.0 + Std.random(Std.int(24.0 * cast(itemData7.props.offsetX, Float))), (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
+        b.setPosPixel(bCellX * 24.0 + Std.random(Std.int(24.0 * cast(itemData7.props.offsetX, Float))), (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
         b.pierceCount += 99999;
         b.ignoreWalls = false;
         b.maxDist = 2399976.0;

@@ -14,13 +14,13 @@ class S_SewerDepths extends Scoring {
         var rng2: Rand = this.rng;
         var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
         rng2.seed = seed;
-        var n: Null<Int> = (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.5 ? 6 : 7);
-        super.addRooms("Combat", null, n, 1, "start", this.exits, null);
+        var group: Null<Int> = (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.5 ? 6 : 7);
+        super.addRooms("Combat", null, group, 1, "start", this.exits, null);
         var rng3: Rand = this.rng;
         var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
         rng3.seed = seed2;
-        var n2: Null<Int> = (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.5 ? 6 : 7);
-        super.addRooms("Combat", null, n2, 1, "start", this.exits, null);
+        var group2: Null<Int> = (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.5 ? 6 : 7);
+        super.addRooms("Combat", null, group2, 1, "start", this.exits, null);
         super.addRooms("Combat", null, 21, 2, "start", this.exits, null);
         super.addRooms("Combat", null, 19, 2, "start", this.exits, null);
         super.addRooms("Combat", null, null, 4, "start", this.exits, null);

@@ -54,13 +54,13 @@ class BulletBomb extends en.LevelTrap {
         var ang: Float = this.baseAng + 6.28 / (cast 10) * (1.0 - this.scount / Std.int(cast 5));
         var n: Int = Std.int(cast 10);
         var value: Float = this.scount / Std.int(cast 5);
-        var value2: Float = 16044299 >>> 16;
-        var value3: Float = value2 + ((16273415 >>> 16) - value2) * value;
-        var value4: Float = 16044299 >>> 8 & 255;
-        var value5: Float = value4 + ((16273415 >>> 8 & 255) - value4) * value;
+        var red: Float = 16044299 >>> 16;
+        var mixedRed: Float = red + ((16273415 >>> 16) - red) * value;
+        var green: Float = 16044299 >>> 8 & 255;
+        var mixedGreen: Float = green + ((16273415 >>> 8 & 255) - green) * value;
         var value6: Float = 16044299 & 255;
         var value7: Float = value6 + ((16273415 & 255) - value6) * value;
-        var c: Int = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) << 16 | Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0)));
+        var c: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0)));
         for (i in 0...n) {
             var values: Array<Float>;
             values = [15.0];
@@ -134,21 +134,21 @@ class BulletBomb extends en.LevelTrap {
             while (e.hasNext()) {
                 var e2: Entity;
                 e2 = e.next();
-                var value: Float;
+                var dist: Float;
                 if (e2 == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
-                    value2 = (this.cx + this.xr) * 24.0;
-                    var value3: Float;
-                    value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var value4: Float;
-                    value4 = (e2.cx + e2.xr) * 24.0;
-                    var value5: Float;
-                    value5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                    value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
+                    var xPx: Float;
+                    xPx = (this.cx + this.xr) * 24.0;
+                    var centerY: Float;
+                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var eX: Float;
+                    eX = (e2.cx + e2.xr) * 24.0;
+                    var eCenterY: Float;
+                    eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                    dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                 }
-                if (this.radius + e2.radius >= value) {
+                if (this.radius + e2.radius >= dist) {
                     this.shootSkill.prepare(null);
                     break;
                 }

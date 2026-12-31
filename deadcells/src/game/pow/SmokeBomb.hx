@@ -62,7 +62,7 @@ class SmokeBomb extends Power {
         var owner5: Entity = this.owner;
         lAudio.playEventAt(loadCache, (owner8.cx + owner8.xr) * 24.0, (owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5, null, null, null);
         var itemData: Rows.ItemRow2;
-        var enumParam: String;
+        var kindId: String;
         if (this.item == null) {
             itemData = null;
         } else {
@@ -73,34 +73,34 @@ class SmokeBomb extends Power {
                 var kind2: tool.InventItemKind;
                 kind2 = item3.kind;
                 switch (kind2) {
-                    case Weapon(enumParam1701):
-                        enumParam = enumParam1701;
-                    case Active(enumParam1702):
-                        enumParam = enumParam1702;
-                    case Talisman(enumParam1703):
-                        enumParam = enumParam1703;
-                    case BagItem(enumParam1704):
-                        enumParam = enumParam1704;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam1705):
-                        enumParam = enumParam1705;
-                    case PreciousLoot(enumParam1706):
-                        enumParam = enumParam1706;
-                    case Meta(enumParam1707):
-                        enumParam = enumParam1707;
-                    case Perk(enumParam1708):
-                        enumParam = enumParam1708;
-                    case Skin(enumParam1709):
-                        enumParam = enumParam1709;
-                    case Head(enumParam1710):
-                        enumParam = enumParam1710;
-                    case Aspect(enumParam1711):
-                        enumParam = enumParam1711;
-                    case BossRushStatueUnlock(enumParam1712):
-                        enumParam = enumParam1712;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                item3._itemData = dataItem.byId.get(enumParam);
+                item3._itemData = dataItem.byId.get(kindId);
             }
             itemData = (cast item3._itemData);
         }
@@ -130,36 +130,36 @@ class SmokeBomb extends Power {
                     var kind3: tool.InventItemKind;
                     kind3 = item5.kind;
                     switch (kind3) {
-                        case Weapon(enumParam1713):
-                            enumParam = enumParam1713;
-                        case Active(enumParam1714):
-                            enumParam = enumParam1714;
-                        case Talisman(enumParam1715):
-                            enumParam = enumParam1715;
-                        case BagItem(enumParam1716):
-                            enumParam = enumParam1716;
+                        case Weapon(id):
+                            kindId = id;
+                        case Active(id):
+                            kindId = id;
+                        case Talisman(id):
+                            kindId = id;
+                        case BagItem(id):
+                            kindId = id;
                         case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam1717):
-                            enumParam = enumParam1717;
-                        case PreciousLoot(enumParam1718):
-                            enumParam = enumParam1718;
-                        case Meta(enumParam1719):
-                            enumParam = enumParam1719;
-                        case Perk(enumParam1720):
-                            enumParam = enumParam1720;
-                        case Skin(enumParam1721):
-                            enumParam = enumParam1721;
-                        case Head(enumParam1722):
-                            enumParam = enumParam1722;
-                        case Aspect(enumParam1723):
-                            enumParam = enumParam1723;
-                        case BossRushStatueUnlock(enumParam1724):
-                            enumParam = enumParam1724;
+                            kindId = null;
+                        case Consumable(id):
+                            kindId = id;
+                        case PreciousLoot(id):
+                            kindId = id;
+                        case Meta(id):
+                            kindId = id;
+                        case Perk(id):
+                            kindId = id;
+                        case Skin(id):
+                            kindId = id;
+                        case Head(id):
+                            kindId = id;
+                        case Aspect(id):
+                            kindId = id;
+                        case BossRushStatueUnlock(id):
+                            kindId = id;
                     }
                     var byId2: haxe.ds.StringMap<Dynamic>;
                     byId2 = dataItem2.byId;
-                    item5._itemData = dataItem2.byId.get(enumParam);
+                    item5._itemData = dataItem2.byId.get(kindId);
                 }
                 itemData2 = (cast item5._itemData);
             }
@@ -198,12 +198,12 @@ class SmokeBomb extends Power {
                         value3 = (e1Cx2 + e2.xr) * 24.0;
                         var e1Radius: Float;
                         e1Radius = e2.radius;
-                        var value4: Float;
-                        value4 = value3 - e2.radius;
+                        var diff: Float;
+                        diff = value3 - e2.radius;
                         var areaWidPx: Float;
                         areaWidPx = area.widPx;
                         var flag2: Bool;
-                        if (value >= value4 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value >= diff - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value5: Float;
                             if (area.relativeTo == null) {
                                 value5 = area.x;
@@ -388,12 +388,12 @@ class SmokeBomb extends Power {
                         value23 = (e1Cx6 + e2.xr) * 24.0;
                         var e1Radius3: Float;
                         e1Radius3 = e2.radius;
-                        var value24: Float;
-                        value24 = value23 - e2.radius;
+                        var diff: Float;
+                        diff = value23 - e2.radius;
                         var areaWidPx5: Float;
                         areaWidPx5 = area.widPx;
                         var flag4: Bool;
-                        if (value21 >= value24 - area.widPx * 0.5) {
+                        if (value21 >= diff - area.widPx * 0.5) {
                             var value25: Float;
                             if (area.relativeTo == null) {
                                 value25 = area.x;
@@ -845,14 +845,14 @@ class SmokeBomb extends Power {
             var flag11: Bool;
             if (flag10 && e2.canBeHit()) {
                 var owner11: Entity = this.owner;
-                var map: LevelMap = this.owner._level.map;
+                var levelMap: LevelMap = this.owner._level.map;
                 var e1Cx15: Int = e2.cx;
                 var e1Cy15: Int = e2.cy;
                 var flag12: Bool;
-                if (e1Cx15 >= 0 && e1Cx15 < map.wid && e1Cy15 >= 0 && e1Cy15 < map.hei) {
+                if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
                     var wid2: Int;
-                    wid2 = map.wid;
-                    flag12 = map.collisions[e1Cx15 + e1Cy15 * map.wid] & 1 != 0;
+                    wid2 = levelMap.wid;
+                    flag12 = levelMap.collisions[e1Cx15 + e1Cy15 * levelMap.wid] & 1 != 0;
                 } else {
                     flag12 = true;
                 }
@@ -881,11 +881,11 @@ class SmokeBomb extends Power {
                     if (flag6) {
                         var e1Cx17: Int;
                         e1Cx17 = e2.cx;
-                        var n3: Int;
-                        n3 = e2.cx - 1;
+                        var leftECx: Int;
+                        leftECx = e2.cx - 1;
                         var e1Cy17: Int;
                         e1Cy17 = e2.cy;
-                        flag11 = owner12.sightCheckCase(n3, e2.cy, (null : Null<Int>)) || owner12.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
+                        flag11 = owner12.sightCheckCase(leftECx, e2.cy, (null : Null<Int>)) || owner12.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                     } else {
                         var cx16: Int;
                         cx16 = owner12.cx;
@@ -893,8 +893,8 @@ class SmokeBomb extends Power {
                         cx17 = owner12.cx;
                         var xr9: Float;
                         xr9 = owner12.xr;
-                        var n4: Int;
-                        n4 = Std.int((cx17 + owner12.xr) * 24.0 / 24.0);
+                        var cx: Int;
+                        cx = Std.int((cx17 + owner12.xr) * 24.0 / 24.0);
                         var cy30: Int;
                         cy30 = owner12.cy;
                         var cy31: Float;
@@ -913,8 +913,8 @@ class SmokeBomb extends Power {
                         e1Cx19 = e2.cx;
                         var e1Xr8: Float;
                         e1Xr8 = e2.xr;
-                        var n8: Int;
-                        n8 = Std.int((e1Cx19 + e2.xr) * 24.0 / 24.0);
+                        var cx2: Int;
+                        cx2 = Std.int((e1Cx19 + e2.xr) * 24.0 / 24.0);
                         var e1Cy18: Int;
                         e1Cy18 = e2.cy;
                         var e1Cy19: Float;
@@ -929,11 +929,11 @@ class SmokeBomb extends Power {
                         n10 = Std.int((value72 - e2.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
                             var n11: Int;
-                            n11 = n4;
+                            n11 = cx;
                             var n: Int;
                             n = n6;
                             var n2: Int;
-                            n2 = n8;
+                            n2 = cx2;
                             var n12: Int;
                             n12 = n10;
                             var levelMap4: LevelMap = (owner12._level == null ? null : owner12._level.map);
@@ -943,33 +943,33 @@ class SmokeBomb extends Power {
                             var n13: Int;
                             var collision: Int;
                             var flag9: Bool;
-                            if (n4 >= 0 && n4 < levelMap4.wid && n6 >= 0 && n6 < levelMap4.hei) {
+                            if (cx >= 0 && cx < levelMap4.wid && n6 >= 0 && n6 < levelMap4.hei) {
                                 var flag14: Bool;
-                                if (n4 >= 0 && n4 < levelMap4.wid && n6 >= 0 && n6 < levelMap4.hei) {
+                                if (cx >= 0 && cx < levelMap4.wid && n6 >= 0 && n6 < levelMap4.hei) {
                                     var wid4: Int;
                                     wid4 = levelMap4.wid;
-                                    flag14 = levelMap4.collisions[n4 + n6 * levelMap4.wid] & 1 != 0;
+                                    flag14 = levelMap4.collisions[cx + n6 * levelMap4.wid] & 1 != 0;
                                 } else {
                                     flag14 = true;
                                 }
                                 if (flag14) {
                                     var wid6: Int;
                                     wid6 = levelMap4.wid;
-                                    if (levelMap4.collisions[n4 + n6 * levelMap4.wid] & 4 == 0) {
+                                    if (levelMap4.collisions[cx + n6 * levelMap4.wid] & 4 == 0) {
                                         if (pickFlag) {
                                             if (owner12._level == null) {
                                                 levelMap = null;
                                             } else {
                                                 levelMap = owner12._level.map;
                                             }
-                                            if (n4 >= 0 && n4 < levelMap.wid && n6 >= 0 && n6 < levelMap.hei) {
+                                            if (cx >= 0 && cx < levelMap.wid && n6 >= 0 && n6 < levelMap.hei) {
                                                 collisions = cast levelMap.collisions;
                                                 wid = levelMap.wid;
-                                                n13 = n4 + n6 * wid;
+                                                n13 = cx + n6 * wid;
                                                 collision = collisions[n13];
                                                 if (collision & 8 != 0) {
-                                                    if (levelMap.hasColl(n4, n6 + 1)) {
-                                                        flag9 = ({ var probeY: Int = n6 - 1; n4 >= 0 && n4 < levelMap.wid && probeY >= 0 && probeY < levelMap.hei && levelMap.collisions[n4 + probeY * levelMap.wid] & 512 != 0; });
+                                                    if (levelMap.hasColl(cx, n6 + 1)) {
+                                                        flag9 = ({ var probeY: Int = n6 - 1; cx >= 0 && cx < levelMap.wid && probeY >= 0 && probeY < levelMap.hei && levelMap.collisions[cx + probeY * levelMap.wid] & 512 != 0; });
                                                     } else {
                                                         flag9 = true;
                                                     }
@@ -995,14 +995,14 @@ class SmokeBomb extends Power {
                                     } else {
                                         levelMap = owner12._level.map;
                                     }
-                                    if (n4 >= 0 && n4 < levelMap.wid && n6 >= 0 && n6 < levelMap.hei) {
+                                    if (cx >= 0 && cx < levelMap.wid && n6 >= 0 && n6 < levelMap.hei) {
                                         collisions = cast levelMap.collisions;
                                         wid = levelMap.wid;
-                                        n13 = n4 + n6 * wid;
+                                        n13 = cx + n6 * wid;
                                         collision = collisions[n13];
                                         if (collision & 8 != 0) {
-                                            if (levelMap.hasColl(n4, n6 + 1)) {
-                                                flag9 = ({ var probeY: Int = n6 - 1; n4 >= 0 && n4 < levelMap.wid && probeY >= 0 && probeY < levelMap.hei && levelMap.collisions[n4 + probeY * levelMap.wid] & 512 != 0; });
+                                            if (levelMap.hasColl(cx, n6 + 1)) {
+                                                flag9 = ({ var probeY: Int = n6 - 1; cx >= 0 && cx < levelMap.wid && probeY >= 0 && probeY < levelMap.hei && levelMap.collisions[cx + probeY * levelMap.wid] & 512 != 0; });
                                             } else {
                                                 flag9 = true;
                                             }
@@ -1023,15 +1023,15 @@ class SmokeBomb extends Power {
                                 pickLimit2 = cast(pickLimit, Int);
                                 var wid7: Int;
                                 wid7 = levelMap5.wid;
-                                var n14: Int;
-                                n14 = n4 + n6 * levelMap5.wid;
-                                if (n14 >= levelMap5.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = cx + n6 * levelMap5.wid;
+                                if (cellIdx >= levelMap5.fastSpots.length) {
                                     flag15 = false;
                                 } else {
                                     var fastSpots2: Array<SpotFlags>;
                                     fastSpots2 = cast levelMap5.fastSpots;
                                     var fastSpot: SpotFlags;
-                                    fastSpot = levelMap5.fastSpots[n14];
+                                    fastSpot = levelMap5.fastSpots[cellIdx];
                                     if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag15 = true; } else { flag15 = false; }
                                 }
                             } else {
@@ -1046,33 +1046,33 @@ class SmokeBomb extends Power {
                                 var n15: Int;
                                 var collision2: Int;
                                 var flag13: Bool;
-                                if (n8 >= 0 && n8 < levelMap6.wid && n10 >= 0 && n10 < levelMap6.hei) {
+                                if (cx2 >= 0 && cx2 < levelMap6.wid && n10 >= 0 && n10 < levelMap6.hei) {
                                     var flag17: Bool;
-                                    if (n8 >= 0 && n8 < levelMap6.wid && n10 >= 0 && n10 < levelMap6.hei) {
+                                    if (cx2 >= 0 && cx2 < levelMap6.wid && n10 >= 0 && n10 < levelMap6.hei) {
                                         var wid8: Int;
                                         wid8 = levelMap6.wid;
-                                        flag17 = levelMap6.collisions[n8 + n10 * levelMap6.wid] & 1 != 0;
+                                        flag17 = levelMap6.collisions[cx2 + n10 * levelMap6.wid] & 1 != 0;
                                     } else {
                                         flag17 = true;
                                     }
                                     if (flag17) {
                                         var wid9: Int;
                                         wid9 = levelMap6.wid;
-                                        if (levelMap6.collisions[n8 + n10 * levelMap6.wid] & 4 == 0) {
+                                        if (levelMap6.collisions[cx2 + n10 * levelMap6.wid] & 4 == 0) {
                                             if (pickFlag) {
                                                 if (owner12._level == null) {
                                                     levelMap2 = null;
                                                 } else {
                                                     levelMap2 = owner12._level.map;
                                                 }
-                                                if (n8 >= 0 && n8 < levelMap2.wid && n10 >= 0 && n10 < levelMap2.hei) {
+                                                if (cx2 >= 0 && cx2 < levelMap2.wid && n10 >= 0 && n10 < levelMap2.hei) {
                                                     collisions2 = cast levelMap2.collisions;
                                                     wid16 = levelMap2.wid;
-                                                    n15 = n8 + n10 * wid16;
+                                                    n15 = cx2 + n10 * wid16;
                                                     collision2 = collisions2[n15];
                                                     if (collision2 & 8 != 0) {
-                                                        if (levelMap2.hasColl(n8, n10 + 1)) {
-                                                            flag13 = ({ var probeY: Int = n10 - 1; n8 >= 0 && n8 < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[n8 + probeY * levelMap2.wid] & 512 != 0; });
+                                                        if (levelMap2.hasColl(cx2, n10 + 1)) {
+                                                            flag13 = ({ var probeY: Int = n10 - 1; cx2 >= 0 && cx2 < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[cx2 + probeY * levelMap2.wid] & 512 != 0; });
                                                         } else {
                                                             flag13 = true;
                                                         }
@@ -1098,14 +1098,14 @@ class SmokeBomb extends Power {
                                         } else {
                                             levelMap2 = owner12._level.map;
                                         }
-                                        if (n8 >= 0 && n8 < levelMap2.wid && n10 >= 0 && n10 < levelMap2.hei) {
+                                        if (cx2 >= 0 && cx2 < levelMap2.wid && n10 >= 0 && n10 < levelMap2.hei) {
                                             collisions2 = cast levelMap2.collisions;
                                             wid16 = levelMap2.wid;
-                                            n15 = n8 + n10 * wid16;
+                                            n15 = cx2 + n10 * wid16;
                                             collision2 = collisions2[n15];
                                             if (collision2 & 8 != 0) {
-                                                if (levelMap2.hasColl(n8, n10 + 1)) {
-                                                    flag13 = ({ var probeY: Int = n10 - 1; n8 >= 0 && n8 < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[n8 + probeY * levelMap2.wid] & 512 != 0; });
+                                                if (levelMap2.hasColl(cx2, n10 + 1)) {
+                                                    flag13 = ({ var probeY: Int = n10 - 1; cx2 >= 0 && cx2 < levelMap2.wid && probeY >= 0 && probeY < levelMap2.hei && levelMap2.collisions[cx2 + probeY * levelMap2.wid] & 512 != 0; });
                                                 } else {
                                                     flag13 = true;
                                                 }
@@ -1126,15 +1126,15 @@ class SmokeBomb extends Power {
                                     pickLimit3 = cast(pickLimit, Int);
                                     var wid10: Int;
                                     wid10 = levelMap7.wid;
-                                    var n16: Int;
-                                    n16 = n8 + n10 * levelMap7.wid;
-                                    if (n16 >= levelMap7.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = cx2 + n10 * levelMap7.wid;
+                                    if (cellIdx >= levelMap7.fastSpots.length) {
                                         flag18 = false;
                                     } else {
                                         var fastSpots3: Array<SpotFlags>;
                                         fastSpots3 = cast levelMap7.fastSpots;
                                         var fastSpot2: SpotFlags;
-                                        fastSpot2 = levelMap7.fastSpots[n16];
+                                        fastSpot2 = levelMap7.fastSpots[cellIdx];
                                         if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag18 = true; } else { flag18 = false; }
                                     }
                                 } else {
@@ -1147,21 +1147,21 @@ class SmokeBomb extends Power {
                             if (flag16) {
                                 flag11 = false;
                             } else {
-                                var n17: Int;
-                                n17 = n10 - n6;
-                                var n18: Int;
-                                n18 = n8 - n4;
-                                var n19: Int;
-                                n19 = (n17 < 0 ? -n17 : n17);
-                                var n20: Int;
-                                n20 = (n18 < 0 ? -n18 : n18);
+                                var diff: Int;
+                                diff = n10 - n6;
+                                var dx: Int;
+                                dx = cx2 - cx;
+                                var absDiff: Int;
+                                absDiff = (diff < 0 ? -diff : diff);
+                                var absDx: Int;
+                                absDx = (dx < 0 ? -dx : dx);
                                 var flag19: Bool;
-                                flag19 = n19 > n20;
+                                flag19 = absDiff > absDx;
                                 if (flag19) {
                                     n11 = n6;
-                                    n = n4;
+                                    n = cx;
                                     n2 = n10;
-                                    n12 = n8;
+                                    n12 = cx2;
                                 }
                                 if (n2 < n11) {
                                     var n21: Int;
@@ -1173,15 +1173,15 @@ class SmokeBomb extends Power {
                                     n = n12;
                                     n12 = n22;
                                 }
-                                var n23: Int;
-                                n23 = n2 - n11;
-                                var n24: Int;
-                                n24 = n12 - n;
-                                var n25: Int;
-                                var n26: Int = (n24 < 0 ? -n24 : n24);
-                                n25 = Math.floor(n26);
+                                var diff2: Int;
+                                diff2 = n2 - n11;
+                                var diff3: Int;
+                                diff3 = n12 - n;
+                                var absDiff3: Int;
+                                var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                                absDiff3 = Math.floor(absDiff2);
                                 var n27: Int;
-                                n27 = Math.floor(n23 / 2.0);
+                                n27 = Math.floor(diff2 / 2.0);
                                 var n5: Int;
                                 n5 = n;
                                 var n7: Int;
@@ -1279,15 +1279,15 @@ class SmokeBomb extends Power {
                                             pickLimit4 = cast(pickLimit, Int);
                                             var wid12: Int;
                                             wid12 = levelMap10.wid;
-                                            var n29: Int;
-                                            n29 = n5 + i * levelMap10.wid;
-                                            if (n29 >= levelMap10.fastSpots.length) {
+                                            var cellIdx: Int;
+                                            cellIdx = n5 + i * levelMap10.wid;
+                                            if (cellIdx >= levelMap10.fastSpots.length) {
                                                 flag23 = false;
                                             } else {
                                                 var fastSpots4: Array<SpotFlags>;
                                                 fastSpots4 = cast levelMap10.fastSpots;
                                                 var fastSpot3: SpotFlags;
-                                                fastSpot3 = levelMap10.fastSpots[n29];
+                                                fastSpot3 = levelMap10.fastSpots[cellIdx];
                                                 if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag23 = true; } else { flag23 = false; }
                                             }
                                         } else {
@@ -1297,12 +1297,12 @@ class SmokeBomb extends Power {
                                             flag20 = false;
                                             break;
                                         }
-                                        var n30: Int;
-                                        n30 = n27 - n25;
-                                        n27 = n30;
-                                        if (n30 < 0) {
+                                        var diff: Int;
+                                        diff = n27 - absDiff3;
+                                        n27 = diff;
+                                        if (diff < 0) {
                                             n5 += n7;
-                                            n27 += n23;
+                                            n27 += diff2;
                                         }
                                     }
                                 } else {
@@ -1396,15 +1396,15 @@ class SmokeBomb extends Power {
                                             pickLimit5 = cast(pickLimit, Int);
                                             var wid15: Int;
                                             wid15 = levelMap13.wid;
-                                            var n33: Int;
-                                            n33 = i2 + n5 * levelMap13.wid;
-                                            if (n33 >= levelMap13.fastSpots.length) {
+                                            var cellIdx: Int;
+                                            cellIdx = i2 + n5 * levelMap13.wid;
+                                            if (cellIdx >= levelMap13.fastSpots.length) {
                                                 flag26 = false;
                                             } else {
                                                 var fastSpots5: Array<SpotFlags>;
                                                 fastSpots5 = cast levelMap13.fastSpots;
                                                 var fastSpot4: SpotFlags;
-                                                fastSpot4 = levelMap13.fastSpots[n33];
+                                                fastSpot4 = levelMap13.fastSpots[cellIdx];
                                                 if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag26 = true; } else { flag26 = false; }
                                             }
                                         } else {
@@ -1414,12 +1414,12 @@ class SmokeBomb extends Power {
                                             flag20 = false;
                                             break;
                                         }
-                                        var n34: Int;
-                                        n34 = n27 - n25;
-                                        n27 = n34;
-                                        if (n34 < 0) {
+                                        var diff: Int;
+                                        diff = n27 - absDiff3;
+                                        n27 = diff;
+                                        if (diff < 0) {
                                             n5 += n7;
-                                            n27 += n23;
+                                            n27 += diff2;
                                         }
                                     }
                                 }
@@ -1427,30 +1427,30 @@ class SmokeBomb extends Power {
                             }
                         } else {
                             var n35: Int;
-                            n35 = n4;
+                            n35 = cx;
                             var n36: Int;
                             n36 = n6;
                             var n37: Int;
-                            n37 = n8;
+                            n37 = cx2;
                             var n38: Int;
                             n38 = n10;
                             var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner12.isPositionEmptyWithoutOneWay : owner12.isPositionEmpty);
-                            if (isPositionEmptyWithoutOneWay(n4, n6) && isPositionEmptyWithoutOneWay(n8, n10)) {
-                                var n39: Int;
-                                n39 = n10 - n6;
-                                var n40: Int;
-                                n40 = n8 - n4;
-                                var n41: Int;
-                                n41 = (n39 < 0 ? -n39 : n39);
-                                var n42: Int;
-                                n42 = (n40 < 0 ? -n40 : n40);
+                            if (isPositionEmptyWithoutOneWay(cx, n6) && isPositionEmptyWithoutOneWay(cx2, n10)) {
+                                var diff: Int;
+                                diff = n10 - n6;
+                                var dx: Int;
+                                dx = cx2 - cx;
+                                var absDiff: Int;
+                                absDiff = (diff < 0 ? -diff : diff);
+                                var absDx: Int;
+                                absDx = (dx < 0 ? -dx : dx);
                                 var flag27: Bool;
-                                flag27 = n41 > n42;
+                                flag27 = absDiff > absDx;
                                 if (flag27) {
                                     n35 = n6;
-                                    n36 = n4;
+                                    n36 = cx;
                                     n37 = n10;
-                                    n38 = n8;
+                                    n38 = cx2;
                                 }
                                 if (n37 < n35) {
                                     var n43: Int;
@@ -1462,15 +1462,15 @@ class SmokeBomb extends Power {
                                     n36 = n38;
                                     n38 = n44;
                                 }
-                                var n45: Int;
-                                n45 = n37 - n35;
-                                var n46: Int;
-                                n46 = n38 - n36;
-                                var n47: Int;
-                                var n48: Int = (n46 < 0 ? -n46 : n46);
-                                n47 = Math.floor(n48);
+                                var diff2: Int;
+                                diff2 = n37 - n35;
+                                var diff3: Int;
+                                diff3 = n38 - n36;
+                                var absDiff3: Int;
+                                var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                                absDiff3 = Math.floor(absDiff2);
                                 var n49: Int;
-                                n49 = Math.floor(n45 / 2.0);
+                                n49 = Math.floor(diff2 / 2.0);
                                 var n50: Int;
                                 n50 = n36;
                                 var n51: Int;
@@ -1481,36 +1481,36 @@ class SmokeBomb extends Power {
                                     var n52: Int;
                                     n52 = n37 + 1;
                                     for (i3 in n35...n52) {
-                                        var flag29: Bool;
-                                        flag29 = isPositionEmptyWithoutOneWay(n50, i3);
-                                        if (!flag29) {
+                                        var isPositionEmptyWithoutOneWay2: Bool;
+                                        isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n50, i3);
+                                        if (!isPositionEmptyWithoutOneWay2) {
                                             flag28 = false;
                                             break;
                                         }
-                                        var n53: Int;
-                                        n53 = n49 - n47;
-                                        n49 = n53;
-                                        if (n53 < 0) {
+                                        var diff: Int;
+                                        diff = n49 - absDiff3;
+                                        n49 = diff;
+                                        if (diff < 0) {
                                             n50 += n51;
-                                            n49 += n45;
+                                            n49 += diff2;
                                         }
                                     }
                                 } else {
                                     var n54: Int;
                                     n54 = n37 + 1;
                                     for (i4 in n35...n54) {
-                                        var flag30: Bool;
-                                        flag30 = isPositionEmptyWithoutOneWay(i4, n50);
-                                        if (!flag30) {
+                                        var isPositionEmptyWithoutOneWay2: Bool;
+                                        isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n50);
+                                        if (!isPositionEmptyWithoutOneWay2) {
                                             flag28 = false;
                                             break;
                                         }
-                                        var n55: Int;
-                                        n55 = n49 - n47;
-                                        n49 = n55;
-                                        if (n55 < 0) {
+                                        var diff: Int;
+                                        diff = n49 - absDiff3;
+                                        n49 = diff;
+                                        if (diff < 0) {
                                             n50 += n51;
-                                            n49 += n45;
+                                            n49 += diff2;
                                         }
                                     }
                                 }
@@ -1541,36 +1541,36 @@ class SmokeBomb extends Power {
                             var kind4: tool.InventItemKind;
                             kind4 = item6.kind;
                             switch (kind4) {
-                                case Weapon(enumParam1725):
-                                    enumParam = enumParam1725;
-                                case Active(enumParam1726):
-                                    enumParam = enumParam1726;
-                                case Talisman(enumParam1727):
-                                    enumParam = enumParam1727;
-                                case BagItem(enumParam1728):
-                                    enumParam = enumParam1728;
+                                case Weapon(id):
+                                    kindId = id;
+                                case Active(id):
+                                    kindId = id;
+                                case Talisman(id):
+                                    kindId = id;
+                                case BagItem(id):
+                                    kindId = id;
                                 case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(enumParam1729):
-                                    enumParam = enumParam1729;
-                                case PreciousLoot(enumParam1730):
-                                    enumParam = enumParam1730;
-                                case Meta(enumParam1731):
-                                    enumParam = enumParam1731;
-                                case Perk(enumParam1732):
-                                    enumParam = enumParam1732;
-                                case Skin(enumParam1733):
-                                    enumParam = enumParam1733;
-                                case Head(enumParam1734):
-                                    enumParam = enumParam1734;
-                                case Aspect(enumParam1735):
-                                    enumParam = enumParam1735;
-                                case BossRushStatueUnlock(enumParam1736):
-                                    enumParam = enumParam1736;
+                                    kindId = null;
+                                case Consumable(id):
+                                    kindId = id;
+                                case PreciousLoot(id):
+                                    kindId = id;
+                                case Meta(id):
+                                    kindId = id;
+                                case Perk(id):
+                                    kindId = id;
+                                case Skin(id):
+                                    kindId = id;
+                                case Head(id):
+                                    kindId = id;
+                                case Aspect(id):
+                                    kindId = id;
+                                case BossRushStatueUnlock(id):
+                                    kindId = id;
                             }
                             var byId3: haxe.ds.StringMap<Dynamic>;
                             byId3 = dataItem3.byId;
-                            item6._itemData = dataItem3.byId.get(enumParam);
+                            item6._itemData = dataItem3.byId.get(kindId);
                         }
                         itemData3 = (cast item6._itemData);
                     }
@@ -1616,36 +1616,36 @@ class SmokeBomb extends Power {
                             var kind5: tool.InventItemKind;
                             kind5 = item7.kind;
                             switch (kind5) {
-                                case Weapon(enumParam1737):
-                                    enumParam = enumParam1737;
-                                case Active(enumParam1738):
-                                    enumParam = enumParam1738;
-                                case Talisman(enumParam1739):
-                                    enumParam = enumParam1739;
-                                case BagItem(enumParam1740):
-                                    enumParam = enumParam1740;
+                                case Weapon(id):
+                                    kindId = id;
+                                case Active(id):
+                                    kindId = id;
+                                case Talisman(id):
+                                    kindId = id;
+                                case BagItem(id):
+                                    kindId = id;
                                 case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(enumParam1741):
-                                    enumParam = enumParam1741;
-                                case PreciousLoot(enumParam1742):
-                                    enumParam = enumParam1742;
-                                case Meta(enumParam1743):
-                                    enumParam = enumParam1743;
-                                case Perk(enumParam1744):
-                                    enumParam = enumParam1744;
-                                case Skin(enumParam1745):
-                                    enumParam = enumParam1745;
-                                case Head(enumParam1746):
-                                    enumParam = enumParam1746;
-                                case Aspect(enumParam1747):
-                                    enumParam = enumParam1747;
-                                case BossRushStatueUnlock(enumParam1748):
-                                    enumParam = enumParam1748;
+                                    kindId = null;
+                                case Consumable(id):
+                                    kindId = id;
+                                case PreciousLoot(id):
+                                    kindId = id;
+                                case Meta(id):
+                                    kindId = id;
+                                case Perk(id):
+                                    kindId = id;
+                                case Skin(id):
+                                    kindId = id;
+                                case Head(id):
+                                    kindId = id;
+                                case Aspect(id):
+                                    kindId = id;
+                                case BossRushStatueUnlock(id):
+                                    kindId = id;
                             }
                             var byId4: haxe.ds.StringMap<Dynamic>;
                             byId4 = dataItem4.byId;
-                            item7._itemData = dataItem4.byId.get(enumParam);
+                            item7._itemData = dataItem4.byId.get(kindId);
                         }
                         itemData4 = (cast item7._itemData);
                     }
@@ -1672,34 +1672,34 @@ class SmokeBomb extends Power {
                 var kind6: tool.InventItemKind;
                 kind6 = item8.kind;
                 switch (kind6) {
-                    case Weapon(enumParam1749):
-                        enumParam = enumParam1749;
-                    case Active(enumParam1750):
-                        enumParam = enumParam1750;
-                    case Talisman(enumParam1751):
-                        enumParam = enumParam1751;
-                    case BagItem(enumParam1752):
-                        enumParam = enumParam1752;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam1753):
-                        enumParam = enumParam1753;
-                    case PreciousLoot(enumParam1754):
-                        enumParam = enumParam1754;
-                    case Meta(enumParam1755):
-                        enumParam = enumParam1755;
-                    case Perk(enumParam1756):
-                        enumParam = enumParam1756;
-                    case Skin(enumParam1757):
-                        enumParam = enumParam1757;
-                    case Head(enumParam1758):
-                        enumParam = enumParam1758;
-                    case Aspect(enumParam1759):
-                        enumParam = enumParam1759;
-                    case BossRushStatueUnlock(enumParam1760):
-                        enumParam = enumParam1760;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                item8._itemData = dataItem5.byId.get(enumParam);
+                item8._itemData = dataItem5.byId.get(kindId);
             }
             itemData6 = (cast item8._itemData);
         }
@@ -1716,34 +1716,34 @@ class SmokeBomb extends Power {
                 var kind7: tool.InventItemKind;
                 kind7 = item9.kind;
                 switch (kind7) {
-                    case Weapon(enumParam1761):
-                        enumParam = enumParam1761;
-                    case Active(enumParam1762):
-                        enumParam = enumParam1762;
-                    case Talisman(enumParam1763):
-                        enumParam = enumParam1763;
-                    case BagItem(enumParam1764):
-                        enumParam = enumParam1764;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam1765):
-                        enumParam = enumParam1765;
-                    case PreciousLoot(enumParam1766):
-                        enumParam = enumParam1766;
-                    case Meta(enumParam1767):
-                        enumParam = enumParam1767;
-                    case Perk(enumParam1768):
-                        enumParam = enumParam1768;
-                    case Skin(enumParam1769):
-                        enumParam = enumParam1769;
-                    case Head(enumParam1770):
-                        enumParam = enumParam1770;
-                    case Aspect(enumParam1771):
-                        enumParam = enumParam1771;
-                    case BossRushStatueUnlock(enumParam1772):
-                        enumParam = enumParam1772;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                item9._itemData = dataItem6.byId.get(enumParam);
+                item9._itemData = dataItem6.byId.get(kindId);
             }
             itemData7 = (cast item9._itemData);
         }
@@ -1759,38 +1759,38 @@ class SmokeBomb extends Power {
                 var kind8: tool.InventItemKind;
                 kind8 = item10.kind;
                 switch (kind8) {
-                    case Weapon(enumParam1773):
-                        enumParam = enumParam1773;
-                    case Active(enumParam1774):
-                        enumParam = enumParam1774;
-                    case Talisman(enumParam1775):
-                        enumParam = enumParam1775;
-                    case BagItem(enumParam1776):
-                        enumParam = enumParam1776;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam1777):
-                        enumParam = enumParam1777;
-                    case PreciousLoot(enumParam1778):
-                        enumParam = enumParam1778;
-                    case Meta(enumParam1779):
-                        enumParam = enumParam1779;
-                    case Perk(enumParam1780):
-                        enumParam = enumParam1780;
-                    case Skin(enumParam1781):
-                        enumParam = enumParam1781;
-                    case Head(enumParam1782):
-                        enumParam = enumParam1782;
-                    case Aspect(enumParam1783):
-                        enumParam = enumParam1783;
-                    case BossRushStatueUnlock(enumParam1784):
-                        enumParam = enumParam1784;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                item10._itemData = dataItem7.byId.get(enumParam);
+                item10._itemData = dataItem7.byId.get(kindId);
             }
             itemData8 = (cast item10._itemData);
         }
-        var value74: Float = cast(propsPrct, Float) + cast(itemData8.commonProps.customScaling, Float) * (tier - 1);
+        var dmgBuff2: Float = cast(propsPrct, Float) + cast(itemData8.commonProps.customScaling, Float) * (tier - 1);
         var itemData9: Rows.ItemRow2;
         if (this.item == null) {
             itemData9 = null;
@@ -1802,34 +1802,34 @@ class SmokeBomb extends Power {
                 var kind9: tool.InventItemKind;
                 kind9 = item11.kind;
                 switch (kind9) {
-                    case Weapon(enumParam1785):
-                        enumParam = enumParam1785;
-                    case Active(enumParam1786):
-                        enumParam = enumParam1786;
-                    case Talisman(enumParam1787):
-                        enumParam = enumParam1787;
-                    case BagItem(enumParam1788):
-                        enumParam = enumParam1788;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam1789):
-                        enumParam = enumParam1789;
-                    case PreciousLoot(enumParam1790):
-                        enumParam = enumParam1790;
-                    case Meta(enumParam1791):
-                        enumParam = enumParam1791;
-                    case Perk(enumParam1792):
-                        enumParam = enumParam1792;
-                    case Skin(enumParam1793):
-                        enumParam = enumParam1793;
-                    case Head(enumParam1794):
-                        enumParam = enumParam1794;
-                    case Aspect(enumParam1795):
-                        enumParam = enumParam1795;
-                    case BossRushStatueUnlock(enumParam1796):
-                        enumParam = enumParam1796;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                item11._itemData = dataItem8.byId.get(enumParam);
+                item11._itemData = dataItem8.byId.get(kindId);
             }
             itemData9 = (cast item11._itemData);
         }
@@ -1845,46 +1845,46 @@ class SmokeBomb extends Power {
                 var kind10: tool.InventItemKind;
                 kind10 = item12.kind;
                 switch (kind10) {
-                    case Weapon(enumParam1797):
-                        enumParam = enumParam1797;
-                    case Active(enumParam1798):
-                        enumParam = enumParam1798;
-                    case Talisman(enumParam1799):
-                        enumParam = enumParam1799;
-                    case BagItem(enumParam1800):
-                        enumParam = enumParam1800;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam1801):
-                        enumParam = enumParam1801;
-                    case PreciousLoot(enumParam1802):
-                        enumParam = enumParam1802;
-                    case Meta(enumParam1803):
-                        enumParam = enumParam1803;
-                    case Perk(enumParam1804):
-                        enumParam = enumParam1804;
-                    case Skin(enumParam1805):
-                        enumParam = enumParam1805;
-                    case Head(enumParam1806):
-                        enumParam = enumParam1806;
-                    case Aspect(enumParam1807):
-                        enumParam = enumParam1807;
-                    case BossRushStatueUnlock(enumParam1808):
-                        enumParam = enumParam1808;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                item12._itemData = dataItem9.byId.get(enumParam);
+                item12._itemData = dataItem9.byId.get(kindId);
             }
             itemData5 = (cast item12._itemData);
         }
         var commonPropsScaledValueCap: Float = cast(itemData5.commonProps.scaledValueCap, Float);
         var dmgBuff: Float;
-        if (value74 < propsPrct2) {
+        if (dmgBuff2 < propsPrct2) {
             dmgBuff = propsPrct2;
         } else {
-            if (commonPropsScaledValueCap < value74) {
+            if (commonPropsScaledValueCap < dmgBuff2) {
                 dmgBuff = commonPropsScaledValueCap;
             } else {
-                dmgBuff = value74;
+                dmgBuff = dmgBuff2;
             }
         }
         this.owner.setAffectS(123, duration, dmgBuff, null);

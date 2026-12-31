@@ -71,7 +71,7 @@ class Beheaded extends en.Hero {
         this.spr.get_anim().registerStateAnim("atkSpin", 16, null, () -> this.affects[62].length > 0);
         this.spr.get_anim().registerStateAnim("rollEnd", 15, 0.6, function(): Bool {
             var levelMap: LevelMap;
-            var value: LevelMap;
+            var levelMap3: LevelMap;
             var arg0Cx: Int;
             var n: Int;
             var arg0Yr: Float;
@@ -156,14 +156,14 @@ class Beheaded extends en.Hero {
         });
         this.spr.get_anim().registerStateAnim("walk", 4, null, function(): Bool {
             var levelMap: LevelMap;
-            var n6: LevelMap;
+            var levelMap3: LevelMap;
             var arg0Cx: Int;
             var n8: Int;
             var arg0Yr: Float;
             var levelMap2: LevelMap;
             var groundYr: Float;
             var flag: Bool;
-            var n7: LevelMap;
+            var levelMap4: LevelMap;
             var n9: Int;
             var n10: Int;
             flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
@@ -287,49 +287,49 @@ class Beheaded extends en.Hero {
             var anim2: AnimManager = this.spr.get_anim();
             var value6 = ["castA"];
             var value = ["idle", id];
-            var value7: Null<Float> = 1.5;
-            if (value7 == null) {
-                value7 = 1.0;
+            var spd: Null<Float> = 1.5;
+            if (spd == null) {
+                spd = 1.0;
             }
             for (item in value6) {
                 for (item2 in value) {
-                    anim2.registerTransition(item, item2, "castAIdle", value7, false, null);
+                    anim2.registerTransition(item, item2, "castAIdle", spd, false, null);
                 }
             }
             var anim3: AnimManager = this.spr.get_anim();
             var value8 = ["land"];
             var list: Array<String> = ["idle", id];
-            var value9:Null<Float> = 1.5;
-            if (value9 == null) {
-                value9 = 1.0;
+            var spd2:Null<Float> = 1.5;
+            if (spd2 == null) {
+                spd2 = 1.0;
             }
             for (item3 in value8) {
                 for (item4 in list) {
-                    anim3.registerTransition(item3, item4, "rise", value9, false, null);
+                    anim3.registerTransition(item3, item4, "rise", spd2, false, null);
                 }
             }
             var anim4: AnimManager = this.spr.get_anim();
             var value10 = ["crouch"];
             var list2: Array<String> = ["idle", id];
-            var value11: Null<Float> = 1.5;
-            if (value11 == null) {
-                value11 = 1.0;
+            var spd3: Null<Float> = 1.5;
+            if (spd3 == null) {
+                spd3 = 1.0;
             }
             for (item5 in value10) {
                 for (item6 in list2) {
-                    anim4.registerTransition(item5, item6, "rise", value11, false, null);
+                    anim4.registerTransition(item5, item6, "rise", spd3, false, null);
                 }
             }
             var anim5: AnimManager = this.spr.get_anim();
             var value12 = ["endClimb"];
             var list3: Array<String> = ["idle", id];
-            var value13: Null<Float> = 1.25;
-            if (value13 == null) {
-                value13 = 1.0;
+            var spd4: Null<Float> = 1.25;
+            if (spd4 == null) {
+                spd4 = 1.0;
             }
             for (item7 in value12) {
                 for (item8 in list3) {
-                    anim5.registerTransition(item7, item8, "rise", value13, false, null);
+                    anim5.registerTransition(item7, item8, "rise", spd4, false, null);
                 }
             }
             this.spr.get_anim().registerTransition("dash", id, "endDashRun", null, null, null);
@@ -341,85 +341,85 @@ class Beheaded extends en.Hero {
             var anim6=this.spr.get_anim();
             var value14 = ["blockDashShield"];
             var list4: Array<String> = ["idle", id];
-            var value15: Null<Float> = cast 2;
-            if (value15 == null) {
-                value15 = 1.0;
+            var spd5: Null<Float> = cast 2;
+            if (spd5 == null) {
+                spd5 = 1.0;
             }
             for (item9 in value14) {
                 for (item10 in list4) {
-                    anim6.registerTransition(item9, item10, "blockEndDashShield", value15, false, null);
+                    anim6.registerTransition(item9, item10, "blockEndDashShield", spd5, false, null);
                 }
             }
             var anim7: AnimManager = this.spr.get_anim();
             var value16 = ["atkPunchA"];
             var list5: Array<String> = ["idle", id];
-            var value17: Null<Float> = cast 2;
-            if (value17 == null) {
-                value17 = 1.0;
+            var spd6: Null<Float> = cast 2;
+            if (spd6 == null) {
+                spd6 = 1.0;
             }
             for (item11 in value16) {
                 for (item12 in list5) {
-                    anim7.registerTransition(item11, item12, "fightIdle", value17, false, null);
+                    anim7.registerTransition(item11, item12, "fightIdle", spd6, false, null);
                 }
             }
             var anim8: AnimManager = this.spr.get_anim();
             var value18 = ["atkPunchB"];
             var list6: Array<String> = ["idle", id];
-            var value19: Null<Float> = cast 2;
-            if (value19 == null) {
-                value19 = 1.0;
+            var spd7: Null<Float> = cast 2;
+            if (spd7 == null) {
+                spd7 = 1.0;
             }
             for (item13 in value18) {
                 for (item14 in list6) {
-                    anim8.registerTransition(item13, item14, "fightIdle", value19, false, null);
+                    anim8.registerTransition(item13, item14, "fightIdle", spd7, false, null);
                 }
             }
             var anim9: AnimManager = this.spr.get_anim();
             var value20 = ["atkPunchC"];
             var list7: Array<String> = ["idle", id];
-            var value21: Null<Float> = cast 2;
-            if (value21 == null) {
-                value21 = 1.0;
+            var spd8: Null<Float> = cast 2;
+            if (spd8 == null) {
+                spd8 = 1.0;
             }
             for (item15 in value20) {
                 for (item16 in list7) {
-                    anim9.registerTransition(item15, item16, "fightIdle", value21, false, null);
+                    anim9.registerTransition(item15, item16, "fightIdle", spd8, false, null);
                 }
             }
             var anim10: AnimManager = this.spr.get_anim();
             var value22 = ["comboKickA"];
             var list8: Array<String> = ["idle", id];
-            var value23: Null<Float> = cast 2;
-            if (value23 == null) {
-                value23 = 1.0;
+            var spd9: Null<Float> = cast 2;
+            if (spd9 == null) {
+                spd9 = 1.0;
             }
             for (item17 in value22) {
                 for (item18 in list8) {
-                    anim10.registerTransition(item17, item18, "fightIdle", value23, false, null);
+                    anim10.registerTransition(item17, item18, "fightIdle", spd9, false, null);
                 }
             }
             var anim11: AnimManager = this.spr.get_anim();
             var value24 = ["comboKickB"];
             var list9: Array<String> = ["idle", id];
-            var value25: Null<Float> = cast 2;
-            if (value25 == null) {
-                value25 = 1.0;
+            var spd10: Null<Float> = cast 2;
+            if (spd10 == null) {
+                spd10 = 1.0;
             }
             for (item19 in value24) {
                 for (item20 in list9) {
-                    anim11.registerTransition(item19, item20, "fightIdle", value25, false, null);
+                    anim11.registerTransition(item19, item20, "fightIdle", spd10, false, null);
                 }
             }
             var anim12: AnimManager = this.spr.get_anim();
             var value26 = ["comboKickC"];
             var list10: Array<String> = ["idle", id];
-            var value27: Null<Float> = cast 2;
-            if (value27 == null) {
-                value27 = 1.0;
+            var spd11: Null<Float> = cast 2;
+            if (spd11 == null) {
+                spd11 = 1.0;
             }
             for (item21 in value26) {
                 for (item22 in list10) {
-                    anim12.registerTransition(item21, item22, "fightIdle", value27, false, null);
+                    anim12.registerTransition(item21, item22, "fightIdle", spd11, false, null);
                 }
             }
         }
@@ -530,17 +530,17 @@ class Beheaded extends en.Hero {
                 flag3 = true;
             } else {
                 frames = Math.ffloor(value * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("speedOnion"));
-                if (!(get2 != null && frames < get2.frames && false)) {
-                    if (frames <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
+                var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("speedOnion"));
+                if (!(toolCdInst != null && frames < toolCdInst.frames && false)) {
+                    if (frames <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            cd2.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            cd2.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get2 != null) {
-                            get2.frames = frames;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1577058304, frames);
                             cd2.fastCheck.set(cd2.key("speedOnion"), cdInst);
@@ -557,13 +557,13 @@ class Beheaded extends en.Hero {
         if (flag2) {
             if ((1.0 + this.speedComboRun * (this.spdComboKills >= super.get_infos().props.speedComboMaxMobs ? 1.0 : (this.spdComboKills >= super.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0)) + (this.affects[116].length > 0 ? super.getHighestAffectValue(116) : 0.0) + (this.affects[72].length > 0 ? this.runSpeedOnTrap : 0.0) + (this.affects[69].length > 0 ? 0.4 : 0.0) + (this.affects[71].length > 0 ? 0.2 : 0.0) + (this.affects[70].length > 0 ? 0.2 : 0.0) + this.activeSkillsManager.getRunSpeedMul()) >= 1.0 + this.speedComboRun) {
                 var value = pr.Game.ME.ftime % 30.0 / 30.0;
-                var value3: Float = ((16380422 : UInt) >>> 16 : UInt);
-                var frames: Float = value3 + ((((16405765 : UInt) >>> 16 : UInt)) - value3) * value;
-                var value4: Float = ((16380422 : UInt) >>> 8 & 255 : UInt);
-                var value5: Float = value4 + ((((16405765 : UInt) >>> 8 & 255 : UInt)) - value4) * value;
+                var red: Float = ((16380422 : UInt) >>> 16 : UInt);
+                var frames: Float = red + ((((16405765 : UInt) >>> 16 : UInt)) - red) * value;
+                var green: Float = ((16380422 : UInt) >>> 8 & 255 : UInt);
+                var mixedGreen: Float = green + ((((16405765 : UInt) >>> 8 & 255 : UInt)) - green) * value;
                 var value6: Float = ((16380422 : UInt) & 255 : UInt);
                 var value7: Float = value6 + ((((16405765 : UInt) & 255 : UInt)) - value6) * value;
-                tool.OnionSkin.fromEntity(this, null, Std.int((frames > 0.0 ? frames + 0.5 : (frames < 0.0 ? frames - 0.5 : 0.0))) << 16 | Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))), 0.25);
+                tool.OnionSkin.fromEntity(this, null, Std.int((frames > 0.0 ? frames + 0.5 : (frames < 0.0 ? frames - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))), 0.25);
                 var flag4: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 var flag5: Bool;
                 if (flag4) {
@@ -579,21 +579,21 @@ class Beheaded extends en.Hero {
                 tool.OnionSkin.fromEntity(this, null, 2665431, 0.15);
                 var value9 = (1.0 + this.speedComboRun * (this.spdComboKills >= super.get_infos().props.speedComboMaxMobs ? 1.0 : (this.spdComboKills >= super.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0)) + (this.affects[116].length > 0 ? super.getHighestAffectValue(116) : 0.0) + (this.affects[72].length > 0 ? this.runSpeedOnTrap : 0.0) + (this.affects[69].length > 0 ? 0.4 : 0.0) + (this.affects[71].length > 0 ? 0.2 : 0.0) + (this.affects[70].length > 0 ? 0.2 : 0.0) + this.activeSkillsManager.getRunSpeedMul()) / (1.0 + this.speedComboRun);
                 var frames: Float = ((13643567 : UInt) >>> 16 : UInt);
-                var value10: Float = frames + ((((7165407 : UInt) >>> 16 : UInt)) - frames) * value9;
-                var value11: Float = ((13643567 : UInt) >>> 8 & 255 : UInt);
-                var value12: Float = value11 + ((((7165407 : UInt) >>> 8 & 255 : UInt)) - value11) * value9;
+                var mixedRed: Float = frames + ((((7165407 : UInt) >>> 16 : UInt)) - frames) * value9;
+                var green: Float = ((13643567 : UInt) >>> 8 & 255 : UInt);
+                var mixedGreen: Float = green + ((((7165407 : UInt) >>> 8 & 255 : UInt)) - green) * value9;
                 var value13: Float = ((13643567 : UInt) & 255 : UInt);
                 var value14: Float = value13 + ((((7165407 : UInt) & 255 : UInt)) - value13) * value9;
-                tool.OnionSkin.fromEntity(this, null, Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) << 16 | Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) << 8 | Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))), 0.05 + 0.15 * (1.0 + this.speedComboRun * (this.spdComboKills >= super.get_infos().props.speedComboMaxMobs ? 1.0 : (this.spdComboKills >= super.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0)) + (this.affects[116].length > 0 ? super.getHighestAffectValue(116) : 0.0) + (this.affects[72].length > 0 ? this.runSpeedOnTrap : 0.0) + (this.affects[69].length > 0 ? 0.4 : 0.0) + (this.affects[71].length > 0 ? 0.2 : 0.0) + (this.affects[70].length > 0 ? 0.2 : 0.0) + this.activeSkillsManager.getRunSpeedMul()) / (1.0 + this.speedComboRun));
+                tool.OnionSkin.fromEntity(this, null, Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))), 0.05 + 0.15 * (1.0 + this.speedComboRun * (this.spdComboKills >= super.get_infos().props.speedComboMaxMobs ? 1.0 : (this.spdComboKills >= super.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0)) + (this.affects[116].length > 0 ? super.getHighestAffectValue(116) : 0.0) + (this.affects[72].length > 0 ? this.runSpeedOnTrap : 0.0) + (this.affects[69].length > 0 ? 0.4 : 0.0) + (this.affects[71].length > 0 ? 0.2 : 0.0) + (this.affects[70].length > 0 ? 0.2 : 0.0) + this.activeSkillsManager.getRunSpeedMul()) / (1.0 + this.speedComboRun));
             }
         }
         var cd3: tool.Cooldown = this.cd;
-        var value15: Float = 0.06 * this.cd.baseFps;
+        var frames: Float = 0.06 * this.cd.baseFps;
         var flag6: Bool;
         if (cd3.has("speedOnion")) {
             flag6 = true;
         } else {
-            cd3.setF("speedOnion", value15, false);
+            cd3.setF("speedOnion", frames, false);
             flag6 = false;
         }
         if (!flag6 && super.hasAnySpeedBuff()) {

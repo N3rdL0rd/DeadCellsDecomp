@@ -196,14 +196,14 @@ class Boss extends en.Mob {
     }
 
     public function checkForLevelUp(): Void {
-        var flag: Bool;
+        var nemesisTargetAlive: Bool;
         if (this.isReady() && this.canLevelUp() && this.nemesisTarget != null) {
             var nemesisTarget: Entity = this.nemesisTarget;
-            flag = nemesisTarget.life > 0 && !nemesisTarget.destroyed;
+            nemesisTargetAlive = nemesisTarget.life > 0 && !nemesisTarget.destroyed;
         } else {
-            flag = false;
+            nemesisTargetAlive = false;
         }
-        if (flag && this.life > 0 && !this.destroyed) {
+        if (nemesisTargetAlive && this.life > 0 && !this.destroyed) {
             for (slu in this.levelUpSteps) {
                 if (slu.curLB == this.bossLevel && super.getLifeRatio() < slu.lifeStep && (slu.cond == null || slu.cond())) {
                     this.prepareLevelUp();

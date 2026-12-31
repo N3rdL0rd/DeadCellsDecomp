@@ -17,10 +17,10 @@ class Whip extends tool.Cooldown.Weapon {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
         var owner2:en.Hero = this.owner;
-        var value:Float = (owner2.cx + owner2.xr) * 24.0;
+        var ownerX:Float = (owner2.cx + owner2.xr) * 24.0;
         var ownerDir:Float = this.owner.dir;
         var area:tool.Area = this.areas != null ? this.areas[super.get_cycle()] : null;
-        var hitX:Float = value + ownerDir * area.widPx;
+        var hitX:Float = ownerX + ownerDir * area.widPx;
         var owner3:en.Hero = this.owner;
         var hitY:Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
         if (!this.hasBelmontSkin()) {
@@ -209,11 +209,11 @@ class Whip extends tool.Cooldown.Weapon {
                             value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + pa.y;
                         }
                     }
-                    var value11: Float;
-                    value11 = (e.cx + e.xr) * 24.0;
-                    var value12: Float;
-                    value12 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (pa.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (pa.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+                    var eX: Float;
+                    eX = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float;
+                    eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (pa.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (pa.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                 } else {
                     var value13: Float;
                     if (pa.relativeTo == null) {
@@ -490,11 +490,11 @@ class Whip extends tool.Cooldown.Weapon {
                                 value10 = (areaRelativeTo15.cy + areaRelativeTo15.yr) * 24.0 - areaRelativeTo15.hei * 0.5 + area.y;
                             }
                         }
-                        var value11: Float;
-                        value11 = (e.cx + e.xr) * 24.0;
-                        var value12: Float;
-                        value12 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                        flag2 = (value3 - value11) * (value3 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
+                        var eX: Float;
+                        eX = (e.cx + e.xr) * 24.0;
+                        var eCenterY: Float;
+                        eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                        flag2 = (value3 - eX) * (value3 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                     } else {
                         var value13: Float;
                         if (area.relativeTo == null) {
@@ -564,10 +564,10 @@ class Whip extends tool.Cooldown.Weapon {
             flag2 = false;
         }
         if (flag2 && e.canBeHit()) {
-            var map: LevelMap = this.owner._level.map;
+            var levelMap: LevelMap = this.owner._level.map;
             var eCx: Int = e.cx;
             var eCy: Int = e.cy;
-            if (!map.hasColl(eCx, eCy)) {
+            if (!levelMap.hasColl(eCx, eCy)) {
         var owner3: Entity;
         var flag10: Bool;
         var n2: Null<Int>;
@@ -593,23 +593,23 @@ class Whip extends tool.Cooldown.Weapon {
             }
             return true;
         }
-        var n3: Int = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
-        var n4: Int = Std.int(((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5) / 24.0);
-        var n5: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-        var n6: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+        var ownerCx: Int = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
+        var ownerCenterCy: Int = Std.int(((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5) / 24.0);
+        var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+        var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
         if (n2 != null) {
-            var n7: Int = n3;
-            var n8: Int = n4;
-            var n9: Int = n5;
-            var n10: Int = n6;
+            var n7: Int = ownerCx;
+            var n8: Int = ownerCenterCy;
+            var n9: Int = eCx;
+            var n10: Int = eCenterCy;
             var levelMap3: LevelMap = (owner3._level == null ? null : owner3._level.map);
             var levelMap2: LevelMap;
             var flag7: Bool;
-            if (!(n3 >= 0 && n3 < levelMap3.wid && n4 >= 0 && n4 < levelMap3.hei) || levelMap3.hasColl(n3, n4) && levelMap3.collisions[n3 + n4 * levelMap3.wid] & 4 == 0) {
+            if (!(ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) || levelMap3.hasColl(ownerCx, ownerCenterCy) && levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 4 == 0) {
                 if (flag10) {
                     levelMap2 = (owner3._level == null ? null : owner3._level.map);
-                    var rtIndex = n4 - 1;
-                    flag7 = n3 >= 0 && n3 < levelMap2.wid && n4 >= 0 && n4 < levelMap2.hei && (levelMap2.collisions[n3 + n4 * levelMap2.wid] & 8 != 0 && (!(levelMap2.hasColl(n3, n4 + 1)) || n3 >= 0 && n3 < levelMap2.wid && rtIndex >= 0 && rtIndex < levelMap2.hei && levelMap2.collisions[n3 + (rtIndex) * levelMap2.wid] & 512 != 0));
+                    var rtIndex = ownerCenterCy - 1;
+                    flag7 = ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei && (levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 8 != 0 && (!(levelMap2.hasColl(ownerCx, ownerCenterCy + 1)) || ownerCx >= 0 && ownerCx < levelMap2.wid && rtIndex >= 0 && rtIndex < levelMap2.hei && levelMap2.collisions[ownerCx + (rtIndex) * levelMap2.wid] & 512 != 0));
                 } else {
                     flag7 = false;
                 }
@@ -621,13 +621,13 @@ class Whip extends tool.Cooldown.Weapon {
                 var levelMap4: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var n11: Int;
                 n11 = cast(n2, Int);
-                var n12: Int;
-                n12 = n3 + n4 * levelMap4.wid;
-                if (n12 >= levelMap4.fastSpots.length) {
+                var cellIdx: Int;
+                cellIdx = ownerCx + ownerCenterCy * levelMap4.wid;
+                if (cellIdx >= levelMap4.fastSpots.length) {
                     flag11 = false;
                 } else {
                     var fastSpot: SpotFlags;
-                    fastSpot = levelMap4.fastSpots[n12];
+                    fastSpot = levelMap4.fastSpots[cellIdx];
                     if (fastSpot != null && (n11 > 31 ? fastSpot.high : fastSpot.low) & 1 << n11 != 0) { flag11 = true; } else { flag11 = false; }
                 }
             } else {
@@ -638,11 +638,11 @@ class Whip extends tool.Cooldown.Weapon {
                 var levelMap5: LevelMap = (owner3._level == null ? null : owner3._level.map);
                 var levelMap6: LevelMap;
                 var flag13: Bool;
-                if (!(n5 >= 0 && n5 < levelMap5.wid && n6 >= 0 && n6 < levelMap5.hei) || levelMap5.hasColl(n5, n6) && levelMap5.collisions[n5 + n6 * levelMap5.wid] & 4 == 0) {
+                if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                     if (flag10) {
                         levelMap6 = (owner3._level == null ? null : owner3._level.map);
-                        var rtIndex = n6 - 1;
-                        flag13 = n5 >= 0 && n5 < levelMap6.wid && n6 >= 0 && n6 < levelMap6.hei && (levelMap6.collisions[n5 + n6 * levelMap6.wid] & 8 != 0 && (!(levelMap6.hasColl(n5, n6 + 1)) || n5 >= 0 && n5 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n5 + (rtIndex) * levelMap6.wid] & 512 != 0));
+                        var rtIndex = eCenterCy - 1;
+                        flag13 = eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei && (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0 && (!(levelMap6.hasColl(eCx, eCenterCy + 1)) || eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0));
                     } else {
                         flag13 = false;
                     }
@@ -654,13 +654,13 @@ class Whip extends tool.Cooldown.Weapon {
                     var levelMap7: LevelMap = (owner3._level == null ? null : owner3._level.map);
                     var n13: Int;
                     n13 = cast(n2, Int);
-                    var n14: Int;
-                    n14 = n5 + n6 * levelMap7.wid;
-                    if (n14 >= levelMap7.fastSpots.length) {
+                    var cellIdx: Int;
+                    cellIdx = eCx + eCenterCy * levelMap7.wid;
+                    if (cellIdx >= levelMap7.fastSpots.length) {
                         flag14 = false;
                     } else {
                         var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap7.fastSpots[n14];
+                        fastSpot2 = levelMap7.fastSpots[cellIdx];
                         if (fastSpot2 != null && (n13 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n13 != 0) { flag14 = true; } else { flag14 = false; }
                     }
                 } else {
@@ -673,16 +673,16 @@ class Whip extends tool.Cooldown.Weapon {
             if (flag12) {
                 return false;
             }
-            var n15: Int = n6 - n4;
-            var n16: Int = n5 - n3;
-            var n17: Int = (n15 < 0 ? -n15 : n15);
-            var n18: Int = (n16 < 0 ? -n16 : n16);
-            var flag15: Bool = n17 > n18;
+            var diff: Int = eCenterCy - ownerCenterCy;
+            var diff2: Int = eCx - ownerCx;
+            var absDiff: Int = (diff < 0 ? -diff : diff);
+            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+            var flag15: Bool = absDiff > absDiff2;
             if (flag15) {
-                n7 = n4;
-                n8 = n3;
-                n9 = n6;
-                n10 = n5;
+                n7 = ownerCenterCy;
+                n8 = ownerCx;
+                n9 = eCenterCy;
+                n10 = eCx;
             }
             if (n9 < n7) {
                 var n19: Int;
@@ -694,11 +694,11 @@ class Whip extends tool.Cooldown.Weapon {
                 n8 = n10;
                 n10 = n20;
             }
-            var n21: Int = n9 - n7;
-            var n22: Int = n10 - n8;
-            var n23: Int = (n22 < 0 ? -n22 : n22);
-            var n24: Int = Math.floor(n23);
-            var n25: Int = Math.floor(n21 / 2.0);
+            var diff3: Int = n9 - n7;
+            var diff4: Int = n10 - n8;
+            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+            var absDiff4: Int = Math.floor(absDiff3);
+            var n25: Int = Math.floor(diff3 / 2.0);
             var n: Int = n8;
             var n26: Int = (n8 < n10 ? 1 : -1);
             var result: Bool = true;
@@ -724,14 +724,14 @@ class Whip extends tool.Cooldown.Weapon {
                         var n27: Int;
                         n27 = cast(n2, Int);
                         var wid4: Int;
-                        var n28: Int;
-                        n28 = n + i * levelMap10.wid;
-                        if (n28 >= levelMap10.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = n + i * levelMap10.wid;
+                        if (cellIdx >= levelMap10.fastSpots.length) {
                             flag17 = false;
                         } else {
                             var fastSpots2: Array<SpotFlags>;
                             var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap10.fastSpots[n28];
+                            fastSpot3 = levelMap10.fastSpots[cellIdx];
                             if (fastSpot3 != null && (n27 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n27 != 0) { flag17 = true; } else { flag17 = false; }
                         }
                     } else {
@@ -741,12 +741,12 @@ class Whip extends tool.Cooldown.Weapon {
                         result = false;
                         break;
                     }
-                    var n29: Int;
-                    n29 = n25 - n24;
-                    n25 = n29;
-                    if (n29 < 0) {
+                    var diff: Int;
+                    diff = n25 - absDiff4;
+                    n25 = diff;
+                    if (diff < 0) {
                         n += n26;
-                        n25 += n21;
+                        n25 += diff3;
                     }
                 }
             } else {
@@ -771,14 +771,14 @@ class Whip extends tool.Cooldown.Weapon {
                         var n30: Int;
                         n30 = cast(n2, Int);
                         var wid7: Int;
-                        var n31: Int;
-                        n31 = i2 + n * levelMap13.wid;
-                        if (n31 >= levelMap13.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = i2 + n * levelMap13.wid;
+                        if (cellIdx >= levelMap13.fastSpots.length) {
                             flag19 = false;
                         } else {
                             var fastSpots3: Array<SpotFlags>;
                             var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap13.fastSpots[n31];
+                            fastSpot4 = levelMap13.fastSpots[cellIdx];
                             if (fastSpot4 != null && (n30 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n30 != 0) { flag19 = true; } else { flag19 = false; }
                         }
                     } else {
@@ -788,38 +788,38 @@ class Whip extends tool.Cooldown.Weapon {
                         result = false;
                         break;
                     }
-                    var n32: Int;
-                    n32 = n25 - n24;
-                    n25 = n32;
-                    if (n32 < 0) {
+                    var diff: Int;
+                    diff = n25 - absDiff4;
+                    n25 = diff;
+                    if (diff < 0) {
                         n += n26;
-                        n25 += n21;
+                        n25 += diff3;
                     }
                 }
             }
             return result;
         }
-        var n33: Int = n3;
-        var n34: Int = n4;
-        var n35: Int = n5;
-        var n36: Int = n6;
+        var n33: Int = ownerCx;
+        var n34: Int = ownerCenterCy;
+        var n35: Int = eCx;
+        var n36: Int = eCenterCy;
         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (flag10 ? owner3.isPositionEmptyWithoutOneWay : owner3.isPositionEmpty);
-        var n37: Int;
-        var n38: Int;
-        if (!(isPositionEmptyWithoutOneWay(n3, n4) && isPositionEmptyWithoutOneWay(n5, n6))) {
+        var diff: Int;
+        var absDiff4: Int;
+        if (!(isPositionEmptyWithoutOneWay(ownerCx, ownerCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
             return false;
         } else {
-            var n39: Int = n6 - n4;
-            n37 = n5 - n3;
-            n38 = (n39 < 0 ? -n39 : n39);
+            var diff2: Int = eCenterCy - ownerCenterCy;
+            diff = eCx - ownerCx;
+            absDiff4 = (diff2 < 0 ? -diff2 : diff2);
         }
-        var n40: Int = (n37 < 0 ? -n37 : n37);
-        var flag20: Bool = n38 > n40;
+        var absDiff: Int = (diff < 0 ? -diff : diff);
+        var flag20: Bool = absDiff4 > absDiff;
         if (flag20) {
-            n33 = n4;
-            n34 = n3;
-            n35 = n6;
-            n36 = n5;
+            n33 = ownerCenterCy;
+            n34 = ownerCx;
+            n35 = eCenterCy;
+            n36 = eCx;
         }
         if (n35 < n33) {
             var n41: Int = n33;
@@ -829,11 +829,11 @@ class Whip extends tool.Cooldown.Weapon {
             n34 = n36;
             n36 = n42;
         }
-        var n43: Int = n35 - n33;
-        var n44: Int = n36 - n34;
-        var n45: Int = (n44 < 0 ? -n44 : n44);
-        var n46: Int = Math.floor(n45);
-        var n47: Int = Math.floor(n43 / 2.0);
+        var diff2: Int = n35 - n33;
+        var diff3: Int = n36 - n34;
+        var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+        var absDiff3: Int = Math.floor(absDiff2);
+        var n47: Int = Math.floor(diff2 / 2.0);
         var n48: Int = n34;
         var n49: Int = (n34 < n36 ? 1 : -1);
         var result2: Bool = true;
@@ -843,12 +843,12 @@ class Whip extends tool.Cooldown.Weapon {
                     result2 = false;
                     break;
                 }
-                var n50: Int;
-                n50 = n47 - n46;
-                n47 = n50;
-                if (n50 < 0) {
+                var diff: Int;
+                diff = n47 - absDiff3;
+                n47 = diff;
+                if (diff < 0) {
                     n48 += n49;
-                    n47 += n43;
+                    n47 += diff2;
                 }
             }
         } else {
@@ -857,12 +857,12 @@ class Whip extends tool.Cooldown.Weapon {
                     result2 = false;
                     break;
                 }
-                var n51: Int;
-                n51 = n47 - n46;
-                n47 = n51;
-                if (n51 < 0) {
+                var diff: Int;
+                diff = n47 - absDiff3;
+                n47 = diff;
+                if (diff < 0) {
                     n48 += n49;
-                    n47 += n43;
+                    n47 += diff2;
                 }
             }
         }

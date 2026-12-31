@@ -117,11 +117,11 @@ class RoomTemplate {
             }
         }
         var n2: Int = this.wid * this.hei;
-        var list: Array<Bool> = [];
+        var tmpGrid2: Array<Bool> = [];
         if (n2 > 0) {
-            list[n2-1]=cast(null,Bool);
+            tmpGrid2[n2-1]=cast(null,Bool);
         }
-        var tmpGrid: Array<Bool> = list;
+        var tmpGrid: Array<Bool> = tmpGrid2;
         for (i in 0...tmpGrid.length) {
             tmpGrid[i]=false;
         }
@@ -546,9 +546,9 @@ class RoomTemplate {
                             if (!tmpGrid[pCx - 1 + pCy * t.wid]) {
                                 if (grid[pCx - 1 + pCy * t.wid] == ti) {
                                     group.push(new tool.CPoint(pCx - 1, pCy));
-                                    var n: Int;
-                                    n = pCx - 1 + pCy * t.wid;
-                                    tmpGrid[n] = true;
+                                    var idx: Int;
+                                    idx = pCx - 1 + pCy * t.wid;
+                                    tmpGrid[idx] = true;
                                 }
                             }
                         }
@@ -556,9 +556,9 @@ class RoomTemplate {
                             if (!tmpGrid[pCx + 1 + pCy * t.wid]) {
                                 if (grid[pCx + 1 + pCy * t.wid] == ti) {
                                     group.push(new tool.CPoint(pCx + 1, pCy));
-                                    var n2: Int;
-                                    n2 = pCx + 1 + pCy * t.wid;
-                                    tmpGrid[n2] = true;
+                                    var idx: Int;
+                                    idx = pCx + 1 + pCy * t.wid;
+                                    tmpGrid[idx] = true;
                                 }
                             }
                         }
@@ -566,9 +566,9 @@ class RoomTemplate {
                             if (!tmpGrid[pCx + (pCy - 1) * t.wid]) {
                                 if (grid[pCx + (pCy - 1) * t.wid] == ti) {
                                     group.push(new tool.CPoint(pCx, pCy - 1));
-                                    var n3: Int;
-                                    n3 = pCx + (pCy - 1) * t.wid;
-                                    tmpGrid[n3] = true;
+                                    var cellIdx: Int;
+                                    cellIdx = pCx + (pCy - 1) * t.wid;
+                                    tmpGrid[cellIdx] = true;
                                 }
                             }
                         }
@@ -576,9 +576,9 @@ class RoomTemplate {
                             if (!tmpGrid[pCx + (pCy + 1) * t.wid]) {
                                 if (grid[pCx + (pCy + 1) * t.wid] == ti) {
                                     group.push(new tool.CPoint(pCx, pCy + 1));
-                                    var n4: Int;
-                                    n4 = pCx + (pCy + 1) * t.wid;
-                                    tmpGrid[n4] = true;
+                                    var cellIdx: Int;
+                                    cellIdx = pCx + (pCy + 1) * t.wid;
+                                    tmpGrid[cellIdx] = true;
                                 }
                             }
                         }

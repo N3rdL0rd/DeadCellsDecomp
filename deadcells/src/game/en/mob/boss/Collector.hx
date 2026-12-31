@@ -190,8 +190,8 @@ class Collector extends en.mob.Boss {
             this.sbFx.hasRotationScale = true;
             this._level.scroller.addChildAt(this.sbFx, Const.DP_ROOM_MAIN_FX);
         }
-        var get2: SpriteLib = Assets.lib.get("atlas/observatoryBoss.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.observatoryBoss0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/observatoryBoss.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.observatoryBoss0_n));
         this.spr.get_anim().registerStateAnim("deathIdle", 13, null, () -> this.mode == en.mob.boss.BCMode.WaitForDeath);
         this.spr.get_anim().registerStateAnim("laserLoad", 12, null, function(): Bool {
         if (this.mode == en.mob.boss.BCMode.LaserBeam) {
@@ -209,9 +209,9 @@ class Collector extends en.mob.Boss {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
+        var belowCy: Int;
         var arg0Yr: Float;
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var groundYr: Float;
         var flag: Bool;
         var cx: LevelMap;
@@ -231,8 +231,8 @@ class Collector extends en.mob.Boss {
                     levelMap2 = this._level.map;
                 }
                 arg0Cx = this.cx;
-                n = this.cy + 1;
-                if ((levelMap2.hasColl(arg0Cx, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                belowCy = this.cy + 1;
+                if ((levelMap2.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -268,7 +268,7 @@ class Collector extends en.mob.Boss {
         var arg0Cx: Int;
         var levelMap2: Int;
         var arg0Yr: Float;
-        var get2: LevelMap;
+        var levelMap5: LevelMap;
         var groundYr: Float;
         var flag: Bool;
         var levelMap4: LevelMap;
@@ -321,7 +321,7 @@ class Collector extends en.mob.Boss {
         var arg0Cx: Int;
         var levelMap2: Int;
         var arg0Yr: Float;
-        var get2: LevelMap;
+        var levelMap5: LevelMap;
         var groundYr: Float;
         var flag: Bool;
         var levelMap4: LevelMap;
@@ -372,9 +372,9 @@ class Collector extends en.mob.Boss {
         var levelMap: LevelMap;
         var levelMap5: LevelMap;
         var arg0Cx: Int;
-        var n2: Int;
+        var belowCy: Int;
         var arg0Yr: Float;
-        var get2: LevelMap;
+        var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
         var levelMap6: LevelMap;
@@ -393,8 +393,8 @@ class Collector extends en.mob.Boss {
                     levelMap5 = this._level.map;
                 }
                 arg0Cx = this.cx;
-                n2 = this.cy + 1;
-                if ((levelMap5.hasColl(arg0Cx, n2)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                belowCy = this.cy + 1;
+                if ((levelMap5.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -586,30 +586,30 @@ class Collector extends en.mob.Boss {
                     } else {
                         roomAt5 = ((this._level == null ? null : this._level.map)).getRoomAt(this.cx, this.cy);
                     }
-                    var n: Int;
-                    n = roomAt5.y + this.battleZone.cy + this.battleZone.height - 1;
+                    var cy: Int;
+                    cy = roomAt5.y + this.battleZone.cy + this.battleZone.height - 1;
                     super.getOldSkillInfos("fireWalls");
                     if (this.stepPhase3 == 2) {
                         var fireWall: en.FireWall;
-                        fireWall = new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx, n, this.battleZone.height, 0.5, cast 0);
+                        fireWall = new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx, cy, this.battleZone.height, 0.5, cast 0);
                         fireWall.init();
                         fireWall.xr = 0.5;
                         var fireWall2: en.FireWall;
-                        fireWall2 = new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + this.battleZone.width - 1, n, this.battleZone.height, 0.5, cast 0);
+                        fireWall2 = new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + this.battleZone.width - 1, cy, this.battleZone.height, 0.5, cast 0);
                         fireWall2.init();
                         fireWall2.xr = 0.5;
                     } else {
                         if (this.stepPhase3 == 3) {
-                            (new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + 1, n, this.battleZone.height, 1.0, cast 0)).init();
-                            (new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + this.battleZone.width - 1, n, this.battleZone.height, 1.0, cast 0)).init();
+                            (new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + 1, cy, this.battleZone.height, 1.0, cast 0)).init();
+                            (new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + this.battleZone.width - 1, cy, this.battleZone.height, 1.0, cast 0)).init();
                         } else {
                             if (this.stepPhase3 >= 4) {
                                 var fireWall3: en.FireWall;
-                                fireWall3 = new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + 1, n, this.battleZone.height, 1.5, cast 0);
+                                fireWall3 = new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + 1, cy, this.battleZone.height, 1.5, cast 0);
                                 fireWall3.init();
                                 fireWall3.xr = 0.5;
                                 var fireWall4: en.FireWall;
-                                fireWall4 = new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + this.battleZone.width - 2, n, this.battleZone.height, 1.5, cast 0);
+                                fireWall4 = new en.FireWall(this, "fireWalls", (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + this.battleZone.cx + this.battleZone.width - 2, cy, this.battleZone.height, 1.5, cast 0);
                                 fireWall4.init();
                                 fireWall4.xr = 0.5;
                             }
@@ -703,7 +703,7 @@ class Collector extends en.mob.Boss {
         var flag: Bool;
         var speed: Bool;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var list: LevelMap;
+        var levelMap: LevelMap;
         var collY2: Int;
         var announced7: Bool = announced1001;
         if (!announced7) {
@@ -727,17 +727,17 @@ class Collector extends en.mob.Boss {
             speed = true;
         } else {
             var left: Float = Math.ffloor(value * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("bigStompSkillChargeFx"));
-            if (!(get2 != null && left < get2.frames && false)) {
-                if (left <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("bigStompSkillChargeFx"));
+            if (!(toolCdInst != null && left < toolCdInst.frames && false)) {
+                if (left <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd2.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd2.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = left;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = left;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(-1581252608, left);
                         cd2.fastCheck.set(cd2.key("bigStompSkillChargeFx"), cdInst);
@@ -753,12 +753,12 @@ class Collector extends en.mob.Boss {
             var n: Int = pf.left + pf.wid - 1 + 1;
             for (tcx in rtLeft...n) {
                 if (this._level == null) {
-                    list = null;
+                    levelMap = null;
                 } else {
-                    list = this._level.map;
+                    levelMap = this._level.map;
                 }
                 collY2 = this.get_pf().collY;
-                if (list.hasColl(tcx, collY2)) {
+                if (levelMap.hasColl(tcx, collY2)) {
                     this._level.fx.mushroomAnnounce((tcx + 0.5) * 24.0, this.get_pf().collY * 24, r * 1.5);
                 }
             }
@@ -771,7 +771,7 @@ class Collector extends en.mob.Boss {
         var cx2: Int;
         var this3: en.mob.boss.Collector;
         var cy2: Int;
-        var list2: LevelMap;
+        var levelMap8: LevelMap;
         var levelMap2: LevelMap;
         var this4: en.mob.boss.Collector;
         var cx3: Int;
@@ -788,20 +788,20 @@ class Collector extends en.mob.Boss {
         var levelMap7: LevelMap;
         var delayer: Delayer;
         var cdInst: tool.Cooldown.ToolCdInst;
-        var get3: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst3: tool.Cooldown.ToolCdInst;
         var value4: Float;
-        var get4: tool.Cooldown.ToolCdInst;
+        var toolCdInst2: tool.Cooldown.ToolCdInst;
         var cdInst4: tool.Cooldown.ToolCdInst;
         var value5: Float;
-        var get5: tool.Cooldown.ToolCdInst;
+        var toolCdInst3: tool.Cooldown.ToolCdInst;
         var cdInst5: tool.Cooldown.ToolCdInst;
         var value6: Float;
-        var get6: tool.Cooldown.ToolCdInst;
+        var toolCdInst4: tool.Cooldown.ToolCdInst;
         var cdInst6: tool.Cooldown.ToolCdInst;
-        var get7: tool.Cooldown.ToolCdInst;
+        var toolCdInst5: tool.Cooldown.ToolCdInst;
         var frames: Float;
-        var get8: tool.Cooldown.ToolCdInst;
+        var toolCdInst6: tool.Cooldown.ToolCdInst;
         var cdInst2: tool.Cooldown.ToolCdInst;
         var this9: en.mob.boss.Collector;
         var randomSay: Array<Dynamic>;
@@ -814,19 +814,19 @@ class Collector extends en.mob.Boss {
                 levelMap = this._level.map;
             }
             this2 = this;
-            var n2: Int = this2.cx + i;
+            var cx: Int = this2.cx + i;
             this3 = this;
-            var n3: Int = this3.cy + 1;
+            var belowOtherCy: Int = this3.cy + 1;
             var flag2: Bool;
-            if (levelMap.hasColl(n2, n3)) {
+            if (levelMap.hasColl(cx, belowOtherCy)) {
                 if (this._level == null) {
-                    list2 = null;
+                    levelMap8 = null;
                 } else {
-                    list2 = this._level.map;
+                    levelMap8 = this._level.map;
                 }
-                var n4: Int = this.cx + i;
+                var cx: Int = this.cx + i;
                 var cy3: Int = this.cy;
-                flag2 = !(list2.hasColl(n4, cy3));
+                flag2 = !(levelMap8.hasColl(cx, cy3));
             } else {
                 flag2 = false;
             }
@@ -843,19 +843,19 @@ class Collector extends en.mob.Boss {
                 levelMap2 = this._level.map;
             }
             this4 = this;
-            var n5: Int = this4.cx - i;
+            var diff: Int = this4.cx - i;
             this5 = this;
-            var n6: Int = this5.cy + 1;
+            var belowOtherCy: Int = this5.cy + 1;
             var flag3: Bool;
-            if (levelMap2.hasColl(n5, n6)) {
+            if (levelMap2.hasColl(diff, belowOtherCy)) {
                 if (this._level == null) {
                     levelMap3 = null;
                 } else {
                     levelMap3 = this._level.map;
                 }
-                var n7: Int = this.cx - i;
+                var diff: Int = this.cx - i;
                 var cy5: Int = this.cy;
-                flag3 = !(levelMap3.hasColl(n7, cy5));
+                flag3 = !(levelMap3.hasColl(diff, cy5));
             } else {
                 flag3 = false;
             }
@@ -882,8 +882,8 @@ class Collector extends en.mob.Boss {
                             levelMap5 = o2._level.map;
                         }
                         var o1Cx: Int = o2.cx;
-                        var n8: Int = o2.cy + 1;
-                        if (!((levelMap5.hasColl(o1Cx, n8)) && o2.yr >= (o2._level == null ? null : o2._level.map).getGroundYr(o2.cx, o2.cy, o2.xr, o2.yr) && o2.dy == 0.0)) {
+                        var belowOCy: Int = o2.cy + 1;
+                        if (!((levelMap5.hasColl(o1Cx, belowOCy)) && o2.yr >= (o2._level == null ? null : o2._level.map).getGroundYr(o2.cx, o2.cy, o2.xr, o2.yr) && o2.dy == 0.0)) {
                             if (!o2.ignoreSlopes && Math.abs(o2.dy) < 0.1) {
                                 if (o2._level == null) {
                                     levelMap7 = null;
@@ -922,27 +922,27 @@ class Collector extends en.mob.Boss {
             var i = rtBomb++;
             this.delayer.addS(null, (() -> {
         var roomAt: Room;
-        var value7: LevelMap;
-        var value: LevelMap;
+        var levelMap: LevelMap;
+        var levelMap2: LevelMap;
         if (this._level == null) {
             roomAt = null;
         } else {
             if (this._level == null) {
-                value7 = null;
+                levelMap = null;
             } else {
-                value7 = this._level.map;
+                levelMap = this._level.map;
             }
-            roomAt = value7.getRoomAt(this.cx, this.cy);
+            roomAt = levelMap.getRoomAt(this.cx, this.cy);
         }
         var dir3: Float = this.battleZone.width / (cast(inf.props.count, Int) + 1);
-        var n10: Int = roomAt.x + this.battleZone.cx + Std.int(dir3) * i + Std.random(3) * (Std.random(2) * 2 - 1);
+        var x: Int = roomAt.x + this.battleZone.cx + Std.int(dir3) * i + Std.random(3) * (Std.random(2) * 2 - 1);
         if (this._level == null) {
-            value = null;
+            levelMap2 = null;
         } else {
-            value = this._level.map;
+            levelMap2 = this._level.map;
         }
-        var ceilY: Int = value.getCeilY(this.cx, this.cy, null, null);
-        var collectorBomb: en.mob.boss.collector.CollectorBomb = new en.mob.boss.collector.CollectorBomb(this, n10, ceilY);
+        var ceilY: Int = levelMap2.getCeilY(this.cx, this.cy, null, null);
+        var collectorBomb: en.mob.boss.collector.CollectorBomb = new en.mob.boss.collector.CollectorBomb(this, x, ceilY);
         collectorBomb.init();
         return collectorBomb;
         } : (Void -> en.mob.boss.collector.CollectorBomb)), Math.random() * 1.5);
@@ -971,11 +971,11 @@ class Collector extends en.mob.Boss {
                 }
                 var cd7: tool.Cooldown = this.cd;
                 var cd8: tool.Cooldown = this.cd;
-                get7 = this.cd.fastCheck.get(this.cd.key("globalCD"));
-                if (get7 == null) {
+                toolCdInst5 = this.cd.fastCheck.get(this.cd.key("globalCD"));
+                if (toolCdInst5 == null) {
                     frames = 0.0;
                 } else {
-                    frames = get7.frames;
+                    frames = toolCdInst5.frames;
                 }
                 cd7.setF("tired", frames / this.cd.baseFps * cd8.baseFps, false);
                 this.say(this.randomSay[this.currentSay], null, null, null);
@@ -994,25 +994,25 @@ class Collector extends en.mob.Boss {
         this.bigStompSkill.dynOnInterrupt = function(_arg: Float) {
         var cdInst: tool.Cooldown.ToolCdInst;
         var value9: Float;
-        var get3: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst3: tool.Cooldown.ToolCdInst;
-        var get4: tool.Cooldown.ToolCdInst;
+        var toolCdInst2: tool.Cooldown.ToolCdInst;
         var cdInst4: tool.Cooldown.ToolCdInst;
         var arg0Cd4: tool.Cooldown;
         var levelMap2: Float;
-        var get5: tool.Cooldown.ToolCdInst;
+        var toolCdInst3: tool.Cooldown.ToolCdInst;
         var cdInst5: tool.Cooldown.ToolCdInst;
         var arg0Cd5: tool.Cooldown;
         var value10: Float;
-        var get6: tool.Cooldown.ToolCdInst;
+        var toolCdInst4: tool.Cooldown.ToolCdInst;
         var cdInst6: tool.Cooldown.ToolCdInst;
         var arg0Cd6: tool.Cooldown;
         var levelMap4: Float;
-        var get7: tool.Cooldown.ToolCdInst;
+        var toolCdInst5: tool.Cooldown.ToolCdInst;
         var cdInst7: tool.Cooldown.ToolCdInst;
-        var get8: tool.Cooldown.ToolCdInst;
+        var toolCdInst6: tool.Cooldown.ToolCdInst;
         var frames2: Float;
-        var get9: tool.Cooldown.ToolCdInst;
+        var toolCdInst7: tool.Cooldown.ToolCdInst;
         var cdInst2: tool.Cooldown.ToolCdInst;
         var value7: Null<Float> = cast 1;
         if (value7 == null) {
@@ -1046,11 +1046,11 @@ class Collector extends en.mob.Boss {
                     }
                     var arg0Cd7: tool.Cooldown = this.cd;
                     var arg0Cd8: tool.Cooldown = this.cd;
-                    get8 = this.cd.fastCheck.get(this.cd.key("globalCD"));
-                    if (get8 == null) {
+                    toolCdInst6 = this.cd.fastCheck.get(this.cd.key("globalCD"));
+                    if (toolCdInst6 == null) {
                         frames2 = 0.0;
                     } else {
-                        frames2 = get8.frames;
+                        frames2 = toolCdInst6.frames;
                     }
                     arg0Cd7.setF("tired", frames2 / this.cd.baseFps * arg0Cd8.baseFps, false);
                     this.say(this.randomSay[this.currentSay], null, null, null);
@@ -1087,15 +1087,15 @@ class Collector extends en.mob.Boss {
         if (this.get_pf() == null) {
             framesToSec = 0.0;
         } else {
-            var value11: Float = this.cx + this.xr;
+            var cellX: Float = this.cx + this.xr;
             if (dir == -1) {
                 left = this.get_pf().left;
             } else {
                 pf = this.get_pf();
                 left = pf.left + pf.wid - 1 + 1;
             }
-            var value12: Float = value11 - left;
-            framesToSec = (value12 < 0.0 ? -value12 : value12);
+            var diff: Float = cellX - left;
+            framesToSec = (diff < 0.0 ? -diff : diff);
         }
         if (cast(inf1.props.distance, Float) * 0.5 >= framesToSec) {
             var dir4: Int = (-this.dir >= 0 ? 1 : -1);
@@ -1108,11 +1108,11 @@ class Collector extends en.mob.Boss {
         this.cancelVelocities();
         if (this.cd.has("firstDash")) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("firstDash"));
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("firstDash"));
+            if (toolCdInst != null) {
+                cd2.cdList.remove(toolCdInst);
+                toolCdInst.frames = 0.0;
+                cd2.fastCheck.remove(toolCdInst.k);
             }
             this.get_mvWalk().hJump(-this.dir * 3, 1.0, 2.0, false);
         }
@@ -1149,17 +1149,17 @@ class Collector extends en.mob.Boss {
         this.spr.get_anim().stopWithStateAnims();
         var arg0Cd: tool.Cooldown = this.cd;
         var frames4: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("smallDash"));
-        if (!(get2 != null && frames4 < get2.frames && false)) {
-            if (frames4 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("smallDash"));
+        if (!(toolCdInst != null && frames4 < toolCdInst.frames && false)) {
+            if (frames4 <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    arg0Cd.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    arg0Cd.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames4;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames4;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(27262976, frames4);
                     arg0Cd.fastCheck.set(arg0Cd.key("smallDash"), cdInst);
@@ -1169,24 +1169,24 @@ class Collector extends en.mob.Boss {
         }
         var arg0Cd2: tool.Cooldown = this.cd;
         var arg0Cd3: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("smallDash"));
-        if (get3 == null) {
+        var toolCdInst2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("smallDash"));
+        if (toolCdInst2 == null) {
             frames3 = 0.0;
         } else {
-            frames3 = get3.frames;
+            frames3 = toolCdInst2.frames;
         }
         var frames5: Float = Math.ffloor(frames3 / this.cd.baseFps * arg0Cd3.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.ToolCdInst = arg0Cd2.fastCheck.get(arg0Cd2.key("smallDashAttack"));
-        if (!(get4 != null && frames5 < get4.frames && false)) {
-            if (frames5 <= 0.0 && get4 != null) {
-                if (get4 != null) {
-                    arg0Cd2.cdList.remove(get4);
-                    get4.frames = 0.0;
-                    arg0Cd2.fastCheck.remove(get4.k);
+        var toolCdInst3: tool.Cooldown.ToolCdInst = arg0Cd2.fastCheck.get(arg0Cd2.key("smallDashAttack"));
+        if (!(toolCdInst3 != null && frames5 < toolCdInst3.frames && false)) {
+            if (frames5 <= 0.0 && toolCdInst3 != null) {
+                if (toolCdInst3 != null) {
+                    arg0Cd2.cdList.remove(toolCdInst3);
+                    toolCdInst3.frames = 0.0;
+                    arg0Cd2.fastCheck.remove(toolCdInst3.k);
                 }
             } else {
-                if (get4 != null) {
-                    get4.frames = frames5;
+                if (toolCdInst3 != null) {
+                    toolCdInst3.frames = frames5;
                 } else {
                     cdInst2 = new tool.Cooldown.ToolCdInst(-1577058304, frames5);
                     arg0Cd2.fastCheck.set(arg0Cd2.key("smallDashAttack"), cdInst2);
@@ -1216,35 +1216,35 @@ class Collector extends en.mob.Boss {
             var value2: Float = cast(inf2.props.duration, Float) + 0.01;
             value2 *= this.cd.baseFps;
             cd2.setF("spinning", value2, false);
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("spinning"));
-            this.setAffectS(6, (get3 == null ? 0.0 : get3.frames) / this.cd.baseFps);
-            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("spinning"));
-            this.lockAiS((get4 == null ? 0.0 : get4.frames) / this.cd.baseFps + 0.2);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("spinning"));
+            this.setAffectS(6, (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps);
+            var toolCdInst2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("spinning"));
+            this.lockAiS((toolCdInst2 == null ? 0.0 : toolCdInst2.frames) / this.cd.baseFps + 0.2);
             this.spinSkill.playReleaseSfx(1.0, () -> this.cd.has("spinning"), true, 0.1, null);
             this.spr.get_anim().stopWithStateAnims();
         };
         this.spinSkill.dynOnInterrupt = function(_arg: Float) {
         var cdInst: tool.Cooldown.ToolCdInst;
         var value9: Float;
-        var get3: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst3: tool.Cooldown.ToolCdInst;
-        var get4: tool.Cooldown.ToolCdInst;
+        var toolCdInst2: tool.Cooldown.ToolCdInst;
         var cdInst4: tool.Cooldown.ToolCdInst;
         var arg0Cd4: tool.Cooldown;
         var levelMap2: Float;
-        var get5: tool.Cooldown.ToolCdInst;
+        var toolCdInst3: tool.Cooldown.ToolCdInst;
         var cdInst5: tool.Cooldown.ToolCdInst;
         var arg0Cd5: tool.Cooldown;
         var value10: Float;
-        var get6: tool.Cooldown.ToolCdInst;
+        var toolCdInst4: tool.Cooldown.ToolCdInst;
         var cdInst6: tool.Cooldown.ToolCdInst;
         var arg0Cd6: tool.Cooldown;
         var levelMap4: Float;
-        var get7: tool.Cooldown.ToolCdInst;
+        var toolCdInst5: tool.Cooldown.ToolCdInst;
         var cdInst7: tool.Cooldown.ToolCdInst;
-        var get8: tool.Cooldown.ToolCdInst;
+        var toolCdInst6: tool.Cooldown.ToolCdInst;
         var frames2: Float;
-        var get9: tool.Cooldown.ToolCdInst;
+        var toolCdInst7: tool.Cooldown.ToolCdInst;
         var cdInst2: tool.Cooldown.ToolCdInst;
         var value7: Null<Float> = cast 1;
         if (value7 == null) {
@@ -1278,11 +1278,11 @@ class Collector extends en.mob.Boss {
                     }
                     var arg0Cd7: tool.Cooldown = this.cd;
                     var arg0Cd8: tool.Cooldown = this.cd;
-                    get8 = this.cd.fastCheck.get(this.cd.key("globalCD"));
-                    if (get8 == null) {
+                    toolCdInst6 = this.cd.fastCheck.get(this.cd.key("globalCD"));
+                    if (toolCdInst6 == null) {
                         frames2 = 0.0;
                     } else {
-                        frames2 = get8.frames;
+                        frames2 = toolCdInst6.frames;
                     }
                     arg0Cd7.setF("tired", frames2 / this.cd.baseFps * arg0Cd8.baseFps, false);
                     this.say(this.randomSay[this.currentSay], null, null, null);
@@ -1343,17 +1343,17 @@ class Collector extends en.mob.Boss {
             speed = true;
         } else {
             var frames6: Float = Math.ffloor(value14 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("collectorChargeLaserBeam"));
-            if (!(get2 != null && frames6 < get2.frames && false)) {
-                if (frames6 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("collectorChargeLaserBeam"));
+            if (!(toolCdInst != null && frames6 < toolCdInst.frames && false)) {
+                if (frames6 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd2.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd2.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames6;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames6;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(-1572864000, frames6);
                         cd2.fastCheck.set(cd2.key("collectorChargeLaserBeam"), cdInst);
@@ -1384,15 +1384,15 @@ class Collector extends en.mob.Boss {
                     value13 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - relativeTo4.hei * 0.5 + laserBeamArea3.y;
                 }
             }
-            var n5: Float = value13 - laserBeamArea3.heiPx * 0.5;
-            var value15: Float = this.cx + this.xr;
+            var fy: Float = value13 - laserBeamArea3.heiPx * 0.5;
+            var cellX: Float = this.cx + this.xr;
             if (this._level == null) {
                 dir3 = null;
             } else {
                 dir3 = this._level.map;
             }
             var groundY: Int = dir3.getGroundY(this.cx, this.cy);
-            fx2.collectorChargeLaserBeam(this, n3, n5, value15 * 24.0, (groundY + 1) * 24, 14477078, 16733440);
+            fx2.collectorChargeLaserBeam(this, n3, fy, cellX * 24.0, (groundY + 1) * 24, 14477078, 16733440);
         }
         return;
     };
@@ -1443,17 +1443,17 @@ class Collector extends en.mob.Boss {
         this.laserBeamSkill.playReleaseSfx(null, null);
         var cd2: tool.Cooldown = this.cd;
         var frames4: Float = Math.ffloor(cast(inf3.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("laserBeam"));
-        if (!(get2 != null && frames4 < get2.frames && false)) {
-            if (frames4 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("laserBeam"));
+        if (!(toolCdInst != null && frames4 < toolCdInst.frames && false)) {
+            if (frames4 <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    cd2.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    cd2.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames4;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames4;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(23068672, frames4);
                     cd2.fastCheck.set(cd2.key("laserBeam"), cdInst);
@@ -1467,8 +1467,8 @@ class Collector extends en.mob.Boss {
         if (this._team == null) {
             o = null;
         } else {
-            var n3: tool.Team = this._team;
-            o = n3.opponentsIterator.reset(n3);
+            var team: tool.Team = this._team;
+            o = team.opponentsIterator.reset(team);
         }
         while (o.hasNext()) {
             var o2 = o.next();
@@ -1602,9 +1602,9 @@ class Collector extends en.mob.Boss {
                                 value24 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + laserBeamArea2.y;
                             }
                         }
-                        var value29: Float = (o2.cx + o2.xr) * 24.0;
-                        var value30: Float = (o2.cy + o2.yr) * 24.0 - o2.hei * 0.5;
-                        flag6 = (value23 - value29) * (value23 - value29) + (value24 - value30) * (value24 - value30) <= (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o2.radius) * (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o2.radius);
+                        var oX: Float = (o2.cx + o2.xr) * 24.0;
+                        var oCenterY: Float = (o2.cy + o2.yr) * 24.0 - o2.hei * 0.5;
+                        flag6 = (value23 - oX) * (value23 - oX) + (value24 - oCenterY) * (value24 - oCenterY) <= (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o2.radius) * (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o2.radius);
                     } else {
                         if (laserBeamArea2.relativeTo == null) {
                             value25 = laserBeamArea2.x;
@@ -1672,8 +1672,8 @@ class Collector extends en.mob.Boss {
             }
         }
         var laserBeamSkill: OldSkill = this.laserBeamSkill;
-        var value31: Float = 0.9 + Math.random() * 0.6;
-        laserBeamSkill.coolDownF *= value31;
+        var rand: Float = 0.9 + Math.random() * 0.6;
+        laserBeamSkill.coolDownF *= rand;
         this.cancelVelocities();
         return;
     };
@@ -1737,16 +1737,16 @@ class Collector extends en.mob.Boss {
         return;
     };
         var inf5: Rows.MobSkillRow = super.getOldSkillInfos("throwBomb");
-        var list2: Array<Int> = ([] : Array<Int>);
-        var list: Array<Int> = ([] : Array<Int>);
+        var tPoint_cy2: Array<Int> = ([] : Array<Int>);
+        var tPoint_cx: Array<Int> = ([] : Array<Int>);
         var rtID:Int = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
-        list[0] = -1;
-        list2[0] = -1;
+        tPoint_cx[0] = -1;
+        tPoint_cy2[0] = -1;
         var announced4: Bool = false;
         this.throwBombSkill = super.createOldSkill("throwBomb", null);
         this.throwBombSkill.useMobSkillInfos(inf5, 1.0);
-        var tPoint_cx2 = list;
-        var tPoint_cy = list2;
+        var tPoint_cx2 = tPoint_cx;
+        var tPoint_cy = tPoint_cy2;
         this.throwBombSkill.dynOnChargeStart = () -> {
         var aTargetCx: Int = this.aTarget.cx;
         var announced7: LevelMap = (this._level == null ? null : this._level.map);
@@ -1822,8 +1822,8 @@ class Collector extends en.mob.Boss {
         this.energyBallSkill.playChargeSfx(null, null);
         this.spr.get_anim().play("ball", null, null).loop(null);
         announced5 = false;
-        var list: en.mob.boss.Collector = this;
-        list.curEB--;
+        var collector: en.mob.boss.Collector = this;
+        collector.curEB--;
         var collectorEnergyBall: en.mob.boss.collector.CollectorEnergyBall = new en.mob.boss.collector.CollectorEnergyBall(this, 0, 0);
         collectorEnergyBall.init();
 
@@ -1834,8 +1834,8 @@ class Collector extends en.mob.Boss {
         this.energyBallSkill.dynOnCharging = function(sprScaleY: Float): Void {
             eb.sprScaleX = eb.sprScaleY = sprScaleY;
             var this10: Float = this.get_headX() - 30.0 * this.dir;
-            var list2: Float = this.get_headY() - 72.0;
-            eb.setPosPixel(this10, list2);
+            var y: Float = this.get_headY() - 72.0;
+            eb.setPosPixel(this10, y);
         };
         this.energyBallSkill.dynOnExecute = (r) -> {
         eb.launchTo(this.nemesisTarget);
@@ -1871,12 +1871,12 @@ class Collector extends en.mob.Boss {
         var levelMap9: LevelMap;
         var roomAt2: Room;
         var levelMap10: LevelMap;
-        var value15: Room;
+        var room3: Room;
         var levelMap11: LevelMap;
         var room: Room;
         var levelMap12: LevelMap;
         var roomAt3: Room;
-        var value10: LevelMap;
+        var levelMap: LevelMap;
         var roomAt4: Room;
         var levelMap13: LevelMap;
         var room2: Room;
@@ -1885,12 +1885,12 @@ class Collector extends en.mob.Boss {
         var levelMap5: Room;
         var levelMap15: LevelMap;
         var value8: Float;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var cdInst2: tool.Cooldown.ToolCdInst;
         var cdInst3: tool.Cooldown.ToolCdInst;
         var roomAt5: Room;
-        var flag8: LevelMap;
+        var levelMap2: LevelMap;
         var roomAt6: Room;
         var levelMap16: LevelMap;
         var fireWall2: en.FireWall;
@@ -1968,13 +1968,13 @@ class Collector extends en.mob.Boss {
                 roomAt3 = null;
             } else {
                 if (this._level == null) {
-                    value10 = null;
+                    levelMap = null;
                 } else {
-                    value10 = this._level.map;
+                    levelMap = this._level.map;
                 }
-                roomAt3 = value10.getRoomAt(this.cx, this.cy);
+                roomAt3 = levelMap.getRoomAt(this.cx, this.cy);
             }
-            var n12: Int = roomAt3.x + marker2.cx;
+            var x: Int = roomAt3.x + marker2.cx;
             if (this._level == null) {
                 roomAt4 = null;
             } else {
@@ -1985,7 +1985,7 @@ class Collector extends en.mob.Boss {
                 }
                 roomAt4 = levelMap13.getRoomAt(this.cx, this.cy);
             }
-            this.setPosCase(n12, roomAt4.y + marker2.cy, null, null);
+            this.setPosCase(x, roomAt4.y + marker2.cy, null, null);
             for (flag7 in (cast this._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
                 flag7.setPosCase((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x + marker.cx, (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y + marker.cy, null, null);
             }
@@ -2040,13 +2040,13 @@ class Collector extends en.mob.Boss {
                         roomAt5 = null;
                     } else {
                         if (this._level == null) {
-                            flag8 = null;
+                            levelMap2 = null;
                         } else {
-                            flag8 = this._level.map;
+                            levelMap2 = this._level.map;
                         }
-                        roomAt5 = flag8.getRoomAt(this.cx, this.cy);
+                        roomAt5 = levelMap2.getRoomAt(this.cx, this.cy);
                     }
-                    var n13: Int = roomAt5.y + this.battleZone.cy + this.battleZone.height - 1;
+                    var cy: Int = roomAt5.y + this.battleZone.cy + this.battleZone.height - 1;
                     this.getOldSkillInfos("fireWalls");
                     if (this.stepPhase3 == 2) {
                         if (this._level == null) {
@@ -2059,7 +2059,7 @@ class Collector extends en.mob.Boss {
                             }
                             roomAt6 = levelMap16.getRoomAt(this.cx, this.cy);
                         }
-                        fireWall2 = new en.FireWall(this, "fireWalls", roomAt6.x + this.battleZone.cx, n13, this.battleZone.height, 0.5, cast 0);
+                        fireWall2 = new en.FireWall(this, "fireWalls", roomAt6.x + this.battleZone.cx, cy, this.battleZone.height, 0.5, cast 0);
                         fireWall2.init();
                         fireWall2.xr = 0.5;
                         if (this._level == null) {
@@ -2072,7 +2072,7 @@ class Collector extends en.mob.Boss {
                             }
                             roomAt7 = levelMap17.getRoomAt(this.cx, this.cy);
                         }
-                        fireWall = new en.FireWall(this, "fireWalls", roomAt7.x + this.battleZone.cx + this.battleZone.width - 1, n13, this.battleZone.height, 0.5, cast 0);
+                        fireWall = new en.FireWall(this, "fireWalls", roomAt7.x + this.battleZone.cx + this.battleZone.width - 1, cy, this.battleZone.height, 0.5, cast 0);
                         fireWall.init();
                         fireWall.xr = 0.5;
                     } else {
@@ -2087,7 +2087,7 @@ class Collector extends en.mob.Boss {
                                 }
                                 roomAt8 = levelMap18.getRoomAt(this.cx, this.cy);
                             }
-                            (new en.FireWall(this, "fireWalls", roomAt8.x + this.battleZone.cx + 1, n13, this.battleZone.height, 1.0, cast 0)).init();
+                            (new en.FireWall(this, "fireWalls", roomAt8.x + this.battleZone.cx + 1, cy, this.battleZone.height, 1.0, cast 0)).init();
                             if (this._level == null) {
                                 roomAt9 = null;
                             } else {
@@ -2098,7 +2098,7 @@ class Collector extends en.mob.Boss {
                                 }
                                 roomAt9 = levelMap19.getRoomAt(this.cx, this.cy);
                             }
-                            (new en.FireWall(this, "fireWalls", roomAt9.x + this.battleZone.cx + this.battleZone.width - 1, n13, this.battleZone.height, 1.0, cast 0)).init();
+                            (new en.FireWall(this, "fireWalls", roomAt9.x + this.battleZone.cx + this.battleZone.width - 1, cy, this.battleZone.height, 1.0, cast 0)).init();
                         } else {
                             if (this.stepPhase3 >= 4) {
                                 if (this._level == null) {
@@ -2111,7 +2111,7 @@ class Collector extends en.mob.Boss {
                                     }
                                     roomAt10 = levelMap20.getRoomAt(this.cx, this.cy);
                                 }
-                                fireWall3 = new en.FireWall(this, "fireWalls", roomAt10.x + this.battleZone.cx + 1, n13, this.battleZone.height, 1.5, cast 0);
+                                fireWall3 = new en.FireWall(this, "fireWalls", roomAt10.x + this.battleZone.cx + 1, cy, this.battleZone.height, 1.5, cast 0);
                                 fireWall3.init();
                                 fireWall3.xr = 0.5;
                                 if (this._level == null) {
@@ -2124,7 +2124,7 @@ class Collector extends en.mob.Boss {
                                     }
                                     roomAt11 = levelMap21.getRoomAt(this.cx, this.cy);
                                 }
-                                fireWall4 = new en.FireWall(this, "fireWalls", roomAt11.x + this.battleZone.cx + this.battleZone.width - 2, n13, this.battleZone.height, 1.5, cast 0);
+                                fireWall4 = new en.FireWall(this, "fireWalls", roomAt11.x + this.battleZone.cx + this.battleZone.width - 2, cy, this.battleZone.height, 1.5, cast 0);
                                 fireWall4.init();
                                 fireWall4.xr = 0.5;
                             }
@@ -2372,11 +2372,11 @@ class Collector extends en.mob.Boss {
                                     value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + smallDashArea2.y;
                                 }
                             }
-                            var value11: Float;
-                            value11 = (o.cx + o.xr) * 24.0;
-                            var value12: Float;
-                            value12 = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
-                            flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (smallDashArea2.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (smallDashArea2.widPx / 24.0 * 24.0 * 0.5 + o.radius);
+                            var oX: Float;
+                            oX = (o.cx + o.xr) * 24.0;
+                            var oCenterY: Float;
+                            oCenterY = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                            flag = (value9 - oX) * (value9 - oX) + (value10 - oCenterY) * (value10 - oCenterY) <= (smallDashArea2.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (smallDashArea2.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                         } else {
                             var value13: Float;
                             if (smallDashArea2.relativeTo == null) {
@@ -2585,12 +2585,12 @@ class Collector extends en.mob.Boss {
                         }
                         var cd8: tool.Cooldown = this.cd;
                         var cd9: tool.Cooldown = this.cd;
-                        var get8: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
+                        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
                         var frames: Float;
-                        if (get8 == null) {
+                        if (toolCdInst == null) {
                             frames = 0.0;
                         } else {
-                            frames = get8.frames;
+                            frames = toolCdInst.frames;
                         }
                         cd8.setF("tired", frames / this.cd.baseFps * cd9.baseFps, false);
                         this.say(this.randomSay[this.currentSay], null, null, null);
@@ -2624,12 +2624,12 @@ class Collector extends en.mob.Boss {
                     }
                     var cd15: tool.Cooldown = this.cd;
                     var cd16: tool.Cooldown = this.cd;
-                    var get15: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
+                    var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
                     var frames2: Float;
-                    if (get15 == null) {
+                    if (toolCdInst == null) {
                         frames2 = 0.0;
                     } else {
-                        frames2 = get15.frames;
+                        frames2 = toolCdInst.frames;
                     }
                     cd15.setF("tired", frames2 / this.cd.baseFps * cd16.baseFps, false);
                     this.say(this.randomSay[this.currentSay], null, null, null);
@@ -2679,8 +2679,8 @@ class Collector extends en.mob.Boss {
                 }
                 var cd8: tool.Cooldown = this.cd;
                 var cd9: tool.Cooldown = this.cd;
-                var get8: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
-                var frames: Float = (get8 == null ? 0.0 : get8.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd8.setF("tired", frames / this.cd.baseFps * cd9.baseFps, false);
                 this.say(this.randomSay[this.currentSay], null, null, null);
                 this.currentSay++;
@@ -2831,9 +2831,9 @@ class Collector extends en.mob.Boss {
                         cd8 = this.cd;
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
-                        var get8: tool.Cooldown.ToolCdInst;
-                        get8 = this.cd.fastCheck.get(this.cd.key("globalCD"));
-                        var frames: Float = (get8 == null ? 0.0 : get8.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
+                        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd8.setF("tired", frames / this.cd.baseFps * cd9.baseFps, false);
                         this.say(this.randomSay[this.currentSay], null, null, null);
                         this.currentSay++;
@@ -2868,9 +2868,9 @@ class Collector extends en.mob.Boss {
                     cd15 = this.cd;
                     var cd16: tool.Cooldown;
                     cd16 = this.cd;
-                    var get15: tool.Cooldown.ToolCdInst;
-                    get15 = this.cd.fastCheck.get(this.cd.key("globalCD"));
-                    var frames2: Float = (get15 == null ? 0.0 : get15.frames);
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
+                    var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                     cd15.setF("tired", frames2 / this.cd.baseFps * cd16.baseFps, false);
                     this.say(this.randomSay[this.currentSay], null, null, null);
                     this.currentSay++;
@@ -2921,9 +2921,9 @@ class Collector extends en.mob.Boss {
                 cd8 = this.cd;
                 var cd9: tool.Cooldown;
                 cd9 = this.cd;
-                var get8: tool.Cooldown.ToolCdInst;
-                get8 = this.cd.fastCheck.get(this.cd.key("globalCD"));
-                var frames: Float = (get8 == null ? 0.0 : get8.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd8.setF("tired", frames / this.cd.baseFps * cd9.baseFps, false);
                 this.say(this.randomSay[this.currentSay], null, null, null);
                 this.currentSay++;
@@ -2969,9 +2969,9 @@ class Collector extends en.mob.Boss {
                 cd7 = this.cd;
                 var cd8: tool.Cooldown;
                 cd8 = this.cd;
-                var get7: tool.Cooldown.ToolCdInst;
-                get7 = this.cd.fastCheck.get(this.cd.key("globalCD"));
-                var frames: Float = (get7 == null ? 0.0 : get7.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd7.setF("tired", frames / this.cd.baseFps * cd8.baseFps, false);
                 this.say(this.randomSay[this.currentSay], null, null, null);
                 this.currentSay++;
@@ -2986,8 +2986,8 @@ class Collector extends en.mob.Boss {
     }
 
     public function prepareDrink(): Void {
-        var value: Float;
-        var value2: Float;
+        var dist: Float;
+        var distSq: Float;
         this.cd.setS("drink", 99999.0, false);
         var play: AnimManager = this.spr.get_anim().play("idleDrink", null, null);
         play.play("drink", 1, true);
@@ -3012,19 +3012,19 @@ class Collector extends en.mob.Boss {
         super.setAffectResist(8, 1.0);
         var gameHero: en.Hero = this._level.game.hero;
         if (gameHero == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
             if (gameHero == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
                 var roundtripScale:Float = 0.020833333333333332;
-                var value4: Float = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        if (value <= 5.0) {
+        if (dist <= 5.0) {
             Boot.ME.slowMo(1.0, 0.3, null, null);
             var rtPaired2128Obj = this._level.lAudio;
             rtPaired2128Obj.playEvent(hxd.Res.sfx.enm.enm_collector_hit_slow, null, null, null);
@@ -3148,23 +3148,23 @@ class Collector extends en.mob.Boss {
         }
         if (this.mode == en.mob.boss.BCMode.Idle && !this.cd.has("tired")) {
             var nemesisTarget: Entity = this.nemesisTarget;
-            var value: Float;
-            var value2: Float;
+            var dist: Float;
+            var distSq: Float;
             if (nemesisTarget == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
                 if (nemesisTarget == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value3: Float = this.cx + this.xr - (nemesisTarget.cx + nemesisTarget.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - roundtripScale * this.hei - (nemesisTarget.cy + nemesisTarget.yr - roundtripScale * nemesisTarget.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float = this.cx + this.xr - (nemesisTarget.cx + nemesisTarget.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (nemesisTarget.cy + nemesisTarget.yr - roundtripScale * nemesisTarget.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            if (value > 3.0) {
+            if (dist > 3.0) {
                 this.move.goto(this.nemesisTarget.cx, this.cy);
             } else {
                 this.move.stop();
@@ -3212,10 +3212,10 @@ class Collector extends en.mob.Boss {
                             this.smallDashSkill.prepare(null);
                             var smallDashSkill: OldSkill;
                             smallDashSkill = this.smallDashSkill;
-                            var value5: Float;
-                            value5 = super.getOldSkillInfos("smallDash").charge - cast(super.getOldSkillInfos("smallDash").props.delay, Float);
+                            var diff: Float;
+                            diff = super.getOldSkillInfos("smallDash").charge - cast(super.getOldSkillInfos("smallDash").props.delay, Float);
                             if (smallDashSkill.chargeF > 0.0) {
-                                var value3: Float = smallDashSkill.chargeF - smallDashSkill.secToFrames(value5);
+                                var value3: Float = smallDashSkill.chargeF - smallDashSkill.secToFrames(diff);
                                 smallDashSkill.chargeF = (value3 > 1.0 ? value3 : 1.0);
                             }
                         } else {
@@ -3567,8 +3567,8 @@ class Collector extends en.mob.Boss {
             }
             var cd7: tool.Cooldown = this.cd;
             var cd8: tool.Cooldown = this.cd;
-            var get7: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
-            cd7.setF("tired", (get7 == null ? 0.0 : get7.frames) / this.cd.baseFps * cd8.baseFps, false);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("globalCD"));
+            cd7.setF("tired", (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps * cd8.baseFps, false);
             this.say(this.randomSay[this.currentSay], null, null, null);
             this.currentSay++;
             if (this.currentSay >= this.randomSay.length) {
@@ -3591,19 +3591,19 @@ class Collector extends en.mob.Boss {
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
         super.tryToPreventDeath(a, prevLife);
-        var flag: Bool;
+        var aSourceAlive: Bool;
         if (this.phase == 4 && a.source != null && Std.is(a.source, en.Hero)) {
             if ((cast a.source : en.Hero).affects[44].length > 0) {
                 var aSource: Entity;
                 aSource = a.source;
-                flag = aSource.life > 0 && !aSource.destroyed;
+                aSourceAlive = aSource.life > 0 && !aSource.destroyed;
             } else {
-                flag = false;
+                aSourceAlive = false;
             }
         } else {
-            flag = false;
+            aSourceAlive = false;
         }
-        if (flag) {
+        if (aSourceAlive) {
             this.onLastHit();
         } else {
             if (this.mode != en.mob.boss.BCMode.WaitForDeath) {
@@ -3614,8 +3614,8 @@ class Collector extends en.mob.Boss {
     }
 
     public function onLastHit(): EndCollectorPreSmash {
-        var value: Float;
-        var value2: Float;
+        var dist: Float;
+        var distSq: Float;
         this.life = 1;
         Audio.ME.stopMusic(cast 1);
         var rtPaired167Obj = this._level.lAudio;
@@ -3639,18 +3639,18 @@ class Collector extends en.mob.Boss {
         this.mode = en.mob.boss.BCMode.WaitForDeath;
         var gameHero6: en.Hero = this._level.game.hero;
         if (gameHero6 == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
             if (gameHero6 == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float = this.cx + this.xr - (gameHero6.cx + gameHero6.xr);
-                var value4: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero6.cy + gameHero6.yr - 0.020833333333333332 * gameHero6.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float = this.cx + this.xr - (gameHero6.cx + gameHero6.xr);
+                var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero6.cy + gameHero6.yr - 0.020833333333333332 * gameHero6.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        if (value <= 5.0) {
+        if (dist <= 5.0) {
             var gameHero7: Entity = this._level.game.hero;
             this._level.game.hero.bump((gameHero7 == null ? this.dir : ((gameHero7.cx + gameHero7.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) * (1.0 + (Math.random() * 0.19999999999999996 : Float)), -(0.2 + Math.random() * 0.3), null);
         }
@@ -3660,37 +3660,37 @@ class Collector extends en.mob.Boss {
             return null;
         }
         return new EndCollectorPreSmash(this, function() {
-        var value5: Float;
+        var absDiff: Float;
         var left: Int;
-        var flag: Bool;
+        var inRange: Bool;
         var flag2: Bool;
-        var value6: Float;
+        var absDiff2: Float;
         var left2: Int;
-        var flag3: Bool;
+        var inRange2: Bool;
         var flag4: Bool;
         var flag5: Bool;
-        var flag6: Bool;
+        var noUnlockedItem: Bool;
         this.cameraTrackingDisabled = true;
         if (this.dir == 1) {
             var arg0Dir: Int = this.dir;
             if (this.get_pf() == null) {
-                value5 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value7: Float = this.cx + this.xr;
+                var cellX: Float = this.cx + this.xr;
                 if (arg0Dir == -1) {
                     left = this.get_pf().left;
                 } else {
                     var pf: Platform = this.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value8: Float = value7 - left;
-                value5 = (value8 < 0.0 ? -value8 : value8);
+                var diff: Float = cellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            flag = value5 < 8.0;
+            inRange = absDiff < 8.0;
         } else {
-            flag = false;
+            inRange = false;
         }
-        if (flag) {
+        if (inRange) {
             var gameHero: en.Hero = this._level.game.hero;
             flag2 = (this == null ? gameHero.dir : ((this.cx + this.xr) * 24.0 < (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1)) == -1;
         } else {
@@ -3702,23 +3702,23 @@ class Collector extends en.mob.Boss {
             if (this.dir == -1) {
                 var arg0Dir2: Int = this.dir;
                 if (this.get_pf() == null) {
-                    value6 = 0.0;
+                    absDiff2 = 0.0;
                 } else {
-                    var value9: Float = this.cx + this.xr;
+                    var cellX: Float = this.cx + this.xr;
                     if (arg0Dir2 == -1) {
                         left2 = this.get_pf().left;
                     } else {
                         var pf2: Platform = this.get_pf();
                         left2 = pf2.left + pf2.wid - 1 + 1;
                     }
-                    var value10: Float = value9 - left2;
-                    value6 = (value10 < 0.0 ? -value10 : value10);
+                    var diff: Float = cellX - left2;
+                    absDiff2 = (diff < 0.0 ? -diff : diff);
                 }
-                flag3 = value6 < 8.0;
+                inRange2 = absDiff2 < 8.0;
             } else {
-                flag3 = false;
+                inRange2 = false;
             }
-            if (flag3) {
+            if (inRange2) {
                 var gameHero2: en.Hero = this._level.game.hero;
                 flag4 = (this == null ? gameHero2.dir : ((this.cx + this.xr) * 24.0 < (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1)) == 1;
             } else {
@@ -3744,21 +3744,21 @@ class Collector extends en.mob.Boss {
         }
         if (flag5) {
             var gameHero4: en.Hero = this._level.game.hero;
-            flag6 = !(gameHero4._level == null ? null : gameHero4._level.game.user).itemMeta.hasUnlockedItem("KingWhite");
+            noUnlockedItem = !(gameHero4._level == null ? null : gameHero4._level.game.user).itemMeta.hasUnlockedItem("KingWhite");
         } else {
-            flag6 = false;
+            noUnlockedItem = false;
         }
-        if (flag6) {
+        if (noUnlockedItem) {
             var gameHero5: en.Hero = this._level.game.hero;
             (gameHero5._level == null ? null : gameHero5._level.game.user).itemMeta.unlockItem("KingWhite");
-            var get2: Rows.ItemRow2 = Data.item.byId.get("KingWhite");
-            var fn: (Void -> GameCinematic) = function(): GameCinematic {
+            var itemData: Rows.ItemRow2 = Data.item.byId.get("KingWhite");
+            var onValidate: (Void -> GameCinematic) = function(): GameCinematic {
         if (this._level.game.hero.hasSkin("king", null)) {
             return new EndCollectorPostSmashKS();
         }
         return new EndCollectorPostSmash();
         };
-            new RewardPopup(get2, fn);
+            new RewardPopup(itemData, onValidate);
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.jingle_unlock_collector1, null);
         } else {
             if (this._level.game.hero.hasSkin("king", null)) {
@@ -3842,11 +3842,11 @@ class Collector extends en.mob.Boss {
                 var hasColl: Bool;
                 if (this.dx > 0.0) {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                    var n: Int;
-                    n = this.cx + 1;
+                    var rightCx: Int;
+                    rightCx = this.cx + 1;
                     var cy2: Int;
                     cy2 = this.cy;
-                    hasColl = levelMap2.hasColl(n, cy2);
+                    hasColl = levelMap2.hasColl(rightCx, cy2);
                 } else {
                     hasColl = false;
                 }
@@ -3854,11 +3854,11 @@ class Collector extends en.mob.Boss {
                 if (!hasColl) {
                     if (this.dx < 0.0) {
                         var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
-                        var n2: Int;
-                        n2 = this.cx - 1;
+                        var leftCx: Int;
+                        leftCx = this.cx - 1;
                         var cy3: Int;
                         cy3 = this.cy;
-                        hasColl2 = levelMap3.hasColl(n2, cy3);
+                        hasColl2 = levelMap3.hasColl(leftCx, cy3);
                     } else {
                         hasColl2 = false;
                     }
@@ -3869,11 +3869,11 @@ class Collector extends en.mob.Boss {
                     this.dx = 0.0;
                 }
                 var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
-                var n3: Int;
-                n3 = levelMap4.getGroundY(this.cx, this.cy) + 1;
-                var value4: Float;
-                value4 = cast(super.getOldSkillInfos("laserBeam").props.height, Float) + 1.0;
-                this.dy = ((n3 - value4) * 24.0 + this.hei * 0.5 - (this.cy + this.yr) * 24.0) / 50.0;
+                var belowGroundY: Int;
+                belowGroundY = levelMap4.getGroundY(this.cx, this.cy) + 1;
+                var nextHeight: Float;
+                nextHeight = cast(super.getOldSkillInfos("laserBeam").props.height, Float) + 1.0;
+                this.dy = ((belowGroundY - nextHeight) * 24.0 + this.hei * 0.5 - (this.cy + this.yr) * 24.0) / 50.0;
             } else {
                 super.cancelVelocities();
             }
@@ -3888,12 +3888,12 @@ class Collector extends en.mob.Boss {
                     cd2.setF("spinTick", cast(inf.props.tick, Float) * this.cd.baseFps, false);
                     var dir2: Int;
                     dir2 = this.dir;
-                    var value5: Float;
+                    var absDiff: Float;
                     if (super.get_pf() == null) {
-                        value5 = 0.0;
+                        absDiff = 0.0;
                     } else {
-                        var value6: Float;
-                        value6 = this.cx + this.xr;
+                        var cellX: Float;
+                        cellX = this.cx + this.xr;
                         var left: Int;
                         if (dir2 == -1) {
                             left = super.get_pf().left;
@@ -3902,11 +3902,11 @@ class Collector extends en.mob.Boss {
                             pf = super.get_pf();
                             left = pf.left + pf.wid - 1 + 1;
                         }
-                        var value7: Float;
-                        value7 = value6 - left;
-                        value5 = (value7 < 0.0 ? -value7 : value7);
+                        var diff: Float;
+                        diff = cellX - left;
+                        absDiff = (diff < 0.0 ? -diff : diff);
                     }
-                    if (value5 <= 1.0) {
+                    if (absDiff <= 1.0) {
                         var bdx: Float;
                         bdx = this.bdx;
                         this.bdx = -bdx;
@@ -3996,12 +3996,12 @@ class Collector extends en.mob.Boss {
                                     value10 = (e1Cx2 + e2.xr) * 24.0;
                                     var e1Radius: Float;
                                     e1Radius = e2.radius;
-                                    var value11: Float;
-                                    value11 = value10 - e2.radius;
+                                    var diff: Float;
+                                    diff = value10 - e2.radius;
                                     var widPx2: Float;
                                     widPx2 = spinArea.widPx;
                                     var flag4: Bool;
-                                    if (value8 >= value11 - spinArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                    if (value8 >= diff - spinArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                         var value12: Float;
                                         if (spinArea.relativeTo == null) {
                                             value12 = spinArea.x;
@@ -4186,12 +4186,12 @@ class Collector extends en.mob.Boss {
                                     value30 = (e1Cx6 + e2.xr) * 24.0;
                                     var e1Radius3: Float;
                                     e1Radius3 = e2.radius;
-                                    var value31: Float;
-                                    value31 = value30 - e2.radius;
+                                    var diff: Float;
+                                    diff = value30 - e2.radius;
                                     var widPx6: Float;
                                     widPx6 = spinArea.widPx;
                                     var flag6: Bool;
-                                    if (value28 >= value31 - spinArea.widPx * 0.5) {
+                                    if (value28 >= diff - spinArea.widPx * 0.5) {
                                         var value32: Float;
                                         if (spinArea.relativeTo == null) {
                                             value32 = spinArea.x;
@@ -4434,11 +4434,11 @@ class Collector extends en.mob.Boss {
                                     value57 = value56 + e2.radius;
                                     var widPx9: Float;
                                     widPx9 = spinArea.widPx;
-                                    var value58: Float;
-                                    value58 = spinArea.widPx / 24.0;
+                                    var wid: Float;
+                                    wid = spinArea.widPx / 24.0;
                                     var e1Radius6: Float;
                                     e1Radius6 = e2.radius;
-                                    flag3 = (value48 - value53) * (value48 - value53) + (value50 - value55) * (value50 - value55) <= value57 * (value58 * 24.0 * 0.5 + e2.radius);
+                                    flag3 = (value48 - value53) * (value48 - value53) + (value50 - value55) * (value50 - value55) <= value57 * (wid * 24.0 * 0.5 + e2.radius);
                                 } else {
                                     var value59: Float;
                                     if (spinArea.relativeTo == null) {

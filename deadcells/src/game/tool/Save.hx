@@ -360,9 +360,9 @@ class Save {
             if (!chunks.exists(chunkID)) {
                 continue;
             }
-            var n2: Int;
-            n2 = flags | 1 << Type.enumIndex(chunkID);
-            flags = n2;
+            var flags2: Int;
+            flags2 = flags | 1 << Type.enumIndex(chunkID);
+            flags = flags2;
             if (!tool.Save.isDataChunk(chunkID)) {
                 throw "not a data chunk: " + Std.string(chunkID);
             }
@@ -373,9 +373,9 @@ class Save {
             }
             (@:privateAccess payload.b).setI32((@:privateAccess payload.pos), length);
             @:privateAccess payload.pos += 4;
-            var get2: haxe.io.Bytes;
-            get2 = chunks.get(chunkID);
-            (@:privateAccess payload.__add((@:privateAccess get2.b), 0, get2.length));
+            var chunk: haxe.io.Bytes;
+            chunk = chunks.get(chunkID);
+            (@:privateAccess payload.__add((@:privateAccess chunk.b), 0, chunk.length));
         }
         var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; } = { version: GitVersion.HASH, buildDate: GitVersion.BUILD_DATE, flags: flags, hsize: 0 };
         return tool.Save.packData(payload.getBytes(), header);

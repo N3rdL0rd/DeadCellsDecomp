@@ -106,14 +106,14 @@ class AlucardShield extends tool.weap.BaseShield {
         var hasAlucardSword: Bool = this.owner.weaponsManager.hasInMain(tool.weap.TPSword);
         var fxId: String = (super.get_cycle() < 3 && hasAlucardSword ? cinf.props.hitFx : cinf.fxId);
         if (fxId != null) {
-            var value: Float;
+            var absAnimSpd: Float;
             if (cinf.animSpd == null) {
-                value = 1.0;
+                absAnimSpd = 1.0;
             } else {
                 var animSpd: Float = cast(cinf.animSpd, Float);
-                value = (animSpd < 0.0 ? -animSpd : animSpd);
+                absAnimSpd = (animSpd < 0.0 ? -animSpd : animSpd);
             }
-            this.lastFx = this.owner._level.fx.playWeaponFx(this.owner, fxId, value * super.get_curSkill().getCastSpeed(), (cinf.fxProps != null ? cinf.fxProps.fxOffset : null), null, null);
+            this.lastFx = this.owner._level.fx.playWeaponFx(this.owner, fxId, absAnimSpd * super.get_curSkill().getCastSpeed(), (cinf.fxProps != null ? cinf.fxProps.fxOffset : null), null, null);
         }
         if (super.get_cycle() == 2 || super.get_cycle() == 5) {
             this.parryForS(cast(cinf.props.duration2, Float));
@@ -128,12 +128,12 @@ class AlucardShield extends tool.weap.BaseShield {
         if (owner2.life > 0 && !owner2.destroyed) {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var absDiff: Float;
             if (owner2.get_pf() == null) {
-                value3 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value4: Float;
-                value4 = owner2.cx + owner2.xr;
+                var ownerCellX: Float;
+                ownerCellX = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
@@ -142,11 +142,11 @@ class AlucardShield extends tool.weap.BaseShield {
                     pf = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float;
-                value5 = value4 - left;
-                value3 = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float;
+                diff = ownerCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value2 < value3) {
+            if (value2 < absDiff) {
                 (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
@@ -161,12 +161,12 @@ class AlucardShield extends tool.weap.BaseShield {
                     n2 = (value6 > 0.0 ? 1 : -1);
                     var value7: Float;
                     value7 = 0.5 + (owner3.dx + owner3.bdx + (value6 < 0.0 ? -value6 : value6)) * 5.0;
-                    var value8: Float;
+                    var absDiff: Float;
                     if (owner3.get_pf() == null) {
-                        value8 = 0.0;
+                        absDiff = 0.0;
                     } else {
-                        var value9: Float;
-                        value9 = owner3.cx + owner3.xr;
+                        var ownerCellX: Float;
+                        ownerCellX = owner3.cx + owner3.xr;
                         var left2: Int;
                         if (n2 == -1) {
                             left2 = owner3.get_pf().left;
@@ -175,11 +175,11 @@ class AlucardShield extends tool.weap.BaseShield {
                             pf2 = owner3.get_pf();
                             left2 = pf2.left + pf2.wid - 1 + 1;
                         }
-                        var value10: Float;
-                        value10 = value9 - left2;
-                        value8 = (value10 < 0.0 ? -value10 : value10);
+                        var diff: Float;
+                        diff = ownerCellX - left2;
+                        absDiff = (diff < 0.0 ? -diff : diff);
                     }
-                    if (value7 < value8) {
+                    if (value7 < absDiff) {
                         (cast owner3 : Entity).bump(value6, 0.0, true);
                     }
                 }
@@ -193,12 +193,12 @@ class AlucardShield extends tool.weap.BaseShield {
                     n3 = (value11 > 0.0 ? 1 : -1);
                     var value12: Float;
                     value12 = 0.5 + (owner4.dx + owner4.bdx + (value11 < 0.0 ? -value11 : value11)) * 5.0;
-                    var value13: Float;
+                    var absDiff: Float;
                     if (owner4.get_pf() == null) {
-                        value13 = 0.0;
+                        absDiff = 0.0;
                     } else {
-                        var value14: Float;
-                        value14 = owner4.cx + owner4.xr;
+                        var ownerCellX: Float;
+                        ownerCellX = owner4.cx + owner4.xr;
                         var left3: Int;
                         if (n3 == -1) {
                             left3 = owner4.get_pf().left;
@@ -207,11 +207,11 @@ class AlucardShield extends tool.weap.BaseShield {
                             pf3 = owner4.get_pf();
                             left3 = pf3.left + pf3.wid - 1 + 1;
                         }
-                        var value15: Float;
-                        value15 = value14 - left3;
-                        value13 = (value15 < 0.0 ? -value15 : value15);
+                        var diff: Float;
+                        diff = ownerCellX - left3;
+                        absDiff = (diff < 0.0 ? -diff : diff);
                     }
-                    if (value12 < value13) {
+                    if (value12 < absDiff) {
                         (cast owner4 : Entity).bump(value11, 0.0, true);
                     }
                 }
@@ -267,17 +267,17 @@ class AlucardShield extends tool.weap.BaseShield {
         super.onShieldBlock(sourceAtk, fullParry);
         var ownerCd: tool.Cooldown = this.owner.cd;
         var frames: Float = Math.ffloor(cast(this.itemInf.props.duration, Float) * this.owner.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(ownerCd.key("alucardShieldCrit"));
-        if (get2 != null && frames < get2.frames && false) {} else {
-            if (frames <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    ownerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    ownerCd.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(ownerCd.key("alucardShieldCrit"));
+        if (toolCdInst != null && frames < toolCdInst.frames && false) {} else {
+            if (frames <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    ownerCd.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    ownerCd.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(1346371584, frames);

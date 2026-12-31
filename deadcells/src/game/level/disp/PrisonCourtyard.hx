@@ -49,13 +49,13 @@ class PrisonCourtyard extends BiomeDisp {
                 if (c & 2 == 0) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
-                    var n: Int;
-                    n = cy2 + cy * lmap2.wid;
-                    if (n >= lmap2.fastSpots.length) {
+                    var cellIdx: Int;
+                    cellIdx = cy2 + cy * lmap2.wid;
+                    if (cellIdx >= lmap2.fastSpots.length) {
                         flag = false;
                     } else {
                         var fastSpot: SpotFlags;
-                        fastSpot = lmap2.fastSpots[n];
+                        fastSpot = lmap2.fastSpots[cellIdx];
                         var spotK: Int = 17;
                         if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
                     }
@@ -94,18 +94,18 @@ class PrisonCourtyard extends BiomeDisp {
             if (z.xmax - z.xmin >= 5 && z.ymax - z.ymin >= 3) {
                 this.addSmallDoors(z);
             } else {
-                var flag: Bool;
+                var rollOk: Bool;
                 if (z.xmax - z.xmin >= 2 && z.ymax - z.ymin >= 5) {
                     var rng3: Rand;
                     rng3 = this.rng;
                     var seed2: Float;
                     seed2 = (rng3.seed * 16807.0) % 2147483647.0;
                     rng3.seed = seed2;
-                    flag = ((Std.int(seed2) & 1073741823) : Int) % 100 < 50;
+                    rollOk = ((Std.int(seed2) & 1073741823) : Int) % 100 < 50;
                 } else {
-                    flag = false;
+                    rollOk = false;
                 }
-                if (flag) {
+                if (rollOk) {
                     super.addTorch((z.xmax + z.xmin) * 0.5 * 24.0, (z.ymax - 3) * 24, null);
                 } else {
                     if (z.xmax - z.xmin >= 3 && z.ymax - z.ymin >= 3) {
@@ -143,19 +143,19 @@ class PrisonCourtyard extends BiomeDisp {
             cx = (margin + tile.width) * (i + 1) - (tile.width >> 1);
             var doorX: Int;
             doorX = Std.int(z.xmin * 24 + cx);
-            var flag: Bool;
+            var rollOk: Bool;
             if (ndoors == 1) {
                 var rng2: Rand;
                 rng2 = this.rng;
                 var seed: Float;
                 seed = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = seed;
-                flag = ((Std.int(seed) & 1073741823) : Int) % 100 < 75;
+                rollOk = ((Std.int(seed) & 1073741823) : Int) % 100 < 75;
             } else {
-                flag = false;
+                rollOk = false;
             }
             var lightX: Int;
-            if (flag) {
+            if (rollOk) {
                 var n: Int;
                 n = Std.int(((z.xmax - z.xmin) * 24 - tile.width) * 0.25 + tile.width * 0.45);
                 var rng3: Rand;
@@ -177,19 +177,19 @@ class PrisonCourtyard extends BiomeDisp {
         var wallUsed: DecoFlag = DecoFlag.WallUsed;
         var zXmin: Int = z.xmin;
         var zYmin: Int = z.ymin;
-        var n2: Int = z.xmax - z.xmin;
-        var n3: Int = z.ymax - z.ymin;
-        for (i2 in 0...n3) {
-            for (i3 in 0...n2) {
-                var n4: Int;
-                n4 = zXmin + i3 + (zYmin + i2) * lmap.wid;
+        var diff: Int = z.xmax - z.xmin;
+        var diff2: Int = z.ymax - z.ymin;
+        for (i2 in 0...diff2) {
+            for (i3 in 0...diff) {
+                var idx: Int;
+                idx = zXmin + i3 + (zYmin + i2) * lmap.wid;
                 var decoGrid: Array<Int>;
                 decoGrid = lmap.decoGrid;
                 var n5: Int;
                 n5 = 1 << Type.enumIndex(wallUsed);
                 var varrmw: Int;
-                varrmw = decoGrid[n4];
-                decoGrid[n4] = varrmw | n5;
+                varrmw = decoGrid[idx];
+                decoGrid[idx] = varrmw | n5;
             }
         }
     }
@@ -212,12 +212,12 @@ class PrisonCourtyard extends BiomeDisp {
             var frame: Null<Int>;
             frame = frameDeck.pop();
             tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
-            var value: Float;
-            value = z.xmin * 24;
+            var xminPx: Float;
+            xminPx = z.xmin * 24;
             var tileWidth: Int;
             tileWidth = tile.width;
             var value2: Float;
-            value2 = value + (margin + tile.width) * (i + 1);
+            value2 = xminPx + (margin + tile.width) * (i + 1);
             var tileWidth2: Int;
             tileWidth2 = tile.width;
             var px: Int;
@@ -231,19 +231,19 @@ class PrisonCourtyard extends BiomeDisp {
         var wallUsed: DecoFlag = DecoFlag.WallUsed;
         var zXmin: Int = z.xmin;
         var zYmin: Int = z.ymin;
-        var n: Int = z.xmax - z.xmin;
-        var n2: Int = z.ymax - z.ymin;
-        for (i2 in 0...n2) {
-            for (i3 in 0...n) {
-                var n3: Int;
-                n3 = zXmin + i3 + (zYmin + i2) * lmap.wid;
+        var diff: Int = z.xmax - z.xmin;
+        var diff2: Int = z.ymax - z.ymin;
+        for (i2 in 0...diff2) {
+            for (i3 in 0...diff) {
+                var idx: Int;
+                idx = zXmin + i3 + (zYmin + i2) * lmap.wid;
                 var decoGrid: Array<Int>;
                 decoGrid = lmap.decoGrid;
                 var n4: Int;
                 n4 = 1 << Type.enumIndex(wallUsed);
                 var varrmw: Int;
-                varrmw = decoGrid[n3];
-                decoGrid[n3] = varrmw | n4;
+                varrmw = decoGrid[idx];
+                decoGrid[idx] = varrmw | n4;
             }
         }
     }
@@ -475,9 +475,9 @@ class PrisonCourtyard extends BiomeDisp {
         var rpKey230 = "bg/" + "bgBot";
         var tile: h2d.Tile = atlas.getTile(rpKey230, 0, cast 0, cast 0, null);
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
-        var n: Int = Math.ceil(lmapBounds.xMax - lmapBounds.xMin);
+        var diff: Int = Math.ceil(lmapBounds.xMax - lmapBounds.xMin);
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
-        p4.parallaxAddScaleTo(0.0, horizonY2, tile, n, Math.ceil(lmapBounds2.yMax - lmapBounds2.yMin - this.horizonY));
+        p4.parallaxAddScaleTo(0.0, horizonY2, tile, diff, Math.ceil(lmapBounds2.yMax - lmapBounds2.yMin - this.horizonY));
         }
         var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var pBounds5: h2d.col.Bounds = p.bounds;

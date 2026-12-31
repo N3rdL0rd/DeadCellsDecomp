@@ -205,13 +205,13 @@ class BatDasher extends en.mob.Bat {
         var dir: Int = (aTarget4 == null ? this.dir : ((aTarget4.cx + aTarget4.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         if (dir == 1) {
             var aTarget2: Entity = this.aTarget;
-            var value: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget2.cx + aTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
-            var value2: Float = value;
-            while (value2 < -3.141592653589793) {
-                value2 += 6.283185307179586;
+            var ang: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget2.cx + aTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+            var ang2: Float = ang;
+            while (ang2 < -3.141592653589793) {
+                ang2 += 6.283185307179586;
             }
-            while (value2 > 3.141592653589793) {
-                value2 -= 6.283185307179586;
+            while (ang2 > 3.141592653589793) {
+                ang2 -= 6.283185307179586;
             }
             var value3: Float = 0.0;
             while (value3 < -3.141592653589793) {
@@ -220,7 +220,7 @@ class BatDasher extends en.mob.Bat {
             while (value3 > 3.141592653589793) {
                 value3 -= 6.283185307179586;
             }
-            var value4: Float = value2 - value3;
+            var value4: Float = ang2 - value3;
             while (value4 < -3.141592653589793) {
                 value4 += 6.283185307179586;
             }
@@ -242,13 +242,13 @@ class BatDasher extends en.mob.Bat {
             this.chargeAng = value7;
         } else {
             var aTarget5: Entity = this.aTarget;
-            var value8: Float = (aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0));
-            var value9: Float = value8;
-            while (value9 < -3.141592653589793) {
-                value9 += 6.283185307179586;
+            var ang: Float = (aTarget5 == null ? 0.0 : Math.atan2((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget5.cx + aTarget5.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+            var ang2: Float = ang;
+            while (ang2 < -3.141592653589793) {
+                ang2 += 6.283185307179586;
             }
-            while (value9 > 3.141592653589793) {
-                value9 -= 6.283185307179586;
+            while (ang2 > 3.141592653589793) {
+                ang2 -= 6.283185307179586;
             }
             var value10: Float = 3.14;
             while (value10 < -3.141592653589793) {
@@ -257,7 +257,7 @@ class BatDasher extends en.mob.Bat {
             while (value10 > 3.141592653589793) {
                 value10 -= 6.283185307179586;
             }
-            var value11: Float = value9 - value10;
+            var value11: Float = ang2 - value10;
             while (value11 < -3.141592653589793) {
                 value11 += 6.283185307179586;
             }
@@ -311,23 +311,23 @@ class BatDasher extends en.mob.Bat {
         if (this.aTarget != null) {
             super.lookAtDelayed(this.aTarget);
             var aTarget5: Entity = this.aTarget;
-            var value: Float;
+            var dist: Float;
             if (aTarget5 == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (aTarget5 == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget5.cy + aTarget5.yr - 0.020833333333333332 * aTarget5.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget5.cy + aTarget5.yr - 0.020833333333333332 * aTarget5.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            if (value >= 12.0) {
+            if (dist >= 12.0) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 cd2.setF("turbo", this.cd.baseFps, false);
@@ -341,17 +341,17 @@ class BatDasher extends en.mob.Bat {
                 var side: Int;
                 side = this.side;
                 var dir: Int = (aTarget2 == null ? this.dir : ((aTarget2.cx + aTarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                var flag: Bool;
+                var tooFar: Bool;
                 if (side != -dir) {
                     var aTarget3: Entity;
                     aTarget3 = this.aTarget;
-                    var value5: Float;
-                    value5 = (this.cx + this.xr) * 24.0 - (aTarget3.cx + aTarget3.xr) * 24.0;
-                    flag = (value5 < 0.0 ? -value5 : value5) > 24.0;
+                    var dx: Float;
+                    dx = (this.cx + this.xr) * 24.0 - (aTarget3.cx + aTarget3.xr) * 24.0;
+                    tooFar = (dx < 0.0 ? -dx : dx) > 24.0;
                 } else {
-                    flag = false;
+                    tooFar = false;
                 }
-                if (flag) {
+                if (tooFar) {
                     this.move.gotoPixel(this.aTarget.get_headX(), this.aTarget.get_headY() - 60.0);
                 } else {
                     var cd3: tool.Cooldown;
@@ -372,11 +372,11 @@ class BatDasher extends en.mob.Bat {
                     aTarget4 = this.aTarget;
                     var ty: Float;
                     ty = (aTarget4.cy + aTarget4.yr) * 24.0 - 24.0 - Math.random() * 15.0;
-                    var value6: Float;
-                    value6 = (this.cx + this.xr) * 24.0;
-                    var value7: Float;
-                    value7 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    if (Math.sqrt((value6 - tx) * (value6 - tx) + (value7 - ty) * (value7 - ty)) <= 2.0) {
+                    var xPx: Float;
+                    xPx = (this.cx + this.xr) * 24.0;
+                    var centerY: Float;
+                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    if (Math.sqrt((xPx - tx) * (xPx - tx) + (centerY - ty) * (centerY - ty)) <= 2.0) {
                         var slow: Float;
                         slow = this.slow;
                         var moveSpeedMul2: Float;
@@ -434,32 +434,32 @@ class BatDasher extends en.mob.Bat {
             if (e2 == null) {
                 flag = false;
             } else {
-                var value: Float;
+                var distSq: Float;
                 if (e2 == null) {
-                    value = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value2: Float;
-                    value2 = (this.cx + this.xr) * 24.0;
-                    var value3: Float;
-                    value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var value4: Float;
-                    value4 = (e2.cx + e2.xr) * 24.0;
-                    var value5: Float;
-                    value5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                    value = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5);
+                    var xPx: Float;
+                    xPx = (this.cx + this.xr) * 24.0;
+                    var centerY: Float;
+                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var eX: Float;
+                    eX = (e2.cx + e2.xr) * 24.0;
+                    var eCenterY: Float;
+                    eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                    distSq = (xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY);
                 }
-                flag = value <= (this.radius + e2.radius) * (this.radius + e2.radius);
+                flag = distSq <= (this.radius + e2.radius) * (this.radius + e2.radius);
             }
             var flag2: Bool;
             if (flag) {
                 var cd2: tool.Cooldown = this.cd;
                 var n: Int = 1721761792 | (e2.__uid & 2097151);
-                var value6: Float = 0.35 * this.cd.baseFps;
+                var frames: Float = 0.35 * this.cd.baseFps;
                 var flag3: Bool;
                 if (cd2.fastCheck.exists(n)) {
                     flag3 = true;
                 } else {
-                    cd2._setF(n, value6, false);
+                    cd2._setF(n, frames, false);
                     flag3 = false;
                 }
                 flag2 = !flag3;
@@ -511,9 +511,9 @@ class BatDasher extends en.mob.Bat {
             this.stopCharge();
         }
         if (this.charging) {
-            var value: Float = (this.cx + this.xr) * 24.0;
-            var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            this.remainingDist -= Math.sqrt((value - oldX) * (value - oldX) + (value2 - oldY) * (value2 - oldY));
+            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            this.remainingDist -= Math.sqrt((xPx - oldX) * (xPx - oldX) + (centerY - oldY) * (centerY - oldY));
             if (this.remainingDist <= 0.0) {
                 this.stopCharge();
             } else {

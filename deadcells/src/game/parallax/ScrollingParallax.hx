@@ -39,8 +39,8 @@ class ScrollingParallax extends Process {
     }
 
     public function generateParallaxes(repeatCount: Int): Void {
-        var n: Int = repeatCount + 1;
-        for (i in 1...n) {
+        var nextRepeatCount: Int = repeatCount + 1;
+        for (i in 1...nextRepeatCount) {
             var dir: ScrollingDir;
             dir = this.dir;
             var p: Parallax;

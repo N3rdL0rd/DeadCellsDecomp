@@ -312,22 +312,22 @@ class BreakableGround extends en.Interactive {
             var n2: Int;
             n2 = this.cx + this.cwid;
             for (cx in this.cx...n2) {
-                var map2: LevelMap;
-                map2 = this._level.map;
+                var levelMap: LevelMap;
+                levelMap = this._level.map;
                 var wid2: Int;
-                wid2 = map2.wid;
+                wid2 = levelMap.wid;
                 var cdat: Int;
-                cdat = map2.collisions[cx + cy * map2.wid];
+                cdat = levelMap.collisions[cx + cy * levelMap.wid];
                 var cdat1: Int;
                 cdat1 = cdat & -2 & -129 & -3;
                 cdat = cdat1;
-                var map3: LevelMap;
-                map3 = this._level.map;
+                var levelMap2: LevelMap;
+                levelMap2 = this._level.map;
                 var collisions: Array<Int>;
-                collisions = cast map3.collisions;
+                collisions = cast levelMap2.collisions;
                 var wid3: Int;
-                wid3 = map3.wid;
-                collisions[cx + cy * map3.wid] = cdat1;
+                wid3 = levelMap2.wid;
+                collisions[cx + cy * levelMap2.wid] = cdat1;
                 var divX: Int;
                 divX = (nx - 1 > 1 ? nx - 1 : 1);
                 var divY: Int;
@@ -419,12 +419,12 @@ class BreakableGround extends en.Interactive {
                     }
                     var eCx: Int;
                     eCx = e.cx;
-                    var n: Int;
-                    n = e.cy + 1;
+                    var belowECy: Int;
+                    belowECy = e.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((eCx >= 0 && eCx < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[eCx + n * levelMap2.wid] & 1 != 0 : true) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
+                    if ((eCx >= 0 && eCx < levelMap2.wid && belowECy >= 0 && belowECy < levelMap2.hei ? levelMap2.collisions[eCx + belowECy * levelMap2.wid] & 1 != 0 : true) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
@@ -477,54 +477,54 @@ class BreakableGround extends en.Interactive {
             if (value == null) {
                 value = 1.0;
             }
-            var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | 16711680;
-            runeColor.x = (n2 >> 16 & 255) / 255.0;
-            runeColor.y = (n2 >> 8 & 255) / 255.0;
-            runeColor.z = (n2 & 255) / 255.0;
-            runeColor.w = (n2 >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 16711680;
+            runeColor.x = (color >> 16 & 255) / 255.0;
+            runeColor.y = (color >> 8 & 255) / 255.0;
+            runeColor.z = (color & 255) / 255.0;
+            runeColor.w = (color >>> 24) / 255.0;
         }
         if (!this.cd.has("refusal") && !this.cd.hasSetS("runeUpdate", 0.1, false)) {
             var max: Int = 9;
             this.int = 0.0;
             for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
-                var value2: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (e.cx + e.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                if (max * max >= value2) {
+                if (max * max >= distSq) {
                     var int2: Float;
                     int2 = this.int;
-                    var value5: Float;
+                    var dist: Float;
                     if (e == null) {
-                        value5 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value6: Float;
+                        var distSq: Float;
                         if (e == null) {
-                            value6 = 99999.0;
+                            distSq = 99999.0;
                         } else {
                             var roundtripScale:Float = 0.020833333333333332;
-                            var value7: Float;
-                            value7 = this.cx + this.xr - (e.cx + e.xr);
-                            var value8: Float;
-                            value8 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                            value6 = value7 * value7 + value8 * value8;
+                            var dx: Float;
+                            dx = this.cx + this.xr - (e.cx + e.xr);
+                            var centerY: Float;
+                            centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value5 = Math.sqrt(value6);
+                        dist = Math.sqrt(distSq);
                     }
-                    var value9: Float;
-                    value9 = 1.0 - value5 / max;
+                    var int3: Float;
+                    int3 = 1.0 - dist / max;
                     var int: Float;
-                    if (value9 < int2) {
+                    if (int3 < int2) {
                         int = int2;
                     } else {
-                        int = value9;
+                        int = int3;
                     }
                     this.int = int;
                 }
@@ -532,47 +532,47 @@ class BreakableGround extends en.Interactive {
             var value10: Float = this.int * ((hasRune ? 0.6 : 0.25) + 0.1 * Math.cos(pr.Game.ME.ftime * 0.12 * this.int));
             this.rune.alpha = (value10 < 0.0 ? 0.0 : (value10 > 1.0 ? 1.0 : value10));
             var int3: Float = this.int;
-            var value11: Float = 16711680 >>> 16;
-            var value12: Float = value11 + ((16754176 >>> 16) - value11) * int3;
-            var value13: Float = 16711680 >>> 8 & 255;
-            var value14: Float = value13 + ((16754176 >>> 8 & 255) - value13) * int3;
+            var red: Float = 16711680 >>> 16;
+            var mixedRed: Float = red + ((16754176 >>> 16) - red) * int3;
+            var green: Float = 16711680 >>> 8 & 255;
+            var mixedGreen: Float = green + ((16754176 >>> 8 & 255) - green) * int3;
             var value15: Float = 16711680 & 255;
             var value16: Float = value15 + ((16754176 & 255) - value15) * int3;
-            var n3: Int = Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) << 16 | Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) << 8 | Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0)));
+            var color: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0)));
             var runeColor2: h3d.Vector = this.rune.color;
             var value17: Null<Float> = 1.0;
             if (value17 == null) {
                 value17 = 1.0;
             }
-            var n4: Int = Std.int(cast(value17, Float) * 255.0) << 24 | n3;
-            runeColor2.x = (n4 >> 16 & 255) / 255.0;
-            runeColor2.y = (n4 >> 8 & 255) / 255.0;
-            runeColor2.z = (n4 & 255) / 255.0;
-            runeColor2.w = (n4 >>> 24) / 255.0;
+            var color2: Int = Std.int(cast(value17, Float) * 255.0) << 24 | color;
+            runeColor2.x = (color2 >> 16 & 255) / 255.0;
+            runeColor2.y = (color2 >> 8 & 255) / 255.0;
+            runeColor2.z = (color2 & 255) / 255.0;
+            runeColor2.w = (color2 >>> 24) / 255.0;
             if (this.outlineShader != null) {
                 this.outlineShader.color.w = this.int;
             }
         }
         if (this._level.game.hero.inventory.hasEquipedAffix("SecretHint")) {
             var gameHero: en.Hero = this._level.game.hero;
-            var value18: Float;
+            var dist: Float;
             if (gameHero == null) {
-                value18 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value19: Float;
+                var distSq: Float;
                 if (gameHero == null) {
-                    value19 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value20: Float;
-                    value20 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var value21: Float;
-                    value21 = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
-                    value19 = value20 * value20 + value21 * value21;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value18 = Math.sqrt(value19);
+                dist = Math.sqrt(distSq);
             }
-            if (value18 <= 4.0 && !this.cd.hasSetS("shineTip", 2.0, false)) {
+            if (dist <= 4.0 && !this.cd.hasSetS("shineTip", 2.0, false)) {
                 this._level.fx.secretHint(this.rune.x, this.rune.y, 16754176, 1.0);
             }
         }

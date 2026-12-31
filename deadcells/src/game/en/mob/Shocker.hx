@@ -31,8 +31,8 @@ class Shocker extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/shocker.atlas");
-        super.initSprite(get2, "idle", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.shocker_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/shocker.atlas");
+        super.initSprite(lib, "idle", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.shocker_n));
         this.spr.get_anim().registerStateAnim("atkLoad", 1, null, () -> this.cd.has("shocking"));
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
     }
@@ -52,23 +52,23 @@ class Shocker extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var value: Float;
+        var dist: Float;
         if (e == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (e == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float;
-                value3 = this.cx + this.xr - (e.cx + e.xr);
-                var value4: Float;
-                value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float;
+                dx = this.cx + this.xr - (e.cx + e.xr);
+                var centerY: Float;
+                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        return value <= super.getOldSkillInfos("shock").radius * 2.0;
+        return dist <= super.getOldSkillInfos("shock").radius * 2.0;
     }
 
     public override function initSkills(): Void {
@@ -94,27 +94,27 @@ class Shocker extends en.Mob {
         }
         var fx2: Fx = this._level.fx;
         if (this._infos == null) {
-            var get2: Rows.MobRow = Data.mob.byId.get(this.type);
-            this._infos = get2;
+            var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+            this._infos = mobData;
         }
         fx2.chargeCaster(this, r, cast(this._infos.glowOuterColor, Int));
         if (this._infos == null) {
-            var get3: Rows.MobRow = Data.mob.byId.get(this.type);
-            this._infos = get3;
+            var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+            this._infos = mobData;
         }
         var glowInnerColor: Int = cast(this._infos.glowInnerColor, Int);
         if (this._infos == null) {
-            var get4: Rows.MobRow = Data.mob.byId.get(this.type);
-            this._infos = get4;
+            var mobData: Rows.MobRow = Data.mob.byId.get(this.type);
+            this._infos = mobData;
         }
         var glowOuterColor: Int = cast(this._infos.glowOuterColor, Int);
-        var value: Float = ((glowInnerColor >>> 16 : UInt));
-        var value2: Float = value + ((((glowOuterColor >>> 16 : UInt))) - value) * r;
-        var value3: Float = ((glowInnerColor >>> 8 & 255 : UInt));
-        var value4: Float = value3 + ((((glowOuterColor >>> 8 & 255 : UInt))) - value3) * r;
-        var value5: Float = (glowInnerColor & 255 : UInt);
-        var value6: Float = value5 + (((glowOuterColor & 255 : UInt)) - value5) * r;
-        this.setGlowColor(Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) << 16 | Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) << 8 | Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))), null, null, null);
+        var red: Float = ((glowInnerColor >>> 16 : UInt));
+        var mixedRed: Float = red + ((((glowOuterColor >>> 16 : UInt))) - red) * r;
+        var green: Float = ((glowInnerColor >>> 8 & 255 : UInt));
+        var mixedGreen: Float = green + ((((glowOuterColor >>> 8 & 255 : UInt))) - green) * r;
+        var blue: Float = (glowInnerColor & 255 : UInt);
+        var mixedBlue: Float = blue + (((glowOuterColor & 255 : UInt)) - blue) * r;
+        this.setGlowColor(Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))), null, null, null);
         return;
     };
         atk.dynOnExecute = function(value7: Float): Void {
@@ -418,7 +418,7 @@ class Shocker extends en.Mob {
                         var yr16: Float = this.yr;
                         var value2: Float = (cy31 + this.yr) * 24.0;
                         var hei9: Float = this.hei;
-                        var value3: Float = value2 - this.hei * 0.5;
+                        var fy: Float = value2 - this.hei * 0.5;
                         var e1Cx15: Int = e.cx;
                         var e1Cx16: Float = e.cx;
                         var e1Xr8: Float = e.xr;
@@ -428,7 +428,7 @@ class Shocker extends en.Mob {
                         var e1Yr8: Float = e.yr;
                         var value5: Float = (e1Cy16 + e.yr) * 24.0;
                         var e1Hei12: Float = e.hei;
-                        fx2.lightningBolt(value * 24.0, value3, value4 * 24.0, value5 - e.hei * 0.5, 5.0 + Math.random() * 5.0, 16762368, 16711680, 1.1, null, null);
+                        fx2.lightningBolt(value * 24.0, fy, value4 * 24.0, value5 - e.hei * 0.5, 5.0 + Math.random() * 5.0, 16762368, 16711680, 1.1, null, null);
                         var rpTier = this.brutalityTier;
                             var survivalTier: Int = this.survivalTier;
                         var n: Int = rpTier + this.survivalTier;
@@ -478,12 +478,12 @@ class Shocker extends en.Mob {
                                 levelMap2 = rpOwner._level.map;
                             }
                             var x3: Int = item.x;
-                            var n2: Int = item.x - 1;
+                            var leftItemX: Int = item.x - 1;
                             var y3: Int = item.y;
                             var flag5: Bool;
-                            if (n2 >= 0 && n2 < levelMap2.wid && y3 >= 0 && y3 < levelMap2.hei) {
+                            if (leftItemX >= 0 && leftItemX < levelMap2.wid && y3 >= 0 && y3 < levelMap2.hei) {
                                 var wid3: Int = levelMap2.wid;
-                                flag5 = levelMap2.collisions[n2 + y3 * levelMap2.wid] & 1 != 0;
+                                flag5 = levelMap2.collisions[leftItemX + y3 * levelMap2.wid] & 1 != 0;
                             } else {
                                 flag5 = true;
                             }
@@ -496,12 +496,12 @@ class Shocker extends en.Mob {
                                     levelMap3 = rpOwner._level.map;
                                 }
                                 var x4: Int = item.x;
-                                var n3: Int = item.x + 1;
+                                var rightItemX: Int = item.x + 1;
                                 var y4: Int = item.y;
                                 var flag7: Bool;
-                                if (n3 >= 0 && n3 < levelMap3.wid && y4 >= 0 && y4 < levelMap3.hei) {
+                                if (rightItemX >= 0 && rightItemX < levelMap3.wid && y4 >= 0 && y4 < levelMap3.hei) {
                                     var wid4: Int = levelMap3.wid;
-                                    flag7 = levelMap3.collisions[n3 + y4 * levelMap3.wid] & 1 != 0;
+                                    flag7 = levelMap3.collisions[rightItemX + y4 * levelMap3.wid] & 1 != 0;
                                 } else {
                                     flag7 = true;
                                 }
@@ -519,11 +519,11 @@ class Shocker extends en.Mob {
                                 }
                                 var x5: Int = item.x;
                                 var y5: Int = item.y;
-                                var n4: Int = item.y - 1;
+                                var aboveItemY: Int = item.y - 1;
                                 var flag9: Bool;
-                                if (x5 >= 0 && x5 < levelMap4.wid && n4 >= 0 && n4 < levelMap4.hei) {
+                                if (x5 >= 0 && x5 < levelMap4.wid && aboveItemY >= 0 && aboveItemY < levelMap4.hei) {
                                     var wid5: Int = levelMap4.wid;
-                                    flag9 = levelMap4.collisions[x5 + n4 * levelMap4.wid] & 1 != 0;
+                                    flag9 = levelMap4.collisions[x5 + aboveItemY * levelMap4.wid] & 1 != 0;
                                 } else {
                                     flag9 = true;
                                 }
@@ -540,11 +540,11 @@ class Shocker extends en.Mob {
                                 }
                                 var x6: Int = item.x;
                                 var y6: Int = item.y;
-                                var n5: Int = item.y + 1;
+                                var belowItemY: Int = item.y + 1;
                                 var flag10: Bool;
-                                if (x6 >= 0 && x6 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) {
+                                if (x6 >= 0 && x6 < levelMap5.wid && belowItemY >= 0 && belowItemY < levelMap5.hei) {
                                     var wid6: Int = levelMap5.wid;
-                                    flag10 = levelMap5.collisions[x6 + n5 * levelMap5.wid] & 1 != 0;
+                                    flag10 = levelMap5.collisions[x6 + belowItemY * levelMap5.wid] & 1 != 0;
                                 } else {
                                     flag10 = true;
                                 }
@@ -567,8 +567,8 @@ class Shocker extends en.Mob {
                 }
                 if (this.pts.length > 1) {
                     var i: Int = 0;
-                    var n6: Int = 1 + Std.random(2);
-                    while (i < n6) {
+                    var rand: Int = 1 + Std.random(2);
+                    while (i < rand) {
                         i++;
                         var pts: Array<tool.CPoint> = cast this.pts;
                         var pt: tool.CPoint = this.pts[Std.random(this.pts.length)];

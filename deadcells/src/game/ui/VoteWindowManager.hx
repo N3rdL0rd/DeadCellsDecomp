@@ -56,22 +56,22 @@ class VoteWindowManager extends Process {
             if (!v.cd.hasSetS("introTween", 99999.0, false)) {
                 v.cd.setS("isArriving", 0.45, false);
                 var n: Int;
-                var get4: tool.Cooldown.ToolCdInst;
+                var toolCdInst: tool.Cooldown.ToolCdInst;
                 if (Main.ME.options.twitchUIIsOnRight) {
                     var tw2: Tweenie = this.tw;
                     var customStageWidth: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width();
                     var customStageWidth2: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width();
                     var windowBox: UIBox = v.window.box;
                     n = customStageWidth2 - (windowBox.wid + Std.int(windowBox.padH * windowBox.get_pixelScale()) * 2) - Std.int(this.get_pixelScale());
-                    get4 = v.cd.fastCheck.get(v.cd.key("isArriving"));
-                    tw2.createS(v.window.x, (customStageWidth : Float)>n, TType.TElasticEnd, (get4 == null ? 0.0 : get4.frames) / v.cd.baseFps);
+                    toolCdInst = v.cd.fastCheck.get(v.cd.key("isArriving"));
+                    tw2.createS(v.window.x, (customStageWidth : Float)>n, TType.TElasticEnd, (toolCdInst == null ? 0.0 : toolCdInst.frames) / v.cd.baseFps);
                 } else {
                     var tw3: Tweenie = this.tw;
                     var windowBox2: UIBox = v.window.box;
                     var n2: Int = windowBox2.wid + Std.int(windowBox2.padH * windowBox2.get_pixelScale()) * 2;
                     var pixelScale: Int = Std.int(this.get_pixelScale());
-                    var get5: tool.Cooldown.ToolCdInst = v.cd.fastCheck.get(v.cd.key("isArriving"));
-                    tw3.createS(v.window.x, (-n2 : Float)>pixelScale, TType.TElasticEnd, (get5 == null ? 0.0 : get5.frames) / v.cd.baseFps);
+                    var toolCdInst: tool.Cooldown.ToolCdInst = v.cd.fastCheck.get(v.cd.key("isArriving"));
+                    tw3.createS(v.window.x, (-n2 : Float)>pixelScale, TType.TElasticEnd, (toolCdInst == null ? 0.0 : toolCdInst.frames) / v.cd.baseFps);
                 }
                 var vWindow2: FlowBox = v.window;
                 vWindow2.y = Std.int(y);

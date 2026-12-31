@@ -528,11 +528,11 @@ class WeakHomunculusHead extends Entity {
                 flag = false;
             }
             var value2: Float;
-            var flag2: Bool;
+            var noSetF: Bool;
             if (flag && this.dx + this.bdx != 0.0) {
-                flag2=!this.cd.hasSetF("walkFx", 0.05*this.cd.baseFps, false);
+                noSetF=!this.cd.hasSetF("walkFx", 0.05*this.cd.baseFps, false);
             } else {
-                flag2 = false;
+                noSetF = false;
             }
             var value3: Float;
             var value4: Float;
@@ -542,7 +542,7 @@ class WeakHomunculusHead extends Entity {
             var value8: Float;
             var value9: Float;
             var value10: Float;
-            if (flag2) {
+            if (noSetF) {
                 var fx2: Fx = this._level.fx;
                 var baseColor=this.color;var cr=baseColor>>16&255;var cg=baseColor>>8&255;var cb=baseColor&255;var value11=cr/255.;var value12=cg/255.;var value13=cb/255.;
                 var value14: Float;
@@ -564,14 +564,14 @@ class WeakHomunculusHead extends Entity {
                         value5 = value13;
                     }
                 }
-                var value15: Float = value5 - value14;
+                var diff: Float = value5 - value14;
                 var value6: Float = 0.0;
                 var value8=0.0; var value=0.0;
-                if (value15 != 0.0) {
-                    value8 = value15 / value5;
-                    var value16: Float = ((value5 - value11) / 6.0 + value15 / 2.0) / value15;
-                    var value17: Float = ((value5 - value12) / 6.0 + value15 / 2.0) / value15;
-                    var value18: Float = ((value5 - value13) / 6.0 + value15 / 2.0) / value15;
+                if (diff != 0.0) {
+                    value8 = diff / value5;
+                    var value16: Float = ((value5 - value11) / 6.0 + diff / 2.0) / diff;
+                    var value17: Float = ((value5 - value12) / 6.0 + diff / 2.0) / diff;
+                    var value18: Float = ((value5 - value13) / 6.0 + diff / 2.0) / diff;
                     if (value11 == value5) {
                         value6 = value18 - value17;
                     } else {
@@ -627,14 +627,14 @@ class WeakHomunculusHead extends Entity {
             } else {
                 flag4 = false;
             }
-            var flag6: Bool;
+            var noSetF2: Bool;
             if (flag4) {
-                flag6=!this.cd.hasSetF("walkSound", 0.5*this.cd.baseFps, false);
+                noSetF2=!this.cd.hasSetF("walkSound", 0.5*this.cd.baseFps, false);
             } else {
-                flag6 = false;
+                noSetF2 = false;
             }
             var value20: Float;
-            if (flag6) {
+            if (noSetF2) {
                 var fx3: Fx = this._level.fx;
                 var baseColor=this.color;var cr=baseColor>>16&255;var cg=baseColor>>8&255;var cb=baseColor&255;var value11=cr/255.;var value12=cg/255.;var value13=cb/255.;
                 var value14: Float;
@@ -656,14 +656,14 @@ class WeakHomunculusHead extends Entity {
                         value5 = value13;
                     }
                 }
-                var value15: Float = value5 - value14;
+                var diff: Float = value5 - value14;
                 var value6: Float = 0.0;
                 var value8=0.0; var value=0.0;
-                if (value15 != 0.0) {
-                    value8 = value15 / value5;
-                    var value16: Float = ((value5 - value11) / 6.0 + value15 / 2.0) / value15;
-                    var value17: Float = ((value5 - value12) / 6.0 + value15 / 2.0) / value15;
-                    var value18: Float = ((value5 - value13) / 6.0 + value15 / 2.0) / value15;
+                if (diff != 0.0) {
+                    value8 = diff / value5;
+                    var value16: Float = ((value5 - value11) / 6.0 + diff / 2.0) / diff;
+                    var value17: Float = ((value5 - value12) / 6.0 + diff / 2.0) / diff;
+                    var value18: Float = ((value5 - value13) / 6.0 + diff / 2.0) / diff;
                     if (value11 == value5) {
                         value6 = value18 - value17;
                     } else {
@@ -737,11 +737,11 @@ class WeakHomunculusHead extends Entity {
                     var headY: LevelMap;
                     var flag: Int;
                     var levelMap: LevelMap;
-                    var value20: LevelMap;
+                    var levelMap2: LevelMap;
                     var lAudio: Int;
                     var flag5: Bool;
                     if (this.life > 0 && !this.destroyed) {
-                        var value23: LevelMap;
+                        var levelMap: LevelMap;
                         var value23: Float = this.dx + this.bdx;
                         flag5 = (value23 < 0.0 ? -value23 : value23) >= 0.05;
                     } else {
@@ -767,19 +767,19 @@ class WeakHomunculusHead extends Entity {
                 @:bypassAccessor this.rotation+=((this.dx+this.bdx)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)+(this.dy+this.bdy)*0.4)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.)*super.get_tmod();
             }}
         var pcx=0;var pcy=0;    for (i in 0...this.parts.length) {
-            var a=this.rotation+6.28*i/this.parts.length;var flag11:Bool;if(this.collisionMode!=CollisionMode.None){var ground=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));flag11=!ground;}else flag11=false;var fallStretch=flag11&&this.bodyScale>=0.9;
+            var a=this.rotation+6.28*i/this.parts.length;var notGround:Bool;if(this.collisionMode!=CollisionMode.None){var ground=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));notGround=!ground;}else notGround=false;var fallStretch=notGround&&this.bodyScale>=0.9;
             var e: HSprite = this.parts[i];
             e.set_visible(this.visible);
             var spr4: HSprite = this.spr;
             var sprX: Float = spr4.x;
-            var value25: Float = Math.cos(a);
-            var value26: Float = value25 * (!fallStretch ? 5 : 3);
+            var cosVal: Float = Math.cos(a);
+            var value26: Float = cosVal * (!fallStretch ? 5 : 3);
             var bodyScale2: Float = this.bodyScale;
             var tx: Float = sprX + value26 * bodyScale2;
             var spr5: HSprite = this.spr;
             var sprY: Float = spr5.y;
-            var value27: Float = Math.sin(a);
-            var value28: Float = value27 * (!fallStretch ? 8 : 12);
+            var sinVal: Float = Math.sin(a);
+            var value28: Float = sinVal * (!fallStretch ? 8 : 12);
             var bodyScale3: Float = this.bodyScale;
             var ty: Float = sprY + value28 * bodyScale3;
             pcx=Std.int(tx/24.);
@@ -808,13 +808,13 @@ class WeakHomunculusHead extends Entity {
             e.posChanged = true;
             var e1X: Float = e.x;
             var e1X2: Float = e.x;
-            var value29: Float = tx - e1X;
-            @:bypassAccessor e.x = e1X + value29 * 0.75;
+            var diff: Float = tx - e1X;
+            @:bypassAccessor e.x = e1X + diff * 0.75;
             e.posChanged = true;
             var e1Y: Float = e.y;
             var e1Y2: Float = e.y;
-            var value30: Float = ty - e1Y;
-            @:bypassAccessor e.y = e1Y + value30 * 0.75;
+            var diff2: Float = ty - e1Y;
+            @:bypassAccessor e.y = e1Y + diff2 * 0.75;
             var bodyScale4: Float = this.bodyScale;
             var scaleFactor=bodyScale4 * (1.0 + 0.3 * Math.cos(pr.Game.ME.ftime * 0.031 + i * 0.9));
             e.posChanged = true;
@@ -829,14 +829,14 @@ class WeakHomunculusHead extends Entity {
             var sprX2: Float = spr3.x;
             var dir: Int = this.dir;
             var value31: Float = sprX2 + -dir;
-            var value32: Float = Math.cos(a);
-            var value33: Float = value32 * (!fallStretch ? 6 : 4);
+            var cosVal2: Float = Math.cos(a);
+            var value33: Float = cosVal2 * (!fallStretch ? 6 : 4);
             var bodyScale6: Float = this.bodyScale;
             var tx2: Float = value31 + value33 * bodyScale6;
             var spr6: HSprite = this.spr;
             var sprY2: Float = spr6.y;
-            var value34: Float = Math.sin(a);
-            var value35: Float = value34 * (!fallStretch ? 9 : 13);
+            var sinVal2: Float = Math.sin(a);
+            var value35: Float = sinVal2 * (!fallStretch ? 9 : 13);
             var bodyScale7: Float = this.bodyScale;
             var ty2: Float = sprY2 + value35 * bodyScale7;
             pcx = Std.int(tx2 / 24.0);
@@ -865,13 +865,13 @@ class WeakHomunculusHead extends Entity {
             e2.posChanged = true;
             var e2X: Float = e2.x;
             var e2X2: Float = e2.x;
-            var value36: Float = tx2 - e2X;
-            @:bypassAccessor e2.x = e2X + value36 * 0.75;
+            var diff3: Float = tx2 - e2X;
+            @:bypassAccessor e2.x = e2X + diff3 * 0.75;
             e2.posChanged = true;
             var e2Y: Float = e2.y;
             var e2Y2: Float = e2.y;
-            var value37: Float = ty2 - e2Y;
-            @:bypassAccessor e2.y = e2Y + value37 * 0.75;
+            var diff4: Float = ty2 - e2Y;
+            @:bypassAccessor e2.y = e2Y + diff4 * 0.75;
             var bodyScale8: Float = this.bodyScale;
             var scaleFactor=bodyScale8 * (1.0 + 0.3 * Math.cos(pr.Game.ME.ftime * 0.031 + i * 1.7));
             e2.posChanged = true;
@@ -890,15 +890,15 @@ class WeakHomunculusHead extends Entity {
             }
             var propsColor: Int = cast(body2._infos.props.color, Int);
             var rtChannelWeight1279: Float = 1.0;
-            var value38: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var value39: Float = value38 + (((propsColor >>> 16) : UInt) - value38) * rtChannelWeight1279;
-            p.r = Std.int((value39 > 0.0 ? value39 + 0.5 : (value39 < 0.0 ? value39 - 0.5 : 0.0))) / 255.0;
-            var value40: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var value41: Float = value40 + (((propsColor >>> 8 & 255) : UInt) - value40) * rtChannelWeight1279;
-            p.g = Std.int((value41 > 0.0 ? value41 + 0.5 : (value41 < 0.0 ? value41 - 0.5 : 0.0))) / 255.0;
-            var value42: Float = (((16777215 : UInt) & 255) : UInt);
-            var value43: Float = value42 + (((propsColor & 255) : UInt) - value42) * rtChannelWeight1279;
-            p.b = Std.int((value43 > 0.0 ? value43 + 0.5 : (value43 < 0.0 ? value43 - 0.5 : 0.0))) / 255.0;
+            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var mixedRed: Float = red + (((propsColor >>> 16) : UInt) - red) * rtChannelWeight1279;
+            p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var mixedGreen: Float = green + (((propsColor >>> 8 & 255) : UInt) - green) * rtChannelWeight1279;
+            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+            var blue: Float = (((16777215 : UInt) & 255) : UInt);
+            var mixedBlue: Float = blue + (((propsColor & 255) : UInt) - blue) * rtChannelWeight1279;
+            p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
             @:bypassAccessor p.scaleX=@:bypassAccessor p.scaleY=1.+Math.random();
             p.gy = -(0.02 + Math.random() * 0.06999999999999999);
@@ -915,15 +915,15 @@ class WeakHomunculusHead extends Entity {
             }
             var propsColor2: Int = cast(body4._infos.props.color, Int);
             var rtChannelWeight1304: Float = 1.0;
-            var value44: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var value45: Float = value44 + (((propsColor2 >>> 16) : UInt) - value44) * rtChannelWeight1304;
-            p.r = Std.int((value45 > 0.0 ? value45 + 0.5 : (value45 < 0.0 ? value45 - 0.5 : 0.0))) / 255.0;
-            var value46: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var value47: Float = value46 + (((propsColor2 >>> 8 & 255) : UInt) - value46) * rtChannelWeight1304;
-            p.g = Std.int((value47 > 0.0 ? value47 + 0.5 : (value47 < 0.0 ? value47 - 0.5 : 0.0))) / 255.0;
-            var value48: Float = (((16777215 : UInt) & 255) : UInt);
-            var value49: Float = value48 + (((propsColor2 & 255) : UInt) - value48) * rtChannelWeight1304;
-            p.b = Std.int((value49 > 0.0 ? value49 + 0.5 : (value49 < 0.0 ? value49 - 0.5 : 0.0))) / 255.0;
+            var red2: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var mixedRed2: Float = red2 + (((propsColor2 >>> 16) : UInt) - red2) * rtChannelWeight1304;
+            p.r = Std.int((mixedRed2 > 0.0 ? mixedRed2 + 0.5 : (mixedRed2 < 0.0 ? mixedRed2 - 0.5 : 0.0))) / 255.0;
+            var green2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var mixedGreen2: Float = green2 + (((propsColor2 >>> 8 & 255) : UInt) - green2) * rtChannelWeight1304;
+            p.g = Std.int((mixedGreen2 > 0.0 ? mixedGreen2 + 0.5 : (mixedGreen2 < 0.0 ? mixedGreen2 - 0.5 : 0.0))) / 255.0;
+            var blue2: Float = (((16777215 : UInt) & 255) : UInt);
+            var mixedBlue2: Float = blue2 + (((propsColor2 & 255) : UInt) - blue2) * rtChannelWeight1304;
+            p.b = Std.int((mixedBlue2 > 0.0 ? mixedBlue2 + 0.5 : (mixedBlue2 < 0.0 ? mixedBlue2 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
             @:bypassAccessor p.scaleX=@:bypassAccessor p.scaleY=1.+Math.random();
             p.gy = -(0.02 + Math.random() * 0.06999999999999999);
@@ -940,10 +940,10 @@ class WeakHomunculusHead extends Entity {
         }
         if (this.attachedToBody) {
             for (e in this.ligaments) {
-                var flag12: Bool = this.visible && !this.onHead;
-                e.visible = flag12;
+                var visible: Bool = this.visible && !this.onHead;
+                e.visible = visible;
                 for (part in (cast e.parts : Array<HSpriteBE>)) {
-                    part.visible = flag12;
+                    part.visible = visible;
                 }
                 if (!this.onHead) {
                     var value50: Float;
@@ -965,7 +965,7 @@ class WeakHomunculusHead extends Entity {
                         value51 = (cy4 + yr6) * 24.0;
                     }
                     var hei4: Float = this.hei;
-                    var value52: Float = value51 - hei4 * 0.5;
+                    var fy: Float = value51 - hei4 * 0.5;
                     var body3: en.mob.BootlegHomunculus = this.body;
                     var headX2: Float = body3.get_headX();
                     var body6: en.mob.BootlegHomunculus = this.body;
@@ -977,13 +977,13 @@ class WeakHomunculusHead extends Entity {
                         value53 = 1.0;
                     } else {
                         var body7: en.mob.BootlegHomunculus = this.body;
-                        var value54: Float;
+                        var dist: Float;
                         if (body7 == null) {
-                            value54 = 99999.0;
+                            dist = 99999.0;
                         } else {
-                            var value55: Float;
+                            var distSq: Float;
                             if (body7 == null) {
-                                value55 = 99999.0;
+                                distSq = 99999.0;
                             } else {
                                 var cx12: Int = this.cx;
                                 var cx13: Float = cx12;
@@ -1005,19 +1005,19 @@ class WeakHomunculusHead extends Entity {
                                 var value60: Float = cy8 + yr8;
                                 var hei3: Float = body7.hei;
                                 var value61: Float = value60 - 0.020833333333333332 * hei3;
-                                value55 = value57 * value57 + (value59 - value61) * (value59 - value61);
+                                distSq = value57 * value57 + (value59 - value61) * (value59 - value61);
                             }
-                            value54 = Math.sqrt(value55);
+                            dist = Math.sqrt(distSq);
                         }
                         var skillInf: Rows.MobSkillRow;
                         skillInf = this.skillInf;
                         var skillInfProps: Rows.MobSkillRowProps;
                         skillInfProps = this.skillInf.props;
                         var range: Null<Int> = skillInfProps.range;
-                        var value62: Float = value54 / cast(range, Int);
+                        var value62: Float = dist / cast(range, Int);
                         value53 = (value62 < 0.0 ? 0.0 : (value62 > 1.0 ? 1.0 : value62));
                     }
-                    e.render(value50, value52, headX2, headY2, value53);
+                    e.render(value50, fy, headX2, headY2, value53);
                 }
             }
         }
@@ -1047,7 +1047,7 @@ class WeakHomunculusHead extends Entity {
             var a: Float = (body2 == null ? 0.0 : Math.atan2(body2.get_headY() - 4.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), body2.get_headX() - (this.cx + this.xr) * 24.0));
             this.dx += Math.cos(a) * 0.45;
             this.dy += Math.sin(a) * 0.45;
-            var value: Float = Math.atan2(this.dy, this.dx);
+            var ang: Float = Math.atan2(this.dy, this.dx);
             var a1_2: Float = a;
             while (a1_2 < -3.141592653589793) {
                 a1_2 += 6.283185307179586;
@@ -1055,14 +1055,14 @@ class WeakHomunculusHead extends Entity {
             while (a1_2 > 3.141592653589793) {
                 a1_2 -= 6.283185307179586;
             }
-            var value2: Float = value;
-            while (value2 < -3.141592653589793) {
-                value2 += 6.283185307179586;
+            var ang2: Float = ang;
+            while (ang2 < -3.141592653589793) {
+                ang2 += 6.283185307179586;
             }
-            while (value2 > 3.141592653589793) {
-                value2 -= 6.283185307179586;
+            while (ang2 > 3.141592653589793) {
+                ang2 -= 6.283185307179586;
             }
-            var value3: Float = a1_2 - value2;
+            var value3: Float = a1_2 - ang2;
             while (value3 < -3.141592653589793) {
                 value3 += 6.283185307179586;
             }
@@ -1083,17 +1083,17 @@ class WeakHomunculusHead extends Entity {
             super.kill();
             return;
         }
-        var flag2: Bool;
+        var inRange: Bool;
         if (this.cd.has("comingBack")) {
-            var value4: Float = (this.cx + this.xr) * 24.0;
-            var value5: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var headX: Float = this.body.get_headX();
             var headY: Float = this.body.get_headY();
-            flag2 = Math.sqrt((value4 - headX) * (value4 - headX) + (value5 - headY) * (value5 - headY)) <= 36.0;
+            inRange = Math.sqrt((xPx - headX) * (xPx - headX) + (centerY - headY) * (centerY - headY)) <= 36.0;
         } else {
-            flag2 = false;
+            inRange = false;
         }
-        if (flag2 && !this.cd.has("reincarnateComeBack")) {
+        if (inRange && !this.cd.has("reincarnateComeBack")) {
             var cd2: tool.Cooldown = this.cd;
             cd2.unset("comingBack");
             this.onReattach();
@@ -1125,13 +1125,13 @@ class WeakHomunculusHead extends Entity {
                     item3 = all.item;
                     var flag4: Bool;
                     if (item3.life > 0 && !item3.destroyed && item3.canBeHitBy(this)) {
-                        var value6: Float;
+                        var dist: Float;
                         if (item3 == null) {
-                            value6 = 99999.0;
+                            dist = 99999.0;
                         } else {
-                            var value7: Float;
+                            var distSq: Float;
                             if (item3 == null) {
-                                value7 = 99999.0;
+                                distSq = 99999.0;
                             } else {
                                 var cx2: Int;
                                 cx2 = (this : WeakHomunculusHead).cx;
@@ -1173,82 +1173,82 @@ class WeakHomunculusHead extends Entity {
                                 hei3 = item3.hei;
                                 var value13: Float;
                                 value13 = value12 - 0.020833333333333332 * item3.hei;
-                                value7 = value9 * value9 + (value11 - value13) * (value11 - value13);
+                                distSq = value9 * value9 + (value11 - value13) * (value11 - value13);
                             }
-                            value6 = Math.sqrt(value7);
+                            dist = Math.sqrt(distSq);
                         }
-                        flag4 = value6 > 4.0;
+                        flag4 = dist > 4.0;
                     } else {
                         flag4 = true;
                     }
                     if (!flag4 && (this : WeakHomunculusHead).isOpponent(item3) && item3.canBeHitBy(this)) {
                         var is2: Bool;
                         var tr0_var361_2: Bool;
-                        var tr0_var9: level.LevelMap;
-                        var tr0_var129: level.LevelMap;
-                        var tr0_var16: level.LevelMap;
-                        var tr0_var215: level.LevelMap;
-                        var tr0_var41: level.LevelTypes.SpotFlags;
-                        var tr0_var231: level.LevelMap;
-                        var tr0_var35: level.LevelMap;
-                        var tr0_var322: level.LevelMap;
-                        var tr0_var332: level.LevelTypes.SpotFlags;
+                        var levelMap: level.LevelMap;
+                        var levelMap2: level.LevelMap;
+                        var levelMap3: level.LevelMap;
+                        var levelMap4: level.LevelMap;
+                        var fastSpot: level.LevelTypes.SpotFlags;
+                        var levelMap5: level.LevelMap;
+                        var levelMap6: level.LevelMap;
+                        var levelMap7: level.LevelMap;
+                        var fastSpot2: level.LevelTypes.SpotFlags;
                         var tr0_var354: Int;
-                        var tr0_var364: level.LevelMap;
-                        var tr0_var397: level.LevelMap;
-                        var tr0_var451: level.LevelMap;
-                        var tr0_var461: level.LevelTypes.SpotFlags;
-                        var tr0_var480: level.LevelMap;
-                        var tr0_var516: level.LevelMap;
-                        var tr0_var573: level.LevelMap;
-                        var tr0_var584: level.LevelTypes.SpotFlags;
+                        var levelMap8: level.LevelMap;
+                        var levelMap9: level.LevelMap;
+                        var levelMap10: level.LevelMap;
+                        var fastSpot3: level.LevelTypes.SpotFlags;
+                        var levelMap11: level.LevelMap;
+                        var levelMap12: level.LevelMap;
+                        var levelMap13: level.LevelMap;
+                        var fastSpot4: level.LevelTypes.SpotFlags;
                         var tr0_var615: Int;
                         var tr0_rtFlag0:Bool = false;
                         var tr0_rtLimit0:Null<Int> = null;
                         var tr0_rtOwner0:Entity = this;
-                        var tr0_var13: Bool;
+                        var hasColl: Bool;
                         if (Std.is(item3, en.inter.Door) || Std.is(item3, en.active.EtheralDoorSocle)) {
                             if ((this : WeakHomunculusHead)._level == null) {
-                                tr0_var9 = null;
+                                levelMap = null;
                             } else {
-                                tr0_var9 = (this : WeakHomunculusHead)._level.map;
+                                levelMap = (this : WeakHomunculusHead)._level.map;
                             }
                             var tr0_eCx: Int = item3.cx;
                             var tr0_eCy: Int = item3.cy;
-                            tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                            hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
                         } else {
-                            tr0_var13 = false;
+                            hasColl = false;
                         }
-                        if (tr0_var13) {
+                        if (hasColl) {
                             tr0_var361_2 = (this : WeakHomunculusHead).sightCheckCase(item3.cx - 1, item3.cy, (null : Null<Int>)) || (this : WeakHomunculusHead).sightCheckCase(item3.cx + 1, item3.cy, (null : Null<Int>));
                         } else {
-                            var tr0_var95: Int = Std.int(((this : WeakHomunculusHead).cx + (this : WeakHomunculusHead).xr) * 24.0 / 24.0);
-                            var tr0_var106: Int = Std.int((((this : WeakHomunculusHead).cy + (this : WeakHomunculusHead).yr) * 24.0 - (this : WeakHomunculusHead).hei * 0.5) / 24.0);
-                            var tr0_var115: Int = Std.int((item3.cx + item3.xr) * 24.0 / 24.0);
-                            var tr0_var126: Int = Std.int(((item3.cy + item3.yr) * 24.0 - item3.hei * 0.5) / 24.0);
+                            var cx: Int = Std.int(((this : WeakHomunculusHead).cx + (this : WeakHomunculusHead).xr) * 24.0 / 24.0);
+                            var centerCy: Int = Std.int((((this : WeakHomunculusHead).cy + (this : WeakHomunculusHead).yr) * 24.0 - (this : WeakHomunculusHead).hei * 0.5) / 24.0);
+                            var targetCx: Int = Std.int((item3.cx + item3.xr) * 24.0 / 24.0);
+                            var targetCenterCy: Int = Std.int(((item3.cy + item3.yr) * 24.0 - item3.hei * 0.5) / 24.0);
                             if (tr0_rtLimit0 != null) {
-                                var tr0_var127: Int = tr0_var95;
-                                var tr0_var29: Int = tr0_var106;
-                                var tr0_var30: Int = tr0_var115;
-                                var tr0_var31: Int = tr0_var126;
+                                var tr0_var127: Int = cx;
+                                var tr0_var29: Int = centerCy;
+                                var tr0_var30: Int = targetCx;
+                                var tr0_var31: Int = targetCenterCy;
                                 if ((this : Entity)._level == null) {
-                                    tr0_var129 = null;
+                                    levelMap2 = null;
                                 } else {
-                                    tr0_var129 = (this : Entity)._level.map;
+                                    levelMap2 = (this : Entity)._level.map;
                                 }
                                 var tr0_var37: Bool;
-                                if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                                if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
                                         if ((this : Entity)._level == null) {
-                                            tr0_var16 = null;
+                                            levelMap3 = null;
                                         } else {
-                                            tr0_var16 = (this : Entity)._level.map;
+                                            levelMap3 = (this : Entity)._level.map;
                                         }
-                                        if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                            if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                                if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                                    var tr0_rtIndex = tr0_var106 - 1;
-                                                    tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                                        if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                            if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                                if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                                    var tr0_rtIndex = centerCy - 1;
+                                                    tr0_var37 = cx >= 0 && cx < levelMap3.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap3.hei && levelMap3.collisions[cx + (tr0_rtIndex) * levelMap3.wid] & 512 != 0;
                                                 } else {
                                                     tr0_var37 = true;
                                                 }
@@ -1267,17 +1267,17 @@ class WeakHomunculusHead extends Entity {
                                 var tr0_var40: Bool;
                                 if (!tr0_var37) {
                                     if ((this : Entity)._level == null) {
-                                        tr0_var215 = null;
+                                        levelMap4 = null;
                                     } else {
-                                        tr0_var215 = (this : Entity)._level.map;
+                                        levelMap4 = (this : Entity)._level.map;
                                     }
                                     var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                                    var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                                    if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                                    var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                                    if (cellIdx >= levelMap4.fastSpots.length) {
                                         tr0_var40 = false;
                                     } else {
-                                        tr0_var41 = tr0_var215.fastSpots[tr0_var220];
-                                        if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                        fastSpot = levelMap4.fastSpots[cellIdx];
+                                        if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                                     }
                                 } else {
                                     tr0_var40 = true;
@@ -1285,23 +1285,23 @@ class WeakHomunculusHead extends Entity {
                                 var tr0_var341: Bool;
                                 if (tr0_var40) {
                                     if ((this : Entity)._level == null) {
-                                        tr0_var231 = null;
+                                        levelMap5 = null;
                                     } else {
-                                        tr0_var231 = (this : Entity)._level.map;
+                                        levelMap5 = (this : Entity)._level.map;
                                     }
                                     var tr0_var44: Bool;
-                                    if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                                    if (!(targetCx >= 0 && targetCx < levelMap5.wid && targetCenterCy >= 0 && targetCenterCy < levelMap5.hei) || levelMap5.hasColl(targetCx, targetCenterCy) && levelMap5.collisions[targetCx + targetCenterCy * levelMap5.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
                                             if ((this : Entity)._level == null) {
-                                                tr0_var35 = null;
+                                                levelMap6 = null;
                                             } else {
-                                                tr0_var35 = (this : Entity)._level.map;
+                                                levelMap6 = (this : Entity)._level.map;
                                             }
-                                            if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                                if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                                    if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                                        var tr0_rtIndex = tr0_var126 - 1;
-                                                        tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                            if (targetCx >= 0 && targetCx < levelMap6.wid && targetCenterCy >= 0 && targetCenterCy < levelMap6.hei) {
+                                                if (levelMap6.collisions[targetCx + targetCenterCy * levelMap6.wid] & 8 != 0) {
+                                                    if (levelMap6.hasColl(targetCx, targetCenterCy + 1)) {
+                                                        var tr0_rtIndex = targetCenterCy - 1;
+                                                        tr0_var44 = targetCx >= 0 && targetCx < levelMap6.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap6.hei && levelMap6.collisions[targetCx + (tr0_rtIndex) * levelMap6.wid] & 512 != 0;
                                                     } else {
                                                         tr0_var44 = true;
                                                     }
@@ -1320,17 +1320,17 @@ class WeakHomunculusHead extends Entity {
                                     var tr0_var45: Bool;
                                     if (!tr0_var44) {
                                         if ((this : Entity)._level == null) {
-                                            tr0_var322 = null;
+                                            levelMap7 = null;
                                         } else {
-                                            tr0_var322 = (this : Entity)._level.map;
+                                            levelMap7 = (this : Entity)._level.map;
                                         }
                                         var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                                        var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                                        if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                                        var cellIdx: Int = targetCx + targetCenterCy * levelMap7.wid;
+                                        if (cellIdx >= levelMap7.fastSpots.length) {
                                             tr0_var45 = false;
                                         } else {
-                                            tr0_var332 = tr0_var322.fastSpots[tr0_var327];
-                                            if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                            fastSpot2 = levelMap7.fastSpots[cellIdx];
+                                            if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                                         }
                                     } else {
                                         tr0_var45 = true;
@@ -1342,16 +1342,16 @@ class WeakHomunculusHead extends Entity {
                                 if (tr0_var341) {
                                     tr0_var361_2 = false;
                                 } else {
-                                    var tr0_var344: Int = tr0_var126 - tr0_var106;
-                                    var tr0_var345: Int = tr0_var115 - tr0_var95;
-                                    var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                                    var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                                    var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                                    var diff: Int = targetCenterCy - centerCy;
+                                    var diff2: Int = targetCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var tr0_var350: Bool = absDiff > absDiff2;
                                     if (tr0_var350) {
-                                        tr0_var127 = tr0_var106;
-                                        tr0_var29 = tr0_var95;
-                                        tr0_var30 = tr0_var126;
-                                        tr0_var31 = tr0_var115;
+                                        tr0_var127 = centerCy;
+                                        tr0_var29 = cx;
+                                        tr0_var30 = targetCenterCy;
+                                        tr0_var31 = targetCx;
                                     }
                                     if (tr0_var30 < tr0_var127) {
                                         var tr0_var351: Int = tr0_var127;
@@ -1361,34 +1361,34 @@ class WeakHomunculusHead extends Entity {
                                         tr0_var29 = tr0_var31;
                                         tr0_var31 = tr0_var352;
                                     }
-                                    var tr0_var353: Int = tr0_var30 - tr0_var127;
-                                    var tr0_var354: Int = tr0_var31 - tr0_var29;
-                                    var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                                    var tr0_var356: Int = Math.floor(tr0_var356T);
-                                    var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                                    var diff3: Int = tr0_var30 - tr0_var127;
+                                    var diff4: Int = tr0_var31 - tr0_var29;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var tr0_var360: Int = Math.floor(diff3 / 2.0);
                                     var tr0_var49: Int = tr0_var29;
                                     var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                                     var tr0_var361: Bool = true;
                                     if (tr0_var350) {
-                                        for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
+                                        for (i in tr0_var127...(tr0_var30 + 1)) {
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var364 = null;
+                                                levelMap8 = null;
                                             } else {
-                                                tr0_var364 = tr0_rtOwner0._level.map;
+                                                levelMap8 = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var58: Bool;
-                                            if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                            if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
                                                     if (tr0_rtOwner0._level == null) {
-                                                        tr0_var397 = null;
+                                                        levelMap9 = null;
                                                     } else {
-                                                        tr0_var397 = tr0_rtOwner0._level.map;
+                                                        levelMap9 = tr0_rtOwner0._level.map;
                                                     }
-                                                    if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                                        if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                            if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                                var tr0_rtIndex = tr0_var362 - 1;
-                                                                tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                                    if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                                        if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
+                                                            if (levelMap9.hasColl(tr0_var49, i + 1)) {
+                                                                var tr0_rtIndex = i - 1;
+                                                                tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap9.hei && levelMap9.collisions[tr0_var49 + (tr0_rtIndex) * levelMap9.wid] & 512 != 0;
                                                             } else {
                                                                 tr0_var58 = true;
                                                             }
@@ -1407,17 +1407,17 @@ class WeakHomunculusHead extends Entity {
                                             var tr0_var60: Bool;
                                             if (!tr0_var58) {
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var451 = null;
+                                                    levelMap10 = null;
                                                 } else {
-                                                    tr0_var451 = tr0_rtOwner0._level.map;
+                                                    levelMap10 = tr0_rtOwner0._level.map;
                                                 }
                                                 var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                                var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                                if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                                var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
+                                                if (cellIdx >= levelMap10.fastSpots.length) {
                                                     tr0_var60 = false;
                                                 } else {
-                                                    tr0_var461 = tr0_var451.fastSpots[tr0_var456];
-                                                    if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                    fastSpot3 = levelMap10.fastSpots[cellIdx];
+                                                    if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                                 }
                                             } else {
                                                 tr0_var60 = true;
@@ -1426,33 +1426,33 @@ class WeakHomunculusHead extends Entity {
                                                 tr0_var361 = false;
                                                 break;
                                             }
-                                            var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                            tr0_var360 = tr0_var471;
-                                            if (tr0_var471 < 0) {
+                                            var diff: Int = tr0_var360 - absDiff4;
+                                            tr0_var360 = diff;
+                                            if (diff < 0) {
                                                 tr0_var49 += tr0_var50;
-                                                tr0_var360 += tr0_var353;
+                                                tr0_var360 += diff3;
                                             }
                                         }
                                     } else {
-                                        for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
+                                        for (i in tr0_var127...(tr0_var30 + 1)) {
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var480 = null;
+                                                levelMap11 = null;
                                             } else {
-                                                tr0_var480 = tr0_rtOwner0._level.map;
+                                                levelMap11 = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var571: Bool;
-                                            if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                            if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
                                                     if (tr0_rtOwner0._level == null) {
-                                                        tr0_var516 = null;
+                                                        levelMap12 = null;
                                                     } else {
-                                                        tr0_var516 = tr0_rtOwner0._level.map;
+                                                        levelMap12 = tr0_rtOwner0._level.map;
                                                     }
-                                                    if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                                        if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                            if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                                    if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
+                                                        if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
+                                                            if (levelMap12.hasColl(i, tr0_var49 + 1)) {
                                                                 var tr0_rtIndex = tr0_var49 - 1;
-                                                                tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                                tr0_var571 = i >= 0 && i < levelMap12.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap12.hei && levelMap12.collisions[i + (tr0_rtIndex) * levelMap12.wid] & 512 != 0;
                                                             } else {
                                                                 tr0_var571 = true;
                                                             }
@@ -1471,17 +1471,17 @@ class WeakHomunculusHead extends Entity {
                                             var tr0_var581: Bool;
                                             if (!tr0_var571) {
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var573 = null;
+                                                    levelMap13 = null;
                                                 } else {
-                                                    tr0_var573 = tr0_rtOwner0._level.map;
+                                                    levelMap13 = tr0_rtOwner0._level.map;
                                                 }
                                                 var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                                var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                                if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                                var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
+                                                if (cellIdx >= levelMap13.fastSpots.length) {
                                                     tr0_var581 = false;
                                                 } else {
-                                                    tr0_var584 = tr0_var573.fastSpots[tr0_var578];
-                                                    if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                    fastSpot4 = levelMap13.fastSpots[cellIdx];
+                                                    if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                                 }
                                             } else {
                                                 tr0_var581 = true;
@@ -1490,35 +1490,35 @@ class WeakHomunculusHead extends Entity {
                                                 tr0_var361 = false;
                                                 break;
                                             }
-                                            var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                            tr0_var360 = tr0_var594;
-                                            if (tr0_var594 < 0) {
+                                            var diff: Int = tr0_var360 - absDiff4;
+                                            tr0_var360 = diff;
+                                            if (diff < 0) {
                                                 tr0_var49 += tr0_var50;
-                                                tr0_var360 += tr0_var353;
+                                                tr0_var360 += diff3;
                                             }
                                         }
                                     }
                                     tr0_var361_2 = tr0_var361;
                                 }
                             } else {
-                                var tr0_var598: Int = tr0_var95;
-                                var tr0_var599: Int = tr0_var106;
-                                var tr0_var600: Int = tr0_var115;
-                                var tr0_var601: Int = tr0_var126;
+                                var tr0_var598: Int = cx;
+                                var tr0_var599: Int = centerCy;
+                                var tr0_var600: Int = targetCx;
+                                var tr0_var601: Int = targetCenterCy;
                                 var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? (this : WeakHomunculusHead).isPositionEmptyWithoutOneWay : (this : WeakHomunculusHead).isPositionEmpty);
-                                if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                                if (!(tr0_var61(cx, centerCy) && tr0_var61(targetCx, targetCenterCy))) {
                                     tr0_var361_2 = false;
                                 } else {
-                                    var tr0_var605: Int = tr0_var126 - tr0_var106;
-                                    var tr0_var606: Int = tr0_var115 - tr0_var95;
-                                    var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                                    var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                                    var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                                    var diff: Int = targetCenterCy - centerCy;
+                                    var diff2: Int = targetCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var tr0_var611: Bool = absDiff > absDiff2;
                                     if (tr0_var611) {
-                                        tr0_var598 = tr0_var106;
-                                        tr0_var599 = tr0_var95;
-                                        tr0_var600 = tr0_var126;
-                                        tr0_var601 = tr0_var115;
+                                        tr0_var598 = centerCy;
+                                        tr0_var599 = cx;
+                                        tr0_var600 = targetCenterCy;
+                                        tr0_var601 = targetCx;
                                     }
                                     if (tr0_var600 < tr0_var598) {
                                         var tr0_var612: Int = tr0_var598;
@@ -1528,38 +1528,38 @@ class WeakHomunculusHead extends Entity {
                                         tr0_var599 = tr0_var601;
                                         tr0_var601 = tr0_var613;
                                     }
-                                    var tr0_var614: Int = tr0_var600 - tr0_var598;
-                                    var tr0_var615: Int = tr0_var601 - tr0_var599;
-                                    var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                                    var tr0_var619: Int = Math.floor(tr0_var619T);
-                                    var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                                    var diff3: Int = tr0_var600 - tr0_var598;
+                                    var diff4: Int = tr0_var601 - tr0_var599;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var tr0_var623: Int = Math.floor(diff3 / 2.0);
                                     var tr0_var624: Int = tr0_var599;
                                     var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                                     var tr0_var626: Bool = true;
                                     if (tr0_var611) {
-                                        for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                            if (!tr0_var61(tr0_var624, tr0_var630)) {
+                                        for (i in tr0_var598...(tr0_var600 + 1)) {
+                                            if (!tr0_var61(tr0_var624, i)) {
                                                 tr0_var626 = false;
                                                 break;
                                             }
-                                            var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                            tr0_var623 = tr0_var633;
-                                            if (tr0_var633 < 0) {
+                                            var diff: Int = tr0_var623 - absDiff4;
+                                            tr0_var623 = diff;
+                                            if (diff < 0) {
                                                 tr0_var624 += tr0_var625;
-                                                tr0_var623 += tr0_var614;
+                                                tr0_var623 += diff3;
                                             }
                                         }
                                     } else {
-                                        for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                            if (!tr0_var61(tr0_var640, tr0_var624)) {
+                                        for (i in tr0_var598...(tr0_var600 + 1)) {
+                                            if (!tr0_var61(i, tr0_var624)) {
                                                 tr0_var626 = false;
                                                 break;
                                             }
-                                            var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                            tr0_var623 = tr0_var643;
-                                            if (tr0_var643 < 0) {
+                                            var diff: Int = tr0_var623 - absDiff4;
+                                            tr0_var623 = diff;
+                                            if (diff < 0) {
                                                 tr0_var624 += tr0_var625;
-                                                tr0_var623 += tr0_var614;
+                                                tr0_var623 += diff3;
                                             }
                                         }
                                     }
@@ -1669,13 +1669,13 @@ class WeakHomunculusHead extends Entity {
                     item8 = all5.item;
                     var item9: Entity;
                     item9 = all5.item;
-                    var value16: Float;
+                    var dist: Float;
                     if (item9 == null) {
-                        value16 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value17: Float;
+                        var distSq: Float;
                         if (item9 == null) {
-                            value17 = 99999.0;
+                            distSq = 99999.0;
                         } else {
                             var cx20: Int;
                             cx20 = (this : WeakHomunculusHead).cx;
@@ -1717,11 +1717,11 @@ class WeakHomunculusHead extends Entity {
                             hei7 = item9.hei;
                             var value23: Float;
                             value23 = value22 - 0.020833333333333332 * item9.hei;
-                            value17 = value19 * value19 + (value21 - value23) * (value21 - value23);
+                            distSq = value19 * value19 + (value21 - value23) * (value21 - value23);
                         }
-                        value16 = Math.sqrt(value17);
+                        dist = Math.sqrt(distSq);
                     }
-                    all4.score = score + -value16 * 0.5;
+                    all4.score = score + -dist * 0.5;
                 }
             }
             var e: Entity = dh.getBest();
@@ -1758,24 +1758,24 @@ class WeakHomunculusHead extends Entity {
         var flag7: Bool;
         if (this.attachedToBody && !this.cd.has("comingBack")) {
             var body6: en.mob.BootlegHomunculus = this.body;
-            var value24: Float;
+            var dist: Float;
             if (body6 == null) {
-                value24 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value25: Float;
+                var distSq: Float;
                 if (body6 == null) {
-                    value25 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var ctlHalf = 0.020833333333333332;
-                    var value26: Float;
-                    value26 = this.cx + this.xr - (body6.cx + body6.xr);
-                    var value27: Float;
-                    value27 = this.cy + this.yr - ctlHalf * this.hei - (body6.cy + body6.yr - ctlHalf * body6.hei);
-                    value25 = value26 * value26 + value27 * value27;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (body6.cx + body6.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - ctlHalf * this.hei - (body6.cy + body6.yr - ctlHalf * body6.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value24 = Math.sqrt(value25);
+                dist = Math.sqrt(distSq);
             }
-            flag7 = value24 >= cast(this.skillInf.props.distance, Float);
+            flag7 = dist >= cast(this.skillInf.props.distance, Float);
         } else {
             flag7 = false;
         }

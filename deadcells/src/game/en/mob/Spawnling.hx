@@ -18,8 +18,8 @@ class Spawnling extends en.Mob {
         this.hei = 30.0;
         this.radius = 16.799999999999997;
         this.cd.setS("poping", 0.3, false);
-        var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("poping"));
-        var frames: Float = (get3 == null ? 0.0 : get3.frames);
+        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("poping"));
+        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
         super.lockAiS(frames / this.cd.baseFps);
         this.oldDir = this.dir;
         this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_spawner_pop, this, null, null, null);
@@ -79,8 +79,8 @@ class Spawnling extends en.Mob {
         if (this.volteAnim < 1.0) {
             var spr4: HSprite = this.spr;
             var scaleX2: Float = spr4.scaleX;
-            var value: Float = Math.sin(1.57 + this.volteAnim * 3.14);
-            spr4.scaleX = scaleX2 * -value;
+            var sinVal: Float = Math.sin(1.57 + this.volteAnim * 3.14);
+            spr4.scaleX = scaleX2 * -sinVal;
             this.volteAnim += 0.16 * super.get_tmod();
         }
     }
@@ -136,32 +136,32 @@ class Spawnling extends en.Mob {
         } else {
             flag3 = false;
         }
-        var flag4: Bool;
+        var tooFar: Bool;
         if (flag3 && this.source.get_pf() == super.get_pf()) {
             var source2: en.mob.Spawner = this.source;
-            var value: Float;
+            var dist: Float;
             if (source2 == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (source2 == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (source2.cx + source2.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - roundtripScale * this.hei - (source2.cy + source2.yr - roundtripScale * source2.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (source2.cx + source2.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (source2.cy + source2.yr - roundtripScale * source2.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            flag4 = value >= 8.0;
+            tooFar = dist >= 8.0;
         } else {
-            flag4 = false;
+            tooFar = false;
         }
         var flag5: Bool;
-        if (flag4 && this.aTarget == null) {
+        if (tooFar && this.aTarget == null) {
             var source3: en.mob.Spawner = this.source;
             var dir: Int = this.dir;
             var dir3: Int = (source3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (source3.cx + source3.xr) * 24.0 ? -1 : 1));

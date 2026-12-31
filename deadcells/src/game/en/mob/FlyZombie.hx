@@ -36,8 +36,8 @@ class FlyZombie extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/flyZombie.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.flyZombie0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/flyZombie.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.flyZombie0_n));
         this.spr.get_anim().registerStateAnim("stun", 11, null, function(): Bool {
         if (this.cd != null) {
             return this.cd.has("tempDeath");
@@ -46,7 +46,7 @@ class FlyZombie extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -54,7 +54,7 @@ class FlyZombie extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
@@ -65,7 +65,7 @@ class FlyZombie extends en.Mob {
         return !(this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab);
     });
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -73,7 +73,7 @@ class FlyZombie extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -165,7 +165,7 @@ class FlyZombie extends en.Mob {
             var this3: en.mob.FlyZombie = this;
             var tacticTier2: Int = this3.tacticTier;
             var value: Float = (n2 + tacticTier2) / 3.0;
-            var value2: Int = Std.int(value);
+            var dmgTier: Int = Std.int(value);
             var brutalityTier3: Int = this.brutalityTier;
             var this4: en.mob.FlyZombie = this;
             var survivalTier3: Int = this4.survivalTier;
@@ -173,7 +173,7 @@ class FlyZombie extends en.Mob {
             var this5: en.mob.FlyZombie = this;
             var tacticTier3: Int = this5.tacticTier;
             var value3 = (n3 + tacticTier3) / 3.0;
-            var e: en.mob.S_ZombieFly = new en.mob.S_ZombieFly(level2, cx2, cy2, value2, Std.int(value3));
+            var e: en.mob.S_ZombieFly = new en.mob.S_ZombieFly(level2, cx2, cy2, dmgTier, Std.int(value3));
             e.init();
             e.parent = this;
             e.angle = 0.0;
@@ -207,8 +207,8 @@ class FlyZombie extends en.Mob {
         atk2.canUse = () -> this.children.length > 0;
         atk2.dynOnChargeStart = () -> {
         var distMax: Int = Std.int(cast(inf2.props.distance, Float)) + cast(inf2.props.range, Int);
-        var n4: Int = this.cx - this.aTarget.cx;
-        var distToTarget: Int = (n4 < 0 ? -n4 : n4);
+        var dx: Int = this.cx - this.aTarget.cx;
+        var distToTarget: Int = (dx < 0 ? -dx : dx);
         toX = (distMax < distToTarget ? distMax : distToTarget);
         this._level.fx.linePreviewFaded((this.cx + this.xr) * 24.0 + this.dir * 0.3 * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.0, this.dir * toX * 24, 0.3, 14540253, null);
         return;

@@ -141,11 +141,11 @@ class CellShrine extends en.Interactive {
         if (value == null) {
             value = 1.0;
         }
-        var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | 969457;
-        eColor.x = (n2 >> 16 & 255) / 255.0;
-        eColor.y = (n2 >> 8 & 255) / 255.0;
-        eColor.z = (n2 & 255) / 255.0;
-        eColor.w = (n2 >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 969457;
+        eColor.x = (color >> 16 & 255) / 255.0;
+        eColor.y = (color >> 8 & 255) / 255.0;
+        eColor.z = (color & 255) / 255.0;
+        eColor.w = (color >>> 24) / 255.0;
         e.x = (this.cx + this.xr) * 24.0;
         e.y = (this.cy + this.yr) * 24.0 - 23.0;
         this.glows.push(e);
@@ -181,11 +181,11 @@ class CellShrine extends en.Interactive {
         if (value2 == null) {
             value2 = 1.0;
         }
-        var n4: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 969457;
-        e1Color.x = (n4 >> 16 & 255) / 255.0;
-        e1Color.y = (n4 >> 8 & 255) / 255.0;
-        e1Color.z = (n4 & 255) / 255.0;
-        e1Color.w = (n4 >>> 24) / 255.0;
+        var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 969457;
+        e1Color.x = (color2 >> 16 & 255) / 255.0;
+        e1Color.y = (color2 >> 8 & 255) / 255.0;
+        e1Color.z = (color2 & 255) / 255.0;
+        e1Color.w = (color2 >>> 24) / 255.0;
         e1.x = (this.cx + this.xr) * 24.0;
         e1.y = (this.cy + this.yr) * 24.0 - 23.0;
         this.glows.push(e1);
@@ -221,11 +221,11 @@ class CellShrine extends en.Interactive {
         if (value3 == null) {
             value3 = 1.0;
         }
-        var n6: Int = Std.int(cast(value3, Float) * 255.0) << 24 | 969457;
-        e11Color.x = (n6 >> 16 & 255) / 255.0;
-        e11Color.y = (n6 >> 8 & 255) / 255.0;
-        e11Color.z = (n6 & 255) / 255.0;
-        e11Color.w = (n6 >>> 24) / 255.0;
+        var color3: Int = Std.int(cast(value3, Float) * 255.0) << 24 | 969457;
+        e11Color.x = (color3 >> 16 & 255) / 255.0;
+        e11Color.y = (color3 >> 8 & 255) / 255.0;
+        e11Color.z = (color3 & 255) / 255.0;
+        e11Color.w = (color3 >>> 24) / 255.0;
         e11.x = (this.cx + this.xr) * 24.0;
         e11.y = (this.cy + this.yr) * 24.0 - 23.0;
         this.glows.push(e11);
@@ -261,11 +261,11 @@ class CellShrine extends en.Interactive {
         if (value4 == null) {
             value4 = 1.0;
         }
-        var n8: Int = Std.int(cast(value4, Float) * 255.0) << 24 | 969457;
-        eColor2.x = (n8 >> 16 & 255) / 255.0;
-        eColor2.y = (n8 >> 8 & 255) / 255.0;
-        eColor2.z = (n8 & 255) / 255.0;
-        eColor2.w = (n8 >>> 24) / 255.0;
+        var color4: Int = Std.int(cast(value4, Float) * 255.0) << 24 | 969457;
+        eColor2.x = (color4 >> 16 & 255) / 255.0;
+        eColor2.y = (color4 >> 8 & 255) / 255.0;
+        eColor2.z = (color4 & 255) / 255.0;
+        eColor2.w = (color4 >>> 24) / 255.0;
         e.x = (this.cx + this.xr) * 24.0;
         e.y = (this.cy + this.yr) * 24.0 - 23.0;
         this.glows.push(e);
@@ -380,15 +380,15 @@ class CellShrine extends en.Interactive {
                     }
                     return true;
                 }
-                var n2: Int = Std.int((by.cx + by.xr) * 24.0 / 24.0);
-                var n3: Int = Std.int(((by.cy + by.yr) * 24.0 - by.hei * 0.5) / 24.0);
-                var n4: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var n5: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var byCx: Int = Std.int((by.cx + by.xr) * 24.0 / 24.0);
+                var byCenterCy: Int = Std.int(((by.cy + by.yr) * 24.0 - by.hei * 0.5) / 24.0);
+                var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
                 if (n != null) {
-                    var n6: Int = n2;
-                    var n7: Int = n3;
-                    var n8: Int = n4;
-                    var n9: Int = n5;
+                    var n6: Int = byCx;
+                    var n7: Int = byCenterCy;
+                    var n8: Int = cx;
+                    var n9: Int = centerCy;
                     var levelMap3: LevelMap;
                     if (by._level == null) {
                         levelMap3 = null;
@@ -397,18 +397,18 @@ class CellShrine extends en.Interactive {
                     }
                     var levelMap4: LevelMap;
                     var flag4: Bool;
-                    if (!(n2 >= 0 && n2 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) || levelMap3.hasColl(n2, n3) && levelMap3.collisions[n2 + n3 * levelMap3.wid] & 4 == 0) {
+                    if (!(byCx >= 0 && byCx < levelMap3.wid && byCenterCy >= 0 && byCenterCy < levelMap3.hei) || levelMap3.hasColl(byCx, byCenterCy) && levelMap3.collisions[byCx + byCenterCy * levelMap3.wid] & 4 == 0) {
                         if (flag3) {
                             if (by._level == null) {
                                 levelMap4 = null;
                             } else {
                                 levelMap4 = by._level.map;
                             }
-                            if (n2 >= 0 && n2 < levelMap4.wid && n3 >= 0 && n3 < levelMap4.hei) {
-                                if (levelMap4.collisions[n2 + n3 * levelMap4.wid] & 8 != 0) {
-                                    if (levelMap4.hasColl(n2, n3 + 1)) {
-                                        var rtIndex = n3 - 1;
-                                        flag4 = n2 >= 0 && n2 < levelMap4.wid && rtIndex >= 0 && rtIndex < levelMap4.hei && levelMap4.collisions[n2 + (rtIndex) * levelMap4.wid] & 512 != 0;
+                            if (byCx >= 0 && byCx < levelMap4.wid && byCenterCy >= 0 && byCenterCy < levelMap4.hei) {
+                                if (levelMap4.collisions[byCx + byCenterCy * levelMap4.wid] & 8 != 0) {
+                                    if (levelMap4.hasColl(byCx, byCenterCy + 1)) {
+                                        var rtIndex = byCenterCy - 1;
+                                        flag4 = byCx >= 0 && byCx < levelMap4.wid && rtIndex >= 0 && rtIndex < levelMap4.hei && levelMap4.collisions[byCx + (rtIndex) * levelMap4.wid] & 512 != 0;
                                     } else {
                                         flag4 = true;
                                     }
@@ -434,13 +434,13 @@ class CellShrine extends en.Interactive {
                         }
                         var n10: Int;
                         n10 = cast(n, Int);
-                        var n11: Int;
-                        n11 = n2 + n3 * levelMap5.wid;
-                        if (n11 >= levelMap5.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = byCx + byCenterCy * levelMap5.wid;
+                        if (cellIdx >= levelMap5.fastSpots.length) {
                             flag5 = false;
                         } else {
                             var fastSpot: SpotFlags;
-                            fastSpot = levelMap5.fastSpots[n11];
+                            fastSpot = levelMap5.fastSpots[cellIdx];
                             if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag5 = true; } else { flag5 = false; }
                         }
                     } else {
@@ -456,18 +456,18 @@ class CellShrine extends en.Interactive {
                         }
                         var levelMap7: LevelMap;
                         var flag7: Bool;
-                        if (!(n4 >= 0 && n4 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) || levelMap6.hasColl(n4, n5) && levelMap6.collisions[n4 + n5 * levelMap6.wid] & 4 == 0) {
+                        if (!(cx >= 0 && cx < levelMap6.wid && centerCy >= 0 && centerCy < levelMap6.hei) || levelMap6.hasColl(cx, centerCy) && levelMap6.collisions[cx + centerCy * levelMap6.wid] & 4 == 0) {
                             if (flag3) {
                                 if (by._level == null) {
                                     levelMap7 = null;
                                 } else {
                                     levelMap7 = by._level.map;
                                 }
-                                if (n4 >= 0 && n4 < levelMap7.wid && n5 >= 0 && n5 < levelMap7.hei) {
-                                    if (levelMap7.collisions[n4 + n5 * levelMap7.wid] & 8 != 0) {
-                                        if (levelMap7.hasColl(n4, n5 + 1)) {
-                                            var rtIndex = n5 - 1;
-                                            flag7 = n4 >= 0 && n4 < levelMap7.wid && rtIndex >= 0 && rtIndex < levelMap7.hei && levelMap7.collisions[n4 + (rtIndex) * levelMap7.wid] & 512 != 0;
+                                if (cx >= 0 && cx < levelMap7.wid && centerCy >= 0 && centerCy < levelMap7.hei) {
+                                    if (levelMap7.collisions[cx + centerCy * levelMap7.wid] & 8 != 0) {
+                                        if (levelMap7.hasColl(cx, centerCy + 1)) {
+                                            var rtIndex = centerCy - 1;
+                                            flag7 = cx >= 0 && cx < levelMap7.wid && rtIndex >= 0 && rtIndex < levelMap7.hei && levelMap7.collisions[cx + (rtIndex) * levelMap7.wid] & 512 != 0;
                                         } else {
                                             flag7 = true;
                                         }
@@ -493,13 +493,13 @@ class CellShrine extends en.Interactive {
                             }
                             var n12: Int;
                             n12 = cast(n, Int);
-                            var n13: Int;
-                            n13 = n4 + n5 * levelMap8.wid;
-                            if (n13 >= levelMap8.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = cx + centerCy * levelMap8.wid;
+                            if (cellIdx >= levelMap8.fastSpots.length) {
                                 flag8 = false;
                             } else {
                                 var fastSpot2: SpotFlags;
-                                fastSpot2 = levelMap8.fastSpots[n13];
+                                fastSpot2 = levelMap8.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag8 = true; } else { flag8 = false; }
                             }
                         } else {
@@ -512,16 +512,16 @@ class CellShrine extends en.Interactive {
                     if (flag6) {
                         return false;
                     }
-                    var n14: Int = n5 - n3;
-                    var n15: Int = n4 - n2;
-                    var n16: Int = (n14 < 0 ? -n14 : n14);
-                    var n17: Int = (n15 < 0 ? -n15 : n15);
-                    var flag9: Bool = n16 > n17;
+                    var diff: Int = centerCy - byCenterCy;
+                    var diff2: Int = cx - byCx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var flag9: Bool = absDiff > absDiff2;
                     if (flag9) {
-                        n6 = n3;
-                        n7 = n2;
-                        n8 = n5;
-                        n9 = n4;
+                        n6 = byCenterCy;
+                        n7 = byCx;
+                        n8 = centerCy;
+                        n9 = cx;
                     }
                     if (n8 < n6) {
                         var n18: Int;
@@ -533,11 +533,11 @@ class CellShrine extends en.Interactive {
                         n7 = n9;
                         n9 = n19;
                     }
-                    var n20: Int = n8 - n6;
-                    var n21: Int = n9 - n7;
-                    var n22: Int = (n21 < 0 ? -n21 : n21);
-                    var n23: Int = Math.floor(n22);
-                    var n24: Int = Math.floor(n20 / 2.0);
+                    var diff3: Int = n8 - n6;
+                    var diff4: Int = n9 - n7;
+                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                    var absDiff4: Int = Math.floor(absDiff3);
+                    var n24: Int = Math.floor(diff3 / 2.0);
                     var n25: Int = n7;
                     var n26: Int = (n7 < n9 ? 1 : -1);
                     var result: Bool = true;
@@ -588,13 +588,13 @@ class CellShrine extends en.Interactive {
                                 }
                                 var n27: Int;
                                 n27 = cast(n, Int);
-                                var n28: Int;
-                                n28 = n25 + i * levelMap11.wid;
-                                if (n28 >= levelMap11.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = n25 + i * levelMap11.wid;
+                                if (cellIdx >= levelMap11.fastSpots.length) {
                                     flag11 = false;
                                 } else {
                                     var fastSpot3: SpotFlags;
-                                    fastSpot3 = levelMap11.fastSpots[n28];
+                                    fastSpot3 = levelMap11.fastSpots[cellIdx];
                                     if (fastSpot3 != null && (n27 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n27 != 0) { flag11 = true; } else { flag11 = false; }
                                 }
                             } else {
@@ -604,12 +604,12 @@ class CellShrine extends en.Interactive {
                                 result = false;
                                 break;
                             }
-                            var n29: Int;
-                            n29 = n24 - n23;
-                            n24 = n29;
-                            if (n29 < 0) {
+                            var diff: Int;
+                            diff = n24 - absDiff4;
+                            n24 = diff;
+                            if (diff < 0) {
                                 n25 += n26;
-                                n24 += n20;
+                                n24 += diff3;
                             }
                         }
                     } else {
@@ -659,13 +659,13 @@ class CellShrine extends en.Interactive {
                                 }
                                 var n30: Int;
                                 n30 = cast(n, Int);
-                                var n31: Int;
-                                n31 = i2 + n25 * levelMap14.wid;
-                                if (n31 >= levelMap14.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = i2 + n25 * levelMap14.wid;
+                                if (cellIdx >= levelMap14.fastSpots.length) {
                                     flag13 = false;
                                 } else {
                                     var fastSpot4: SpotFlags;
-                                    fastSpot4 = levelMap14.fastSpots[n31];
+                                    fastSpot4 = levelMap14.fastSpots[cellIdx];
                                     if (fastSpot4 != null && (n30 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n30 != 0) { flag13 = true; } else { flag13 = false; }
                                 }
                             } else {
@@ -675,38 +675,38 @@ class CellShrine extends en.Interactive {
                                 result = false;
                                 break;
                             }
-                            var n32: Int;
-                            n32 = n24 - n23;
-                            n24 = n32;
-                            if (n32 < 0) {
+                            var diff: Int;
+                            diff = n24 - absDiff4;
+                            n24 = diff;
+                            if (diff < 0) {
                                 n25 += n26;
-                                n24 += n20;
+                                n24 += diff3;
                             }
                         }
                     }
                     return result;
                 }
-                var n33: Int = n2;
-                var n34: Int = n3;
-                var n35: Int = n4;
-                var n36: Int = n5;
+                var n33: Int = byCx;
+                var n34: Int = byCenterCy;
+                var n35: Int = cx;
+                var n36: Int = centerCy;
                 var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (flag3 ? by.isPositionEmptyWithoutOneWay : by.isPositionEmpty);
-                var n37: Int;
-                var n38: Int;
-                if (!(isPositionEmptyWithoutOneWay(n2, n3) && isPositionEmptyWithoutOneWay(n4, n5))) {
+                var diff: Int;
+                var absDiff4: Int;
+                if (!(isPositionEmptyWithoutOneWay(byCx, byCenterCy) && isPositionEmptyWithoutOneWay(cx, centerCy))) {
                     return false;
                 } else {
-                    var n39: Int = n5 - n3;
-                    n37 = n4 - n2;
-                    n38 = (n39 < 0 ? -n39 : n39);
+                    var diff2: Int = centerCy - byCenterCy;
+                    diff = cx - byCx;
+                    absDiff4 = (diff2 < 0 ? -diff2 : diff2);
                 }
-                var n40: Int = (n37 < 0 ? -n37 : n37);
-                var flag14: Bool = n38 > n40;
+                var absDiff: Int = (diff < 0 ? -diff : diff);
+                var flag14: Bool = absDiff4 > absDiff;
                 if (flag14) {
-                    n33 = n3;
-                    n34 = n2;
-                    n35 = n5;
-                    n36 = n4;
+                    n33 = byCenterCy;
+                    n34 = byCx;
+                    n35 = centerCy;
+                    n36 = cx;
                 }
                 if (n35 < n33) {
                     var n41: Int = n33;
@@ -716,11 +716,11 @@ class CellShrine extends en.Interactive {
                     n34 = n36;
                     n36 = n42;
                 }
-                var n43: Int = n35 - n33;
-                var n44: Int = n36 - n34;
-                var n45: Int = (n44 < 0 ? -n44 : n44);
-                var n46: Int = Math.floor(n45);
-                var n47: Int = Math.floor(n43 / 2.0);
+                var diff2: Int = n35 - n33;
+                var diff3: Int = n36 - n34;
+                var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                var absDiff3: Int = Math.floor(absDiff2);
+                var n47: Int = Math.floor(diff2 / 2.0);
                 var n48: Int = n34;
                 var n49: Int = (n34 < n36 ? 1 : -1);
                 var result2: Bool = true;
@@ -730,12 +730,12 @@ class CellShrine extends en.Interactive {
                             result2 = false;
                             break;
                         }
-                        var n50: Int;
-                        n50 = n47 - n46;
-                        n47 = n50;
-                        if (n50 < 0) {
+                        var diff: Int;
+                        diff = n47 - absDiff3;
+                        n47 = diff;
+                        if (diff < 0) {
                             n48 += n49;
-                            n47 += n43;
+                            n47 += diff2;
                         }
                     }
                 } else {
@@ -744,12 +744,12 @@ class CellShrine extends en.Interactive {
                             result2 = false;
                             break;
                         }
-                        var n51: Int;
-                        n51 = n47 - n46;
-                        n47 = n51;
-                        if (n51 < 0) {
+                        var diff: Int;
+                        diff = n47 - absDiff3;
+                        n47 = diff;
+                        if (diff < 0) {
                             n48 += n49;
-                            n47 += n43;
+                            n47 += diff2;
                         }
                     }
                 }
@@ -802,9 +802,9 @@ class CellShrine extends en.Interactive {
             var r: Float;
             r = off * 2.0 + pr.Game.ME.ftime * (0.06 + 0.06 * off);
             var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            var value2: Float;
-            value2 = Math.cos(r);
-            e.x = value + value2 * 5.0;
+            var cosVal: Float;
+            cosVal = Math.cos(r);
+            e.x = value + cosVal * 5.0;
             e.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 33.599999999999994 - 16.799999999999997 * i / this.cellIcons.length;
             var scaleX: Float;
             scaleX = (0.3 + 0.3 * off) * (0.8 + 0.2 * Math.sin(r));
@@ -823,8 +823,8 @@ class CellShrine extends en.Interactive {
             }
         }
         if (this.cachedLights != null && this.cachedLights.length > 0) {
-            var value3: Float = Math.sin(pr.Game.ME.ftime * 0.02);
-            this.cachedLights[0].offY = 3.0 * value3;
+            var sinVal: Float = Math.sin(pr.Game.ME.ftime * 0.02);
+            this.cachedLights[0].offY = 3.0 * sinVal;
             var cachedLight: tool.EntityLight = this.cachedLights[0];
             var decayStart: Float = 0.6 + 0.05 * Math.sin(pr.Game.ME.ftime * 0.06);
             cachedLight.invalidateDebug = true;

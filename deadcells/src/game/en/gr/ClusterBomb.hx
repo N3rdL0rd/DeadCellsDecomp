@@ -24,12 +24,12 @@ class ClusterBomb extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var enumParam: String;
+        var kindId: String;
         var prct: Null<Float>;
         var propsPower3: Float;
         var propsPower4: Float;
-        var value3: Float;
-        var value4: Float;
+        var dist: Float;
+        var distSq: Float;
         var byId: haxe.ds.StringMap<Dynamic>;
         var props: Rows.ItemRowProps;
         var count: Null<Int>;
@@ -103,7 +103,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             }
         }
         var item13: tool.InventItem = this.item;
-        var value5: Float = cast(item13.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float);
+        var maxRangeCase: Float = cast(item13.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float);
         var item14: tool.InventItem = this.item;
         var propsPower2: Dynamic = item14.getItemData().props.power;
         var rng: libs.Rand = null;
@@ -156,21 +156,21 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             if ((genBit != null ? infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0 : (visBit != null ? infosFlagsProps.visualFlags & 1 << cast(visBit, Int) != 0 : true)))))) {
                 for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {
-                        value3 = 99999.0;
+                        dist = 99999.0;
                     } else {
                         if (listCurrentQuadElement == null) {
-                            value4 = 99999.0;
+                            distSq = 99999.0;
                         } else {
                             var k: Float = 0.020833333333333332;
-                            var value6: Float = ((this.cx : Float) + this.xr : Float) - ((listCurrentQuadElement.cx : Float) + listCurrentQuadElement.xr);
-                            var value7: Float = (((this.cy : Float) + this.yr : Float) - k * this.hei : Float) - (((listCurrentQuadElement.cy : Float) + listCurrentQuadElement.yr : Float) - k * listCurrentQuadElement.hei);
-                            value4 = value6 * value6 + value7 * value7;
+                            var dx: Float = ((this.cx : Float) + this.xr : Float) - ((listCurrentQuadElement.cx : Float) + listCurrentQuadElement.xr);
+                            var centerY: Float = (((this.cy : Float) + this.yr : Float) - k * this.hei : Float) - (((listCurrentQuadElement.cy : Float) + listCurrentQuadElement.yr : Float) - k * listCurrentQuadElement.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value3 = Math.sqrt(value4);
+                        dist = Math.sqrt(distSq);
                     }
-                    if (value3 < value5) {
-                        var value8: Float = propsPower4 * super.getIntensityFromDist(listCurrentQuadElement, value5);
-                        if (value8 <= 0.0) {
+                    if (dist < maxRangeCase) {
+                        var baseDmg: Float = propsPower4 * super.getIntensityFromDist(listCurrentQuadElement, maxRangeCase);
+                        if (baseDmg <= 0.0) {
                             continue;
                         }
                         var is2: Bool = true;
@@ -178,9 +178,9 @@ class ClusterBomb extends en.gr.GrenadeSkill {
                             is2 = Std.is(this.parent, en.Hero);
                         }
                         if (is2) {
-                            tool.atk.AttackUtils.createFromHeroAndHit(this.parent, value8, null, listCurrentQuadElement);
+                            tool.atk.AttackUtils.createFromHeroAndHit(this.parent, baseDmg, null, listCurrentQuadElement);
                         } else {
-                            tool.atk.AttackUtils.createFromMobAndHit(this.parent, value8, null, listCurrentQuadElement);
+                            tool.atk.AttackUtils.createFromMobAndHit(this.parent, baseDmg, null, listCurrentQuadElement);
                         }
                     }
                 }
@@ -209,9 +209,9 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             var item10: tool.InventItem = this.item;
             if (item10._itemData == null) {
                 var dataItem12: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                enumParam = item10.getKindId();
+                kindId = item10.getKindId();
                 byId = dataItem12.byId;
-                item10._itemData = dataItem12.byId.get(enumParam);
+                item10._itemData = dataItem12.byId.get(kindId);
             }
             props = item10._itemData.props;
             count = props.count;

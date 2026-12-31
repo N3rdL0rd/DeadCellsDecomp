@@ -133,9 +133,9 @@ class CollectorPanel extends Process {
         }
         this.fxPool = new ParticlePool(assetsFx.pages[0], 2048, 30);
         var info: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-        var str: String = (this.filterEntries ? Lang.t.get("Afficher objets débloqués", null) : Lang.t.get("Masquer objets débloqués", null));
-        var get2: String = Lang.t.get("Retour", null);
-        super.createControlLabel(cast ([cast info, { acts: [21], label: str, cond: (null : (Void -> Bool)) }, { acts: [16], label: get2, cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
+        var label: String = (this.filterEntries ? Lang.t.get("Afficher objets débloqués", null) : Lang.t.get("Masquer objets débloqués", null));
+        var label2: String = Lang.t.get("Retour", null);
+        super.createControlLabel(cast ([cast info, { acts: [21], label: label, cond: (null : (Void -> Bool)) }, { acts: [16], label: label2, cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
         var mainFlow3: FlowBox = this.mainFlow;
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         mainFlow3.y -= customStageHeight;
@@ -264,20 +264,20 @@ class CollectorPanel extends Process {
             } else {
                 flag = true;
             }
-            var flag2: Bool;
+            var noTier: Bool;
             if (flag) {
                 i.getItemData();
-                var flag3: Bool;
+                var hasTier: Bool;
                 if (i._itemData.tier1 != null) {
-                    flag3 = i.getItemData().tier2 != null;
+                    hasTier = i.getItemData().tier2 != null;
                 } else {
-                    flag3 = false;
+                    hasTier = false;
                 }
-                flag2 = !flag3;
+                noTier = !hasTier;
             } else {
-                flag2 = false;
+                noTier = false;
             }
-            if (flag2) {
+            if (noTier) {
                 str = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Brutalité@BR}", null)));
             } else {
                 var rpTier1 = "Tactic";
@@ -288,20 +288,20 @@ class CollectorPanel extends Process {
                 } else {
                     flag4 = true;
                 }
-                var flag5: Bool;
+                var noTier: Bool;
                 if (flag4) {
                     i.getItemData();
-                    var flag6: Bool;
+                    var hasTier: Bool;
                     if (i._itemData.tier1 != null) {
-                        flag6 = i.getItemData().tier2 != null;
+                        hasTier = i.getItemData().tier2 != null;
                     } else {
-                        flag6 = false;
+                        hasTier = false;
                     }
-                    flag5 = !flag6;
+                    noTier = !hasTier;
                 } else {
-                    flag5 = false;
+                    noTier = false;
                 }
-                if (flag5) {
+                if (noTier) {
                     str = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Tactique@TA}", null)));
                 } else {
                     var rpTier2 = "Survival";
@@ -312,20 +312,20 @@ class CollectorPanel extends Process {
                     } else {
                         flag7 = true;
                     }
-                    var flag8: Bool;
+                    var noTier: Bool;
                     if (flag7) {
                         i.getItemData();
-                        var flag10: Bool;
+                        var hasTier: Bool;
                         if (i._itemData.tier1 != null) {
-                            flag10 = i.getItemData().tier2 != null;
+                            hasTier = i.getItemData().tier2 != null;
                         } else {
-                            flag10 = false;
+                            hasTier = false;
                         }
-                        flag8 = !flag10;
+                        noTier = !hasTier;
                     } else {
-                        flag8 = false;
+                        noTier = false;
                     }
-                    if (flag8) {
+                    if (noTier) {
                         str = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Survie@SU}", null)));
                     } else {
                         var rpTier3 = "Brutality";
@@ -853,32 +853,32 @@ class CollectorPanel extends Process {
                 value3 = Math.random() * 3.0;
                 var p: HParticle;
                 p = this.fxPool.alloc(this.fxSb, fxDotWhite, tX, value2 + value3, (null:{var __alloc:Int;}), null);
-                var get2: Int;
-                get2 = cast(Text.COLORS.get("CE"), Int);
+                var color: Int;
+                color = cast(Text.COLORS.get("CE"), Int);
                 var rtFactor = 1.0;
-                var value4: Float;
+                var red: Float;
                 var rtWhitevar90 = 16777215;
-                value4 = (rtWhitevar90 >>> 16 : UInt);
-                var value5: Float;
-                value5 = (get2 >>> 16 : UInt);
-                var value6: Float;
-                value6 = value4 + (value5 - value4) * rtFactor;
-                p.r = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
-                var value7: Float;
+                red = (rtWhitevar90 >>> 16 : UInt);
+                var red2: Float;
+                red2 = (color >>> 16 : UInt);
+                var mixedRed: Float;
+                mixedRed = red + (red2 - red) * rtFactor;
+                p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+                var green: Float;
                 var rtWhitevar108 = 16777215;
-                value7 = (rtWhitevar108 >>> 8 & 255 : UInt);
-                var value8: Float;
-                value8 = (get2 >>> 8 & 255 : UInt);
-                var value9: Float;
-                value9 = value7 + (value8 - value7) * rtFactor;
-                p.g = Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) / 255.0;
+                green = (rtWhitevar108 >>> 8 & 255 : UInt);
+                var green2: Float;
+                green2 = (color >>> 8 & 255 : UInt);
+                var mixedGreen: Float;
+                mixedGreen = green + (green2 - green) * rtFactor;
+                p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
                 var value10: Float;
                 var rtWhitevar127 = 16777215;
                 value10 = (rtWhitevar127 & 255 : UInt);
-                var value11: Float;
-                value11 = (get2 & 255 : UInt);
+                var blue: Float;
+                blue = (color & 255 : UInt);
                 var value12: Float;
-                value12 = value10 + (value11 - value10) * rtFactor;
+                value12 = value10 + (blue - value10) * rtFactor;
                 p.b = Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) / 255.0;
                 p.dx = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
                 p.dy = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
@@ -930,22 +930,22 @@ class CollectorPanel extends Process {
             for (i in 0...n) {
                 var fxTile: tool.FxTileCache.FxTile;
                 fxTile = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxDotLarge", (null : ((Int) -> Int)), null));
-                var value: Float;
-                value = r.x + pad + (r.wid - 40 - pad * 2.0) * i / (n - 1);
+                var x: Float;
+                x = r.x + pad + (r.wid - 40 - pad * 2.0) * i / (n - 1);
                 var rY: Float;
                 rY = r.y;
-                var value2: Float;
-                value2 = r.hei - pad;
-                var value3: Float;
-                value3 = Math.random() * (value2 - pad);
-                p = this.fxPool.alloc(this.fxSb, fxTile, value, rY + (pad + value3), (null : { var __alloc: Int; }), null);
+                var diff: Float;
+                diff = r.hei - pad;
+                var rand: Float;
+                rand = Math.random() * (diff - pad);
+                p = this.fxPool.alloc(this.fxSb, fxTile, x, rY + (pad + rand), (null : { var __alloc: Int; }), null);
                 p.setFadeS(0.3 + Math.random() * 0.10000000000000003, 0.0, 0.2 + Math.random() * 0.09999999999999998);
                 p.colorAnimS(c0, c1, 0.3 + Math.random() * 0.5);
                 var pixelScale: Float;
                 pixelScale = this.get_pixelScale();
-                var value4: Float;
-                value4 = 1.0 + Math.random();
-                p.scaleX = p.scaleY = pixelScale * value4;
+                var rand2: Float;
+                rand2 = 1.0 + Math.random();
+                p.scaleX = p.scaleY = pixelScale * rand2;
                 p.scaleMul = 0.97 + Math.random() * 0.020000000000000018;
                 p.set_lifeS(0.4);
                 p.dx = Math.random() * 3.0;
@@ -959,8 +959,8 @@ class CollectorPanel extends Process {
         n = 150;
         var finalizeBorder: ((HParticle) -> Void) = function(p: HParticle): Void {
             p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.2 + Math.random() * 0.09999999999999998);
-            var value6: Float = 0.3 + Math.random() * 0.5;
-            p.colorAnimS(c0, c1, value6);
+            var rand: Float = 0.3 + Math.random() * 0.5;
+            p.colorAnimS(c0, c1, rand);
             p.alphaFlicker = 0.5;
             p.frictX = p.frictY = 0.96 + Math.random() * 0.020000000000000018;
             p.scaleX = this.get_pixelScale() * ((1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
@@ -1243,12 +1243,12 @@ class CollectorPanel extends Process {
                 } else {
                     var n: Int;
                     n = 0;
-                    var n2: Int;
-                    n2 = 0;
+                    var i: Int;
+                    i = 0;
                     var entriesLength: Int;
                     entriesLength = metaList4.entries.length;
-                    while (n2 < entriesLength) {
-                        n2++;
+                    while (i < entriesLength) {
+                        i++;
                         if (metaList4.entries[n].visible) {
                             break;
                         }
@@ -1309,20 +1309,20 @@ class CollectorPanel extends Process {
                 if (metaList5.nVisibleEntries == 0) {
                     flag2 = false;
                 } else {
-                    var n3: Int;
-                    n3 = metaList5.entries.length - 1;
-                    var n4: Int;
-                    n4 = 0;
+                    var prevEntryCount: Int;
+                    prevEntryCount = metaList5.entries.length - 1;
+                    var i: Int;
+                    i = 0;
                     var entriesLength2: Int;
                     entriesLength2 = metaList5.entries.length;
-                    while (n4 < entriesLength2) {
-                        n4++;
-                        if (metaList5.entries[n3].visible) {
+                    while (i < entriesLength2) {
+                        i++;
+                        if (metaList5.entries[prevEntryCount].visible) {
                             break;
                         }
-                        n3--;
+                        prevEntryCount--;
                     }
-                    flag2 = metaList5.selIndex == n3;
+                    flag2 = metaList5.selIndex == prevEntryCount;
                 }
                 var isPressedDir2: Bool;
                 if (!flag2) {
@@ -1445,19 +1445,19 @@ class CollectorPanel extends Process {
                 this.metaList.filterEntries(this.filterEntries, null);
                 var info: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
                 info = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
-                var str: String;
+                var label: String;
                 if (this.filterEntries) {
-                    str = Lang.t.get("Afficher objets débloqués", null);
+                    label = Lang.t.get("Afficher objets débloqués", null);
                 } else {
-                    str = Lang.t.get("Masquer objets débloqués", null);
+                    label = Lang.t.get("Masquer objets débloqués", null);
                 }
-                var get2: String;
-                get2 = Lang.t.get("Retour", null);
+                var label2: String;
+                label2 = Lang.t.get("Retour", null);
                 var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>;
                 nativeArray = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
                 nativeArray[0] = cast info;
-                nativeArray[1] = cast { acts: [21], label: str, cond: (null : (Void -> Bool)) };
-                nativeArray[2] = cast { acts: [16], label: get2, cond: (null : (Void -> Bool)) };
+                nativeArray[1] = cast { acts: [21], label: label, cond: (null : (Void -> Bool)) };
+                nativeArray[2] = cast { acts: [16], label: label2, cond: (null : (Void -> Bool)) };
                 super.createControlLabel(cast hl.types.ArrayObj.alloc(nativeArray));
                 this.updateItemDesc();
             }
@@ -1965,11 +1965,11 @@ class MetaList extends h2d.Flow {
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller4: UIBox = this.boxScroller;
-        var value: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
+        var x: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller5: UIBox = this.boxScroller;
         var value2: Float = boxScroller5.hei + Std.int(boxScroller5.padV * boxScroller5.get_pixelScale()) * 2;
-                setSliderPos(sliderScroller3, value, boxScrollerY + value2 * -(this.listFlow.y / (this.listFlow.get_outerHeight() - this.listMask.height)));
+                setSliderPos(sliderScroller3, x, boxScrollerY + value2 * -(this.listFlow.y / (this.listFlow.get_outerHeight() - this.listMask.height)));
         this.boxScroller.set_visible(this.sliderScroller.set_visible(this.listFlow.get_outerHeight() > this.listMask.height));
         var listFlow: h2d.Flow = this.listFlow;
         var outerHeight: Int = this.listFlow.get_outerHeight();
@@ -2089,7 +2089,7 @@ class MetaList extends h2d.Flow {
         emptyWidth = this.listMask.width - this.emptyMessage.x;
         emptyMessage3.maxWidthWanted = emptyWidth;
         emptyMessage3.onResize();
-        setY(this.emptyMessage, this.listMask.height - ({ var text: Text = this.emptyMessage; Std.int(text.get_textHeight() * text.scaleY); }) >> 1);
+        setY(this.emptyMessage, this.listMask.height - ({ var emptyMessage: Text = this.emptyMessage; Std.int(emptyMessage.get_textHeight() * emptyMessage.scaleY); }) >> 1);
         if (this.nVisibleEntries != 0) {
             var itemTpl: ListEntry = this.entries[0];
             var selCursor: h2d.ScaleGrid = this.selCursor;
@@ -2289,8 +2289,8 @@ class ListEntry extends ListItem {
         this.inter = new h2d.Interactive(this.get_wid(), this.get_hei(), this, null);
         this.inter.onMove = function(e: hxd.Event) {
         var flag: Bool;
-        var enumParam2: ListEntry;
-        var enumParam: ListEntry;
+        var listEntry: ListEntry;
+        var entry: ListEntry;
         var flag2: Bool;
         if (CollectorPanel.ME != null && CollectorPanel.ME.controller != null) {
             var controller: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
@@ -2301,16 +2301,16 @@ class ListEntry extends ListItem {
         if (!flag) {
             var metaList: MetaList = CollectorPanel.ME.metaList;
             if (metaList.entries.length == 0) {
-                enumParam2 = null;
+                listEntry = null;
             } else {
                 if (metaList.entries[metaList.selIndex].visible == false) {
-                    enumParam = null;
+                    entry = null;
                 } else {
-                    enumParam = metaList.entries[metaList.selIndex];
+                    entry = metaList.entries[metaList.selIndex];
                 }
-                enumParam2 = enumParam;
+                listEntry = entry;
             }
-            flag2 = this == enumParam2;
+            flag2 = this == listEntry;
         } else {
             flag2 = true;
         }

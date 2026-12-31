@@ -24,8 +24,8 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
         var cd2: tool.Cooldown = this.cd;
         var tIn: Float = this.tIn;
         var value: Float = (Main.ME.options.assistMode.easyTrap ? this.tIn / 2.0 : 0.0);
-        var value2: Float = (tIn + value) * this.cd.baseFps;
-        cd2.setF("goOut", value2, false);
+        var frames: Float = (tIn + value) * this.cd.baseFps;
+        cd2.setF("goOut", frames, false);
     }
 
     public override function goOut(instant: Bool, ignoreOnOut: Bool = false): Void {
@@ -44,18 +44,18 @@ class AutoRetractableSpikes extends en.ltrap.Spikes {
         }
         return false;
     }, false, 0.25, function(chan: hxd.snd.Channel) {
-        var value: Float;
+        var dist: Float;
         var gameHero: en.Hero = this._level.game.hero;
         if (gameHero == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
-            var value2: Float = (this.cx + this.xr) * 24.0;
-            var value3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var value4: Float = (gameHero.cx + gameHero.xr) * 24.0;
-            var value5: Float = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
-            value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
+            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var gameHeroX: Float = (gameHero.cx + gameHero.xr) * 24.0;
+            var gameHeroCenterY: Float = (gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5;
+            dist = Math.sqrt((xPx - gameHeroX) * (xPx - gameHeroX) + (centerY - gameHeroCenterY) * (centerY - gameHeroCenterY));
         }
-        var value6: Float = value / 240.0;
+        var value6: Float = dist / 240.0;
         chan.set_volume(1.0 - (value6 < 0.0 ? 0.0 : (value6 > 1.0 ? 1.0 : value6)));
     });
         if (!ignoreOnOut && this.onOut != null) {

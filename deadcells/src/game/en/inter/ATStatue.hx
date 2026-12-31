@@ -129,7 +129,7 @@ class ATStatue extends Entity {
                 throw "Unknown group " + groupName4;
             }
             var currentGroup3: LibGroup = (groupName4 == null ? lib4.currentGroup : lib4.groups.get(groupName4));
-            var n: Int = (rtRandom2 == null ? Std.random : rtRandom2)(currentGroup3.frames.length);
+            var idx: Int = (rtRandom2 == null ? Std.random : rtRandom2)(currentGroup3.frames.length);
             if (rtLibB != null) {
                 if (rtLibB.pages == null || rtLibB.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
@@ -170,10 +170,10 @@ class ATStatue extends Entity {
                 var groupName6: String;
                 groupName6 = spr3.groupName;
                 var currentGroup5: LibGroup = (groupName6 == null ? lib6.currentGroup : lib6.groups.get(groupName6));
-                var frame2: FrameData = (currentGroup5 == null ? null : currentGroup5.frames[n]);
+                var frame2: FrameData = (currentGroup5 == null ? null : currentGroup5.frames[idx]);
                 spr3.frameData = frame2;
                 if (spr3.frameData == null) {
-                    throw 'Unknown frame: ${spr3.groupName}($n)';
+                    throw 'Unknown frame: ${spr3.groupName}($idx)';
                 }
                 if (spr3.rawTile == null) {
                     spr3.rawTile = spr3.lib.pages[spr3.frameData.page].clone();
@@ -184,7 +184,7 @@ class ATStatue extends Entity {
                     spr3.onPageChange();
                 }
                 spr3.lastPage = spr3.frameData.page;
-                spr3.setFrame(n);
+                spr3.setFrame(idx);
             } else {
                 spr3.setEmptyTexture();
             }
@@ -325,23 +325,23 @@ class ATStatue extends Entity {
         }
         if (this.canBeReleased && !this.isReleased && this._level.atManager.isOpened) {
             var gameHero: en.Hero = this._level.game.hero;
-            var value: Float;
+            var dist: Float;
             if (gameHero == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (gameHero == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            if (value < 10.0) {
+            if (dist < 10.0) {
                 this.release();
             }
         }

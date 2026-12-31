@@ -91,7 +91,7 @@ class Blueprint extends en.Loot {
         var n9: Int;
         var n10: Int;
         var levelMap14: LevelMap;
-        var flag7: Bool;
+        var noColl: Bool;
         if (!this.magneting) {
             var rtFlag:Bool = false;
             var rtLimit:Null<Int> = null;
@@ -112,33 +112,33 @@ class Blueprint extends en.Loot {
             if (hasColl) {
                 flag = by.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || by.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
             } else {
-                var n11: Int = Std.int((by.cx + by.xr) * 24.0 / 24.0);
-                var n12: Int = Std.int(((by.cy + by.yr) * 24.0 - by.hei * 0.5) / 24.0);
-                var n13: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var n14: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var byCx: Int = Std.int((by.cx + by.xr) * 24.0 / 24.0);
+                var byCenterCy: Int = Std.int(((by.cy + by.yr) * 24.0 - by.hei * 0.5) / 24.0);
+                var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
                 if (rtLimit != null) {
-                    var n15: Int = n11;
-                    var n16: Int = n12;
-                    var n17: Int = n13;
-                    var n18: Int = n14;
+                    var n15: Int = byCx;
+                    var n16: Int = byCenterCy;
+                    var n17: Int = cx;
+                    var n18: Int = centerCy;
                     if (by._level == null) {
                         levelMap2 = null;
                     } else {
                         levelMap2 = by._level.map;
                     }
                     var flag2: Bool;
-                    if (!(n11 >= 0 && n11 < levelMap2.wid && n12 >= 0 && n12 < levelMap2.hei) || levelMap2.hasColl(n11, n12) && levelMap2.collisions[n11 + n12 * levelMap2.wid] & 4 == 0) {
+                    if (!(byCx >= 0 && byCx < levelMap2.wid && byCenterCy >= 0 && byCenterCy < levelMap2.hei) || levelMap2.hasColl(byCx, byCenterCy) && levelMap2.collisions[byCx + byCenterCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag) {
                             if (by._level == null) {
                                 levelMap3 = null;
                             } else {
                                 levelMap3 = by._level.map;
                             }
-                            if (n11 >= 0 && n11 < levelMap3.wid && n12 >= 0 && n12 < levelMap3.hei) {
-                                if (levelMap3.collisions[n11 + n12 * levelMap3.wid] & 8 != 0) {
-                                    if (levelMap3.hasColl(n11, n12 + 1)) {
-                                        var rtIndex = n12 - 1;
-                                        flag2 = n11 >= 0 && n11 < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n11 + (rtIndex) * levelMap3.wid] & 512 != 0;
+                            if (byCx >= 0 && byCx < levelMap3.wid && byCenterCy >= 0 && byCenterCy < levelMap3.hei) {
+                                if (levelMap3.collisions[byCx + byCenterCy * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(byCx, byCenterCy + 1)) {
+                                        var rtIndex = byCenterCy - 1;
+                                        flag2 = byCx >= 0 && byCx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[byCx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         flag2 = true;
                                     }
@@ -162,11 +162,11 @@ class Blueprint extends en.Loot {
                             levelMap4 = by._level.map;
                         }
                         var rtLimit2: Int = cast(rtLimit, Int);
-                        var n19: Int = n11 + n12 * levelMap4.wid;
-                        if (n19 >= levelMap4.fastSpots.length) {
+                        var cellIdx: Int = byCx + byCenterCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             flag4 = false;
                         } else {
-                            fastSpot = levelMap4.fastSpots[n19];
+                            fastSpot = levelMap4.fastSpots[cellIdx];
                             if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag4 = true; } else { flag4 = false; }
                         }
                     } else {
@@ -180,18 +180,18 @@ class Blueprint extends en.Loot {
                             levelMap5 = by._level.map;
                         }
                         var flag9: Bool;
-                        if (!(n13 >= 0 && n13 < levelMap5.wid && n14 >= 0 && n14 < levelMap5.hei) || levelMap5.hasColl(n13, n14) && levelMap5.collisions[n13 + n14 * levelMap5.wid] & 4 == 0) {
+                        if (!(cx >= 0 && cx < levelMap5.wid && centerCy >= 0 && centerCy < levelMap5.hei) || levelMap5.hasColl(cx, centerCy) && levelMap5.collisions[cx + centerCy * levelMap5.wid] & 4 == 0) {
                             if (rtFlag) {
                                 if (by._level == null) {
                                     levelMap6 = null;
                                 } else {
                                     levelMap6 = by._level.map;
                                 }
-                                if (n13 >= 0 && n13 < levelMap6.wid && n14 >= 0 && n14 < levelMap6.hei) {
-                                    if (levelMap6.collisions[n13 + n14 * levelMap6.wid] & 8 != 0) {
-                                        if (levelMap6.hasColl(n13, n14 + 1)) {
-                                            var rtIndex = n14 - 1;
-                                            flag9 = n13 >= 0 && n13 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n13 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                                if (cx >= 0 && cx < levelMap6.wid && centerCy >= 0 && centerCy < levelMap6.hei) {
+                                    if (levelMap6.collisions[cx + centerCy * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(cx, centerCy + 1)) {
+                                            var rtIndex = centerCy - 1;
+                                            flag9 = cx >= 0 && cx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[cx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             flag9 = true;
                                         }
@@ -215,11 +215,11 @@ class Blueprint extends en.Loot {
                                 levelMap7 = by._level.map;
                             }
                             var rtLimit3: Int = cast(rtLimit, Int);
-                            var n20: Int = n13 + n14 * levelMap7.wid;
-                            if (n20 >= levelMap7.fastSpots.length) {
+                            var cellIdx: Int = cx + centerCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag10 = false;
                             } else {
-                                fastSpot2 = levelMap7.fastSpots[n20];
+                                fastSpot2 = levelMap7.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag10 = true; } else { flag10 = false; }
                             }
                         } else {
@@ -232,16 +232,16 @@ class Blueprint extends en.Loot {
                     if (flag8) {
                         flag = false;
                     } else {
-                        var n21: Int = n14 - n12;
-                        var n22: Int = n13 - n11;
-                        var n23: Int = (n21 < 0 ? -n21 : n21);
-                        var n24: Int = (n22 < 0 ? -n22 : n22);
-                        var flag11: Bool = n23 > n24;
+                        var diff: Int = centerCy - byCenterCy;
+                        var diff2: Int = cx - byCx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag11: Bool = absDiff > absDiff2;
                         if (flag11) {
-                            n15 = n12;
-                            n16 = n11;
-                            n17 = n14;
-                            n18 = n13;
+                            n15 = byCenterCy;
+                            n16 = byCx;
+                            n17 = centerCy;
+                            n18 = cx;
                         }
                         if (n17 < n15) {
                             var n25: Int = n15;
@@ -251,11 +251,11 @@ class Blueprint extends en.Loot {
                             n16 = n18;
                             n18 = n26;
                         }
-                        var n27: Int = n17 - n15;
-                        var n3: Int = n18 - n16;
-                        var n28: Int = (n3 < 0 ? -n3 : n3);
-                        var n29: Int = Math.floor(n28);
-                        var n30: Int = Math.floor(n27 / 2.0);
+                        var diff3: Int = n17 - n15;
+                        var diff4: Int = n18 - n16;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var n30: Int = Math.floor(diff3 / 2.0);
                         var n31: Int = n16;
                         var n32: Int = (n16 < n18 ? 1 : -1);
                         var flag12: Bool = true;
@@ -302,11 +302,11 @@ class Blueprint extends en.Loot {
                                         levelMap10 = rtOwner._level.map;
                                     }
                                     var rtLimit4: Int = cast(rtLimit, Int);
-                                    var n33: Int = n31 + i * levelMap10.wid;
-                                    if (n33 >= levelMap10.fastSpots.length) {
+                                    var cellIdx: Int = n31 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag13 = false;
                                     } else {
-                                        fastSpot3 = levelMap10.fastSpots[n33];
+                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
                                         if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag13 = true; } else { flag13 = false; }
                                     }
                                 } else {
@@ -316,11 +316,11 @@ class Blueprint extends en.Loot {
                                     flag12 = false;
                                     break;
                                 }
-                                var n34: Int = n30 - n29;
-                                n30 = n34;
-                                if (n34 < 0) {
+                                var diff: Int = n30 - absDiff4;
+                                n30 = diff;
+                                if (diff < 0) {
                                     n31 += n32;
-                                    n30 += n27;
+                                    n30 += diff3;
                                 }
                             }
                         } else {
@@ -366,11 +366,11 @@ class Blueprint extends en.Loot {
                                         levelMap13 = rtOwner._level.map;
                                     }
                                     var rtLimit5: Int = cast(rtLimit, Int);
-                                    var n35: Int = i2 + n31 * levelMap13.wid;
-                                    if (n35 >= levelMap13.fastSpots.length) {
+                                    var cellIdx: Int = i2 + n31 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag15 = false;
                                     } else {
-                                        fastSpot4 = levelMap13.fastSpots[n35];
+                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
                                         if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag15 = true; } else { flag15 = false; }
                                     }
                                 } else {
@@ -380,35 +380,35 @@ class Blueprint extends en.Loot {
                                     flag12 = false;
                                     break;
                                 }
-                                var n36: Int = n30 - n29;
-                                n30 = n36;
-                                if (n36 < 0) {
+                                var diff: Int = n30 - absDiff4;
+                                n30 = diff;
+                                if (diff < 0) {
                                     n31 += n32;
-                                    n30 += n27;
+                                    n30 += diff3;
                                 }
                             }
                         }
                         flag = flag12;
                     }
                 } else {
-                    var n37: Int = n11;
-                    var n38: Int = n12;
-                    var n39: Int = n13;
-                    var n40: Int = n14;
+                    var n37: Int = byCx;
+                    var n38: Int = byCenterCy;
+                    var n39: Int = cx;
+                    var n40: Int = centerCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag ? by.isPositionEmptyWithoutOneWay : by.isPositionEmpty);
-                    if (!(isPositionEmptyWithoutOneWay(n11, n12) && isPositionEmptyWithoutOneWay(n13, n14))) {
+                    if (!(isPositionEmptyWithoutOneWay(byCx, byCenterCy) && isPositionEmptyWithoutOneWay(cx, centerCy))) {
                         flag = false;
                     } else {
-                        var n41: Int = n14 - n12;
-                        var n42: Int = n13 - n11;
-                        var n43: Int = (n41 < 0 ? -n41 : n41);
-                        var n44: Int = (n42 < 0 ? -n42 : n42);
-                        var flag16: Bool = n43 > n44;
+                        var diff: Int = centerCy - byCenterCy;
+                        var diff2: Int = cx - byCx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag16: Bool = absDiff > absDiff2;
                         if (flag16) {
-                            n37 = n12;
-                            n38 = n11;
-                            n39 = n14;
-                            n40 = n13;
+                            n37 = byCenterCy;
+                            n38 = byCx;
+                            n39 = centerCy;
+                            n40 = cx;
                         }
                         if (n39 < n37) {
                             var n45: Int = n37;
@@ -418,11 +418,11 @@ class Blueprint extends en.Loot {
                             n38 = n40;
                             n40 = n46;
                         }
-                        var n47: Int = n39 - n37;
-                        var n8: Int = n40 - n38;
-                        var n48: Int = (n8 < 0 ? -n8 : n8);
-                        var n49: Int = Math.floor(n48);
-                        var n50: Int = Math.floor(n47 / 2.0);
+                        var diff3: Int = n39 - n37;
+                        var diff4: Int = n40 - n38;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var n50: Int = Math.floor(diff3 / 2.0);
                         var n51: Int = n38;
                         var n52: Int = (n38 < n40 ? 1 : -1);
                         var flag17: Bool = true;
@@ -432,11 +432,11 @@ class Blueprint extends en.Loot {
                                     flag17 = false;
                                     break;
                                 }
-                                var n53: Int = n50 - n49;
-                                n50 = n53;
-                                if (n53 < 0) {
+                                var diff: Int = n50 - absDiff4;
+                                n50 = diff;
+                                if (diff < 0) {
                                     n51 += n52;
-                                    n50 += n47;
+                                    n50 += diff3;
                                 }
                             }
                         } else {
@@ -445,11 +445,11 @@ class Blueprint extends en.Loot {
                                     flag17 = false;
                                     break;
                                 }
-                                var n54: Int = n50 - n49;
-                                n50 = n54;
-                                if (n54 < 0) {
+                                var diff: Int = n50 - absDiff4;
+                                n50 = diff;
+                                if (diff < 0) {
                                     n51 += n52;
-                                    n50 += n47;
+                                    n50 += diff3;
                                 }
                             }
                         }
@@ -468,11 +468,11 @@ class Blueprint extends en.Loot {
             }
             var byCx: Int = by.cx;
             var byCy: Int = by.cy;
-            flag7 = !(levelMap14.hasColl(byCx, byCy));
+            noColl = !(levelMap14.hasColl(byCx, byCy));
         } else {
-            flag7 = false;
+            noColl = false;
         }
-        if (flag7) {
+        if (noColl) {
             return this.active;
         }
         return false;
@@ -578,11 +578,11 @@ class Blueprint extends en.Loot {
             dh.remove(function(element1) return !!(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y)));
             dh.score(function(element2) return ((this._level == null ? null : this._level.map)).hasColl(element2.x, (element2.y + 1)) ? 5.0 : 0.0);
             dh.score(function(element3) {
-                var value3: Float = this.cx + this.xr;
+                var cellX: Float = this.cx + this.xr;
                 var y1: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
                 var value4: Float = element3.x + 0.5;
                 var y2: Float = element3.y + 0.5;
-                return -Math.sqrt((value3 - value4) * (value3 - value4) + (y1 - y2) * (y1 - y2));
+                return -Math.sqrt((cellX - value4) * (cellX - value4) + (y1 - y2) * (y1 - y2));
             });
             dh.score(function(element4) return this._level.game.hero != null && this._level.game.hero.sightCheckCase(element4.x, element4.y, (null : Null<Int>)) ? 3.0 : 0.0);
             pt = dh.getBest();
@@ -616,23 +616,23 @@ class Blueprint extends en.Loot {
         }
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var spotK: Int = 12;
-        var n: Int = this.cx + (this.cy - 8) * levelMap.wid;
+        var cellIdx: Int = this.cx + (this.cy - 8) * levelMap.wid;
         var flag4: Bool;
-        if (n >= levelMap.fastSpots.length) {
+        if (cellIdx >= levelMap.fastSpots.length) {
             flag4 = false;
         } else {
-            var fastSpot: SpotFlags = levelMap.fastSpots[n];
+            var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
             if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag4 = true; } else { flag4 = false; }
         }
         if (flag4) {
             var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.lastStablePt.cx, this.lastStablePt.cy, 8) : Array<h2d.col.IPoint>));
             dh.remove(function(element1) return !!(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y)));
             dh.score(function(element2) {
-                var value5: Float = this.cx + this.xr;
-                var value6: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                var cellX: Float = this.cx + this.xr;
+                var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
                 var value7: Float = element2.x + 0.5;
                 var value8: Float = element2.y + 0.5;
-                return -Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8));
+                return -Math.sqrt((cellX - value7) * (cellX - value7) + (centerY - value8) * (centerY - value8));
             });
             dh.score(function(element3) return ((this._level == null ? null : this._level.map)).hasColl(element3.x, (element3.y + 1)) ? 10.0 : 0.0);
             dh.score(function(element4) {

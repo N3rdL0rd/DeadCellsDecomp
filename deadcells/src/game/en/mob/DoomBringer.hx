@@ -28,10 +28,10 @@ class DoomBringer extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/DoomBringer.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.DoomBringer0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/DoomBringer.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.DoomBringer0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -41,11 +41,11 @@ class DoomBringer extends en.Mob {
         var flag2: Bool;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                levelMap4 = null;
             } else {
-                get2 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (get2 != null) {
+            if (levelMap4 != null) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -100,7 +100,7 @@ class DoomBringer extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -109,11 +109,11 @@ class DoomBringer extends en.Mob {
         var levelMap3: LevelMap;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                levelMap4 = null;
             } else {
-                get2 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (get2 != null) {
+            if (levelMap4 != null) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -165,7 +165,7 @@ class DoomBringer extends en.Mob {
         return false;
     }, false, null);
         this.spr.get_anim().registerStateAnim("walk", 2, cast 1, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var arg0Yr: Float;
         var levelMap2: LevelMap;
@@ -175,11 +175,11 @@ class DoomBringer extends en.Mob {
         var flag3: Bool;
         if (this._level != null) {
             if (this._level == null) {
-                get2 = null;
+                levelMap4 = null;
             } else {
-                get2 = this._level.map;
+                levelMap4 = this._level.map;
             }
-            if (get2 != null) {
+            if (levelMap4 != null) {
                 if (this._level == null) {
                     levelMap = null;
                 } else {
@@ -240,13 +240,13 @@ class DoomBringer extends en.Mob {
         var anim: AnimManager = this.spr.get_anim();
         var value = ["land"];
         var list: Array<String> = ["idle", "walk"];
-        var value2: Null<Float> = 0.5;
-        if (value2 == null) {
-            value2 = 1.0;
+        var spd: Null<Float> = 0.5;
+        if (spd == null) {
+            spd = 1.0;
         }
         for (item in value) {
             for (item2 in list) {
-                anim.registerTransition(item, item2, "rise", value2, false, null);
+                anim.registerTransition(item, item2, "rise", spd, false, null);
             }
         }
     }
@@ -309,9 +309,9 @@ class DoomBringer extends en.Mob {
                 roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
             }
             if (roomAt2 != null) {
-                var n: Int;
+                var cellToRoom2: Int;
                 if (this._level == null) {
-                    n = -1;
+                    cellToRoom2 = -1;
                 } else {
                     var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
@@ -319,11 +319,11 @@ class DoomBringer extends en.Mob {
                     var cy2: Int;
                     cy2 = this.cy;
                     var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei ? levelMap3.cellToRoom[cx2 + cy2 * levelMap3.wid] : -1);
-                    n = cellToRoom;
+                    cellToRoom2 = cellToRoom;
                 }
-                var n2: Int;
+                var cellToRoom: Int;
                 if (e._level == null) {
-                    n2 = -1;
+                    cellToRoom = -1;
                 } else {
                     var levelMap4: LevelMap = (e._level == null ? null : e._level.map);
                     var eCx: Int;
@@ -331,42 +331,42 @@ class DoomBringer extends en.Mob {
                     var eCy: Int;
                     eCy = e.cy;
                     var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap4.wid && eCy >= 0 && eCy < levelMap4.hei ? levelMap4.cellToRoom[eCx + eCy * levelMap4.wid] : -1);
-                    n2 = cellToRoom2;
+                    cellToRoom = cellToRoom2;
                 }
-                flag = n == n2 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
+                flag = cellToRoom2 == cellToRoom || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
             } else {
                 flag = false;
             }
         } else {
             flag = false;
         }
-        var value: Float;
+        var dist: Float;
         if (flag) {
             if (e == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (e.cx + e.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
 
         var value5: Float;
         if (this.affects[33].length > 0) {
-            var value6: Float = this.cy - e.cy;
-            value5 = ((value6 < 0.0 ? -value6 : value6) <= 3.0 ? 0.75 : 0.4);
+            var dy: Float = this.cy - e.cy;
+            value5 = ((dy < 0.0 ? -dy : dy) <= 3.0 ? 0.75 : 0.4);
         } else {
             value5 = 1.0;
         }
-        return value <= (cast 15) * value5;
+        return dist <= (cast 15) * value5;
         } else {
             return false;
         }
@@ -385,8 +385,8 @@ class DoomBringer extends en.Mob {
                         if (this.lastSay != null) {
                             var cd2: tool.Cooldown = this.cd;
                             var cd3: tool.Cooldown = this.cd;
-                            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                             cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
@@ -399,8 +399,8 @@ class DoomBringer extends en.Mob {
                         if (this.lastSay != null) {
                             var cd4: tool.Cooldown = this.cd;
                             var cd5: tool.Cooldown = this.cd;
-                            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                            var frames2: Float = (get4 == null ? 0.0 : get4.frames);
+                            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                            var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                             cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
@@ -413,8 +413,8 @@ class DoomBringer extends en.Mob {
                         if (this.lastSay != null) {
                             var cd6: tool.Cooldown = this.cd;
                             var cd7: tool.Cooldown = this.cd;
-                            var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                            var frames3: Float = (get6 == null ? 0.0 : get6.frames);
+                            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                            var frames3: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                             cd6.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
@@ -446,9 +446,9 @@ class DoomBringer extends en.Mob {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -463,9 +463,9 @@ class DoomBringer extends en.Mob {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames2: Float = (get4 == null ? 0.0 : get4.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -480,9 +480,9 @@ class DoomBringer extends en.Mob {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames3: Float = (get6 == null ? 0.0 : get6.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames3: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd6.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -504,9 +504,9 @@ class DoomBringer extends en.Mob {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.ToolCdInst;
-                        get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -521,9 +521,9 @@ class DoomBringer extends en.Mob {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.ToolCdInst;
-                        get4 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames2: Float = (get4 == null ? 0.0 : get4.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd4.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -538,9 +538,9 @@ class DoomBringer extends en.Mob {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.ToolCdInst;
-                        get6 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames3: Float = (get6 == null ? 0.0 : get6.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames3: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd6.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);

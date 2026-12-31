@@ -42,9 +42,9 @@ class Freeze extends tool.Cooldown.Weapon {
                 if (n >= 0 && n < lMap.wid && ownerCy >= 0 && ownerCy < lMap.hei ? lMap.collisions[n + ownerCy * lMap.wid] & 1 != 0 : true) {
                     var n2: Int;
                     n2 = this.owner.cx + this.owner.dir * (d + 1);
-                    var n3: Int;
-                    n3 = this.owner.cy - 1;
-                    flag = !(n2 < 0 || n2 >= lMap.wid || n3 < 0 || n3 >= lMap.hei || lMap.collisions[n2 + n3 * lMap.wid] & 1 != 0);
+                    var aboveOwnerCy: Int;
+                    aboveOwnerCy = this.owner.cy - 1;
+                    flag = !(n2 < 0 || n2 >= lMap.wid || aboveOwnerCy < 0 || aboveOwnerCy >= lMap.hei || lMap.collisions[n2 + aboveOwnerCy * lMap.wid] & 1 != 0);
                 } else {
                     flag = true;
                 }
@@ -83,8 +83,8 @@ class Freeze extends tool.Cooldown.Weapon {
                 }
                 e2.addAllAffixesFrom(this.item);
                 var f: Float = e2.getDiminishingFactor(3, 1, 8, null);
-                var value2: Float = cast(super.get_curSkillInf().props.duration, Float) * f;
-                e2.setAffectS(23, value2);
+                var sec: Float = cast(super.get_curSkillInf().props.duration, Float) * f;
+                e2.setAffectS(23, sec);
                 if (f > 0.0) {
                     var e1Cd: tool.Cooldown;
                     e1Cd = e2.cd;

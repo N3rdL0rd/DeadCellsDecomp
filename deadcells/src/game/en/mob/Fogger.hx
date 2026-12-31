@@ -33,8 +33,8 @@ class Fogger extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/fogger.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.fogger_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/fogger.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.fogger_n));
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
     }
 
@@ -115,17 +115,17 @@ class Fogger extends en.Mob {
                         }
                         var flag: Bool;
                         if (!super.isOpponent(e)) {
-                            var value: Float;
+                            var distSq: Float;
                             if (e == null) {
-                                value = 99999.0;
+                                distSq = 99999.0;
                             } else {
-                                var value2: Float;
-                                value2 = this.cx + this.xr - (e.cx + e.xr);
-                                var value3: Float;
-                                value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                                value = value2 * value2 + value3 * value3;
+                                var dx: Float;
+                                dx = this.cx + this.xr - (e.cx + e.xr);
+                                var centerY: Float;
+                                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                                distSq = dx * dx + centerY * centerY;
                             }
-                            flag = value >= d2;
+                            flag = distSq >= d2;
                         } else {
                             flag = true;
                         }

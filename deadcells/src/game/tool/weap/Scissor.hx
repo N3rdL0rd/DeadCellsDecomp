@@ -122,19 +122,19 @@ class Scissor extends tool.Cooldown.Weapon {
                             this.owner._level.fx.scissorKillAnnounce((e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, 1);
                             this.owner._level.lAudio.playEvent(hxd.Res.sfx.weapon.scissors_Combo, null, null, null);
                             this.delayer.addS(null, function() {
-                            var get3: Rows.MobRow;
+                            var mobData: Rows.MobRow;
                             var flag: Bool;
                             var value: Null<Float>;
                             var value2: Null<Float>;
                             if (eMob._infos == null) {
-                                var get2: Rows.MobRow = Data.mob.byId.get(eMob.type);
-                                eMob._infos = get2;
+                                var mobData: Rows.MobRow = Data.mob.byId.get(eMob.type);
+                                eMob._infos = mobData;
                             }
                             var realWid: Int = eMob._infos.genTags & 1 << 2;
                             if (realWid == 0) {
                                 if (eMob._infos == null) {
-                                    get3 = Data.mob.byId.get(eMob.type);
-                                    eMob._infos = get3;
+                                    mobData = Data.mob.byId.get(eMob.type);
+                                    eMob._infos = mobData;
                                 }
                                 flag = eMob._infos.group == 4;
                             } else {
@@ -204,7 +204,7 @@ class Scissor extends tool.Cooldown.Weapon {
                 throw "Unknown group " + groupName2;
             }
             var currentGroup: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2));
-            var n: Int = (rtVisualChooser == null ? Std.random : rtVisualChooser)(currentGroup.frames.length);
+            var idx: Int = (rtVisualChooser == null ? Std.random : rtVisualChooser)(currentGroup.frames.length);
             if (rtVisualLibrary17 != null) {
                 if (rtVisualLibrary17.pages == null || rtVisualLibrary17.pages.length == 0) {
                     throw "sprite sheet has no backing texture, please generate one";
@@ -245,10 +245,10 @@ class Scissor extends tool.Cooldown.Weapon {
                 var groupName4: String;
                 groupName4 = ownerSpr.groupName;
                 var currentGroup3: LibGroup = (groupName4 == null ? lib3.currentGroup : lib3.groups.get(groupName4));
-                var frame: FrameData = (currentGroup3 == null ? null : currentGroup3.frames[n]);
+                var frame: FrameData = (currentGroup3 == null ? null : currentGroup3.frames[idx]);
                 ownerSpr.frameData = frame;
                 if (ownerSpr.frameData == null) {
-                    throw 'Unknown frame: ${ownerSpr.groupName}($n)';
+                    throw 'Unknown frame: ${ownerSpr.groupName}($idx)';
                 }
                 if (ownerSpr.rawTile == null) {
                     ownerSpr.rawTile = ownerSpr.lib.pages[ownerSpr.frameData.page].clone();
@@ -259,7 +259,7 @@ class Scissor extends tool.Cooldown.Weapon {
                     ownerSpr.onPageChange();
                 }
                 ownerSpr.lastPage = ownerSpr.frameData.page;
-                ownerSpr.setFrame(n);
+                ownerSpr.setFrame(idx);
             } else {
                 ownerSpr.setEmptyTexture();
             }
@@ -284,8 +284,8 @@ class Scissor extends tool.Cooldown.Weapon {
                         throw "Unknown group " + groupName5;
                     }
                     var currentGroup4: LibGroup = (groupName5 == null ? lib5.currentGroup : lib5.groups.get(groupName5));
-                    var n2: Int;
-                    n2 = (rtVisualChooser2 == null ? Std.random : rtVisualChooser2)(currentGroup4.frames.length);
+                    var idx: Int;
+                    idx = (rtVisualChooser2 == null ? Std.random : rtVisualChooser2)(currentGroup4.frames.length);
                     if (rtVisualLibrary95 != null) {
                         if (rtVisualLibrary95.pages == null || rtVisualLibrary95.pages.length == 0) {
                             throw "sprite sheet has no backing texture, please generate one";
@@ -326,10 +326,10 @@ class Scissor extends tool.Cooldown.Weapon {
                         var groupName7: String;
                         groupName7 = ownerSpr2.groupName;
                         var currentGroup6: LibGroup = (groupName7 == null ? lib7.currentGroup : lib7.groups.get(groupName7));
-                        var frame2: FrameData = (currentGroup6 == null ? null : currentGroup6.frames[n2]);
+                        var frame2: FrameData = (currentGroup6 == null ? null : currentGroup6.frames[idx]);
                         ownerSpr2.frameData = frame2;
                         if (ownerSpr2.frameData == null) {
-                            throw 'Unknown frame: ${ownerSpr2.groupName}($n2)';
+                            throw 'Unknown frame: ${ownerSpr2.groupName}($idx)';
                         }
                         if (ownerSpr2.rawTile == null) {
                             ownerSpr2.rawTile = ownerSpr2.lib.pages[ownerSpr2.frameData.page].clone();
@@ -340,7 +340,7 @@ class Scissor extends tool.Cooldown.Weapon {
                             ownerSpr2.onPageChange();
                         }
                         ownerSpr2.lastPage = ownerSpr2.frameData.page;
-                        ownerSpr2.setFrame(n2);
+                        ownerSpr2.setFrame(idx);
                     } else {
                         ownerSpr2.setEmptyTexture();
                     }

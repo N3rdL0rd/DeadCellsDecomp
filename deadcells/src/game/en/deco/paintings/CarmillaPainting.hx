@@ -125,9 +125,9 @@ class CarmillaEye {
         if (h.canBeDetected()) {
             var refX2: Float = this.refX;
             var posY2: Float = this.posY;
-            var value: Float = (h.cx + h.xr) * 24.0;
-            var value2: Float = (h.cy + h.yr) * 24.0 - h.hei * 0.5;
-            flag = Math.sqrt((value - refX2) * (value - refX2) + (value2 - posY2) * (value2 - posY2)) <= 240.0;
+            var hX: Float = (h.cx + h.xr) * 24.0;
+            var hCenterY: Float = (h.cy + h.yr) * 24.0 - h.hei * 0.5;
+            flag = Math.sqrt((hX - refX2) * (hX - refX2) + (hCenterY - posY2) * (hCenterY - posY2)) <= 240.0;
         } else {
             flag = false;
         }

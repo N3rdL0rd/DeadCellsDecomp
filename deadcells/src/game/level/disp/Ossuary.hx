@@ -125,9 +125,9 @@ class Ossuary extends BiomeDisp {
                     lmap2 = (cast this : Ossuary).lmap;
                     var zXmin: Int;
                     zXmin = z.xmin;
-                    var n: Int;
-                    n = z.ymax - thei;
-                    flag = (zXmin >= 0 && zXmin < lmap2.wid && n >= 0 && n < lmap2.hei ? lmap2.decoGrid[zXmin + n * lmap2.wid] : 0) & 65536 != 0;
+                    var diff: Int;
+                    diff = z.ymax - thei;
+                    flag = (zXmin >= 0 && zXmin < lmap2.wid && diff >= 0 && diff < lmap2.hei ? lmap2.decoGrid[zXmin + diff * lmap2.wid] : 0) & 65536 != 0;
                 } else {
                     flag = false;
                 }
@@ -137,9 +137,9 @@ class Ossuary extends BiomeDisp {
                     lmap3 = (cast this : Ossuary).lmap;
                     var zXmin2: Int;
                     zXmin2 = z.xmin;
-                    var n2: Int;
-                    n2 = z.ymax - 1;
-                    flag2 = (zXmin2 >= 0 && zXmin2 < lmap3.wid && n2 >= 0 && n2 < lmap3.hei ? lmap3.decoGrid[zXmin2 + n2 * lmap3.wid] : 0) & 65536 != 0;
+                    var prevYmax: Int;
+                    prevYmax = z.ymax - 1;
+                    flag2 = (zXmin2 >= 0 && zXmin2 < lmap3.wid && prevYmax >= 0 && prevYmax < lmap3.hei ? lmap3.decoGrid[zXmin2 + prevYmax * lmap3.wid] : 0) & 65536 != 0;
                 } else {
                     flag2 = false;
                 }
@@ -223,11 +223,11 @@ class Ossuary extends BiomeDisp {
                 if (min3 >= 2) {
                     var lmap4: LevelMap;
                     lmap4 = (cast this : Ossuary).lmap;
-                    var n4: Int;
-                    n4 = z.xmax - 1;
-                    var n5: Int;
-                    n5 = z.ymax - thei;
-                    flag3 = (n4 >= 0 && n4 < lmap4.wid && n5 >= 0 && n5 < lmap4.hei ? lmap4.decoGrid[n4 + n5 * lmap4.wid] : 0) & 65536 != 0;
+                    var prevXmax: Int;
+                    prevXmax = z.xmax - 1;
+                    var diff: Int;
+                    diff = z.ymax - thei;
+                    flag3 = (prevXmax >= 0 && prevXmax < lmap4.wid && diff >= 0 && diff < lmap4.hei ? lmap4.decoGrid[prevXmax + diff * lmap4.wid] : 0) & 65536 != 0;
                 } else {
                     flag3 = false;
                 }
@@ -235,11 +235,11 @@ class Ossuary extends BiomeDisp {
                 if (flag3) {
                     var lmap5: LevelMap;
                     lmap5 = (cast this : Ossuary).lmap;
-                    var n6: Int;
-                    n6 = z.xmax - 1;
-                    var n7: Int;
-                    n7 = z.ymax - 1;
-                    flag4 = (n6 >= 0 && n6 < lmap5.wid && n7 >= 0 && n7 < lmap5.hei ? lmap5.decoGrid[n6 + n7 * lmap5.wid] : 0) & 65536 != 0;
+                    var prevXmax: Int;
+                    prevXmax = z.xmax - 1;
+                    var prevYmax: Int;
+                    prevYmax = z.ymax - 1;
+                    flag4 = (prevXmax >= 0 && prevXmax < lmap5.wid && prevYmax >= 0 && prevYmax < lmap5.hei ? lmap5.decoGrid[prevXmax + prevYmax * lmap5.wid] : 0) & 65536 != 0;
                 } else {
                     flag4 = false;
                 }
@@ -324,11 +324,11 @@ class Ossuary extends BiomeDisp {
                 if (min4 >= 2) {
                     var lmap6: LevelMap;
                     lmap6 = (cast this : Ossuary).lmap;
-                    var n9: Int;
-                    n9 = z.xmax - 1;
-                    var n10: Int;
-                    n10 = z.ymax - thei;
-                    flag5 = (n9 >= 0 && n9 < lmap6.wid && n10 >= 0 && n10 < lmap6.hei ? lmap6.decoGrid[n9 + n10 * lmap6.wid] : 0) & 65536 != 0;
+                    var prevXmax: Int;
+                    prevXmax = z.xmax - 1;
+                    var diff: Int;
+                    diff = z.ymax - thei;
+                    flag5 = (prevXmax >= 0 && prevXmax < lmap6.wid && diff >= 0 && diff < lmap6.hei ? lmap6.decoGrid[prevXmax + diff * lmap6.wid] : 0) & 65536 != 0;
                 } else {
                     flag5 = false;
                 }
@@ -336,11 +336,11 @@ class Ossuary extends BiomeDisp {
                 if (flag5) {
                     var lmap7: LevelMap;
                     lmap7 = (cast this : Ossuary).lmap;
-                    var n11: Int;
-                    n11 = z.xmax - 1;
-                    var n12: Int;
-                    n12 = z.ymax - 1;
-                    flag6 = (n11 >= 0 && n11 < lmap7.wid && n12 >= 0 && n12 < lmap7.hei ? lmap7.decoGrid[n11 + n12 * lmap7.wid] : 0) & 65536 != 0;
+                    var prevXmax: Int;
+                    prevXmax = z.xmax - 1;
+                    var prevYmax: Int;
+                    prevYmax = z.ymax - 1;
+                    flag6 = (prevXmax >= 0 && prevXmax < lmap7.wid && prevYmax >= 0 && prevYmax < lmap7.hei ? lmap7.decoGrid[prevXmax + prevYmax * lmap7.wid] : 0) & 65536 != 0;
                 } else {
                     flag6 = false;
                 }
@@ -426,9 +426,9 @@ class Ossuary extends BiomeDisp {
                     lmap8 = (cast this : Ossuary).lmap;
                     var zXmin3: Int;
                     zXmin3 = z.xmin;
-                    var n14: Int;
-                    n14 = z.ymax - thei;
-                    flag7 = (zXmin3 >= 0 && zXmin3 < lmap8.wid && n14 >= 0 && n14 < lmap8.hei ? lmap8.decoGrid[zXmin3 + n14 * lmap8.wid] : 0) & 65536 != 0;
+                    var diff: Int;
+                    diff = z.ymax - thei;
+                    flag7 = (zXmin3 >= 0 && zXmin3 < lmap8.wid && diff >= 0 && diff < lmap8.hei ? lmap8.decoGrid[zXmin3 + diff * lmap8.wid] : 0) & 65536 != 0;
                 } else {
                     flag7 = false;
                 }
@@ -438,9 +438,9 @@ class Ossuary extends BiomeDisp {
                     lmap9 = (cast this : Ossuary).lmap;
                     var zXmin4: Int;
                     zXmin4 = z.xmin;
-                    var n15: Int;
-                    n15 = z.ymax - 1;
-                    flag8 = (zXmin4 >= 0 && zXmin4 < lmap9.wid && n15 >= 0 && n15 < lmap9.hei ? lmap9.decoGrid[zXmin4 + n15 * lmap9.wid] : 0) & 65536 != 0;
+                    var prevYmax: Int;
+                    prevYmax = z.ymax - 1;
+                    flag8 = (zXmin4 >= 0 && zXmin4 < lmap9.wid && prevYmax >= 0 && prevYmax < lmap9.hei ? lmap9.decoGrid[zXmin4 + prevYmax * lmap9.wid] : 0) & 65536 != 0;
                 } else {
                     flag8 = false;
                 }
@@ -688,19 +688,19 @@ class Ossuary extends BiomeDisp {
         var wallUsed: DecoFlag = DecoFlag.WallUsed;
         var zXmin: Int = z.xmin;
         var zYmin: Int = z.ymin;
-        var n2: Int = z.xmax - z.xmin;
-        var n3: Int = z.ymax - z.ymin;
-        for (i2 in 0...n3) {
-            for (i3 in 0...n2) {
-                var n4: Int;
-                n4 = zXmin + i3 + (zYmin + i2) * lmap.wid;
+        var diff: Int = z.xmax - z.xmin;
+        var diff2: Int = z.ymax - z.ymin;
+        for (i2 in 0...diff2) {
+            for (i3 in 0...diff) {
+                var idx: Int;
+                idx = zXmin + i3 + (zYmin + i2) * lmap.wid;
                 var decoGrid: Array<Int>;
                 decoGrid = lmap.decoGrid;
                 var n5: Int;
                 n5 = 1 << Type.enumIndex(wallUsed);
                 var varrmw: Int;
-                varrmw = decoGrid[n4];
-                decoGrid[n4] = varrmw | n5;
+                varrmw = decoGrid[idx];
+                decoGrid[idx] = varrmw | n5;
             }
         }
     }
@@ -865,17 +865,17 @@ class Ossuary extends BiomeDisp {
                 var hasCollEq3: Bool;
                 if (flag3) {
                     var lmap9: LevelMap = this.lmap;
-                    var n2: Int = cx + 1;
-                    hasCollEq3 = lmap9.hasCollEq(n2, cy + 1, 225, 1);
+                    var rightCx: Int = cx + 1;
+                    hasCollEq3 = lmap9.hasCollEq(rightCx, cy + 1, 225, 1);
                 } else {
                     hasCollEq3 = false;
                 }
                 var flag4: Bool;
                 if (hasCollEq3) {
                     var lmap10: LevelMap = this.lmap;
-                    var n3: Int = cx + 1;
+                    var rightCx: Int = cx + 1;
                     var rpNext = cy + 1;
-                    flag4 = !(n3 >= 0 && n3 < lmap10.wid && rpNext >= 0 && rpNext < lmap10.hei && lmap10.collisions[n3 + rpNext * lmap10.wid] & 64 != 0);
+                    flag4 = !(rightCx >= 0 && rightCx < lmap10.wid && rpNext >= 0 && rpNext < lmap10.hei && lmap10.collisions[rightCx + rpNext * lmap10.wid] & 64 != 0);
                 } else {
                     flag4 = false;
                 }

@@ -264,12 +264,12 @@ class VaniaTorch extends Entity {
         var drop: en.inter.ItemDrop;
         var legendAffixes: Array<{ var affix: String; }>;
         var n: Int;
-        var n2: Int;
+        var idx: Int;
         var affix: { var affix: String; };
         var n3: Int;
-        var n4: Int;
+        var idx2: Int;
         var n5: Int;
-        var n6: Int;
+        var idx3: Int;
         super.kill();
         if (this.customLoot != null) {
             var toLowerCase: String = this.customLoot.toLowerCase();
@@ -310,9 +310,9 @@ class VaniaTorch extends Entity {
                             if (n >= legendAffixes.length) {
                                 break;
                             }
-                            n2 = n;
+                            idx = n;
                             n++;
-                            affix = legendAffixes[n2];
+                            affix = legendAffixes[idx];
                             item.addAffix(affix.affix, true);
                         }
                     }
@@ -330,9 +330,9 @@ class VaniaTorch extends Entity {
                             if (n3 >= legendAffixes.length) {
                                 break;
                             }
-                            n4 = n3;
+                            idx2 = n3;
                             n3++;
-                            affix = legendAffixes[n4];
+                            affix = legendAffixes[idx2];
                             item.addAffix(affix.affix, true);
                         }
                     }
@@ -350,9 +350,9 @@ class VaniaTorch extends Entity {
                             if (n5 >= legendAffixes.length) {
                                 break;
                             }
-                            n6 = n5;
+                            idx3 = n5;
                             n5++;
-                            affix = legendAffixes[n6];
+                            affix = legendAffixes[idx3];
                             item.addAffix(affix.affix, true);
                         }
                     }

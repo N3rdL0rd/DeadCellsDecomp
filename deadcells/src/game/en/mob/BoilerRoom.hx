@@ -90,7 +90,7 @@ class BoilerRoom extends en.Mob {
             return this.animPositionY;
         }
         if (!super.hasSkillCharging() && !super.aiLocked() && !this.isCrawling() && this.aTarget != null) {
-            var value: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
@@ -99,11 +99,11 @@ class BoilerRoom extends en.Mob {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            return value + cast(propsBounceMagnitude, Float) * Math.cos(t2 * cast(this._infos.props.bounceFrequence, Float) * 2.0);
+            return centerY + cast(propsBounceMagnitude, Float) * Math.cos(t2 * cast(this._infos.props.bounceFrequence, Float) * 2.0);
         }
-        var value2: Float;
+        var centerY: Float;
         if (!super.hasSkillCharging() && !super.aiLocked() && !this.isCrawling()) {
-            value2 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
@@ -115,7 +115,7 @@ class BoilerRoom extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        return value2 + cast(propsBounceMagnitude2, Float) * Math.cos(t3 * cast(this._infos.props.bounceFrequence, Float));
+        return centerY + cast(propsBounceMagnitude2, Float) * Math.cos(t3 * cast(this._infos.props.bounceFrequence, Float));
     }
 
     public override function get_globalUiX(): Float {
@@ -145,11 +145,11 @@ class BoilerRoom extends en.Mob {
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        var n: Int = -16777216 | cast(this._infos.props.color, Int);
+        var inner: Int = -16777216 | cast(this._infos.props.color, Int);
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        super.setGlowColor(n, -16777216 | cast(this._infos.props.color2, Int), null, null);
+        super.setGlowColor(inner, -16777216 | cast(this._infos.props.color2, Int), null, null);
         this.path = ([] : Array<tool.CPoint>);
         this.moveTo = null;
         this.targetPoint = null;
@@ -175,14 +175,14 @@ class BoilerRoom extends en.Mob {
 
     public function updateIsInCeilingState(): Void {
         var hasColl: Bool;
-        var map2: LevelMap = this._level.map;
+        var levelMap: LevelMap = this._level.map;
         var cx2: Int = this.cx;
-        var n: Int = this.cy + 1;
-        if (map2.hasColl(cx2, n)) {
-            var map3: LevelMap = this._level.map;
+        var belowCy: Int = this.cy + 1;
+        if (levelMap.hasColl(cx2, belowCy)) {
+            var levelMap: LevelMap = this._level.map;
             var cx3: Int = this.cx;
-            var n2: Int = this.cy - 1;
-            hasColl = map3.hasColl(cx3, n2);
+            var aboveCy: Int = this.cy - 1;
+            hasColl = levelMap.hasColl(cx3, aboveCy);
         } else {
             hasColl = false;
         }
@@ -198,7 +198,7 @@ class BoilerRoom extends en.Mob {
                 eye3.parent.removeChild(eye3);
             }
         }
-        var get2: SpriteLib = Assets.lib.get("atlas/boilerroom.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/boilerroom.atlas");
         var n: Null<Int> = 0;
         var centerFactorX: Null<Float> = 0.5;
         var centerFactorY: Null<Float> = 0.5;
@@ -211,7 +211,7 @@ class BoilerRoom extends en.Mob {
         if (n == null) {
             n = 0;
         }
-        var hSprite: HSprite = new HSprite(get2, "fxEyeGlow", n);
+        var hSprite: HSprite = new HSprite(lib, "fxEyeGlow", n);
         if (null != null) {
             null.addChild(hSprite);
         }
@@ -314,11 +314,11 @@ class BoilerRoom extends en.Mob {
     public override function initGfx(): Void {
         super.initGfx();
         if (this.black) {
-            var get2: SpriteLib = Assets.lib.get("atlas/blackboilerroom.atlas");
-            super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.blackboilerroom_n));
+            var lib: SpriteLib = Assets.lib.get("atlas/blackboilerroom.atlas");
+            super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.blackboilerroom_n));
         } else {
-            var get3: SpriteLib = Assets.lib.get("atlas/boilerroom.atlas");
-            super.initSprite(get3, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.boilerroom_n));
+            var lib: SpriteLib = Assets.lib.get("atlas/boilerroom.atlas");
+            super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.boilerroom_n));
         }
         var spr: HSprite = this.spr;
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
@@ -528,11 +528,11 @@ class BoilerRoom extends en.Mob {
                                     value11 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertUp.y;
                                 }
                             }
-                            var value12: Float;
-                            value12 = (entity.cx + entity.xr) * 24.0;
-                            var value13: Float;
-                            value13 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
-                            flag = (value10 - value12) * (value10 - value12) + (value11 - value13) * (value11 - value13) <= (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + entity.radius) * (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + entity.radius);
+                            var entityX: Float;
+                            entityX = (entity.cx + entity.xr) * 24.0;
+                            var entityCenterY: Float;
+                            entityCenterY = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
+                            flag = (value10 - entityX) * (value10 - entityX) + (value11 - entityCenterY) * (value11 - entityCenterY) <= (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + entity.radius) * (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + entity.radius);
                         } else {
                             var value14: Float;
                             if (areaVertUp.relativeTo == null) {
@@ -803,9 +803,9 @@ class BoilerRoom extends en.Mob {
                                     value26 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertUp.y;
                                 }
                             }
-                            var value27: Float = (o.cx + o.xr) * 24.0;
-                            var value28: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
-                            flag9 = (value25 - value27) * (value25 - value27) + (value26 - value28) * (value26 - value28) <= (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + o.radius);
+                            var oX: Float = (o.cx + o.xr) * 24.0;
+                            var oCenterY: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                            flag9 = (value25 - oX) * (value25 - oX) + (value26 - oCenterY) * (value26 - oCenterY) <= (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                         } else {
                             var value29: Float;
                             if (areaVertUp.relativeTo == null) {
@@ -1069,11 +1069,11 @@ class BoilerRoom extends en.Mob {
                                     value11 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertBot.y;
                                 }
                             }
-                            var value12: Float;
-                            value12 = (entity.cx + entity.xr) * 24.0;
-                            var value13: Float;
-                            value13 = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
-                            flag = (value10 - value12) * (value10 - value12) + (value11 - value13) * (value11 - value13) <= (areaVertBot.widPx / 24.0 * 24.0 * 0.5 + entity.radius) * (areaVertBot.widPx / 24.0 * 24.0 * 0.5 + entity.radius);
+                            var entityX: Float;
+                            entityX = (entity.cx + entity.xr) * 24.0;
+                            var entityCenterY: Float;
+                            entityCenterY = (entity.cy + entity.yr) * 24.0 - entity.hei * 0.5;
+                            flag = (value10 - entityX) * (value10 - entityX) + (value11 - entityCenterY) * (value11 - entityCenterY) <= (areaVertBot.widPx / 24.0 * 24.0 * 0.5 + entity.radius) * (areaVertBot.widPx / 24.0 * 24.0 * 0.5 + entity.radius);
                         } else {
                             var value14: Float;
                             if (areaVertBot.relativeTo == null) {
@@ -1166,8 +1166,8 @@ class BoilerRoom extends en.Mob {
                 var groundY: Int = levelMap.getGroundY(this.cx, this.cy);
                 var targetSprPosY: Float = this.get_targetSprPosY();
                 var this3: en.mob.BoilerRoom = this;
-                var value33: Float = cast(inf.props.height, Float) * 24.0;
-                this3.bodyHitPositionY = Math.min(groundY * 24, targetSprPosY + value33);
+                var heightPx: Float = cast(inf.props.height, Float) * 24.0;
+                this3.bodyHitPositionY = Math.min(groundY * 24, targetSprPosY + heightPx);
                 var cd: Float = inf.charge - inf.charge * cast(inf.props.stayDuration, Float);
                 this.tw.createS(this.animPositionY, this.bodyHitPositionY, TType.TElasticBoth, cd);
                 this.hasCCTarget = true;
@@ -1302,11 +1302,11 @@ class BoilerRoom extends en.Mob {
             this._level.viewport.shakeS(0.5, 0.3, 0.3);
             var currentCX: Int = Std.int(this.get_targetSprPosX() * 0.041666666666666664);
             var currentCY: Int = Std.int(this.get_targetSprPosY() * 0.041666666666666664);
-            var map2: LevelMap = this._level.map;
+            var levelMap: LevelMap = this._level.map;
             var hasColl: Bool;
-            if (!(map2.hasColl(currentCX, currentCY))) {
-                var map3: LevelMap = this._level.map;
-                hasColl = map3.hasColl(currentCX, currentCY + 1);
+            if (!(levelMap.hasColl(currentCX, currentCY))) {
+                var levelMap: LevelMap = this._level.map;
+                hasColl = levelMap.hasColl(currentCX, currentCY + 1);
             } else {
                 hasColl = true;
             }
@@ -1411,9 +1411,9 @@ class BoilerRoom extends en.Mob {
                     roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
                 }
                 if (roomAt2 != null) {
-                    var n: Int;
+                    var cellToRoom2: Int;
                     if (this._level == null) {
-                        n = -1;
+                        cellToRoom2 = -1;
                     } else {
                         var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
                         var cx2: Int;
@@ -1421,11 +1421,11 @@ class BoilerRoom extends en.Mob {
                         var cy2: Int;
                         cy2 = this.cy;
                         var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap3.wid && cy2 >= 0 && cy2 < levelMap3.hei ? levelMap3.cellToRoom[cx2 + cy2 * levelMap3.wid] : -1);
-                        n = cellToRoom;
+                        cellToRoom2 = cellToRoom;
                     }
-                    var n2: Int;
+                    var cellToRoom: Int;
                     if (e._level == null) {
-                        n2 = -1;
+                        cellToRoom = -1;
                     } else {
                         var levelMap4: LevelMap = (e._level == null ? null : e._level.map);
                         var eCx: Int;
@@ -1433,9 +1433,9 @@ class BoilerRoom extends en.Mob {
                         var eCy: Int;
                         eCy = e.cy;
                         var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap4.wid && eCy >= 0 && eCy < levelMap4.hei ? levelMap4.cellToRoom[eCx + eCy * levelMap4.wid] : -1);
-                        n2 = cellToRoom2;
+                        cellToRoom = cellToRoom2;
                     }
-                    flag = n == n2 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
+                    flag = cellToRoom2 == cellToRoom || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
                 } else {
                     flag = false;
                 }
@@ -1445,29 +1445,29 @@ class BoilerRoom extends en.Mob {
         } else {
             flag = false;
         }
-        var value: Float;
+        var dist: Float;
         if (flag) {
             if (e == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (e.cx + e.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
 
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
-        return value <= (cast 15) * cast(this._infos.props.range, Float);
+        return dist <= (cast 15) * cast(this._infos.props.range, Float);
         } else {
             return false;
         }
@@ -1481,9 +1481,9 @@ class BoilerRoom extends en.Mob {
             var boilerRoomNavigationInstance: tool.BoilerRoomNavigation = tool.BoilerRoomNavigation.instance;
             var cy2: Int = this.cy;
             var aTargetCy: Int = this.aTarget.cy;
-            var n: Int = Std.int(Math.abs(this.cx - this.aTarget.cx));
-            var n2: Int = Std.int(Math.abs(cy2 - aTargetCy));
-            var n3: Int = (n != 0 && n2 != 0 ? Std.int(10.0 * Math.sqrt(n * n + n2 * n2)) : 10 * (n + n2));
+            var absDx: Int = Std.int(Math.abs(this.cx - this.aTarget.cx));
+            var absDiff: Int = Std.int(Math.abs(cy2 - aTargetCy));
+            var n3: Int = (absDx != 0 && absDiff != 0 ? Std.int(10.0 * Math.sqrt(absDx * absDx + absDiff * absDiff)) : 10 * (absDx + absDiff));
             if (n3 > 250) {
                 tool.BoilerRoomNavigation.instance.cancelPathRequest(this);
                 var path: Array<tool.CPoint>;
@@ -1580,12 +1580,12 @@ class BoilerRoom extends en.Mob {
                                     value3 = (o1Cx2 + o2.xr) * 24.0;
                                     var o1Radius: Float;
                                     o1Radius = o2.radius;
-                                    var value4: Float;
-                                    value4 = value3 - o2.radius;
+                                    var diff: Float;
+                                    diff = value3 - o2.radius;
                                     var widPx2: Float;
                                     widPx2 = areaVertUp.widPx;
                                     var flag2: Bool;
-                                    if (value >= value4 - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                    if (value >= diff - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                         var value5: Float;
                                         if (areaVertUp.relativeTo == null) {
                                             value5 = areaVertUp.x;
@@ -1770,12 +1770,12 @@ class BoilerRoom extends en.Mob {
                                     value23 = (o1Cx6 + o2.xr) * 24.0;
                                     var o1Radius3: Float;
                                     o1Radius3 = o2.radius;
-                                    var value24: Float;
-                                    value24 = value23 - o2.radius;
+                                    var diff: Float;
+                                    diff = value23 - o2.radius;
                                     var widPx6: Float;
                                     widPx6 = areaVertUp.widPx;
                                     var flag4: Bool;
-                                    if (value21 >= value24 - areaVertUp.widPx * 0.5) {
+                                    if (value21 >= diff - areaVertUp.widPx * 0.5) {
                                         var value25: Float;
                                         if (areaVertUp.relativeTo == null) {
                                             value25 = areaVertUp.x;
@@ -2018,11 +2018,11 @@ class BoilerRoom extends en.Mob {
                                     value50 = value49 + o2.radius;
                                     var widPx9: Float;
                                     widPx9 = areaVertUp.widPx;
-                                    var value51: Float;
-                                    value51 = areaVertUp.widPx / 24.0;
+                                    var wid: Float;
+                                    wid = areaVertUp.widPx / 24.0;
                                     var o1Radius6: Float;
                                     o1Radius6 = o2.radius;
-                                    flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + o2.radius);
+                                    flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (wid * 24.0 * 0.5 + o2.radius);
                                 } else {
                                     var value52: Float;
                                     if (areaVertUp.relativeTo == null) {
@@ -2225,71 +2225,71 @@ class BoilerRoom extends en.Mob {
                     if (flag) {
                         var is2: Bool;
                         var tr0_var361_2: Bool;
-                        var tr0_var9: level.LevelMap;
-                        var tr0_var129: level.LevelMap;
-                        var tr0_var16: level.LevelMap;
-                        var tr0_var215: level.LevelMap;
-                        var tr0_var41: level.LevelTypes.SpotFlags;
-                        var tr0_var231: level.LevelMap;
-                        var tr0_var35: level.LevelMap;
-                        var tr0_var322: level.LevelMap;
-                        var tr0_var332: level.LevelTypes.SpotFlags;
+                        var levelMap: level.LevelMap;
+                        var levelMap2: level.LevelMap;
+                        var levelMap3: level.LevelMap;
+                        var levelMap4: level.LevelMap;
+                        var fastSpot: level.LevelTypes.SpotFlags;
+                        var levelMap5: level.LevelMap;
+                        var levelMap6: level.LevelMap;
+                        var levelMap7: level.LevelMap;
+                        var fastSpot2: level.LevelTypes.SpotFlags;
                         var tr0_var354: Int;
-                        var tr0_var364: level.LevelMap;
-                        var tr0_var397: level.LevelMap;
-                        var tr0_var451: level.LevelMap;
-                        var tr0_var461: level.LevelTypes.SpotFlags;
-                        var tr0_var480: level.LevelMap;
-                        var tr0_var516: level.LevelMap;
-                        var tr0_var573: level.LevelMap;
-                        var tr0_var584: level.LevelTypes.SpotFlags;
+                        var levelMap8: level.LevelMap;
+                        var levelMap9: level.LevelMap;
+                        var levelMap10: level.LevelMap;
+                        var fastSpot3: level.LevelTypes.SpotFlags;
+                        var levelMap11: level.LevelMap;
+                        var levelMap12: level.LevelMap;
+                        var levelMap13: level.LevelMap;
+                        var fastSpot4: level.LevelTypes.SpotFlags;
                         var tr0_var615: Int;
                         var tr0_rtFlag0:Bool = false;
                         var tr0_rtLimit0:Null<Int> = null;
                         var tr0_rtOwner0:Entity = this;
-                        var tr0_var13: Bool;
+                        var hasColl: Bool;
                         if (Std.is(o2, en.inter.Door) || Std.is(o2, en.active.EtheralDoorSocle)) {
                             if (this._level == null) {
-                                tr0_var9 = null;
+                                levelMap = null;
                             } else {
-                                tr0_var9 = this._level.map;
+                                levelMap = this._level.map;
                             }
                             var tr0_eCx: Int = o2.cx;
                             var tr0_eCy: Int = o2.cy;
-                            tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                            hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
                         } else {
-                            tr0_var13 = false;
+                            hasColl = false;
                         }
-                        if (tr0_var13) {
+                        if (hasColl) {
                             tr0_var361_2 = this.sightCheckCase(o2.cx - 1, o2.cy, (null : Null<Int>)) || this.sightCheckCase(o2.cx + 1, o2.cy, (null : Null<Int>));
                         } else {
-                            var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                            var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                            var tr0_var115: Int = Std.int((o2.cx + o2.xr) * 24.0 / 24.0);
-                            var tr0_var126: Int = Std.int(((o2.cy + o2.yr) * 24.0 - o2.hei * 0.5) / 24.0);
+                            var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                            var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                            var oCx: Int = Std.int((o2.cx + o2.xr) * 24.0 / 24.0);
+                            var oCenterCy: Int = Std.int(((o2.cy + o2.yr) * 24.0 - o2.hei * 0.5) / 24.0);
                             if (tr0_rtLimit0 != null) {
-                                var tr0_var127: Int = tr0_var95;
-                                var tr0_var29: Int = tr0_var106;
-                                var tr0_var30: Int = tr0_var115;
-                                var tr0_var31: Int = tr0_var126;
+                                var tr0_var127: Int = cx;
+                                var tr0_var29: Int = centerCy;
+                                var tr0_var30: Int = oCx;
+                                var tr0_var31: Int = oCenterCy;
                                 if ((this : Entity)._level == null) {
-                                    tr0_var129 = null;
+                                    levelMap2 = null;
                                 } else {
-                                    tr0_var129 = (this : Entity)._level.map;
+                                    levelMap2 = (this : Entity)._level.map;
                                 }
                                 var tr0_var37: Bool;
-                                if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                                if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                     if (tr0_rtFlag0) {
                                         if ((this : Entity)._level == null) {
-                                            tr0_var16 = null;
+                                            levelMap3 = null;
                                         } else {
-                                            tr0_var16 = (this : Entity)._level.map;
+                                            levelMap3 = (this : Entity)._level.map;
                                         }
-                                        if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                            if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                                if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                                    var tr0_rtIndex = tr0_var106 - 1;
-                                                    tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                                        if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                            if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                                if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                                    var tr0_rtIndex = centerCy - 1;
+                                                    tr0_var37 = cx >= 0 && cx < levelMap3.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap3.hei && levelMap3.collisions[cx + (tr0_rtIndex) * levelMap3.wid] & 512 != 0;
                                                 } else {
                                                     tr0_var37 = true;
                                                 }
@@ -2308,17 +2308,17 @@ class BoilerRoom extends en.Mob {
                                 var tr0_var40: Bool;
                                 if (!tr0_var37) {
                                     if ((this : Entity)._level == null) {
-                                        tr0_var215 = null;
+                                        levelMap4 = null;
                                     } else {
-                                        tr0_var215 = (this : Entity)._level.map;
+                                        levelMap4 = (this : Entity)._level.map;
                                     }
                                     var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                                    var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                                    if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                                    var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                                    if (cellIdx >= levelMap4.fastSpots.length) {
                                         tr0_var40 = false;
                                     } else {
-                                        tr0_var41 = tr0_var215.fastSpots[tr0_var220];
-                                        if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                        fastSpot = levelMap4.fastSpots[cellIdx];
+                                        if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                                     }
                                 } else {
                                     tr0_var40 = true;
@@ -2326,23 +2326,23 @@ class BoilerRoom extends en.Mob {
                                 var tr0_var341: Bool;
                                 if (tr0_var40) {
                                     if ((this : Entity)._level == null) {
-                                        tr0_var231 = null;
+                                        levelMap5 = null;
                                     } else {
-                                        tr0_var231 = (this : Entity)._level.map;
+                                        levelMap5 = (this : Entity)._level.map;
                                     }
                                     var tr0_var44: Bool;
-                                    if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                                    if (!(oCx >= 0 && oCx < levelMap5.wid && oCenterCy >= 0 && oCenterCy < levelMap5.hei) || levelMap5.hasColl(oCx, oCenterCy) && levelMap5.collisions[oCx + oCenterCy * levelMap5.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
                                             if ((this : Entity)._level == null) {
-                                                tr0_var35 = null;
+                                                levelMap6 = null;
                                             } else {
-                                                tr0_var35 = (this : Entity)._level.map;
+                                                levelMap6 = (this : Entity)._level.map;
                                             }
-                                            if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                                if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                                    if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                                        var tr0_rtIndex = tr0_var126 - 1;
-                                                        tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                            if (oCx >= 0 && oCx < levelMap6.wid && oCenterCy >= 0 && oCenterCy < levelMap6.hei) {
+                                                if (levelMap6.collisions[oCx + oCenterCy * levelMap6.wid] & 8 != 0) {
+                                                    if (levelMap6.hasColl(oCx, oCenterCy + 1)) {
+                                                        var tr0_rtIndex = oCenterCy - 1;
+                                                        tr0_var44 = oCx >= 0 && oCx < levelMap6.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap6.hei && levelMap6.collisions[oCx + (tr0_rtIndex) * levelMap6.wid] & 512 != 0;
                                                     } else {
                                                         tr0_var44 = true;
                                                     }
@@ -2361,17 +2361,17 @@ class BoilerRoom extends en.Mob {
                                     var tr0_var45: Bool;
                                     if (!tr0_var44) {
                                         if ((this : Entity)._level == null) {
-                                            tr0_var322 = null;
+                                            levelMap7 = null;
                                         } else {
-                                            tr0_var322 = (this : Entity)._level.map;
+                                            levelMap7 = (this : Entity)._level.map;
                                         }
                                         var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                                        var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                                        if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                                        var cellIdx: Int = oCx + oCenterCy * levelMap7.wid;
+                                        if (cellIdx >= levelMap7.fastSpots.length) {
                                             tr0_var45 = false;
                                         } else {
-                                            tr0_var332 = tr0_var322.fastSpots[tr0_var327];
-                                            if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                            fastSpot2 = levelMap7.fastSpots[cellIdx];
+                                            if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                                         }
                                     } else {
                                         tr0_var45 = true;
@@ -2383,16 +2383,16 @@ class BoilerRoom extends en.Mob {
                                 if (tr0_var341) {
                                     tr0_var361_2 = false;
                                 } else {
-                                    var tr0_var344: Int = tr0_var126 - tr0_var106;
-                                    var tr0_var345: Int = tr0_var115 - tr0_var95;
-                                    var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                                    var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                                    var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                                    var diff: Int = oCenterCy - centerCy;
+                                    var diff2: Int = oCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var tr0_var350: Bool = absDiff > absDiff2;
                                     if (tr0_var350) {
-                                        tr0_var127 = tr0_var106;
-                                        tr0_var29 = tr0_var95;
-                                        tr0_var30 = tr0_var126;
-                                        tr0_var31 = tr0_var115;
+                                        tr0_var127 = centerCy;
+                                        tr0_var29 = cx;
+                                        tr0_var30 = oCenterCy;
+                                        tr0_var31 = oCx;
                                     }
                                     if (tr0_var30 < tr0_var127) {
                                         var tr0_var351: Int = tr0_var127;
@@ -2402,34 +2402,34 @@ class BoilerRoom extends en.Mob {
                                         tr0_var29 = tr0_var31;
                                         tr0_var31 = tr0_var352;
                                     }
-                                    var tr0_var353: Int = tr0_var30 - tr0_var127;
-                                    var tr0_var354: Int = tr0_var31 - tr0_var29;
-                                    var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                                    var tr0_var356: Int = Math.floor(tr0_var356T);
-                                    var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                                    var diff3: Int = tr0_var30 - tr0_var127;
+                                    var diff4: Int = tr0_var31 - tr0_var29;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var tr0_var360: Int = Math.floor(diff3 / 2.0);
                                     var tr0_var49: Int = tr0_var29;
                                     var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                                     var tr0_var361: Bool = true;
                                     if (tr0_var350) {
-                                        for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
+                                        for (i in tr0_var127...(tr0_var30 + 1)) {
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var364 = null;
+                                                levelMap8 = null;
                                             } else {
-                                                tr0_var364 = tr0_rtOwner0._level.map;
+                                                levelMap8 = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var58: Bool;
-                                            if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                            if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
                                                     if (tr0_rtOwner0._level == null) {
-                                                        tr0_var397 = null;
+                                                        levelMap9 = null;
                                                     } else {
-                                                        tr0_var397 = tr0_rtOwner0._level.map;
+                                                        levelMap9 = tr0_rtOwner0._level.map;
                                                     }
-                                                    if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                                        if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                            if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                                var tr0_rtIndex = tr0_var362 - 1;
-                                                                tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                                    if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                                        if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
+                                                            if (levelMap9.hasColl(tr0_var49, i + 1)) {
+                                                                var tr0_rtIndex = i - 1;
+                                                                tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap9.hei && levelMap9.collisions[tr0_var49 + (tr0_rtIndex) * levelMap9.wid] & 512 != 0;
                                                             } else {
                                                                 tr0_var58 = true;
                                                             }
@@ -2448,17 +2448,17 @@ class BoilerRoom extends en.Mob {
                                             var tr0_var60: Bool;
                                             if (!tr0_var58) {
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var451 = null;
+                                                    levelMap10 = null;
                                                 } else {
-                                                    tr0_var451 = tr0_rtOwner0._level.map;
+                                                    levelMap10 = tr0_rtOwner0._level.map;
                                                 }
                                                 var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                                var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                                if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                                var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
+                                                if (cellIdx >= levelMap10.fastSpots.length) {
                                                     tr0_var60 = false;
                                                 } else {
-                                                    tr0_var461 = tr0_var451.fastSpots[tr0_var456];
-                                                    if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                                    fastSpot3 = levelMap10.fastSpots[cellIdx];
+                                                    if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                                 }
                                             } else {
                                                 tr0_var60 = true;
@@ -2467,33 +2467,33 @@ class BoilerRoom extends en.Mob {
                                                 tr0_var361 = false;
                                                 break;
                                             }
-                                            var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                            tr0_var360 = tr0_var471;
-                                            if (tr0_var471 < 0) {
+                                            var diff: Int = tr0_var360 - absDiff4;
+                                            tr0_var360 = diff;
+                                            if (diff < 0) {
                                                 tr0_var49 += tr0_var50;
-                                                tr0_var360 += tr0_var353;
+                                                tr0_var360 += diff3;
                                             }
                                         }
                                     } else {
-                                        for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
+                                        for (i in tr0_var127...(tr0_var30 + 1)) {
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var480 = null;
+                                                levelMap11 = null;
                                             } else {
-                                                tr0_var480 = tr0_rtOwner0._level.map;
+                                                levelMap11 = tr0_rtOwner0._level.map;
                                             }
                                             var tr0_var571: Bool;
-                                            if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                            if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                                 if (tr0_rtFlag0) {
                                                     if (tr0_rtOwner0._level == null) {
-                                                        tr0_var516 = null;
+                                                        levelMap12 = null;
                                                     } else {
-                                                        tr0_var516 = tr0_rtOwner0._level.map;
+                                                        levelMap12 = tr0_rtOwner0._level.map;
                                                     }
-                                                    if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                                        if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                            if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                                    if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
+                                                        if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
+                                                            if (levelMap12.hasColl(i, tr0_var49 + 1)) {
                                                                 var tr0_rtIndex = tr0_var49 - 1;
-                                                                tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                                tr0_var571 = i >= 0 && i < levelMap12.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap12.hei && levelMap12.collisions[i + (tr0_rtIndex) * levelMap12.wid] & 512 != 0;
                                                             } else {
                                                                 tr0_var571 = true;
                                                             }
@@ -2512,17 +2512,17 @@ class BoilerRoom extends en.Mob {
                                             var tr0_var581: Bool;
                                             if (!tr0_var571) {
                                                 if (tr0_rtOwner0._level == null) {
-                                                    tr0_var573 = null;
+                                                    levelMap13 = null;
                                                 } else {
-                                                    tr0_var573 = tr0_rtOwner0._level.map;
+                                                    levelMap13 = tr0_rtOwner0._level.map;
                                                 }
                                                 var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                                var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                                if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                                var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
+                                                if (cellIdx >= levelMap13.fastSpots.length) {
                                                     tr0_var581 = false;
                                                 } else {
-                                                    tr0_var584 = tr0_var573.fastSpots[tr0_var578];
-                                                    if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                                    fastSpot4 = levelMap13.fastSpots[cellIdx];
+                                                    if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                                 }
                                             } else {
                                                 tr0_var581 = true;
@@ -2531,35 +2531,35 @@ class BoilerRoom extends en.Mob {
                                                 tr0_var361 = false;
                                                 break;
                                             }
-                                            var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                            tr0_var360 = tr0_var594;
-                                            if (tr0_var594 < 0) {
+                                            var diff: Int = tr0_var360 - absDiff4;
+                                            tr0_var360 = diff;
+                                            if (diff < 0) {
                                                 tr0_var49 += tr0_var50;
-                                                tr0_var360 += tr0_var353;
+                                                tr0_var360 += diff3;
                                             }
                                         }
                                     }
                                     tr0_var361_2 = tr0_var361;
                                 }
                             } else {
-                                var tr0_var598: Int = tr0_var95;
-                                var tr0_var599: Int = tr0_var106;
-                                var tr0_var600: Int = tr0_var115;
-                                var tr0_var601: Int = tr0_var126;
+                                var tr0_var598: Int = cx;
+                                var tr0_var599: Int = centerCy;
+                                var tr0_var600: Int = oCx;
+                                var tr0_var601: Int = oCenterCy;
                                 var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                                if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                                if (!(tr0_var61(cx, centerCy) && tr0_var61(oCx, oCenterCy))) {
                                     tr0_var361_2 = false;
                                 } else {
-                                    var tr0_var605: Int = tr0_var126 - tr0_var106;
-                                    var tr0_var606: Int = tr0_var115 - tr0_var95;
-                                    var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                                    var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                                    var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                                    var diff: Int = oCenterCy - centerCy;
+                                    var diff2: Int = oCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var tr0_var611: Bool = absDiff > absDiff2;
                                     if (tr0_var611) {
-                                        tr0_var598 = tr0_var106;
-                                        tr0_var599 = tr0_var95;
-                                        tr0_var600 = tr0_var126;
-                                        tr0_var601 = tr0_var115;
+                                        tr0_var598 = centerCy;
+                                        tr0_var599 = cx;
+                                        tr0_var600 = oCenterCy;
+                                        tr0_var601 = oCx;
                                     }
                                     if (tr0_var600 < tr0_var598) {
                                         var tr0_var612: Int = tr0_var598;
@@ -2569,38 +2569,38 @@ class BoilerRoom extends en.Mob {
                                         tr0_var599 = tr0_var601;
                                         tr0_var601 = tr0_var613;
                                     }
-                                    var tr0_var614: Int = tr0_var600 - tr0_var598;
-                                    var tr0_var615: Int = tr0_var601 - tr0_var599;
-                                    var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                                    var tr0_var619: Int = Math.floor(tr0_var619T);
-                                    var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                                    var diff3: Int = tr0_var600 - tr0_var598;
+                                    var diff4: Int = tr0_var601 - tr0_var599;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var tr0_var623: Int = Math.floor(diff3 / 2.0);
                                     var tr0_var624: Int = tr0_var599;
                                     var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                                     var tr0_var626: Bool = true;
                                     if (tr0_var611) {
-                                        for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                            if (!tr0_var61(tr0_var624, tr0_var630)) {
+                                        for (i in tr0_var598...(tr0_var600 + 1)) {
+                                            if (!tr0_var61(tr0_var624, i)) {
                                                 tr0_var626 = false;
                                                 break;
                                             }
-                                            var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                            tr0_var623 = tr0_var633;
-                                            if (tr0_var633 < 0) {
+                                            var diff: Int = tr0_var623 - absDiff4;
+                                            tr0_var623 = diff;
+                                            if (diff < 0) {
                                                 tr0_var624 += tr0_var625;
-                                                tr0_var623 += tr0_var614;
+                                                tr0_var623 += diff3;
                                             }
                                         }
                                     } else {
-                                        for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                            if (!tr0_var61(tr0_var640, tr0_var624)) {
+                                        for (i in tr0_var598...(tr0_var600 + 1)) {
+                                            if (!tr0_var61(i, tr0_var624)) {
                                                 tr0_var626 = false;
                                                 break;
                                             }
-                                            var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                            tr0_var623 = tr0_var643;
-                                            if (tr0_var643 < 0) {
+                                            var diff: Int = tr0_var623 - absDiff4;
+                                            tr0_var623 = diff;
+                                            if (diff < 0) {
                                                 tr0_var624 += tr0_var625;
-                                                tr0_var623 += tr0_var614;
+                                                tr0_var623 += diff3;
                                             }
                                         }
                                     }
@@ -2615,71 +2615,71 @@ class BoilerRoom extends en.Mob {
                     var tr1_var361_2: Bool;
                     if (flag8) {
                         var is3: Bool;
-                        var tr1_var9: level.LevelMap;
-                        var tr1_var129: level.LevelMap;
-                        var tr1_var16: level.LevelMap;
-                        var tr1_var215: level.LevelMap;
-                        var tr1_var41: level.LevelTypes.SpotFlags;
-                        var tr1_var231: level.LevelMap;
-                        var tr1_var35: level.LevelMap;
-                        var tr1_var322: level.LevelMap;
-                        var tr1_var332: level.LevelTypes.SpotFlags;
+                        var levelMap: level.LevelMap;
+                        var levelMap2: level.LevelMap;
+                        var levelMap3: level.LevelMap;
+                        var levelMap4: level.LevelMap;
+                        var fastSpot: level.LevelTypes.SpotFlags;
+                        var levelMap5: level.LevelMap;
+                        var levelMap6: level.LevelMap;
+                        var levelMap7: level.LevelMap;
+                        var fastSpot2: level.LevelTypes.SpotFlags;
                         var tr1_var354: Int;
-                        var tr1_var364: level.LevelMap;
-                        var tr1_var397: level.LevelMap;
-                        var tr1_var451: level.LevelMap;
-                        var tr1_var461: level.LevelTypes.SpotFlags;
-                        var tr1_var480: level.LevelMap;
-                        var tr1_var516: level.LevelMap;
-                        var tr1_var573: level.LevelMap;
-                        var tr1_var584: level.LevelTypes.SpotFlags;
+                        var levelMap8: level.LevelMap;
+                        var levelMap9: level.LevelMap;
+                        var levelMap10: level.LevelMap;
+                        var fastSpot3: level.LevelTypes.SpotFlags;
+                        var levelMap11: level.LevelMap;
+                        var levelMap12: level.LevelMap;
+                        var levelMap13: level.LevelMap;
+                        var fastSpot4: level.LevelTypes.SpotFlags;
                         var tr1_var615: Int;
 
                         var tr1_rtLimit0:Null<Int> = null;
                         var tr1_rtOwner0:Entity = this;
-                        var tr1_var13: Bool;
+                        var hasColl: Bool;
                         if (Std.is(o2, en.inter.Door) || Std.is(o2, en.active.EtheralDoorSocle)) {
                             if (this._level == null) {
-                                tr1_var9 = null;
+                                levelMap = null;
                             } else {
-                                tr1_var9 = this._level.map;
+                                levelMap = this._level.map;
                             }
                             var tr1_eCx: Int = o2.cx;
                             var tr1_eCy: Int = o2.cy;
-                            tr1_var13 = tr1_var9.hasColl(tr1_eCx, tr1_eCy);
+                            hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
                         } else {
-                            tr1_var13 = false;
+                            hasColl = false;
                         }
-                        if (tr1_var13) {
+                        if (hasColl) {
                             tr1_var361_2 = this.sightCheckCase(o2.cx - 1, o2.cy, (null : Null<Int>)) || this.sightCheckCase(o2.cx + 1, o2.cy, (null : Null<Int>));
                         } else {
-                            var tr1_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                            var tr1_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                            var tr1_var115: Int = Std.int((o2.cx + o2.xr) * 24.0 / 24.0);
-                            var tr1_var126: Int = Std.int(((o2.cy + o2.yr) * 24.0 - o2.hei * 0.5) / 24.0);
+                            var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                            var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                            var oCx: Int = Std.int((o2.cx + o2.xr) * 24.0 / 24.0);
+                            var oCenterCy: Int = Std.int(((o2.cy + o2.yr) * 24.0 - o2.hei * 0.5) / 24.0);
                             if (tr1_rtLimit0 != null) {
-                                var tr1_var127: Int = tr1_var95;
-                                var tr1_var29: Int = tr1_var106;
-                                var tr1_var30: Int = tr1_var115;
-                                var tr1_var31: Int = tr1_var126;
+                                var tr1_var127: Int = cx;
+                                var tr1_var29: Int = centerCy;
+                                var tr1_var30: Int = oCx;
+                                var tr1_var31: Int = oCenterCy;
                                 if ((this : Entity)._level == null) {
-                                    tr1_var129 = null;
+                                    levelMap2 = null;
                                 } else {
-                                    tr1_var129 = (this : Entity)._level.map;
+                                    levelMap2 = (this : Entity)._level.map;
                                 }
                                 var tr1_var37: Bool;
-                                if (!(tr1_var95 >= 0 && tr1_var95 < tr1_var129.wid && tr1_var106 >= 0 && tr1_var106 < tr1_var129.hei) || tr1_var129.hasColl(tr1_var95, tr1_var106) && tr1_var129.collisions[tr1_var95 + tr1_var106 * tr1_var129.wid] & 4 == 0) {
+                                if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                     if (true) {
                                         if ((this : Entity)._level == null) {
-                                            tr1_var16 = null;
+                                            levelMap3 = null;
                                         } else {
-                                            tr1_var16 = (this : Entity)._level.map;
+                                            levelMap3 = (this : Entity)._level.map;
                                         }
-                                        if (tr1_var95 >= 0 && tr1_var95 < tr1_var16.wid && tr1_var106 >= 0 && tr1_var106 < tr1_var16.hei) {
-                                            if (tr1_var16.collisions[tr1_var95 + tr1_var106 * tr1_var16.wid] & 8 != 0) {
-                                                if (tr1_var16.hasColl(tr1_var95, tr1_var106 + 1)) {
-                                                    var tr1_rtIndex = tr1_var106 - 1;
-                                                    tr1_var37 = tr1_var95 >= 0 && tr1_var95 < tr1_var16.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var16.hei && tr1_var16.collisions[tr1_var95 + (tr1_rtIndex) * tr1_var16.wid] & 512 != 0;
+                                        if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                            if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                                if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                                    var tr1_rtIndex = centerCy - 1;
+                                                    tr1_var37 = cx >= 0 && cx < levelMap3.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap3.hei && levelMap3.collisions[cx + (tr1_rtIndex) * levelMap3.wid] & 512 != 0;
                                                 } else {
                                                     tr1_var37 = true;
                                                 }
@@ -2698,17 +2698,17 @@ class BoilerRoom extends en.Mob {
                                 var tr1_var40: Bool;
                                 if (!tr1_var37) {
                                     if ((this : Entity)._level == null) {
-                                        tr1_var215 = null;
+                                        levelMap4 = null;
                                     } else {
-                                        tr1_var215 = (this : Entity)._level.map;
+                                        levelMap4 = (this : Entity)._level.map;
                                     }
                                     var tr1_var217: Int = cast(tr1_rtLimit0, Int);
-                                    var tr1_var220: Int = tr1_var95 + tr1_var106 * tr1_var215.wid;
-                                    if (tr1_var220 >= tr1_var215.fastSpots.length) {
+                                    var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                                    if (cellIdx >= levelMap4.fastSpots.length) {
                                         tr1_var40 = false;
                                     } else {
-                                        tr1_var41 = tr1_var215.fastSpots[tr1_var220];
-                                        if (tr1_var41 != null && (tr1_var217 > 31 ? tr1_var41.high : tr1_var41.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                                        fastSpot = levelMap4.fastSpots[cellIdx];
+                                        if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
                                     }
                                 } else {
                                     tr1_var40 = true;
@@ -2716,23 +2716,23 @@ class BoilerRoom extends en.Mob {
                                 var tr1_var341: Bool;
                                 if (tr1_var40) {
                                     if ((this : Entity)._level == null) {
-                                        tr1_var231 = null;
+                                        levelMap5 = null;
                                     } else {
-                                        tr1_var231 = (this : Entity)._level.map;
+                                        levelMap5 = (this : Entity)._level.map;
                                     }
                                     var tr1_var44: Bool;
-                                    if (!(tr1_var115 >= 0 && tr1_var115 < tr1_var231.wid && tr1_var126 >= 0 && tr1_var126 < tr1_var231.hei) || tr1_var231.hasColl(tr1_var115, tr1_var126) && tr1_var231.collisions[tr1_var115 + tr1_var126 * tr1_var231.wid] & 4 == 0) {
+                                    if (!(oCx >= 0 && oCx < levelMap5.wid && oCenterCy >= 0 && oCenterCy < levelMap5.hei) || levelMap5.hasColl(oCx, oCenterCy) && levelMap5.collisions[oCx + oCenterCy * levelMap5.wid] & 4 == 0) {
                                         if (true) {
                                             if ((this : Entity)._level == null) {
-                                                tr1_var35 = null;
+                                                levelMap6 = null;
                                             } else {
-                                                tr1_var35 = (this : Entity)._level.map;
+                                                levelMap6 = (this : Entity)._level.map;
                                             }
-                                            if (tr1_var115 >= 0 && tr1_var115 < tr1_var35.wid && tr1_var126 >= 0 && tr1_var126 < tr1_var35.hei) {
-                                                if (tr1_var35.collisions[tr1_var115 + tr1_var126 * tr1_var35.wid] & 8 != 0) {
-                                                    if (tr1_var35.hasColl(tr1_var115, tr1_var126 + 1)) {
-                                                        var tr1_rtIndex = tr1_var126 - 1;
-                                                        tr1_var44 = tr1_var115 >= 0 && tr1_var115 < tr1_var35.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var35.hei && tr1_var35.collisions[tr1_var115 + (tr1_rtIndex) * tr1_var35.wid] & 512 != 0;
+                                            if (oCx >= 0 && oCx < levelMap6.wid && oCenterCy >= 0 && oCenterCy < levelMap6.hei) {
+                                                if (levelMap6.collisions[oCx + oCenterCy * levelMap6.wid] & 8 != 0) {
+                                                    if (levelMap6.hasColl(oCx, oCenterCy + 1)) {
+                                                        var tr1_rtIndex = oCenterCy - 1;
+                                                        tr1_var44 = oCx >= 0 && oCx < levelMap6.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap6.hei && levelMap6.collisions[oCx + (tr1_rtIndex) * levelMap6.wid] & 512 != 0;
                                                     } else {
                                                         tr1_var44 = true;
                                                     }
@@ -2751,17 +2751,17 @@ class BoilerRoom extends en.Mob {
                                     var tr1_var45: Bool;
                                     if (!tr1_var44) {
                                         if ((this : Entity)._level == null) {
-                                            tr1_var322 = null;
+                                            levelMap7 = null;
                                         } else {
-                                            tr1_var322 = (this : Entity)._level.map;
+                                            levelMap7 = (this : Entity)._level.map;
                                         }
                                         var tr1_var324: Int = cast(tr1_rtLimit0, Int);
-                                        var tr1_var327: Int = tr1_var115 + tr1_var126 * tr1_var322.wid;
-                                        if (tr1_var327 >= tr1_var322.fastSpots.length) {
+                                        var cellIdx: Int = oCx + oCenterCy * levelMap7.wid;
+                                        if (cellIdx >= levelMap7.fastSpots.length) {
                                             tr1_var45 = false;
                                         } else {
-                                            tr1_var332 = tr1_var322.fastSpots[tr1_var327];
-                                            if (tr1_var332 != null && (tr1_var324 > 31 ? tr1_var332.high : tr1_var332.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                                            fastSpot2 = levelMap7.fastSpots[cellIdx];
+                                            if (fastSpot2 != null && (tr1_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
                                         }
                                     } else {
                                         tr1_var45 = true;
@@ -2773,16 +2773,16 @@ class BoilerRoom extends en.Mob {
                                 if (tr1_var341) {
                                     tr1_var361_2 = false;
                                 } else {
-                                    var tr1_var344: Int = tr1_var126 - tr1_var106;
-                                    var tr1_var345: Int = tr1_var115 - tr1_var95;
-                                    var tr1_var347: Int = (tr1_var344 < 0 ? -tr1_var344 : tr1_var344);
-                                    var tr1_var349: Int = (tr1_var345 < 0 ? -tr1_var345 : tr1_var345);
-                                    var tr1_var350: Bool = tr1_var347 > tr1_var349;
+                                    var diff: Int = oCenterCy - centerCy;
+                                    var diff2: Int = oCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var tr1_var350: Bool = absDiff > absDiff2;
                                     if (tr1_var350) {
-                                        tr1_var127 = tr1_var106;
-                                        tr1_var29 = tr1_var95;
-                                        tr1_var30 = tr1_var126;
-                                        tr1_var31 = tr1_var115;
+                                        tr1_var127 = centerCy;
+                                        tr1_var29 = cx;
+                                        tr1_var30 = oCenterCy;
+                                        tr1_var31 = oCx;
                                     }
                                     if (tr1_var30 < tr1_var127) {
                                         var tr1_var351: Int = tr1_var127;
@@ -2792,34 +2792,34 @@ class BoilerRoom extends en.Mob {
                                         tr1_var29 = tr1_var31;
                                         tr1_var31 = tr1_var352;
                                     }
-                                    var tr1_var353: Int = tr1_var30 - tr1_var127;
-                                    var tr1_var354: Int = tr1_var31 - tr1_var29;
-                                    var tr1_var356T: Int = (tr1_var354 < 0 ? -tr1_var354 : tr1_var354);
-                                    var tr1_var356: Int = Math.floor(tr1_var356T);
-                                    var tr1_var360: Int = Math.floor(tr1_var353 / 2.0);
+                                    var diff3: Int = tr1_var30 - tr1_var127;
+                                    var diff4: Int = tr1_var31 - tr1_var29;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var tr1_var360: Int = Math.floor(diff3 / 2.0);
                                     var tr1_var49: Int = tr1_var29;
                                     var tr1_var50: Int = (tr1_var29 < tr1_var31 ? 1 : -1);
                                     var tr1_var361: Bool = true;
                                     if (tr1_var350) {
-                                        for (tr1_var362 in tr1_var127...(tr1_var30 + 1)) {
+                                        for (i in tr1_var127...(tr1_var30 + 1)) {
                                             if (tr1_rtOwner0._level == null) {
-                                                tr1_var364 = null;
+                                                levelMap8 = null;
                                             } else {
-                                                tr1_var364 = tr1_rtOwner0._level.map;
+                                                levelMap8 = tr1_rtOwner0._level.map;
                                             }
                                             var tr1_var58: Bool;
-                                            if (!(tr1_var49 >= 0 && tr1_var49 < tr1_var364.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var364.hei) || (tr1_var49 >= 0 && tr1_var49 < tr1_var364.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var364.hei ? tr1_var364.collisions[tr1_var49 + tr1_var362 * tr1_var364.wid] & 1 != 0 : true) && tr1_var364.collisions[tr1_var49 + tr1_var362 * tr1_var364.wid] & 4 == 0) {
+                                            if (!(tr1_var49 >= 0 && tr1_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr1_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr1_var49 + i * levelMap8.wid] & 4 == 0) {
                                                 if (true) {
                                                     if (tr1_rtOwner0._level == null) {
-                                                        tr1_var397 = null;
+                                                        levelMap9 = null;
                                                     } else {
-                                                        tr1_var397 = tr1_rtOwner0._level.map;
+                                                        levelMap9 = tr1_rtOwner0._level.map;
                                                     }
-                                                    if (tr1_var49 >= 0 && tr1_var49 < tr1_var397.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var397.hei) {
-                                                        if (tr1_var397.collisions[tr1_var49 + tr1_var362 * tr1_var397.wid] & 8 != 0) {
-                                                            if (tr1_var397.hasColl(tr1_var49, tr1_var362 + 1)) {
-                                                                var tr1_rtIndex = tr1_var362 - 1;
-                                                                tr1_var58 = tr1_var49 >= 0 && tr1_var49 < tr1_var397.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var397.hei && tr1_var397.collisions[tr1_var49 + (tr1_rtIndex) * tr1_var397.wid] & 512 != 0;
+                                                    if (tr1_var49 >= 0 && tr1_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                                        if (levelMap9.collisions[tr1_var49 + i * levelMap9.wid] & 8 != 0) {
+                                                            if (levelMap9.hasColl(tr1_var49, i + 1)) {
+                                                                var tr1_rtIndex = i - 1;
+                                                                tr1_var58 = tr1_var49 >= 0 && tr1_var49 < levelMap9.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap9.hei && levelMap9.collisions[tr1_var49 + (tr1_rtIndex) * levelMap9.wid] & 512 != 0;
                                                             } else {
                                                                 tr1_var58 = true;
                                                             }
@@ -2838,17 +2838,17 @@ class BoilerRoom extends en.Mob {
                                             var tr1_var60: Bool;
                                             if (!tr1_var58) {
                                                 if (tr1_rtOwner0._level == null) {
-                                                    tr1_var451 = null;
+                                                    levelMap10 = null;
                                                 } else {
-                                                    tr1_var451 = tr1_rtOwner0._level.map;
+                                                    levelMap10 = tr1_rtOwner0._level.map;
                                                 }
                                                 var tr1_var453: Int = cast(tr1_rtLimit0, Int);
-                                                var tr1_var456: Int = tr1_var49 + tr1_var362 * tr1_var451.wid;
-                                                if (tr1_var456 >= tr1_var451.fastSpots.length) {
+                                                var cellIdx: Int = tr1_var49 + i * levelMap10.wid;
+                                                if (cellIdx >= levelMap10.fastSpots.length) {
                                                     tr1_var60 = false;
                                                 } else {
-                                                    tr1_var461 = tr1_var451.fastSpots[tr1_var456];
-                                                    if (tr1_var461 != null && (tr1_var453 > 31 ? tr1_var461.high : tr1_var461.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                                    fastSpot3 = levelMap10.fastSpots[cellIdx];
+                                                    if (fastSpot3 != null && (tr1_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
                                                 }
                                             } else {
                                                 tr1_var60 = true;
@@ -2857,33 +2857,33 @@ class BoilerRoom extends en.Mob {
                                                 tr1_var361 = false;
                                                 break;
                                             }
-                                            var tr1_var471: Int = tr1_var360 - tr1_var356;
-                                            tr1_var360 = tr1_var471;
-                                            if (tr1_var471 < 0) {
+                                            var diff: Int = tr1_var360 - absDiff4;
+                                            tr1_var360 = diff;
+                                            if (diff < 0) {
                                                 tr1_var49 += tr1_var50;
-                                                tr1_var360 += tr1_var353;
+                                                tr1_var360 += diff3;
                                             }
                                         }
                                     } else {
-                                        for (tr1_var478 in tr1_var127...(tr1_var30 + 1)) {
+                                        for (i in tr1_var127...(tr1_var30 + 1)) {
                                             if (tr1_rtOwner0._level == null) {
-                                                tr1_var480 = null;
+                                                levelMap11 = null;
                                             } else {
-                                                tr1_var480 = tr1_rtOwner0._level.map;
+                                                levelMap11 = tr1_rtOwner0._level.map;
                                             }
                                             var tr1_var571: Bool;
-                                            if (!(tr1_var478 >= 0 && tr1_var478 < tr1_var480.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var480.hei) || (tr1_var478 >= 0 && tr1_var478 < tr1_var480.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var480.hei ? tr1_var480.collisions[tr1_var478 + tr1_var49 * tr1_var480.wid] & 1 != 0 : true) && tr1_var480.collisions[tr1_var478 + tr1_var49 * tr1_var480.wid] & 4 == 0) {
+                                            if (!(i >= 0 && i < levelMap11.wid && tr1_var49 >= 0 && tr1_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr1_var49 >= 0 && tr1_var49 < levelMap11.hei ? levelMap11.collisions[i + tr1_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr1_var49 * levelMap11.wid] & 4 == 0) {
                                                 if (true) {
                                                     if (tr1_rtOwner0._level == null) {
-                                                        tr1_var516 = null;
+                                                        levelMap12 = null;
                                                     } else {
-                                                        tr1_var516 = tr1_rtOwner0._level.map;
+                                                        levelMap12 = tr1_rtOwner0._level.map;
                                                     }
-                                                    if (tr1_var478 >= 0 && tr1_var478 < tr1_var516.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var516.hei) {
-                                                        if (tr1_var516.collisions[tr1_var478 + tr1_var49 * tr1_var516.wid] & 8 != 0) {
-                                                            if (tr1_var516.hasColl(tr1_var478, tr1_var49 + 1)) {
+                                                    if (i >= 0 && i < levelMap12.wid && tr1_var49 >= 0 && tr1_var49 < levelMap12.hei) {
+                                                        if (levelMap12.collisions[i + tr1_var49 * levelMap12.wid] & 8 != 0) {
+                                                            if (levelMap12.hasColl(i, tr1_var49 + 1)) {
                                                                 var tr1_rtIndex = tr1_var49 - 1;
-                                                                tr1_var571 = tr1_var478 >= 0 && tr1_var478 < tr1_var516.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var516.hei && tr1_var516.collisions[tr1_var478 + (tr1_rtIndex) * tr1_var516.wid] & 512 != 0;
+                                                                tr1_var571 = i >= 0 && i < levelMap12.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap12.hei && levelMap12.collisions[i + (tr1_rtIndex) * levelMap12.wid] & 512 != 0;
                                                             } else {
                                                                 tr1_var571 = true;
                                                             }
@@ -2902,17 +2902,17 @@ class BoilerRoom extends en.Mob {
                                             var tr1_var581: Bool;
                                             if (!tr1_var571) {
                                                 if (tr1_rtOwner0._level == null) {
-                                                    tr1_var573 = null;
+                                                    levelMap13 = null;
                                                 } else {
-                                                    tr1_var573 = tr1_rtOwner0._level.map;
+                                                    levelMap13 = tr1_rtOwner0._level.map;
                                                 }
                                                 var tr1_var575: Int = cast(tr1_rtLimit0, Int);
-                                                var tr1_var578: Int = tr1_var478 + tr1_var49 * tr1_var573.wid;
-                                                if (tr1_var578 >= tr1_var573.fastSpots.length) {
+                                                var cellIdx: Int = i + tr1_var49 * levelMap13.wid;
+                                                if (cellIdx >= levelMap13.fastSpots.length) {
                                                     tr1_var581 = false;
                                                 } else {
-                                                    tr1_var584 = tr1_var573.fastSpots[tr1_var578];
-                                                    if (tr1_var584 != null && (tr1_var575 > 31 ? tr1_var584.high : tr1_var584.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                                    fastSpot4 = levelMap13.fastSpots[cellIdx];
+                                                    if (fastSpot4 != null && (tr1_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
                                                 }
                                             } else {
                                                 tr1_var581 = true;
@@ -2921,35 +2921,35 @@ class BoilerRoom extends en.Mob {
                                                 tr1_var361 = false;
                                                 break;
                                             }
-                                            var tr1_var594: Int = tr1_var360 - tr1_var356;
-                                            tr1_var360 = tr1_var594;
-                                            if (tr1_var594 < 0) {
+                                            var diff: Int = tr1_var360 - absDiff4;
+                                            tr1_var360 = diff;
+                                            if (diff < 0) {
                                                 tr1_var49 += tr1_var50;
-                                                tr1_var360 += tr1_var353;
+                                                tr1_var360 += diff3;
                                             }
                                         }
                                     }
                                     tr1_var361_2 = tr1_var361;
                                 }
                             } else {
-                                var tr1_var598: Int = tr1_var95;
-                                var tr1_var599: Int = tr1_var106;
-                                var tr1_var600: Int = tr1_var115;
-                                var tr1_var601: Int = tr1_var126;
+                                var tr1_var598: Int = cx;
+                                var tr1_var599: Int = centerCy;
+                                var tr1_var600: Int = oCx;
+                                var tr1_var601: Int = oCenterCy;
                                 var tr1_var61: ((Int, Int) -> Bool) = (true ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                                if (!(tr1_var61(tr1_var95, tr1_var106) && tr1_var61(tr1_var115, tr1_var126))) {
+                                if (!(tr1_var61(cx, centerCy) && tr1_var61(oCx, oCenterCy))) {
                                     tr1_var361_2 = false;
                                 } else {
-                                    var tr1_var605: Int = tr1_var126 - tr1_var106;
-                                    var tr1_var606: Int = tr1_var115 - tr1_var95;
-                                    var tr1_var608: Int = (tr1_var605 < 0 ? -tr1_var605 : tr1_var605);
-                                    var tr1_var610: Int = (tr1_var606 < 0 ? -tr1_var606 : tr1_var606);
-                                    var tr1_var611: Bool = tr1_var608 > tr1_var610;
+                                    var diff: Int = oCenterCy - centerCy;
+                                    var diff2: Int = oCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var tr1_var611: Bool = absDiff > absDiff2;
                                     if (tr1_var611) {
-                                        tr1_var598 = tr1_var106;
-                                        tr1_var599 = tr1_var95;
-                                        tr1_var600 = tr1_var126;
-                                        tr1_var601 = tr1_var115;
+                                        tr1_var598 = centerCy;
+                                        tr1_var599 = cx;
+                                        tr1_var600 = oCenterCy;
+                                        tr1_var601 = oCx;
                                     }
                                     if (tr1_var600 < tr1_var598) {
                                         var tr1_var612: Int = tr1_var598;
@@ -2959,38 +2959,38 @@ class BoilerRoom extends en.Mob {
                                         tr1_var599 = tr1_var601;
                                         tr1_var601 = tr1_var613;
                                     }
-                                    var tr1_var614: Int = tr1_var600 - tr1_var598;
-                                    var tr1_var615: Int = tr1_var601 - tr1_var599;
-                                    var tr1_var619T: Int = (tr1_var615 < 0 ? -tr1_var615 : tr1_var615);
-                                    var tr1_var619: Int = Math.floor(tr1_var619T);
-                                    var tr1_var623: Int = Math.floor(tr1_var614 / 2.0);
+                                    var diff3: Int = tr1_var600 - tr1_var598;
+                                    var diff4: Int = tr1_var601 - tr1_var599;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var tr1_var623: Int = Math.floor(diff3 / 2.0);
                                     var tr1_var624: Int = tr1_var599;
                                     var tr1_var625: Int = (tr1_var599 < tr1_var601 ? 1 : -1);
                                     var tr1_var626: Bool = true;
                                     if (tr1_var611) {
-                                        for (tr1_var630 in tr1_var598...(tr1_var600 + 1)) {
-                                            if (!tr1_var61(tr1_var624, tr1_var630)) {
+                                        for (i in tr1_var598...(tr1_var600 + 1)) {
+                                            if (!tr1_var61(tr1_var624, i)) {
                                                 tr1_var626 = false;
                                                 break;
                                             }
-                                            var tr1_var633: Int = tr1_var623 - tr1_var619;
-                                            tr1_var623 = tr1_var633;
-                                            if (tr1_var633 < 0) {
+                                            var diff: Int = tr1_var623 - absDiff4;
+                                            tr1_var623 = diff;
+                                            if (diff < 0) {
                                                 tr1_var624 += tr1_var625;
-                                                tr1_var623 += tr1_var614;
+                                                tr1_var623 += diff3;
                                             }
                                         }
                                     } else {
-                                        for (tr1_var640 in tr1_var598...(tr1_var600 + 1)) {
-                                            if (!tr1_var61(tr1_var640, tr1_var624)) {
+                                        for (i in tr1_var598...(tr1_var600 + 1)) {
+                                            if (!tr1_var61(i, tr1_var624)) {
                                                 tr1_var626 = false;
                                                 break;
                                             }
-                                            var tr1_var643: Int = tr1_var623 - tr1_var619;
-                                            tr1_var623 = tr1_var643;
-                                            if (tr1_var643 < 0) {
+                                            var diff: Int = tr1_var623 - absDiff4;
+                                            tr1_var623 = diff;
+                                            if (diff < 0) {
                                                 tr1_var624 += tr1_var625;
-                                                tr1_var623 += tr1_var614;
+                                                tr1_var623 += diff3;
                                             }
                                         }
                                     }
@@ -3044,12 +3044,12 @@ class BoilerRoom extends en.Mob {
                                     value74 = (o1Cx24 + o2.xr) * 24.0;
                                     var o1Radius11: Float;
                                     o1Radius11 = o2.radius;
-                                    var value75: Float;
-                                    value75 = value74 - o2.radius;
+                                    var diff: Float;
+                                    diff = value74 - o2.radius;
                                     var widPx12: Float;
                                     widPx12 = areaVertBot.widPx;
                                     var flag10: Bool;
-                                    if (value72 >= value75 - areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                    if (value72 >= diff - areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                         var value76: Float;
                                         if (areaVertBot.relativeTo == null) {
                                             value76 = areaVertBot.x;
@@ -3234,12 +3234,12 @@ class BoilerRoom extends en.Mob {
                                     value94 = (o1Cx28 + o2.xr) * 24.0;
                                     var o1Radius13: Float;
                                     o1Radius13 = o2.radius;
-                                    var value95: Float;
-                                    value95 = value94 - o2.radius;
+                                    var diff: Float;
+                                    diff = value94 - o2.radius;
                                     var widPx16: Float;
                                     widPx16 = areaVertBot.widPx;
                                     var flag12: Bool;
-                                    if (value92 >= value95 - areaVertBot.widPx * 0.5) {
+                                    if (value92 >= diff - areaVertBot.widPx * 0.5) {
                                         var value96: Float;
                                         if (areaVertBot.relativeTo == null) {
                                             value96 = areaVertBot.x;
@@ -3482,11 +3482,11 @@ class BoilerRoom extends en.Mob {
                                     value121 = value120 + o2.radius;
                                     var widPx19: Float;
                                     widPx19 = areaVertBot.widPx;
-                                    var value122: Float;
-                                    value122 = areaVertBot.widPx / 24.0;
+                                    var wid: Float;
+                                    wid = areaVertBot.widPx / 24.0;
                                     var o1Radius16: Float;
                                     o1Radius16 = o2.radius;
-                                    flag9 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (value122 * 24.0 * 0.5 + o2.radius);
+                                    flag9 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (wid * 24.0 * 0.5 + o2.radius);
                                 } else {
                                     var value123: Float;
                                     if (areaVertBot.relativeTo == null) {
@@ -3689,71 +3689,71 @@ class BoilerRoom extends en.Mob {
                     if (flag9) {
                         var is4: Bool;
                         var tr2_var361_2: Bool;
-                        var tr2_var9: level.LevelMap;
-                        var tr2_var129: level.LevelMap;
-                        var tr2_var16: level.LevelMap;
-                        var tr2_var215: level.LevelMap;
-                        var tr2_var41: level.LevelTypes.SpotFlags;
-                        var tr2_var231: level.LevelMap;
-                        var tr2_var35: level.LevelMap;
-                        var tr2_var322: level.LevelMap;
-                        var tr2_var332: level.LevelTypes.SpotFlags;
+                        var levelMap: level.LevelMap;
+                        var levelMap2: level.LevelMap;
+                        var levelMap3: level.LevelMap;
+                        var levelMap4: level.LevelMap;
+                        var fastSpot: level.LevelTypes.SpotFlags;
+                        var levelMap5: level.LevelMap;
+                        var levelMap6: level.LevelMap;
+                        var levelMap7: level.LevelMap;
+                        var fastSpot2: level.LevelTypes.SpotFlags;
                         var tr2_var354: Int;
-                        var tr2_var364: level.LevelMap;
-                        var tr2_var397: level.LevelMap;
-                        var tr2_var451: level.LevelMap;
-                        var tr2_var461: level.LevelTypes.SpotFlags;
-                        var tr2_var480: level.LevelMap;
-                        var tr2_var516: level.LevelMap;
-                        var tr2_var573: level.LevelMap;
-                        var tr2_var584: level.LevelTypes.SpotFlags;
+                        var levelMap8: level.LevelMap;
+                        var levelMap9: level.LevelMap;
+                        var levelMap10: level.LevelMap;
+                        var fastSpot3: level.LevelTypes.SpotFlags;
+                        var levelMap11: level.LevelMap;
+                        var levelMap12: level.LevelMap;
+                        var levelMap13: level.LevelMap;
+                        var fastSpot4: level.LevelTypes.SpotFlags;
                         var tr2_var615: Int;
                         var tr2_rtFlag0:Bool = false;
                         var tr2_rtLimit0:Null<Int> = null;
                         var tr2_rtOwner0:Entity = this;
-                        var tr2_var13: Bool;
+                        var hasColl: Bool;
                         if (Std.is(o2, en.inter.Door) || Std.is(o2, en.active.EtheralDoorSocle)) {
                             if (this._level == null) {
-                                tr2_var9 = null;
+                                levelMap = null;
                             } else {
-                                tr2_var9 = this._level.map;
+                                levelMap = this._level.map;
                             }
                             var tr2_eCx: Int = o2.cx;
                             var tr2_eCy: Int = o2.cy;
-                            tr2_var13 = tr2_var9.hasColl(tr2_eCx, tr2_eCy);
+                            hasColl = levelMap.hasColl(tr2_eCx, tr2_eCy);
                         } else {
-                            tr2_var13 = false;
+                            hasColl = false;
                         }
-                        if (tr2_var13) {
+                        if (hasColl) {
                             tr2_var361_2 = this.sightCheckCase(o2.cx - 1, o2.cy, (null : Null<Int>)) || this.sightCheckCase(o2.cx + 1, o2.cy, (null : Null<Int>));
                         } else {
-                            var tr2_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                            var tr2_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                            var tr2_var115: Int = Std.int((o2.cx + o2.xr) * 24.0 / 24.0);
-                            var tr2_var126: Int = Std.int(((o2.cy + o2.yr) * 24.0 - o2.hei * 0.5) / 24.0);
+                            var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                            var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                            var oCx: Int = Std.int((o2.cx + o2.xr) * 24.0 / 24.0);
+                            var oCenterCy: Int = Std.int(((o2.cy + o2.yr) * 24.0 - o2.hei * 0.5) / 24.0);
                             if (tr2_rtLimit0 != null) {
-                                var tr2_var127: Int = tr2_var95;
-                                var tr2_var29: Int = tr2_var106;
-                                var tr2_var30: Int = tr2_var115;
-                                var tr2_var31: Int = tr2_var126;
+                                var tr2_var127: Int = cx;
+                                var tr2_var29: Int = centerCy;
+                                var tr2_var30: Int = oCx;
+                                var tr2_var31: Int = oCenterCy;
                                 if ((this : Entity)._level == null) {
-                                    tr2_var129 = null;
+                                    levelMap2 = null;
                                 } else {
-                                    tr2_var129 = (this : Entity)._level.map;
+                                    levelMap2 = (this : Entity)._level.map;
                                 }
                                 var tr2_var37: Bool;
-                                if (!(tr2_var95 >= 0 && tr2_var95 < tr2_var129.wid && tr2_var106 >= 0 && tr2_var106 < tr2_var129.hei) || tr2_var129.hasColl(tr2_var95, tr2_var106) && tr2_var129.collisions[tr2_var95 + tr2_var106 * tr2_var129.wid] & 4 == 0) {
+                                if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                     if (tr2_rtFlag0) {
                                         if ((this : Entity)._level == null) {
-                                            tr2_var16 = null;
+                                            levelMap3 = null;
                                         } else {
-                                            tr2_var16 = (this : Entity)._level.map;
+                                            levelMap3 = (this : Entity)._level.map;
                                         }
-                                        if (tr2_var95 >= 0 && tr2_var95 < tr2_var16.wid && tr2_var106 >= 0 && tr2_var106 < tr2_var16.hei) {
-                                            if (tr2_var16.collisions[tr2_var95 + tr2_var106 * tr2_var16.wid] & 8 != 0) {
-                                                if (tr2_var16.hasColl(tr2_var95, tr2_var106 + 1)) {
-                                                    var tr2_rtIndex = tr2_var106 - 1;
-                                                    tr2_var37 = tr2_var95 >= 0 && tr2_var95 < tr2_var16.wid && tr2_rtIndex >= 0 && tr2_rtIndex < tr2_var16.hei && tr2_var16.collisions[tr2_var95 + (tr2_rtIndex) * tr2_var16.wid] & 512 != 0;
+                                        if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                            if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                                if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                                    var tr2_rtIndex = centerCy - 1;
+                                                    tr2_var37 = cx >= 0 && cx < levelMap3.wid && tr2_rtIndex >= 0 && tr2_rtIndex < levelMap3.hei && levelMap3.collisions[cx + (tr2_rtIndex) * levelMap3.wid] & 512 != 0;
                                                 } else {
                                                     tr2_var37 = true;
                                                 }
@@ -3772,17 +3772,17 @@ class BoilerRoom extends en.Mob {
                                 var tr2_var40: Bool;
                                 if (!tr2_var37) {
                                     if ((this : Entity)._level == null) {
-                                        tr2_var215 = null;
+                                        levelMap4 = null;
                                     } else {
-                                        tr2_var215 = (this : Entity)._level.map;
+                                        levelMap4 = (this : Entity)._level.map;
                                     }
                                     var tr2_var217: Int = cast(tr2_rtLimit0, Int);
-                                    var tr2_var220: Int = tr2_var95 + tr2_var106 * tr2_var215.wid;
-                                    if (tr2_var220 >= tr2_var215.fastSpots.length) {
+                                    var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                                    if (cellIdx >= levelMap4.fastSpots.length) {
                                         tr2_var40 = false;
                                     } else {
-                                        tr2_var41 = tr2_var215.fastSpots[tr2_var220];
-                                        if (tr2_var41 != null && (tr2_var217 > 31 ? tr2_var41.high : tr2_var41.low) & 1 << tr2_var217 != 0) { tr2_var40 = true; } else { tr2_var40 = false; }
+                                        fastSpot = levelMap4.fastSpots[cellIdx];
+                                        if (fastSpot != null && (tr2_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr2_var217 != 0) { tr2_var40 = true; } else { tr2_var40 = false; }
                                     }
                                 } else {
                                     tr2_var40 = true;
@@ -3790,23 +3790,23 @@ class BoilerRoom extends en.Mob {
                                 var tr2_var341: Bool;
                                 if (tr2_var40) {
                                     if ((this : Entity)._level == null) {
-                                        tr2_var231 = null;
+                                        levelMap5 = null;
                                     } else {
-                                        tr2_var231 = (this : Entity)._level.map;
+                                        levelMap5 = (this : Entity)._level.map;
                                     }
                                     var tr2_var44: Bool;
-                                    if (!(tr2_var115 >= 0 && tr2_var115 < tr2_var231.wid && tr2_var126 >= 0 && tr2_var126 < tr2_var231.hei) || tr2_var231.hasColl(tr2_var115, tr2_var126) && tr2_var231.collisions[tr2_var115 + tr2_var126 * tr2_var231.wid] & 4 == 0) {
+                                    if (!(oCx >= 0 && oCx < levelMap5.wid && oCenterCy >= 0 && oCenterCy < levelMap5.hei) || levelMap5.hasColl(oCx, oCenterCy) && levelMap5.collisions[oCx + oCenterCy * levelMap5.wid] & 4 == 0) {
                                         if (tr2_rtFlag0) {
                                             if ((this : Entity)._level == null) {
-                                                tr2_var35 = null;
+                                                levelMap6 = null;
                                             } else {
-                                                tr2_var35 = (this : Entity)._level.map;
+                                                levelMap6 = (this : Entity)._level.map;
                                             }
-                                            if (tr2_var115 >= 0 && tr2_var115 < tr2_var35.wid && tr2_var126 >= 0 && tr2_var126 < tr2_var35.hei) {
-                                                if (tr2_var35.collisions[tr2_var115 + tr2_var126 * tr2_var35.wid] & 8 != 0) {
-                                                    if (tr2_var35.hasColl(tr2_var115, tr2_var126 + 1)) {
-                                                        var tr2_rtIndex = tr2_var126 - 1;
-                                                        tr2_var44 = tr2_var115 >= 0 && tr2_var115 < tr2_var35.wid && tr2_rtIndex >= 0 && tr2_rtIndex < tr2_var35.hei && tr2_var35.collisions[tr2_var115 + (tr2_rtIndex) * tr2_var35.wid] & 512 != 0;
+                                            if (oCx >= 0 && oCx < levelMap6.wid && oCenterCy >= 0 && oCenterCy < levelMap6.hei) {
+                                                if (levelMap6.collisions[oCx + oCenterCy * levelMap6.wid] & 8 != 0) {
+                                                    if (levelMap6.hasColl(oCx, oCenterCy + 1)) {
+                                                        var tr2_rtIndex = oCenterCy - 1;
+                                                        tr2_var44 = oCx >= 0 && oCx < levelMap6.wid && tr2_rtIndex >= 0 && tr2_rtIndex < levelMap6.hei && levelMap6.collisions[oCx + (tr2_rtIndex) * levelMap6.wid] & 512 != 0;
                                                     } else {
                                                         tr2_var44 = true;
                                                     }
@@ -3825,17 +3825,17 @@ class BoilerRoom extends en.Mob {
                                     var tr2_var45: Bool;
                                     if (!tr2_var44) {
                                         if ((this : Entity)._level == null) {
-                                            tr2_var322 = null;
+                                            levelMap7 = null;
                                         } else {
-                                            tr2_var322 = (this : Entity)._level.map;
+                                            levelMap7 = (this : Entity)._level.map;
                                         }
                                         var tr2_var324: Int = cast(tr2_rtLimit0, Int);
-                                        var tr2_var327: Int = tr2_var115 + tr2_var126 * tr2_var322.wid;
-                                        if (tr2_var327 >= tr2_var322.fastSpots.length) {
+                                        var cellIdx: Int = oCx + oCenterCy * levelMap7.wid;
+                                        if (cellIdx >= levelMap7.fastSpots.length) {
                                             tr2_var45 = false;
                                         } else {
-                                            tr2_var332 = tr2_var322.fastSpots[tr2_var327];
-                                            if (tr2_var332 != null && (tr2_var324 > 31 ? tr2_var332.high : tr2_var332.low) & 1 << tr2_var324 != 0) { tr2_var45 = true; } else { tr2_var45 = false; }
+                                            fastSpot2 = levelMap7.fastSpots[cellIdx];
+                                            if (fastSpot2 != null && (tr2_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr2_var324 != 0) { tr2_var45 = true; } else { tr2_var45 = false; }
                                         }
                                     } else {
                                         tr2_var45 = true;
@@ -3847,16 +3847,16 @@ class BoilerRoom extends en.Mob {
                                 if (tr2_var341) {
                                     tr2_var361_2 = false;
                                 } else {
-                                    var tr2_var344: Int = tr2_var126 - tr2_var106;
-                                    var tr2_var345: Int = tr2_var115 - tr2_var95;
-                                    var tr2_var347: Int = (tr2_var344 < 0 ? -tr2_var344 : tr2_var344);
-                                    var tr2_var349: Int = (tr2_var345 < 0 ? -tr2_var345 : tr2_var345);
-                                    var tr2_var350: Bool = tr2_var347 > tr2_var349;
+                                    var diff: Int = oCenterCy - centerCy;
+                                    var diff2: Int = oCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var tr2_var350: Bool = absDiff > absDiff2;
                                     if (tr2_var350) {
-                                        tr2_var127 = tr2_var106;
-                                        tr2_var29 = tr2_var95;
-                                        tr2_var30 = tr2_var126;
-                                        tr2_var31 = tr2_var115;
+                                        tr2_var127 = centerCy;
+                                        tr2_var29 = cx;
+                                        tr2_var30 = oCenterCy;
+                                        tr2_var31 = oCx;
                                     }
                                     if (tr2_var30 < tr2_var127) {
                                         var tr2_var351: Int = tr2_var127;
@@ -3866,34 +3866,34 @@ class BoilerRoom extends en.Mob {
                                         tr2_var29 = tr2_var31;
                                         tr2_var31 = tr2_var352;
                                     }
-                                    var tr2_var353: Int = tr2_var30 - tr2_var127;
-                                    var tr2_var354: Int = tr2_var31 - tr2_var29;
-                                    var tr2_var356T: Int = (tr2_var354 < 0 ? -tr2_var354 : tr2_var354);
-                                    var tr2_var356: Int = Math.floor(tr2_var356T);
-                                    var tr2_var360: Int = Math.floor(tr2_var353 / 2.0);
+                                    var diff3: Int = tr2_var30 - tr2_var127;
+                                    var diff4: Int = tr2_var31 - tr2_var29;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var tr2_var360: Int = Math.floor(diff3 / 2.0);
                                     var tr2_var49: Int = tr2_var29;
                                     var tr2_var50: Int = (tr2_var29 < tr2_var31 ? 1 : -1);
                                     var tr2_var361: Bool = true;
                                     if (tr2_var350) {
-                                        for (tr2_var362 in tr2_var127...(tr2_var30 + 1)) {
+                                        for (i in tr2_var127...(tr2_var30 + 1)) {
                                             if (tr2_rtOwner0._level == null) {
-                                                tr2_var364 = null;
+                                                levelMap8 = null;
                                             } else {
-                                                tr2_var364 = tr2_rtOwner0._level.map;
+                                                levelMap8 = tr2_rtOwner0._level.map;
                                             }
                                             var tr2_var58: Bool;
-                                            if (!(tr2_var49 >= 0 && tr2_var49 < tr2_var364.wid && tr2_var362 >= 0 && tr2_var362 < tr2_var364.hei) || (tr2_var49 >= 0 && tr2_var49 < tr2_var364.wid && tr2_var362 >= 0 && tr2_var362 < tr2_var364.hei ? tr2_var364.collisions[tr2_var49 + tr2_var362 * tr2_var364.wid] & 1 != 0 : true) && tr2_var364.collisions[tr2_var49 + tr2_var362 * tr2_var364.wid] & 4 == 0) {
+                                            if (!(tr2_var49 >= 0 && tr2_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr2_var49 >= 0 && tr2_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr2_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr2_var49 + i * levelMap8.wid] & 4 == 0) {
                                                 if (tr2_rtFlag0) {
                                                     if (tr2_rtOwner0._level == null) {
-                                                        tr2_var397 = null;
+                                                        levelMap9 = null;
                                                     } else {
-                                                        tr2_var397 = tr2_rtOwner0._level.map;
+                                                        levelMap9 = tr2_rtOwner0._level.map;
                                                     }
-                                                    if (tr2_var49 >= 0 && tr2_var49 < tr2_var397.wid && tr2_var362 >= 0 && tr2_var362 < tr2_var397.hei) {
-                                                        if (tr2_var397.collisions[tr2_var49 + tr2_var362 * tr2_var397.wid] & 8 != 0) {
-                                                            if (tr2_var397.hasColl(tr2_var49, tr2_var362 + 1)) {
-                                                                var tr2_rtIndex = tr2_var362 - 1;
-                                                                tr2_var58 = tr2_var49 >= 0 && tr2_var49 < tr2_var397.wid && tr2_rtIndex >= 0 && tr2_rtIndex < tr2_var397.hei && tr2_var397.collisions[tr2_var49 + (tr2_rtIndex) * tr2_var397.wid] & 512 != 0;
+                                                    if (tr2_var49 >= 0 && tr2_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                                        if (levelMap9.collisions[tr2_var49 + i * levelMap9.wid] & 8 != 0) {
+                                                            if (levelMap9.hasColl(tr2_var49, i + 1)) {
+                                                                var tr2_rtIndex = i - 1;
+                                                                tr2_var58 = tr2_var49 >= 0 && tr2_var49 < levelMap9.wid && tr2_rtIndex >= 0 && tr2_rtIndex < levelMap9.hei && levelMap9.collisions[tr2_var49 + (tr2_rtIndex) * levelMap9.wid] & 512 != 0;
                                                             } else {
                                                                 tr2_var58 = true;
                                                             }
@@ -3912,17 +3912,17 @@ class BoilerRoom extends en.Mob {
                                             var tr2_var60: Bool;
                                             if (!tr2_var58) {
                                                 if (tr2_rtOwner0._level == null) {
-                                                    tr2_var451 = null;
+                                                    levelMap10 = null;
                                                 } else {
-                                                    tr2_var451 = tr2_rtOwner0._level.map;
+                                                    levelMap10 = tr2_rtOwner0._level.map;
                                                 }
                                                 var tr2_var453: Int = cast(tr2_rtLimit0, Int);
-                                                var tr2_var456: Int = tr2_var49 + tr2_var362 * tr2_var451.wid;
-                                                if (tr2_var456 >= tr2_var451.fastSpots.length) {
+                                                var cellIdx: Int = tr2_var49 + i * levelMap10.wid;
+                                                if (cellIdx >= levelMap10.fastSpots.length) {
                                                     tr2_var60 = false;
                                                 } else {
-                                                    tr2_var461 = tr2_var451.fastSpots[tr2_var456];
-                                                    if (tr2_var461 != null && (tr2_var453 > 31 ? tr2_var461.high : tr2_var461.low) & 1 << tr2_var453 != 0) { tr2_var60 = true; } else { tr2_var60 = false; }
+                                                    fastSpot3 = levelMap10.fastSpots[cellIdx];
+                                                    if (fastSpot3 != null && (tr2_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr2_var453 != 0) { tr2_var60 = true; } else { tr2_var60 = false; }
                                                 }
                                             } else {
                                                 tr2_var60 = true;
@@ -3931,33 +3931,33 @@ class BoilerRoom extends en.Mob {
                                                 tr2_var361 = false;
                                                 break;
                                             }
-                                            var tr2_var471: Int = tr2_var360 - tr2_var356;
-                                            tr2_var360 = tr2_var471;
-                                            if (tr2_var471 < 0) {
+                                            var diff: Int = tr2_var360 - absDiff4;
+                                            tr2_var360 = diff;
+                                            if (diff < 0) {
                                                 tr2_var49 += tr2_var50;
-                                                tr2_var360 += tr2_var353;
+                                                tr2_var360 += diff3;
                                             }
                                         }
                                     } else {
-                                        for (tr2_var478 in tr2_var127...(tr2_var30 + 1)) {
+                                        for (i in tr2_var127...(tr2_var30 + 1)) {
                                             if (tr2_rtOwner0._level == null) {
-                                                tr2_var480 = null;
+                                                levelMap11 = null;
                                             } else {
-                                                tr2_var480 = tr2_rtOwner0._level.map;
+                                                levelMap11 = tr2_rtOwner0._level.map;
                                             }
                                             var tr2_var571: Bool;
-                                            if (!(tr2_var478 >= 0 && tr2_var478 < tr2_var480.wid && tr2_var49 >= 0 && tr2_var49 < tr2_var480.hei) || (tr2_var478 >= 0 && tr2_var478 < tr2_var480.wid && tr2_var49 >= 0 && tr2_var49 < tr2_var480.hei ? tr2_var480.collisions[tr2_var478 + tr2_var49 * tr2_var480.wid] & 1 != 0 : true) && tr2_var480.collisions[tr2_var478 + tr2_var49 * tr2_var480.wid] & 4 == 0) {
+                                            if (!(i >= 0 && i < levelMap11.wid && tr2_var49 >= 0 && tr2_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr2_var49 >= 0 && tr2_var49 < levelMap11.hei ? levelMap11.collisions[i + tr2_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr2_var49 * levelMap11.wid] & 4 == 0) {
                                                 if (tr2_rtFlag0) {
                                                     if (tr2_rtOwner0._level == null) {
-                                                        tr2_var516 = null;
+                                                        levelMap12 = null;
                                                     } else {
-                                                        tr2_var516 = tr2_rtOwner0._level.map;
+                                                        levelMap12 = tr2_rtOwner0._level.map;
                                                     }
-                                                    if (tr2_var478 >= 0 && tr2_var478 < tr2_var516.wid && tr2_var49 >= 0 && tr2_var49 < tr2_var516.hei) {
-                                                        if (tr2_var516.collisions[tr2_var478 + tr2_var49 * tr2_var516.wid] & 8 != 0) {
-                                                            if (tr2_var516.hasColl(tr2_var478, tr2_var49 + 1)) {
+                                                    if (i >= 0 && i < levelMap12.wid && tr2_var49 >= 0 && tr2_var49 < levelMap12.hei) {
+                                                        if (levelMap12.collisions[i + tr2_var49 * levelMap12.wid] & 8 != 0) {
+                                                            if (levelMap12.hasColl(i, tr2_var49 + 1)) {
                                                                 var tr2_rtIndex = tr2_var49 - 1;
-                                                                tr2_var571 = tr2_var478 >= 0 && tr2_var478 < tr2_var516.wid && tr2_rtIndex >= 0 && tr2_rtIndex < tr2_var516.hei && tr2_var516.collisions[tr2_var478 + (tr2_rtIndex) * tr2_var516.wid] & 512 != 0;
+                                                                tr2_var571 = i >= 0 && i < levelMap12.wid && tr2_rtIndex >= 0 && tr2_rtIndex < levelMap12.hei && levelMap12.collisions[i + (tr2_rtIndex) * levelMap12.wid] & 512 != 0;
                                                             } else {
                                                                 tr2_var571 = true;
                                                             }
@@ -3976,17 +3976,17 @@ class BoilerRoom extends en.Mob {
                                             var tr2_var581: Bool;
                                             if (!tr2_var571) {
                                                 if (tr2_rtOwner0._level == null) {
-                                                    tr2_var573 = null;
+                                                    levelMap13 = null;
                                                 } else {
-                                                    tr2_var573 = tr2_rtOwner0._level.map;
+                                                    levelMap13 = tr2_rtOwner0._level.map;
                                                 }
                                                 var tr2_var575: Int = cast(tr2_rtLimit0, Int);
-                                                var tr2_var578: Int = tr2_var478 + tr2_var49 * tr2_var573.wid;
-                                                if (tr2_var578 >= tr2_var573.fastSpots.length) {
+                                                var cellIdx: Int = i + tr2_var49 * levelMap13.wid;
+                                                if (cellIdx >= levelMap13.fastSpots.length) {
                                                     tr2_var581 = false;
                                                 } else {
-                                                    tr2_var584 = tr2_var573.fastSpots[tr2_var578];
-                                                    if (tr2_var584 != null && (tr2_var575 > 31 ? tr2_var584.high : tr2_var584.low) & 1 << tr2_var575 != 0) { tr2_var581 = true; } else { tr2_var581 = false; }
+                                                    fastSpot4 = levelMap13.fastSpots[cellIdx];
+                                                    if (fastSpot4 != null && (tr2_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr2_var575 != 0) { tr2_var581 = true; } else { tr2_var581 = false; }
                                                 }
                                             } else {
                                                 tr2_var581 = true;
@@ -3995,35 +3995,35 @@ class BoilerRoom extends en.Mob {
                                                 tr2_var361 = false;
                                                 break;
                                             }
-                                            var tr2_var594: Int = tr2_var360 - tr2_var356;
-                                            tr2_var360 = tr2_var594;
-                                            if (tr2_var594 < 0) {
+                                            var diff: Int = tr2_var360 - absDiff4;
+                                            tr2_var360 = diff;
+                                            if (diff < 0) {
                                                 tr2_var49 += tr2_var50;
-                                                tr2_var360 += tr2_var353;
+                                                tr2_var360 += diff3;
                                             }
                                         }
                                     }
                                     tr2_var361_2 = tr2_var361;
                                 }
                             } else {
-                                var tr2_var598: Int = tr2_var95;
-                                var tr2_var599: Int = tr2_var106;
-                                var tr2_var600: Int = tr2_var115;
-                                var tr2_var601: Int = tr2_var126;
+                                var tr2_var598: Int = cx;
+                                var tr2_var599: Int = centerCy;
+                                var tr2_var600: Int = oCx;
+                                var tr2_var601: Int = oCenterCy;
                                 var tr2_var61: ((Int, Int) -> Bool) = (tr2_rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                                if (!(tr2_var61(tr2_var95, tr2_var106) && tr2_var61(tr2_var115, tr2_var126))) {
+                                if (!(tr2_var61(cx, centerCy) && tr2_var61(oCx, oCenterCy))) {
                                     tr2_var361_2 = false;
                                 } else {
-                                    var tr2_var605: Int = tr2_var126 - tr2_var106;
-                                    var tr2_var606: Int = tr2_var115 - tr2_var95;
-                                    var tr2_var608: Int = (tr2_var605 < 0 ? -tr2_var605 : tr2_var605);
-                                    var tr2_var610: Int = (tr2_var606 < 0 ? -tr2_var606 : tr2_var606);
-                                    var tr2_var611: Bool = tr2_var608 > tr2_var610;
+                                    var diff: Int = oCenterCy - centerCy;
+                                    var diff2: Int = oCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var tr2_var611: Bool = absDiff > absDiff2;
                                     if (tr2_var611) {
-                                        tr2_var598 = tr2_var106;
-                                        tr2_var599 = tr2_var95;
-                                        tr2_var600 = tr2_var126;
-                                        tr2_var601 = tr2_var115;
+                                        tr2_var598 = centerCy;
+                                        tr2_var599 = cx;
+                                        tr2_var600 = oCenterCy;
+                                        tr2_var601 = oCx;
                                     }
                                     if (tr2_var600 < tr2_var598) {
                                         var tr2_var612: Int = tr2_var598;
@@ -4033,38 +4033,38 @@ class BoilerRoom extends en.Mob {
                                         tr2_var599 = tr2_var601;
                                         tr2_var601 = tr2_var613;
                                     }
-                                    var tr2_var614: Int = tr2_var600 - tr2_var598;
-                                    var tr2_var615: Int = tr2_var601 - tr2_var599;
-                                    var tr2_var619T: Int = (tr2_var615 < 0 ? -tr2_var615 : tr2_var615);
-                                    var tr2_var619: Int = Math.floor(tr2_var619T);
-                                    var tr2_var623: Int = Math.floor(tr2_var614 / 2.0);
+                                    var diff3: Int = tr2_var600 - tr2_var598;
+                                    var diff4: Int = tr2_var601 - tr2_var599;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var tr2_var623: Int = Math.floor(diff3 / 2.0);
                                     var tr2_var624: Int = tr2_var599;
                                     var tr2_var625: Int = (tr2_var599 < tr2_var601 ? 1 : -1);
                                     var tr2_var626: Bool = true;
                                     if (tr2_var611) {
-                                        for (tr2_var630 in tr2_var598...(tr2_var600 + 1)) {
-                                            if (!tr2_var61(tr2_var624, tr2_var630)) {
+                                        for (i in tr2_var598...(tr2_var600 + 1)) {
+                                            if (!tr2_var61(tr2_var624, i)) {
                                                 tr2_var626 = false;
                                                 break;
                                             }
-                                            var tr2_var633: Int = tr2_var623 - tr2_var619;
-                                            tr2_var623 = tr2_var633;
-                                            if (tr2_var633 < 0) {
+                                            var diff: Int = tr2_var623 - absDiff4;
+                                            tr2_var623 = diff;
+                                            if (diff < 0) {
                                                 tr2_var624 += tr2_var625;
-                                                tr2_var623 += tr2_var614;
+                                                tr2_var623 += diff3;
                                             }
                                         }
                                     } else {
-                                        for (tr2_var640 in tr2_var598...(tr2_var600 + 1)) {
-                                            if (!tr2_var61(tr2_var640, tr2_var624)) {
+                                        for (i in tr2_var598...(tr2_var600 + 1)) {
+                                            if (!tr2_var61(i, tr2_var624)) {
                                                 tr2_var626 = false;
                                                 break;
                                             }
-                                            var tr2_var643: Int = tr2_var623 - tr2_var619;
-                                            tr2_var623 = tr2_var643;
-                                            if (tr2_var643 < 0) {
+                                            var diff: Int = tr2_var623 - absDiff4;
+                                            tr2_var623 = diff;
+                                            if (diff < 0) {
                                                 tr2_var624 += tr2_var625;
-                                                tr2_var623 += tr2_var614;
+                                                tr2_var623 += diff3;
                                             }
                                         }
                                     }
@@ -4080,71 +4080,71 @@ class BoilerRoom extends en.Mob {
                     if (flag16) {
                         var is5: Bool;
                         var tr3_var361_2: Bool;
-                        var tr3_var9: level.LevelMap;
-                        var tr3_var129: level.LevelMap;
-                        var tr3_var16: level.LevelMap;
-                        var tr3_var215: level.LevelMap;
-                        var tr3_var41: level.LevelTypes.SpotFlags;
-                        var tr3_var231: level.LevelMap;
-                        var tr3_var35: level.LevelMap;
-                        var tr3_var322: level.LevelMap;
-                        var tr3_var332: level.LevelTypes.SpotFlags;
+                        var levelMap: level.LevelMap;
+                        var levelMap2: level.LevelMap;
+                        var levelMap3: level.LevelMap;
+                        var levelMap4: level.LevelMap;
+                        var fastSpot: level.LevelTypes.SpotFlags;
+                        var levelMap5: level.LevelMap;
+                        var levelMap6: level.LevelMap;
+                        var levelMap7: level.LevelMap;
+                        var fastSpot2: level.LevelTypes.SpotFlags;
                         var tr3_var354: Int;
-                        var tr3_var364: level.LevelMap;
-                        var tr3_var397: level.LevelMap;
-                        var tr3_var451: level.LevelMap;
-                        var tr3_var461: level.LevelTypes.SpotFlags;
-                        var tr3_var480: level.LevelMap;
-                        var tr3_var516: level.LevelMap;
-                        var tr3_var573: level.LevelMap;
-                        var tr3_var584: level.LevelTypes.SpotFlags;
+                        var levelMap8: level.LevelMap;
+                        var levelMap9: level.LevelMap;
+                        var levelMap10: level.LevelMap;
+                        var fastSpot3: level.LevelTypes.SpotFlags;
+                        var levelMap11: level.LevelMap;
+                        var levelMap12: level.LevelMap;
+                        var levelMap13: level.LevelMap;
+                        var fastSpot4: level.LevelTypes.SpotFlags;
                         var tr3_var615: Int;
 
                         var tr3_rtLimit0:Null<Int> = null;
                         var tr3_rtOwner0:Entity = this;
-                        var tr3_var13: Bool;
+                        var hasColl: Bool;
                         if (Std.is(o2, en.inter.Door) || Std.is(o2, en.active.EtheralDoorSocle)) {
                             if (this._level == null) {
-                                tr3_var9 = null;
+                                levelMap = null;
                             } else {
-                                tr3_var9 = this._level.map;
+                                levelMap = this._level.map;
                             }
                             var tr3_eCx: Int = o2.cx;
                             var tr3_eCy: Int = o2.cy;
-                            tr3_var13 = tr3_var9.hasColl(tr3_eCx, tr3_eCy);
+                            hasColl = levelMap.hasColl(tr3_eCx, tr3_eCy);
                         } else {
-                            tr3_var13 = false;
+                            hasColl = false;
                         }
-                        if (tr3_var13) {
+                        if (hasColl) {
                             tr3_var361_2 = this.sightCheckCase(o2.cx - 1, o2.cy, (null : Null<Int>)) || this.sightCheckCase(o2.cx + 1, o2.cy, (null : Null<Int>));
                         } else {
-                            var tr3_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                            var tr3_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                            var tr3_var115: Int = Std.int((o2.cx + o2.xr) * 24.0 / 24.0);
-                            var tr3_var126: Int = Std.int(((o2.cy + o2.yr) * 24.0 - o2.hei * 0.5) / 24.0);
+                            var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                            var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                            var oCx: Int = Std.int((o2.cx + o2.xr) * 24.0 / 24.0);
+                            var oCenterCy: Int = Std.int(((o2.cy + o2.yr) * 24.0 - o2.hei * 0.5) / 24.0);
                             if (tr3_rtLimit0 != null) {
-                                var tr3_var127: Int = tr3_var95;
-                                var tr3_var29: Int = tr3_var106;
-                                var tr3_var30: Int = tr3_var115;
-                                var tr3_var31: Int = tr3_var126;
+                                var tr3_var127: Int = cx;
+                                var tr3_var29: Int = centerCy;
+                                var tr3_var30: Int = oCx;
+                                var tr3_var31: Int = oCenterCy;
                                 if ((this : Entity)._level == null) {
-                                    tr3_var129 = null;
+                                    levelMap2 = null;
                                 } else {
-                                    tr3_var129 = (this : Entity)._level.map;
+                                    levelMap2 = (this : Entity)._level.map;
                                 }
                                 var tr3_var37: Bool;
-                                if (!(tr3_var95 >= 0 && tr3_var95 < tr3_var129.wid && tr3_var106 >= 0 && tr3_var106 < tr3_var129.hei) || tr3_var129.hasColl(tr3_var95, tr3_var106) && tr3_var129.collisions[tr3_var95 + tr3_var106 * tr3_var129.wid] & 4 == 0) {
+                                if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                                     if (true) {
                                         if ((this : Entity)._level == null) {
-                                            tr3_var16 = null;
+                                            levelMap3 = null;
                                         } else {
-                                            tr3_var16 = (this : Entity)._level.map;
+                                            levelMap3 = (this : Entity)._level.map;
                                         }
-                                        if (tr3_var95 >= 0 && tr3_var95 < tr3_var16.wid && tr3_var106 >= 0 && tr3_var106 < tr3_var16.hei) {
-                                            if (tr3_var16.collisions[tr3_var95 + tr3_var106 * tr3_var16.wid] & 8 != 0) {
-                                                if (tr3_var16.hasColl(tr3_var95, tr3_var106 + 1)) {
-                                                    var tr3_rtIndex = tr3_var106 - 1;
-                                                    tr3_var37 = tr3_var95 >= 0 && tr3_var95 < tr3_var16.wid && tr3_rtIndex >= 0 && tr3_rtIndex < tr3_var16.hei && tr3_var16.collisions[tr3_var95 + (tr3_rtIndex) * tr3_var16.wid] & 512 != 0;
+                                        if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                            if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                                if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                                    var tr3_rtIndex = centerCy - 1;
+                                                    tr3_var37 = cx >= 0 && cx < levelMap3.wid && tr3_rtIndex >= 0 && tr3_rtIndex < levelMap3.hei && levelMap3.collisions[cx + (tr3_rtIndex) * levelMap3.wid] & 512 != 0;
                                                 } else {
                                                     tr3_var37 = true;
                                                 }
@@ -4163,17 +4163,17 @@ class BoilerRoom extends en.Mob {
                                 var tr3_var40: Bool;
                                 if (!tr3_var37) {
                                     if ((this : Entity)._level == null) {
-                                        tr3_var215 = null;
+                                        levelMap4 = null;
                                     } else {
-                                        tr3_var215 = (this : Entity)._level.map;
+                                        levelMap4 = (this : Entity)._level.map;
                                     }
                                     var tr3_var217: Int = cast(tr3_rtLimit0, Int);
-                                    var tr3_var220: Int = tr3_var95 + tr3_var106 * tr3_var215.wid;
-                                    if (tr3_var220 >= tr3_var215.fastSpots.length) {
+                                    var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                                    if (cellIdx >= levelMap4.fastSpots.length) {
                                         tr3_var40 = false;
                                     } else {
-                                        tr3_var41 = tr3_var215.fastSpots[tr3_var220];
-                                        if (tr3_var41 != null && (tr3_var217 > 31 ? tr3_var41.high : tr3_var41.low) & 1 << tr3_var217 != 0) { tr3_var40 = true; } else { tr3_var40 = false; }
+                                        fastSpot = levelMap4.fastSpots[cellIdx];
+                                        if (fastSpot != null && (tr3_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr3_var217 != 0) { tr3_var40 = true; } else { tr3_var40 = false; }
                                     }
                                 } else {
                                     tr3_var40 = true;
@@ -4181,23 +4181,23 @@ class BoilerRoom extends en.Mob {
                                 var tr3_var341: Bool;
                                 if (tr3_var40) {
                                     if ((this : Entity)._level == null) {
-                                        tr3_var231 = null;
+                                        levelMap5 = null;
                                     } else {
-                                        tr3_var231 = (this : Entity)._level.map;
+                                        levelMap5 = (this : Entity)._level.map;
                                     }
                                     var tr3_var44: Bool;
-                                    if (!(tr3_var115 >= 0 && tr3_var115 < tr3_var231.wid && tr3_var126 >= 0 && tr3_var126 < tr3_var231.hei) || tr3_var231.hasColl(tr3_var115, tr3_var126) && tr3_var231.collisions[tr3_var115 + tr3_var126 * tr3_var231.wid] & 4 == 0) {
+                                    if (!(oCx >= 0 && oCx < levelMap5.wid && oCenterCy >= 0 && oCenterCy < levelMap5.hei) || levelMap5.hasColl(oCx, oCenterCy) && levelMap5.collisions[oCx + oCenterCy * levelMap5.wid] & 4 == 0) {
                                         if (true) {
                                             if ((this : Entity)._level == null) {
-                                                tr3_var35 = null;
+                                                levelMap6 = null;
                                             } else {
-                                                tr3_var35 = (this : Entity)._level.map;
+                                                levelMap6 = (this : Entity)._level.map;
                                             }
-                                            if (tr3_var115 >= 0 && tr3_var115 < tr3_var35.wid && tr3_var126 >= 0 && tr3_var126 < tr3_var35.hei) {
-                                                if (tr3_var35.collisions[tr3_var115 + tr3_var126 * tr3_var35.wid] & 8 != 0) {
-                                                    if (tr3_var35.hasColl(tr3_var115, tr3_var126 + 1)) {
-                                                        var tr3_rtIndex = tr3_var126 - 1;
-                                                        tr3_var44 = tr3_var115 >= 0 && tr3_var115 < tr3_var35.wid && tr3_rtIndex >= 0 && tr3_rtIndex < tr3_var35.hei && tr3_var35.collisions[tr3_var115 + (tr3_rtIndex) * tr3_var35.wid] & 512 != 0;
+                                            if (oCx >= 0 && oCx < levelMap6.wid && oCenterCy >= 0 && oCenterCy < levelMap6.hei) {
+                                                if (levelMap6.collisions[oCx + oCenterCy * levelMap6.wid] & 8 != 0) {
+                                                    if (levelMap6.hasColl(oCx, oCenterCy + 1)) {
+                                                        var tr3_rtIndex = oCenterCy - 1;
+                                                        tr3_var44 = oCx >= 0 && oCx < levelMap6.wid && tr3_rtIndex >= 0 && tr3_rtIndex < levelMap6.hei && levelMap6.collisions[oCx + (tr3_rtIndex) * levelMap6.wid] & 512 != 0;
                                                     } else {
                                                         tr3_var44 = true;
                                                     }
@@ -4216,17 +4216,17 @@ class BoilerRoom extends en.Mob {
                                     var tr3_var45: Bool;
                                     if (!tr3_var44) {
                                         if ((this : Entity)._level == null) {
-                                            tr3_var322 = null;
+                                            levelMap7 = null;
                                         } else {
-                                            tr3_var322 = (this : Entity)._level.map;
+                                            levelMap7 = (this : Entity)._level.map;
                                         }
                                         var tr3_var324: Int = cast(tr3_rtLimit0, Int);
-                                        var tr3_var327: Int = tr3_var115 + tr3_var126 * tr3_var322.wid;
-                                        if (tr3_var327 >= tr3_var322.fastSpots.length) {
+                                        var cellIdx: Int = oCx + oCenterCy * levelMap7.wid;
+                                        if (cellIdx >= levelMap7.fastSpots.length) {
                                             tr3_var45 = false;
                                         } else {
-                                            tr3_var332 = tr3_var322.fastSpots[tr3_var327];
-                                            if (tr3_var332 != null && (tr3_var324 > 31 ? tr3_var332.high : tr3_var332.low) & 1 << tr3_var324 != 0) { tr3_var45 = true; } else { tr3_var45 = false; }
+                                            fastSpot2 = levelMap7.fastSpots[cellIdx];
+                                            if (fastSpot2 != null && (tr3_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr3_var324 != 0) { tr3_var45 = true; } else { tr3_var45 = false; }
                                         }
                                     } else {
                                         tr3_var45 = true;
@@ -4238,16 +4238,16 @@ class BoilerRoom extends en.Mob {
                                 if (tr3_var341) {
                                     tr3_var361_2 = false;
                                 } else {
-                                    var tr3_var344: Int = tr3_var126 - tr3_var106;
-                                    var tr3_var345: Int = tr3_var115 - tr3_var95;
-                                    var tr3_var347: Int = (tr3_var344 < 0 ? -tr3_var344 : tr3_var344);
-                                    var tr3_var349: Int = (tr3_var345 < 0 ? -tr3_var345 : tr3_var345);
-                                    var tr3_var350: Bool = tr3_var347 > tr3_var349;
+                                    var diff: Int = oCenterCy - centerCy;
+                                    var diff2: Int = oCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var tr3_var350: Bool = absDiff > absDiff2;
                                     if (tr3_var350) {
-                                        tr3_var127 = tr3_var106;
-                                        tr3_var29 = tr3_var95;
-                                        tr3_var30 = tr3_var126;
-                                        tr3_var31 = tr3_var115;
+                                        tr3_var127 = centerCy;
+                                        tr3_var29 = cx;
+                                        tr3_var30 = oCenterCy;
+                                        tr3_var31 = oCx;
                                     }
                                     if (tr3_var30 < tr3_var127) {
                                         var tr3_var351: Int = tr3_var127;
@@ -4257,34 +4257,34 @@ class BoilerRoom extends en.Mob {
                                         tr3_var29 = tr3_var31;
                                         tr3_var31 = tr3_var352;
                                     }
-                                    var tr3_var353: Int = tr3_var30 - tr3_var127;
-                                    var tr3_var354: Int = tr3_var31 - tr3_var29;
-                                    var tr3_var356T: Int = (tr3_var354 < 0 ? -tr3_var354 : tr3_var354);
-                                    var tr3_var356: Int = Math.floor(tr3_var356T);
-                                    var tr3_var360: Int = Math.floor(tr3_var353 / 2.0);
+                                    var diff3: Int = tr3_var30 - tr3_var127;
+                                    var diff4: Int = tr3_var31 - tr3_var29;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var tr3_var360: Int = Math.floor(diff3 / 2.0);
                                     var tr3_var49: Int = tr3_var29;
                                     var tr3_var50: Int = (tr3_var29 < tr3_var31 ? 1 : -1);
                                     var tr3_var361: Bool = true;
                                     if (tr3_var350) {
-                                        for (tr3_var362 in tr3_var127...(tr3_var30 + 1)) {
+                                        for (i in tr3_var127...(tr3_var30 + 1)) {
                                             if (tr3_rtOwner0._level == null) {
-                                                tr3_var364 = null;
+                                                levelMap8 = null;
                                             } else {
-                                                tr3_var364 = tr3_rtOwner0._level.map;
+                                                levelMap8 = tr3_rtOwner0._level.map;
                                             }
                                             var tr3_var58: Bool;
-                                            if (!(tr3_var49 >= 0 && tr3_var49 < tr3_var364.wid && tr3_var362 >= 0 && tr3_var362 < tr3_var364.hei) || (tr3_var49 >= 0 && tr3_var49 < tr3_var364.wid && tr3_var362 >= 0 && tr3_var362 < tr3_var364.hei ? tr3_var364.collisions[tr3_var49 + tr3_var362 * tr3_var364.wid] & 1 != 0 : true) && tr3_var364.collisions[tr3_var49 + tr3_var362 * tr3_var364.wid] & 4 == 0) {
+                                            if (!(tr3_var49 >= 0 && tr3_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr3_var49 >= 0 && tr3_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr3_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr3_var49 + i * levelMap8.wid] & 4 == 0) {
                                                 if (true) {
                                                     if (tr3_rtOwner0._level == null) {
-                                                        tr3_var397 = null;
+                                                        levelMap9 = null;
                                                     } else {
-                                                        tr3_var397 = tr3_rtOwner0._level.map;
+                                                        levelMap9 = tr3_rtOwner0._level.map;
                                                     }
-                                                    if (tr3_var49 >= 0 && tr3_var49 < tr3_var397.wid && tr3_var362 >= 0 && tr3_var362 < tr3_var397.hei) {
-                                                        if (tr3_var397.collisions[tr3_var49 + tr3_var362 * tr3_var397.wid] & 8 != 0) {
-                                                            if (tr3_var397.hasColl(tr3_var49, tr3_var362 + 1)) {
-                                                                var tr3_rtIndex = tr3_var362 - 1;
-                                                                tr3_var58 = tr3_var49 >= 0 && tr3_var49 < tr3_var397.wid && tr3_rtIndex >= 0 && tr3_rtIndex < tr3_var397.hei && tr3_var397.collisions[tr3_var49 + (tr3_rtIndex) * tr3_var397.wid] & 512 != 0;
+                                                    if (tr3_var49 >= 0 && tr3_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                                        if (levelMap9.collisions[tr3_var49 + i * levelMap9.wid] & 8 != 0) {
+                                                            if (levelMap9.hasColl(tr3_var49, i + 1)) {
+                                                                var tr3_rtIndex = i - 1;
+                                                                tr3_var58 = tr3_var49 >= 0 && tr3_var49 < levelMap9.wid && tr3_rtIndex >= 0 && tr3_rtIndex < levelMap9.hei && levelMap9.collisions[tr3_var49 + (tr3_rtIndex) * levelMap9.wid] & 512 != 0;
                                                             } else {
                                                                 tr3_var58 = true;
                                                             }
@@ -4303,17 +4303,17 @@ class BoilerRoom extends en.Mob {
                                             var tr3_var60: Bool;
                                             if (!tr3_var58) {
                                                 if (tr3_rtOwner0._level == null) {
-                                                    tr3_var451 = null;
+                                                    levelMap10 = null;
                                                 } else {
-                                                    tr3_var451 = tr3_rtOwner0._level.map;
+                                                    levelMap10 = tr3_rtOwner0._level.map;
                                                 }
                                                 var tr3_var453: Int = cast(tr3_rtLimit0, Int);
-                                                var tr3_var456: Int = tr3_var49 + tr3_var362 * tr3_var451.wid;
-                                                if (tr3_var456 >= tr3_var451.fastSpots.length) {
+                                                var cellIdx: Int = tr3_var49 + i * levelMap10.wid;
+                                                if (cellIdx >= levelMap10.fastSpots.length) {
                                                     tr3_var60 = false;
                                                 } else {
-                                                    tr3_var461 = tr3_var451.fastSpots[tr3_var456];
-                                                    if (tr3_var461 != null && (tr3_var453 > 31 ? tr3_var461.high : tr3_var461.low) & 1 << tr3_var453 != 0) { tr3_var60 = true; } else { tr3_var60 = false; }
+                                                    fastSpot3 = levelMap10.fastSpots[cellIdx];
+                                                    if (fastSpot3 != null && (tr3_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr3_var453 != 0) { tr3_var60 = true; } else { tr3_var60 = false; }
                                                 }
                                             } else {
                                                 tr3_var60 = true;
@@ -4322,33 +4322,33 @@ class BoilerRoom extends en.Mob {
                                                 tr3_var361 = false;
                                                 break;
                                             }
-                                            var tr3_var471: Int = tr3_var360 - tr3_var356;
-                                            tr3_var360 = tr3_var471;
-                                            if (tr3_var471 < 0) {
+                                            var diff: Int = tr3_var360 - absDiff4;
+                                            tr3_var360 = diff;
+                                            if (diff < 0) {
                                                 tr3_var49 += tr3_var50;
-                                                tr3_var360 += tr3_var353;
+                                                tr3_var360 += diff3;
                                             }
                                         }
                                     } else {
-                                        for (tr3_var478 in tr3_var127...(tr3_var30 + 1)) {
+                                        for (i in tr3_var127...(tr3_var30 + 1)) {
                                             if (tr3_rtOwner0._level == null) {
-                                                tr3_var480 = null;
+                                                levelMap11 = null;
                                             } else {
-                                                tr3_var480 = tr3_rtOwner0._level.map;
+                                                levelMap11 = tr3_rtOwner0._level.map;
                                             }
                                             var tr3_var571: Bool;
-                                            if (!(tr3_var478 >= 0 && tr3_var478 < tr3_var480.wid && tr3_var49 >= 0 && tr3_var49 < tr3_var480.hei) || (tr3_var478 >= 0 && tr3_var478 < tr3_var480.wid && tr3_var49 >= 0 && tr3_var49 < tr3_var480.hei ? tr3_var480.collisions[tr3_var478 + tr3_var49 * tr3_var480.wid] & 1 != 0 : true) && tr3_var480.collisions[tr3_var478 + tr3_var49 * tr3_var480.wid] & 4 == 0) {
+                                            if (!(i >= 0 && i < levelMap11.wid && tr3_var49 >= 0 && tr3_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr3_var49 >= 0 && tr3_var49 < levelMap11.hei ? levelMap11.collisions[i + tr3_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr3_var49 * levelMap11.wid] & 4 == 0) {
                                                 if (true) {
                                                     if (tr3_rtOwner0._level == null) {
-                                                        tr3_var516 = null;
+                                                        levelMap12 = null;
                                                     } else {
-                                                        tr3_var516 = tr3_rtOwner0._level.map;
+                                                        levelMap12 = tr3_rtOwner0._level.map;
                                                     }
-                                                    if (tr3_var478 >= 0 && tr3_var478 < tr3_var516.wid && tr3_var49 >= 0 && tr3_var49 < tr3_var516.hei) {
-                                                        if (tr3_var516.collisions[tr3_var478 + tr3_var49 * tr3_var516.wid] & 8 != 0) {
-                                                            if (tr3_var516.hasColl(tr3_var478, tr3_var49 + 1)) {
+                                                    if (i >= 0 && i < levelMap12.wid && tr3_var49 >= 0 && tr3_var49 < levelMap12.hei) {
+                                                        if (levelMap12.collisions[i + tr3_var49 * levelMap12.wid] & 8 != 0) {
+                                                            if (levelMap12.hasColl(i, tr3_var49 + 1)) {
                                                                 var tr3_rtIndex = tr3_var49 - 1;
-                                                                tr3_var571 = tr3_var478 >= 0 && tr3_var478 < tr3_var516.wid && tr3_rtIndex >= 0 && tr3_rtIndex < tr3_var516.hei && tr3_var516.collisions[tr3_var478 + (tr3_rtIndex) * tr3_var516.wid] & 512 != 0;
+                                                                tr3_var571 = i >= 0 && i < levelMap12.wid && tr3_rtIndex >= 0 && tr3_rtIndex < levelMap12.hei && levelMap12.collisions[i + (tr3_rtIndex) * levelMap12.wid] & 512 != 0;
                                                             } else {
                                                                 tr3_var571 = true;
                                                             }
@@ -4367,17 +4367,17 @@ class BoilerRoom extends en.Mob {
                                             var tr3_var581: Bool;
                                             if (!tr3_var571) {
                                                 if (tr3_rtOwner0._level == null) {
-                                                    tr3_var573 = null;
+                                                    levelMap13 = null;
                                                 } else {
-                                                    tr3_var573 = tr3_rtOwner0._level.map;
+                                                    levelMap13 = tr3_rtOwner0._level.map;
                                                 }
                                                 var tr3_var575: Int = cast(tr3_rtLimit0, Int);
-                                                var tr3_var578: Int = tr3_var478 + tr3_var49 * tr3_var573.wid;
-                                                if (tr3_var578 >= tr3_var573.fastSpots.length) {
+                                                var cellIdx: Int = i + tr3_var49 * levelMap13.wid;
+                                                if (cellIdx >= levelMap13.fastSpots.length) {
                                                     tr3_var581 = false;
                                                 } else {
-                                                    tr3_var584 = tr3_var573.fastSpots[tr3_var578];
-                                                    if (tr3_var584 != null && (tr3_var575 > 31 ? tr3_var584.high : tr3_var584.low) & 1 << tr3_var575 != 0) { tr3_var581 = true; } else { tr3_var581 = false; }
+                                                    fastSpot4 = levelMap13.fastSpots[cellIdx];
+                                                    if (fastSpot4 != null && (tr3_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr3_var575 != 0) { tr3_var581 = true; } else { tr3_var581 = false; }
                                                 }
                                             } else {
                                                 tr3_var581 = true;
@@ -4386,35 +4386,35 @@ class BoilerRoom extends en.Mob {
                                                 tr3_var361 = false;
                                                 break;
                                             }
-                                            var tr3_var594: Int = tr3_var360 - tr3_var356;
-                                            tr3_var360 = tr3_var594;
-                                            if (tr3_var594 < 0) {
+                                            var diff: Int = tr3_var360 - absDiff4;
+                                            tr3_var360 = diff;
+                                            if (diff < 0) {
                                                 tr3_var49 += tr3_var50;
-                                                tr3_var360 += tr3_var353;
+                                                tr3_var360 += diff3;
                                             }
                                         }
                                     }
                                     tr3_var361_2 = tr3_var361;
                                 }
                             } else {
-                                var tr3_var598: Int = tr3_var95;
-                                var tr3_var599: Int = tr3_var106;
-                                var tr3_var600: Int = tr3_var115;
-                                var tr3_var601: Int = tr3_var126;
+                                var tr3_var598: Int = cx;
+                                var tr3_var599: Int = centerCy;
+                                var tr3_var600: Int = oCx;
+                                var tr3_var601: Int = oCenterCy;
                                 var tr3_var61: ((Int, Int) -> Bool) = (true ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                                if (!(tr3_var61(tr3_var95, tr3_var106) && tr3_var61(tr3_var115, tr3_var126))) {
+                                if (!(tr3_var61(cx, centerCy) && tr3_var61(oCx, oCenterCy))) {
                                     tr3_var361_2 = false;
                                 } else {
-                                    var tr3_var605: Int = tr3_var126 - tr3_var106;
-                                    var tr3_var606: Int = tr3_var115 - tr3_var95;
-                                    var tr3_var608: Int = (tr3_var605 < 0 ? -tr3_var605 : tr3_var605);
-                                    var tr3_var610: Int = (tr3_var606 < 0 ? -tr3_var606 : tr3_var606);
-                                    var tr3_var611: Bool = tr3_var608 > tr3_var610;
+                                    var diff: Int = oCenterCy - centerCy;
+                                    var diff2: Int = oCx - cx;
+                                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                    var tr3_var611: Bool = absDiff > absDiff2;
                                     if (tr3_var611) {
-                                        tr3_var598 = tr3_var106;
-                                        tr3_var599 = tr3_var95;
-                                        tr3_var600 = tr3_var126;
-                                        tr3_var601 = tr3_var115;
+                                        tr3_var598 = centerCy;
+                                        tr3_var599 = cx;
+                                        tr3_var600 = oCenterCy;
+                                        tr3_var601 = oCx;
                                     }
                                     if (tr3_var600 < tr3_var598) {
                                         var tr3_var612: Int = tr3_var598;
@@ -4424,38 +4424,38 @@ class BoilerRoom extends en.Mob {
                                         tr3_var599 = tr3_var601;
                                         tr3_var601 = tr3_var613;
                                     }
-                                    var tr3_var614: Int = tr3_var600 - tr3_var598;
-                                    var tr3_var615: Int = tr3_var601 - tr3_var599;
-                                    var tr3_var619T: Int = (tr3_var615 < 0 ? -tr3_var615 : tr3_var615);
-                                    var tr3_var619: Int = Math.floor(tr3_var619T);
-                                    var tr3_var623: Int = Math.floor(tr3_var614 / 2.0);
+                                    var diff3: Int = tr3_var600 - tr3_var598;
+                                    var diff4: Int = tr3_var601 - tr3_var599;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    var absDiff4: Int = Math.floor(absDiff3);
+                                    var tr3_var623: Int = Math.floor(diff3 / 2.0);
                                     var tr3_var624: Int = tr3_var599;
                                     var tr3_var625: Int = (tr3_var599 < tr3_var601 ? 1 : -1);
                                     var tr3_var626: Bool = true;
                                     if (tr3_var611) {
-                                        for (tr3_var630 in tr3_var598...(tr3_var600 + 1)) {
-                                            if (!tr3_var61(tr3_var624, tr3_var630)) {
+                                        for (i in tr3_var598...(tr3_var600 + 1)) {
+                                            if (!tr3_var61(tr3_var624, i)) {
                                                 tr3_var626 = false;
                                                 break;
                                             }
-                                            var tr3_var633: Int = tr3_var623 - tr3_var619;
-                                            tr3_var623 = tr3_var633;
-                                            if (tr3_var633 < 0) {
+                                            var diff: Int = tr3_var623 - absDiff4;
+                                            tr3_var623 = diff;
+                                            if (diff < 0) {
                                                 tr3_var624 += tr3_var625;
-                                                tr3_var623 += tr3_var614;
+                                                tr3_var623 += diff3;
                                             }
                                         }
                                     } else {
-                                        for (tr3_var640 in tr3_var598...(tr3_var600 + 1)) {
-                                            if (!tr3_var61(tr3_var640, tr3_var624)) {
+                                        for (i in tr3_var598...(tr3_var600 + 1)) {
+                                            if (!tr3_var61(i, tr3_var624)) {
                                                 tr3_var626 = false;
                                                 break;
                                             }
-                                            var tr3_var643: Int = tr3_var623 - tr3_var619;
-                                            tr3_var623 = tr3_var643;
-                                            if (tr3_var643 < 0) {
+                                            var diff: Int = tr3_var623 - absDiff4;
+                                            tr3_var623 = diff;
+                                            if (diff < 0) {
                                                 tr3_var624 += tr3_var625;
-                                                tr3_var623 += tr3_var614;
+                                                tr3_var623 += diff3;
                                             }
                                         }
                                     }
@@ -4485,15 +4485,15 @@ class BoilerRoom extends en.Mob {
         this.path = genPath;
         if (this.path.length == 0) {
             if (this.aTarget != null) {
-                var value: Float;
-                value = this.cx + this.xr;
-                var value2: Float;
-                value2 = this.cy + this.yr - this.hei * 0.020833333333333332;
+                var cellX: Float;
+                cellX = this.cx + this.xr;
+                var centerY: Float;
+                centerY = this.cy + this.yr - this.hei * 0.020833333333333332;
                 var value3: Float;
                 value3 = this.aTarget.cx + 0.5;
                 var value4: Float;
                 value4 = this.aTarget.cy + 0.5;
-                if ((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4) >= 3.0) {
+                if ((cellX - value3) * (cellX - value3) + (centerY - value4) * (centerY - value4) >= 3.0) {
                     this.aTarget = null;
                 }
             } else {
@@ -4509,17 +4509,17 @@ class BoilerRoom extends en.Mob {
         for (e in this._team.asMobs) {
             var flag: Bool;
             if (e != this && e.type == this.type && e.life > 0) {
-                var value: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value2: Float;
-                    value2 = this.cx + this.xr - (e.cx + e.xr);
-                    var value3: Float;
-                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    value = value2 * value2 + value3 * value3;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                flag = value <= 25.0;
+                flag = distSq <= 25.0;
             } else {
                 flag = false;
             }
@@ -4818,29 +4818,29 @@ class BoilerRoom extends en.Mob {
         } else {
             flag = true;
         }
-        var flag2: Bool;
+        var hasIgnoreSpotType: Bool;
         if (!flag) {
             if (ignoreSpotType != null) {
                 var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
                 var ignoreSpotType2: Int;
                 ignoreSpotType2 = cast(ignoreSpotType, Int);
-                var n2: Int;
-                n2 = cx + n * levelMap3.wid;
-                if (n2 >= levelMap3.fastSpots.length) {
-                    flag2 = false;
+                var cellIdx: Int;
+                cellIdx = cx + n * levelMap3.wid;
+                if (cellIdx >= levelMap3.fastSpots.length) {
+                    hasIgnoreSpotType = false;
                 } else {
                     var fastSpot: SpotFlags;
-                    fastSpot = levelMap3.fastSpots[n2];
-                    if (fastSpot != null && (ignoreSpotType2 > 31 ? fastSpot.high : fastSpot.low) & 1 << ignoreSpotType2 != 0) { flag2 = true; } else { flag2 = false; }
+                    fastSpot = levelMap3.fastSpots[cellIdx];
+                    if (fastSpot != null && (ignoreSpotType2 > 31 ? fastSpot.high : fastSpot.low) & 1 << ignoreSpotType2 != 0) { hasIgnoreSpotType = true; } else { hasIgnoreSpotType = false; }
                 }
             } else {
-                flag2 = false;
+                hasIgnoreSpotType = false;
             }
         } else {
-            flag2 = true;
+            hasIgnoreSpotType = true;
         }
-        var flag3: Bool;
-        if (flag2) {
+        var noIgnoreSpotType: Bool;
+        if (hasIgnoreSpotType) {
             var levelMap4: LevelMap = (self._level == null ? null : self._level.map);
             var levelMap5: LevelMap;
             var flag4: Bool;
@@ -4854,39 +4854,39 @@ class BoilerRoom extends en.Mob {
                     flag4 = false;
                 }
             }
-            var flag5: Bool;
+            var hasIgnoreSpotType: Bool;
             if (!flag4) {
                 if (ignoreSpotType != null) {
                     var levelMap6: LevelMap = (self._level == null ? null : self._level.map);
                     var ignoreSpotType3: Int;
                     ignoreSpotType3 = cast(ignoreSpotType, Int);
-                    var n3: Int;
-                    n3 = tx + ty * levelMap6.wid;
-                    if (n3 >= levelMap6.fastSpots.length) {
-                        flag5 = false;
+                    var cellIdx: Int;
+                    cellIdx = tx + ty * levelMap6.wid;
+                    if (cellIdx >= levelMap6.fastSpots.length) {
+                        hasIgnoreSpotType = false;
                     } else {
                         var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap6.fastSpots[n3];
-                        if (fastSpot2 != null && (ignoreSpotType3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << ignoreSpotType3 != 0) { flag5 = true; } else { flag5 = false; }
+                        fastSpot2 = levelMap6.fastSpots[cellIdx];
+                        if (fastSpot2 != null && (ignoreSpotType3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << ignoreSpotType3 != 0) { hasIgnoreSpotType = true; } else { hasIgnoreSpotType = false; }
                     }
                 } else {
-                    flag5 = false;
+                    hasIgnoreSpotType = false;
                 }
             } else {
-                flag5 = true;
+                hasIgnoreSpotType = true;
             }
-            flag3 = !flag5;
+            noIgnoreSpotType = !hasIgnoreSpotType;
         } else {
-            flag3 = true;
+            noIgnoreSpotType = true;
         }
-        if (flag3) {
+        if (noIgnoreSpotType) {
             return false;
         }
-        var n4: Int = ty - n;
-        var n5: Int = tx - cx;
-        var n6: Int = (n4 < 0 ? -n4 : n4);
-        var n7: Int = (n5 < 0 ? -n5 : n5);
-        var flag6: Bool = n6 > n7;
+        var diff: Int = ty - n;
+        var diff2: Int = tx - cx;
+        var absDiff: Int = (diff < 0 ? -diff : diff);
+        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+        var flag6: Bool = absDiff > absDiff2;
         if (flag6) {
             var cx2: Int = cx;
             cx = n;
@@ -4898,14 +4898,14 @@ class BoilerRoom extends en.Mob {
             var cx3: Int = cx;
             cx = tx2;
             tx2 = cx3;
-            var n8: Int = n;
+            var ty: Int = n;
             n = ty2;
-            ty2 = n8;
+            ty2 = ty;
         }
-        var n9: Int = tx2 - cx;
-        var n10: Int = ty2 - n;
-        var n11: Int = Math.floor(((ty2 - n < 0 ? -n10 : n10) : Int));
-        var n12: Int = Math.floor(n9 / 2.0);
+        var diff3: Int = tx2 - cx;
+        var diff4: Int = ty2 - n;
+        var n11: Int = Math.floor(((ty2 - n < 0 ? -diff4 : diff4) : Int));
+        var n12: Int = Math.floor(diff3 / 2.0);
         var n13: Int = n;
         var n14: Int = (n < ty2 ? 1 : -1);
         var result: Bool = true;
@@ -4924,37 +4924,37 @@ class BoilerRoom extends en.Mob {
                         flag7 = false;
                     }
                 }
-                var flag8: Bool;
+                var hasIgnoreSpotType: Bool;
                 if (!flag7) {
                     if (ignoreSpotType != null) {
                         var levelMap9: LevelMap = (self._level == null ? null : self._level.map);
                         var ignoreSpotType4: Int;
                         ignoreSpotType4 = cast(ignoreSpotType, Int);
-                        var n15: Int;
-                        n15 = n13 + i * levelMap9.wid;
-                        if (n15 >= levelMap9.fastSpots.length) {
-                            flag8 = false;
+                        var cellIdx: Int;
+                        cellIdx = n13 + i * levelMap9.wid;
+                        if (cellIdx >= levelMap9.fastSpots.length) {
+                            hasIgnoreSpotType = false;
                         } else {
                             var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap9.fastSpots[n15];
-                            if (fastSpot3 != null && (ignoreSpotType4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << ignoreSpotType4 != 0) { flag8 = true; } else { flag8 = false; }
+                            fastSpot3 = levelMap9.fastSpots[cellIdx];
+                            if (fastSpot3 != null && (ignoreSpotType4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << ignoreSpotType4 != 0) { hasIgnoreSpotType = true; } else { hasIgnoreSpotType = false; }
                         }
                     } else {
-                        flag8 = false;
+                        hasIgnoreSpotType = false;
                     }
                 } else {
-                    flag8 = true;
+                    hasIgnoreSpotType = true;
                 }
-                if (!flag8) {
+                if (!hasIgnoreSpotType) {
                     result = false;
                     break;
                 }
-                var n16: Int;
-                n16 = n12 - n11;
-                n12 = n16;
-                if (n16 < 0) {
+                var diff: Int;
+                diff = n12 - n11;
+                n12 = diff;
+                if (diff < 0) {
                     n13 += n14;
-                    n12 += n9;
+                    n12 += diff3;
                 }
             }
         } else {
@@ -4972,37 +4972,37 @@ class BoilerRoom extends en.Mob {
                         flag9 = false;
                     }
                 }
-                var flag10: Bool;
+                var hasIgnoreSpotType: Bool;
                 if (!flag9) {
                     if (ignoreSpotType != null) {
                         var levelMap12: LevelMap = (self._level == null ? null : self._level.map);
                         var ignoreSpotType5: Int;
                         ignoreSpotType5 = cast(ignoreSpotType, Int);
-                        var n17: Int;
-                        n17 = i2 + n13 * levelMap12.wid;
-                        if (n17 >= levelMap12.fastSpots.length) {
-                            flag10 = false;
+                        var cellIdx: Int;
+                        cellIdx = i2 + n13 * levelMap12.wid;
+                        if (cellIdx >= levelMap12.fastSpots.length) {
+                            hasIgnoreSpotType = false;
                         } else {
                             var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap12.fastSpots[n17];
-                            if (fastSpot4 != null && (ignoreSpotType5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << ignoreSpotType5 != 0) { flag10 = true; } else { flag10 = false; }
+                            fastSpot4 = levelMap12.fastSpots[cellIdx];
+                            if (fastSpot4 != null && (ignoreSpotType5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << ignoreSpotType5 != 0) { hasIgnoreSpotType = true; } else { hasIgnoreSpotType = false; }
                         }
                     } else {
-                        flag10 = false;
+                        hasIgnoreSpotType = false;
                     }
                 } else {
-                    flag10 = true;
+                    hasIgnoreSpotType = true;
                 }
-                if (!flag10) {
+                if (!hasIgnoreSpotType) {
                     result = false;
                     break;
                 }
-                var n18: Int;
-                n18 = n12 - n11;
-                n12 = n18;
-                if (n18 < 0) {
+                var diff: Int;
+                diff = n12 - n11;
+                n12 = diff;
+                if (diff < 0) {
                     n13 += n14;
-                    n12 += n9;
+                    n12 += diff3;
                 }
             }
         }
@@ -5031,7 +5031,7 @@ class BoilerRoom extends en.Mob {
         var levelMap2: LevelMap;
         var groundY: Int;
         var levelMap3: LevelMap;
-        var n: Int;
+        var cellIdx: Int;
         var flag: Bool;
         var fastSpot: SpotFlags;
         var n2: Int;
@@ -5066,11 +5066,11 @@ class BoilerRoom extends en.Mob {
             } else {
                 levelMap3 = this._level.map;
             }
-            n = point.x + groundY * levelMap3.wid;
-            if (n >= levelMap3.fastSpots.length) {
+            cellIdx = point.x + groundY * levelMap3.wid;
+            if (cellIdx >= levelMap3.fastSpots.length) {
                 flag = false;
             } else {
-                fastSpot = levelMap3.fastSpots[n];
+                fastSpot = levelMap3.fastSpots[cellIdx];
                 var spotK: Int = 17;
                 if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
             }

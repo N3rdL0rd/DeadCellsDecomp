@@ -59,33 +59,33 @@ class BR_HUB extends level.LevelStruct {
             var br_healFountainLockLevel: Int = this.user.br_healFountainLockLevel();
             var n2: Null<Int>;
             var lInfosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-            var flag: Bool;
+            var hasFlag: Bool;
             var n3: Null<Int>;
             var lInfosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-            var flag2: Bool;
+            var hasFlag2: Bool;
             switch (br_healFountainLockLevel) {
                 case 0:
                 case 1:
                     n2 = 4;
                     lInfosFlagsProps = this.lInfos.flagsProps;
                     if (n2 != null) {
-                        flag = lInfosFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
+                        hasFlag = lInfosFlagsProps.genFlags & 1 << cast(n2, Int) != 0;
                     } else {
                         if (null != null) {
-                            flag = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = lInfosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                flag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                                hasFlag = lInfosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                             } else {
                                 if (null != null) {
-                                    flag = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag = lInfosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                                 } else {
-                                    flag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag = null == null || lInfosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                                 }
                             }
                         }
                     }
-                    if (!flag) {
+                    if (!hasFlag) {
                         n.addGenData({ broken: true });
                         n.addGenData({ flaskRefill: true });
                     }
@@ -97,23 +97,23 @@ class BR_HUB extends level.LevelStruct {
                     n3 = 5;
                     lInfosFlagsProps2 = this.lInfos.flagsProps;
                     if (n3 != null) {
-                        flag2 = lInfosFlagsProps2.genFlags & 1 << cast(n3, Int) != 0;
+                        hasFlag2 = lInfosFlagsProps2.genFlags & 1 << cast(n3, Int) != 0;
                     } else {
                         if (null != null) {
-                            flag2 = lInfosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
+                            hasFlag2 = lInfosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
                         } else {
                             if (null != null) {
-                                flag2 = lInfosFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
+                                hasFlag2 = lInfosFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
                             } else {
                                 if (null != null) {
-                                    flag2 = lInfosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag2 = lInfosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
                                 } else {
-                                    flag2 = null == null || lInfosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
+                                    hasFlag2 = null == null || lInfosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
                                 }
                             }
                         }
                     }
-                    if (flag2) {
+                    if (hasFlag2) {
                         n.addGenData({ flaskRefill: true });
                     }
                 case 4:

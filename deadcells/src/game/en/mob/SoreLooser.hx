@@ -40,18 +40,18 @@ class SoreLooser extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/soreLooser.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.soreLooser0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/soreLooser.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.soreLooser0_n));
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
         var flag: Bool;
         var flag2: Bool;
         if (this._level != null) {
-            get2 = this._level == null ? null : this._level.map;
-            if (get2 != null) {
+            levelMap4 = this._level == null ? null : this._level.map;
+            if (levelMap4 != null) {
                 levelMap = this._level == null ? null : this._level.map;
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     levelMap2 = this._level == null ? null : this._level.map;
@@ -88,14 +88,14 @@ class SoreLooser extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            get2 = this._level == null ? null : this._level.map;
-            if (get2 != null) {
+            levelMap4 = this._level == null ? null : this._level.map;
+            if (levelMap4 != null) {
                 levelMap = this._level == null ? null : this._level.map;
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     levelMap2 = this._level == null ? null : this._level.map;
@@ -171,28 +171,28 @@ class SoreLooser extends en.Mob {
     };
         this.teleJump.chooseDestination = this.getJumpingSpot;
         this.teleJump.onJumpEnd = function() {
-        var value: Float;
+        var absDiff: Float;
         var left: Int;
         this.setPosPixel(this.jumpData.jumpTo.x, this.jumpData.jumpTo.y);
-        var value2: Float = 0.15 * this.dir;
+        var dx: Float = 0.15 * this.dir;
         if (this.life > 0 && !this.destroyed) {
-            var n: Int = (value2 > 0.0 ? 1 : -1);
-            var value3: Float = 0.5 + (this.dx + this.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
+            var signDx: Int = (dx > 0.0 ? 1 : -1);
+            var value3: Float = 0.5 + (this.dx + this.bdx + (dx < 0.0 ? -dx : dx)) * 5.0;
             if (this.get_pf() == null) {
-                value = 0.0;
+                absDiff = 0.0;
             } else {
-                var value4: Float = this.cx + this.xr;
-                if (n == -1) {
+                var cellX: Float = this.cx + this.xr;
+                if (signDx == -1) {
                     left = this.get_pf().left;
                 } else {
                     var pf: Platform = this.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float = value4 - left;
-                value = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float = cellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value3 < value) {
-                this.bump(value2, 0.0, true);
+            if (value3 < absDiff) {
+                this.bump(dx, 0.0, true);
             }
         }
         this.teleJump.playHitSfx(null, null);
@@ -278,8 +278,8 @@ class SoreLooser extends en.Mob {
         }
         if (this.aTarget != null && this.aTarget.canBeDetected()) {
             var aTarget3: Entity = this.aTarget;
-            var value: Float = aTarget3.cx + aTarget3.xr - (this.cx + this.xr);
-            var distCx: Float = (value < 0.0 ? -value : value);
+            var dx: Float = aTarget3.cx + aTarget3.xr - (this.cx + this.xr);
+            var distCx: Float = (dx < 0.0 ? -dx : dx);
             var flag: Bool;
             if (this._level != null) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
@@ -287,12 +287,12 @@ class SoreLooser extends en.Mob {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
-                    var n: Int;
-                    n = this.cy + 1;
+                    var belowCy: Int;
+                    belowCy = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -324,12 +324,12 @@ class SoreLooser extends en.Mob {
                         var levelMap5: LevelMap = (aTarget2._level == null ? null : aTarget2._level.map);
                         var cx3: Int;
                         cx3 = aTarget2.cx;
-                        var n2: Int;
-                        n2 = aTarget2.cy + 1;
+                        var belowATargetCy: Int;
+                        belowATargetCy = aTarget2.cy + 1;
                         var levelMap6: LevelMap;
                         var cx6: Int;
                         var cy2: Int;
-                        if ((levelMap5.hasColl(cx3, n2)) && aTarget2.yr >= (aTarget2._level == null ? null : aTarget2._level.map).getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0) {
+                        if ((levelMap5.hasColl(cx3, belowATargetCy)) && aTarget2.yr >= (aTarget2._level == null ? null : aTarget2._level.map).getGroundYr(aTarget2.cx, aTarget2.cy, aTarget2.xr, aTarget2.yr) && aTarget2.dy == 0.0) {
                             flag2 = true;
                         } else {
                             if (!aTarget2.ignoreSlopes && Math.abs(aTarget2.dy) < 0.1) {
@@ -378,12 +378,12 @@ class SoreLooser extends en.Mob {
                 var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
                 var cx4: Int;
                 cx4 = this.cx;
-                var n3: Int;
-                n3 = this.cy + 1;
+                var belowCy: Int;
+                belowCy = this.cy + 1;
                 var levelMap9: LevelMap;
                 var cx7: Int;
                 var cy3: Int;
-                if ((levelMap8.hasColl(cx4, n3)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap8.hasColl(cx4, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag3 = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -414,12 +414,12 @@ class SoreLooser extends en.Mob {
                     var levelMap11: LevelMap = (aTarget5._level == null ? null : aTarget5._level.map);
                     var cx5: Int;
                     cx5 = aTarget5.cx;
-                    var n4: Int;
-                    n4 = aTarget5.cy + 1;
+                    var belowATargetCy: Int;
+                    belowATargetCy = aTarget5.cy + 1;
                     var levelMap12: LevelMap;
                     var cx8: Int;
                     var cy4: Int;
-                    if ((levelMap11.hasColl(cx5, n4)) && aTarget5.yr >= (aTarget5._level == null ? null : aTarget5._level.map).getGroundYr(aTarget5.cx, aTarget5.cy, aTarget5.xr, aTarget5.yr) && aTarget5.dy == 0.0) {
+                    if ((levelMap11.hasColl(cx5, belowATargetCy)) && aTarget5.yr >= (aTarget5._level == null ? null : aTarget5._level.map).getGroundYr(aTarget5.cx, aTarget5.cy, aTarget5.xr, aTarget5.yr) && aTarget5.dy == 0.0) {
                         flag4 = true;
                     } else {
                         if (!aTarget5.ignoreSlopes && Math.abs(aTarget5.dy) < 0.1) {
@@ -447,24 +447,24 @@ class SoreLooser extends en.Mob {
         var flag5: Bool;
         if (flag4 && this.aTarget.get_pf() != null) {
             var aTarget6: Entity = this.aTarget;
-            var value2: Float;
+            var dist: Float;
             if (aTarget6 == null) {
-                value2 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value3: Float;
+                var distSq: Float;
                 if (aTarget6 == null) {
-                    value3 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value4: Float;
-                    value4 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                    var value5: Float;
-                    value5 = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
-                    value3 = value4 * value4 + value5 * value5;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value2 = Math.sqrt(value3);
+                dist = Math.sqrt(distSq);
             }
-            flag5 = value2 <= cast(this.teleJump.infos.props.distance, Float);
+            flag5 = dist <= cast(this.teleJump.infos.props.distance, Float);
         } else {
             flag5 = false;
         }
@@ -473,24 +473,24 @@ class SoreLooser extends en.Mob {
             if (super.get_pf() == this.aTarget.get_pf()) {
                 var aTarget7: Entity;
                 aTarget7 = this.aTarget;
-                var value6: Float;
+                var dist: Float;
                 if (aTarget7 == null) {
-                    value6 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value7: Float;
+                    var distSq: Float;
                     if (aTarget7 == null) {
-                        value7 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var roundtripScale:Float = 0.020833333333333332;
-                        var value8: Float;
-                        value8 = this.cx + this.xr - (aTarget7.cx + aTarget7.xr);
-                        var value9: Float;
-                        value9 = this.cy + this.yr - roundtripScale * this.hei - (aTarget7.cy + aTarget7.yr - roundtripScale * aTarget7.hei);
-                        value7 = value8 * value8 + value9 * value9;
+                        var dx: Float;
+                        dx = this.cx + this.xr - (aTarget7.cx + aTarget7.xr);
+                        var centerY: Float;
+                        centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget7.cy + aTarget7.yr - roundtripScale * aTarget7.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value6 = Math.sqrt(value7);
+                    dist = Math.sqrt(distSq);
                 }
-                flag6 = value6 > 10.0;
+                flag6 = dist > 10.0;
             } else {
                 flag6 = true;
             }

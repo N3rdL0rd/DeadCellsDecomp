@@ -263,10 +263,10 @@ class CDBManager {
                                     }
                                     bFound = i < separatorList.length;
                                     if (bFound) {
-                                        var n: Int = 0;
-                                        while (n < separatorList.length) {
-                                            var separator: tool.mod.CDBManager.CDBSeparator = separatorList[n];
-                                            n++;
+                                        var i: Int = 0;
+                                        while (i < separatorList.length) {
+                                            var separator: tool.mod.CDBManager.CDBSeparator = separatorList[i];
+                                            i++;
                                             if (separator.id > rtLiftedArg.id) {
                                                 separator.id += 1;
                                             }

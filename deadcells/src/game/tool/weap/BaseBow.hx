@@ -49,7 +49,7 @@ class BaseBow extends tool.Cooldown.Weapon {
         this.onBowChargeStart();
     };
             s.dynOnCharging = (sr) -> {
-        var flag: Bool;
+        var hasAmmo: Bool;
         var flag2: Bool;
         var dynamicCharge: Int = this.get_curSkillInf().dynamicCharge;
         var this2: Float = (dynamicCharge == 3 ? this.getBowElapsedChargeS() / cast(this.get_curSkillInf().props.fullCharge, Float) : sr);
@@ -81,11 +81,11 @@ class BaseBow extends tool.Cooldown.Weapon {
                     item.getKindId() != null;
                 });
                     if (flag3) {
-                        flag = item.getItemData().commonProps.ammo != null;
+                        hasAmmo = item.getItemData().commonProps.ammo != null;
                     } else {
-                        flag = false;
+                        hasAmmo = false;
                     }
-                    flag2 = !flag || this.item.ammo > 0;
+                    flag2 = !hasAmmo || this.item.ammo > 0;
                 } else {
                     flag2 = false;
                 }
@@ -185,13 +185,13 @@ class BaseBow extends tool.Cooldown.Weapon {
             } else {
                 flag3 = item.getKindId() != null;
             }
-            var flag4: Bool;
+            var hasAmmo: Bool;
             if (flag3) {
-                flag4 = item.getItemData().commonProps.ammo != null;
+                hasAmmo = item.getItemData().commonProps.ammo != null;
             } else {
-                flag4 = false;
+                hasAmmo = false;
             }
-            flag2 = !flag4 || this.item.ammo > 0;
+            flag2 = !hasAmmo || this.item.ammo > 0;
         } else {
             flag2 = false;
         }
@@ -247,25 +247,25 @@ class BaseBow extends tool.Cooldown.Weapon {
         this.owner._level.viewport.bumpDir(-this.owner.dir, cast 1);
         var n: Null<Int> = 5;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
-        var flag: Bool;
+        var hasFlag: Bool;
         if (null != null) {
-            flag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                flag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (n != null) {
-                    flag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
                 } else {
                     if (null != null) {
-                        flag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                     } else {
-                        flag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                     }
                 }
             }
         }
-        if (flag) {
+        if (hasFlag) {
             for (entity in this.owner._level.listCurrentQuadElements) {
                 if (!entity.isBreakableByHero() && this.owner._team == this.owner._level.teamHero) {
                     continue;
@@ -282,8 +282,8 @@ class BaseBow extends tool.Cooldown.Weapon {
                 cx3 = owner3.cx;
                 var xr2: Float;
                 xr2 = owner3.xr;
-                var value: Float;
-                value = (cx3 + owner3.xr) * 24.0 + 12.0 * this.owner.dir;
+                var x: Float;
+                x = (cx3 + owner3.xr) * 24.0 + 12.0 * this.owner.dir;
                 var cy2: Int;
                 cy2 = owner2.cy;
                 var cy3: Float;
@@ -294,7 +294,7 @@ class BaseBow extends tool.Cooldown.Weapon {
                 value2 = cy3 + owner2.yr;
                 var hei: Float;
                 hei = owner2.hei;
-                area.setAbsolutePos(value, value2 * 24.0 - owner2.hei * 0.5);
+                area.setAbsolutePos(x, value2 * 24.0 - owner2.hei * 0.5);
                 if (super.canHit(entity, area)) {
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromHero(this.owner, 10, this.owner.getRelevantTierFor(this.item));

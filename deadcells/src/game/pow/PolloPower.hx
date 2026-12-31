@@ -150,7 +150,7 @@ class PolloPower extends Entity {
         var levelMap3: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -165,7 +165,7 @@ class PolloPower extends Entity {
         var levelMap3: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -235,17 +235,17 @@ class PolloPower extends Entity {
         g.bump(-this.dir * 0.65, -0.25);
         var gCd: tool.Cooldown = g.cd;
         var frames: Float = Math.ffloor(cast(this.baseInf.props.duration2, Float) * g.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = gCd.fastCheck.get(gCd.key("gTimer"));
-        if (get2 == null || !(frames < get2.frames) || !false) {
-            if (frames <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    gCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    gCd.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = gCd.fastCheck.get(gCd.key("gTimer"));
+        if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
+            if (frames <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    gCd.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    gCd.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(369098752, frames);
@@ -427,11 +427,11 @@ class PolloPower extends Entity {
             isDown = pHeroController.isDown(12);
         } else {
             var pHeroController2: tool.Controller.ControllerAccess = this.pHero.controller;
-            var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = pHeroController2.getMovementSticks(true);
             var leftDeadZone: Null<Float> = pHeroController2.leftDeadZone;
             var rtInputAction: Int = 12;
-            var axisValue: Float = pHeroController2.axisValue(12, 10, movementSticks, leftDeadZone, n);
+            var axisValue: Float = pHeroController2.axisValue(12, 10, movementSticks, leftDeadZone, scale);
             isDown = axisValue < 0.0;
         }
         var flag2: Bool = (isDown) && ((this._level != null) && (((this._level == null ? null : this._level.map)) != null)) && (((this._level == null ? null : this._level.map)).hasColl(this.cx, (this.cy + 1)) && this.yr >= ((this._level == null ? null : this._level.map)).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var levelMap2: LevelMap = (this._level == null ? null : this._level.map); var cx3: Int = this.cx; var cy: Int = this.cy; cx3 >= 0 && cx3 < levelMap2.wid && cy >= 0 && cy < levelMap2.hei && levelMap2.collisions[cx3 + cy * levelMap2.wid] & 512 != 0; }));
@@ -439,10 +439,10 @@ class PolloPower extends Entity {
         if (flag2) {
             var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
             var cx4: Int = this.cx;
-            var n2: Int = this.cy + 1;
-            if ((cx4 >= 0 && cx4 < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) && (levelMap3.collisions[cx4 + n2 * levelMap3.wid] & 8 != 0)) {
-                if (levelMap3.hasColl(cx4, n2 + 1)) {
-                    flag3 = ({ var probeY: Int = n2 - 1; cx4 >= 0 && cx4 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[cx4 + probeY * levelMap3.wid] & 512 != 0; });
+            var belowCy: Int = this.cy + 1;
+            if ((cx4 >= 0 && cx4 < levelMap3.wid && belowCy >= 0 && belowCy < levelMap3.hei) && (levelMap3.collisions[cx4 + belowCy * levelMap3.wid] & 8 != 0)) {
+                if (levelMap3.hasColl(cx4, belowCy + 1)) {
+                    flag3 = ({ var probeY: Int = belowCy - 1; cx4 >= 0 && cx4 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[cx4 + probeY * levelMap3.wid] & 512 != 0; });
                 } else {
                     flag3 = true;
                 }
@@ -483,8 +483,8 @@ class PolloPower extends Entity {
         this.pHero.removeAllAffects(5);
         tool.atk.AttackUtils.hit(heroAtk, this.pHero);
         var pHero: en.Hero = this.pHero;
-        var get2: tool.Cooldown.ToolCdInst = this.pHero.cd.fastCheck.get(this.pHero.cd.key("imAChickenNow"));
-        var frames: Float = (get2 == null ? 0.0 : get2.frames);
+        var toolCdInst: tool.Cooldown.ToolCdInst = this.pHero.cd.fastCheck.get(this.pHero.cd.key("imAChickenNow"));
+        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
         pHero.setAffectS(5, frames / this.pHero.cd.baseFps);
         if (heroAtk.isSuccess() && a.isSuccess()) {
             this._level.fx.chickenHit((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir);

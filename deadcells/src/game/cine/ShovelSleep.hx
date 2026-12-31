@@ -26,8 +26,8 @@ class ShovelSleep extends GameCinematic {
                 if (campFire == null) {
                     dir = hero.dir;
                 } else {
-                    var value: Float = hero.cx + hero.xr;
-                    dir = ((campFire.cx + campFire.xr) * 24.0 < value * 24.0 ? -1 : 1);
+                    var heroCellX: Float = hero.cx + hero.xr;
+                    dir = ((campFire.cx + campFire.xr) * 24.0 < heroCellX * 24.0 ? -1 : 1);
                 }
                 var dir2: Int = (dir >= 0 ? 1 : -1);
                 if (hero.onDirChange != null && hero.dir != dir2) {
@@ -81,7 +81,7 @@ class ShovelSleep extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var pivot: SpritePivot;
-        var value: LibGroup;
+        var libGroup2: LibGroup;
         var libGroup: LibGroup;
         var frameData: FrameData;
         var campFireSpr: HSprite = campFire.spr;

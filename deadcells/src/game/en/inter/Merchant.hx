@@ -35,30 +35,30 @@ class Merchant extends en.Interactive {
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var n: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = levelMap.infos.flagsProps;
-        var flag: Bool;
+        var hasFlag: Bool;
         if (null != null) {
-            flag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                flag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (n != null) {
-                    flag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
                 } else {
                     if (null != null) {
-                        flag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                     } else {
-                        flag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                     }
                 }
             }
         }
-        if (flag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) {
-            var flag2: Null<Bool> = true;
-            if (flag2 == null) {
-                flag2 = false;
+        if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) {
+            var perma: Null<Bool> = true;
+            if (perma == null) {
+                perma = false;
             }
-            (new en.inter.DarknessRemover(this._level, this.cx - this.dir * 3, this.cy, cast 12, flag2)).init();
+            (new en.inter.DarknessRemover(this._level, this.cx - this.dir * 3, this.cy, cast 12, perma)).init();
         }
         var shouldAddPan: Bool = true;
         for (other in (cast this._level.entitiesByClass.get(43886) : Array<en.inter.Merchant>)) {
@@ -239,8 +239,8 @@ class Merchant extends en.Interactive {
                 if (this.lastSay != null) {
                     var cd2: tool.Cooldown = this.cd;
                     var cd3: tool.Cooldown = this.cd;
-                    var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                    cd2.setF("keepSaying", (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
+                    var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                    cd2.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
                 }
@@ -279,8 +279,8 @@ class Merchant extends en.Interactive {
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown = this.cd;
                         var cd5: tool.Cooldown = this.cd;
-                        var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        cd4.setF("keepSaying", (get4 == null ? 0.0 : get4.frames) / this.cd.baseFps * 0.7 * cd5.baseFps, false);
+                        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        cd4.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -292,8 +292,8 @@ class Merchant extends en.Interactive {
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown = this.cd;
                         var cd7: tool.Cooldown = this.cd;
-                        var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        cd6.setF("keepSaying", (get6 == null ? 0.0 : get6.frames) / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+                        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        cd6.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
                     }
@@ -305,17 +305,17 @@ class Merchant extends en.Interactive {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var gameHero: en.Hero = this._level.game.hero;
-        var value: Float;
+        var distSq: Float;
         if (gameHero == null) {
-            value = 99999.0;
+            distSq = 99999.0;
         } else {
             var roundtripScale:Float = 0.020833333333333332;
-            var value2: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-            var value3: Float = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
-            value = value2 * value2 + value3 * value3;
+            var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+            var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
+            distSq = dx * dx + centerY * centerY;
         }
         var flag: Bool;
-        if (value <= 169.0) {
+        if (distSq <= 169.0) {
             var gameHero2: en.Hero = this._level.game.hero;
             var hasColl: Bool;
             var rtFlag0:Bool = false;
@@ -334,38 +334,38 @@ class Merchant extends en.Interactive {
             if (hasColl) {
                 flag = super.sightCheckCase(gameHero2.cx - 1, gameHero2.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero2.cx + 1, gameHero2.cy, (null : Null<Int>));
             } else {
-                var n: Int;
-                n = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var n2: Int;
-                n2 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var n3: Int;
-                n3 = Std.int((gameHero2.cx + gameHero2.xr) * 24.0 / 24.0);
-                var n4: Int;
-                n4 = Std.int(((gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5) / 24.0);
+                var cx: Int;
+                cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int;
+                centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var gameHeroCx: Int;
+                gameHeroCx = Std.int((gameHero2.cx + gameHero2.xr) * 24.0 / 24.0);
+                var gameHeroCenterCy: Int;
+                gameHeroCenterCy = Std.int(((gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5) / 24.0);
                 if (rtLimit0 != null) {
                     var n5: Int;
-                    n5 = n;
+                    n5 = cx;
                     var n6: Int;
-                    n6 = n2;
+                    n6 = centerCy;
                     var n7: Int;
-                    n7 = n3;
+                    n7 = gameHeroCx;
                     var n8: Int;
-                    n8 = n4;
+                    n8 = gameHeroCenterCy;
                     var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var levelMap3: LevelMap;
                     var flag2: Bool;
-                    if (!(n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei) || levelMap2.hasColl(n, n2) && levelMap2.collisions[n + n2 * levelMap2.wid] & 4 == 0) {
+                    if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (rtFlag0) {
                             if ((this : Entity)._level == null) {
                                 levelMap3 = null;
                             } else {
                                 levelMap3 = (this : Entity)._level.map;
                             }
-                            if (n >= 0 && n < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
-                                if (levelMap3.collisions[n + n2 * levelMap3.wid] & 8 != 0) {
-                                    if (levelMap3.hasColl(n, n2 + 1)) {
-                                        var rtIndex = n2 - 1;
-                                        flag2 = n >= 0 && n < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n + (rtIndex) * levelMap3.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                        var rtIndex = centerCy - 1;
+                                        flag2 = cx >= 0 && cx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[cx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         flag2 = true;
                                     }
@@ -386,13 +386,13 @@ class Merchant extends en.Interactive {
                         var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var rtLimit: Int;
                         rtLimit = cast(rtLimit0, Int);
-                        var n9: Int;
-                        n9 = n + n2 * levelMap4.wid;
-                        if (n9 >= levelMap4.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = cx + centerCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             flag3 = false;
                         } else {
                             var fastSpot: SpotFlags;
-                            fastSpot = levelMap4.fastSpots[n9];
+                            fastSpot = levelMap4.fastSpots[cellIdx];
                             if (fastSpot != null && (rtLimit > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit != 0) { flag3 = true; } else { flag3 = false; }
                         }
                     } else {
@@ -403,18 +403,18 @@ class Merchant extends en.Interactive {
                         var levelMap6: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var levelMap5: LevelMap;
                         var flag5: Bool;
-                        if (!(n3 >= 0 && n3 < levelMap6.wid && n4 >= 0 && n4 < levelMap6.hei) || levelMap6.hasColl(n3, n4) && levelMap6.collisions[n3 + n4 * levelMap6.wid] & 4 == 0) {
+                        if (!(gameHeroCx >= 0 && gameHeroCx < levelMap6.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap6.hei) || levelMap6.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap6.collisions[gameHeroCx + gameHeroCenterCy * levelMap6.wid] & 4 == 0) {
                             if (rtFlag0) {
                                 if ((this : Entity)._level == null) {
                                     levelMap5 = null;
                                 } else {
                                     levelMap5 = (this : Entity)._level.map;
                                 }
-                                if (n3 >= 0 && n3 < levelMap5.wid && n4 >= 0 && n4 < levelMap5.hei) {
-                                    if (levelMap5.collisions[n3 + n4 * levelMap5.wid] & 8 != 0) {
-                                        if (levelMap5.hasColl(n3, n4 + 1)) {
-                                            var rtIndex = n4 - 1;
-                                            flag5 = n3 >= 0 && n3 < levelMap5.wid && rtIndex >= 0 && rtIndex < levelMap5.hei && levelMap5.collisions[n3 + (rtIndex) * levelMap5.wid] & 512 != 0;
+                                if (gameHeroCx >= 0 && gameHeroCx < levelMap5.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap5.hei) {
+                                    if (levelMap5.collisions[gameHeroCx + gameHeroCenterCy * levelMap5.wid] & 8 != 0) {
+                                        if (levelMap5.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
+                                            var rtIndex = gameHeroCenterCy - 1;
+                                            flag5 = gameHeroCx >= 0 && gameHeroCx < levelMap5.wid && rtIndex >= 0 && rtIndex < levelMap5.hei && levelMap5.collisions[gameHeroCx + (rtIndex) * levelMap5.wid] & 512 != 0;
                                         } else {
                                             flag5 = true;
                                         }
@@ -435,13 +435,13 @@ class Merchant extends en.Interactive {
                             var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var rtLimit2: Int;
                             rtLimit2 = cast(rtLimit0, Int);
-                            var n10: Int;
-                            n10 = n3 + n4 * levelMap7.wid;
-                            if (n10 >= levelMap7.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = gameHeroCx + gameHeroCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag6 = false;
                             } else {
                                 var fastSpot2: SpotFlags;
-                                fastSpot2 = levelMap7.fastSpots[n10];
+                                fastSpot2 = levelMap7.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (rtLimit2 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit2 != 0) { flag6 = true; } else { flag6 = false; }
                             }
                         } else {
@@ -454,21 +454,21 @@ class Merchant extends en.Interactive {
                     if (flag4) {
                         flag = false;
                     } else {
-                        var n11: Int;
-                        n11 = n4 - n2;
-                        var n12: Int;
-                        n12 = n3 - n;
-                        var n13: Int;
-                        n13 = (n11 < 0 ? -n11 : n11);
-                        var n14: Int;
-                        n14 = (n12 < 0 ? -n12 : n12);
+                        var diff: Int;
+                        diff = gameHeroCenterCy - centerCy;
+                        var diff2: Int;
+                        diff2 = gameHeroCx - cx;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag7: Bool;
-                        flag7 = n13 > n14;
+                        flag7 = absDiff > absDiff2;
                         if (flag7) {
-                            n5 = n2;
-                            n6 = n;
-                            n7 = n4;
-                            n8 = n3;
+                            n5 = centerCy;
+                            n6 = cx;
+                            n7 = gameHeroCenterCy;
+                            n8 = gameHeroCx;
                         }
                         if (n7 < n5) {
                             var n15: Int;
@@ -480,15 +480,15 @@ class Merchant extends en.Interactive {
                             n6 = n8;
                             n8 = n16;
                         }
-                        var n17: Int;
-                        n17 = n7 - n5;
-                        var n18: Int;
-                        n18 = n8 - n6;
-                        var n19: Int;
-                        var n20: Int = (n18 < 0 ? -n18 : n18);
-                        n19 = Math.floor(n20);
+                        var diff3: Int;
+                        diff3 = n7 - n5;
+                        var diff4: Int;
+                        diff4 = n8 - n6;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n21: Int;
-                        n21 = Math.floor(n17 / 2.0);
+                        n21 = Math.floor(diff3 / 2.0);
                         var n22: Int;
                         n22 = n6;
                         var n23: Int;
@@ -539,14 +539,14 @@ class Merchant extends en.Interactive {
                                     var rtLimit3: Int;
                                     rtLimit3 = cast(rtLimit0, Int);
                                     var wid4: Int;
-                                    var n27: Int;
-                                    n27 = n22 + i * levelMap10.wid;
-                                    if (n27 >= levelMap10.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = n22 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag10 = false;
                                     } else {
                                         var fastSpots2: Array<SpotFlags>;
                                         var fastSpot3: SpotFlags;
-                                        fastSpot3 = levelMap10.fastSpots[n27];
+                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
                                         if (fastSpot3 != null && (rtLimit3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit3 != 0) { flag10 = true; } else { flag10 = false; }
                                     }
                                 } else {
@@ -556,12 +556,12 @@ class Merchant extends en.Interactive {
                                     flag8 = false;
                                     break;
                                 }
-                                var n28: Int;
-                                n28 = n21 - n19;
-                                n21 = n28;
-                                if (n28 < 0) {
+                                var diff: Int;
+                                diff = n21 - absDiff4;
+                                n21 = diff;
+                                if (diff < 0) {
                                     n22 += n23;
-                                    n21 += n17;
+                                    n21 += diff3;
                                 }
                             }
                         } else {
@@ -608,14 +608,14 @@ class Merchant extends en.Interactive {
                                     var rtLimit4: Int;
                                     rtLimit4 = cast(rtLimit0, Int);
                                     var wid7: Int;
-                                    var n32: Int;
-                                    n32 = i2 + n22 * levelMap13.wid;
-                                    if (n32 >= levelMap13.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = i2 + n22 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag12 = false;
                                     } else {
                                         var fastSpots3: Array<SpotFlags>;
                                         var fastSpot4: SpotFlags;
-                                        fastSpot4 = levelMap13.fastSpots[n32];
+                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
                                         if (fastSpot4 != null && (rtLimit4 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit4 != 0) { flag12 = true; } else { flag12 = false; }
                                     }
                                 } else {
@@ -625,12 +625,12 @@ class Merchant extends en.Interactive {
                                     flag8 = false;
                                     break;
                                 }
-                                var n33: Int;
-                                n33 = n21 - n19;
-                                n21 = n33;
-                                if (n33 < 0) {
+                                var diff: Int;
+                                diff = n21 - absDiff4;
+                                n21 = diff;
+                                if (diff < 0) {
                                     n22 += n23;
-                                    n21 += n17;
+                                    n21 += diff3;
                                 }
                             }
                         }
@@ -638,32 +638,32 @@ class Merchant extends en.Interactive {
                     }
                 } else {
                     var n34: Int;
-                    n34 = n;
+                    n34 = cx;
                     var n35: Int;
-                    n35 = n2;
+                    n35 = centerCy;
                     var n36: Int;
-                    n36 = n3;
+                    n36 = gameHeroCx;
                     var n37: Int;
-                    n37 = n4;
+                    n37 = gameHeroCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag0 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (!(isPositionEmptyWithoutOneWay(n, n2) && isPositionEmptyWithoutOneWay(n3, n4))) {
+                    if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(gameHeroCx, gameHeroCenterCy))) {
                         flag = false;
                     } else {
-                        var n38: Int;
-                        n38 = n4 - n2;
-                        var n39: Int;
-                        n39 = n3 - n;
-                        var n40: Int;
-                        n40 = (n38 < 0 ? -n38 : n38);
-                        var n41: Int;
-                        n41 = (n39 < 0 ? -n39 : n39);
+                        var diff: Int;
+                        diff = gameHeroCenterCy - centerCy;
+                        var diff2: Int;
+                        diff2 = gameHeroCx - cx;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag13: Bool;
-                        flag13 = n40 > n41;
+                        flag13 = absDiff > absDiff2;
                         if (flag13) {
-                            n34 = n2;
-                            n35 = n;
-                            n36 = n4;
-                            n37 = n3;
+                            n34 = centerCy;
+                            n35 = cx;
+                            n36 = gameHeroCenterCy;
+                            n37 = gameHeroCx;
                         }
                         if (n36 < n34) {
                             var n42: Int;
@@ -675,15 +675,15 @@ class Merchant extends en.Interactive {
                             n35 = n37;
                             n37 = n43;
                         }
-                        var n44: Int;
-                        n44 = n36 - n34;
-                        var n45: Int;
-                        n45 = n37 - n35;
-                        var n46: Int;
-                        var n47: Int = (n45 < 0 ? -n45 : n45);
-                        n46 = Math.floor(n47);
+                        var diff3: Int;
+                        diff3 = n36 - n34;
+                        var diff4: Int;
+                        diff4 = n37 - n35;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n48: Int;
-                        n48 = Math.floor(n44 / 2.0);
+                        n48 = Math.floor(diff3 / 2.0);
                         var n49: Int;
                         n49 = n35;
                         var n50: Int;
@@ -693,35 +693,35 @@ class Merchant extends en.Interactive {
                         if (flag13) {
                             var n51: Int;
                             for (i3 in n34...(n36 + 1)) {
-                                var flag16: Bool;
-                                flag16 = isPositionEmptyWithoutOneWay(n49, i3);
-                                if (!flag16) {
+                                var isPositionEmptyWithoutOneWay2: Bool;
+                                isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n49, i3);
+                                if (!isPositionEmptyWithoutOneWay2) {
                                     flag15 = false;
                                     break;
                                 }
-                                var n52: Int;
-                                n52 = n48 - n46;
-                                n48 = n52;
-                                if (n52 < 0) {
+                                var diff: Int;
+                                diff = n48 - absDiff4;
+                                n48 = diff;
+                                if (diff < 0) {
                                     n49 += n50;
-                                    n48 += n44;
+                                    n48 += diff3;
                                 }
                             }
                         } else {
                             var n53: Int;
                             for (i4 in n34...(n36 + 1)) {
-                                var flag17: Bool;
-                                flag17 = isPositionEmptyWithoutOneWay(i4, n49);
-                                if (!flag17) {
+                                var isPositionEmptyWithoutOneWay2: Bool;
+                                isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i4, n49);
+                                if (!isPositionEmptyWithoutOneWay2) {
                                     flag15 = false;
                                     break;
                                 }
-                                var n54: Int;
-                                n54 = n48 - n46;
-                                n48 = n54;
-                                if (n54 < 0) {
+                                var diff: Int;
+                                diff = n48 - absDiff4;
+                                n48 = diff;
+                                if (diff < 0) {
                                     n49 += n50;
-                                    n48 += n44;
+                                    n48 += diff3;
                                 }
                             }
                         }
@@ -746,17 +746,17 @@ class Merchant extends en.Interactive {
             this.headFlip = headFlip;
         }
         var gameHero5: en.Hero = this._level.game.hero;
-        var value4: Float;
+        var distSq2: Float;
         if (gameHero5 == null) {
-            value4 = 99999.0;
+            distSq2 = 99999.0;
         } else {
             var roundtripScale:Float = 0.020833333333333332;
-            var value5: Float = this.cx + this.xr - (gameHero5.cx + gameHero5.xr);
-            var value6: Float = this.cy + this.yr - roundtripScale * this.hei - (gameHero5.cy + gameHero5.yr - roundtripScale * gameHero5.hei);
-            value4 = value5 * value5 + value6 * value6;
+            var dx: Float = this.cx + this.xr - (gameHero5.cx + gameHero5.xr);
+            var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (gameHero5.cy + gameHero5.yr - roundtripScale * gameHero5.hei);
+            distSq2 = dx * dx + centerY * centerY;
         }
         var flag18: Bool;
-        if (value4 <= 64.0) {
+        if (distSq2 <= 64.0) {
             var gameHero6: en.Hero = this._level.game.hero;
             var hasColl2: Bool;
             var rtFlag1:Bool = false;
@@ -775,38 +775,38 @@ class Merchant extends en.Interactive {
             if (hasColl2) {
                 flag18 = super.sightCheckCase(gameHero6.cx - 1, gameHero6.cy, (null : Null<Int>)) || super.sightCheckCase(gameHero6.cx + 1, gameHero6.cy, (null : Null<Int>));
             } else {
-                var n55: Int;
-                n55 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var n56: Int;
-                n56 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var n57: Int;
-                n57 = Std.int((gameHero6.cx + gameHero6.xr) * 24.0 / 24.0);
-                var n58: Int;
-                n58 = Std.int(((gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5) / 24.0);
+                var cx: Int;
+                cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int;
+                centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var gameHeroCx: Int;
+                gameHeroCx = Std.int((gameHero6.cx + gameHero6.xr) * 24.0 / 24.0);
+                var gameHeroCenterCy: Int;
+                gameHeroCenterCy = Std.int(((gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5) / 24.0);
                 if (rtLimit1 != null) {
                     var n59: Int;
-                    n59 = n55;
+                    n59 = cx;
                     var n60: Int;
-                    n60 = n56;
+                    n60 = centerCy;
                     var n61: Int;
-                    n61 = n57;
+                    n61 = gameHeroCx;
                     var n62: Int;
-                    n62 = n58;
+                    n62 = gameHeroCenterCy;
                     var levelMap15: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var levelMap16: LevelMap;
                     var flag19: Bool;
-                    if (!(n55 >= 0 && n55 < levelMap15.wid && n56 >= 0 && n56 < levelMap15.hei) || levelMap15.hasColl(n55, n56) && levelMap15.collisions[n55 + n56 * levelMap15.wid] & 4 == 0) {
+                    if (!(cx >= 0 && cx < levelMap15.wid && centerCy >= 0 && centerCy < levelMap15.hei) || levelMap15.hasColl(cx, centerCy) && levelMap15.collisions[cx + centerCy * levelMap15.wid] & 4 == 0) {
                         if (rtFlag1) {
                             if ((this : Entity)._level == null) {
                                 levelMap16 = null;
                             } else {
                                 levelMap16 = (this : Entity)._level.map;
                             }
-                            if (n55 >= 0 && n55 < levelMap16.wid && n56 >= 0 && n56 < levelMap16.hei) {
-                                if (levelMap16.collisions[n55 + n56 * levelMap16.wid] & 8 != 0) {
-                                    if (levelMap16.hasColl(n55, n56 + 1)) {
-                                        var rtIndex = n56 - 1;
-                                        flag19 = n55 >= 0 && n55 < levelMap16.wid && rtIndex >= 0 && rtIndex < levelMap16.hei && levelMap16.collisions[n55 + (rtIndex) * levelMap16.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap16.wid && centerCy >= 0 && centerCy < levelMap16.hei) {
+                                if (levelMap16.collisions[cx + centerCy * levelMap16.wid] & 8 != 0) {
+                                    if (levelMap16.hasColl(cx, centerCy + 1)) {
+                                        var rtIndex = centerCy - 1;
+                                        flag19 = cx >= 0 && cx < levelMap16.wid && rtIndex >= 0 && rtIndex < levelMap16.hei && levelMap16.collisions[cx + (rtIndex) * levelMap16.wid] & 512 != 0;
                                     } else {
                                         flag19 = true;
                                     }
@@ -827,13 +827,13 @@ class Merchant extends en.Interactive {
                         var levelMap17: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var rtLimit5: Int;
                         rtLimit5 = cast(rtLimit1, Int);
-                        var n63: Int;
-                        n63 = n55 + n56 * levelMap17.wid;
-                        if (n63 >= levelMap17.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = cx + centerCy * levelMap17.wid;
+                        if (cellIdx >= levelMap17.fastSpots.length) {
                             flag20 = false;
                         } else {
                             var fastSpot5: SpotFlags;
-                            fastSpot5 = levelMap17.fastSpots[n63];
+                            fastSpot5 = levelMap17.fastSpots[cellIdx];
                             if (fastSpot5 != null && (rtLimit5 > 31 ? fastSpot5.high : fastSpot5.low) & 1 << rtLimit5 != 0) { flag20 = true; } else { flag20 = false; }
                         }
                     } else {
@@ -844,18 +844,18 @@ class Merchant extends en.Interactive {
                         var levelMap18: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var levelMap19: LevelMap;
                         var flag22: Bool;
-                        if (!(n57 >= 0 && n57 < levelMap18.wid && n58 >= 0 && n58 < levelMap18.hei) || levelMap18.hasColl(n57, n58) && levelMap18.collisions[n57 + n58 * levelMap18.wid] & 4 == 0) {
+                        if (!(gameHeroCx >= 0 && gameHeroCx < levelMap18.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap18.hei) || levelMap18.hasColl(gameHeroCx, gameHeroCenterCy) && levelMap18.collisions[gameHeroCx + gameHeroCenterCy * levelMap18.wid] & 4 == 0) {
                             if (rtFlag1) {
                                 if ((this : Entity)._level == null) {
                                     levelMap19 = null;
                                 } else {
                                     levelMap19 = (this : Entity)._level.map;
                                 }
-                                if (n57 >= 0 && n57 < levelMap19.wid && n58 >= 0 && n58 < levelMap19.hei) {
-                                    if (levelMap19.collisions[n57 + n58 * levelMap19.wid] & 8 != 0) {
-                                        if (levelMap19.hasColl(n57, n58 + 1)) {
-                                            var rtIndex = n58 - 1;
-                                            flag22 = n57 >= 0 && n57 < levelMap19.wid && rtIndex >= 0 && rtIndex < levelMap19.hei && levelMap19.collisions[n57 + (rtIndex) * levelMap19.wid] & 512 != 0;
+                                if (gameHeroCx >= 0 && gameHeroCx < levelMap19.wid && gameHeroCenterCy >= 0 && gameHeroCenterCy < levelMap19.hei) {
+                                    if (levelMap19.collisions[gameHeroCx + gameHeroCenterCy * levelMap19.wid] & 8 != 0) {
+                                        if (levelMap19.hasColl(gameHeroCx, gameHeroCenterCy + 1)) {
+                                            var rtIndex = gameHeroCenterCy - 1;
+                                            flag22 = gameHeroCx >= 0 && gameHeroCx < levelMap19.wid && rtIndex >= 0 && rtIndex < levelMap19.hei && levelMap19.collisions[gameHeroCx + (rtIndex) * levelMap19.wid] & 512 != 0;
                                         } else {
                                             flag22 = true;
                                         }
@@ -876,13 +876,13 @@ class Merchant extends en.Interactive {
                             var levelMap20: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var rtLimit6: Int;
                             rtLimit6 = cast(rtLimit1, Int);
-                            var n64: Int;
-                            n64 = n57 + n58 * levelMap20.wid;
-                            if (n64 >= levelMap20.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = gameHeroCx + gameHeroCenterCy * levelMap20.wid;
+                            if (cellIdx >= levelMap20.fastSpots.length) {
                                 flag23 = false;
                             } else {
                                 var fastSpot6: SpotFlags;
-                                fastSpot6 = levelMap20.fastSpots[n64];
+                                fastSpot6 = levelMap20.fastSpots[cellIdx];
                                 if (fastSpot6 != null && (rtLimit6 > 31 ? fastSpot6.high : fastSpot6.low) & 1 << rtLimit6 != 0) { flag23 = true; } else { flag23 = false; }
                             }
                         } else {
@@ -895,21 +895,21 @@ class Merchant extends en.Interactive {
                     if (flag21) {
                         flag18 = false;
                     } else {
-                        var n65: Int;
-                        n65 = n58 - n56;
-                        var n66: Int;
-                        n66 = n57 - n55;
-                        var n67: Int;
-                        n67 = (n65 < 0 ? -n65 : n65);
-                        var n68: Int;
-                        n68 = (n66 < 0 ? -n66 : n66);
+                        var diff: Int;
+                        diff = gameHeroCenterCy - centerCy;
+                        var diff2: Int;
+                        diff2 = gameHeroCx - cx;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag24: Bool;
-                        flag24 = n67 > n68;
+                        flag24 = absDiff > absDiff2;
                         if (flag24) {
-                            n59 = n56;
-                            n60 = n55;
-                            n61 = n58;
-                            n62 = n57;
+                            n59 = centerCy;
+                            n60 = cx;
+                            n61 = gameHeroCenterCy;
+                            n62 = gameHeroCx;
                         }
                         if (n61 < n59) {
                             var n69: Int;
@@ -921,15 +921,15 @@ class Merchant extends en.Interactive {
                             n60 = n62;
                             n62 = n70;
                         }
-                        var n71: Int;
-                        n71 = n61 - n59;
-                        var n72: Int;
-                        n72 = n62 - n60;
-                        var n73: Int;
-                        var n74: Int = (n72 < 0 ? -n72 : n72);
-                        n73 = Math.floor(n74);
+                        var diff3: Int;
+                        diff3 = n61 - n59;
+                        var diff4: Int;
+                        diff4 = n62 - n60;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n75: Int;
-                        n75 = Math.floor(n71 / 2.0);
+                        n75 = Math.floor(diff3 / 2.0);
                         var n76: Int;
                         n76 = n60;
                         var n77: Int;
@@ -980,14 +980,14 @@ class Merchant extends en.Interactive {
                                     var rtLimit7: Int;
                                     rtLimit7 = cast(rtLimit1, Int);
                                     var wid10: Int;
-                                    var n81: Int;
-                                    n81 = n76 + i5 * levelMap23.wid;
-                                    if (n81 >= levelMap23.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = n76 + i5 * levelMap23.wid;
+                                    if (cellIdx >= levelMap23.fastSpots.length) {
                                         flag14 = false;
                                     } else {
                                         var fastSpots4: Array<SpotFlags>;
                                         var fastSpot7: SpotFlags;
-                                        fastSpot7 = levelMap23.fastSpots[n81];
+                                        fastSpot7 = levelMap23.fastSpots[cellIdx];
                                         if (fastSpot7 != null && (rtLimit7 > 31 ? fastSpot7.high : fastSpot7.low) & 1 << rtLimit7 != 0) { flag14 = true; } else { flag14 = false; }
                                     }
                                 } else {
@@ -997,12 +997,12 @@ class Merchant extends en.Interactive {
                                     flag25 = false;
                                     break;
                                 }
-                                var n82: Int;
-                                n82 = n75 - n73;
-                                n75 = n82;
-                                if (n82 < 0) {
+                                var diff: Int;
+                                diff = n75 - absDiff4;
+                                n75 = diff;
+                                if (diff < 0) {
                                     n76 += n77;
-                                    n75 += n71;
+                                    n75 += diff3;
                                 }
                             }
                         } else {
@@ -1049,14 +1049,14 @@ class Merchant extends en.Interactive {
                                     var rtLimit8: Int;
                                     rtLimit8 = cast(rtLimit1, Int);
                                     var wid13: Int;
-                                    var n86: Int;
-                                    n86 = i6 + n76 * levelMap26.wid;
-                                    if (n86 >= levelMap26.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = i6 + n76 * levelMap26.wid;
+                                    if (cellIdx >= levelMap26.fastSpots.length) {
                                         flag28 = false;
                                     } else {
                                         var fastSpots5: Array<SpotFlags>;
                                         var fastSpot8: SpotFlags;
-                                        fastSpot8 = levelMap26.fastSpots[n86];
+                                        fastSpot8 = levelMap26.fastSpots[cellIdx];
                                         if (fastSpot8 != null && (rtLimit8 > 31 ? fastSpot8.high : fastSpot8.low) & 1 << rtLimit8 != 0) { flag28 = true; } else { flag28 = false; }
                                     }
                                 } else {
@@ -1066,12 +1066,12 @@ class Merchant extends en.Interactive {
                                     flag25 = false;
                                     break;
                                 }
-                                var n87: Int;
-                                n87 = n75 - n73;
-                                n75 = n87;
-                                if (n87 < 0) {
+                                var diff: Int;
+                                diff = n75 - absDiff4;
+                                n75 = diff;
+                                if (diff < 0) {
                                     n76 += n77;
-                                    n75 += n71;
+                                    n75 += diff3;
                                 }
                             }
                         }
@@ -1079,32 +1079,32 @@ class Merchant extends en.Interactive {
                     }
                 } else {
                     var n88: Int;
-                    n88 = n55;
+                    n88 = cx;
                     var n89: Int;
-                    n89 = n56;
+                    n89 = centerCy;
                     var n90: Int;
-                    n90 = n57;
+                    n90 = gameHeroCx;
                     var n91: Int;
-                    n91 = n58;
+                    n91 = gameHeroCenterCy;
                     var isPositionEmptyWithoutOneWay2: ((Int, Int) -> Bool) = (rtFlag1 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (!(isPositionEmptyWithoutOneWay2(n55, n56) && isPositionEmptyWithoutOneWay2(n57, n58))) {
+                    if (!(isPositionEmptyWithoutOneWay2(cx, centerCy) && isPositionEmptyWithoutOneWay2(gameHeroCx, gameHeroCenterCy))) {
                         flag18 = false;
                     } else {
-                        var n92: Int;
-                        n92 = n58 - n56;
-                        var n93: Int;
-                        n93 = n57 - n55;
-                        var n94: Int;
-                        n94 = (n92 < 0 ? -n92 : n92);
-                        var n95: Int;
-                        n95 = (n93 < 0 ? -n93 : n93);
+                        var diff: Int;
+                        diff = gameHeroCenterCy - centerCy;
+                        var diff2: Int;
+                        diff2 = gameHeroCx - cx;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag29: Bool;
-                        flag29 = n94 > n95;
+                        flag29 = absDiff > absDiff2;
                         if (flag29) {
-                            n88 = n56;
-                            n89 = n55;
-                            n90 = n58;
-                            n91 = n57;
+                            n88 = centerCy;
+                            n89 = cx;
+                            n90 = gameHeroCenterCy;
+                            n91 = gameHeroCx;
                         }
                         if (n90 < n88) {
                             var n96: Int;
@@ -1116,15 +1116,15 @@ class Merchant extends en.Interactive {
                             n89 = n91;
                             n91 = n97;
                         }
-                        var n98: Int;
-                        n98 = n90 - n88;
-                        var n99: Int;
-                        n99 = n91 - n89;
-                        var n100: Int;
-                        var n101: Int = (n99 < 0 ? -n99 : n99);
-                        n100 = Math.floor(n101);
+                        var diff3: Int;
+                        diff3 = n90 - n88;
+                        var diff4: Int;
+                        diff4 = n91 - n89;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n102: Int;
-                        n102 = Math.floor(n98 / 2.0);
+                        n102 = Math.floor(diff3 / 2.0);
                         var n103: Int;
                         n103 = n89;
                         var n104: Int;
@@ -1140,12 +1140,12 @@ class Merchant extends en.Interactive {
                                     flag30 = false;
                                     break;
                                 }
-                                var n106: Int;
-                                n106 = n102 - n100;
-                                n102 = n106;
-                                if (n106 < 0) {
+                                var diff: Int;
+                                diff = n102 - absDiff4;
+                                n102 = diff;
+                                if (diff < 0) {
                                     n103 += n104;
-                                    n102 += n98;
+                                    n102 += diff3;
                                 }
                             }
                         } else {
@@ -1157,12 +1157,12 @@ class Merchant extends en.Interactive {
                                     flag30 = false;
                                     break;
                                 }
-                                var n108: Int;
-                                n108 = n102 - n100;
-                                n102 = n108;
-                                if (n108 < 0) {
+                                var diff: Int;
+                                diff = n102 - absDiff4;
+                                n102 = diff;
+                                if (diff < 0) {
                                     n103 += n104;
-                                    n102 += n98;
+                                    n102 += diff3;
                                 }
                             }
                         }

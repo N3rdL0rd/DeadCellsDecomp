@@ -390,8 +390,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         frontSpr3.rawTile.dy = iPoint3.y;
         frontSpr3.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Linear);
         this.frontSpr.smooth = true;
-        var n: Int = this.battleground.length + 1;
-        for (i in -1...n) {
+        var nextBattlegroundCount: Int = this.battleground.length + 1;
+        for (i in -1...nextBattlegroundCount) {
             var arm: en.mob.boss.mamaTick.TickArm;
             arm = new en.mob.boss.mamaTick.TickArm(this, (this.leftSide + i + 0.5) * 24.0, 0.0);
             var armAnim: spine.SpineAnimation;
@@ -710,19 +710,19 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd3: tool.Cooldown = this.cd;
         cd3.unset("blinkSocket");
         this._level.fx.heavyMobDeath(this, 6785688);
-        var list: Array<Int> = [5063016];
-        var value: Null<Float> = (out ? cast 2 : cast 1);
-        en.BodyPart.fromEntity(this, list, 2.0, value, null, null, null, null, null);
-        var list2: Array<Int> = [6898107];
-        var value2: Null<Float> = (out ? cast 2 : cast 1);
-        en.BodyPart.fromEntity(this, list2, 2.0, value2, null, null, null, null, null);
+        var colors: Array<Int> = [5063016];
+        var movePower: Null<Float> = (out ? cast 2 : cast 1);
+        en.BodyPart.fromEntity(this, colors, 2.0, movePower, null, null, null, null, null);
+        var colors2: Array<Int> = [6898107];
+        var movePower2: Null<Float> = (out ? cast 2 : cast 1);
+        en.BodyPart.fromEntity(this, colors2, 2.0, movePower2, null, null, null, null, null);
         if (out) {
-            var list3: Array<Int> = [5063016];
-            var value3: Null<Float> = (out ? cast 2 : cast 1);
-            en.BodyPart.fromEntity(this, list3, 2.0, value3, null, null, null, null, null);
-            var list4: Array<Int> = [6898107];
-            var value4: Null<Float> = (out ? cast 2 : cast 1);
-            en.BodyPart.fromEntity(this, list4, 2.0, value4, null, null, null, null, null);
+            var colors: Array<Int> = [5063016];
+            var movePower: Null<Float> = (out ? cast 2 : cast 1);
+            en.BodyPart.fromEntity(this, colors, 2.0, movePower, null, null, null, null, null);
+            var colors2: Array<Int> = [6898107];
+            var movePower2: Null<Float> = (out ? cast 2 : cast 1);
+            en.BodyPart.fromEntity(this, colors2, 2.0, movePower2, null, null, null, null, null);
         }
         Boot.ME.slowMo(1.5, 0.35, true, null);
         var heroCd: tool.Cooldown = this._level.game.hero.cd;
@@ -762,16 +762,16 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (hero2 == null) {
                 dist = 99999.0;
             } else {
-                var value: Float;
+                var distSq: Float;
                 if (hero2 == null) {
-                    value = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var rpHalf = 0.020833333333333332;
-                    var value2: Float = this.cx + this.xr - (hero2.cx + hero2.xr);
-                    var value3: Float = this.cy + this.yr - rpHalf * this.hei - (hero2.cy + hero2.yr - rpHalf * hero2.hei);
-                    value = value2 * value2 + value3 * value3;
+                    var dx: Float = this.cx + this.xr - (hero2.cx + hero2.xr);
+                    var centerY: Float = this.cy + this.yr - rpHalf * this.hei - (hero2.cy + hero2.yr - rpHalf * hero2.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                dist = Math.sqrt(value);
+                dist = Math.sqrt(distSq);
             }
             if (dist >= 22.0 || 10.0 >= dist) {
                 this.publicSubmerge();
@@ -1040,17 +1040,17 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     } else {
                         frames = Math.ffloor(value5 * 1000.0) / 1000.0;
                         var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = e1Cd2.fastCheck;
-                        var get2: tool.Cooldown.ToolCdInst = fastCheck3.get(1816133632);
-                        if (!(get2 != null && frames < get2.frames && false)) {
-                            if (frames <= 0.0 && get2 != null) {
-                                if (get2 != null) {
-                                    e1Cd2.cdList.remove(get2);
-                                    get2.frames = 0.0;
-                                    e1Cd2.fastCheck.remove(get2.k);
+                        var toolCdInst: tool.Cooldown.ToolCdInst = fastCheck3.get(1816133632);
+                        if (!(toolCdInst != null && frames < toolCdInst.frames && false)) {
+                            if (frames <= 0.0 && toolCdInst != null) {
+                                if (toolCdInst != null) {
+                                    e1Cd2.cdList.remove(toolCdInst);
+                                    toolCdInst.frames = 0.0;
+                                    e1Cd2.fastCheck.remove(toolCdInst.k);
                                 }
                             } else {
-                                if (get2 != null) {
-                                    get2.frames = frames;
+                                if (toolCdInst != null) {
+                                    toolCdInst.frames = frames;
                                 } else {
                                     var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1816133632, frames);
                                     var fastCheck4: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = e1Cd2.fastCheck;
@@ -1074,7 +1074,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         harvestInf4 = this.harvestInf;
                         harvestInfProps2 = harvestInf4.props;
                         var bump: Null<Float> = harvestInfProps2.bump;
-                        var value6: Float = cast(bump, Float) * this.dir;
+                        var bump2: Float = cast(bump, Float) * this.dir;
                         var value7 = if (e._level != null && (e._level == null ? null : e._level.map) != null){
                                 if (!(({ var levelMap: LevelMap;
                                 if (e._level == null) {
@@ -1084,10 +1084,10 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 }
                                 var e1Cx10: Int = e.cx;
                                 var e1Cy13: Int = e.cy;
-                                var n: Int = e1Cy13 + 1;
+                                var nextE1Cy: Int = e1Cy13 + 1;
                                 var flag4: Bool;
-                                if (e1Cx10 >= 0 && e1Cx10 < levelMap.wid && n >= 0 && n < levelMap.hei) {
-                                    flag4 = levelMap.collisions[e1Cx10 + n * levelMap.wid] & 1 != 0;
+                                if (e1Cx10 >= 0 && e1Cx10 < levelMap.wid && nextE1Cy >= 0 && nextE1Cy < levelMap.hei) {
+                                    flag4 = levelMap.collisions[e1Cx10 + nextE1Cy * levelMap.wid] & 1 != 0;
                                 } else {
                                     flag4 = true;
                                 }
@@ -1095,7 +1095,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         } else {
                             false;
                         };
-                        e.bump(value6, (value7 ? -0.2 : 0.0), null);
+                        e.bump(bump2, (value7 ? -0.2 : 0.0), null);
                     }
                 }
             }
@@ -1581,15 +1581,15 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             for (i2 in 0...dh.elementsCount) {
                 var flag: Bool;
                 if (!dh.all[i2].out) {
-                    var value: Float;
-                    value = this.cx + this.xr;
-                    var value2: Float;
-                    value2 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+                    var cellX: Float;
+                    cellX = this.cx + this.xr;
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei;
                     var value3: Float;
                     value3 = cast(dh.all[i2].item, Int) + 0.5;
                     var value4: Float;
                     value4 = this.cy + 0.5;
-                    flag = Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4)) <= 3.0;
+                    flag = Math.sqrt((cellX - value3) * (cellX - value3) + (centerY - value4) * (centerY - value4)) <= 3.0;
                 } else {
                     flag = false;
                 }
@@ -1602,15 +1602,15 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (!dh.all[i3].out) {
                     var gameHero2: en.Hero;
                     gameHero2 = this._level.game.hero;
-                    var value5: Float;
-                    value5 = gameHero2.cx + gameHero2.xr;
-                    var value6: Float;
-                    value6 = gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei;
+                    var gameHeroCellX: Float;
+                    gameHeroCellX = gameHero2.cx + gameHero2.xr;
+                    var gameHeroCenterY: Float;
+                    gameHeroCenterY = gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei;
                     var value7: Float;
                     value7 = cast(dh.all[i3].item, Int) + 0.5;
                     var value8: Float;
                     value8 = this._level.game.hero.cy + 0.5;
-                    flag2 = Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8)) <= 3.0;
+                    flag2 = Math.sqrt((gameHeroCellX - value7) * (gameHeroCellX - value7) + (gameHeroCenterY - value8) * (gameHeroCenterY - value8)) <= 3.0;
                 } else {
                     flag2 = false;
                 }
@@ -2011,8 +2011,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.scaleY = 0.7;
         }
         this._level.viewport.shakeS(0.5, 0.0, 0.5);
-        var n2: Int = Std.int(area.widPx / 24.0);
-        for (i in 0...n2) {
+        var wid: Int = Std.int(area.widPx / 24.0);
+        for (i in 0...wid) {
             this.delayer.addS(null, () -> {
         var dir2: Int = this.dir;
         var value2: Float;
@@ -2078,13 +2078,13 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         g.triggerOnTouchOpponent = true;
         g.onTrigger = function(): Void {
         var e: tool.Team.TeamIterator;
-        var value: Float;
+        var distSq: Float;
         var flag: Bool;
         var dir: Int;
         var spitInfPower2: Float;
         var value2: Float;
         var value3: Float;
-        var value4: Float;
+        var distSq2: Float;
         var r: Float = this.spitInf.radius * 24.0;
         g._level.fx.deflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r, 65280, 3329342);
         g._level.viewport.shakeS(0.5, 0.5, 0.5);
@@ -2098,15 +2098,15 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var e: Entity = e.next();
             if (e.canBeHitBy(g)) {
                 if (e == null) {
-                    value = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value5: Float = (g.cx + g.xr) * 24.0;
-                    var value6: Float = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
-                    var value7: Float = (e.cx + e.xr) * 24.0;
-                    var value8: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    value = (value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8);
+                    var gX: Float = (g.cx + g.xr) * 24.0;
+                    var gCenterY: Float = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
+                    var eX: Float = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    distSq = (gX - eX) * (gX - eX) + (gCenterY - eCenterY) * (gCenterY - eCenterY);
                 }
-                flag = value <= r * r;
+                flag = distSq <= r * r;
             } else {
                 flag = false;
             }
@@ -2119,8 +2119,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (e == null) {
                         dir = g.dir;
                     } else {
-                        var value9: Float = g.cx + g.xr;
-                        if ((e.cx + e.xr) * 24.0 < value9 * 24.0) {
+                        var gCellX: Float = g.cx + g.xr;
+                        if ((e.cx + e.xr) * 24.0 < gCellX * 24.0) {
                             dir = -1;
                         } else {
                             dir = 1;
@@ -2163,8 +2163,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     value2 = 0.9 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
                                 var value10: Float = spitInfPower4 * value2;
-                                var value11: Float = (Type.typeof(spitInfPower3[0]) == Type.ValueType.TInt ? Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) : value10);
-                                spitInfPower2 = value11;
+                                var spitInfPower: Float = (Type.typeof(spitInfPower3[0]) == Type.ValueType.TInt ? Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) : value10);
+                                spitInfPower2 = spitInfPower;
                             } else {
                                 spitInfPower2 = spitInfPower3[0];
                             }
@@ -2195,17 +2195,17 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     value3 = 99999.0;
                 } else {
                     if (listCurrentQuadElement == null) {
-                        value4 = 99999.0;
+                        distSq2 = 99999.0;
                     } else {
-                        var value12: Float = g.cx + g.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
-                        var value13: Float = g.cy + g.yr - 0.020833333333333332 * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - 0.020833333333333332 * listCurrentQuadElement.hei);
-                        value4 = value12 * value12 + value13 * value13;
+                        var dx: Float = g.cx + g.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
+                        var gCenterY: Float = g.cy + g.yr - 0.020833333333333332 * g.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - 0.020833333333333332 * listCurrentQuadElement.hei);
+                        distSq2 = dx * dx + gCenterY * gCenterY;
                     }
-                    value3 = Math.sqrt(value4);
+                    value3 = Math.sqrt(distSq2);
                 }
                 if (value3 < spitInfRadius) {
-                    var value14: Float = spitInfPower2 * g.getIntensityFromDist(listCurrentQuadElement, spitInfRadius);
-                    if (value14 <= 0.0) {
+                    var baseDmg: Float = spitInfPower2 * g.getIntensityFromDist(listCurrentQuadElement, spitInfRadius);
+                    if (baseDmg <= 0.0) {
                         continue;
                     }
                     var is2: Bool = true;
@@ -2213,9 +2213,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         is2 = Std.is(g.parent, en.Hero);
                     }
                     if (is2) {
-                        tool.atk.AttackUtils.createFromHeroAndHit(g.parent, value14, null, listCurrentQuadElement);
+                        tool.atk.AttackUtils.createFromHeroAndHit(g.parent, baseDmg, null, listCurrentQuadElement);
                     } else {
-                        tool.atk.AttackUtils.createFromMobAndHit(g.parent, value14, null, listCurrentQuadElement);
+                        tool.atk.AttackUtils.createFromMobAndHit(g.parent, baseDmg, null, listCurrentQuadElement);
                     }
                 }
             }
@@ -2344,19 +2344,19 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             while (e.hasNext()) {
                 var e: Entity = e.next();
                 var value: Float = (e.cx + e.xr) * 24.0 - 24.0;
-                var value2: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                 var value3: Float = fx - 24.0;
-                var value4: Float = (value3 - tx) * (value3 - tx) + (fy - ty) * (fy - ty);
-                var value5: Float;
-                if (value4 == 0.0) {
-                    value5 = (value - value3) * (value - value3) + (value2 - fy) * (value2 - fy);
+                var distSq: Float = (value3 - tx) * (value3 - tx) + (fy - ty) * (fy - ty);
+                var distSq2: Float;
+                if (distSq == 0.0) {
+                    distSq2 = (value - value3) * (value - value3) + (eCenterY - fy) * (eCenterY - fy);
                 } else {
-                    var value6: Float = ((value - value3) * (tx - value3) + (value2 - fy) * (ty - fy)) / value4;
+                    var value6: Float = ((value - value3) * (tx - value3) + (eCenterY - fy) * (ty - fy)) / distSq;
                     var value7: Float = (value6 < 0.0 ? 0.0 : (value6 > 1.0 ? 1.0 : value6));
                     var value8: Float = value3 + value7 * (tx - value3);
-                    var nearY=fy+value7*(ty-fy);            value5 = (value - value8) * (value - value8) + (value2 - nearY) * (value2 - nearY);
+                    var nearY=fy+value7*(ty-fy);            distSq2 = (value - value8) * (value - value8) + (eCenterY - nearY) * (eCenterY - nearY);
                 }
-                var d: Float = Math.sqrt(value5);
+                var d: Float = Math.sqrt(distSq2);
                 if (d < 48.0) {
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, this.diagoSlashInf.power, null);
                     tool.atk.AttackUtils.hit(a, e);

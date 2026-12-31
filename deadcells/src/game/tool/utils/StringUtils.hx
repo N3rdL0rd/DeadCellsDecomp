@@ -9,8 +9,8 @@ class StringUtils {
         while (i > 0) {
             var substring: String = s.substring(i - 3, i);
             var str: String = substring + (i == s.length ? "" : ".");
-            var str2: String = str + result;
-            result = str2;
+            var result2: String = str + result;
+            result = result2;
             i -= 3;
         }
         return result;

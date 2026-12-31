@@ -60,11 +60,11 @@ class GreenhouseFountain extends en.Deco {
         water.x = -25.0;
         var waterColor: h3d.Vector = this.water.color;
         var level2: pr.Level = this._level;
-        var n: Int = Std.int(255.0) << 24 | color;
-        waterColor.x = (n >> 16 & 255) / 255.0;
-        waterColor.y = (n >> 8 & 255) / 255.0;
-        waterColor.z = (n & 255) / 255.0;
-        waterColor.w = (n >>> 24) / 255.0;
+        var color2: Int = Std.int(255.0) << 24 | color;
+        waterColor.x = (color2 >> 16 & 255) / 255.0;
+        waterColor.y = (color2 >> 8 & 255) / 255.0;
+        waterColor.z = (color2 & 255) / 255.0;
+        waterColor.w = (color2 >>> 24) / 255.0;
         this._level.lDisp.applyLayerConf(this.water, "MainBackWalls", true);
         smallTileWater.setSize(6, 12);
         this.smallWater = new h2d.Bitmap(smallTileWater, this.cont);
@@ -75,11 +75,11 @@ class GreenhouseFountain extends en.Deco {
         smallWater.y = -12.0;
         var smallWaterColor: h3d.Vector = this.smallWater.color;
         var level3: pr.Level = this._level;
-        n = Std.int(255.0) << 24 | color;
-        smallWaterColor.x = (n >> 16 & 255) / 255.0;
-        smallWaterColor.y = (n >> 8 & 255) / 255.0;
-        smallWaterColor.z = (n & 255) / 255.0;
-        smallWaterColor.w = (n >>> 24) / 255.0;
+        color2 = Std.int(255.0) << 24 | color;
+        smallWaterColor.x = (color2 >> 16 & 255) / 255.0;
+        smallWaterColor.y = (color2 >> 8 & 255) / 255.0;
+        smallWaterColor.z = (color2 & 255) / 255.0;
+        smallWaterColor.w = (color2 >>> 24) / 255.0;
         this._level.lDisp.applyLayerConf(this.smallWater, "MainBackWalls", true);
         var centerFactorX: Null<Float> = 0.5;
         var centerFactorY: Null<Float> = 0.5;
@@ -114,11 +114,11 @@ class GreenhouseFountain extends en.Deco {
         if (value == null) {
             value = 1.0;
         }
-        var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | color;
-        specColor.x = (n2 >> 16 & 255) / 255.0;
-        specColor.y = (n2 >> 8 & 255) / 255.0;
-        specColor.z = (n2 & 255) / 255.0;
-        specColor.w = (n2 >>> 24) / 255.0;
+        var color3: Int = Std.int(cast(value, Float) * 255.0) << 24 | color;
+        specColor.x = (color3 >> 16 & 255) / 255.0;
+        specColor.y = (color3 >> 8 & 255) / 255.0;
+        specColor.z = (color3 & 255) / 255.0;
+        specColor.w = (color3 >>> 24) / 255.0;
         this._level.scroller.addChildAt(this.spec, Const.DP_ROOM_BACK_DECO);
         this.speedWater = 3.0 + Math.random() * 2.0;
     }

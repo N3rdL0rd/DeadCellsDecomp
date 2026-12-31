@@ -443,11 +443,11 @@ class ChallengeZDoor extends en.inter.ZDoor {
             case PerfectKills(_):
             case Timed(_):
                 var cd2: tool.Cooldown = this.cd;
-                var value: Float = 0.33 * this.cd.baseFps;
+                var frames: Float = 0.33 * this.cd.baseFps;
                 if (cd2.has("timerUp")) {
                     flag = true;
                 } else {
-                    cd2.setF("timerUp", value, false);
+                    cd2.setF("timerUp", frames, false);
                     flag = false;
                 }
                 if (!flag && this.state == 0) {
@@ -475,38 +475,38 @@ class ChallengeZDoor extends en.inter.ZDoor {
             if (hasColl) {
                 flag2 = super.sightCheckCase(h.cx - 1, h.cy, (null : Null<Int>)) || super.sightCheckCase(h.cx + 1, h.cy, (null : Null<Int>));
             } else {
-                var n2: Int;
-                n2 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var n3: Int;
-                n3 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var n4: Int;
-                n4 = Std.int((h.cx + h.xr) * 24.0 / 24.0);
-                var n5: Int;
-                n5 = Std.int(((h.cy + h.yr) * 24.0 - h.hei * 0.5) / 24.0);
+                var cx: Int;
+                cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int;
+                centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var hCx: Int;
+                hCx = Std.int((h.cx + h.xr) * 24.0 / 24.0);
+                var hCenterCy: Int;
+                hCenterCy = Std.int(((h.cy + h.yr) * 24.0 - h.hei * 0.5) / 24.0);
                 if (n != null) {
                     var n6: Int;
-                    n6 = n2;
+                    n6 = cx;
                     var n7: Int;
-                    n7 = n3;
+                    n7 = centerCy;
                     var n8: Int;
-                    n8 = n4;
+                    n8 = hCx;
                     var n9: Int;
-                    n9 = n5;
+                    n9 = hCenterCy;
                     var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var levelMap3: LevelMap;
                     var flag4: Bool;
-                    if (!(n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) || levelMap2.hasColl(n2, n3) && levelMap2.collisions[n2 + n3 * levelMap2.wid] & 4 == 0) {
+                    if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (flag3) {
                             if ((this : Entity)._level == null) {
                                 levelMap3 = null;
                             } else {
                                 levelMap3 = (this : Entity)._level.map;
                             }
-                            if (n2 >= 0 && n2 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) {
-                                if (levelMap3.collisions[n2 + n3 * levelMap3.wid] & 8 != 0) {
-                                    if (levelMap3.hasColl(n2, n3 + 1)) {
-                                        var roundtripIndex = n3 - 1;
-                                        flag4 = n2 >= 0 && n2 < levelMap3.wid && roundtripIndex >= 0 && roundtripIndex < levelMap3.hei && levelMap3.collisions[n2 + (roundtripIndex) * levelMap3.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                        var roundtripIndex = centerCy - 1;
+                                        flag4 = cx >= 0 && cx < levelMap3.wid && roundtripIndex >= 0 && roundtripIndex < levelMap3.hei && levelMap3.collisions[cx + (roundtripIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         flag4 = true;
                                     }
@@ -527,13 +527,13 @@ class ChallengeZDoor extends en.inter.ZDoor {
                         var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var n10: Int;
                         n10 = cast(n, Int);
-                        var n11: Int;
-                        n11 = n2 + n3 * levelMap4.wid;
-                        if (n11 >= levelMap4.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = cx + centerCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             flag5 = false;
                         } else {
                             var fastSpot: SpotFlags;
-                            fastSpot = levelMap4.fastSpots[n11];
+                            fastSpot = levelMap4.fastSpots[cellIdx];
                             if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag5 = true; } else { flag5 = false; }
                         }
                     } else {
@@ -544,18 +544,18 @@ class ChallengeZDoor extends en.inter.ZDoor {
                         var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var levelMap6: LevelMap;
                         var flag7: Bool;
-                        if (!(n4 >= 0 && n4 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) || levelMap5.hasColl(n4, n5) && levelMap5.collisions[n4 + n5 * levelMap5.wid] & 4 == 0) {
+                        if (!(hCx >= 0 && hCx < levelMap5.wid && hCenterCy >= 0 && hCenterCy < levelMap5.hei) || levelMap5.hasColl(hCx, hCenterCy) && levelMap5.collisions[hCx + hCenterCy * levelMap5.wid] & 4 == 0) {
                             if (flag3) {
                                 if ((this : Entity)._level == null) {
                                     levelMap6 = null;
                                 } else {
                                     levelMap6 = (this : Entity)._level.map;
                                 }
-                                if (n4 >= 0 && n4 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) {
-                                    if (levelMap6.collisions[n4 + n5 * levelMap6.wid] & 8 != 0) {
-                                        if (levelMap6.hasColl(n4, n5 + 1)) {
-                                            var roundtripIndex = n5 - 1;
-                                            flag7 = n4 >= 0 && n4 < levelMap6.wid && roundtripIndex >= 0 && roundtripIndex < levelMap6.hei && levelMap6.collisions[n4 + (roundtripIndex) * levelMap6.wid] & 512 != 0;
+                                if (hCx >= 0 && hCx < levelMap6.wid && hCenterCy >= 0 && hCenterCy < levelMap6.hei) {
+                                    if (levelMap6.collisions[hCx + hCenterCy * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(hCx, hCenterCy + 1)) {
+                                            var roundtripIndex = hCenterCy - 1;
+                                            flag7 = hCx >= 0 && hCx < levelMap6.wid && roundtripIndex >= 0 && roundtripIndex < levelMap6.hei && levelMap6.collisions[hCx + (roundtripIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             flag7 = true;
                                         }
@@ -576,13 +576,13 @@ class ChallengeZDoor extends en.inter.ZDoor {
                             var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var n12: Int;
                             n12 = cast(n, Int);
-                            var n13: Int;
-                            n13 = n4 + n5 * levelMap7.wid;
-                            if (n13 >= levelMap7.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = hCx + hCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag8 = false;
                             } else {
                                 var fastSpot2: SpotFlags;
-                                fastSpot2 = levelMap7.fastSpots[n13];
+                                fastSpot2 = levelMap7.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag8 = true; } else { flag8 = false; }
                             }
                         } else {
@@ -595,21 +595,21 @@ class ChallengeZDoor extends en.inter.ZDoor {
                     if (flag6) {
                         flag2 = false;
                     } else {
-                        var n14: Int;
-                        n14 = n5 - n3;
-                        var n15: Int;
-                        n15 = n4 - n2;
-                        var n16: Int;
-                        n16 = (n14 < 0 ? -n14 : n14);
-                        var n17: Int;
-                        n17 = (n15 < 0 ? -n15 : n15);
+                        var diff: Int;
+                        diff = hCenterCy - centerCy;
+                        var diff2: Int;
+                        diff2 = hCx - cx;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag9: Bool;
-                        flag9 = n16 > n17;
+                        flag9 = absDiff > absDiff2;
                         if (flag9) {
-                            n6 = n3;
-                            n7 = n2;
-                            n8 = n5;
-                            n9 = n4;
+                            n6 = centerCy;
+                            n7 = cx;
+                            n8 = hCenterCy;
+                            n9 = hCx;
                         }
                         if (n8 < n6) {
                             var n18: Int;
@@ -621,15 +621,15 @@ class ChallengeZDoor extends en.inter.ZDoor {
                             n7 = n9;
                             n9 = n19;
                         }
-                        var n20: Int;
-                        n20 = n8 - n6;
-                        var n21: Int;
-                        n21 = n9 - n7;
-                        var n22: Int;
-                        var n23: Int = (n21 < 0 ? -n21 : n21);
-                        n22 = Math.floor(n23);
+                        var diff3: Int;
+                        diff3 = n8 - n6;
+                        var diff4: Int;
+                        diff4 = n9 - n7;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n24: Int;
-                        n24 = Math.floor(n20 / 2.0);
+                        n24 = Math.floor(diff3 / 2.0);
                         var n25: Int;
                         n25 = n7;
                         var n26: Int;
@@ -673,13 +673,13 @@ class ChallengeZDoor extends en.inter.ZDoor {
                                     var levelMap10: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var n27: Int;
                                     n27 = cast(n, Int);
-                                    var n28: Int;
-                                    n28 = n25 + i * levelMap10.wid;
-                                    if (n28 >= levelMap10.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = n25 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag12 = false;
                                     } else {
                                         var fastSpot3: SpotFlags;
-                                        fastSpot3 = levelMap10.fastSpots[n28];
+                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
                                         if (fastSpot3 != null && (n27 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n27 != 0) { flag12 = true; } else { flag12 = false; }
                                     }
                                 } else {
@@ -689,12 +689,12 @@ class ChallengeZDoor extends en.inter.ZDoor {
                                     flag10 = false;
                                     break;
                                 }
-                                var n29: Int;
-                                n29 = n24 - n22;
-                                n24 = n29;
-                                if (n29 < 0) {
+                                var diff: Int;
+                                diff = n24 - absDiff4;
+                                n24 = diff;
+                                if (diff < 0) {
                                     n25 += n26;
-                                    n24 += n20;
+                                    n24 += diff3;
                                 }
                             }
                         } else {
@@ -734,13 +734,13 @@ class ChallengeZDoor extends en.inter.ZDoor {
                                     var levelMap13: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var n30: Int;
                                     n30 = cast(n, Int);
-                                    var n31: Int;
-                                    n31 = i2 + n25 * levelMap13.wid;
-                                    if (n31 >= levelMap13.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = i2 + n25 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag14 = false;
                                     } else {
                                         var fastSpot4: SpotFlags;
-                                        fastSpot4 = levelMap13.fastSpots[n31];
+                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
                                         if (fastSpot4 != null && (n30 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n30 != 0) { flag14 = true; } else { flag14 = false; }
                                     }
                                 } else {
@@ -750,12 +750,12 @@ class ChallengeZDoor extends en.inter.ZDoor {
                                     flag10 = false;
                                     break;
                                 }
-                                var n32: Int;
-                                n32 = n24 - n22;
-                                n24 = n32;
-                                if (n32 < 0) {
+                                var diff: Int;
+                                diff = n24 - absDiff4;
+                                n24 = diff;
+                                if (diff < 0) {
                                     n25 += n26;
-                                    n24 += n20;
+                                    n24 += diff3;
                                 }
                             }
                         }
@@ -763,32 +763,32 @@ class ChallengeZDoor extends en.inter.ZDoor {
                     }
                 } else {
                     var n33: Int;
-                    n33 = n2;
+                    n33 = cx;
                     var n34: Int;
-                    n34 = n3;
+                    n34 = centerCy;
                     var n35: Int;
-                    n35 = n4;
+                    n35 = hCx;
                     var n36: Int;
-                    n36 = n5;
+                    n36 = hCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (flag3 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (!(isPositionEmptyWithoutOneWay(n2, n3) && isPositionEmptyWithoutOneWay(n4, n5))) {
+                    if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(hCx, hCenterCy))) {
                         flag2 = false;
                     } else {
-                        var n37: Int;
-                        n37 = n5 - n3;
-                        var n38: Int;
-                        n38 = n4 - n2;
-                        var n39: Int;
-                        n39 = (n37 < 0 ? -n37 : n37);
-                        var n40: Int;
-                        n40 = (n38 < 0 ? -n38 : n38);
+                        var diff: Int;
+                        diff = hCenterCy - centerCy;
+                        var diff2: Int;
+                        diff2 = hCx - cx;
+                        var absDiff: Int;
+                        absDiff = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int;
+                        absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                         var flag15: Bool;
-                        flag15 = n39 > n40;
+                        flag15 = absDiff > absDiff2;
                         if (flag15) {
-                            n33 = n3;
-                            n34 = n2;
-                            n35 = n5;
-                            n36 = n4;
+                            n33 = centerCy;
+                            n34 = cx;
+                            n35 = hCenterCy;
+                            n36 = hCx;
                         }
                         if (n35 < n33) {
                             var n41: Int;
@@ -800,15 +800,15 @@ class ChallengeZDoor extends en.inter.ZDoor {
                             n34 = n36;
                             n36 = n42;
                         }
-                        var n43: Int;
-                        n43 = n35 - n33;
-                        var n44: Int;
-                        n44 = n36 - n34;
-                        var n45: Int;
-                        var n46: Int = (n44 < 0 ? -n44 : n44);
-                        n45 = Math.floor(n46);
+                        var diff3: Int;
+                        diff3 = n35 - n33;
+                        var diff4: Int;
+                        diff4 = n36 - n34;
+                        var absDiff4: Int;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        absDiff4 = Math.floor(absDiff3);
                         var n47: Int;
-                        n47 = Math.floor(n43 / 2.0);
+                        n47 = Math.floor(diff3 / 2.0);
                         var n48: Int;
                         n48 = n34;
                         var n49: Int;
@@ -821,12 +821,12 @@ class ChallengeZDoor extends en.inter.ZDoor {
                                     flag16 = false;
                                     break;
                                 }
-                                var n50: Int;
-                                n50 = n47 - n45;
-                                n47 = n50;
-                                if (n50 < 0) {
+                                var diff: Int;
+                                diff = n47 - absDiff4;
+                                n47 = diff;
+                                if (diff < 0) {
                                     n48 += n49;
-                                    n47 += n43;
+                                    n47 += diff3;
                                 }
                             }
                         } else {
@@ -835,12 +835,12 @@ class ChallengeZDoor extends en.inter.ZDoor {
                                     flag16 = false;
                                     break;
                                 }
-                                var n51: Int;
-                                n51 = n47 - n45;
-                                n47 = n51;
-                                if (n51 < 0) {
+                                var diff: Int;
+                                diff = n47 - absDiff4;
+                                n47 = diff;
+                                if (diff < 0) {
                                     n48 += n49;
-                                    n47 += n43;
+                                    n47 += diff3;
                                 }
                             }
                         }
@@ -851,30 +851,30 @@ class ChallengeZDoor extends en.inter.ZDoor {
         } else {
             flag2 = false;
         }
-        var flag17: Bool;
+        var inRange: Bool;
         if (flag2) {
-            var value2: Float;
+            var dist: Float;
             if (h == null) {
-                value2 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value3: Float;
+                var distSq: Float;
                 if (h == null) {
-                    value3 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value4: Float;
-                    value4 = this.cx + this.xr - (h.cx + h.xr);
-                    var value5: Float;
-                    value5 = this.cy + this.yr - roundtripScale * this.hei - (h.cy + h.yr - roundtripScale * h.hei);
-                    value3 = value4 * value4 + value5 * value5;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (h.cx + h.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (h.cy + h.yr - roundtripScale * h.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value2 = Math.sqrt(value3);
+                dist = Math.sqrt(distSq);
             }
-            flag17 = value2 <= 4.5;
+            inRange = dist <= 4.5;
         } else {
-            flag17 = false;
+            inRange = false;
         }
-        if (flag17) {
+        if (inRange) {
             this.checkChallengeCondition();
         }
     }

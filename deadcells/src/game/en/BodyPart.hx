@@ -44,8 +44,8 @@ class BodyPart extends Entity {
                 var e: en.BodyPart = null;
                 if (Std.is(from, en.mob.boss.Behemoth)) {
                     var level2: pr.Level = from._level;
-                    var value3: Float = (from.cx + from.xr) * 24.0 + rnd(0.0, 72.0, false) * from.dir;
-                    var value4: Float = (from.cy + from.yr) * 24.0 - 5.0 - rnd(0.0, 12.0);
+                    var xf: Float = (from.cx + from.xr) * 24.0 + rnd(0.0, 72.0, false) * from.dir;
+                    var yf: Float = (from.cy + from.yr) * 24.0 - 5.0 - rnd(0.0, 12.0);
                     var front2: Null<Bool> = front;
                     var haveBlood2: Null<Bool> = haveBlood;
                     if (haveBlood == null) {
@@ -54,12 +54,12 @@ class BodyPart extends Entity {
                     if (front == null) {
                         front2 = false;
                     }
-                    e = new en.BodyPart(level2, value3, value4, from.receivedAffixes, colors[cidx], 7278867, front2, haveBlood2, customBodyPart, customBloodBodyPart);
+                    e = new en.BodyPart(level2, xf, yf, from.receivedAffixes, colors[cidx], 7278867, front2, haveBlood2, customBodyPart, customBloodBodyPart);
                     e.init();
                 } else {
                     var level3: pr.Level = from._level;
-                    var value5: Float = (from.cx + from.xr) * 24.0 + rnd(0.0, 6.0, true);
-                    var value6: Float = (from.cy + from.yr) * 24.0 - 5.0 - rnd(0.0, from.hei);
+                    var xf: Float = (from.cx + from.xr) * 24.0 + rnd(0.0, 6.0, true);
+                    var yf: Float = (from.cy + from.yr) * 24.0 - 5.0 - rnd(0.0, from.hei);
                     var front3: Null<Bool> = front;
                     var haveBlood3: Null<Bool> = haveBlood;
                     if (haveBlood == null) {
@@ -68,7 +68,7 @@ class BodyPart extends Entity {
                     if (front == null) {
                         front3 = false;
                     }
-                    e = new en.BodyPart(level3, value5, value6, from.receivedAffixes, colors[cidx], 7278867, front3, haveBlood3, customBodyPart, customBloodBodyPart);
+                    e = new en.BodyPart(level3, xf, yf, from.receivedAffixes, colors[cidx], 7278867, front3, haveBlood3, customBodyPart, customBloodBodyPart);
                     e.init();
                 }
                 var n4: Int = Std.int((from.brutalityTier + from.survivalTier + from.tacticTier) / 3.0);
@@ -179,12 +179,12 @@ class BodyPart extends Entity {
         var be2: HSpriteBE = this.be;
         var col: Int = this.col;
         var rtChannelWeight27: Float = 1.0;
-        var value: Float = (((16777215 : UInt) >>> 16) : UInt);
-        be2.r = libs.MLib.round(value + (((col >>> 16) : UInt) - value) * rtChannelWeight27) / 255.0;
-        var value2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        be2.g = libs.MLib.round(value2 + (((col >>> 8 & 255) : UInt) - value2) * rtChannelWeight27) / 255.0;
-        var value3: Float = (((16777215 : UInt) & 255) : UInt);
-        be2.b = libs.MLib.round(value3 + (((col & 255) : UInt) - value3) * rtChannelWeight27) / 255.0;
+        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+        be2.r = libs.MLib.round(red + (((col >>> 16) : UInt) - red) * rtChannelWeight27) / 255.0;
+        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        be2.g = libs.MLib.round(green + (((col >>> 8 & 255) : UInt) - green) * rtChannelWeight27) / 255.0;
+        var blue: Float = (((16777215 : UInt) & 255) : UInt);
+        be2.b = libs.MLib.round(blue + (((col & 255) : UInt) - blue) * rtChannelWeight27) / 255.0;
         var rotation: Float = Math.random() * 6.28;
         this.be.rotation = rotation;
         if (this.haveBlood) {
@@ -215,20 +215,20 @@ class BodyPart extends Entity {
             var blood2: HSpriteBE = this.blood;
             var bloodCol: Int = this.bloodCol;
             var value4: Float = Math.random() * 0.3;
-            var value5: Float = ((bloodCol >>> 16) : UInt);
-            var value6: Float = value5 + ((((0 : UInt) >>> 16) : UInt) - value5) * value4;
-            var value7: Float = ((bloodCol >>> 8 & 255) : UInt);
-            var value8: Float = value7 + ((((0 : UInt) >>> 8 & 255) : UInt) - value7) * value4;
-            var value9: Float = ((bloodCol & 255) : UInt);
-            var value10: Float = value9 + ((((0 : UInt) & 255) : UInt) - value9) * value4;
-            var n3: Int = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) << 16 | Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) << 8 | Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0)));
+            var red: Float = ((bloodCol >>> 16) : UInt);
+            var mixedRed: Float = red + ((((0 : UInt) >>> 16) : UInt) - red) * value4;
+            var green: Float = ((bloodCol >>> 8 & 255) : UInt);
+            var mixedGreen: Float = green + ((((0 : UInt) >>> 8 & 255) : UInt) - green) * value4;
+            var blue: Float = ((bloodCol & 255) : UInt);
+            var mixedBlue: Float = blue + ((((0 : UInt) & 255) : UInt) - blue) * value4;
+            var color: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0)));
             var rtChannelWeight71: Float = 1.0;
-            var value11: Float = (((16777215 : UInt) >>> 16) : UInt);
-            blood2.r = libs.MLib.round(value11 + (((n3 >>> 16) : UInt) - value11) * rtChannelWeight71) / 255.0;
-            var value12: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            blood2.g = libs.MLib.round(value12 + (((n3 >>> 8 & 255) : UInt) - value12) * rtChannelWeight71) / 255.0;
-            var value13: Float = (((16777215 : UInt) & 255) : UInt);
-            blood2.b = libs.MLib.round(value13 + (((n3 & 255) : UInt) - value13) * rtChannelWeight71) / 255.0;
+            var red2: Float = (((16777215 : UInt) >>> 16) : UInt);
+            blood2.r = libs.MLib.round(red2 + (((color >>> 16) : UInt) - red2) * rtChannelWeight71) / 255.0;
+            var green2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            blood2.g = libs.MLib.round(green2 + (((color >>> 8 & 255) : UInt) - green2) * rtChannelWeight71) / 255.0;
+            var blue2: Float = (((16777215 : UInt) & 255) : UInt);
+            blood2.b = libs.MLib.round(blue2 + (((color & 255) : UInt) - blue2) * rtChannelWeight71) / 255.0;
             var blood4: HSpriteBE = this.blood;
             blood4.a = 0.5 + Math.random() * 0.30000000000000004;
         }
@@ -257,36 +257,36 @@ class BodyPart extends Entity {
             for (e in this._level.teamMob.members) {
                 var flag: Bool;
                 if (e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
-                    var value: Float;
+                    var dist: Float;
                     if (e == null) {
-                        value = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value2: Float;
+                        var distSq: Float;
                         if (e == null) {
-                            value2 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var value3: Float;
+                            var cellX: Float;
                             var k: Float = 0.020833333333333332;
-                            value3 = this.cx + this.xr;
+                            cellX = this.cx + this.xr;
                             var eCx2: Float;
                             eCx2 = e.cx;
                             var value4: Float;
-                            value4 = value3 - (eCx2 + e.xr);
-                            var value5: Float;
-                            value5 = this.cy + this.yr;
+                            value4 = cellX - (eCx2 + e.xr);
+                            var cellY: Float;
+                            cellY = this.cy + this.yr;
                             var value6: Float;
-                            value6 = value5 - k * this.hei;
+                            value6 = cellY - k * this.hei;
                             var eCy2: Float;
                             eCy2 = e.cy;
                             var value7: Float;
                             value7 = eCy2 + e.yr;
                             var value8: Float;
                             value8 = value7 - k * e.hei;
-                            value2 = value4 * value4 + (value6 - value8) * (value6 - value8);
+                            distSq = value4 * value4 + (value6 - value8) * (value6 - value8);
                         }
-                        value = Math.sqrt(value2);
+                        dist = Math.sqrt(distSq);
                     }
-                    flag = value <= cast(inf.props.radius, Float);
+                    flag = dist <= cast(inf.props.radius, Float);
                 } else {
                     flag = false;
                 }
@@ -309,16 +309,16 @@ class BodyPart extends Entity {
                         }
                     }
                     if (flag3) {
-                        var n: Int;
-                        n = (e.cx : Int) - 1;
-                        flag2 = super.sightCheckCase(n, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
+                        var leftECx: Int;
+                        leftECx = (e.cx : Int) - 1;
+                        flag2 = super.sightCheckCase(leftECx, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
-                        var n2: Int;
-                        n2 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                        var value9: Float;
-                        value9 = (this.cy + this.yr) * 24.0;
+                        var cx: Int;
+                        cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                        var yPx: Float;
+                        yPx = (this.cy + this.yr) * 24.0;
                         var n3: Int;
-                        n3 = Std.int((value9 - this.hei * 0.5) / 24.0);
+                        n3 = Std.int((yPx - this.hei * 0.5) / 24.0);
                         var eCx6: Float;
                         eCx6 = e.cx;
                         var n4: Int;
@@ -331,7 +331,7 @@ class BodyPart extends Entity {
                         n5 = Std.int((value10 - e.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
                             var n6: Int;
-                            n6 = n2;
+                            n6 = cx;
                             var n7: Int;
                             n7 = n3;
                             var n8: Int;
@@ -341,21 +341,21 @@ class BodyPart extends Entity {
                             var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                             var levelMap3: LevelMap;
                             var flag4: Bool;
-                            flag4 = (n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) && (!(levelMap2.hasColl(n2, n3) && levelMap2.collisions[n2 + n3 * levelMap2.wid] & 4 == 0)) || (pickFlag && ({ var owMap: LevelMap = (this._level == null ? null : this._level.map); n2 >= 0 && n2 < owMap.wid && n3 >= 0 && n3 < owMap.hei && (owMap.collisions[n2 + n3 * owMap.wid] & 8 != 0 && (!(owMap.hasColl(n2, n3 + 1)) || ({ var probeY: Int = n3 - 1; n2 >= 0 && n2 < owMap.wid && probeY >= 0 && probeY < owMap.hei && owMap.collisions[n2 + probeY * owMap.wid] & 512 != 0; }))); }));
+                            flag4 = (cx >= 0 && cx < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) && (!(levelMap2.hasColl(cx, n3) && levelMap2.collisions[cx + n3 * levelMap2.wid] & 4 == 0)) || (pickFlag && ({ var owMap: LevelMap = (this._level == null ? null : this._level.map); cx >= 0 && cx < owMap.wid && n3 >= 0 && n3 < owMap.hei && (owMap.collisions[cx + n3 * owMap.wid] & 8 != 0 && (!(owMap.hasColl(cx, n3 + 1)) || ({ var probeY: Int = n3 - 1; cx >= 0 && cx < owMap.wid && probeY >= 0 && probeY < owMap.hei && owMap.collisions[cx + probeY * owMap.wid] & 512 != 0; }))); }));
                             var flag5: Bool;
                             if (!flag4) {
                                 var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                                 var pickLimit2: Int;
                                 pickLimit2 = cast(pickLimit, Int);
                                 var wid6: Int;
-                                var n10: Int;
-                                n10 = n2 + n3 * levelMap4.wid;
-                                if (n10 >= levelMap4.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = cx + n3 * levelMap4.wid;
+                                if (cellIdx >= levelMap4.fastSpots.length) {
                                     flag5 = false;
                                 } else {
                                     var fastSpots2: Array<SpotFlags>;
                                     var fastSpot: SpotFlags;
-                                    fastSpot = levelMap4.fastSpots[n10];
+                                    fastSpot = levelMap4.fastSpots[cellIdx];
                                     if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag5 = true; } else { flag5 = false; }
                                 }
                             } else {
@@ -373,14 +373,14 @@ class BodyPart extends Entity {
                                     var pickLimit3: Int;
                                     pickLimit3 = cast(pickLimit, Int);
                                     var wid9: Int;
-                                    var n11: Int;
-                                    n11 = n4 + n5 * levelMap7.wid;
-                                    if (n11 >= levelMap7.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = n4 + n5 * levelMap7.wid;
+                                    if (cellIdx >= levelMap7.fastSpots.length) {
                                         flag8 = false;
                                     } else {
                                         var fastSpots3: Array<SpotFlags>;
                                         var fastSpot2: SpotFlags;
-                                        fastSpot2 = levelMap7.fastSpots[n11];
+                                        fastSpot2 = levelMap7.fastSpots[cellIdx];
                                         if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag8 = true; } else { flag8 = false; }
                                     }
                                 } else {
@@ -393,19 +393,19 @@ class BodyPart extends Entity {
                             if (flag6) {
                                 flag2 = false;
                             } else {
-                                var n12: Int;
-                                n12 = n5 - n3;
-                                var n13: Int;
-                                n13 = n4 - n2;
-                                var n14: Int;
-                                n14 = (n12 < 0 ? -n12 : n12);
-                                var n15: Int;
-                                n15 = (n13 < 0 ? -n13 : n13);
+                                var diff: Int;
+                                diff = n5 - n3;
+                                var diff2: Int;
+                                diff2 = n4 - cx;
+                                var absDiff: Int;
+                                absDiff = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int;
+                                absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                                 var flag9: Bool;
-                                flag9 = n14 > n15;
+                                flag9 = absDiff > absDiff2;
                                 if (flag9) {
                                     n6 = n3;
-                                    n7 = n2;
+                                    n7 = cx;
                                     n8 = n5;
                                     n9 = n4;
                                 }
@@ -419,15 +419,15 @@ class BodyPart extends Entity {
                                     n7 = n9;
                                     n9 = n17;
                                 }
-                                var n18: Int;
-                                n18 = n8 - n6;
-                                var n19: Int;
-                                n19 = n9 - n7;
-                                var n20: Int;
-                                var n21: Int = (n19 < 0 ? -n19 : n19);
-                                n20 = Math.floor(n21);
+                                var diff3: Int;
+                                diff3 = n8 - n6;
+                                var diff4: Int;
+                                diff4 = n9 - n7;
+                                var absDiff4: Int;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                absDiff4 = Math.floor(absDiff3);
                                 var n22: Int;
-                                n22 = Math.floor(n18 / 2.0);
+                                n22 = Math.floor(diff3 / 2.0);
                                 var n23: Int;
                                 n23 = n7;
                                 var n24: Int;
@@ -446,14 +446,14 @@ class BodyPart extends Entity {
                                             var pickLimit4: Int;
                                             pickLimit4 = cast(pickLimit, Int);
                                             var wid11: Int;
-                                            var n25: Int;
-                                            n25 = n23 + i * levelMap10.wid;
-                                            if (n25 >= levelMap10.fastSpots.length) {
+                                            var cellIdx: Int;
+                                            cellIdx = n23 + i * levelMap10.wid;
+                                            if (cellIdx >= levelMap10.fastSpots.length) {
                                                 flag12 = false;
                                             } else {
                                                 var fastSpots4: Array<SpotFlags>;
                                                 var fastSpot3: SpotFlags;
-                                                fastSpot3 = levelMap10.fastSpots[n25];
+                                                fastSpot3 = levelMap10.fastSpots[cellIdx];
                                                 if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag12 = true; } else { flag12 = false; }
                                             }
                                         } else {
@@ -463,12 +463,12 @@ class BodyPart extends Entity {
                                             flag10 = false;
                                             break;
                                         }
-                                        var n26: Int;
-                                        n26 = n22 - n20;
-                                        n22 = n26;
-                                        if (n26 < 0) {
+                                        var diff: Int;
+                                        diff = n22 - absDiff4;
+                                        n22 = diff;
+                                        if (diff < 0) {
                                             n23 += n24;
-                                            n22 += n18;
+                                            n22 += diff3;
                                         }
                                     }
                                 } else {
@@ -483,14 +483,14 @@ class BodyPart extends Entity {
                                             var pickLimit5: Int;
                                             pickLimit5 = cast(pickLimit, Int);
                                             var wid14: Int;
-                                            var n27: Int;
-                                            n27 = i2 + n23 * levelMap13.wid;
-                                            if (n27 >= levelMap13.fastSpots.length) {
+                                            var cellIdx: Int;
+                                            cellIdx = i2 + n23 * levelMap13.wid;
+                                            if (cellIdx >= levelMap13.fastSpots.length) {
                                                 flag14 = false;
                                             } else {
                                                 var fastSpots5: Array<SpotFlags>;
                                                 var fastSpot4: SpotFlags;
-                                                fastSpot4 = levelMap13.fastSpots[n27];
+                                                fastSpot4 = levelMap13.fastSpots[cellIdx];
                                                 if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag14 = true; } else { flag14 = false; }
                                             }
                                         } else {
@@ -500,12 +500,12 @@ class BodyPart extends Entity {
                                             flag10 = false;
                                             break;
                                         }
-                                        var n28: Int;
-                                        n28 = n22 - n20;
-                                        n22 = n28;
-                                        if (n28 < 0) {
+                                        var diff: Int;
+                                        diff = n22 - absDiff4;
+                                        n22 = diff;
+                                        if (diff < 0) {
                                             n23 += n24;
-                                            n22 += n18;
+                                            n22 += diff3;
                                         }
                                     }
                                 }
@@ -513,7 +513,7 @@ class BodyPart extends Entity {
                             }
                         } else {
                             var n29: Int;
-                            n29 = n2;
+                            n29 = cx;
                             var n30: Int;
                             n30 = n3;
                             var n31: Int;
@@ -521,22 +521,22 @@ class BodyPart extends Entity {
                             var n32: Int;
                             n32 = n5;
                             var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                            if (!(isPositionEmptyWithoutOneWay(n2, n3) && isPositionEmptyWithoutOneWay(n4, n5))) {
+                            if (!(isPositionEmptyWithoutOneWay(cx, n3) && isPositionEmptyWithoutOneWay(n4, n5))) {
                                 flag2 = false;
                             } else {
-                                var n33: Int;
-                                n33 = n5 - n3;
-                                var n34: Int;
-                                n34 = n4 - n2;
-                                var n35: Int;
-                                n35 = (n33 < 0 ? -n33 : n33);
-                                var n36: Int;
-                                n36 = (n34 < 0 ? -n34 : n34);
+                                var diff: Int;
+                                diff = n5 - n3;
+                                var diff2: Int;
+                                diff2 = n4 - cx;
+                                var absDiff: Int;
+                                absDiff = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int;
+                                absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                                 var flag15: Bool;
-                                flag15 = n35 > n36;
+                                flag15 = absDiff > absDiff2;
                                 if (flag15) {
                                     n29 = n3;
-                                    n30 = n2;
+                                    n30 = cx;
                                     n31 = n5;
                                     n32 = n4;
                                 }
@@ -550,15 +550,15 @@ class BodyPart extends Entity {
                                     n30 = n32;
                                     n32 = n38;
                                 }
-                                var n39: Int;
-                                n39 = n31 - n29;
-                                var n40: Int;
-                                n40 = n32 - n30;
-                                var n41: Int;
-                                var n42: Int = (n40 < 0 ? -n40 : n40);
-                                n41 = Math.floor(n42);
+                                var diff3: Int;
+                                diff3 = n31 - n29;
+                                var diff4: Int;
+                                diff4 = n32 - n30;
+                                var absDiff4: Int;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                absDiff4 = Math.floor(absDiff3);
                                 var n43: Int;
-                                n43 = Math.floor(n39 / 2.0);
+                                n43 = Math.floor(diff3 / 2.0);
                                 var n44: Int;
                                 n44 = n30;
                                 var n45: Int;
@@ -571,12 +571,12 @@ class BodyPart extends Entity {
                                             flag16 = false;
                                             break;
                                         }
-                                        var n46: Int;
-                                        n46 = n43 - n41;
-                                        n43 = n46;
-                                        if (n46 < 0) {
+                                        var diff: Int;
+                                        diff = n43 - absDiff4;
+                                        n43 = diff;
+                                        if (diff < 0) {
                                             n44 += n45;
-                                            n43 += n39;
+                                            n43 += diff3;
                                         }
                                     }
                                 } else {
@@ -585,12 +585,12 @@ class BodyPart extends Entity {
                                             flag16 = false;
                                             break;
                                         }
-                                        var n47: Int;
-                                        n47 = n43 - n41;
-                                        n43 = n47;
-                                        if (n47 < 0) {
+                                        var diff: Int;
+                                        diff = n43 - absDiff4;
+                                        n43 = diff;
+                                        if (diff < 0) {
                                             n44 += n45;
-                                            n43 += n39;
+                                            n43 += diff3;
                                         }
                                     }
                                 }
@@ -697,8 +697,8 @@ class BodyPart extends Entity {
             this.dx *= 0.8;
             this.dx += (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
             var dy2: Float = this.dy;
-            var value3: Float = 0.3 + Math.random() * 0.35000000000000003;
-            this.dy = -(dy2 < 0.0 ? -dy2 : dy2) * value3;
+            var rand: Float = 0.3 + Math.random() * 0.35000000000000003;
+            this.dy = -(dy2 < 0.0 ? -dy2 : dy2) * rand;
             this.bounces++;
         } else {
             this.dy = 0.0;
@@ -724,8 +724,8 @@ class BodyPart extends Entity {
         if (this._level != null && (this._level == null ? null : this._level.map) != null) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
-            var n: Int = this.cy + 1;
-            if (!(levelMap.hasColl(cx2, n) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            var belowCy: Int = this.cy + 1;
+            if (!(levelMap.hasColl(cx2, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     var cx: Int = this.cx;
@@ -847,16 +847,16 @@ class BodyPart extends Entity {
         }
         if (!this.cd.has("push")) {
             for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
-                var value: Float;
-                value = (this.cx + this.xr) * 24.0;
-                var value2: Float;
-                value2 = (this.cy + this.yr) * 24.0;
-                var value3: Float;
-                value3 = (e.cx + e.xr) * 24.0;
-                var value4: Float;
-                value4 = (e.cy + e.yr) * 24.0;
+                var xPx: Float;
+                xPx = (this.cx + this.xr) * 24.0;
+                var yPx: Float;
+                yPx = (this.cy + this.yr) * 24.0;
+                var eX: Float;
+                eX = (e.cx + e.xr) * 24.0;
+                var eY: Float;
+                eY = (e.cy + e.yr) * 24.0;
                 var canBounce: Bool;
-                if (Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4)) <= 16.0) {
+                if (Math.sqrt((xPx - eX) * (xPx - eX) + (yPx - eY) * (yPx - eY)) <= 16.0) {
                     var knockCooldown = this.cd;
                     var activeCooldown = this.cd;
                     canBounce = !knockCooldown.hasSetF("push", (0.4 + Math.random() * 1.1) * activeCooldown.baseFps, false);

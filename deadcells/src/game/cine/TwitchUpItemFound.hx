@@ -180,32 +180,32 @@ class TwitchUpItemFound extends GameCinematic {
                 str = (onlyName : LocaleString).add(suffix);
         }
         switch (item.kind) {
-            case Weapon(enumParam173):
-                item2 = Assets.getItem(enumParam173);
-            case Active(enumParam174):
-                item2 = Assets.getItem(enumParam174);
-            case Talisman(enumParam175):
-                item2 = Assets.getItem(enumParam175);
-            case BagItem(enumParam176):
-                item2 = Assets.getItem(enumParam176);
+            case Weapon(id):
+                item2 = Assets.getItem(id);
+            case Active(id):
+                item2 = Assets.getItem(id);
+            case Talisman(id):
+                item2 = Assets.getItem(id);
+            case BagItem(id):
+                item2 = Assets.getItem(id);
             case __D_Passive:
                 item2 = null;
-            case Consumable(enumParam177):
-                item2 = Assets.getItem(enumParam177);
-            case PreciousLoot(enumParam178):
-                item2 = Assets.getItem(enumParam178);
-            case Meta(enumParam179):
-                item2 = Assets.getItem(enumParam179);
-            case Perk(enumParam180):
-                item2 = Assets.getItem(enumParam180);
-            case Skin(enumParam181):
-                item2 = Assets.getItem(enumParam181);
-            case Head(enumParam182):
-                item2 = Assets.getItem(enumParam182);
-            case Aspect(enumParam183):
-                item2 = Assets.getItem(enumParam183);
-            case BossRushStatueUnlock(enumParam184):
-                item2 = Assets.getItem(enumParam184);
+            case Consumable(id):
+                item2 = Assets.getItem(id);
+            case PreciousLoot(id):
+                item2 = Assets.getItem(id);
+            case Meta(id):
+                item2 = Assets.getItem(id);
+            case Perk(id):
+                item2 = Assets.getItem(id);
+            case Skin(id):
+                item2 = Assets.getItem(id);
+            case Head(id):
+                item2 = Assets.getItem(id);
+            case Aspect(id):
+                item2 = Assets.getItem(id);
+            case BossRushStatueUnlock(id):
+                item2 = Assets.getItem(id);
         }
         log.twitch(str, null, null, item2);
     }, 0, null);

@@ -237,7 +237,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.closeAllSays();
     }, 0, null);
         this.cm.__add(function(): Void {
-        var value: CdInst;
+        var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var customSlowSpeed: Null<Float> = 0.25;
         if (customSlowSpeed == null) {
@@ -257,7 +257,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 400, null);
         this.cm.__add(function(): Void {
-        var value: CdInst;
+        var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var customSlowSpeed: Null<Float> = 0.15;
         if (customSlowSpeed == null) {
@@ -289,17 +289,17 @@ class MeetCollectorEnd extends GameCinematic {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var viewportX: Float = pr.Game.ME.curLevel.viewport.x;
         var cureMachineFocusBot: en.FocusEntity = this.cureMachine.focusBot;
-        var value: Float = (cureMachineFocusBot.cy + cureMachineFocusBot.yr) * 24.0 - cureMachineFocusBot.hei * 0.5;
+        var cureMachineFocusBotCenterY: Float = (cureMachineFocusBot.cy + cureMachineFocusBot.yr) * 24.0 - cureMachineFocusBot.hei * 0.5;
 
         curLevelViewport.tw.createMs(curLevelViewport.realX, viewportX, 3000);
-        curLevelViewport.tw.createMs(curLevelViewport.realY, value, 3000);
+        curLevelViewport.tw.createMs(curLevelViewport.realY, cureMachineFocusBotCenterY, 3000);
         curLevelViewport.cd.setF("linearMovement", 3.0 * curLevelViewport.cd.baseFps, true, null);
-        curLevelViewport.goTo(viewportX, value, true);
+        curLevelViewport.goTo(viewportX, cureMachineFocusBotCenterY, true);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 3000, null);
         this.cm.__add(function(): Void {
-        var value: CdInst;
+        var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var customSlowSpeed: Null<Float> = 0.5;
         if (customSlowSpeed == null) {
@@ -441,7 +441,7 @@ class MeetCollectorEnd extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         var value2: Float;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var lockHole: en.inter.CMState = en.inter.CMState.LockHole;
@@ -478,7 +478,7 @@ class MeetCollectorEnd extends GameCinematic {
         }, 1000, null);
         this.cm.__add(function(): Void {
         var value2: Float;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var lockHole: en.inter.CMState = en.inter.CMState.ShakeSteam;
@@ -526,7 +526,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 3000, null);
         this.cm.__add(function(): Void {
-        var value: CdInst;
+        var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var customSlowSpeed: Null<Float> = 0.5;
         if (customSlowSpeed == null) {
@@ -605,7 +605,7 @@ class MeetCollectorEnd extends GameCinematic {
         curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.5, 3000).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
-        var value: CdInst;
+        var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var customSlowSpeed: Null<Float> = 0.2;
         if (customSlowSpeed == null) {
@@ -621,7 +621,7 @@ class MeetCollectorEnd extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         var value2: Float;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var lockHole: en.inter.CMState = en.inter.CMState.EmptyBigTank;
@@ -675,7 +675,7 @@ class MeetCollectorEnd extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
         var value2: Float;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var lockHole: en.inter.CMState = en.inter.CMState.Wait1;
@@ -745,7 +745,7 @@ class MeetCollectorEnd extends GameCinematic {
         }, 500, null);
         this.cm.__add(function(): Void {
         var value2: Float;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var lockHole: en.inter.CMState = en.inter.CMState.EmptyLittleTank;
@@ -812,7 +812,7 @@ class MeetCollectorEnd extends GameCinematic {
         }, 0, "anim");
         this.cm.__add(function(): Void {
         var value2: Float;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var lockHole: en.inter.CMState = en.inter.CMState.WaitFinal;
@@ -1017,12 +1017,12 @@ class MeetCollectorEnd extends GameCinematic {
             pr.Game.ME.curLevel.fx.chargePunchGolem(0, this.hero.get_headX(), this.hero.get_headY() - 48.0, 100.0, (1.0 - this.cd._getRatio(libs.Cooldown.getKey("chargeCell"))), cast(Text.COLORS.get("CE"), Int));
         }
         var cd3: Cooldown = this.cd;
-        var value: Float = (1.0 + Math.random()) * cd3.baseFps;
+        var rand: Float = (1.0 + Math.random()) * cd3.baseFps;
         var flag2: Bool;
         if (cd3.has("electricFx")) {
             flag2 = true;
         } else {
-            cd3.setF("electricFx", value, true, null);
+            cd3.setF("electricFx", rand, true, null);
             flag2 = false;
         }
         if (!flag2) {

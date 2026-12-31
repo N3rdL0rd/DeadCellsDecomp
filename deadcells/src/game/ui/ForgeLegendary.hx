@@ -211,8 +211,8 @@ class ForgeLegendary extends Process {
                 tf.set_text("");
                 subTf.set_text("");
                 if (pct > 0 || Main.ME.user.itemMeta.f_canInvestOn(upLevel)) {
-                    var value = Lang.t.get("::pct::% des objets trouvés seront de qualité \"::q::\".",{ _pct: pct, _q: Lang.getRawItemUpgradeSuffix(upLevel, false) });
-                    tf.set_text(value);
+                    var label = Lang.t.get("::pct::% des objets trouvés seront de qualité \"::q::\".",{ _pct: pct, _q: Lang.getRawItemUpgradeSuffix(upLevel, false) });
+                    tf.set_text(label);
                     tf.set_textColor(16777215);
                     var maxWidthWanted:Float = Std.int(this.get_pixelScale() * 280.0);
                     tf.maxWidthWanted = maxWidthWanted;
@@ -438,20 +438,20 @@ class ForgeLegendary extends Process {
             var value2: Float = tY + innerHei / 20.0 * i;
             var value3: Float = Math.random() * 3.0;
             var p: HParticle = this.fxPool.alloc(this.fxSb, fxDotWhite, tX, value2 + value3, (null : { var __alloc: Int; }), null);
-            var get2: Int = cast(Text.COLORS.get("CE"), Int);
+            var color: Int = cast(Text.COLORS.get("CE"), Int);
             var rpBlend = 1.0;
-                    var value4: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var value5: Float = ((get2 >>> 16) : UInt);
-            var value6: Float = value4 + (value5 - value4) * rpBlend;
-            p.r = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
-            var value7: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var value8: Float = ((get2 >>> 8 & 255) : UInt);
-            var value9: Float = value7 + (value8 - value7) * rpBlend;
-            p.g = Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) / 255.0;
-            var value10: Float = (((16777215 : UInt) & 255) : UInt);
-            var value11: Float = (get2 & 255 : UInt);
-            var value12: Float = value10 + (value11 - value10) * rpBlend;
-            p.b = Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) / 255.0;
+                    var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var red2: Float = ((color >>> 16) : UInt);
+            var mixedRed: Float = red + (red2 - red) * rpBlend;
+            p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var green2: Float = ((color >>> 8 & 255) : UInt);
+            var mixedGreen: Float = green + (green2 - green) * rpBlend;
+            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+            var blue: Float = (((16777215 : UInt) & 255) : UInt);
+            var blue2: Float = (color & 255 : UInt);
+            var mixedBlue: Float = blue + (blue2 - blue) * rpBlend;
+            p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
             p.dx = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
             p.dy = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
             this2 = this;
@@ -530,9 +530,9 @@ class ForgeLegendary extends Process {
                     if (!this.cd.has("nopeEffect")) {
                         this.cpBaseX = this.choices[this.currentIdx].f.x;
                         this.cd.setS("nopeEffect", 0.4, true, function(): Float {
-                            var f2: FlowBox = this.choices[this.currentIdx].f;
+                            var flowBox: FlowBox = this.choices[this.currentIdx].f;
                             var x: Float = this.cpBaseX;
-                            f2.x = x;
+                            flowBox.x = x;
                             return x;
                         });
                     }
@@ -684,9 +684,9 @@ class ForgeLegendary extends Process {
                             break;
                         }
                     }
-                    var f2: FlowBox;
-                    f2 = this.choices[this.currentIdx].f;
-                    f2.x = this.cpBaseX;
+                    var flowBox: FlowBox;
+                    flowBox = this.choices[this.currentIdx].f;
+                    flowBox.x = this.cpBaseX;
                     this.cpBaseX = Math.NaN;
                 }
                 this.updateCursor(this.currentIdx + 1);
@@ -719,9 +719,9 @@ class ForgeLegendary extends Process {
                             break;
                         }
                     }
-                    var f3: FlowBox;
-                    f3 = this.choices[this.currentIdx].f;
-                    f3.x = this.cpBaseX;
+                    var flowBox: FlowBox;
+                    flowBox = this.choices[this.currentIdx].f;
+                    flowBox.x = this.cpBaseX;
                     this.cpBaseX = Math.NaN;
                 }
                 this.updateCursor(this.currentIdx - 1);
@@ -817,9 +817,9 @@ class ForgeLegendary extends Process {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.cd.has("nopeEffect")) {
-            var f2: FlowBox = this.choices[this.currentIdx].f;
+            var flowBox: FlowBox = this.choices[this.currentIdx].f;
             var x: Float = this.cpBaseX + Math.cos(this.ftime / 1.25) * Std.int(this.get_pixelScale() * 5.0);
-            f2.x = x;
+            flowBox.x = x;
         }
     }
 }

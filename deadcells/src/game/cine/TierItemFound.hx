@@ -98,10 +98,10 @@ class TierItemFound extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function() {
         var value2: Float;
-        var value3: Float;
+        var heroCellX: Float;
         var left: Int;
         var pf: Platform;
-        var value4: Float;
+        var diff: Float;
         var value5: Float = hero.dir * 0.1;
         if (hero.life > 0 && !hero.destroyed) {
             var n: Int = (value5 > 0.0 ? 1 : -1);
@@ -109,15 +109,15 @@ class TierItemFound extends GameCinematic {
             if (hero.get_pf() == null) {
                 value2 = 0.0;
             } else {
-                value3 = hero.cx + hero.xr;
+                heroCellX = hero.cx + hero.xr;
                 if (n == -1) {
                     left = hero.get_pf().left;
                 } else {
                     pf = hero.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                value4 = value3 - left;
-                value2 = {var rpTmp: Float = value4; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                diff = heroCellX - left;
+                value2 = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
             }
             if (value6 < value2) {
                 hero.bump(value5, 0.0, true);
@@ -182,11 +182,11 @@ class TierItemFound extends GameCinematic {
                             levelMap2 = hero._level.map;
                         }
                         var heroCx: Int = hero.cx;
-                        var n2: Int = hero.cy + 1;
+                        var belowHeroCy: Int = hero.cy + 1;
                         var levelMap3: LevelMap;
                         var cx: Int;
                         var cy: Int;
-                        if (levelMap2.hasColl(heroCx, n2) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
+                        if (levelMap2.hasColl(heroCx, belowHeroCy) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
                             flag = true;
                         } else {
                             if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {
@@ -250,10 +250,10 @@ class TierItemFound extends GameCinematic {
             }
             this.cm.__add(function() {
         var value2: Float;
-        var value3: Float;
+        var heroCellX: Float;
         var left: Int;
         var pf: Platform;
-        var value4: Float;
+        var diff: Float;
         var value5: Float = hero.dir * 0.1;
         if (hero.life > 0 && !hero.destroyed) {
             var n: Int = (value5 > 0.0 ? 1 : -1);
@@ -261,15 +261,15 @@ class TierItemFound extends GameCinematic {
             if (hero.get_pf() == null) {
                 value2 = 0.0;
             } else {
-                value3 = hero.cx + hero.xr;
+                heroCellX = hero.cx + hero.xr;
                 if (n == -1) {
                     left = hero.get_pf().left;
                 } else {
                     pf = hero.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                value4 = value3 - left;
-                value2 = {var rpTmp: Float = value4; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                diff = heroCellX - left;
+                value2 = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
             }
             if (value6 < value2) {
                 hero.bump(value5, 0.0, true);
@@ -278,9 +278,9 @@ class TierItemFound extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
         this.cm.__addParallel(function() {
-        var value4: Float;
+        var heroCellX: Float;
         var pf: Platform;
-        var flag: Float;
+        var diff: Float;
         var n: Float = -hero.dir * 0.05;
         var life: Int = hero.life;
         if (life > 0 && !hero.destroyed) {
@@ -290,7 +290,7 @@ class TierItemFound extends GameCinematic {
             if (hero.get_pf() == null) {
                 value7 = 0.0;
             } else {
-                value4 = hero.cx + hero.xr;
+                heroCellX = hero.cx + hero.xr;
                 var left2: Int;
                 if (n3 == -1) {
                     left2 = hero.get_pf().left;
@@ -298,8 +298,8 @@ class TierItemFound extends GameCinematic {
                     pf = hero.get_pf();
                     left2 = pf.left + pf.wid - 1 + 1;
                 }
-                flag = value4 - left2;
-                value7 = {var rpTmp: Float = flag; rpTmp < 0.0 ? -rpTmp : rpTmp;};
+                diff = heroCellX - left2;
+                value7 = {var rpTmp: Float = diff; rpTmp < 0.0 ? -rpTmp : rpTmp;};
             }
             if (value3 < value7) {
                 hero.bump(n, 0.0, true);
@@ -363,8 +363,8 @@ class TierItemFound extends GameCinematic {
         }, 150, null);
             this.cm.__add(() -> {
         var f = this.cm.signal;
-            var value = function(): Void { f("anim"); };
-        hero.spr.get_anim().play("carryItem", null, null).reverse().onEnd(value);
+            var cb = function(): Void { f("anim"); };
+        hero.spr.get_anim().play("carryItem", null, null).reverse().onEnd(cb);
         return;
     }, 0, null);
             this.cm.__add(function(): Void {

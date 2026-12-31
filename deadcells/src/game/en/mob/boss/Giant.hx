@@ -190,10 +190,10 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.moveTargetReached) {
             return;
         }
-        var value: Float = (this.cx + this.xr) * 24.0;
-        var value2: Float = (this.cy + this.yr) * 24.0;
+        var xPx: Float = (this.cx + this.xr) * 24.0;
+        var yPx: Float = (this.cy + this.yr) * 24.0;
         var moveTargetX2: Float = this.moveTargetX;
-        if (Math.sqrt((value - moveTargetX2) * (value - moveTargetX2) + (value2 - this.moveTargetY) * (value2 - this.moveTargetY)) < 2.0) {
+        if (Math.sqrt((xPx - moveTargetX2) * (xPx - moveTargetX2) + (yPx - this.moveTargetY) * (yPx - this.moveTargetY)) < 2.0) {
             this.moveTargetReached = true;
             if (this.moveTargetReachedSignal != null) {
                 this.onMoveTargetReached(this.moveTargetReachedSignal);
@@ -369,7 +369,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     user2 = this._level.game.user;
                 }
                 if (!user2.itemMeta.hasPermanentItem("BossRune5")) {
-                    var get11: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+                    var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
                     var centerFactorX: Null<Float> = 0.5;
                     var centerFactorY: Null<Float> = 0.75;
                     var rtSpriteSmooth33: Null<Bool> = null;
@@ -380,7 +380,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (centerFactorX == null) {
                         centerFactorX = 0.0;
                     }
-                    var hSprite10: HSprite = new HSprite(get11, "rubyLeft", 0, null);
+                    var hSprite10: HSprite = new HSprite(lib, "rubyLeft", 0, null);
                     if (spr2 != null) {
                         spr2.addChild(hSprite10);
                     }
@@ -393,7 +393,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         hSprite10.smooth = rtSpriteSmooth33;
                     }
                     this.ruby = hSprite10;
-                    var get2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+                    var lib2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
                     var centerFactorX2: Null<Float> = 0.5;
                     var centerFactorY2: Null<Float> = 0.75;
                     var rtSpriteSmooth56: Null<Bool> = null;
@@ -404,7 +404,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (centerFactorX2 == null) {
                         centerFactorX2 = 0.0;
                     }
-                    var hSprite11: HSprite = new HSprite(get2, "rubyLeftAdd", 0, null);
+                    var hSprite11: HSprite = new HSprite(lib2, "rubyLeftAdd", 0, null);
                     if (spr3 != null) {
                         spr3.addChild(hSprite11);
                     }
@@ -441,7 +441,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.sbFxAdd.blendMode = h2d.BlendMode.Add;
         this.body = new h2d.Layers(null);
         this._level.scroller.addChildAt(this.body, Const.DP_ROOM_BACK);
-        var get3: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var n: Null<Int> = 0;
         var centerFactorX3: Null<Float> = 0.5;
         var centerFactorY3: Null<Float> = 0.75;
@@ -456,7 +456,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (n == null) {
             n = 0;
         }
-        var hSprite12: HSprite = new HSprite(get3, "leftMouthSide", n, null);
+        var hSprite12: HSprite = new HSprite(lib, "leftMouthSide", n, null);
         if (rtSpriteParent106 != null) {
             rtSpriteParent106.addChild(hSprite12);
         }
@@ -469,7 +469,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hSprite12.smooth = rtSpriteSmooth106;
         }
         this.jaws = hSprite12;
-        var get4: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var centerFactorX4: Null<Float> = 0.5;
         var centerFactorY4: Null<Float> = 0.25;
         var rtSpriteSmooth128: Null<Bool> = null;
@@ -480,7 +480,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (centerFactorX4 == null) {
             centerFactorX4 = 0.0;
         }
-        var hSprite13: HSprite = new HSprite(get4, "body", 0, null);
+        var hSprite13: HSprite = new HSprite(lib2, "body", 0, null);
         if (rtSpriteParent128 != null) {
             rtSpriteParent128.addChild(hSprite13);
         }
@@ -493,7 +493,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hSprite13.smooth = rtSpriteSmooth128;
         }
         this.torso = hSprite13;
-        var get5: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib3: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var centerFactorX5: Null<Float> = 0.66;
         var centerFactorY5: Null<Float> = 0.5;
         var rtSpriteSmooth150: Null<Bool> = null;
@@ -504,7 +504,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (centerFactorX5 == null) {
             centerFactorX5 = 0.0;
         }
-        var hSprite14: HSprite = new HSprite(get5, "leftShoulder", 0, null);
+        var hSprite14: HSprite = new HSprite(lib3, "leftShoulder", 0, null);
         if (rtSpriteParent150 != null) {
             rtSpriteParent150.addChild(hSprite14);
         }
@@ -517,7 +517,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hSprite14.smooth = rtSpriteSmooth150;
         }
         this.leftShoulder = hSprite14;
-        var get6: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib4: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var centerFactorX6: Null<Float> = 0.66;
         var centerFactorY6: Null<Float> = 0.5;
         var rtSpriteSmooth172: Null<Bool> = null;
@@ -528,7 +528,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (centerFactorX6 == null) {
             centerFactorX6 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(get6, "leftShoulderBack", 0, null);
+        var hSprite: HSprite = new HSprite(lib4, "leftShoulderBack", 0, null);
         if (rtSpriteParent172 != null) {
             rtSpriteParent172.addChild(hSprite);
         }
@@ -541,7 +541,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hSprite.smooth = rtSpriteSmooth172;
         }
         this.leftShoulderBack = hSprite;
-        var get7: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib5: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var centerFactorX7: Null<Float> = 0.66;
         var centerFactorY7: Null<Float> = 0.5;
         var rtSpriteSmooth194: Null<Bool> = null;
@@ -552,7 +552,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (centerFactorX7 == null) {
             centerFactorX7 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(get7, "leftShoulderGlow", 0, null);
+        var hSprite2: HSprite = new HSprite(lib5, "leftShoulderGlow", 0, null);
         if (rtSpriteParent194 != null) {
             rtSpriteParent194.addChild(hSprite2);
         }
@@ -565,7 +565,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hSprite2.smooth = rtSpriteSmooth194;
         }
         this.leftShoulderGlow = hSprite2;
-        var get8: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib6: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var centerFactorX8: Null<Float> = 0.33;
         var centerFactorY8: Null<Float> = 0.5;
         var rtSpriteSmooth216: Null<Bool> = null;
@@ -576,7 +576,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (centerFactorX8 == null) {
             centerFactorX8 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(get8, "rightShoulder", 0, null);
+        var hSprite3: HSprite = new HSprite(lib6, "rightShoulder", 0, null);
         if (rtSpriteParent216 != null) {
             rtSpriteParent216.addChild(hSprite3);
         }
@@ -589,7 +589,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hSprite3.smooth = rtSpriteSmooth216;
         }
         this.rightShoulder = hSprite3;
-        var get9: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib7: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var centerFactorX9: Null<Float> = 0.33;
         var centerFactorY9: Null<Float> = 0.5;
         var rtSpriteSmooth238: Null<Bool> = null;
@@ -600,7 +600,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (centerFactorX9 == null) {
             centerFactorX9 = 0.0;
         }
-        var hSprite4: HSprite = new HSprite(get9, "rightShoulderBack", 0, null);
+        var hSprite4: HSprite = new HSprite(lib7, "rightShoulderBack", 0, null);
         if (rtSpriteParent238 != null) {
             rtSpriteParent238.addChild(hSprite4);
         }
@@ -613,7 +613,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             hSprite4.smooth = rtSpriteSmooth238;
         }
         this.rightShoulderBack = hSprite4;
-        var get10: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib8: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var centerFactorX10: Null<Float> = 0.33;
         var centerFactorY10: Null<Float> = 0.5;
         var rtSpriteSmooth260: Null<Bool> = null;
@@ -624,7 +624,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (centerFactorX10 == null) {
             centerFactorX10 = 0.0;
         }
-        var hSprite5: HSprite = new HSprite(get10, "rightShoulderGlow", 0, null);
+        var hSprite5: HSprite = new HSprite(lib8, "rightShoulderGlow", 0, null);
         if (rtSpriteParent260 != null) {
             rtSpriteParent260.addChild(hSprite5);
         }
@@ -849,21 +849,21 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
-            var value: Float = (e.cx + e.xr) * 24.0;
-            var value2: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            var value3: Float = (fromX - toX) * (fromX - toX) + (fromY - toY) * (fromY - toY);
-            var value4: Float;
-            if (value3 == 0.0) {
-                value4 = (value - fromX) * (value - fromX) + (value2 - fromY) * (value2 - fromY);
+            var eX: Float = (e.cx + e.xr) * 24.0;
+            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var distSq: Float = (fromX - toX) * (fromX - toX) + (fromY - toY) * (fromY - toY);
+            var distSq2: Float;
+            if (distSq == 0.0) {
+                distSq2 = (eX - fromX) * (eX - fromX) + (eCenterY - fromY) * (eCenterY - fromY);
             } else {
-                var value5: Float = ((value - fromX) * (toX - fromX) + (value2 - fromY) * (toY - fromY)) / value3;
+                var value5: Float = ((eX - fromX) * (toX - fromX) + (eCenterY - fromY) * (toY - fromY)) / distSq;
                 var value6: Float = (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
                 var value7: Float = fromX + value6 * (toX - fromX);
                 var value8: Float = fromY + value6 * (toY - fromY);
-                value4 = (value - value7) * (value - value7) + (value2 - value8) * (value2 - value8);
+                distSq2 = (eX - value7) * (eX - value7) + (eCenterY - value8) * (eCenterY - value8);
             }
             var d: Float;
-            d = Math.sqrt(value4);
+            d = Math.sqrt(distSq2);
             if (d < 6.0) {
                 e.cancelVelocities();
                 var gameHero: en.Hero = this._level.game.hero;
@@ -1313,34 +1313,34 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             assetsFxTile = Assets.fxTile;
             p = this.particlePool.alloc(this.sbFxAdd, assetsFxTile._fxDirt[Std.random(assetsFxTile._fxDirt.length)], x + Math.cos(a) * d * 0.5 + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.sin(a) * d + Math.random() * 3.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), null);
             p.scaleX = p.scaleY = (0.25 + Math.random() * 0.55) * (Std.random(2) * 2 - 1) * s;
-            var value: Float;
+            var red: Float;
             var rtChannelWeight22: Float = 1.0;
-            value = (((16777215 : UInt) >>> 16) : UInt);
+            red = (((16777215 : UInt) >>> 16) : UInt);
             var value2: Float;
-            value2 = (((c >>> 16) : UInt) - value) * rtChannelWeight22;
+            value2 = (((c >>> 16) : UInt) - red) * rtChannelWeight22;
             var value3: Float;
-            value3 = value + value2;
+            value3 = red + value2;
             p.r = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) / 255.0;
-            var value4: Float;
-            value4 = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var value5: Float;
-            value5 = value4 + (((c >>> 8 & 255) : UInt) - value4) * rtChannelWeight22;
-            p.g = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) / 255.0;
-            var value6: Float;
-            value6 = (((16777215 : UInt) & 255) : UInt);
+            var green: Float;
+            green = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var mixedGreen: Float;
+            mixedGreen = green + (((c >>> 8 & 255) : UInt) - green) * rtChannelWeight22;
+            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+            var blue: Float;
+            blue = (((16777215 : UInt) & 255) : UInt);
             var value7: Float;
-            value7 = (((c & 255) : UInt) - value6) * rtChannelWeight22;
+            value7 = (((c & 255) : UInt) - blue) * rtChannelWeight22;
             var value8: Float;
-            value8 = value6 + value7;
+            value8 = blue + value7;
             p.b = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
             var a2: Float;
             a2 = 0.85 + Math.random() * 0.15000000000000002;
             p.maxAlpha = a2;
             var value9: Float;
             value9 = a + 1.57 + 0.7 * dir;
-            var value10: Float;
-            value10 = (1.0 + Math.random()) * s * dir;
-            p.moveAng(value9, value10);
+            var rand: Float;
+            rand = (1.0 + Math.random()) * s * dir;
+            p.moveAng(value9, rand);
             p.dr = (0.07 + Math.random() * 0.03) * dir;
             p.alphaFlicker = 0.6;
             p.rotation = a + 1.57;
@@ -1354,33 +1354,33 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             i2++;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.particlePool.alloc(this.sbFxNormal, assetsFxTile2._fxSmokeWhite[Std.random(assetsFxTile2._fxSmokeWhite.length)], x + radius * 0.5 * (Math.random() * 0.2) * 0.5, y + radius * (Math.random() * 0.2), (null : { var __alloc: Int; }), null);
-            var value11: Float = 0.7 + Math.random() * 0.30000000000000004;
-            var value12: Float = ((c >>> 16) : UInt);
-            var value13: Float = value12 + ((((0 : UInt) >>> 16) : UInt) - value12) * value11;
-            var value14: Float = ((c >>> 8 & 255) : UInt);
-            var value15: Float = value14 + ((((0 : UInt) >>> 8 & 255) : UInt) - value14) * value11;
-            var value16: Float = ((c & 255) : UInt);
-            var value17: Float = value16 + ((((0 : UInt) & 255) : UInt) - value16) * value11;
-            var n2: Int = Std.int((value13 > 0.0 ? value13 + 0.5 : (value13 < 0.0 ? value13 - 0.5 : 0.0))) << 16 | Std.int((value15 > 0.0 ? value15 + 0.5 : (value15 < 0.0 ? value15 - 0.5 : 0.0))) << 8 | Std.int((value17 > 0.0 ? value17 + 0.5 : (value17 < 0.0 ? value17 - 0.5 : 0.0)));
+            var rand: Float = 0.7 + Math.random() * 0.30000000000000004;
+            var red: Float = ((c >>> 16) : UInt);
+            var mixedRed: Float = red + ((((0 : UInt) >>> 16) : UInt) - red) * rand;
+            var green: Float = ((c >>> 8 & 255) : UInt);
+            var mixedGreen: Float = green + ((((0 : UInt) >>> 8 & 255) : UInt) - green) * rand;
+            var blue: Float = ((c & 255) : UInt);
+            var mixedBlue: Float = blue + ((((0 : UInt) & 255) : UInt) - blue) * rand;
+            var n2: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0)));
             var rtChannelWeight77: Float = 1.0;
-            var value18: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var value19: Float = ((n2 >>> 16) : UInt);
-            var value20: Float = value18 + (value19 - value18) * rtChannelWeight77;
+            var red2: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var red3: Float = ((n2 >>> 16) : UInt);
+            var value20: Float = red2 + (red3 - red2) * rtChannelWeight77;
             p.r = Std.int((value20 > 0.0 ? value20 + 0.5 : (value20 < 0.0 ? value20 - 0.5 : 0.0))) / 255.0;
-            var value21: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var value22: Float = ((n2 >>> 8 & 255) : UInt);
-            var value23: Float = value21 + (value22 - value21) * rtChannelWeight77;
+            var green2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var green3: Float = ((n2 >>> 8 & 255) : UInt);
+            var value23: Float = green2 + (green3 - green2) * rtChannelWeight77;
             p.g = Std.int((value23 > 0.0 ? value23 + 0.5 : (value23 < 0.0 ? value23 - 0.5 : 0.0))) / 255.0;
-            var value24: Float = (((16777215 : UInt) & 255) : UInt);
+            var blue2: Float = (((16777215 : UInt) & 255) : UInt);
             var value25: Float = ((n2 & 255) : UInt);
-            var value26: Float = value24 + (value25 - value24) * rtChannelWeight77;
+            var value26: Float = blue2 + (value25 - blue2) * rtChannelWeight77;
             p.b = Std.int((value26 > 0.0 ? value26 + 0.5 : (value26 < 0.0 ? value26 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.8 + Math.random() * 0.19999999999999996, 0.2, 0.2);
             p.alphaFlicker = 0.3;
-            var value27: Float = (0.6 + Math.random() * 0.20000000000000007) * radius;
-            p.scaleX = value27 / p.t.width;
-            var value28: Float = (0.6 + Math.random() * 0.20000000000000007) * 2.0 * radius;
-            p.scaleY = value28 / p.t.height;
+            var rand2: Float = (0.6 + Math.random() * 0.20000000000000007) * radius;
+            p.scaleX = rand2 / p.t.width;
+            var rand3: Float = (0.6 + Math.random() * 0.20000000000000007) * 2.0 * radius;
+            p.scaleY = rand3 / p.t.height;
             p.rotation = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
             p.ds = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
             p.set_lifeS(0.3);
@@ -1391,33 +1391,33 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             i++;
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             p = this.particlePool.alloc(this.sbFxNormal, assetsFxTile3._fxSmokeWhite[Std.random(assetsFxTile3._fxSmokeWhite.length)], x + radius * (Math.random() * 0.2) * 0.5, y + radius * (Math.random() * 0.2), (null : { var __alloc: Int; }), null);
-            var value29: Float = 0.7 + Math.random() * 0.30000000000000004;
-            var value30: Float = ((c >>> 16) : UInt);
-            var value31: Float = value30 + ((((0 : UInt) >>> 16) : UInt) - value30) * value29;
-            var value32: Float = ((c >>> 8 & 255) : UInt);
-            var value33: Float = value32 + ((((0 : UInt) >>> 8 & 255) : UInt) - value32) * value29;
-            var value34: Float = ((c & 255) : UInt);
-            var value35: Float = value34 + ((((0 : UInt) & 255) : UInt) - value34) * value29;
-            var n3: Int = Std.int((value31 > 0.0 ? value31 + 0.5 : (value31 < 0.0 ? value31 - 0.5 : 0.0))) << 16 | Std.int((value33 > 0.0 ? value33 + 0.5 : (value33 < 0.0 ? value33 - 0.5 : 0.0))) << 8 | Std.int((value35 > 0.0 ? value35 + 0.5 : (value35 < 0.0 ? value35 - 0.5 : 0.0)));
+            var rand: Float = 0.7 + Math.random() * 0.30000000000000004;
+            var red: Float = ((c >>> 16) : UInt);
+            var mixedRed: Float = red + ((((0 : UInt) >>> 16) : UInt) - red) * rand;
+            var green: Float = ((c >>> 8 & 255) : UInt);
+            var mixedGreen: Float = green + ((((0 : UInt) >>> 8 & 255) : UInt) - green) * rand;
+            var blue: Float = ((c & 255) : UInt);
+            var mixedBlue: Float = blue + ((((0 : UInt) & 255) : UInt) - blue) * rand;
+            var n3: Int = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0)));
             var rtChannelWeight120: Float = 1.0;
-            var value36: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var value37: Float = ((n3 >>> 16) : UInt);
-            var value38: Float = value36 + (value37 - value36) * rtChannelWeight120;
+            var red2: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var red3: Float = ((n3 >>> 16) : UInt);
+            var value38: Float = red2 + (red3 - red2) * rtChannelWeight120;
             p.r = Std.int((value38 > 0.0 ? value38 + 0.5 : (value38 < 0.0 ? value38 - 0.5 : 0.0))) / 255.0;
-            var value39: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var value40: Float = ((n3 >>> 8 & 255) : UInt);
-            var value41: Float = value39 + (value40 - value39) * rtChannelWeight120;
+            var green2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var green3: Float = ((n3 >>> 8 & 255) : UInt);
+            var value41: Float = green2 + (green3 - green2) * rtChannelWeight120;
             p.g = Std.int((value41 > 0.0 ? value41 + 0.5 : (value41 < 0.0 ? value41 - 0.5 : 0.0))) / 255.0;
-            var value42: Float = (((16777215 : UInt) & 255) : UInt);
+            var blue2: Float = (((16777215 : UInt) & 255) : UInt);
             var value43: Float = ((n3 & 255) : UInt);
-            var value44: Float = value42 + (value43 - value42) * rtChannelWeight120;
+            var value44: Float = blue2 + (value43 - blue2) * rtChannelWeight120;
             p.b = Std.int((value44 > 0.0 ? value44 + 0.5 : (value44 < 0.0 ? value44 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.8 + Math.random() * 0.19999999999999996, 0.2, 0.5);
             p.alphaFlicker = 0.3;
-            var value45: Float = (0.4 + Math.random() * 0.29999999999999993) * radius;
-            p.scaleX = value45 / p.t.width;
-            var value46: Float = (0.4 + Math.random() * 0.29999999999999993) * 2.0 * radius;
-            p.scaleY = value46 / p.t.height;
+            var rand2: Float = (0.4 + Math.random() * 0.29999999999999993) * radius;
+            p.scaleX = rand2 / p.t.width;
+            var rand3: Float = (0.4 + Math.random() * 0.29999999999999993) * 2.0 * radius;
+            p.scaleY = rand3 / p.t.height;
             p.rotation = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
             p.scaleMul = 1.0 + Math.random() * 0.020000000000000018;
             p.set_lifeS(0.3 + Math.random() * 0.2);
@@ -1626,38 +1626,38 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
             p = this.particlePool.alloc(this.sbFxAdd, assetsFxTile._fxCircleWhite[Std.random(assetsFxTile._fxCircleWhite.length)], pt.x, pt.y, (null : { var __alloc: Int; }), null);
             p.colorize(16753408);
-            var value1: Float = 5.0 + Math.random() * 7.0;
-            p.dx = Math.cos(a) * value1;
-            p.dy = Math.sin(a) * value1;
+            var rand: Float = 5.0 + Math.random() * 7.0;
+            p.dx = Math.cos(a) * rand;
+            p.dy = Math.sin(a) * rand;
             p.setFadeS(0.5 + Math.random() * 0.30000000000000004, 0.0, 0.3);
             p.rotation = a;
             p.set_lifeS(0.2 + Math.random() * 0.6000000000000001);
-            var value2: Float = 0.87 + Math.random() * 0.06000000000000005;
-            p.frictY = value2;
-            p.frictX = value2;
-            var value3: Float = 0.2 + Math.random() * 0.2;
-            p.setScale(value3);
+            var rand2: Float = 0.87 + Math.random() * 0.06000000000000005;
+            p.frictY = rand2;
+            p.frictX = rand2;
+            var rand3: Float = 0.2 + Math.random() * 0.2;
+            p.setScale(rand3);
             p.gx = 0.02 + Math.random() * 0.039999999999999994;
-            var value4: Float = 0.08 + Math.random() * 0.06999999999999999;
-            p.gy = value4;
+            var rand4: Float = 0.08 + Math.random() * 0.06999999999999999;
+            p.gy = rand4;
         }
         for (i in 0...nparts) {
             var a: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.particlePool.alloc(this.sbFxAdd, assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)], pt.x, pt.y, (null : { var __alloc: Int; }), null);
             p.colorize(16753408);
-            var value5: Float = 8.0 + Math.random() * 8.0;
-            p.dx = Math.cos(a) * value5;
-            p.dy = Math.sin(a) * value5;
+            var rand: Float = 8.0 + Math.random() * 8.0;
+            p.dx = Math.cos(a) * rand;
+            p.dy = Math.sin(a) * rand;
             p.setFadeS(0.5 + Math.random() * 0.30000000000000004, 0.0, 0.2);
             p.scaleX = 1.0 + Math.random() * 0.5;
             p.rotation = a;
             p.set_lifeS(0.1 + Math.random() * 0.4);
-            var value6: Float = 0.8 + Math.random() * 0.04999999999999993;
-            p.frictY = value6;
-            p.frictX = value6;
-            var value7: Float = 1.0 + Math.random() * 0.8;
-            p.scaleX = value7;
+            var rand2: Float = 0.8 + Math.random() * 0.04999999999999993;
+            p.frictY = rand2;
+            p.frictX = rand2;
+            var rand3: Float = 1.0 + Math.random() * 0.8;
+            p.scaleX = rand3;
         }
         p = this.particlePool.alloc(this.sbFxAdd, this._level.fx.makeFxTile(Assets.fx.getTile("fxGlowYellow", 0.5, 0.5), null), pt.x, pt.y, (null : { var __alloc: Int; }), null);
         p.colorize(16753408);

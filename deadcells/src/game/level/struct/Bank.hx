@@ -82,11 +82,11 @@ class Bank extends level.LevelStruct {
             super.createTeleportAfter(r, null);
         }
         var rand: Int = this.rng.random(4);
-        var n2: Int = this.firstFloorAdditionalRooms - rand;
-        this.firstFloorAdditionalRooms = (n2 < 0 ? 0 : (n2 > 3 ? 3 : n2));
+        var diff: Int = this.firstFloorAdditionalRooms - rand;
+        this.firstFloorAdditionalRooms = (diff < 0 ? 0 : (diff > 3 ? 3 : diff));
         i = 0;
-        var n3: Int = rand + 1;
-        while (i < n3) {
+        var nextRand: Int = rand + 1;
+        while (i < nextRand) {
             i++;
             var outsideRoomChance3: Float = this.outsideRoomChance;
             if (this.rng.rand() < (outsideRoomChance3 < 0.0 ? 0.0 : (outsideRoomChance3 > 1.0 ? 1.0 : outsideRoomChance3))) {

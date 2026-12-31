@@ -135,9 +135,9 @@ class BubbleShieldPower extends Power {
         var cos: ((Float) -> Float) = Math.cos;
         var fx2: Fx = this.owner._level.fx;
         var owner3: Entity = this.owner;
-        var value: Float = (owner3.cx + owner3.xr) * 24.0;
+        var ownerX: Float = (owner3.cx + owner3.xr) * 24.0;
         var owner2: Entity = this.owner;
-        var value2: Float = (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5;
+        var ownerCenterY: Float = (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5;
         var rx: Float = this.owner.radius;
         var ry: Float = this.owner.hei;
         var itemData2: Rows.ItemRow2;
@@ -160,8 +160,8 @@ class BubbleShieldPower extends Power {
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
         var fx: Fx = fx2;
-        var x: Float = value;
-        var y: Float = value2;
+        var x: Float = ownerX;
+        var y: Float = ownerCenterY;
         var _assetsTiles: tool.FxTileCache = assetsFxTile;
         var _update: ((HParticle) -> Void) = _updateSrc;
         rx *= 6.1;
@@ -175,24 +175,24 @@ class BubbleShieldPower extends Power {
             var p: HParticle;
             p = fx.allocTop(t, x + cos(a) * rx, y + sin(a) * ry, (null : { var __alloc: Int; }));
             var one: Float = 1.0;
-            var value3: Float;
-            value3 = ((16777215 : UInt) >>> 16);
+            var red: Float;
+            red = ((16777215 : UInt) >>> 16);
             var value4: Float;
-            value4 = (((c >>> 16 : UInt)) - value3) * one;
+            value4 = (((c >>> 16 : UInt)) - red) * one;
             var value5: Float;
-            value5 = value3 + value4;
+            value5 = red + value4;
             p.r = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) / 255.0;
-            var value6: Float;
-            value6 = (((16777215 : UInt) >>> 8) & 255);
-            var value7: Float;
-            value7 = value6 + (((c >>> 8 & 255 : UInt)) - value6) * one;
-            p.g = Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))) / 255.0;
-            var value8: Float;
-            value8 = ((16777215 : UInt) & 255);
+            var green: Float;
+            green = (((16777215 : UInt) >>> 8) & 255);
+            var mixedGreen: Float;
+            mixedGreen = green + (((c >>> 8 & 255 : UInt)) - green) * one;
+            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+            var blue: Float;
+            blue = ((16777215 : UInt) & 255);
             var value9: Float;
-            value9 = (((c & 255 : UInt)) - value8) * one;
+            value9 = (((c & 255 : UInt)) - blue) * one;
             var value10: Float;
-            value10 = value8 + value9;
+            value10 = blue + value9;
             p.b = Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(rnd(0.2, 0.4), 0.0, rnd(0.1, 0.15));
             p.scaleX = p.scaleY = rnd(0.7, 1.2);
@@ -201,13 +201,13 @@ class BubbleShieldPower extends Power {
             rnd2 = rnd(23.0, 26.0);
             var pY: Float;
             pY = p.y;
-            var value11: Float;
-            value11 = y - p.y;
+            var dy: Float;
+            dy = y - p.y;
             var pX: Float;
             pX = p.x;
-            var value12: Float;
-            value12 = Math.atan2(value11, x - p.x);
-            p.moveAng(value12, rnd2);
+            var ang: Float;
+            ang = Math.atan2(dy, x - p.x);
+            p.moveAng(ang, rnd2);
             p.frictX = p.frictY = rnd(0.62, 0.78);
             p.rotation = a - 1.57;
             p.onUpdate = _update;
@@ -285,9 +285,9 @@ class BubbleShieldPower extends Power {
         var cos: ((Float) -> Float) = Math.cos;
         var fx2: Fx = this.owner._level.fx;
         var owner5: Entity = this.owner;
-        var value: Float = (owner5.cx + owner5.xr) * 24.0;
+        var ownerX: Float = (owner5.cx + owner5.xr) * 24.0;
         var owner3: Entity = this.owner;
-        var value2: Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
+        var ownerCenterY: Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
         var itemData2: Rows.ItemRow2;
         if (this.item == null) {
             itemData2 = null;
@@ -316,15 +316,15 @@ class BubbleShieldPower extends Power {
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
         var fx: Fx = fx2;
-        var x: Float = value;
-        var y: Float = value2;
+        var x: Float = ownerX;
+        var y: Float = ownerCenterY;
         var _assetsTiles: tool.FxTileCache = assetsFxTile;
         var grid = 24;
         var r: Float = rx * 0.75;
-        var p: HParticle = fx2.allocDisk(value, value2, r, 16539907, null);
+        var p: HParticle = fx2.allocDisk(ownerX, ownerCenterY, r, 16539907, null);
         p.a = 0.5;
         p.set_lifeS(0.15);
-        p = fx2.allocRadius(value, value2, r * 0.5, 16452356, null);
+        p = fx2.allocRadius(ownerX, ownerCenterY, r * 0.5, 16452356, null);
         p.a = 0.5;
         p.ds = 0.7;
         p.dsFrict = 0.4;
@@ -339,18 +339,18 @@ class BubbleShieldPower extends Power {
             var irnd2: Int = irnd(0, 2);
             var c0_2: Int = (irnd2 == 0 ? c0 : c1);
             var weight: Float = 1.0;
-            var value3: Float = (((16777215 : UInt) >>> 16) : UInt);
-            var value4: Float = ((c0_2 >>> 16) : UInt);
-            var value5: Float = value3 + (value4 - value3) * weight;
-            p.r = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) / 255.0;
-            var value6: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            var value7: Float = ((c0_2 >>> 8 & 255) : UInt);
-            var value8: Float = value6 + (value7 - value6) * weight;
-            p.g = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
-            var value9: Float = (((16777215 : UInt) & 255) : UInt);
+            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var red2: Float = ((c0_2 >>> 16) : UInt);
+            var mixedRed: Float = red + (red2 - red) * weight;
+            p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var green2: Float = ((c0_2 >>> 8 & 255) : UInt);
+            var mixedGreen: Float = green + (green2 - green) * weight;
+            p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+            var blue: Float = (((16777215 : UInt) & 255) : UInt);
             var value10: Float = ((c0_2 & 255) : UInt);
-            var value11: Float = value9 + (value10 - value9) * weight;
-            p.b = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) / 255.0;
+            var mixedBlue: Float = blue + (value10 - blue) * weight;
+            p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
             p.alphaFlicker = 0.5;
             p.set_lifeS(rnd(1.5, 3.0));
         }
@@ -368,18 +368,18 @@ class BubbleShieldPower extends Power {
                 var irnd3: Int = irnd(0, 2);
                 var c01_2: Int = (irnd3 == 0 ? c02 : c12);
                 var weight: Float = 1.0;
-                var value12: Float = (((16777215 : UInt) >>> 16) : UInt);
-                var value13: Float = ((c01_2 >>> 16) : UInt);
-                var value14: Float = value12 + (value13 - value12) * weight;
-                p.r = Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) / 255.0;
-                var value15: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-                var value16: Float = ((c01_2 >>> 8 & 255) : UInt);
-                var value17: Float = value15 + (value16 - value15) * weight;
-                p.g = Std.int((value17 > 0.0 ? value17 + 0.5 : (value17 < 0.0 ? value17 - 0.5 : 0.0))) / 255.0;
-                var value18: Float = (((16777215 : UInt) & 255) : UInt);
+                var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+                var red2: Float = ((c01_2 >>> 16) : UInt);
+                var mixedRed: Float = red + (red2 - red) * weight;
+                p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+                var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                var green2: Float = ((c01_2 >>> 8 & 255) : UInt);
+                var mixedGreen: Float = green + (green2 - green) * weight;
+                p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+                var blue: Float = (((16777215 : UInt) & 255) : UInt);
                 var value19: Float = ((c01_2 & 255) : UInt);
-                var value20: Float = value18 + (value19 - value18) * weight;
-                p.b = Std.int((value20 > 0.0 ? value20 + 0.5 : (value20 < 0.0 ? value20 - 0.5 : 0.0))) / 255.0;
+                var mixedBlue: Float = blue + (value19 - blue) * weight;
+                p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
                 p.setFadeS(rnd(0.4, 1.0) * (0.8 - 0.6 * rFactor), rnd(0.0, 0.3), rnd(0.25, 0.5));
                 var rnd2: Float = rnd(0.25, 0.7, true);
                 p.scaleX = rnd2;
@@ -390,13 +390,13 @@ class BubbleShieldPower extends Power {
                 p.rotation = a + 1.57 + rnd(0.0, 0.3, true);
                 var rnd5: Float = rnd(3.0, 6.0);
                 var pY: Float = p.y;
-                var value21: Float = y - pY;
+                var dy: Float = y - pY;
                 var pX: Float = p.x;
-                var value22: Float = Math.atan2(value21, x - pX);
-                var value23: Float = Math.cos(value22);
-                p.dx = -value23 * rnd5;
-                var value24: Float = Math.sin(value22);
-                p.dy = -value24 * rnd5;
+                var ang: Float = Math.atan2(dy, x - pX);
+                var cosVal: Float = Math.cos(ang);
+                p.dx = -cosVal * rnd5;
+                var sinVal: Float = Math.sin(ang);
+                p.dy = -sinVal * rnd5;
                 p.frictX = p.frictY = rnd(0.8, 0.94);
                 var rnd6: Float = rnd(2.0, 4.0);
                 p.set_lifeS(rnd6);
@@ -408,8 +408,8 @@ class BubbleShieldPower extends Power {
                 if (i > n2 * 0.5) {
                     var rnd8: Float = rnd(0.0, 0.2);
                     var pFps: Float = p.fps;
-                    var value25: Float = rnd8 * pFps;
-                    p.delayF = value25;
+                    var delayF: Float = rnd8 * pFps;
+                    p.delayF = delayF;
                 }
             }
         }
@@ -670,37 +670,37 @@ class BubbleShieldPower extends Power {
                 if (item7._itemData == null) {
                     var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var kind6: tool.InventItemKind = item7.kind;
-                    var enumParam: String;
+                    var kindId: String;
                     switch (kind6) {
-                        case Weapon(enumParam2940):
-                            enumParam = enumParam2940;
-                        case Active(enumParam2941):
-                            enumParam = enumParam2941;
-                        case Talisman(enumParam2942):
-                            enumParam = enumParam2942;
-                        case BagItem(enumParam2943):
-                            enumParam = enumParam2943;
+                        case Weapon(id):
+                            kindId = id;
+                        case Active(id):
+                            kindId = id;
+                        case Talisman(id):
+                            kindId = id;
+                        case BagItem(id):
+                            kindId = id;
                         case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam2944):
-                            enumParam = enumParam2944;
-                        case PreciousLoot(enumParam2945):
-                            enumParam = enumParam2945;
-                        case Meta(enumParam2946):
-                            enumParam = enumParam2946;
-                        case Perk(enumParam2947):
-                            enumParam = enumParam2947;
-                        case Skin(enumParam2948):
-                            enumParam = enumParam2948;
-                        case Head(enumParam2949):
-                            enumParam = enumParam2949;
-                        case Aspect(enumParam2950):
-                            enumParam = enumParam2950;
-                        case BossRushStatueUnlock(enumParam2951):
-                            enumParam = enumParam2951;
+                            kindId = null;
+                        case Consumable(id):
+                            kindId = id;
+                        case PreciousLoot(id):
+                            kindId = id;
+                        case Meta(id):
+                            kindId = id;
+                        case Perk(id):
+                            kindId = id;
+                        case Skin(id):
+                            kindId = id;
+                        case Head(id):
+                            kindId = id;
+                        case Aspect(id):
+                            kindId = id;
+                        case BossRushStatueUnlock(id):
+                            kindId = id;
                     }
                     var byId2: haxe.ds.StringMap<Dynamic> = dataItem5.byId;
-                    item7._itemData = byId2.get(enumParam);
+                    item7._itemData = byId2.get(kindId);
                 }
                 itemData5 = (cast item7._itemData);
             }
@@ -714,37 +714,37 @@ class BubbleShieldPower extends Power {
                 if (item8._itemData == null) {
                     var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var kind7: tool.InventItemKind = item8.kind;
-                    var enumParam: String;
+                    var kindId: String;
                     switch (kind7) {
-                        case Weapon(enumParam2952):
-                            enumParam = enumParam2952;
-                        case Active(enumParam2953):
-                            enumParam = enumParam2953;
-                        case Talisman(enumParam2954):
-                            enumParam = enumParam2954;
-                        case BagItem(enumParam2955):
-                            enumParam = enumParam2955;
+                        case Weapon(id):
+                            kindId = id;
+                        case Active(id):
+                            kindId = id;
+                        case Talisman(id):
+                            kindId = id;
+                        case BagItem(id):
+                            kindId = id;
                         case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam2956):
-                            enumParam = enumParam2956;
-                        case PreciousLoot(enumParam2957):
-                            enumParam = enumParam2957;
-                        case Meta(enumParam2958):
-                            enumParam = enumParam2958;
-                        case Perk(enumParam2959):
-                            enumParam = enumParam2959;
-                        case Skin(enumParam2960):
-                            enumParam = enumParam2960;
-                        case Head(enumParam2961):
-                            enumParam = enumParam2961;
-                        case Aspect(enumParam2962):
-                            enumParam = enumParam2962;
-                        case BossRushStatueUnlock(enumParam2963):
-                            enumParam = enumParam2963;
+                            kindId = null;
+                        case Consumable(id):
+                            kindId = id;
+                        case PreciousLoot(id):
+                            kindId = id;
+                        case Meta(id):
+                            kindId = id;
+                        case Perk(id):
+                            kindId = id;
+                        case Skin(id):
+                            kindId = id;
+                        case Head(id):
+                            kindId = id;
+                        case Aspect(id):
+                            kindId = id;
+                        case BossRushStatueUnlock(id):
+                            kindId = id;
                     }
                     var byId3: haxe.ds.StringMap<Dynamic> = dataItem6.byId;
-                    item8._itemData = byId3.get(enumParam);
+                    item8._itemData = byId3.get(kindId);
                 }
                 itemData6 = (cast item8._itemData);
             }
@@ -1229,37 +1229,37 @@ class BubbleShieldPower extends Power {
                     if (item11._itemData == null) {
                         var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var kind8: tool.InventItemKind = item11.kind;
-                        var enumParam: String;
+                        var kindId: String;
                         switch (kind8) {
-                            case Weapon(enumParam2964):
-                                enumParam = enumParam2964;
-                            case Active(enumParam2965):
-                                enumParam = enumParam2965;
-                            case Talisman(enumParam2966):
-                                enumParam = enumParam2966;
-                            case BagItem(enumParam2967):
-                                enumParam = enumParam2967;
+                            case Weapon(id):
+                                kindId = id;
+                            case Active(id):
+                                kindId = id;
+                            case Talisman(id):
+                                kindId = id;
+                            case BagItem(id):
+                                kindId = id;
                             case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam2968):
-                                enumParam = enumParam2968;
-                            case PreciousLoot(enumParam2969):
-                                enumParam = enumParam2969;
-                            case Meta(enumParam2970):
-                                enumParam = enumParam2970;
-                            case Perk(enumParam2971):
-                                enumParam = enumParam2971;
-                            case Skin(enumParam2972):
-                                enumParam = enumParam2972;
-                            case Head(enumParam2973):
-                                enumParam = enumParam2973;
-                            case Aspect(enumParam2974):
-                                enumParam = enumParam2974;
-                            case BossRushStatueUnlock(enumParam2975):
-                                enumParam = enumParam2975;
+                                kindId = null;
+                            case Consumable(id):
+                                kindId = id;
+                            case PreciousLoot(id):
+                                kindId = id;
+                            case Meta(id):
+                                kindId = id;
+                            case Perk(id):
+                                kindId = id;
+                            case Skin(id):
+                                kindId = id;
+                            case Head(id):
+                                kindId = id;
+                            case Aspect(id):
+                                kindId = id;
+                            case BossRushStatueUnlock(id):
+                                kindId = id;
                         }
                         var byId4: haxe.ds.StringMap<Dynamic> = dataItem7.byId;
-                        item11._itemData = byId4.get(enumParam);
+                        item11._itemData = byId4.get(kindId);
                     }
                     itemData7 = (cast item11._itemData);
                 }
@@ -1358,12 +1358,12 @@ class BubbleShieldPower extends Power {
         var item4: tool.InventItem;
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
-        var value: Float = 0.06 * this.cd.baseFps;
+        var frames: Float = 0.06 * this.cd.baseFps;
         var flag: Bool;
         if (cd2.has("repelGrenades")) {
             flag = true;
         } else {
-            cd2.setF("repelGrenades", value, false);
+            cd2.setF("repelGrenades", frames, false);
             flag = false;
         }
         if (!flag) {
@@ -1389,12 +1389,12 @@ class BubbleShieldPower extends Power {
     public override function postUpdate(): Void {
         super.postUpdate();
         var cd2: tool.Cooldown = this.cd;
-        var value: Float = 0.03 * this.cd.baseFps;
+        var frames: Float = 0.03 * this.cd.baseFps;
         var flag: Bool;
         if (cd2.has("shieldFxTick")) {
             flag = true;
         } else {
-            cd2.setF("shieldFxTick", value, false);
+            cd2.setF("shieldFxTick", frames, false);
             flag = false;
         }
         if (!flag) {
@@ -1427,9 +1427,9 @@ class BubbleShieldPower extends Power {
             var cos: ((Float) -> Float) = Math.cos;
             var fx2: Fx = this.owner._level.fx;
             var owner3: Entity = this.owner;
-            var value2: Float = owner3.cx + owner3.xr;
+            var ownerCellX: Float = owner3.cx + owner3.xr;
             var owner2: Entity = this.owner;
-            var value3: Float = (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5;
+            var ownerCenterY: Float = (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5;
             var rx: Float = this.owner.radius;
             var ownerHei: Float = this.owner.hei;
             var itemData: Rows.ItemRow2;
@@ -1451,8 +1451,8 @@ class BubbleShieldPower extends Power {
             var PI: Float = 3.141592653589793;
             var GRID: Int = 24;
             var fx: Fx = fx2;
-            var x: Float = value2 * 24.0;
-            var x2: Float = value3;
+            var x: Float = ownerCellX * 24.0;
+            var x2: Float = ownerCenterY;
             var y: Float = ownerHei;
             var ry: Null<Int> = propsColor;
             var color: tool.FxTileCache = assetsFxTile;
@@ -1496,12 +1496,12 @@ class BubbleShieldPower extends Power {
         if (a.hitResult != HitResult.Block) {
             return;
         }
-        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
+        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
         var frames: Float;
-        if (get2 == null) {
+        if (toolCdInst == null) {
             frames = 0.0;
         } else {
-            frames = get2.frames;
+            frames = toolCdInst.frames;
         }
         var value: Float = frames / this.cd.baseFps;
         var itemData: Rows.ItemRow2;
@@ -1571,14 +1571,14 @@ class BubbleShieldPower extends Power {
                 pow.BubbleShieldPower.createCounterBullet(owner3, item5, a, (cast carrier2 : en.Bullet));
             }
         }
-        var flag: Bool;
+        var aSourceAlive: Bool;
         if (!a.hasTag(18) && (a.source == null || a.carrier != null || a.hasTag(14) || a.hasTag(29))) {
-            flag = false;
+            aSourceAlive = false;
         } else {
             var aSource5: Entity = a.source;
-            flag = aSource5.life > 0 && !aSource5.destroyed;
+            aSourceAlive = aSource5.life > 0 && !aSource5.destroyed;
         }
-        if (flag) {
+        if (aSourceAlive) {
             this.shieldCounterAttack(a, true);
         }
         this.parriedSomething = true;

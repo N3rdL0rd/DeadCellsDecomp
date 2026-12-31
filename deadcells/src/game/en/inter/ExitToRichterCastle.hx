@@ -96,9 +96,9 @@ class ExitToRichterCastle extends en.Interactive {
                     var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
                     var byCx: Int;
                     byCx = by.cx;
-                    var n: Int;
-                    n = by.cy + 1;
-                    if (levelMap2.hasColl(byCx, n)) {
+                    var belowByCy: Int;
+                    belowByCy = by.cy + 1;
+                    if (levelMap2.hasColl(byCx, belowByCy)) {
                         var byYr: Float;
                         byYr = by.yr;
                         var levelMap3: LevelMap = (by._level == null ? null : by._level.map);

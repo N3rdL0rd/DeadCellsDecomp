@@ -70,71 +70,71 @@ class S_LilStaphy extends en.pet.PetMob {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            var enumParam: String;
+            var kindId: String;
             var flag: Bool;
             if (!(rawItemLevel >= cast(this._infos.props.bloodGauge, Float))) {
                 switch (this.get_mainItem().kind) {
-                    case Weapon(enumParam56):
-                        enumParam = enumParam56;
-                    case Active(enumParam57):
-                        enumParam = enumParam57;
-                    case Talisman(enumParam58):
-                        enumParam = enumParam58;
-                    case BagItem(enumParam59):
-                        enumParam = enumParam59;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam60):
-                        enumParam = enumParam60;
-                    case PreciousLoot(enumParam61):
-                        enumParam = enumParam61;
-                    case Meta(enumParam62):
-                        enumParam = enumParam62;
-                    case Perk(enumParam63):
-                        enumParam = enumParam63;
-                    case Skin(enumParam64):
-                        enumParam = enumParam64;
-                    case Head(enumParam65):
-                        enumParam = enumParam65;
-                    case Aspect(enumParam66):
-                        enumParam = enumParam66;
-                    case BossRushStatueUnlock(enumParam67):
-                        enumParam = enumParam67;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                flag = enumParam == "SpawnAdultLilStaphy";
+                flag = kindId == "SpawnAdultLilStaphy";
             } else {
                 flag = true;
             }
             if (!flag) {
                 switch (this.get_mainItem().kind) {
-                    case Weapon(enumParam68):
-                        enumParam = enumParam68;
-                    case Active(enumParam69):
-                        enumParam = enumParam69;
-                    case Talisman(enumParam70):
-                        enumParam = enumParam70;
-                    case BagItem(enumParam71):
-                        enumParam = enumParam71;
+                    case Weapon(id):
+                        kindId = id;
+                    case Active(id):
+                        kindId = id;
+                    case Talisman(id):
+                        kindId = id;
+                    case BagItem(id):
+                        kindId = id;
                     case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam72):
-                        enumParam = enumParam72;
-                    case PreciousLoot(enumParam73):
-                        enumParam = enumParam73;
-                    case Meta(enumParam74):
-                        enumParam = enumParam74;
-                    case Perk(enumParam75):
-                        enumParam = enumParam75;
-                    case Skin(enumParam76):
-                        enumParam = enumParam76;
-                    case Head(enumParam77):
-                        enumParam = enumParam77;
-                    case Aspect(enumParam78):
-                        enumParam = enumParam78;
-                    case BossRushStatueUnlock(enumParam79):
-                        enumParam = enumParam79;
+                        kindId = null;
+                    case Consumable(id):
+                        kindId = id;
+                    case PreciousLoot(id):
+                        kindId = id;
+                    case Meta(id):
+                        kindId = id;
+                    case Perk(id):
+                        kindId = id;
+                    case Skin(id):
+                        kindId = id;
+                    case Head(id):
+                        kindId = id;
+                    case Aspect(id):
+                        kindId = id;
+                    case BossRushStatueUnlock(id):
+                        kindId = id;
                 }
-                return enumParam == "AdultLilStaphyStab";
+                return kindId == "AdultLilStaphyStab";
             }
             return true;
         }
@@ -240,8 +240,8 @@ class S_LilStaphy extends en.pet.PetMob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/staphy.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.staphy_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/staphy.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.staphy_n));
         var anim: AnimManager = this.spr.get_anim();
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
@@ -301,26 +301,26 @@ class S_LilStaphy extends en.pet.PetMob {
     public override function initSkills(): Void {
         super.initSkills();
         this.teleJump.dynOnChargeStart = function() {
-            var value: Float;
-            var value2: Float;
+            var dist: Float;
+            var distSq: Float;
             var value3: Float;
             var value4: Float;
             if(this.tJumpTarget==null || !(this.tJumpTarget.life>0)) {this.teleJump.interrupt(); return;}
             var arg0TJumpTarget: Entity = this.tJumpTarget;
             if (arg0TJumpTarget == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
                 if (arg0TJumpTarget == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var scale=0.020833333333333332;
-                    var value3 = this.cx + this.xr - (arg0TJumpTarget.cx + arg0TJumpTarget.xr);
-                    var value4 = this.cy + this.yr - scale * this.hei - (arg0TJumpTarget.cy + arg0TJumpTarget.yr - scale * arg0TJumpTarget.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx = this.cx + this.xr - (arg0TJumpTarget.cx + arg0TJumpTarget.xr);
+                    var centerY = this.cy + this.yr - scale * this.hei - (arg0TJumpTarget.cy + arg0TJumpTarget.yr - scale * arg0TJumpTarget.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            if (this.teleJumpInf.radius < value) {
+            if (this.teleJumpInf.radius < dist) {
                 this.tpTo(this.tJumpTarget);
                 this.teleJump.interrupt();
                 return;
@@ -339,8 +339,8 @@ class S_LilStaphy extends en.pet.PetMob {
             this.bodyAnimatedY = true;
         };
         this.teleJump.dynOnExecute = function(ratio: Float) {
-            var value5: Float;
-            var value4: Float;
+            var dist: Float;
+            var distSq: Float;
             var value6: Float;
             var value10: Float;
             var fn2: (Void -> Float);
@@ -348,19 +348,19 @@ class S_LilStaphy extends en.pet.PetMob {
             var cdInst: tool.Cooldown.ToolCdInst;
             var arg0TJumpTarget: Entity = this.tJumpTarget;
             if (arg0TJumpTarget == null) {
-                value5 = 99999.0;
+                dist = 99999.0;
             } else {
                 if (arg0TJumpTarget == null) {
-                    value4 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var scale=0.020833333333333332;
-                    var value6 = this.cx + this.xr - (arg0TJumpTarget.cx + arg0TJumpTarget.xr);
-                    var value10 = this.cy + this.yr - scale * this.hei - (arg0TJumpTarget.cy + arg0TJumpTarget.yr - scale * arg0TJumpTarget.hei);
-                    value4 = value6 * value6 + value10 * value10;
+                    var dx = this.cx + this.xr - (arg0TJumpTarget.cx + arg0TJumpTarget.xr);
+                    var centerY = this.cy + this.yr - scale * this.hei - (arg0TJumpTarget.cy + arg0TJumpTarget.yr - scale * arg0TJumpTarget.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value5 = Math.sqrt(value4);
+                dist = Math.sqrt(distSq);
             }
-            if (this.teleJumpInf.radius < value5) {
+            if (this.teleJumpInf.radius < dist) {
                 this.tpTo(this.tJumpTarget);
             }
             this.bodyEndPositionY = this.get_headY();
@@ -376,17 +376,17 @@ class S_LilStaphy extends en.pet.PetMob {
                 var col: Int = cast(this._infos.flesh1, Int);
                 var arg0Cd: tool.Cooldown = this.cd;
                 var frames: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("tail"));
-                if (get2 == null || !(frames < get2.frames)) {
-                    if (frames <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            arg0Cd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            arg0Cd.fastCheck.remove(get2.k);
+                var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("tail"));
+                if (toolCdInst == null || !(frames < toolCdInst.frames)) {
+                    if (frames <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            arg0Cd.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            arg0Cd.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get2 != null) {
-                            get2.frames = frames;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(377487360, frames);
                             arg0Cd.fastCheck.set(arg0Cd.key("tail"), cdInst);
@@ -400,8 +400,8 @@ class S_LilStaphy extends en.pet.PetMob {
                 this.tailUpdate = () -> {
                     if(!pet.cd.has("tail") || pet.cd.has("tailDelay"))return;
                     var fx2: Fx = pet._level.fx;
-                    var value7: Float = 0.1 + 0.9 * pet.cd._getRatio(pet.cd.key("tail"));
-                    fx2.tailLine(pet, col, value7, 0.5, null);
+                    var alpha: Float = 0.1 + 0.9 * pet.cd._getRatio(pet.cd.key("tail"));
+                    fx2.tailLine(pet, col, alpha, 0.5, null);
                     return;
                 };
                 this.setPawsForJumping();
@@ -1922,20 +1922,20 @@ class S_LilStaphy extends en.pet.PetMob {
             frames = Math.ffloor(0.05 * paw.cd.baseFps * 1000.0) / 1000.0;
             var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
             fastCheck = pawCd.fastCheck;
-            var get2: tool.Cooldown.ToolCdInst;
-            get2 = pawCd.fastCheck.get(pawCd.key("movingCD"));
-            if (get2 != null && frames < get2.frames && false) {
+            var toolCdInst: tool.Cooldown.ToolCdInst;
+            toolCdInst = pawCd.fastCheck.get(pawCd.key("movingCD"));
+            if (toolCdInst != null && frames < toolCdInst.frames && false) {
                 continue;
             }
-            if (frames <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    pawCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    pawCd.fastCheck.remove(get2.k);
+            if (frames <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    pawCd.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    pawCd.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(945815552, frames);
@@ -2107,11 +2107,11 @@ class S_LilStaphy extends en.pet.PetMob {
                                 value10 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + superbite2Area2.y;
                             }
                         }
-                        var value11: Float;
-                        value11 = (aTarget2.cx + aTarget2.xr) * 24.0;
-                        var value12: Float;
-                        value12 = (aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5;
-                        flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (superbite2Area2.widPx / 24.0 * 24.0 * 0.5 + aTarget2.radius) * (superbite2Area2.widPx / 24.0 * 24.0 * 0.5 + aTarget2.radius);
+                        var aTargetX: Float;
+                        aTargetX = (aTarget2.cx + aTarget2.xr) * 24.0;
+                        var aTargetCenterY: Float;
+                        aTargetCenterY = (aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5;
+                        flag = (value9 - aTargetX) * (value9 - aTargetX) + (value10 - aTargetCenterY) * (value10 - aTargetCenterY) <= (superbite2Area2.widPx / 24.0 * 24.0 * 0.5 + aTarget2.radius) * (superbite2Area2.widPx / 24.0 * 24.0 * 0.5 + aTarget2.radius);
                     } else {
                         var value13: Float;
                         if (superbite2Area2.relativeTo == null) {
@@ -2342,11 +2342,11 @@ class S_LilStaphy extends en.pet.PetMob {
                                     value26 = (relativeTo37.cy + relativeTo37.yr) * 24.0 - relativeTo37.hei * 0.5 + superbite1Area2.y;
                                 }
                             }
-                            var value27: Float;
-                            value27 = (aTarget3.cx + aTarget3.xr) * 24.0;
-                            var value28: Float;
-                            value28 = (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5;
-                            flag9 = (value25 - value27) * (value25 - value27) + (value26 - value28) * (value26 - value28) <= (superbite1Area2.widPx / 24.0 * 24.0 * 0.5 + aTarget3.radius) * (superbite1Area2.widPx / 24.0 * 24.0 * 0.5 + aTarget3.radius);
+                            var aTargetX: Float;
+                            aTargetX = (aTarget3.cx + aTarget3.xr) * 24.0;
+                            var aTargetCenterY: Float;
+                            aTargetCenterY = (aTarget3.cy + aTarget3.yr) * 24.0 - aTarget3.hei * 0.5;
+                            flag9 = (value25 - aTargetX) * (value25 - aTargetX) + (value26 - aTargetCenterY) * (value26 - aTargetCenterY) <= (superbite1Area2.widPx / 24.0 * 24.0 * 0.5 + aTarget3.radius) * (superbite1Area2.widPx / 24.0 * 24.0 * 0.5 + aTarget3.radius);
                         } else {
                             var value29: Float;
                             if (superbite1Area2.relativeTo == null) {
@@ -2565,9 +2565,9 @@ class S_LilStaphy extends en.pet.PetMob {
                     var pt: tool.FPoint;
                     pt = paw.anchoredPoint;
                     if (this.cd.has("stopPaws") || paw.cd.has("movingCD") || paw.cd.has("fixedCD")) {
-                        var value: Float;
-                        value = (pt.x - (this.cx + this.xr) * 24.0) * (pt.x - (this.cx + this.xr) * 24.0) + (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5));
-                        if (!((this.get_isGrownUp() ? 4 : 2) * 24 * (this.get_isGrownUp() ? 4 : 2) * 24 < value)) {
+                        var distSq: Float;
+                        distSq = (pt.x - (this.cx + this.xr) * 24.0) * (pt.x - (this.cx + this.xr) * 24.0) + (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * (pt.y - ((this.cy + this.yr) * 24.0 - this.hei * 0.5));
+                        if (!((this.get_isGrownUp() ? 4 : 2) * 24 * (this.get_isGrownUp() ? 4 : 2) * 24 < distSq)) {
                             continue;
                         }
                     }
@@ -2599,12 +2599,12 @@ class S_LilStaphy extends en.pet.PetMob {
 
     public function updateWinking(): Void {
         var cd2: tool.Cooldown = this.cd;
-        var value: Float = this.winkingCD * this.cd.baseFps;
+        var frames: Float = this.winkingCD * this.cd.baseFps;
         var flag: Bool;
         if (cd2.has("winkingCD")) {
             flag = true;
         } else {
-            cd2.setF("winkingCD", value, false);
+            cd2.setF("winkingCD", frames, false);
             flag = false;
         }
         if (!flag && !super.hasSkillCharging() && !super.aiLocked()) {
@@ -2663,11 +2663,11 @@ class S_LilStaphy extends en.pet.PetMob {
         super.lockAiS(animLengthS + 0.1);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("evolving", animLengthS * this.cd.baseFps, false);
-        var n2: Int = 0;
+        var i: Int = 0;
         var paws: Array<en.mob.AnimatedPaw> = cast this.paws;
-        while (n2 < paws.length) {
-            var paw: en.mob.AnimatedPaw = paws[n2];
-            n2++;
+        while (i < paws.length) {
+            var paw: en.mob.AnimatedPaw = paws[i];
+            i++;
             paw.dispose();
             paw = null;
         }
@@ -2685,15 +2685,15 @@ class S_LilStaphy extends en.pet.PetMob {
         while (o.hasNext()) {
             var o2: Entity;
             o2 = o.next();
-            var value: Float;
+            var distSq: Float;
             if (o2 == null) {
-                value = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value2: Float = this.cx + this.xr - (o2.cx + o2.xr);
-                var value3: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (o2.cy + o2.yr - 0.020833333333333332 * o2.hei);
-                value = value2 * value2 + value3 * value3;
+                var dx: Float = this.cx + this.xr - (o2.cx + o2.xr);
+                var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (o2.cy + o2.yr - 0.020833333333333332 * o2.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            if (radius * radius >= value) {
+            if (radius * radius >= distSq) {
                 o2.setAffectS(8, animLengthS + 0.1);
             }
         }
@@ -2723,9 +2723,9 @@ class S_LilStaphy extends en.pet.PetMob {
                 cd2 = parent.cd;
                 var cd3: tool.Cooldown;
                 cd3 = parent.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = parent.cd.fastCheck.get(parent.cd.key("keepSaying"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = parent.cd.fastCheck.get(parent.cd.key("keepSaying"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd2.setF("keepSaying", frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
                 parent.lastSay.hideBg();
                 parent.lastSay.tf.set_textColor(16777215);
@@ -2743,9 +2743,9 @@ class S_LilStaphy extends en.pet.PetMob {
                 cd2 = parent.cd;
                 var cd3: tool.Cooldown;
                 cd3 = parent.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = parent.cd.fastCheck.get(parent.cd.key("keepSaying"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = parent.cd.fastCheck.get(parent.cd.key("keepSaying"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd2.setF("keepSaying", frames / parent.cd.baseFps * 0.7 * cd3.baseFps, false);
                 parent.lastSay.hideBg();
                 parent.lastSay.tf.set_textColor(16777215);

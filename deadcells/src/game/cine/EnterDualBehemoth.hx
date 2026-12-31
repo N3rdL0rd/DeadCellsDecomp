@@ -64,12 +64,12 @@ class EnterDualBehemoth extends GameCinematic {
         if (arg0Boss._infos == null) {
             arg0Boss._infos = Data.mob.byId.get(arg0Boss.type);
         }
-        var get2: hxd.res.Sound = tool.MusicManager.get(arg0Boss._infos.props.combatMusic, null);
+        var loop: hxd.res.Sound = tool.MusicManager.get(arg0Boss._infos.props.combatMusic, null);
         var arg0Boss2: en.mob.boss.Behemoth = this.boss;
         if (arg0Boss2._infos == null) {
             arg0Boss2._infos = Data.mob.byId.get(arg0Boss2.type);
         }
-        me.overrideMusic(get2, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
+        me.overrideMusic(loop, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
             }
             this.cm.__add(function(): Void {
@@ -82,26 +82,26 @@ class EnterDualBehemoth extends GameCinematic {
                 }
                 this.cm.__add(() -> {
         var roomAt: Room;
-        var fn: LevelMap;
+        var levelMap: LevelMap;
         var boss2: en.mob.boss.Behemoth = this.boss;
         if (boss2._level == null) {
             roomAt = null;
         } else {
             if (boss2._level == null) {
-                fn = null;
+                levelMap = null;
             } else {
-                fn = boss2._level.map;
+                levelMap = boss2._level.map;
             }
-            roomAt = fn.getRoomAt(boss2.cx, boss2.cy);
+            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
         }
         var value: Float = this.boss.battleZone.width / 2.0;
-        var n: Int = roomAt.x + this.boss.battleZone.cx + Std.int(value);
-        hero.setPosCase(n, hero.cy, null, null);
+        var x: Int = roomAt.x + this.boss.battleZone.cx + Std.int(value);
+        hero.setPosCase(x, hero.cy, null, null);
         return;
     }, 0, null);
                 this.cm.__add(function() {
-        var fn4: Room;
-        var fn2: LevelMap;
+        var room: Room;
+        var levelMap: LevelMap;
         var arg0Boss: en.mob.boss.Behemoth = this.boss;
         var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
         arg0SecondBoss.setPosCase((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).x + this.boss.battleZone.cx + 1, this.secondBoss.cy, null, null);
@@ -119,17 +119,17 @@ class EnterDualBehemoth extends GameCinematic {
         }, 0, null);
                 this.cm.__add(() -> {
         var roomAt: Room;
-        var fn: LevelMap;
+        var levelMap: LevelMap;
         var boss2: en.mob.boss.Behemoth = this.boss;
         if (boss2._level == null) {
             roomAt = null;
         } else {
             if (boss2._level == null) {
-                fn = null;
+                levelMap = null;
             } else {
-                fn = boss2._level.map;
+                levelMap = boss2._level.map;
             }
-            roomAt = fn.getRoomAt(boss2.cx, boss2.cy);
+            roomAt = levelMap.getRoomAt(boss2.cx, boss2.cy);
         }
         this.heroWalkUntil(hero, (roomAt.x + this.boss.battleZone.cx + this.boss.battleZone.width / 3.0) * 24.0, 1, (null : (Void -> Void)));
         return;
@@ -151,8 +151,8 @@ class EnterDualBehemoth extends GameCinematic {
         curLevelViewport.tw.createMs(curLevelViewport.zoom, 0.8, 300.0).update(curLevelViewport.updateSizes);
         }, 0, null);
                 this.cm.__add(function() {
-        var fn4: Room;
-        var fn2: LevelMap;
+        var room: Room;
+        var levelMap: LevelMap;
         var arg0Boss: en.mob.boss.Behemoth = this.boss;
         var arg0SecondBoss: en.mob.boss.Behemoth = this.secondBoss;
         arg0SecondBoss.setPosCase((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy)).x + this.boss.battleZone.cx + 1, this.secondBoss.cy - 9, null, null);
@@ -236,12 +236,12 @@ class EnterDualBehemoth extends GameCinematic {
                 }
                 this.cm.__add(function(): Void {
         }, 2000, null);
-                var n2: Int;
-                n2 = 0;
-                while (n2 < forceFields.length) {
+                var i: Int;
+                i = 0;
+                while (i < forceFields.length) {
                     var e: en.inter.ForceField;
-                    e = forceFields[n2];
-                    n2++;
+                    e = forceFields[i];
+                    i++;
                     this.cm.__add(function(): Void {
         e.close(null);
     }, 0, null);

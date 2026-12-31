@@ -54,12 +54,12 @@ class Skinner extends en.Interactive {
         viewport.tw.createMs(viewport.zoom, 1.25, 200.0).update(viewport.updateSizes);
         this._level.viewport.showFocus((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 144.0);
         var viewport2: Viewport = this._level.viewport;
-        var value: Float = (this.cx + this.xr) * 24.0;
-        var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 144.0;
-        viewport2.tw.createMs(viewport2.realX, value, 500.0);
-        viewport2.tw.createMs(viewport2.realY, value2, 500.0);
+        var xPx: Float = (this.cx + this.xr) * 24.0;
+        var y: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 144.0;
+        viewport2.tw.createMs(viewport2.realX, xPx, 500.0);
+        viewport2.tw.createMs(viewport2.realY, y, 500.0);
         viewport2.cd.setS("linearMovement", 0.5, true, null);
-        viewport2.goTo(value, value2, true);
+        viewport2.goTo(xPx, y, true);
         var gc: GameCinematic = new GameCinematic();
         gc.cm.create({
             gc.heroWalkUntil(this._level.game.hero, (this.cx + this.xr) * 24.0, null, (null : (Void -> Void)));

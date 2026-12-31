@@ -58,7 +58,7 @@ class S_Worm extends en.Mob {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
+        var belowCy: Int;
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var levelMap4: LevelMap;
@@ -78,8 +78,8 @@ class S_Worm extends en.Mob {
                     levelMap2 = this._level.map;
                 }
                 arg0Cx = this.cx;
-                n = this.cy + 1;
-                if (levelMap2.hasColl(arg0Cx, n)) {
+                belowCy = this.cy + 1;
+                if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
                     if (this._level == null) {
                         levelMap3 = null;
@@ -186,14 +186,14 @@ class S_Worm extends en.Mob {
         s2.setTimers(inf3.charge, inf3.coolDown, null);
         s2.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 9711313); };
         s2.dynOnChargeStart = () -> {
-        var value: Float;
-        var value2: Float;
-        var value3: Float;
-        var value4: Float;
-        var flag: Bool;
+        var dist: Float;
+        var distSq: Float;
+        var dx: Float;
+        var centerY: Float;
+        var inRange: Bool;
         var eCd: tool.Cooldown;
         var frames: Float;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var this2: en.mob.S_Worm = this;
         this2.dx *= 0.25;
@@ -201,38 +201,38 @@ class S_Worm extends en.Mob {
         for (e in (cast this._level.entitiesByClass.get(29468) : Array<en.mob.S_Worm>)) {
             if (e != this) {
                 if (e == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
                     if (e == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        value3 = this.cx + this.xr - (e.cx + e.xr);
-                        value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                        value2 = value3 * value3 + value4 * value4;
+                        dx = this.cx + this.xr - (e.cx + e.xr);
+                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
-                flag = value <= 5.0;
+                inRange = dist <= 5.0;
             } else {
-                flag = false;
+                inRange = false;
             }
-            if (flag) {
+            if (inRange) {
                 eCd = e.cd;
                 var rtSaved = e.cd;
                 frames = Math.ffloor(cast(inf3.props.stunTime, Float) * (0.8 + Math.random() * 0.3999999999999999) * rtSaved.baseFps * 1000.0) / 1000.0;
-                get2 = eCd.fastCheck.get(eCd.key("blockTeleport"));
-                if (get2 != null && frames < get2.frames && false) {
+                toolCdInst = eCd.fastCheck.get(eCd.key("blockTeleport"));
+                if (toolCdInst != null && frames < toolCdInst.frames && false) {
                     continue;
                 }
-                if (frames <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        eCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        eCd.fastCheck.remove(get2.k);
+                if (frames <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        eCd.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        eCd.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(-2097152000, frames);
                         eCd.fastCheck.set(eCd.key("blockTeleport"), cdInst);
@@ -302,12 +302,12 @@ class S_Worm extends en.Mob {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
-                var n: Int;
-                n = this.cy + 1;
+                var belowCy: Int;
+                belowCy = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((levelMap2.hasColl(cx2, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -382,32 +382,32 @@ class S_Worm extends en.Mob {
                 super.behaviour_platformPatrol();
             } else {
                 var flag3: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-                var flag4: Bool;
+                var inRange: Bool;
                 if (flag3 && super.get_mvWalk().curJump == null && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf()) {
                     var aTarget3: Entity = this.aTarget;
-                var value: Float;
-                    var value2: Float;
+                var distSq: Float;
+                    var dist: Float;
                     if (aTarget3 == null) {
-                        value2 = 99999.0;
+                        dist = 99999.0;
                     } else {
                         if (aTarget3 == null) {
-                            value = 99999.0;
+                            distSq = 99999.0;
                         } else {
                             var ctlHalf = 0.020833333333333332;
-                            var value3 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                            var value4: Float = this.cy + this.yr - ctlHalf * this.hei;
-                            var value5: Float = aTarget3.cy + aTarget3.yr - ctlHalf * aTarget3.hei;
-                            var rpDy = value4 - value5;
-                            value = value3 * value3 + rpDy * rpDy;
+                            var dx = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                            var centerY: Float = this.cy + this.yr - ctlHalf * this.hei;
+                            var aTargetCenterY: Float = aTarget3.cy + aTarget3.yr - ctlHalf * aTarget3.hei;
+                            var rpDy = centerY - aTargetCenterY;
+                            distSq = dx * dx + rpDy * rpDy;
                         }
-                        value2 = Math.sqrt(value);
+                        dist = Math.sqrt(distSq);
                     }
-                    flag4 = value2 <= 40.0;
+                    inRange = dist <= 40.0;
                 } else {
-                    flag4 = false;
+                    inRange = false;
                 }
                 var flag5: Bool;
-                if (flag4 && super.getOldSkill("teleport").isReady() && !this.cd.has("blockTeleport")) {
+                if (inRange && super.getOldSkill("teleport").isReady() && !this.cd.has("blockTeleport")) {
                     var cd2: tool.Cooldown = this.cd;
                     var rpFrames = 0.3 * this.cd.baseFps;
                     var flag6: Bool;
@@ -443,9 +443,9 @@ class S_Worm extends en.Mob {
                             var item3: Dynamic = all2.item;
                             var item4: Int = cast(item3, Int);
                             var aTarget4: Entity = rpOwner.aTarget;
-                            var n: Int = item4 - aTarget4.cx;
+                            var diff: Int = item4 - aTarget4.cx;
                             var all3: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i2];
-                            all3.score += ((n < 0 ? -n : n) <= 5 ? -5.0 : 0.0);
+                            all3.score += ((diff < 0 ? -diff : diff) <= 5 ? -5.0 : 0.0);
                         }
                     }
                     for (i3 in 0...dh.elementsCount) {
@@ -483,9 +483,9 @@ class S_Worm extends en.Mob {
                             var item7: Dynamic = all6.item;
                             var item8: Int = cast(item7, Int);
                             var aTarget7: Entity = rpOwner.aTarget;
-                            var n2: Int = item8 - aTarget7.cx;
+                            var diff: Int = item8 - aTarget7.cx;
                             var all7: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[i4];
-                            all7.score += -(n2 < 0 ? -n2 : n2);
+                            all7.score += -(diff < 0 ? -diff : diff);
                         }
                     }
                 var x2: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
@@ -515,10 +515,10 @@ class S_Worm extends en.Mob {
                 if (flag10 && super.get_pf() == this.aTarget.get_pf() && !super.getOldSkill("cc").isReady() && super.getOldSkill("jumpAbove").isReady()) {
                     var pf3: Platform = super.get_pf();
                     var cx11: Int = this.cx;
-                    var n3: Int = (this.dir == -1 ? cx11 - pf3.left : pf3.left + pf3.wid - 1 - cx11);
-                    var rpDistance: Float = n3;
-                    var value3 = cast(super.getOldSkillInfos("jumpAbove").props.distance, Float);
-                    flag11 = rpDistance >= value3;
+                    var rpDistance2: Int = (this.dir == -1 ? cx11 - pf3.left : pf3.left + pf3.wid - 1 - cx11);
+                    var rpDistance: Float = rpDistance2;
+                    var distance = cast(super.getOldSkillInfos("jumpAbove").props.distance, Float);
+                    flag11 = rpDistance >= distance;
                 } else {
                     flag11 = false;
                 }
@@ -538,18 +538,18 @@ class S_Worm extends en.Mob {
                     var hasColl: Bool;
                     if (flag13) {
                         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                        var n4: Int = this.cx + this.dir;
+                        var cx: Int = this.cx + this.dir;
                         var cy2: Int = this.cy;
-                        hasColl = levelMap.hasColl(n4, cy2);
+                        hasColl = levelMap.hasColl(cx, cy2);
                     } else {
                         hasColl = false;
                     }
                     var flag14: Bool;
                     if (hasColl) {
                         var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
-                        var n5: Int = this.cx + this.dir;
-                        var n6: Int = this.cy - 1;
-                        flag14 = !(levelMap2.hasColl(n5, n6));
+                        var cx: Int = this.cx + this.dir;
+                        var aboveCy: Int = this.cy - 1;
+                        flag14 = !(levelMap2.hasColl(cx, aboveCy));
                     } else {
                         flag14 = false;
                     }
@@ -566,21 +566,21 @@ class S_Worm extends en.Mob {
                         } else {
                             flag16 = false;
                         }
-                        var flag17: Bool;
+                        var noColl: Bool;
                         if (flag16) {
                             var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
-                            var n7: Int = this.cx + this.dir;
-                            var n8: Int = this.cy + 1;
-                            flag17 = !(levelMap3.hasColl(n7, n8));
+                            var cx: Int = this.cx + this.dir;
+                            var belowCy: Int = this.cy + 1;
+                            noColl = !(levelMap3.hasColl(cx, belowCy));
                         } else {
-                            flag17 = false;
+                            noColl = false;
                         }
                         var hasColl2: Bool;
-                        if (flag17) {
+                        if (noColl) {
                             var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
-                            var n9: Int = this.cx + this.dir;
-                            var n10: Int = this.cy + 2;
-                            hasColl2 = levelMap4.hasColl(n9, n10);
+                            var cx: Int = this.cx + this.dir;
+                            var cy: Int = this.cy + 2;
+                            hasColl2 = levelMap4.hasColl(cx, cy);
                         } else {
                             hasColl2 = false;
                         }
@@ -593,22 +593,22 @@ class S_Worm extends en.Mob {
                             var flag18: Bool;
                             if (dir5 == dir10) {
                                 var aTarget2: Entity = this.aTarget;
-                                var value6: Float;
+                                var dist: Float;
                                 if (aTarget2 == null) {
-                                    value6 = 99999.0;
+                                    dist = 99999.0;
                                 } else {
-                                    var value7: Float;
+                                    var distSq: Float;
                                     if (aTarget2 == null) {
-                                        value7 = 99999.0;
+                                        distSq = 99999.0;
                                     } else {
                                         var ctlHalf = 0.020833333333333332;
-                                        var value8: Float = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
-                                        var value9: Float = this.cy + this.yr - ctlHalf * this.hei - (aTarget2.cy + aTarget2.yr - ctlHalf * aTarget2.hei);
-                                        value7 = value8 * value8 + value9 * value9;
+                                        var dx: Float = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
+                                        var centerY: Float = this.cy + this.yr - ctlHalf * this.hei - (aTarget2.cy + aTarget2.yr - ctlHalf * aTarget2.hei);
+                                        distSq = dx * dx + centerY * centerY;
                                     }
-                                    value6 = Math.sqrt(value7);
+                                    dist = Math.sqrt(distSq);
                                 }
-                                flag18 = value6 >= cast(super.getOldSkillInfos("jump").props.distance, Float);
+                                flag18 = dist >= cast(super.getOldSkillInfos("jump").props.distance, Float);
                             } else {
                                 flag18 = false;
                             }
@@ -625,22 +625,22 @@ class S_Worm extends en.Mob {
                                 super.getOldSkill("jump").prepare(null);
                             } else {
                                 var aTarget12: Entity = this.aTarget;
-                                var value10: Float;
+                                var dist: Float;
                                 if (aTarget12 == null) {
-                                    value10 = 99999.0;
+                                    dist = 99999.0;
                                 } else {
-                                    var value11: Float;
+                                    var distSq: Float;
                                     if (aTarget12 == null) {
-                                        value11 = 99999.0;
+                                        distSq = 99999.0;
                                     } else {
                                         var ctlHalf = 0.020833333333333332;
-                                        var value12: Float = this.cx + this.xr - (aTarget12.cx + aTarget12.xr);
-                                        var value13: Float = this.cy + this.yr - ctlHalf * this.hei - (aTarget12.cy + aTarget12.yr - ctlHalf * aTarget12.hei);
-                                        value11 = value12 * value12 + value13 * value13;
+                                        var dx: Float = this.cx + this.xr - (aTarget12.cx + aTarget12.xr);
+                                        var centerY: Float = this.cy + this.yr - ctlHalf * this.hei - (aTarget12.cy + aTarget12.yr - ctlHalf * aTarget12.hei);
+                                        distSq = dx * dx + centerY * centerY;
                                     }
-                                    value10 = Math.sqrt(value11);
+                                    dist = Math.sqrt(distSq);
                                 }
-                                if (value10 > 2.0) {
+                                if (dist > 2.0) {
                 var rpGoal = this.aTarget.cx;
                                     if (this.cx < rpGoal) {
                                         var cx15: Int = this.cx;

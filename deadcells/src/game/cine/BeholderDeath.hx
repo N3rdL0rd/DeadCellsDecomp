@@ -279,9 +279,9 @@ class BeholderDeath extends GameCinematic {
             i++;
             var level2: pr.Level = this.b._level;
             var b4: en.mob.boss.Beholder = this.b;
-            var value: Float = (b4.cx + b4.xr) * 24.0;
+            var bX: Float = (b4.cx + b4.xr) * 24.0;
             var b2: en.mob.boss.Beholder = this.b;
-            var value2: Float = (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5;
+            var bCenterY: Float = (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5;
             var affixes = this.b.receivedAffixes;
             var b5: en.mob.boss.Beholder = this.b;
             if (b5._infos == null) {
@@ -292,7 +292,7 @@ class BeholderDeath extends GameCinematic {
             if (b3._infos == null) {
                 b3._infos = Data.mob.byId.get(b3.type);
             }
-            var bp: en.BodyPart = new en.BodyPart(level2, value, value2, cast affixes, cast([flesh1, b3._infos.flesh2][Std.random(2)], Int), 7278867, false, true, null, null);
+            var bp: en.BodyPart = new en.BodyPart(level2, bX, bCenterY, cast affixes, cast([flesh1, b3._infos.flesh2][Std.random(2)], Int), 7278867, false, true, null, null);
             bp.init();
             bp.bump(Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 2.0 * (Std.random(2) * 2 - 1), null);
             var random: Float = Math.random();
@@ -308,20 +308,20 @@ class BeholderDeath extends GameCinematic {
     public override function update(): Void {
         super.update();
         if (this.ghostA) {
-            var value: Float = Math.cos(this.ftime);
-            this.b._level.scroller.decalA.x = value * this.multGhost;
+            var cosVal: Float = Math.cos(this.ftime);
+            this.b._level.scroller.decalA.x = cosVal * this.multGhost;
         }
         if (this.ghostB) {
-            var value2: Float = Math.cos(this.ftime);
-            this.b._level.scroller.decalB.x = value2 * -this.multGhost;
-            var value3: Float = Math.sin(this.ftime);
-            this.b._level.scroller.decalB.y = value3 * -this.multGhost;
+            var cosVal: Float = Math.cos(this.ftime);
+            this.b._level.scroller.decalB.x = cosVal * -this.multGhost;
+            var sinVal: Float = Math.sin(this.ftime);
+            this.b._level.scroller.decalB.y = sinVal * -this.multGhost;
         }
         if (this.ghostC) {
-            var value4: Float = Math.cos(this.ftime);
-            this.b._level.scroller.decalC.x = value4 * this.multGhost;
-            var value5: Float = Math.sin(this.ftime);
-            this.b._level.scroller.decalC.y = value5 * this.multGhost;
+            var cosVal: Float = Math.cos(this.ftime);
+            this.b._level.scroller.decalC.x = cosVal * this.multGhost;
+            var sinVal: Float = Math.sin(this.ftime);
+            this.b._level.scroller.decalC.y = sinVal * this.multGhost;
         }
     }
 }

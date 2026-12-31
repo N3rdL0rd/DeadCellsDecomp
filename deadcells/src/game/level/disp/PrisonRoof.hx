@@ -49,9 +49,9 @@ class PrisonRoof extends BiomeDisp {
                 for (cy in 0...lmapHei) {
                     var lmap3: LevelMap;
                     lmap3 = this.lmap;
-                    var flag: Bool = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.collisions[cx + cy * lmap3.wid] & 1 != 0 : true);
+                    var hasCollBit: Bool = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.collisions[cx + cy * lmap3.wid] & 1 != 0 : true);
                     var hasColl: Bool;
-                    if (!flag) {
+                    if (!hasCollBit) {
                         var lmap2: LevelMap;
                         lmap2 = this.lmap;
                         hasColl = lmap2.hasColl(cx, cy + 1);
@@ -123,11 +123,11 @@ class PrisonRoof extends BiomeDisp {
         }
         this.horizonMean = this.horizonMean * 24.0 / cpt;
         this.perlin = new hxd.Perlin();
-        var get2: SpriteLib = Assets.lib.get("atlas/flag.atlas");
-        if (get2.pages.length > 1) {
+        var lib: SpriteLib = Assets.lib.get("atlas/flag.atlas");
+        if (lib.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
-        this.sbFlags = new HSpriteBatch(get2.pages[0], null);
+        this.sbFlags = new HSpriteBatch(lib.pages[0], null);
         this.sbFlags.blendMode = h2d.BlendMode.None;
         this.level.scroller.addChildAt(this.sbFlags, Const.DP_ROOM_BACK);
     }
@@ -216,15 +216,15 @@ class PrisonRoof extends BiomeDisp {
             if(n==0) n=1;
             var dx: Float = (z.xmax - z.xmin) * 24 / (n + 1);
             var dy: Float = (z.ymax - z.ymin) * 24 / (n + 1);
-            var list: Array<Int> = ([] : Array<Int>);
+            var heights2: Array<Int> = ([] : Array<Int>);
             for (i in 0...n) {
                 var rng6: Rand = this.rng;
                 var seed3: Float = rng6.seed;
                 var seed6: Float = (seed3 * 16807.0) % 2147483647.0;
                 rng6.seed = seed6;
-                list.push(Std.int((i + 1) * dy + ((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0 * 24.0));
+                heights2.push(Std.int((i + 1) * dy + ((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0 * 24.0));
             }
-            var heights: Array<Int> = list;
+            var heights: Array<Int> = heights2;
             Lib.shuffleArray((cast heights : Array<Dynamic>), this.rng.random);
             for (i in 0...n) {
                 var px: Int = Std.int(z.xmin * 24 + dx * (i + 1));
@@ -249,12 +249,12 @@ class PrisonRoof extends BiomeDisp {
                 var cx: Int = z.xmin + ((Std.int(seed8) & 1073741823) : Int) % n3;
                 if (this.isTransparent(cx, z.ymax - 7, 3, 7, null) && !super.hasObjectNear("flag", cx, z.ymax, 10.0)) {
                     super.addObject("smallFlag", cx, z.ymax);
-                    var get2: SpriteLib = Assets.lib.get("atlas/flag.atlas");
+                    var lib: SpriteLib = Assets.lib.get("atlas/flag.atlas");
                     var sbFlags: HSpriteBatch = this.sbFlags;
-                    if (sbFlags.tile.isDisposed() && get2.pages.length == 1) {
-                        sbFlags.tile.setTexture(get2.pages[0].innerTex);
+                    if (sbFlags.tile.isDisposed() && lib.pages.length == 1) {
+                        sbFlags.tile.setTexture(lib.pages[0].innerTex);
                     }
-                    var be: HSpriteBE = new HSpriteBE(sbFlags, get2, "flagSmall", 0);
+                    var be: HSpriteBE = new HSpriteBE(sbFlags, lib, "flagSmall", 0);
                     var bePivot: SpritePivot = be.pivot;
                     bePivot.centerFactorX = 0.0;
                     bePivot.centerFactorY = 0.0;
@@ -309,13 +309,13 @@ class PrisonRoof extends BiomeDisp {
                                 be.onAnimManAlloc(be._animManager);
                             }
                         }
-                        var flag: AnimManager = be._animManager;
+                        var animManager: AnimManager = be._animManager;
                         var rng2: Rand = this.rng;
                         var seed10: Float = (rng2.seed * 16807.0) % 2147483647.0;
                         rng2.seed = seed10;
                         var speed2: Float = 0.3 + ((Std.int(seed10) & 1073741823) : Int) % 10007 / 10007.0 * 0.15000000000000002;
-                        if (!flag.destroyed && flag.stack.length > 0) {
-                            flag.stack[flag.stack.length - 1].speed = speed2;
+                        if (!animManager.destroyed && animManager.stack.length > 0) {
+                            animManager.stack[animManager.stack.length - 1].speed = speed2;
                         }
                         return;
                     });
@@ -430,28 +430,28 @@ class PrisonRoof extends BiomeDisp {
                     lmap2 = this.lmap;
                     var wid2: Int;
                     wid2 = lmap2.wid;
-                    var n2: Int;
-                    n2 = x + y * lmap2.wid;
+                    var cellIdx: Int;
+                    cellIdx = x + y * lmap2.wid;
                     var decoGrid2: Array<Int>;
                     decoGrid2 = lmap2.decoGrid;
                     var varrmw: Int;
-                    varrmw = decoGrid2[n2];
-                    decoGrid2[n2] = varrmw | 262144;
+                    varrmw = decoGrid2[cellIdx];
+                    decoGrid2[cellIdx] = varrmw | 262144;
                 }
-                var n3: Int;
-                n3 = z.ymax - 1;
-                for (y in z.ymax - 4...n3) {
+                var prevYmax: Int;
+                prevYmax = z.ymax - 1;
+                for (y in z.ymax - 4...prevYmax) {
                     var lmap3: LevelMap;
                     lmap3 = this.lmap;
                     var wid3: Int;
                     wid3 = lmap3.wid;
-                    var n4: Int;
-                    n4 = x + y * lmap3.wid;
+                    var cellIdx: Int;
+                    cellIdx = x + y * lmap3.wid;
                     var decoGrid3: Array<Int>;
                     decoGrid3 = lmap3.decoGrid;
                     var varrmw: Int;
-                    varrmw = decoGrid3[n4];
-                    decoGrid3[n4] = varrmw | 16;
+                    varrmw = decoGrid3[cellIdx];
+                    decoGrid3[cellIdx] = varrmw | 16;
                 }
             }
             var lightX: Int;
@@ -1060,8 +1060,8 @@ class PrisonRoof extends BiomeDisp {
             var valid = true;
             for (cx in pf.cx...pf.cx + pf.wid) {
                 var lmap3: LevelMap = this.lmap;
-                var value = pf.cy + 1;
-                var decoGrid: Int = (cx >= 0 && cx < lmap3.wid && value >= 0 && value < lmap3.hei ? lmap3.decoGrid[cx + value * lmap3.wid] : 0);
+                var belowPfCy = pf.cy + 1;
+                var decoGrid: Int = (cx >= 0 && cx < lmap3.wid && belowPfCy >= 0 && belowPfCy < lmap3.hei ? lmap3.decoGrid[cx + belowPfCy * lmap3.wid] : 0);
                 if (decoGrid & 1048576 != 0) {
                     valid = false;
                     break;
@@ -1071,7 +1071,7 @@ class PrisonRoof extends BiomeDisp {
                 continue;
             }
             var seed: Bool;
-            var flag: Bool;
+            var notSeed: Bool;
             if (pf.wid > 13 && this.isTransparent(pf.cx, pf.cy - 14, pf.wid, 15, null)) {
                 var lmap5: LevelMap = this.lmap;
                 var pfCx2: Int = pf.cx;
@@ -1081,11 +1081,11 @@ class PrisonRoof extends BiomeDisp {
                 } else {
                     seed = true;
                 }
-                flag = !seed;
+                notSeed = !seed;
             } else {
-                flag = false;
+                notSeed = false;
             }
-            if (flag) {
+            if (notSeed) {
                 this.addArch(pf.cx, pf.cy - 14, pf.wid, 15);
             } else {
                 super.disableDecoratorAt(pf.cx, pf.cy, pf.wid, 1);
@@ -1105,12 +1105,12 @@ class PrisonRoof extends BiomeDisp {
                 super.addTile(this.groupBackWalls, "crenelRight", pf.cx + pf.wid, pf.cy + 2, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
                 if (this.isTransparent(pf.cx + pf.wid - 1, pf.cy - 7, 13, 8, null) && !super.hasObjectNear("flag", pf.cx, pf.cy, 17.0)) {
                     super.addObject("flag", pf.cx, pf.cy);
-                    var get2: SpriteLib = Assets.lib.get("atlas/flag.atlas");
+                    var lib: SpriteLib = Assets.lib.get("atlas/flag.atlas");
                     var sbFlags: HSpriteBatch = this.sbFlags;
-                    if (sbFlags.tile.isDisposed() && get2.pages.length == 1) {
-                        sbFlags.tile.setTexture(get2.pages[0].innerTex);
+                    if (sbFlags.tile.isDisposed() && lib.pages.length == 1) {
+                        sbFlags.tile.setTexture(lib.pages[0].innerTex);
                     }
-                    var be: HSpriteBE = new HSpriteBE(sbFlags, get2, "flag", 0);
+                    var be: HSpriteBE = new HSpriteBE(sbFlags, lib, "flag", 0);
                     var bePivot: SpritePivot = be.pivot;
                     bePivot.centerFactorX = 0.0;
                     bePivot.centerFactorY = 0.0;

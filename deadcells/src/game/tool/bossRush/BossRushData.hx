@@ -104,13 +104,13 @@ class BossRushData implements hxbit.Serializable {
             this.unlockedGameMode.push({ idx: idx, unlock: false });
             return false;
         }
-        var flag: Bool;
+        var isShort: Bool;
         if (this.unlockedGameMode[idx].unlock) {
-            flag = idx < 2;
+            isShort = idx < 2;
         } else {
             return false;
         }
-        return this.hasSeenEnoughBoss(flag);
+        return this.hasSeenEnoughBoss(isShort);
     }
 
     public function hasUnlockPart(kind: String, step: Int): Bool {

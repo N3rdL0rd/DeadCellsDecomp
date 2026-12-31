@@ -53,11 +53,11 @@ class WaterFall extends Process {
         var water3: h2d.Bitmap = this.water;
         water3.scaleY = sY;
         var waterColor: h3d.Vector = this.water.color;
-        var n: Int = Std.int(255.0) << 24 | this.color;
-        waterColor.x = (n >> 16 & 255) / 255.0;
-        waterColor.y = (n >> 8 & 255) / 255.0;
-        waterColor.z = (n & 255) / 255.0;
-        waterColor.w = (n >>> 24) / 255.0;
+        var color: Int = Std.int(255.0) << 24 | this.color;
+        waterColor.x = (color >> 16 & 255) / 255.0;
+        waterColor.y = (color >> 8 & 255) / 255.0;
+        waterColor.z = (color & 255) / 255.0;
+        waterColor.w = (color >>> 24) / 255.0;
         var water4: h2d.Bitmap = this.water;
         water4.x = this.x;
         var water5: h2d.Bitmap = this.water;
@@ -78,11 +78,11 @@ class WaterFall extends Process {
     public function setColor(value: Int): Void {
         this.color = value;
         var waterColor: h3d.Vector = this.water.color;
-        var n: Int = Std.int(255.0) << 24 | this.color;
-        waterColor.x = (n >> 16 & 255) / 255.0;
-        waterColor.y = (n >> 8 & 255) / 255.0;
-        waterColor.z = (n & 255) / 255.0;
-        waterColor.w = (n >>> 24) / 255.0;
+        var color: Int = Std.int(255.0) << 24 | this.color;
+        waterColor.x = (color >> 16 & 255) / 255.0;
+        waterColor.y = (color >> 8 & 255) / 255.0;
+        waterColor.z = (color & 255) / 255.0;
+        waterColor.w = (color >>> 24) / 255.0;
     }
 
     public override function update(): Void {
@@ -105,9 +105,9 @@ class WaterFall extends Process {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var value: Float = this.cx * 24;
+        var cxPx: Float = this.cx * 24;
         var value2: Float = this.lDisp.level.viewport.x + this.lDisp.level.viewport.wid * 0.5 - this.cx * 24;
-        this.x = value - value2 / this.speedPara;
+        this.x = cxPx - value2 / this.speedPara;
         var water: h2d.Bitmap = this.water;
         water.x = this.x;
         this.water.tile.setPosition(0, Std.int(this.ftime * -this.speedWater));
@@ -130,28 +130,28 @@ class WaterFall extends Process {
         if (flag) {
             var levelFx: Fx = this.lDisp.level.fx;
             var value4: Float = this.wid - 5.0;
-            var value5: Float = 5.0 + Math.random() * (value4 - 5.0);
+            var rand: Float = 5.0 + Math.random() * (value4 - 5.0);
             var max2: Float = Math.max(vp.realY - vp.hei * 0.5, this.ymin);
             var min2: Float = Math.min(200.0, this.ymax);
-            levelFx.waterfallDisp(this, value5, max2 + Math.random() * min2, this.displaceSb, this.ymax);
+            levelFx.waterfallDisp(this, rand, max2 + Math.random() * min2, this.displaceSb, this.ymax);
             var levelFx2: Fx = this.lDisp.level.fx;
             var value6: Float = this.wid - 5.0;
-            var value7: Float = 5.0 + Math.random() * (value6 - 5.0);
+            var rand2: Float = 5.0 + Math.random() * (value6 - 5.0);
             var max3: Float = Math.max(vp.realY - vp.hei * 0.5, this.ymin);
             var min3: Float = Math.min(200.0, this.ymax);
-            levelFx2.waterfallDisp(this, value7, max3 + Math.random() * min3, this.displaceSb, this.ymax);
+            levelFx2.waterfallDisp(this, rand2, max3 + Math.random() * min3, this.displaceSb, this.ymax);
             var levelFx3: Fx = this.lDisp.level.fx;
             var value8: Float = this.wid - 5.0;
-            var value9: Float = 5.0 + Math.random() * (value8 - 5.0);
+            var rand3: Float = 5.0 + Math.random() * (value8 - 5.0);
             var max4: Float = Math.max(vp.realY - vp.hei * 0.5, this.ymin);
             var min4: Float = Math.min(200.0, this.ymax);
-            levelFx3.waterfallDisp(this, value9, max4 + Math.random() * min4, this.displaceSb, this.ymax);
+            levelFx3.waterfallDisp(this, rand3, max4 + Math.random() * min4, this.displaceSb, this.ymax);
             var levelFx4: Fx = this.lDisp.level.fx;
             var waterfallWidth: Float = this.wid;
-            var value10: Float = Math.random() * waterfallWidth;
+            var rand4: Float = Math.random() * waterfallWidth;
             var max5: Float = Math.max(vp.realY - vp.hei * 0.5, this.ymin);
             var min5: Float = Math.min(100.0, this.ymax);
-            levelFx4.waterfallLine(this, value10, max5 + (-50.0 + Math.random() * (min5 - (cast -50))), this.addSb, this.ymax);
+            levelFx4.waterfallLine(this, rand4, max5 + (-50.0 + Math.random() * (min5 - (cast -50))), this.addSb, this.ymax);
         }
     }
 

@@ -91,10 +91,10 @@ class FlyingSword extends en.Pet {
         var commonProps3: Rows.ItemRowCommonProps;
         var item9: Rows.ItemRow2;
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/FlyingSword.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/FlyingSword.atlas");
         var dpRoomMainBack: Int = Const.DP_ROOM_MAIN_BACK;
         var enumParam: String = "atlas/FlyingSword0_n.png";
-        super.initSprite(get2, "idle", 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.FlyingSword0_n));
+        super.initSprite(lib, "idle", 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.FlyingSword0_n));
         this.spr.get_anim().registerStateAnim("walk", 1, null, function(): Bool {
         if (!this.aiLocked()) {
             return this.target == null && (this.parent.dx != 0.0 || this.parent.dy != 0.0) || this.isImpatient();
@@ -378,8 +378,8 @@ class FlyingSword extends en.Pet {
         if (target2 == null) {
             dir = this.dir;
         } else {
-            var value2: Float = this.cx + this.xr;
-            dir = ((target2.cx + target2.xr) * 24.0 < value2 * 24.0 ? -1 : 1);
+            var cellX: Float = this.cx + this.xr;
+            dir = ((target2.cx + target2.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
         }
         var dir4: Int = (dir >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != dir4) {
@@ -395,9 +395,9 @@ class FlyingSword extends en.Pet {
                 attack.interrupt();
                 return;
             }
-            var value4: Float = (this.cx + this.xr) * 24.0;
+            var xPx: Float = (this.cx + this.xr) * 24.0;
             var target3: Entity = this.target;
-            var value5: Float = target3.cx + target3.xr;
+            var targetCellX: Float = target3.cx + target3.xr;
             var dir2: Int = this.dir;
             if (this._baseInfCache == null) {
                 var item3: tool.InventItem = this.item;
@@ -409,10 +409,10 @@ class FlyingSword extends en.Pet {
                 itemData = this._baseInfCache;
             }
             var newX2: Array<Float> = newX;
-            newX2[0] = value4 + (value5 * 24.0 + dir2 * cast(itemData.props.offsetX, Float) * 24.0 - value4) * t;
-            var value6: Float = (this.cy + this.yr) * 24.0;
+            newX2[0] = xPx + (targetCellX * 24.0 + dir2 * cast(itemData.props.offsetX, Float) * 24.0 - xPx) * t;
+            var yPx: Float = (this.cy + this.yr) * 24.0;
             var target2: Entity = this.target;
-            var value7: Float = (target2.cy + target2.yr) * 24.0 - target2.hei * 0.5;
+            var targetCenterY: Float = (target2.cy + target2.yr) * 24.0 - target2.hei * 0.5;
             var dir3: Int = this.dir;
             if (this._baseInfCache == null) {
                 var item4: tool.InventItem = this.item;
@@ -424,7 +424,7 @@ class FlyingSword extends en.Pet {
                 itemData2 = this._baseInfCache;
             }
             var newY2: Array<Float> = newY;
-            newY2[0] = value6 + (value7 + dir3 * cast(itemData2.props.offsetY, Float) * 24.0 - value6) * t;
+            newY2[0] = yPx + (targetCenterY + dir3 * cast(itemData2.props.offsetY, Float) * 24.0 - yPx) * t;
             this.setPosPixel(newX[0], newY[0]);
         };
         attack.dynOnExecute = function(t: Float): Void {
@@ -769,37 +769,37 @@ class FlyingSword extends en.Pet {
                 if (item4._itemData == null) {
                     var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var kind3: tool.InventItemKind = item4.kind;
-                    var enumParam: String;
+                    var kindId: String;
                     switch (kind3) {
-                        case Weapon(enumParam1699):
-                            enumParam = enumParam1699;
-                        case Active(enumParam1700):
-                            enumParam = enumParam1700;
-                        case Talisman(enumParam1701):
-                            enumParam = enumParam1701;
-                        case BagItem(enumParam1702):
-                            enumParam = enumParam1702;
+                        case Weapon(id):
+                            kindId = id;
+                        case Active(id):
+                            kindId = id;
+                        case Talisman(id):
+                            kindId = id;
+                        case BagItem(id):
+                            kindId = id;
                         case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam1703):
-                            enumParam = enumParam1703;
-                        case PreciousLoot(enumParam1704):
-                            enumParam = enumParam1704;
-                        case Meta(enumParam1705):
-                            enumParam = enumParam1705;
-                        case Perk(enumParam1706):
-                            enumParam = enumParam1706;
-                        case Skin(enumParam1707):
-                            enumParam = enumParam1707;
-                        case Head(enumParam1708):
-                            enumParam = enumParam1708;
-                        case Aspect(enumParam1709):
-                            enumParam = enumParam1709;
-                        case BossRushStatueUnlock(enumParam1710):
-                            enumParam = enumParam1710;
+                            kindId = null;
+                        case Consumable(id):
+                            kindId = id;
+                        case PreciousLoot(id):
+                            kindId = id;
+                        case Meta(id):
+                            kindId = id;
+                        case Perk(id):
+                            kindId = id;
+                        case Skin(id):
+                            kindId = id;
+                        case Head(id):
+                            kindId = id;
+                        case Aspect(id):
+                            kindId = id;
+                        case BossRushStatueUnlock(id):
+                            kindId = id;
                     }
                     var byId2: haxe.ds.StringMap<Dynamic> = dataItem2.byId;
-                    item4._itemData = byId2.get(enumParam);
+                    item4._itemData = byId2.get(kindId);
                 }
                 itemData2 = (cast item4._itemData);
                 this._baseInfCache = itemData2;
@@ -814,37 +814,37 @@ class FlyingSword extends en.Pet {
                     if (item5._itemData == null) {
                         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var kind4: tool.InventItemKind = item5.kind;
-                        var enumParam: String;
+                        var kindId: String;
                         switch (kind4) {
-                            case Weapon(enumParam1711):
-                                enumParam = enumParam1711;
-                            case Active(enumParam1712):
-                                enumParam = enumParam1712;
-                            case Talisman(enumParam1713):
-                                enumParam = enumParam1713;
-                            case BagItem(enumParam1714):
-                                enumParam = enumParam1714;
+                            case Weapon(id):
+                                kindId = id;
+                            case Active(id):
+                                kindId = id;
+                            case Talisman(id):
+                                kindId = id;
+                            case BagItem(id):
+                                kindId = id;
                             case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam1715):
-                                enumParam = enumParam1715;
-                            case PreciousLoot(enumParam1716):
-                                enumParam = enumParam1716;
-                            case Meta(enumParam1717):
-                                enumParam = enumParam1717;
-                            case Perk(enumParam1718):
-                                enumParam = enumParam1718;
-                            case Skin(enumParam1719):
-                                enumParam = enumParam1719;
-                            case Head(enumParam1720):
-                                enumParam = enumParam1720;
-                            case Aspect(enumParam1721):
-                                enumParam = enumParam1721;
-                            case BossRushStatueUnlock(enumParam1722):
-                                enumParam = enumParam1722;
+                                kindId = null;
+                            case Consumable(id):
+                                kindId = id;
+                            case PreciousLoot(id):
+                                kindId = id;
+                            case Meta(id):
+                                kindId = id;
+                            case Perk(id):
+                                kindId = id;
+                            case Skin(id):
+                                kindId = id;
+                            case Head(id):
+                                kindId = id;
+                            case Aspect(id):
+                                kindId = id;
+                            case BossRushStatueUnlock(id):
+                                kindId = id;
                         }
                         var byId3: haxe.ds.StringMap<Dynamic> = dataItem3.byId;
-                        item5._itemData = byId3.get(enumParam);
+                        item5._itemData = byId3.get(kindId);
                     }
                     itemData3 = (cast item5._itemData);
                     this._baseInfCache = itemData3;
@@ -866,37 +866,37 @@ class FlyingSword extends en.Pet {
                             if (item7._itemData == null) {
                                 var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                                 var kind5: tool.InventItemKind = item7.kind;
-                                var enumParam: String;
+                                var kindId: String;
                                 switch (kind5) {
-                                    case Weapon(enumParam1723):
-                                        enumParam = enumParam1723;
-                                    case Active(enumParam1724):
-                                        enumParam = enumParam1724;
-                                    case Talisman(enumParam1725):
-                                        enumParam = enumParam1725;
-                                    case BagItem(enumParam1726):
-                                        enumParam = enumParam1726;
+                                    case Weapon(id):
+                                        kindId = id;
+                                    case Active(id):
+                                        kindId = id;
+                                    case Talisman(id):
+                                        kindId = id;
+                                    case BagItem(id):
+                                        kindId = id;
                                     case __D_Passive:
-                                        enumParam = null;
-                                    case Consumable(enumParam1727):
-                                        enumParam = enumParam1727;
-                                    case PreciousLoot(enumParam1728):
-                                        enumParam = enumParam1728;
-                                    case Meta(enumParam1729):
-                                        enumParam = enumParam1729;
-                                    case Perk(enumParam1730):
-                                        enumParam = enumParam1730;
-                                    case Skin(enumParam1731):
-                                        enumParam = enumParam1731;
-                                    case Head(enumParam1732):
-                                        enumParam = enumParam1732;
-                                    case Aspect(enumParam1733):
-                                        enumParam = enumParam1733;
-                                    case BossRushStatueUnlock(enumParam1734):
-                                        enumParam = enumParam1734;
+                                        kindId = null;
+                                    case Consumable(id):
+                                        kindId = id;
+                                    case PreciousLoot(id):
+                                        kindId = id;
+                                    case Meta(id):
+                                        kindId = id;
+                                    case Perk(id):
+                                        kindId = id;
+                                    case Skin(id):
+                                        kindId = id;
+                                    case Head(id):
+                                        kindId = id;
+                                    case Aspect(id):
+                                        kindId = id;
+                                    case BossRushStatueUnlock(id):
+                                        kindId = id;
                                 }
                                 var byId4: haxe.ds.StringMap<Dynamic> = dataItem4.byId;
-                                item7._itemData = byId4.get(enumParam);
+                                item7._itemData = byId4.get(kindId);
                             }
                             itemData4 = (cast item7._itemData);
                             this._baseInfCache = itemData4;
@@ -913,37 +913,37 @@ class FlyingSword extends en.Pet {
                     if (item8._itemData == null) {
                         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var kind6: tool.InventItemKind = item8.kind;
-                        var enumParam: String;
+                        var kindId: String;
                         switch (kind6) {
-                            case Weapon(enumParam1735):
-                                enumParam = enumParam1735;
-                            case Active(enumParam1736):
-                                enumParam = enumParam1736;
-                            case Talisman(enumParam1737):
-                                enumParam = enumParam1737;
-                            case BagItem(enumParam1738):
-                                enumParam = enumParam1738;
+                            case Weapon(id):
+                                kindId = id;
+                            case Active(id):
+                                kindId = id;
+                            case Talisman(id):
+                                kindId = id;
+                            case BagItem(id):
+                                kindId = id;
                             case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam1739):
-                                enumParam = enumParam1739;
-                            case PreciousLoot(enumParam1740):
-                                enumParam = enumParam1740;
-                            case Meta(enumParam1741):
-                                enumParam = enumParam1741;
-                            case Perk(enumParam1742):
-                                enumParam = enumParam1742;
-                            case Skin(enumParam1743):
-                                enumParam = enumParam1743;
-                            case Head(enumParam1744):
-                                enumParam = enumParam1744;
-                            case Aspect(enumParam1745):
-                                enumParam = enumParam1745;
-                            case BossRushStatueUnlock(enumParam1746):
-                                enumParam = enumParam1746;
+                                kindId = null;
+                            case Consumable(id):
+                                kindId = id;
+                            case PreciousLoot(id):
+                                kindId = id;
+                            case Meta(id):
+                                kindId = id;
+                            case Perk(id):
+                                kindId = id;
+                            case Skin(id):
+                                kindId = id;
+                            case Head(id):
+                                kindId = id;
+                            case Aspect(id):
+                                kindId = id;
+                            case BossRushStatueUnlock(id):
+                                kindId = id;
                         }
                         var byId5: haxe.ds.StringMap<Dynamic> = dataItem5.byId;
-                        item8._itemData = byId5.get(enumParam);
+                        item8._itemData = byId5.get(kindId);
                     }
                     itemData5 = (cast item8._itemData);
                     this._baseInfCache = itemData5;
@@ -956,37 +956,37 @@ class FlyingSword extends en.Pet {
                         if (item9._itemData == null) {
                             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                             var kind7: tool.InventItemKind = item9.kind;
-                            var enumParam: String;
+                            var kindId: String;
                             switch (kind7) {
-                                case Weapon(enumParam1747):
-                                    enumParam = enumParam1747;
-                                case Active(enumParam1748):
-                                    enumParam = enumParam1748;
-                                case Talisman(enumParam1749):
-                                    enumParam = enumParam1749;
-                                case BagItem(enumParam1750):
-                                    enumParam = enumParam1750;
+                                case Weapon(id):
+                                    kindId = id;
+                                case Active(id):
+                                    kindId = id;
+                                case Talisman(id):
+                                    kindId = id;
+                                case BagItem(id):
+                                    kindId = id;
                                 case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(enumParam1751):
-                                    enumParam = enumParam1751;
-                                case PreciousLoot(enumParam1752):
-                                    enumParam = enumParam1752;
-                                case Meta(enumParam1753):
-                                    enumParam = enumParam1753;
-                                case Perk(enumParam1754):
-                                    enumParam = enumParam1754;
-                                case Skin(enumParam1755):
-                                    enumParam = enumParam1755;
-                                case Head(enumParam1756):
-                                    enumParam = enumParam1756;
-                                case Aspect(enumParam1757):
-                                    enumParam = enumParam1757;
-                                case BossRushStatueUnlock(enumParam1758):
-                                    enumParam = enumParam1758;
+                                    kindId = null;
+                                case Consumable(id):
+                                    kindId = id;
+                                case PreciousLoot(id):
+                                    kindId = id;
+                                case Meta(id):
+                                    kindId = id;
+                                case Perk(id):
+                                    kindId = id;
+                                case Skin(id):
+                                    kindId = id;
+                                case Head(id):
+                                    kindId = id;
+                                case Aspect(id):
+                                    kindId = id;
+                                case BossRushStatueUnlock(id):
+                                    kindId = id;
                             }
                             var byId6: haxe.ds.StringMap<Dynamic> = dataItem6.byId;
-                            item9._itemData = byId6.get(enumParam);
+                            item9._itemData = byId6.get(kindId);
                         }
                         itemData6 = (cast item9._itemData);
                         this._baseInfCache = itemData6;
@@ -1336,17 +1336,17 @@ class FlyingSword extends en.Pet {
         if (this.cd != null) {
             var cd2: tool.Cooldown = this.cd;
             var frames: Float = Math.ffloor(time * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("noCombatCD"));
-            if (get2 == null || !(frames < get2.frames)) {
-                if (frames <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("noCombatCD"));
+            if (toolCdInst == null || !(frames < toolCdInst.frames)) {
+                if (frames <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd2.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd2.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(1268776960, frames);
@@ -1361,11 +1361,11 @@ class FlyingSword extends en.Pet {
     public function getRemainingTime(): Float {
         var frames: Float;
         if (this.cd != null) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("noCombatCD"));
-            if (get2 == null) {
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("noCombatCD"));
+            if (toolCdInst == null) {
                 frames = 0.0;
             } else {
-                frames = get2.frames;
+                frames = toolCdInst.frames;
             }
         } else {
             return 0.0;
@@ -1484,9 +1484,9 @@ class FlyingSword extends en.Pet {
                 cd3 = this.cd;
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(cast(textColor2, Int));
@@ -1565,12 +1565,12 @@ class FlyingSword extends en.Pet {
                                         n = (value > 0.0 ? 1 : -1);
                                         var value2: Float;
                                         value2 = 0.5 + (cat.dx + cat.bdx + (value < 0.0 ? -value : value)) * 5.0;
-                                        var value3: Float;
+                                        var absDiff: Float;
                                         if (cat.get_pf() == null) {
-                                            value3 = 0.0;
+                                            absDiff = 0.0;
                                         } else {
-                                            var value4: Float;
-                                            value4 = cat.cx + cat.xr;
+                                            var catCellX: Float;
+                                            catCellX = cat.cx + cat.xr;
                                             var left: Int;
                                             if (n == -1) {
                                                 left = cat.get_pf().left;
@@ -1579,11 +1579,11 @@ class FlyingSword extends en.Pet {
                                                 pf = cat.get_pf();
                                                 left = pf.left + pf.wid - 1 + 1;
                                             }
-                                            var value5: Float;
-                                            value5 = value4 - left;
-                                            value3 = (value5 < 0.0 ? -value5 : value5);
+                                            var diff: Float;
+                                            diff = catCellX - left;
+                                            absDiff = (diff < 0.0 ? -diff : diff);
                                         }
-                                        if (value2 < value3) {
+                                        if (value2 < absDiff) {
                                             cat.bump(value, -0.4, true);
                                         }
                                     }
@@ -1601,7 +1601,7 @@ class FlyingSword extends en.Pet {
     }
 
     public override function initTarget(): Void {
-        var enumParam: String;
+        var kindId: String;
         var itemData: Rows.ItemRow2;
         var item4: en.Mob;
         var flag: Bool;
@@ -1609,7 +1609,7 @@ class FlyingSword extends en.Pet {
         var life: Int;
         var item9: en.Mob;
         var parent2: Entity;
-        var value: Float;
+        var distSq: Float;
         var cx3: Int;
         var cx2: Float;
         var xr2: Float;
@@ -1657,8 +1657,8 @@ class FlyingSword extends en.Pet {
         var value14: Float;
         var wid15: Int;
         var y2: Float;
-        var value15: Float;
-        var value16: Float;
+        var diff: Float;
+        var absDiff: Float;
         var hei7: Int;
         var flag26: Bool;
         var item16: en.Mob;
@@ -1693,7 +1693,7 @@ class FlyingSword extends en.Pet {
         dh.remove(function(item9) {
             parent2 = this.parent;
             if (item9 == null) {
-                value = 99999.0;
+                distSq = 99999.0;
             } else {
                 cx3 = parent2.cx;
                 cx2 = parent2.cx;
@@ -1715,77 +1715,77 @@ class FlyingSword extends en.Pet {
                 value6 = cy5 + item9.yr;
                 hei3 = item9.hei;
                 value7 = value6 - 0.020833333333333332 * item9.hei;
-                value = value3 * value3 + (value5 - value7) * (value5 - value7);
+                distSq = value3 * value3 + (value5 - value7) * (value5 - value7);
             }
-            return value > cast(range, Float) * cast(range, Float);
+            return distSq > cast(range, Float) * cast(range, Float);
         });
         dh.remove(function(item11) {
             parent3 = this.parent;
-            var tr0_var9: level.LevelMap;
-            var tr0_var129: level.LevelMap;
-            var tr0_var16: level.LevelMap;
-            var tr0_var215: level.LevelMap;
-            var tr0_var41: level.LevelTypes.SpotFlags;
-            var tr0_var231: level.LevelMap;
-            var tr0_var35: level.LevelMap;
-            var tr0_var322: level.LevelMap;
-            var tr0_var332: level.LevelTypes.SpotFlags;
+            var levelMap: level.LevelMap;
+            var levelMap2: level.LevelMap;
+            var levelMap3: level.LevelMap;
+            var levelMap4: level.LevelMap;
+            var fastSpot: level.LevelTypes.SpotFlags;
+            var levelMap5: level.LevelMap;
+            var levelMap6: level.LevelMap;
+            var levelMap7: level.LevelMap;
+            var fastSpot2: level.LevelTypes.SpotFlags;
             var tr0_var354: Int;
-            var tr0_var364: level.LevelMap;
-            var tr0_var397: level.LevelMap;
-            var tr0_var451: level.LevelMap;
-            var tr0_var461: level.LevelTypes.SpotFlags;
-            var tr0_var480: level.LevelMap;
-            var tr0_var516: level.LevelMap;
-            var tr0_var573: level.LevelMap;
-            var tr0_var584: level.LevelTypes.SpotFlags;
+            var levelMap8: level.LevelMap;
+            var levelMap9: level.LevelMap;
+            var levelMap10: level.LevelMap;
+            var fastSpot3: level.LevelTypes.SpotFlags;
+            var levelMap11: level.LevelMap;
+            var levelMap12: level.LevelMap;
+            var levelMap13: level.LevelMap;
+            var fastSpot4: level.LevelTypes.SpotFlags;
             var tr0_var615: Int;
 
             var tr0_rtLimit0:Null<Int> = null;
             var tr0_rtOwner0:Entity = parent3;
-            var tr0_var13: Bool;
+            var hasColl: Bool;
             if (Std.is(item11, en.inter.Door) || Std.is(item11, en.active.EtheralDoorSocle)) {
                 if (parent3._level == null) {
-                    tr0_var9 = null;
+                    levelMap = null;
                 } else {
-                    tr0_var9 = parent3._level.map;
+                    levelMap = parent3._level.map;
                 }
                 var tr0_eCx: Int = item11.cx;
                 var tr0_eCy: Int = item11.cy;
-                tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
             } else {
-                tr0_var13 = false;
+                hasColl = false;
             }
-            if (tr0_var13) {
+            if (hasColl) {
                 tr0_var361_2 = parent3.sightCheckCase(item11.cx - 1, item11.cy, (null : Null<Int>)) || parent3.sightCheckCase(item11.cx + 1, item11.cy, (null : Null<Int>));
             } else {
-                var tr0_var95: Int = Std.int((parent3.cx + parent3.xr) * 24.0 / 24.0);
-                var tr0_var106: Int = Std.int(((parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5) / 24.0);
-                var tr0_var115: Int = Std.int((item11.cx + item11.xr) * 24.0 / 24.0);
-                var tr0_var126: Int = Std.int(((item11.cy + item11.yr) * 24.0 - item11.hei * 0.5) / 24.0);
+                var parentCx: Int = Std.int((parent3.cx + parent3.xr) * 24.0 / 24.0);
+                var parentCenterCy: Int = Std.int(((parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5) / 24.0);
+                var targetCx: Int = Std.int((item11.cx + item11.xr) * 24.0 / 24.0);
+                var targetCenterCy: Int = Std.int(((item11.cy + item11.yr) * 24.0 - item11.hei * 0.5) / 24.0);
                 if (tr0_rtLimit0 != null) {
-                    var tr0_var127: Int = tr0_var95;
-                    var tr0_var29: Int = tr0_var106;
-                    var tr0_var30: Int = tr0_var115;
-                    var tr0_var31: Int = tr0_var126;
+                    var tr0_var127: Int = parentCx;
+                    var tr0_var29: Int = parentCenterCy;
+                    var tr0_var30: Int = targetCx;
+                    var tr0_var31: Int = targetCenterCy;
                     if ((parent3 : Entity)._level == null) {
-                        tr0_var129 = null;
+                        levelMap2 = null;
                     } else {
-                        tr0_var129 = (parent3 : Entity)._level.map;
+                        levelMap2 = (parent3 : Entity)._level.map;
                     }
                     var tr0_var37: Bool;
-                    if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                    if (!(parentCx >= 0 && parentCx < levelMap2.wid && parentCenterCy >= 0 && parentCenterCy < levelMap2.hei) || levelMap2.hasColl(parentCx, parentCenterCy) && levelMap2.collisions[parentCx + parentCenterCy * levelMap2.wid] & 4 == 0) {
                         if (true) {
                             if ((parent3 : Entity)._level == null) {
-                                tr0_var16 = null;
+                                levelMap3 = null;
                             } else {
-                                tr0_var16 = (parent3 : Entity)._level.map;
+                                levelMap3 = (parent3 : Entity)._level.map;
                             }
-                            if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                    if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                        var tr0_rtIndex = tr0_var106 - 1;
-                                        tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                            if (parentCx >= 0 && parentCx < levelMap3.wid && parentCenterCy >= 0 && parentCenterCy < levelMap3.hei) {
+                                if (levelMap3.collisions[parentCx + parentCenterCy * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(parentCx, parentCenterCy + 1)) {
+                                        var tr0_rtIndex = parentCenterCy - 1;
+                                        tr0_var37 = parentCx >= 0 && parentCx < levelMap3.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap3.hei && levelMap3.collisions[parentCx + (tr0_rtIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         tr0_var37 = true;
                                     }
@@ -1804,17 +1804,17 @@ class FlyingSword extends en.Pet {
                     var tr0_var40: Bool;
                     if (!tr0_var37) {
                         if ((parent3 : Entity)._level == null) {
-                            tr0_var215 = null;
+                            levelMap4 = null;
                         } else {
-                            tr0_var215 = (parent3 : Entity)._level.map;
+                            levelMap4 = (parent3 : Entity)._level.map;
                         }
                         var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                        var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                        if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                        var cellIdx: Int = parentCx + parentCenterCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             tr0_var40 = false;
                         } else {
-                            tr0_var41 = tr0_var215.fastSpots[tr0_var220];
-                            if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                            fastSpot = levelMap4.fastSpots[cellIdx];
+                            if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                         }
                     } else {
                         tr0_var40 = true;
@@ -1822,23 +1822,23 @@ class FlyingSword extends en.Pet {
                     var tr0_var341: Bool;
                     if (tr0_var40) {
                         if ((parent3 : Entity)._level == null) {
-                            tr0_var231 = null;
+                            levelMap5 = null;
                         } else {
-                            tr0_var231 = (parent3 : Entity)._level.map;
+                            levelMap5 = (parent3 : Entity)._level.map;
                         }
                         var tr0_var44: Bool;
-                        if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                        if (!(targetCx >= 0 && targetCx < levelMap5.wid && targetCenterCy >= 0 && targetCenterCy < levelMap5.hei) || levelMap5.hasColl(targetCx, targetCenterCy) && levelMap5.collisions[targetCx + targetCenterCy * levelMap5.wid] & 4 == 0) {
                             if (true) {
                                 if ((parent3 : Entity)._level == null) {
-                                    tr0_var35 = null;
+                                    levelMap6 = null;
                                 } else {
-                                    tr0_var35 = (parent3 : Entity)._level.map;
+                                    levelMap6 = (parent3 : Entity)._level.map;
                                 }
-                                if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                    if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                        if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                            var tr0_rtIndex = tr0_var126 - 1;
-                                            tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                if (targetCx >= 0 && targetCx < levelMap6.wid && targetCenterCy >= 0 && targetCenterCy < levelMap6.hei) {
+                                    if (levelMap6.collisions[targetCx + targetCenterCy * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(targetCx, targetCenterCy + 1)) {
+                                            var tr0_rtIndex = targetCenterCy - 1;
+                                            tr0_var44 = targetCx >= 0 && targetCx < levelMap6.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap6.hei && levelMap6.collisions[targetCx + (tr0_rtIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             tr0_var44 = true;
                                         }
@@ -1857,17 +1857,17 @@ class FlyingSword extends en.Pet {
                         var tr0_var45: Bool;
                         if (!tr0_var44) {
                             if ((parent3 : Entity)._level == null) {
-                                tr0_var322 = null;
+                                levelMap7 = null;
                             } else {
-                                tr0_var322 = (parent3 : Entity)._level.map;
+                                levelMap7 = (parent3 : Entity)._level.map;
                             }
                             var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                            var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                            if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                            var cellIdx: Int = targetCx + targetCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 tr0_var45 = false;
                             } else {
-                                tr0_var332 = tr0_var322.fastSpots[tr0_var327];
-                                if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                fastSpot2 = levelMap7.fastSpots[cellIdx];
+                                if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                             }
                         } else {
                             tr0_var45 = true;
@@ -1879,16 +1879,16 @@ class FlyingSword extends en.Pet {
                     if (tr0_var341) {
                         tr0_var361_2 = false;
                     } else {
-                        var tr0_var344: Int = tr0_var126 - tr0_var106;
-                        var tr0_var345: Int = tr0_var115 - tr0_var95;
-                        var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                        var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                        var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                        var diff: Int = targetCenterCy - parentCenterCy;
+                        var diff2: Int = targetCx - parentCx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var tr0_var350: Bool = absDiff > absDiff2;
                         if (tr0_var350) {
-                            tr0_var127 = tr0_var106;
-                            tr0_var29 = tr0_var95;
-                            tr0_var30 = tr0_var126;
-                            tr0_var31 = tr0_var115;
+                            tr0_var127 = parentCenterCy;
+                            tr0_var29 = parentCx;
+                            tr0_var30 = targetCenterCy;
+                            tr0_var31 = targetCx;
                         }
                         if (tr0_var30 < tr0_var127) {
                             var tr0_var351: Int = tr0_var127;
@@ -1898,34 +1898,34 @@ class FlyingSword extends en.Pet {
                             tr0_var29 = tr0_var31;
                             tr0_var31 = tr0_var352;
                         }
-                        var tr0_var353: Int = tr0_var30 - tr0_var127;
-                        var tr0_var354: Int = tr0_var31 - tr0_var29;
-                        var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                        var tr0_var356: Int = Math.floor(tr0_var356T);
-                        var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                        var diff3: Int = tr0_var30 - tr0_var127;
+                        var diff4: Int = tr0_var31 - tr0_var29;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var tr0_var360: Int = Math.floor(diff3 / 2.0);
                         var tr0_var49: Int = tr0_var29;
                         var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                         var tr0_var361: Bool = true;
                         if (tr0_var350) {
-                            for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
+                            for (i in tr0_var127...(tr0_var30 + 1)) {
                                 if (tr0_rtOwner0._level == null) {
-                                    tr0_var364 = null;
+                                    levelMap8 = null;
                                 } else {
-                                    tr0_var364 = tr0_rtOwner0._level.map;
+                                    levelMap8 = tr0_rtOwner0._level.map;
                                 }
                                 var tr0_var58: Bool;
-                                if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                     if (true) {
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var397 = null;
+                                            levelMap9 = null;
                                         } else {
-                                            tr0_var397 = tr0_rtOwner0._level.map;
+                                            levelMap9 = tr0_rtOwner0._level.map;
                                         }
-                                        if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                            if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                    var tr0_rtIndex = tr0_var362 - 1;
-                                                    tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                        if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                            if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
+                                                if (levelMap9.hasColl(tr0_var49, i + 1)) {
+                                                    var tr0_rtIndex = i - 1;
+                                                    tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap9.hei && levelMap9.collisions[tr0_var49 + (tr0_rtIndex) * levelMap9.wid] & 512 != 0;
                                                 } else {
                                                     tr0_var58 = true;
                                                 }
@@ -1944,17 +1944,17 @@ class FlyingSword extends en.Pet {
                                 var tr0_var60: Bool;
                                 if (!tr0_var58) {
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var451 = null;
+                                        levelMap10 = null;
                                     } else {
-                                        tr0_var451 = tr0_rtOwner0._level.map;
+                                        levelMap10 = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                    var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                    if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                    var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         tr0_var60 = false;
                                     } else {
-                                        tr0_var461 = tr0_var451.fastSpots[tr0_var456];
-                                        if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                        fastSpot3 = levelMap10.fastSpots[cellIdx];
+                                        if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                     }
                                 } else {
                                     tr0_var60 = true;
@@ -1963,33 +1963,33 @@ class FlyingSword extends en.Pet {
                                     tr0_var361 = false;
                                     break;
                                 }
-                                var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                tr0_var360 = tr0_var471;
-                                if (tr0_var471 < 0) {
+                                var diff: Int = tr0_var360 - absDiff4;
+                                tr0_var360 = diff;
+                                if (diff < 0) {
                                     tr0_var49 += tr0_var50;
-                                    tr0_var360 += tr0_var353;
+                                    tr0_var360 += diff3;
                                 }
                             }
                         } else {
-                            for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
+                            for (i in tr0_var127...(tr0_var30 + 1)) {
                                 if (tr0_rtOwner0._level == null) {
-                                    tr0_var480 = null;
+                                    levelMap11 = null;
                                 } else {
-                                    tr0_var480 = tr0_rtOwner0._level.map;
+                                    levelMap11 = tr0_rtOwner0._level.map;
                                 }
                                 var tr0_var571: Bool;
-                                if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                     if (true) {
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var516 = null;
+                                            levelMap12 = null;
                                         } else {
-                                            tr0_var516 = tr0_rtOwner0._level.map;
+                                            levelMap12 = tr0_rtOwner0._level.map;
                                         }
-                                        if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                            if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                        if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
+                                            if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
+                                                if (levelMap12.hasColl(i, tr0_var49 + 1)) {
                                                     var tr0_rtIndex = tr0_var49 - 1;
-                                                    tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                    tr0_var571 = i >= 0 && i < levelMap12.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap12.hei && levelMap12.collisions[i + (tr0_rtIndex) * levelMap12.wid] & 512 != 0;
                                                 } else {
                                                     tr0_var571 = true;
                                                 }
@@ -2008,17 +2008,17 @@ class FlyingSword extends en.Pet {
                                 var tr0_var581: Bool;
                                 if (!tr0_var571) {
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var573 = null;
+                                        levelMap13 = null;
                                     } else {
-                                        tr0_var573 = tr0_rtOwner0._level.map;
+                                        levelMap13 = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                    var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                    if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                    var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         tr0_var581 = false;
                                     } else {
-                                        tr0_var584 = tr0_var573.fastSpots[tr0_var578];
-                                        if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                        fastSpot4 = levelMap13.fastSpots[cellIdx];
+                                        if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                     }
                                 } else {
                                     tr0_var581 = true;
@@ -2027,35 +2027,35 @@ class FlyingSword extends en.Pet {
                                     tr0_var361 = false;
                                     break;
                                 }
-                                var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                tr0_var360 = tr0_var594;
-                                if (tr0_var594 < 0) {
+                                var diff: Int = tr0_var360 - absDiff4;
+                                tr0_var360 = diff;
+                                if (diff < 0) {
                                     tr0_var49 += tr0_var50;
-                                    tr0_var360 += tr0_var353;
+                                    tr0_var360 += diff3;
                                 }
                             }
                         }
                         tr0_var361_2 = tr0_var361;
                     }
                 } else {
-                    var tr0_var598: Int = tr0_var95;
-                    var tr0_var599: Int = tr0_var106;
-                    var tr0_var600: Int = tr0_var115;
-                    var tr0_var601: Int = tr0_var126;
+                    var tr0_var598: Int = parentCx;
+                    var tr0_var599: Int = parentCenterCy;
+                    var tr0_var600: Int = targetCx;
+                    var tr0_var601: Int = targetCenterCy;
                     var tr0_var61: ((Int, Int) -> Bool) = (true ? parent3.isPositionEmptyWithoutOneWay : parent3.isPositionEmpty);
-                    if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                    if (!(tr0_var61(parentCx, parentCenterCy) && tr0_var61(targetCx, targetCenterCy))) {
                         tr0_var361_2 = false;
                     } else {
-                        var tr0_var605: Int = tr0_var126 - tr0_var106;
-                        var tr0_var606: Int = tr0_var115 - tr0_var95;
-                        var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                        var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                        var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                        var diff: Int = targetCenterCy - parentCenterCy;
+                        var diff2: Int = targetCx - parentCx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var tr0_var611: Bool = absDiff > absDiff2;
                         if (tr0_var611) {
-                            tr0_var598 = tr0_var106;
-                            tr0_var599 = tr0_var95;
-                            tr0_var600 = tr0_var126;
-                            tr0_var601 = tr0_var115;
+                            tr0_var598 = parentCenterCy;
+                            tr0_var599 = parentCx;
+                            tr0_var600 = targetCenterCy;
+                            tr0_var601 = targetCx;
                         }
                         if (tr0_var600 < tr0_var598) {
                             var tr0_var612: Int = tr0_var598;
@@ -2065,38 +2065,38 @@ class FlyingSword extends en.Pet {
                             tr0_var599 = tr0_var601;
                             tr0_var601 = tr0_var613;
                         }
-                        var tr0_var614: Int = tr0_var600 - tr0_var598;
-                        var tr0_var615: Int = tr0_var601 - tr0_var599;
-                        var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                        var tr0_var619: Int = Math.floor(tr0_var619T);
-                        var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                        var diff3: Int = tr0_var600 - tr0_var598;
+                        var diff4: Int = tr0_var601 - tr0_var599;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var tr0_var623: Int = Math.floor(diff3 / 2.0);
                         var tr0_var624: Int = tr0_var599;
                         var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                         var tr0_var626: Bool = true;
                         if (tr0_var611) {
-                            for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                if (!tr0_var61(tr0_var624, tr0_var630)) {
+                            for (i in tr0_var598...(tr0_var600 + 1)) {
+                                if (!tr0_var61(tr0_var624, i)) {
                                     tr0_var626 = false;
                                     break;
                                 }
-                                var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                tr0_var623 = tr0_var633;
-                                if (tr0_var633 < 0) {
+                                var diff: Int = tr0_var623 - absDiff4;
+                                tr0_var623 = diff;
+                                if (diff < 0) {
                                     tr0_var624 += tr0_var625;
-                                    tr0_var623 += tr0_var614;
+                                    tr0_var623 += diff3;
                                 }
                             }
                         } else {
-                            for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                if (!tr0_var61(tr0_var640, tr0_var624)) {
+                            for (i in tr0_var598...(tr0_var600 + 1)) {
+                                if (!tr0_var61(i, tr0_var624)) {
                                     tr0_var626 = false;
                                     break;
                                 }
-                                var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                tr0_var623 = tr0_var643;
-                                if (tr0_var643 < 0) {
+                                var diff: Int = tr0_var623 - absDiff4;
+                                tr0_var623 = diff;
+                                if (diff < 0) {
                                     tr0_var624 += tr0_var625;
-                                    tr0_var623 += tr0_var614;
+                                    tr0_var623 += diff3;
                                 }
                             }
                         }
@@ -2123,9 +2123,9 @@ class FlyingSword extends en.Pet {
                 item14 = this.item;
                 if (item14._itemData == null) {
                     dataItem2 = Data.item;
-                    enumParam = item14.getKindId();
+                    kindId = item14.getKindId();
                     byId = dataItem2.byId;
-                    item14._itemData = dataItem2.byId.get(enumParam);
+                    item14._itemData = dataItem2.byId.get(kindId);
                 }
                 itemData2 = (cast item14._itemData);
                 this._baseInfCache = itemData2;
@@ -2140,10 +2140,10 @@ class FlyingSword extends en.Pet {
             wid15 = viewport.wid;
             if ((viewport.wid >> 1) + propsLimit >= value14) {
                 y2 = viewport.y;
-                value15 = value12 - viewport.y;
-                value16 = (value15 < 0.0 ? -value15 : value15);
+                diff = value12 - viewport.y;
+                absDiff = (diff < 0.0 ? -diff : diff);
                 hei7 = viewport.hei;
-                flag26 = value16 <= (viewport.hei >> 1) + propsLimit;
+                flag26 = absDiff <= (viewport.hei >> 1) + propsLimit;
             } else {
                 flag26 = false;
             }
@@ -2165,7 +2165,7 @@ class FlyingSword extends en.Pet {
         return true;
     }
 
-    public override function fixedUpdate(): Void { var impatientDeck: Array<String>; var item3: tool.InventItem; var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>; var kind2: tool.InventItemKind; var enumParam: String; var itemData: Rows.ItemRow2; var flag: Bool; var flag2: Bool; var dist: Float; var value: Float; var value2: Float; var value3: Float; var item4: tool.InventItem; var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>; var kind3: tool.InventItemKind; var itemData2: Rows.ItemRow2; var item5: tool.InventItem; var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>; var kind4: tool.InventItemKind; var itemData3: Rows.ItemRow2; var item6: tool.InventItem; var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>; var kind5: tool.InventItemKind; var itemData4: Rows.ItemRow2; if ((this.cd == null || !this.cd.has("buffed")) && !this.cd.has("punchlineCD")) { if (this.isImpatient() && (this.cd == null || !this.cd.has("buffed"))) { impatientDeck = cast this.impatientDeck; } else { impatientDeck = cast this.smallTalkDeck; } this.swordSay(impatientDeck); } if (this.cd != null && this.cd.has("buffed")) { var parent2: Entity = this.parent; var parent3: Entity = this.parent; super.setPosPixel((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5); } super.fixedUpdate(); if (this.aiLocked()) { return; } if (this.target != null) { var countAffect: Int = this.target.countAffect(126); if (this._baseInfCache == null) { item3 = this.item; itemData = (cast item3.getItemData()); this._baseInfCache = itemData; } else { itemData = this._baseInfCache; } flag = countAffect >= cast(itemData.props.maxNumberOfMarks, Int); } else { flag = false; } if (flag) { this.initTarget(); } if (this.target != null) { var target: Entity = this.target; flag2 = target.life > 0 && !target.destroyed; } else { flag2 = false; } if (flag2) { this.updateAttack(); return; } if (this.target == null && (!this.move.hasTarget() || this.target == null && (this.parent.dx != 0.0 || this.parent.dy != 0.0))) { var parent5: Entity = this.parent; if (parent5 == null) { dist = 99999.0; } else { if (parent5 == null) { value = 99999.0; } else { value2 = this.cx + this.xr - (parent5.cx + parent5.xr); value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent5.cy + parent5.yr - 0.020833333333333332 * parent5.hei); value = value2 * value2 + value3 * value3; } dist = Math.sqrt(value); } if (this._baseInfCache == null) { item4 = this.item; itemData2 = (cast item4.getItemData()); this._baseInfCache = itemData2; } else { itemData2 = this._baseInfCache; } var t: Float = dist / cast(itemData2.props.distance, Float); if (this._baseInfCache == null) { item5 = this.item; itemData3 = (cast item5.getItemData()); this._baseInfCache = itemData3; } else { itemData3 = this._baseInfCache; } var propsSpeed: Float = cast(itemData3.props.speed, Float); if (this._baseInfCache == null) { item6 = this.item; itemData4 = (cast item6.getItemData()); this._baseInfCache = itemData4; } else { itemData4 = this._baseInfCache; } this.move.speed = propsSpeed + (cast(itemData4.props.speed2, Float) - propsSpeed) * t; var parent6: Entity = this.parent; var parent4: Entity = this.parent; this.move.gotoPixel((parent6.cx + parent6.xr) * 24.0 - this.parent.dir * this.offsetX, (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5 + this.offsetY); } this.move.update(); if (this.dx < 0.0) { var dir: Int = -1; if (this.onDirChange != null && this.dir != dir) { this.onDirChange(dir); } @:bypassAccessor this.dir = dir; } else { if (this.dx > 0.0) { var dir: Int = 1; if (this.onDirChange != null && this.dir != dir) { this.onDirChange(dir); } @:bypassAccessor this.dir = dir; } } }
+    public override function fixedUpdate(): Void { var impatientDeck: Array<String>; var item3: tool.InventItem; var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>; var kind2: tool.InventItemKind; var enumParam: String; var itemData: Rows.ItemRow2; var flag: Bool; var flag2: Bool; var dist: Float; var distSq: Float; var dx: Float; var centerY: Float; var item4: tool.InventItem; var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>; var kind3: tool.InventItemKind; var itemData2: Rows.ItemRow2; var item5: tool.InventItem; var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>; var kind4: tool.InventItemKind; var itemData3: Rows.ItemRow2; var item6: tool.InventItem; var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>; var kind5: tool.InventItemKind; var itemData4: Rows.ItemRow2; if ((this.cd == null || !this.cd.has("buffed")) && !this.cd.has("punchlineCD")) { if (this.isImpatient() && (this.cd == null || !this.cd.has("buffed"))) { impatientDeck = cast this.impatientDeck; } else { impatientDeck = cast this.smallTalkDeck; } this.swordSay(impatientDeck); } if (this.cd != null && this.cd.has("buffed")) { var parent2: Entity = this.parent; var parent3: Entity = this.parent; super.setPosPixel((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5); } super.fixedUpdate(); if (this.aiLocked()) { return; } if (this.target != null) { var countAffect: Int = this.target.countAffect(126); if (this._baseInfCache == null) { item3 = this.item; itemData = (cast item3.getItemData()); this._baseInfCache = itemData; } else { itemData = this._baseInfCache; } flag = countAffect >= cast(itemData.props.maxNumberOfMarks, Int); } else { flag = false; } if (flag) { this.initTarget(); } if (this.target != null) { var target: Entity = this.target; flag2 = target.life > 0 && !target.destroyed; } else { flag2 = false; } if (flag2) { this.updateAttack(); return; } if (this.target == null && (!this.move.hasTarget() || this.target == null && (this.parent.dx != 0.0 || this.parent.dy != 0.0))) { var parent5: Entity = this.parent; if (parent5 == null) { dist = 99999.0; } else { if (parent5 == null) { distSq = 99999.0; } else { dx = this.cx + this.xr - (parent5.cx + parent5.xr); centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (parent5.cy + parent5.yr - 0.020833333333333332 * parent5.hei); distSq = dx * dx + centerY * centerY; } dist = Math.sqrt(distSq); } if (this._baseInfCache == null) { item4 = this.item; itemData2 = (cast item4.getItemData()); this._baseInfCache = itemData2; } else { itemData2 = this._baseInfCache; } var t: Float = dist / cast(itemData2.props.distance, Float); if (this._baseInfCache == null) { item5 = this.item; itemData3 = (cast item5.getItemData()); this._baseInfCache = itemData3; } else { itemData3 = this._baseInfCache; } var propsSpeed: Float = cast(itemData3.props.speed, Float); if (this._baseInfCache == null) { item6 = this.item; itemData4 = (cast item6.getItemData()); this._baseInfCache = itemData4; } else { itemData4 = this._baseInfCache; } this.move.speed = propsSpeed + (cast(itemData4.props.speed2, Float) - propsSpeed) * t; var parent6: Entity = this.parent; var parent4: Entity = this.parent; this.move.gotoPixel((parent6.cx + parent6.xr) * 24.0 - this.parent.dir * this.offsetX, (parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5 + this.offsetY); } this.move.update(); if (this.dx < 0.0) { var dir: Int = -1; if (this.onDirChange != null && this.dir != dir) { this.onDirChange(dir); } @:bypassAccessor this.dir = dir; } else { if (this.dx > 0.0) { var dir: Int = 1; if (this.onDirChange != null && this.dir != dir) { this.onDirChange(dir); } @:bypassAccessor this.dir = dir; } } }
 
     public function updateAttack(): Void {
         if (this.currentAttackId < 0) {
@@ -2331,7 +2331,7 @@ class FlyingSword extends en.Pet {
     }
 
     public function initReplacedWeapon(): Void {
-        var flag: Bool;
+        var hasAmmo: Bool;
         var maxAmmo2: Int;
         var maxAmmo3: Int;
         if (this.replacedWeaponItem == null) {
@@ -2353,11 +2353,11 @@ class FlyingSword extends en.Pet {
             flag2 = replacedWeaponItem.getKindId() != null;
         }
         if (flag2) {
-            flag = replacedWeaponItem.getItemData().commonProps.ammo != null;
+            hasAmmo = replacedWeaponItem.getItemData().commonProps.ammo != null;
         } else {
-            flag = false;
+            hasAmmo = false;
         }
-        if (flag) {
+        if (hasAmmo) {
             var maxAmmo: Int = replacedWeaponItem.getMaxAmmo();
             if (ammo < 0) {
                 maxAmmo2 = 0;
@@ -2490,9 +2490,9 @@ class FlyingSword extends en.Pet {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -2512,9 +2512,9 @@ class FlyingSword extends en.Pet {
                     cd3 = this.cd;
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
-                    var get5: tool.Cooldown.ToolCdInst;
-                    get5 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                    var frames: Float = (get5 == null ? 0.0 : get5.frames);
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                     cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd4.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
@@ -2531,9 +2531,9 @@ class FlyingSword extends en.Pet {
                         cd5 = this.cd;
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
-                        var get7: tool.Cooldown.ToolCdInst;
-                        get7 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames2: Float = (get7 == null ? 0.0 : get7.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames2: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd5.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -2549,9 +2549,9 @@ class FlyingSword extends en.Pet {
                         cd7 = this.cd;
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
-                        var get9: tool.Cooldown.ToolCdInst;
-                        get9 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                        var frames3: Float = (get9 == null ? 0.0 : get9.frames);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                        var frames3: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                         cd7.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -2569,7 +2569,7 @@ class FlyingSword extends en.Pet {
                 this.spr.get_anim().play("atkB", null, null).onEnd(function() {
         var arg0Cd: tool.Cooldown;
         var arg0Cd2: tool.Cooldown;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames4: Float;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, 1, null);
         atk.addTags([3, 7, 8, 9, 6, 10, 11, 12, 16]);
@@ -2580,11 +2580,11 @@ class FlyingSword extends en.Pet {
             if (this.lastSay != null) {
                 arg0Cd = this.cd;
                 arg0Cd2 = this.cd;
-                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                if (get2 == null) {
+                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                if (toolCdInst == null) {
                     frames4 = 0.0;
                 } else {
-                    frames4 = get2.frames;
+                    frames4 = toolCdInst.frames;
                 }
                 arg0Cd.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * arg0Cd2.baseFps, false);
                 this.lastSay.hideBg();

@@ -129,8 +129,8 @@ class HeavyTurret extends en.active.Turret {
     public override function initStats(): Void {
         super.initStats();
         this.rangeCase = Std.int(cast 11);
-        var n: Int = this.rangeCase + 1;
-        for (x in -this.rangeCase...n) {
+        var nextRangeCase: Int = this.rangeCase + 1;
+        for (x in -this.rangeCase...nextRangeCase) {
             super.addActiveCell(x, -1);
             super.addActiveCell(x, 0);
             super.addActiveCell(x, 1);
@@ -193,7 +193,7 @@ class HeavyTurret extends en.active.Turret {
     public override function shoot(e: Entity): Void {
         var propsDps2: Float;
         var value: Float;
-        var value2: Float;
+        var propsDps4: Float;
         var itemData: Rows.ItemRow2;
         super.shoot(e);
         var sdir: Int = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1));
@@ -245,8 +245,8 @@ class HeavyTurret extends en.active.Turret {
                                     value = 0.9 + rand.rand() * 0.20000000000000007;
                                 }
                                 var value5: Float = propsDp * value;
-                                value2 = (Type.typeof(propsDps3[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
-                                propsDps2 = value2;
+                                propsDps4 = (Type.typeof(propsDps3[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
+                                propsDps2 = propsDps4;
                             }
                         } else {
                             if (flag) {

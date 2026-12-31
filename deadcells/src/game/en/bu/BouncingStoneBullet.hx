@@ -295,17 +295,17 @@ class BouncingStoneBullet extends en.Bullet {
         b.splitCount = this.splitCount + 1;
         var bCd: tool.Cooldown = b.cd;
         var frames: Float = Math.ffloor(0.5 * b.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = bCd.fastCheck.get(bCd.key("justSplitted"));
-        if (get2 == null || !(frames < get2.frames) || !false) {
-            if (frames <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    bCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    bCd.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = bCd.fastCheck.get(bCd.key("justSplitted"));
+        if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
+            if (frames <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    bCd.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    bCd.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(-1996488704, frames);
@@ -316,17 +316,17 @@ class BouncingStoneBullet extends en.Bullet {
         }
         var bCd2: tool.Cooldown = b.cd;
         var frames2: Float = Math.ffloor(b.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.ToolCdInst = bCd2.fastCheck.get(bCd2.key("preventCatch"));
-        if (get3 == null || !(frames2 < get3.frames) || !false) {
-            if (frames2 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    bCd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    bCd2.fastCheck.remove(get3.k);
+        var toolCdInst2: tool.Cooldown.ToolCdInst = bCd2.fastCheck.get(bCd2.key("preventCatch"));
+        if (toolCdInst2 == null || !(frames2 < toolCdInst2.frames) || !false) {
+            if (frames2 <= 0.0 && toolCdInst2 != null) {
+                if (toolCdInst2 != null) {
+                    bCd2.cdList.remove(toolCdInst2);
+                    toolCdInst2.frames = 0.0;
+                    bCd2.fastCheck.remove(toolCdInst2.k);
                 }
             } else {
-                if (get3 != null) {
-                    get3.frames = frames2;
+                if (toolCdInst2 != null) {
+                    toolCdInst2.frames = frames2;
                 } else {
                     var cdInst2: tool.Cooldown.ToolCdInst;
                     cdInst2 = new tool.Cooldown.ToolCdInst(-1998585856, frames2);
@@ -365,12 +365,12 @@ class BouncingStoneBullet extends en.Bullet {
 
     public override function onTouchWall(wDir: Int): Void {
         var cd2: tool.Cooldown = this.cd;
-        var value: Float = 0.1 * this.cd.baseFps;
+        var frames: Float = 0.1 * this.cd.baseFps;
         var flag: Bool;
         if (cd2.has("tWall")) {
             flag = true;
         } else {
-            cd2.setF("tWall", value, false);
+            cd2.setF("tWall", frames, false);
             flag = false;
         }
         if (flag || this.cd.has("tCeil")) {
@@ -415,9 +415,9 @@ class BouncingStoneBullet extends en.Bullet {
         this.cy += 1;
         this.yr = 1.0;
         this.dy *= -1.0;
-        var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        var value2: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        super.setPosPixel(value, value2);
+        var x: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        var y: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
+        super.setPosPixel(x, y);
         this._level.fx.bulletHit((this.cx + 1) * 24, (this.cy + this.yr) * 24.0 - this.hei * 0.5, Math.PI * 1.5, this.mainColor, this.hitLightIntensity * 0.5);
         var part: HParticle = this.playCollisionAnim(this.cx + (this.dir == 1 ? 0 : 1), this.cy + 1, -this.dir);
         part.rotation = Math.PI;
@@ -447,11 +447,11 @@ class BouncingStoneBullet extends en.Bullet {
 
     public function accelerate(power: Int = 1): Void {
         var value: Float = this.dx * (cast(this.itemInf.props.bonus, Float) * power);
-        var value2: Float = -cast(this.itemInf.props.limit, Float);
+        var negLimit: Float = -cast(this.itemInf.props.limit, Float);
         var propsLimit: Float = cast(this.itemInf.props.limit, Float);
         var value3: Float;
-        if (value < value2) {
-            value3 = value2;
+        if (value < negLimit) {
+            value3 = negLimit;
         } else {
             if (propsLimit < value) {
                 value3 = propsLimit;
@@ -461,11 +461,11 @@ class BouncingStoneBullet extends en.Bullet {
         }
         this.dx = value3;
         var value4: Float = this.dy * (cast(this.itemInf.props.bonus, Float) * power);
-        var value5: Float = -cast(this.itemInf.props.limit, Float);
+        var negLimit2: Float = -cast(this.itemInf.props.limit, Float);
         var propsLimit2: Float = cast(this.itemInf.props.limit, Float);
         var value6: Float;
-        if (value4 < value5) {
-            value6 = value5;
+        if (value4 < negLimit2) {
+            value6 = negLimit2;
         } else {
             if (propsLimit2 < value4) {
                 value6 = propsLimit2;
@@ -501,13 +501,13 @@ class BouncingStoneBullet extends en.Bullet {
             if (this.parent.affects[3].length <= 0) {
                 var parent4: Entity;
                 parent4 = this.parent;
-                var value: Float;
-                value = (this.cx + this.xr) * 24.0 - (parent4.cx + parent4.xr) * 24.0;
+                var dx: Float;
+                dx = (this.cx + this.xr) * 24.0 - (parent4.cx + parent4.xr) * 24.0;
                 var parent2: Entity;
                 parent2 = this.parent;
-                var value2: Float;
-                value2 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5);
-                if (Math.sqrt(value * value + value2 * value2) < this.parent.radius + this.pickupWidth) {
+                var centerY: Float;
+                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((parent2.cy + parent2.yr) * 24.0 - parent2.hei * 0.5);
+                if (Math.sqrt(dx * dx + centerY * centerY) < this.parent.radius + this.pickupWidth) {
                     this.heroTouch();
                 }
                 return;

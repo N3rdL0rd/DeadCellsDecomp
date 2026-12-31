@@ -25,9 +25,9 @@ class Shooter extends en.LevelTrap {
         var sy: Float = this.cy;
         while (true) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-            var n: Int = Std.int(sx + Math.cos(shootAng));
-            var n2: Int = Std.int(sy + Math.sin(shootAng));
-            var hasColl: Bool = levelMap.hasColl(n, n2);
+            var cx: Int = Std.int(sx + Math.cos(shootAng));
+            var cy: Int = Std.int(sy + Math.sin(shootAng));
+            var hasColl: Bool = levelMap.hasColl(cx, cy);
             if (hasColl) {
                 break;
             }
@@ -110,10 +110,10 @@ class Shooter extends en.LevelTrap {
             if (this._level.viewport != null) {
                 if (this.cPointCheck.cx > this.cx) {
                     var viewport2: Viewport = this._level.viewport;
-                    var value: Float = (this.cx + this.xr) * 24.0;
+                    var xPx: Float = (this.cx + this.xr) * 24.0;
                     var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 12.0;
                     var padding2: Int = 100;
-                    if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < value) && !(value + ((this.cPointCheck.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0) < viewport2.x - (viewport2.wid >> 1) - padding2)) {
+                    if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < xPx) && !(xPx + ((this.cPointCheck.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0) < viewport2.x - (viewport2.wid >> 1) - padding2)) {
                         if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < value2) && !(value2 + 24.0 < viewport2.y - (viewport2.hei >> 1) - padding2)) {
                             return true;
                         }

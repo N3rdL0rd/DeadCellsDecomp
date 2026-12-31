@@ -35,7 +35,7 @@ class UpgradeShrine extends en.Interactive {
     @:s public var brokenId: String;
 
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem) {
-        var enumParam: String;
+        var kindId: String;
         var brokenId: String;
         this.item = i;
         super(lvl, x, y);
@@ -46,11 +46,11 @@ class UpgradeShrine extends en.Interactive {
         super.disableAllPhysics();
         this.rspd = (0.04 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
         this.activationPriority = 1.0;
-        enumParam = this.item.getKindId();
-        if (enumParam == null) {
+        kindId = this.item.getKindId();
+        if (kindId == null) {
             brokenId = "steleLowBroken";
         } else {
-            brokenId = switch (enumParam) {
+            brokenId = switch (kindId) {
                 case "AllUp", "AnyUp": "steleBroken";
                 default: "steleLowBroken";
             }
@@ -59,7 +59,7 @@ class UpgradeShrine extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var enumParam: String;
+        var kindId: String;
         super.initGfx();
         var k: String;
         if (this.item == null) {
@@ -67,37 +67,37 @@ class UpgradeShrine extends en.Interactive {
         } else {
             var itemKind: tool.InventItemKind = this.item.kind;
             switch (itemKind) {
-                case Weapon(enumParam254):
-                    enumParam = enumParam254;
-                case Active(enumParam255):
-                    enumParam = enumParam255;
-                case Talisman(enumParam256):
-                    enumParam = enumParam256;
-                case BagItem(enumParam257):
-                    enumParam = enumParam257;
+                case Weapon(id):
+                    kindId = id;
+                case Active(id):
+                    kindId = id;
+                case Talisman(id):
+                    kindId = id;
+                case BagItem(id):
+                    kindId = id;
                 case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam258):
-                    enumParam = enumParam258;
-                case PreciousLoot(enumParam259):
-                    enumParam = enumParam259;
-                case Meta(enumParam260):
-                    enumParam = enumParam260;
-                case Perk(enumParam261):
-                    enumParam = enumParam261;
-                case Skin(enumParam262):
-                    enumParam = enumParam262;
-                case Head(enumParam263):
-                    enumParam = enumParam263;
-                case Aspect(enumParam264):
-                    enumParam = enumParam264;
-                case BossRushStatueUnlock(enumParam265):
-                    enumParam = enumParam265;
+                    kindId = null;
+                case Consumable(id):
+                    kindId = id;
+                case PreciousLoot(id):
+                    kindId = id;
+                case Meta(id):
+                    kindId = id;
+                case Perk(id):
+                    kindId = id;
+                case Skin(id):
+                    kindId = id;
+                case Head(id):
+                    kindId = id;
+                case Aspect(id):
+                    kindId = id;
+                case BossRushStatueUnlock(id):
+                    kindId = id;
             }
-            if (enumParam == null) {
+            if (kindId == null) {
                 k = "steleLow";
             } else {
-                k = switch (enumParam) {
+                k = switch (kindId) {
                     case "AllUp", "AnyUp": "stele";
                     default: "steleLow";
                 }
@@ -216,11 +216,11 @@ class UpgradeShrine extends en.Interactive {
         if (value3 == null) {
             value3 = 1.0;
         }
-        var n4: Int = Std.int(cast(value3, Float) * 255.0) << 24 | color4;
-        e11Color.x = (n4 >> 16 & 255) / 255.0;
-        e11Color.y = (n4 >> 8 & 255) / 255.0;
-        e11Color.z = (n4 & 255) / 255.0;
-        e11Color.w = (n4 >>> 24) / 255.0;
+        var color5: Int = Std.int(cast(value3, Float) * 255.0) << 24 | color4;
+        e11Color.x = (color5 >> 16 & 255) / 255.0;
+        e11Color.y = (color5 >> 8 & 255) / 255.0;
+        e11Color.z = (color5 & 255) / 255.0;
+        e11Color.w = (color5 >>> 24) / 255.0;
         this.glows.push(e11);
         var n5: Null<Int> = 0;
         var centerFactorX4: Null<Float> = 0.5;
@@ -255,43 +255,43 @@ class UpgradeShrine extends en.Interactive {
         if (value4 == null) {
             value4 = 1.0;
         }
-        var n6: Int = Std.int(cast(value4, Float) * 255.0) << 24 | color3;
-        eColor2.x = (n6 >> 16 & 255) / 255.0;
-        eColor2.y = (n6 >> 8 & 255) / 255.0;
-        eColor2.z = (n6 & 255) / 255.0;
-        eColor2.w = (n6 >>> 24) / 255.0;
+        var color6: Int = Std.int(cast(value4, Float) * 255.0) << 24 | color3;
+        eColor2.x = (color6 >> 16 & 255) / 255.0;
+        eColor2.y = (color6 >> 8 & 255) / 255.0;
+        eColor2.z = (color6 & 255) / 255.0;
+        eColor2.w = (color6 >>> 24) / 255.0;
         this.glows.push(e);
         if (this.item != null) {
             var itemKind2: tool.InventItemKind = this.item.kind;
             switch (itemKind2) {
-                case Weapon(enumParam266):
-                    enumParam = enumParam266;
-                case Active(enumParam267):
-                    enumParam = enumParam267;
-                case Talisman(enumParam268):
-                    enumParam = enumParam268;
-                case BagItem(enumParam269):
-                    enumParam = enumParam269;
+                case Weapon(id):
+                    kindId = id;
+                case Active(id):
+                    kindId = id;
+                case Talisman(id):
+                    kindId = id;
+                case BagItem(id):
+                    kindId = id;
                 case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam270):
-                    enumParam = enumParam270;
-                case PreciousLoot(enumParam271):
-                    enumParam = enumParam271;
-                case Meta(enumParam272):
-                    enumParam = enumParam272;
-                case Perk(enumParam273):
-                    enumParam = enumParam273;
-                case Skin(enumParam274):
-                    enumParam = enumParam274;
-                case Head(enumParam275):
-                    enumParam = enumParam275;
-                case Aspect(enumParam276):
-                    enumParam = enumParam276;
-                case BossRushStatueUnlock(enumParam277):
-                    enumParam = enumParam277;
+                    kindId = null;
+                case Consumable(id):
+                    kindId = id;
+                case PreciousLoot(id):
+                    kindId = id;
+                case Meta(id):
+                    kindId = id;
+                case Perk(id):
+                    kindId = id;
+                case Skin(id):
+                    kindId = id;
+                case Head(id):
+                    kindId = id;
+                case Aspect(id):
+                    kindId = id;
+                case BossRushStatueUnlock(id):
+                    kindId = id;
             }
-            this.icon = Icon.createItemIcon(enumParam, null);
+            this.icon = Icon.createItemIcon(kindId, null);
             this.icon.setCenterRatio(0.5, cast 1);
             this._level.scroller.addChildAt(this.icon, Const.DP_ROOM_BACK);
             super.createLight(this.getColor(), 2.5, cast 4, 0.6);
@@ -300,15 +300,15 @@ class UpgradeShrine extends en.Interactive {
     }
 
     public function getColor(): Int {
-        var enumParam: String;
+        var kindId: String;
         if (this.item == null) {
             return 2386126;
         }
-        enumParam = this.item.getKindId();
-        if (enumParam == null) {
+        kindId = this.item.getKindId();
+        if (kindId == null) {
             return 2386126;
         }
-        switch (enumParam) {
+        switch (kindId) {
             case "AllUp", "AnyUp":
                 return 15167512;
             case "BSUp":
@@ -493,32 +493,32 @@ class UpgradeShrine extends en.Interactive {
             }
             var itemKind2: tool.InventItemKind = this.item.kind;
             switch (itemKind2) {
-                case Weapon(enumParam183):
-                    onlyName = enumParam183;
-                case Active(enumParam184):
-                    onlyName = enumParam184;
-                case Talisman(enumParam185):
-                    onlyName = enumParam185;
-                case BagItem(enumParam186):
-                    onlyName = enumParam186;
+                case Weapon(id):
+                    onlyName = id;
+                case Active(id):
+                    onlyName = id;
+                case Talisman(id):
+                    onlyName = id;
+                case BagItem(id):
+                    onlyName = id;
                 case __D_Passive:
                     onlyName = null;
-                case Consumable(enumParam187):
-                    onlyName = enumParam187;
-                case PreciousLoot(enumParam188):
-                    onlyName = enumParam188;
-                case Meta(enumParam189):
-                    onlyName = enumParam189;
-                case Perk(enumParam190):
-                    onlyName = enumParam190;
-                case Skin(enumParam191):
-                    onlyName = enumParam191;
-                case Head(enumParam192):
-                    onlyName = enumParam192;
-                case Aspect(enumParam193):
-                    onlyName = enumParam193;
-                case BossRushStatueUnlock(enumParam194):
-                    onlyName = enumParam194;
+                case Consumable(id):
+                    onlyName = id;
+                case PreciousLoot(id):
+                    onlyName = id;
+                case Meta(id):
+                    onlyName = id;
+                case Perk(id):
+                    onlyName = id;
+                case Skin(id):
+                    onlyName = id;
+                case Head(id):
+                    onlyName = id;
+                case Aspect(id):
+                    onlyName = id;
+                case BossRushStatueUnlock(id):
+                    onlyName = id;
             }
             minimap.track(this, null, null, null, null, item3, str, onlyName);
         }
@@ -776,24 +776,24 @@ class UpgradeShrine extends en.Interactive {
         if (hasColl) {
             flag3 = by.sightCheckCase(this.cx - 1, this.cy, (null : Null<Int>)) || by.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
         } else {
-            var n7: Int = Std.int((by.cx + by.xr) * 24.0 / 24.0);
-            var n8: Int = Std.int(((by.cy + by.yr) * 24.0 - by.hei * 0.5) / 24.0);
-            var n9: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-            var n10: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+            var byCx: Int = Std.int((by.cx + by.xr) * 24.0 / 24.0);
+            var byCenterCy: Int = Std.int(((by.cy + by.yr) * 24.0 - by.hei * 0.5) / 24.0);
+            var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+            var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
             if (n6 != null) {
-                var n11: Int = n7;
-                var n12: Int = n8;
-                var n13: Int = n9;
-                var n14: Int = n10;
+                var n11: Int = byCx;
+                var n12: Int = byCenterCy;
+                var n13: Int = cx;
+                var n14: Int = centerCy;
                 levelMap10 = (by._level == null ? null : by._level.map);
-                if (!(n7 >= 0 && n7 < levelMap10.wid && n8 >= 0 && n8 < levelMap10.hei) || levelMap10.hasColl(n7, n8) && levelMap10.collisions[n7 + n8 * levelMap10.wid] & 4 == 0) {
+                if (!(byCx >= 0 && byCx < levelMap10.wid && byCenterCy >= 0 && byCenterCy < levelMap10.hei) || levelMap10.hasColl(byCx, byCenterCy) && levelMap10.collisions[byCx + byCenterCy * levelMap10.wid] & 4 == 0) {
                     if (flag15) {
                         levelMap11 = (by._level == null ? null : by._level.map);
-                        if (n7 >= 0 && n7 < levelMap11.wid && n8 >= 0 && n8 < levelMap11.hei) {
-                            if (levelMap11.collisions[n7 + n8 * levelMap11.wid] & 8 != 0) {
-                                if (levelMap11.hasColl(n7, n8 + 1)) {
-                                    var rtIndex = n8 - 1;
-                                    flag4 = n7 >= 0 && n7 < levelMap11.wid && rtIndex >= 0 && rtIndex < levelMap11.hei && levelMap11.collisions[n7 + (rtIndex) * levelMap11.wid] & 512 != 0;
+                        if (byCx >= 0 && byCx < levelMap11.wid && byCenterCy >= 0 && byCenterCy < levelMap11.hei) {
+                            if (levelMap11.collisions[byCx + byCenterCy * levelMap11.wid] & 8 != 0) {
+                                if (levelMap11.hasColl(byCx, byCenterCy + 1)) {
+                                    var rtIndex = byCenterCy - 1;
+                                    flag4 = byCx >= 0 && byCx < levelMap11.wid && rtIndex >= 0 && rtIndex < levelMap11.hei && levelMap11.collisions[byCx + (rtIndex) * levelMap11.wid] & 512 != 0;
                                 } else {
                                     flag4 = true;
                                 }
@@ -812,11 +812,11 @@ class UpgradeShrine extends en.Interactive {
                 if (!flag4) {
                     levelMap12 = (by._level == null ? null : by._level.map);
                     var n15: Int = cast(n6, Int);
-                    var n16: Int = n7 + n8 * levelMap12.wid;
-                    if (n16 >= levelMap12.fastSpots.length) {
+                    var cellIdx: Int = byCx + byCenterCy * levelMap12.wid;
+                    if (cellIdx >= levelMap12.fastSpots.length) {
                         flag5 = false;
                     } else {
-                        var fastSpot: SpotFlags = levelMap12.fastSpots[n16];
+                        var fastSpot: SpotFlags = levelMap12.fastSpots[cellIdx];
                         if (fastSpot != null && (n15 > 31 ? fastSpot.high : fastSpot.low) & 1 << n15 != 0) { flag5 = true; } else { flag5 = false; }
                     }
                 } else {
@@ -824,14 +824,14 @@ class UpgradeShrine extends en.Interactive {
                 }
                 if (flag5) {
                     levelMap13 = (by._level == null ? null : by._level.map);
-                    if (!(n9 >= 0 && n9 < levelMap13.wid && n10 >= 0 && n10 < levelMap13.hei) || levelMap13.hasColl(n9, n10) && levelMap13.collisions[n9 + n10 * levelMap13.wid] & 4 == 0) {
+                    if (!(cx >= 0 && cx < levelMap13.wid && centerCy >= 0 && centerCy < levelMap13.hei) || levelMap13.hasColl(cx, centerCy) && levelMap13.collisions[cx + centerCy * levelMap13.wid] & 4 == 0) {
                         if (flag15) {
                             levelMap14 = (by._level == null ? null : by._level.map);
-                            if (n9 >= 0 && n9 < levelMap14.wid && n10 >= 0 && n10 < levelMap14.hei) {
-                                if (levelMap14.collisions[n9 + n10 * levelMap14.wid] & 8 != 0) {
-                                    if (levelMap14.hasColl(n9, n10 + 1)) {
-                                        var rtIndex = n10 - 1;
-                                        flag6 = n9 >= 0 && n9 < levelMap14.wid && rtIndex >= 0 && rtIndex < levelMap14.hei && levelMap14.collisions[n9 + (rtIndex) * levelMap14.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap14.wid && centerCy >= 0 && centerCy < levelMap14.hei) {
+                                if (levelMap14.collisions[cx + centerCy * levelMap14.wid] & 8 != 0) {
+                                    if (levelMap14.hasColl(cx, centerCy + 1)) {
+                                        var rtIndex = centerCy - 1;
+                                        flag6 = cx >= 0 && cx < levelMap14.wid && rtIndex >= 0 && rtIndex < levelMap14.hei && levelMap14.collisions[cx + (rtIndex) * levelMap14.wid] & 512 != 0;
                                     } else {
                                         flag6 = true;
                                     }
@@ -850,11 +850,11 @@ class UpgradeShrine extends en.Interactive {
                     if (!flag6) {
                         levelMap15 = (by._level == null ? null : by._level.map);
                         var n17: Int = cast(n6, Int);
-                        var n18: Int = n9 + n10 * levelMap15.wid;
-                        if (n18 >= levelMap15.fastSpots.length) {
+                        var cellIdx: Int = cx + centerCy * levelMap15.wid;
+                        if (cellIdx >= levelMap15.fastSpots.length) {
                             flag7 = false;
                         } else {
-                            var fastSpot2: SpotFlags = levelMap15.fastSpots[n18];
+                            var fastSpot2: SpotFlags = levelMap15.fastSpots[cellIdx];
                             if (fastSpot2 != null && (n17 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n17 != 0) { flag7 = true; } else { flag7 = false; }
                         }
                     } else {
@@ -867,16 +867,16 @@ class UpgradeShrine extends en.Interactive {
                 if (flag8) {
                     flag3 = false;
                 } else {
-                    var n19: Int = n10 - n8;
-                    var n20: Int = n9 - n7;
-                    var n21: Int = (n19 < 0 ? -n19 : n19);
-                    var n22: Int = (n20 < 0 ? -n20 : n20);
-                    var flag16: Bool = n21 > n22;
+                    var diff: Int = centerCy - byCenterCy;
+                    var diff2: Int = cx - byCx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var flag16: Bool = absDiff > absDiff2;
                     if (flag16) {
-                        n11 = n8;
-                        n12 = n7;
-                        n13 = n10;
-                        n14 = n9;
+                        n11 = byCenterCy;
+                        n12 = byCx;
+                        n13 = centerCy;
+                        n14 = cx;
                     }
                     if (n13 < n11) {
                         var swapValue4 = n11;
@@ -886,10 +886,10 @@ class UpgradeShrine extends en.Interactive {
                         n12 = n14;
                         n14 = swapValue3;
                     }
-                    var n23: Int = n13 - n11;
-                    var n24: Int = n14 - n12;
-                    var n25: Int = Math.floor(cast((n24 < 0 ? -n24 : n24), Int));
-                    var n26: Int = Math.floor(n23 / 2.0);
+                    var diff3: Int = n13 - n11;
+                    var diff4: Int = n14 - n12;
+                    var absDiff3: Int = Math.floor(cast((diff4 < 0 ? -diff4 : diff4), Int));
+                    var n26: Int = Math.floor(diff3 / 2.0);
                     var n27: Int = n12;
                     var n3: Int = (n12 < n14 ? 1 : -1);
                     var flag17: Bool = true;
@@ -922,11 +922,11 @@ class UpgradeShrine extends en.Interactive {
                             if (!flag10) {
                                 levelMap18 = (by2._level == null ? null : by2._level.map);
                                 var n28: Int = cast(n6, Int);
-                                var n29: Int = n27 + i * levelMap18.wid;
-                                if (n29 >= levelMap18.fastSpots.length) {
+                                var cellIdx: Int = n27 + i * levelMap18.wid;
+                                if (cellIdx >= levelMap18.fastSpots.length) {
                                     flag11 = false;
                                 } else {
-                                    var fastSpot3: SpotFlags = levelMap18.fastSpots[n29];
+                                    var fastSpot3: SpotFlags = levelMap18.fastSpots[cellIdx];
                                     if (fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0) { flag11 = true; } else { flag11 = false; }
                                 }
                             } else {
@@ -936,11 +936,11 @@ class UpgradeShrine extends en.Interactive {
                                 flag17 = false;
                                 break;
                             }
-                            var n30: Int = n26 - n25;
-                            n26 = n30;
-                            if (n30 < 0) {
+                            var diff: Int = n26 - absDiff3;
+                            n26 = diff;
+                            if (diff < 0) {
                                 n27 += n3;
-                                n26 += n23;
+                                n26 += diff3;
                             }
                         }
                     } else {
@@ -972,11 +972,11 @@ class UpgradeShrine extends en.Interactive {
                             if (!flag13) {
                                 levelMap21 = (by2._level == null ? null : by2._level.map);
                                 var n31: Int = cast(n6, Int);
-                                var n32: Int = i2 + n27 * levelMap21.wid;
-                                if (n32 >= levelMap21.fastSpots.length) {
+                                var cellIdx: Int = i2 + n27 * levelMap21.wid;
+                                if (cellIdx >= levelMap21.fastSpots.length) {
                                     flag14 = false;
                                 } else {
-                                    var fastSpot4: SpotFlags = levelMap21.fastSpots[n32];
+                                    var fastSpot4: SpotFlags = levelMap21.fastSpots[cellIdx];
                                     if (fastSpot4 != null && (n31 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n31 != 0) { flag14 = true; } else { flag14 = false; }
                                 }
                             } else {
@@ -986,35 +986,35 @@ class UpgradeShrine extends en.Interactive {
                                 flag17 = false;
                                 break;
                             }
-                            var n33: Int = n26 - n25;
-                            n26 = n33;
-                            if (n33 < 0) {
+                            var diff: Int = n26 - absDiff3;
+                            n26 = diff;
+                            if (diff < 0) {
                                 n27 += n3;
-                                n26 += n23;
+                                n26 += diff3;
                             }
                         }
                     }
                     flag3 = flag17;
                 }
             } else {
-                var n34: Int = n7;
-                var n35: Int = n8;
-                var n36: Int = n9;
-                var n37: Int = n10;
+                var n34: Int = byCx;
+                var n35: Int = byCenterCy;
+                var n36: Int = cx;
+                var n37: Int = centerCy;
                 isPositionEmptyWithoutOneWay = (flag15 ? by.isPositionEmptyWithoutOneWay : by.isPositionEmpty);
-                if (!(isPositionEmptyWithoutOneWay(n7, n8) && isPositionEmptyWithoutOneWay(n9, n10))) {
+                if (!(isPositionEmptyWithoutOneWay(byCx, byCenterCy) && isPositionEmptyWithoutOneWay(cx, centerCy))) {
                     flag3 = false;
                 } else {
-                    var n38: Int = n10 - n8;
-                    var n39: Int = n9 - n7;
-                    var n40: Int = (n38 < 0 ? -n38 : n38);
-                    var n41: Int = (n39 < 0 ? -n39 : n39);
-                    var flag18: Bool = n40 > n41;
+                    var diff: Int = centerCy - byCenterCy;
+                    var diff2: Int = cx - byCx;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var flag18: Bool = absDiff > absDiff2;
                     if (flag18) {
-                        n34 = n8;
-                        n35 = n7;
-                        n36 = n10;
-                        n37 = n9;
+                        n34 = byCenterCy;
+                        n35 = byCx;
+                        n36 = centerCy;
+                        n37 = cx;
                     }
                     if (n36 < n34) {
                         var swapValue2 = n34;
@@ -1024,10 +1024,10 @@ class UpgradeShrine extends en.Interactive {
                         n35 = n37;
                         n37 = swapValue;
                     }
-                    var n42: Int = n36 - n34;
-                    var n43: Int = n37 - n35;
-                    var n44: Int = Math.floor(cast((n43 < 0 ? -n43 : n43), Int));
-                    var n45: Int = Math.floor(n42 / 2.0);
+                    var diff3: Int = n36 - n34;
+                    var diff4: Int = n37 - n35;
+                    var absDiff3: Int = Math.floor(cast((diff4 < 0 ? -diff4 : diff4), Int));
+                    var n45: Int = Math.floor(diff3 / 2.0);
                     var n46: Int = n35;
                     var n47: Int = (n35 < n37 ? 1 : -1);
                     var flag19: Bool = true;
@@ -1037,11 +1037,11 @@ class UpgradeShrine extends en.Interactive {
                                 flag19 = false;
                                 break;
                             }
-                            var n48: Int = n45 - n44;
-                            n45 = n48;
-                            if (n48 < 0) {
+                            var diff: Int = n45 - absDiff3;
+                            n45 = diff;
+                            if (diff < 0) {
                                 n46 += n47;
-                                n45 += n42;
+                                n45 += diff3;
                             }
                         }
                     } else {
@@ -1050,11 +1050,11 @@ class UpgradeShrine extends en.Interactive {
                                 flag19 = false;
                                 break;
                             }
-                            var n49: Int = n45 - n44;
-                            n45 = n49;
-                            if (n49 < 0) {
+                            var diff: Int = n45 - absDiff3;
+                            n45 = diff;
+                            if (diff < 0) {
                                 n46 += n47;
-                                n45 += n42;
+                                n45 += diff3;
                             }
                         }
                     }
@@ -1080,7 +1080,7 @@ class UpgradeShrine extends en.Interactive {
 }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-        var enumParam: String;
+        var kindId: String;
         var flag: Bool;
         var flag2: Bool;
         var flag3: Bool;
@@ -1088,9 +1088,9 @@ class UpgradeShrine extends en.Interactive {
         if (this._level.game.isScoring()) {
             new TierItemFoundScoring(by, this, this.item, this.icon.x, this.icon.y, null);
         } else {
-            enumParam = this.item.getKindId();
+            kindId = this.item.getKindId();
             var enumParam2: String = "TwitchAnyUp";
-            if (enumParam != "TwitchAnyUp") {
+            if (kindId != "TwitchAnyUp") {
                 flag = this.item.getKindId() == "TwitchBTUp";
             } else {
                 flag = true;

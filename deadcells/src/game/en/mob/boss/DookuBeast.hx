@@ -434,11 +434,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     this.resetAction();
                 } else {
                     this.phasefloatingPlatforms = ([] : Array<en.inter.DookuBreakableFloor>);
-                    var n: Int = 0;
+                    var i: Int = 0;
                     var dookuBreakableFloors: Array<en.inter.DookuBreakableFloor> = cast this._level.entitiesByClass.get(24137);
-                        while (n < dookuBreakableFloors.length) {
-                        var pf: en.inter.DookuBreakableFloor = dookuBreakableFloors[n];
-                        n++;
+                        while (i < dookuBreakableFloors.length) {
+                        var pf: en.inter.DookuBreakableFloor = dookuBreakableFloors[i];
+                        i++;
                         if (pf.customId == "platformTemporaryLittle" || pf.customId == "platformTemporaryMedium" || pf.customId == "platformTemporaryBig") {
                         this.phasefloatingPlatforms.push(pf);
                         }
@@ -621,32 +621,32 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var itemKind: tool.InventItemKind;
                         itemKind = item.kind;
                         switch (itemKind) {
-                            case Weapon(enumParam192):
-                                enumParam = enumParam192;
-                            case Active(enumParam193):
-                                enumParam = enumParam193;
-                            case Talisman(enumParam194):
-                                enumParam = enumParam194;
-                            case BagItem(enumParam195):
-                                enumParam = enumParam195;
+                            case Weapon(id):
+                                enumParam = id;
+                            case Active(id):
+                                enumParam = id;
+                            case Talisman(id):
+                                enumParam = id;
+                            case BagItem(id):
+                                enumParam = id;
                             case __D_Passive:
                                 enumParam = null;
-                            case Consumable(enumParam196):
-                                enumParam = enumParam196;
-                            case PreciousLoot(enumParam197):
-                                enumParam = enumParam197;
-                            case Meta(enumParam198):
-                                enumParam = enumParam198;
-                            case Perk(enumParam199):
-                                enumParam = enumParam199;
-                            case Skin(enumParam200):
-                                enumParam = enumParam200;
-                            case Head(enumParam201):
-                                enumParam = enumParam201;
-                            case Aspect(enumParam202):
-                                enumParam = enumParam202;
-                            case BossRushStatueUnlock(enumParam203):
-                                enumParam = enumParam203;
+                            case Consumable(id):
+                                enumParam = id;
+                            case PreciousLoot(id):
+                                enumParam = id;
+                            case Meta(id):
+                                enumParam = id;
+                            case Perk(id):
+                                enumParam = id;
+                            case Skin(id):
+                                enumParam = id;
+                            case Head(id):
+                                enumParam = id;
+                            case Aspect(id):
+                                enumParam = id;
+                            case BossRushStatueUnlock(id):
+                                enumParam = id;
                         }
                         item._itemData = dataItem.byId.get(enumParam);
                     }
@@ -665,32 +665,32 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             if (!isTrainingOrBossRush) {
                                                 kind = item.kind;
                                                 switch (kind) {
-                                                    case Weapon(enumParam204):
-                                                        enumParam = enumParam204;
-                                                    case Active(enumParam205):
-                                                        enumParam = enumParam205;
-                                                    case Talisman(enumParam206):
-                                                        enumParam = enumParam206;
-                                                    case BagItem(enumParam207):
-                                                        enumParam = enumParam207;
+                                                    case Weapon(id):
+                                                        enumParam = id;
+                                                    case Active(id):
+                                                        enumParam = id;
+                                                    case Talisman(id):
+                                                        enumParam = id;
+                                                    case BagItem(id):
+                                                        enumParam = id;
                                                     case __D_Passive:
                                                         enumParam = null;
-                                                    case Consumable(enumParam208):
-                                                        enumParam = enumParam208;
-                                                    case PreciousLoot(enumParam209):
-                                                        enumParam = enumParam209;
-                                                    case Meta(enumParam210):
-                                                        enumParam = enumParam210;
-                                                    case Perk(enumParam211):
-                                                        enumParam = enumParam211;
-                                                    case Skin(enumParam212):
-                                                        enumParam = enumParam212;
-                                                    case Head(enumParam213):
-                                                        enumParam = enumParam213;
-                                                    case Aspect(enumParam214):
-                                                        enumParam = enumParam214;
-                                                    case BossRushStatueUnlock(enumParam215):
-                                                        enumParam = enumParam215;
+                                                    case Consumable(id):
+                                                        enumParam = id;
+                                                    case PreciousLoot(id):
+                                                        enumParam = id;
+                                                    case Meta(id):
+                                                        enumParam = id;
+                                                    case Perk(id):
+                                                        enumParam = id;
+                                                    case Skin(id):
+                                                        enumParam = id;
+                                                    case Head(id):
+                                                        enumParam = id;
+                                                    case Aspect(id):
+                                                        enumParam = id;
+                                                    case BossRushStatueUnlock(id):
+                                                        enumParam = id;
                                                 }
                                                 Main.ME.user.deathItem = enumParam;
                                             }
@@ -701,32 +701,32 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         if (!isTrainingOrBossRush) {
                                             kind = item.kind;
                                             switch (kind) {
-                                                case Weapon(enumParam216):
-                                                    enumParam = enumParam216;
-                                                case Active(enumParam217):
-                                                    enumParam = enumParam217;
-                                                case Talisman(enumParam218):
-                                                    enumParam = enumParam218;
-                                                case BagItem(enumParam219):
-                                                    enumParam = enumParam219;
+                                                case Weapon(id):
+                                                    enumParam = id;
+                                                case Active(id):
+                                                    enumParam = id;
+                                                case Talisman(id):
+                                                    enumParam = id;
+                                                case BagItem(id):
+                                                    enumParam = id;
                                                 case __D_Passive:
                                                     enumParam = null;
-                                                case Consumable(enumParam220):
-                                                    enumParam = enumParam220;
-                                                case PreciousLoot(enumParam221):
-                                                    enumParam = enumParam221;
-                                                case Meta(enumParam222):
-                                                    enumParam = enumParam222;
-                                                case Perk(enumParam223):
-                                                    enumParam = enumParam223;
-                                                case Skin(enumParam224):
-                                                    enumParam = enumParam224;
-                                                case Head(enumParam225):
-                                                    enumParam = enumParam225;
-                                                case Aspect(enumParam226):
-                                                    enumParam = enumParam226;
-                                                case BossRushStatueUnlock(enumParam227):
-                                                    enumParam = enumParam227;
+                                                case Consumable(id):
+                                                    enumParam = id;
+                                                case PreciousLoot(id):
+                                                    enumParam = id;
+                                                case Meta(id):
+                                                    enumParam = id;
+                                                case Perk(id):
+                                                    enumParam = id;
+                                                case Skin(id):
+                                                    enumParam = id;
+                                                case Head(id):
+                                                    enumParam = id;
+                                                case Aspect(id):
+                                                    enumParam = id;
+                                                case BossRushStatueUnlock(id):
+                                                    enumParam = id;
                                             }
                                             Main.ME.user.deathItem = enumParam;
                                         }
@@ -737,32 +737,32 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     if (!isTrainingOrBossRush) {
                                         kind = item.kind;
                                         switch (kind) {
-                                            case Weapon(enumParam228):
-                                                enumParam = enumParam228;
-                                            case Active(enumParam229):
-                                                enumParam = enumParam229;
-                                            case Talisman(enumParam230):
-                                                enumParam = enumParam230;
-                                            case BagItem(enumParam231):
-                                                enumParam = enumParam231;
+                                            case Weapon(id):
+                                                enumParam = id;
+                                            case Active(id):
+                                                enumParam = id;
+                                            case Talisman(id):
+                                                enumParam = id;
+                                            case BagItem(id):
+                                                enumParam = id;
                                             case __D_Passive:
                                                 enumParam = null;
-                                            case Consumable(enumParam232):
-                                                enumParam = enumParam232;
-                                            case PreciousLoot(enumParam233):
-                                                enumParam = enumParam233;
-                                            case Meta(enumParam234):
-                                                enumParam = enumParam234;
-                                            case Perk(enumParam235):
-                                                enumParam = enumParam235;
-                                            case Skin(enumParam236):
-                                                enumParam = enumParam236;
-                                            case Head(enumParam237):
-                                                enumParam = enumParam237;
-                                            case Aspect(enumParam238):
-                                                enumParam = enumParam238;
-                                            case BossRushStatueUnlock(enumParam239):
-                                                enumParam = enumParam239;
+                                            case Consumable(id):
+                                                enumParam = id;
+                                            case PreciousLoot(id):
+                                                enumParam = id;
+                                            case Meta(id):
+                                                enumParam = id;
+                                            case Perk(id):
+                                                enumParam = id;
+                                            case Skin(id):
+                                                enumParam = id;
+                                            case Head(id):
+                                                enumParam = id;
+                                            case Aspect(id):
+                                                enumParam = id;
+                                            case BossRushStatueUnlock(id):
+                                                enumParam = id;
                                         }
                                         Main.ME.user.deathItem = enumParam;
                                     }
@@ -773,32 +773,32 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 if (!isTrainingOrBossRush) {
                                     kind = item.kind;
                                     switch (kind) {
-                                        case Weapon(enumParam240):
-                                            enumParam = enumParam240;
-                                        case Active(enumParam241):
-                                            enumParam = enumParam241;
-                                        case Talisman(enumParam242):
-                                            enumParam = enumParam242;
-                                        case BagItem(enumParam243):
-                                            enumParam = enumParam243;
+                                        case Weapon(id):
+                                            enumParam = id;
+                                        case Active(id):
+                                            enumParam = id;
+                                        case Talisman(id):
+                                            enumParam = id;
+                                        case BagItem(id):
+                                            enumParam = id;
                                         case __D_Passive:
                                             enumParam = null;
-                                        case Consumable(enumParam244):
-                                            enumParam = enumParam244;
-                                        case PreciousLoot(enumParam245):
-                                            enumParam = enumParam245;
-                                        case Meta(enumParam246):
-                                            enumParam = enumParam246;
-                                        case Perk(enumParam247):
-                                            enumParam = enumParam247;
-                                        case Skin(enumParam248):
-                                            enumParam = enumParam248;
-                                        case Head(enumParam249):
-                                            enumParam = enumParam249;
-                                        case Aspect(enumParam250):
-                                            enumParam = enumParam250;
-                                        case BossRushStatueUnlock(enumParam251):
-                                            enumParam = enumParam251;
+                                        case Consumable(id):
+                                            enumParam = id;
+                                        case PreciousLoot(id):
+                                            enumParam = id;
+                                        case Meta(id):
+                                            enumParam = id;
+                                        case Perk(id):
+                                            enumParam = id;
+                                        case Skin(id):
+                                            enumParam = id;
+                                        case Head(id):
+                                            enumParam = id;
+                                        case Aspect(id):
+                                            enumParam = id;
+                                        case BossRushStatueUnlock(id):
+                                            enumParam = id;
                                     }
                                     Main.ME.user.deathItem = enumParam;
                                 }
@@ -809,32 +809,32 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (!isTrainingOrBossRush) {
                                 kind = item.kind;
                                 switch (kind) {
-                                    case Weapon(enumParam252):
-                                        enumParam = enumParam252;
-                                    case Active(enumParam253):
-                                        enumParam = enumParam253;
-                                    case Talisman(enumParam254):
-                                        enumParam = enumParam254;
-                                    case BagItem(enumParam255):
-                                        enumParam = enumParam255;
+                                    case Weapon(id):
+                                        enumParam = id;
+                                    case Active(id):
+                                        enumParam = id;
+                                    case Talisman(id):
+                                        enumParam = id;
+                                    case BagItem(id):
+                                        enumParam = id;
                                     case __D_Passive:
                                         enumParam = null;
-                                    case Consumable(enumParam256):
-                                        enumParam = enumParam256;
-                                    case PreciousLoot(enumParam257):
-                                        enumParam = enumParam257;
-                                    case Meta(enumParam258):
-                                        enumParam = enumParam258;
-                                    case Perk(enumParam259):
-                                        enumParam = enumParam259;
-                                    case Skin(enumParam260):
-                                        enumParam = enumParam260;
-                                    case Head(enumParam261):
-                                        enumParam = enumParam261;
-                                    case Aspect(enumParam262):
-                                        enumParam = enumParam262;
-                                    case BossRushStatueUnlock(enumParam263):
-                                        enumParam = enumParam263;
+                                    case Consumable(id):
+                                        enumParam = id;
+                                    case PreciousLoot(id):
+                                        enumParam = id;
+                                    case Meta(id):
+                                        enumParam = id;
+                                    case Perk(id):
+                                        enumParam = id;
+                                    case Skin(id):
+                                        enumParam = id;
+                                    case Head(id):
+                                        enumParam = id;
+                                    case Aspect(id):
+                                        enumParam = id;
+                                    case BossRushStatueUnlock(id):
+                                        enumParam = id;
                                 }
                                 Main.ME.user.deathItem = enumParam;
                             }
@@ -945,17 +945,17 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.sprite.lerpGlowColorTo(16759927, 16730441);
             var cd2: tool.Cooldown = this.cd;
             var frames2: Float = Math.ffloor(this.laserInf.charge * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("headPreview"));
-            if (get2 == null || !(frames2 < get2.frames) || !(false:Bool)) {
-                if (frames2 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("headPreview"));
+            if (toolCdInst == null || !(frames2 < toolCdInst.frames) || !(false:Bool)) {
+                if (frames2 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd2.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd2.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames2;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames2;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1614807040, frames2);
                         cd2.fastCheck.set(cd2.key("headPreview"), cdInst);
@@ -994,17 +994,17 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var cd2: tool.Cooldown = this.cd;
                 var baseFps:Float=cast(this.laserInf.props.duration,Float)*this.bossRushModifiers.laserDurationMul*(this.get_diffReduc()*1.1)*cd2.baseFps;
                 var frames3: Float = Math.ffloor(baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("headLaser"));
-                if (get2 == null || !(frames3 < get2.frames) || !(false:Bool)) {
-                    if (frames3 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd3.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd3.fastCheck.remove(get2.k);
+                var toolCdInst: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("headLaser"));
+                if (toolCdInst == null || !(frames3 < toolCdInst.frames) || !(false:Bool)) {
+                    if (frames3 <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            cd3.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            cd3.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get2 != null) {
-                            get2.frames = frames3;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames3;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(192937984, frames3);
                             cd3.fastCheck.set(cd3.key("headLaser"), cdInst);
@@ -1047,8 +1047,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (sprite2.dooku.cd == null || !sprite2.dooku.cd.has("dead")) {
                 sprite2.anim.state.setAnimationByName(0, "atkLaserLoad", false);
             }
-            var value3: Float = this.headlaserTargetX / 24.0;
-            this.head.targetAndLock(Std.int(value3), this._level.game.hero.cy);
+            var cellX: Float = this.headlaserTargetX / 24.0;
+            this.head.targetAndLock(Std.int(cellX), this._level.game.hero.cy);
             this.head.visible = false;
             announced1 = false;
             return;
@@ -1162,8 +1162,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk2.addSurroundingCircle(inf.radius);
         var announced2:Bool=false;    atk2.dynOnChargeStart = function(): Void {
             if (this.targetHLPf == null) {
-                var value9: Float = inf.lockAiAfter * this.get_diffReduc();
-                this.resetAndWait(value9);
+                var waitTime: Float = inf.lockAiAfter * this.get_diffReduc();
+                this.resetAndWait(waitTime);
             } else {
                 atk2.playChargeSfx(null, null);
                 this.sprite.lerpGlowColorTo(16759927, 16730441);
@@ -1282,15 +1282,15 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                     }
                     var tPf2: en.inter.DookuBreakableFloor = tPf;
-                    var value6: en.inter.DookuBreakableFloor = this.floatingPlatforms[1];
-                    if (tPf2 == value6) {
-                        var n3: Int = this.floatingPlatforms[0].get_rightX() - 50;
-                        this.setPosCase(n3, tPf.attractPoint.cy + 3, null, null);
+                    var floatingPlatform: en.inter.DookuBreakableFloor = this.floatingPlatforms[1];
+                    if (tPf2 == floatingPlatform) {
+                        var x: Int = this.floatingPlatforms[0].get_rightX() - 50;
+                        this.setPosCase(x, tPf.attractPoint.cy + 3, null, null);
                         var floatingPlatform2: en.inter.DookuBreakableFloor = this.floatingPlatforms[1];
                         floatingPlatform2.target(atk3.chargeF>0.0?atk3.framesToSec(atk3.chargeF):0.0);
                     } else {
-                        var n4: Int = this.floatingPlatforms[0].get_rightX() - 50;
-                        this.setPosCase(n4, tPf.attractPoint.cy - 1, null, null);
+                        var x: Int = this.floatingPlatforms[0].get_rightX() - 50;
+                        this.setPosCase(x, tPf.attractPoint.cy - 1, null, null);
                         var floatingPlatform3: en.inter.DookuBreakableFloor = this.floatingPlatforms[0];
                         floatingPlatform3.target(atk3.chargeF>0.0?atk3.framesToSec(atk3.chargeF):0.0);
                         var floatingPlatform4: en.inter.DookuBreakableFloor = this.floatingPlatforms[2];
@@ -1311,22 +1311,22 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };    atk3.dynOnExecute = (inf) -> {
             this.cancelVelocities();
-            var value15: Float = cast(inf1.props.duration, Float) * this.get_diffReduc();
-            this.setAffectS(5, value15);
+            var sec: Float = cast(inf1.props.duration, Float) * this.get_diffReduc();
+            this.setAffectS(5, sec);
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
             var frames4: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.get_diffReduc() * cd3.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("screenFlight"));
-            if (get2 == null || !(frames4 < get2.frames) || !(false:Bool)) {
-                if (frames4 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("screenFlight"));
+            if (toolCdInst == null || !(frames4 < toolCdInst.frames) || !(false:Bool)) {
+                if (frames4 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd2.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd2.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames4;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames4;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1642070016, frames4);
                         cd2.fastCheck.set(cd2.key("screenFlight"), cdInst);
@@ -1363,7 +1363,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var length11: Int;
             var animation5: spine.Animation;
             var timelinesRotation5: Array<Float>;
-            var n5: spine.AnimationState.TrackEntry;
+            var trackEntry: spine.AnimationState.TrackEntry;
             var n6: Int;
             var n7: Int;
             var value16: Int;
@@ -1372,9 +1372,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     sprite5.anim.state.setAnimationByName(0, "atkLandingPlatformImpactFromtop", false);
                 }
             }
-            var n8: Int = Std.int(this.targetStpPf.get_pfCenterX() / 24.0);
+            var x: Int = Std.int(this.targetStpPf.get_pfCenterX() / 24.0);
             var floorY: Int = this.targetStpPf.get_floorY();
-            this.setPosCase(n8, floorY, null, null);
+            this.setPosCase(x, floorY, null, null);
             atk4.playReleaseSfx(null, null);
             this.targetStpPf.addForce(1.0);
             var gameController: tool.Controller.ControllerAccess = this._level.game.controller;
@@ -1383,7 +1383,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.onLastAnimEnd = function() {
                 var n5: Int;
-                var n6: spine.AnimationState.TrackEntry;
+                var trackEntry: spine.AnimationState.TrackEntry;
                 this.stompFxWarningTop = null;
                 var sprite4: en.mob.boss.DookuBeastSpr = this.sprite;
                 var objects8: Array<Dynamic>;
@@ -1674,8 +1674,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                         }
                         this.onLastAnimEnd = null;
-                        var value16: Float = inf2.lockAiAfter * this.get_diffReduc();
-                        this.resetAndWait(value16);
+                        var waitTime: Float = inf2.lockAiAfter * this.get_diffReduc();
+                        this.resetAndWait(waitTime);
                     };
                 };
             };
@@ -1976,7 +1976,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var event2: spine.Event;
                     var n2: Int;
                     var sprite4: en.mob.boss.DookuBeastSpr = this.sprite;
-                    var value11: spine.AnimationState.TrackEntry;
+                    var trackEntry: spine.AnimationState.TrackEntry;
                     var trackEntry3: spine.AnimationState.TrackEntry;
                     var value17: Float;
                     var n13: Int;
@@ -1995,7 +1995,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     this.onLastAnimEnd = function() {
                         var trackEntry2: spine.AnimationState.TrackEntry;
-                        var value11: spine.AnimationState.TrackEntry;
+                        var trackEntry: spine.AnimationState.TrackEntry;
                         var trackEntry3: spine.AnimationState.TrackEntry;
                         var value17: Float;
                         var value13: Float;
@@ -2037,18 +2037,18 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 }
                             }
                             this.onLastAnimEnd = null;
-                            var value16: Float = inf3.lockAiAfter * this.get_diffReduc();
-                            this.resetAndWait(value16);
+                            var waitTime: Float = inf3.lockAiAfter * this.get_diffReduc();
+                            this.resetAndWait(waitTime);
                         };
                     };
                 };
             };
         };    atk5.dynOnCharging = (atk) -> {
             if (this.targetStpPf != null) {
-                var value12: Float = this.basePos.cx * 24;
-                var newFootX: Int = Std.int(value12 + (this.targetStpPf.get_pfCenterX() - value12) * atk);
-                var value7: Float = this.basePos.cy * 24;
-                var newFootY: Int = Std.int(value7 + (this.targetStpPf.get_floorY() * 24 - value7) * atk);
+                var basePosCxPx: Float = this.basePos.cx * 24;
+                var newFootX: Int = Std.int(basePosCxPx + (this.targetStpPf.get_pfCenterX() - basePosCxPx) * atk);
+                var basePosCyPx: Float = this.basePos.cy * 24;
+                var newFootY: Int = Std.int(basePosCyPx + (this.targetStpPf.get_floorY() * 24 - basePosCyPx) * atk);
                 this.setPosPixel(newFootX, newFootY);
                 var announced7: Bool = announced3;
                 if (!announced7) {
@@ -2141,23 +2141,23 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };    s.dynOnCharging = function(fromMob: Float): Void {
             if (fromMob > 0.65) {
                 var lerpR: Float = (fromMob - 0.65) / 0.35;
-                var value18: Float = this.basePos.cx * 24;
-                var newFootX: Int = Std.int(value18 + (this.wallPos[this.pickedWallIdx].cx * 24 - value18) * lerpR);
-                var value19: Float = this.basePos.cy * 24;
-                var newFootY: Int = Std.int(value19 + (this.wallPos[this.pickedWallIdx].cy * 24 - value19) * lerpR);
+                var basePosCxPx: Float = this.basePos.cx * 24;
+                var newFootX: Int = Std.int(basePosCxPx + (this.wallPos[this.pickedWallIdx].cx * 24 - basePosCxPx) * lerpR);
+                var basePosCyPx: Float = this.basePos.cy * 24;
+                var newFootY: Int = Std.int(basePosCyPx + (this.wallPos[this.pickedWallIdx].cy * 24 - basePosCyPx) * lerpR);
                 this.setPosPixel(newFootX, newFootY);
             }
-            var flag4: Bool;
+            var inRange: Bool;
             if (fromMob > 0.86) {
-                var value20: Float = this.cx + this.xr;
+                var cellX: Float = this.cx + this.xr;
                 var seed3: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
                 var value21: Float = this.wallPos[this.pickedWallIdx].cx + 0.5;
                 var value22: Float = this.wallPos[this.pickedWallIdx].cy + 0.5;
-                flag4 = Math.sqrt((value20 - value21) * (value20 - value21) + (seed3 - value22) * (seed3 - value22)) < 7.2;
+                inRange = Math.sqrt((cellX - value21) * (cellX - value21) + (seed3 - value22) * (seed3 - value22)) < 7.2;
             } else {
-                flag4 = false;
+                inRange = false;
             }
-            var maySpawn:Bool;if(flag4){var c=this.cd;var time=this.cd.baseFps;var running:Bool;if(c.has("feedback")){running=true;}else{c.setF("feedback", time, false);running=false;}maySpawn=!running;}else maySpawn=false;if(maySpawn){
+            var maySpawn:Bool;if(inRange){var c=this.cd;var time=this.cd.baseFps;var running:Bool;if(c.has("feedback")){running=true;}else{c.setF("feedback", time, false);running=false;}maySpawn=!running;}else maySpawn=false;if(maySpawn){
                 this._level.fx.dispShockWave(this.getLeftHandX(true) + 24 * this.dir, this.getLeftHandY() + 24.0, 120.0, null, null);
                 this._level.fx.stoneExplosion(this.getLeftHandX(true) + 24 * this.dir, this.getLeftHandY(), 120.0, 14211288, null, null);
                 this._level.fx.shockwave(this.getLeftHandX(true) + 24 * this.dir, this.getLeftHandY(), 120.0);
@@ -2240,8 +2240,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 for (aerialSpawn in this.aerialSpawnPos) {
                     var harpy: en.Mob = this.createAlly(aerialSpawn.cx, aerialSpawn.cy, "Harpy", false);
-                    var n4: en.mob.boss.DookuBeast = this;
-                    var fx2: Fx = n4._level.fx;
+                    var dookuBeast: en.mob.boss.DookuBeast = this;
+                    var fx2: Fx = dookuBeast._level.fx;
                     var this5: en.mob.boss.DookuBeast = this;
                     fx2.attackAnnounceOutOfScreen(harpy, null, null, this5._level.viewport);
                 }
@@ -2260,8 +2260,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                     }
                     this.onLastAnimEnd = null;
-                    var value26: Float = this.mobSpawnInf.lockAiAfter * this.get_diffReduc();
-                    this.resetAndWait(value26);
+                    var waitTime: Float = this.mobSpawnInf.lockAiAfter * this.get_diffReduc();
+                    this.resetAndWait(waitTime);
                 };
             };
         };
@@ -2511,12 +2511,12 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 magmaBallSpeed = magmaBallSpeed2 * this.get_diffMult();
             }
             var level2: pr.Level = this._level;
-            var n27: Int = Std.int(this.floatingPlatforms[1].get_pfCenterX() / 24.0);
-            var n5: Int = this.floatingPlatforms[1].get_floorY() - 50;
+            var x: Int = Std.int(this.floatingPlatforms[1].get_pfCenterX() / 24.0);
+            var y: Int = this.floatingPlatforms[1].get_floorY() - 50;
             var propsDistance: Float = cast(this.phaseAttackInf.props.distance, Float);
             var propsHeight: Float = cast(this.phaseAttackInf.props.height, Float);
-            var n28: Int = Std.int(cast(this.phaseAttackInf.power, Float) * this.get_diffMult());
-            var dookuMagmaBall: en.mob.boss.dooku.DookuMagmaBall = new en.mob.boss.dooku.DookuMagmaBall(level2, n27, n5, this, cast(magmaBallSpeed, Float), propsDistance, propsHeight, n28);
+            var damage: Int = Std.int(cast(this.phaseAttackInf.power, Float) * this.get_diffMult());
+            var dookuMagmaBall: en.mob.boss.dooku.DookuMagmaBall = new en.mob.boss.dooku.DookuMagmaBall(level2, x, y, this, cast(magmaBallSpeed, Float), propsDistance, propsHeight, damage);
             dookuMagmaBall.init();
             this.magmaBall = dookuMagmaBall;
             var spawnInterval: Float = cast(this.phaseAttackInf.props.duration, Float) / cast(this.phaseAttackInf.props.count, Int);
@@ -2530,12 +2530,12 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var arg0Rseed: Rand = this.rseed;
                     var seed: Float = (arg0Rseed.seed * 16807.0) % 2147483647.0;
                     arg0Rseed.seed = seed;
-                    var value27: Float = Math.PI / 2.0 * (0.8 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999);
+                    var ang: Float = Math.PI / 2.0 * (0.8 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.3999999999999999);
                     var propsMove: Null<Float> = this.fireBallInf.props.move;
                     var arg0Rseed2: Rand = this.rseed;
                     var framesToSec2: Float = (arg0Rseed2.seed * 16807.0) % 2147483647.0;
                     arg0Rseed2.seed = framesToSec2;
-                    var bu: en.bu.DookuBFireBall = new en.bu.DookuBFireBall(this, atk, value27, cast(propsMove, Float) * (0.8 + ((Std.int(framesToSec2) & 1073741823) : Int) % 10007 / 10007.0 * 0.30000000000000004) * this.get_diffMult(), 10289152);
+                    var bu: en.bu.DookuBFireBall = new en.bu.DookuBFireBall(this, atk, ang, cast(propsMove, Float) * (0.8 + ((Std.int(framesToSec2) & 1073741823) : Int) % 10007 / 10007.0 * 0.30000000000000004) * this.get_diffMult(), 10289152);
                     bu.init();
                     var arg0Rseed3: Rand = this.rseed;
                     var value28: Float = (this.floatingPlatforms[0].get_leftX() - 2) * 24;
@@ -2597,17 +2597,17 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.dx = cast(propsSpeed, Float) * wallDir;
             var arg0Cd: tool.Cooldown = this.cd;
             var frames5: Float = Math.ffloor(10.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("fireBall"));
-            if (get2 == null || !(frames5 < get2.frames) || !(false:Bool)) {
-                if (frames5 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("fireBall"));
+            if (toolCdInst == null || !(frames5 < toolCdInst.frames) || !(false:Bool)) {
+                if (frames5 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        arg0Cd.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        arg0Cd.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames5;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames5;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1637875712, frames5);
                         arg0Cd.fastCheck.set(arg0Cd.key("fireBall"), cdInst);
@@ -2739,7 +2739,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var gameHero: en.Hero = this._level.game.hero;
             var value23: Float = (gameHero.spr != null ? gameHero.spr.x : (gameHero.cx + gameHero.xr) * 24.0);
             var newFootX: Int = Std.int(announced5 + (value23 - announced5) * atk);
-            var value27: Float = this.basePos.cy * 24;
+            var basePosCyPx: Float = this.basePos.cy * 24;
             var gameHero2: en.Hero = this._level.game.hero;
             var announced7: Float;
             if (gameHero2.spr != null) {
@@ -2747,7 +2747,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 announced7 = (gameHero2.cy + gameHero2.yr) * 24.0;
             }
-            var newFootY: Int = Std.int(value27 + (announced7 - value27) * atk);
+            var newFootY: Int = Std.int(basePosCyPx + (announced7 - basePosCyPx) * atk);
             this.setPosPixel(newFootX, newFootY);
             var announced6: Bool = announced4;
             if (!announced6) {
@@ -2933,9 +2933,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         value35 = (aRelativeTo15.cy + aRelativeTo15.yr) * 24.0 - aRelativeTo15.hei * 0.5 + a.y;
                                     }
                                 }
-                                var value36: Float = (gameHero6.cx + gameHero6.xr) * 24.0;
-                                var value37: Float = (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5;
-                                flag5 = (value30 - value36) * (value30 - value36) + (value35 - value37) * (value35 - value37) <= (a.widPx / 24.0 * 24.0 * 0.5 + gameHero6.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + gameHero6.radius);
+                                var gameHeroX: Float = (gameHero6.cx + gameHero6.xr) * 24.0;
+                                var gameHeroCenterY: Float = (gameHero6.cy + gameHero6.yr) * 24.0 - gameHero6.hei * 0.5;
+                                flag5 = (value30 - gameHeroX) * (value30 - gameHeroX) + (value35 - gameHeroCenterY) * (value35 - gameHeroCenterY) <= (a.widPx / 24.0 * 24.0 * 0.5 + gameHero6.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + gameHero6.radius);
                             } else {
                                 var value38: Float;
                                 if (a.relativeTo == null) {
@@ -3148,7 +3148,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var cd2: tool.Cooldown = this.cd;
                         cd2.unset("attachPlayerToHand");
                         this.onLastAnimEnd = function() {
-                            var value15: spine.AnimationState.TrackEntry;
+                            var trackEntry: spine.AnimationState.TrackEntry;
                             var tracks2: Array<Dynamic>;
                             var length2: Int;
                             var queue2: spine.AnimationState.EventQueue;
@@ -3165,7 +3165,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             var get2: Array<Dynamic>;
                             var value14: Float;
                             var length3: Int;
-                            var fn: spine.AnimationState.TrackEntry;
+                            var trackEntry2: spine.AnimationState.TrackEntry;
                             var tracks3: Array<Dynamic>;
                             var length4: Int;
                             var queue6: spine.AnimationState.EventQueue;
@@ -3207,7 +3207,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         }
                     }
                     this.onLastAnimEnd = function() {
-                        var value15: spine.AnimationState.TrackEntry;
+                        var trackEntry: spine.AnimationState.TrackEntry;
                         var tracks2: Array<Dynamic>;
                         var length2: Int;
                         var queue2: spine.AnimationState.EventQueue;
@@ -3224,7 +3224,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var get2: Array<Dynamic>;
                         var value14: Float;
                         var length3: Int;
-                        var fn: spine.AnimationState.TrackEntry;
+                        var trackEntry2: spine.AnimationState.TrackEntry;
                         var tracks3: Array<Dynamic>;
                         var length4: Int;
                         var queue6: spine.AnimationState.EventQueue;
@@ -3361,12 +3361,12 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var largeCustomId: String;
             largeCustomId = "PhasePfLarge";
             if (this.bossRushModifiers.enabled) {
-                var str: String;
-                str = smallCustomId + "Modified";
-                smallCustomId = str;
-                var str2: String;
-                str2 = medCustomId + "Modified";
-                medCustomId = str2;
+                var smallCustomId2: String;
+                smallCustomId2 = smallCustomId + "Modified";
+                smallCustomId = smallCustomId2;
+                var medCustomId2: String;
+                medCustomId2 = medCustomId + "Modified";
+                medCustomId = medCustomId2;
                 largeCustomId = largeCustomId + "Modified";
             }
             var pfT: en.inter.DookuBreakableFloor;
@@ -3374,12 +3374,12 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (m.kind == "CustomSpot" && m.customId == smallCustomId) {
                 var level2: pr.Level;
                 level2 = this._level;
-                var n: Int;
-                n = this.combatRoom.x + m.cx;
-                var n2: Int;
-                n2 = this.combatRoom.y + m.cy;
-                var n3: Null<Int>;
-                n3 = -18;
+                var x: Int;
+                x = this.combatRoom.x + m.cx;
+                var y: Int;
+                y = this.combatRoom.y + m.cy;
+                var spawnYOffset: Null<Int>;
+                spawnYOffset = -18;
                 var rseed2: Rand;
                 rseed2 = this.rseed;
                 var seed: Float;
@@ -3390,23 +3390,23 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (value == null) {
                     value = cast 0;
                 }
-                if (n3 == null) {
-                    n3 = 0;
+                if (spawnYOffset == null) {
+                    spawnYOffset = 0;
                 }
                 var dookuBreakableFloor: en.inter.DookuBreakableFloor;
-                dookuBreakableFloor = new en.inter.DookuBreakableFloor(level2, n, n2, "platformTemporaryLittle", n3, value);
+                dookuBreakableFloor = new en.inter.DookuBreakableFloor(level2, x, y, "platformTemporaryLittle", spawnYOffset, value);
                 dookuBreakableFloor.init();
                 pfT = dookuBreakableFloor;
             }
             if (m.kind == "CustomSpot" && m.customId == medCustomId) {
                 var level3: pr.Level;
                 level3 = this._level;
-                var n4: Int;
-                n4 = this.combatRoom.x + m.cx;
-                var n5: Int;
-                n5 = this.combatRoom.y + m.cy;
-                var n6: Null<Int>;
-                n6 = -20;
+                var x: Int;
+                x = this.combatRoom.x + m.cx;
+                var y: Int;
+                y = this.combatRoom.y + m.cy;
+                var spawnYOffset: Null<Int>;
+                spawnYOffset = -20;
                 var rseed3: Rand;
                 rseed3 = this.rseed;
                 var seed2: Float;
@@ -3417,23 +3417,23 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (value2 == null) {
                     value2 = cast 0;
                 }
-                if (n6 == null) {
-                    n6 = 0;
+                if (spawnYOffset == null) {
+                    spawnYOffset = 0;
                 }
                 var dookuBreakableFloor2: en.inter.DookuBreakableFloor;
-                dookuBreakableFloor2 = new en.inter.DookuBreakableFloor(level3, n4, n5, "platformTemporaryMedium", n6, value2);
+                dookuBreakableFloor2 = new en.inter.DookuBreakableFloor(level3, x, y, "platformTemporaryMedium", spawnYOffset, value2);
                 dookuBreakableFloor2.init();
                 pfT = dookuBreakableFloor2;
             }
             if (m.kind == "CustomSpot" && m.customId == largeCustomId) {
                 var level4: pr.Level;
                 level4 = this._level;
-                var n7: Int;
-                n7 = this.combatRoom.x + m.cx;
-                var n8: Int;
-                n8 = this.combatRoom.y + m.cy;
-                var n9: Null<Int>;
-                n9 = -25;
+                var x: Int;
+                x = this.combatRoom.x + m.cx;
+                var y: Int;
+                y = this.combatRoom.y + m.cy;
+                var spawnYOffset: Null<Int>;
+                spawnYOffset = -25;
                 var rseed4: Rand;
                 rseed4 = this.rseed;
                 var seed3: Float;
@@ -3444,11 +3444,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (value3 == null) {
                     value3 = cast 0;
                 }
-                if (n9 == null) {
-                    n9 = 0;
+                if (spawnYOffset == null) {
+                    spawnYOffset = 0;
                 }
                 var dookuBreakableFloor3: en.inter.DookuBreakableFloor;
-                dookuBreakableFloor3 = new en.inter.DookuBreakableFloor(level4, n7, n8, "platformTemporaryBig", n9, value3);
+                dookuBreakableFloor3 = new en.inter.DookuBreakableFloor(level4, x, y, "platformTemporaryBig", spawnYOffset, value3);
                 dookuBreakableFloor3.init();
                 pfT = dookuBreakableFloor3;
                 var pointer: Pointer;
@@ -3640,11 +3640,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     value10 = (aRelativeTo15.cy + aRelativeTo15.yr) * 24.0 - aRelativeTo15.hei * 0.5 + a.y;
                                 }
                             }
-                            var value11: Float;
-                            value11 = (e2.cx + e2.xr) * 24.0;
-                            var value12: Float;
-                            value12 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                            flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (a.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
+                            var eX: Float;
+                            eX = (e2.cx + e2.xr) * 24.0;
+                            var eCenterY: Float;
+                            eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                            flag = (value9 - eX) * (value9 - eX) + (value10 - eCenterY) * (value10 - eCenterY) <= (a.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                         } else {
                             var value13: Float;
                             if (a.relativeTo == null) {
@@ -4439,16 +4439,16 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function getClosestWallPos(): Int {
-        var value: Float = this.wallPos[0].cx * 24;
-        var value2: Float = this.wallPos[0].cy * 24;
-        var value3: Float = (this.cx + this.xr) * 24.0;
-        var value4: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var value5: Float = Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2));
-        var value6: Float = this.wallPos[1].cx * 24;
-        var value7: Float = this.wallPos[1].cy * 24;
-        var value8: Float = (this.cx + this.xr) * 24.0;
-        var value9: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        return (Math.sqrt((value8 - value6) * (value8 - value6) + (value9 - value7) * (value9 - value7)) >= value5 ? 0 : 1);
+        var wallPoCxPx: Float = this.wallPos[0].cx * 24;
+        var wallPoCyPx: Float = this.wallPos[0].cy * 24;
+        var xPx: Float = (this.cx + this.xr) * 24.0;
+        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var dist: Float = Math.sqrt((xPx - wallPoCxPx) * (xPx - wallPoCxPx) + (centerY - wallPoCyPx) * (centerY - wallPoCyPx));
+        var wallPoCxPx2: Float = this.wallPos[1].cx * 24;
+        var wallPoCyPx2: Float = this.wallPos[1].cy * 24;
+        var xPx2: Float = (this.cx + this.xr) * 24.0;
+        var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        return (Math.sqrt((xPx2 - wallPoCxPx2) * (xPx2 - wallPoCxPx2) + (centerY2 - wallPoCyPx2) * (centerY2 - wallPoCyPx2)) >= dist ? 0 : 1);
     }
 
     public override function behaviourAi(): Void {
@@ -4476,10 +4476,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function postUpdate(): Void {
         if (this.cd.has("attachPlayerToHand") && this.targetGrabPf != null) {
-            var value: Float = (this.cx + this.xr) * 24.0;
-            var newFootX: Int = Std.int(value + (this.targetGrabPf.get_pfCenterX() - value) * (this.grabS * super.get_tmod()));
-            var value2: Float = (this.cy + this.yr) * 24.0;
-            var newFootY: Int = Std.int(value2 + (this.targetGrabPf.get_rFootY() - value2) * (this.grabS * super.get_tmod()));
+            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var newFootX: Int = Std.int(xPx + (this.targetGrabPf.get_pfCenterX() - xPx) * (this.grabS * super.get_tmod()));
+            var yPx: Float = (this.cy + this.yr) * 24.0;
+            var newFootY: Int = Std.int(yPx + (this.targetGrabPf.get_rFootY() - yPx) * (this.grabS * super.get_tmod()));
             super.setPosPixel(newFootX, newFootY);
             var x: Float = this.getLeftHandX();
             var y: Float = this.getLeftHandY();
@@ -4590,26 +4590,26 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             while (e.hasNext()) {
                 var e2: Entity;
                 e2 = e.next();
-                var value: Float;
-                value = (e2.cx + e2.xr) * 24.0;
-                var value2: Float;
-                value2 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                var value3: Float;
-                value3 = (fromX - toX) * (fromX - toX) + (fromY - toY) * (fromY - toY);
-                var value4: Float;
+                var eX: Float;
+                eX = (e2.cx + e2.xr) * 24.0;
+                var eCenterY: Float;
+                eCenterY = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                var distSq: Float;
+                distSq = (fromX - toX) * (fromX - toX) + (fromY - toY) * (fromY - toY);
+                var distSq2: Float;
                 if ((fromX - toX) * (fromX - toX) + (fromY - toY) * (fromY - toY) == 0.0) {
-                    value4 = (value - fromX) * (value - fromX) + (value2 - fromY) * (value2 - fromY);
+                    distSq2 = (eX - fromX) * (eX - fromX) + (eCenterY - fromY) * (eCenterY - fromY);
                 } else {
                     var value5: Float;
-                    value5 = ((value - fromX) * (toX - fromX) + (value2 - fromY) * (toY - fromY)) / value3;
+                    value5 = ((eX - fromX) * (toX - fromX) + (eCenterY - fromY) * (toY - fromY)) / distSq;
                     var value6: Float;
                     value6 = (value5 < 0.0 ? 0.0 : (value5 > 1.0 ? 1.0 : value5));
                     var value7: Float;
                     value7 = fromX + value6 * (toX - fromX);
-                    value4 = (value - value7) * (value - value7) + (value2 - (fromY + value6 * (toY - fromY))) * (value2 - (fromY + value6 * (toY - fromY)));
+                    distSq2 = (eX - value7) * (eX - value7) + (eCenterY - (fromY + value6 * (toY - fromY))) * (eCenterY - (fromY + value6 * (toY - fromY)));
                 }
                 var d: Float;
-                d = Math.sqrt(value4);
+                d = Math.sqrt(distSq2);
                 if (d < (this.cd.has("onHeroHeadLaser") ? 1.0 : 0.5) * 24.0) {
                     if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this) && !e2.cd.hasSetF("laserDamage", e2.cd.baseFps, false)) {
                         var power: Dynamic = (this.cd.has("onHeroHeadLaser") ? this.onHeroLaserInf.power : this.laserInf.power);
@@ -4659,8 +4659,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (!rpOn) {
                 this.createFireBall();
             }
-            var value: Float = Math.abs(this.cx - this.wallPos[this.get_otherWallIdx()].cx);
-            if (value < 2.0) {
+            var absDx: Float = Math.abs(this.cx - this.wallPos[this.get_otherWallIdx()].cx);
+            if (absDx < 2.0) {
                 var sprite: en.mob.boss.DookuBeastSpr = this.sprite;
                 if (sprite.dooku.cd == null || !sprite.dooku.cd.has("dead")) {
                     sprite.anim.state.setAnimationByName(0, "atkFireballEnd", false);

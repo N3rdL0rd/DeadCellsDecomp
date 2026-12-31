@@ -168,9 +168,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.looped = false;
         this.currentPhaseStep = 1;
         for (e in (cast this._level.entitiesByClass.get(56619) : Array<en.ltrap.UnstablePF>)) {
-            var n: Int;
+            var cellToRoom2: Int;
             if (e._level == null) {
-                n = -1;
+                cellToRoom2 = -1;
             } else {
                 var levelMap: LevelMap = (e._level == null ? null : e._level.map);
                 var eCx: Int;
@@ -178,11 +178,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var eCy: Int;
                 eCy = e.cy;
                 var cellToRoom: Int = (eCx >= 0 && eCx < levelMap.wid && eCy >= 0 && eCy < levelMap.hei ? levelMap.cellToRoom[eCx + eCy * levelMap.wid] : -1);
-                n = cellToRoom;
+                cellToRoom2 = cellToRoom;
             }
-            var n2: Int;
+            var cellToRoom: Int;
             if (this._level == null) {
-                n2 = -1;
+                cellToRoom = -1;
             } else {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
@@ -190,9 +190,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var cy2: Int;
                 cy2 = this.cy;
                 var cellToRoom2: Int = (cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei ? levelMap2.cellToRoom[cx2 + cy2 * levelMap2.wid] : -1);
-                n2 = cellToRoom2;
+                cellToRoom = cellToRoom2;
             }
-            if (n == n2) {
+            if (cellToRoom2 == cellToRoom) {
                 e.beforeOpenS = 0.55;
                 e.openedDurationS = 7.0;
             }
@@ -246,14 +246,14 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/Gardener.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Gardener0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/Gardener.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Gardener0_n));
         super.setColorMap("Gardener", "default", null);
         this.spr.get_anim().registerStateAnim("idle", 0, null, function(): Bool {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
-        var list: Int;
+        var belowCy: Int;
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
@@ -275,8 +275,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         levelMap2 = this._level.map;
                     }
                     arg0Cx = this.cx;
-                    list = this.cy + 1;
-                    if ((levelMap2.hasColl(arg0Cx, list)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    belowCy = this.cy + 1;
+                    if ((levelMap2.hasColl(arg0Cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -307,7 +307,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var levelMap5: LevelMap;
         var levelMap6: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
+        var belowCy: Int;
         var arg0Yr: Float;
         var levelMap7: LevelMap;
         var levelMap8: LevelMap;
@@ -328,8 +328,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         levelMap6 = this._level.map;
                     }
                     arg0Cx = this.cx;
-                    n = this.cy + 1;
-                    if (levelMap6.hasColl(arg0Cx, n)) {
+                    belowCy = this.cy + 1;
+                    if (levelMap6.hasColl(arg0Cx, belowCy)) {
                         arg0Yr = this.yr;
                         if (this._level == null) {
                             levelMap7 = null;
@@ -557,7 +557,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.atkHoe.dynOnExecute = function(_arg: Float) {
         var arg0Cd: tool.Cooldown;
         var frames: Float;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         if (this.spawnCarn) {
             this.initMushroomSide();
@@ -573,17 +573,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     arg0Cd = this.cd;
                     frames = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = arg0Cd.fastCheck.get(arg0Cd.key("hoeEnd"));
-                    if (get2 == null || !(frames < get2.frames) || !false) {
-                        if (frames <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                arg0Cd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                arg0Cd.fastCheck.remove(get2.k);
+                    toolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("hoeEnd"));
+                    if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
+                        if (frames <= 0.0 && toolCdInst != null) {
+                            if (toolCdInst != null) {
+                                arg0Cd.cdList.remove(toolCdInst);
+                                toolCdInst.frames = 0.0;
+                                arg0Cd.fastCheck.remove(toolCdInst.k);
                             }
                         } else {
-                            if (get2 != null) {
-                                get2.frames = frames;
+                            if (toolCdInst != null) {
+                                toolCdInst.frames = frames;
                             } else {
                                 cdInst = new tool.Cooldown.ToolCdInst(1979711488, frames);
                                 arg0Cd.fastCheck.set(arg0Cd.key("hoeEnd"), cdInst);
@@ -691,33 +691,33 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             anim.stack[anim.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
         this.onCeilingPitchFork = false;
-        var value7: Float = this.cx + this.xr;
-        var value3: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
+        var cellX: Float = this.cx + this.xr;
+        var centerY: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
         var value8: Float = this.cx + 0.5;
         var value9: Float = this.roomFloorY - 1 + 0.5;
-        var distY: Float = Math.sqrt((value7 - value8) * (value7 - value8) + (value3 - value9) * (value3 - value9));
+        var distY: Float = Math.sqrt((cellX - value8) * (cellX - value8) + (centerY - value9) * (centerY - value9));
         var min: Float = Math.min(8.0, distY * 1.35);
         this.bump(0.0, min, null);
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("forkStuck"));
-        if (get2 != null) {
-            cd2.cdList.remove(get2);
-            get2.frames = 0.0;
-            cd2.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("forkStuck"));
+        if (toolCdInst != null) {
+            cd2.cdList.remove(toolCdInst);
+            toolCdInst.frames = 0.0;
+            cd2.fastCheck.remove(toolCdInst.k);
         }
         var cd3: tool.Cooldown = this.cd;
         var frames6: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("forkStuck"));
-        if (get3 == null || !(frames6 < get3.frames) || !false) {
-            if (frames6 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
+        var toolCdInst2: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("forkStuck"));
+        if (toolCdInst2 == null || !(frames6 < toolCdInst2.frames) || !false) {
+            if (frames6 <= 0.0 && toolCdInst2 != null) {
+                if (toolCdInst2 != null) {
+                    cd3.cdList.remove(toolCdInst2);
+                    toolCdInst2.frames = 0.0;
+                    cd3.fastCheck.remove(toolCdInst2.k);
                 }
             } else {
-                if (get3 != null) {
-                    get3.frames = frames6;
+                if (toolCdInst2 != null) {
+                    toolCdInst2.frames = frames6;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(1981808640, frames6);
                     cd3.fastCheck.set(cd3.key("forkStuck"), cdInst);
@@ -729,17 +729,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         cd4.unset("comeBackCeiling");
         var cd5: tool.Cooldown = this.cd;
         var frames7: Float = Math.ffloor(0.8 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
-        var get5: tool.Cooldown.ToolCdInst = cd5.fastCheck.get(cd5.key("comeBackCeiling"));
-        if (get5 == null || !(frames7 < get5.frames) || !false) {
-            if (frames7 <= 0.0 && get5 != null) {
-                if (get5 != null) {
-                    cd5.cdList.remove(get5);
-                    get5.frames = 0.0;
-                    cd5.fastCheck.remove(get5.k);
+        var toolCdInst3: tool.Cooldown.ToolCdInst = cd5.fastCheck.get(cd5.key("comeBackCeiling"));
+        if (toolCdInst3 == null || !(frames7 < toolCdInst3.frames) || !false) {
+            if (frames7 <= 0.0 && toolCdInst3 != null) {
+                if (toolCdInst3 != null) {
+                    cd5.cdList.remove(toolCdInst3);
+                    toolCdInst3.frames = 0.0;
+                    cd5.fastCheck.remove(toolCdInst3.k);
                 }
             } else {
-                if (get5 != null) {
-                    get5.frames = frames7;
+                if (toolCdInst3 != null) {
+                    toolCdInst3.frames = frames7;
                 } else {
                     cdInst2 = new tool.Cooldown.ToolCdInst(1983905792, frames7);
                     cd5.fastCheck.set(cd5.key("comeBackCeiling"), cdInst2);
@@ -1025,17 +1025,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.setAffectResist(9, 1.0);
         var cd2: tool.Cooldown = this.cd;
         var frames5: Float = Math.ffloor(inf4.charge * 2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("cantInterruptSkill"));
-        if (get2 == null || !(frames5 < get2.frames) || !false) {
-            if (frames5 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("cantInterruptSkill"));
+        if (toolCdInst == null || !(frames5 < toolCdInst.frames) || !false) {
+            if (frames5 <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    cd2.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    cd2.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames5;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames5;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(1977614336, frames5);
                     cd2.fastCheck.set(cd2.key("cantInterruptSkill"), cdInst);
@@ -1065,17 +1065,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.action = en.mob.boss.BossAction.ShovelAtk;
         var cd2: tool.Cooldown = this.cd;
         var frames8: Float = Math.ffloor(inf4.charge * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("shovelDelay"));
-        if (get2 == null || !(frames8 < get2.frames) || !false) {
-            if (frames8 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("shovelDelay"));
+        if (toolCdInst == null || !(frames8 < toolCdInst.frames) || !false) {
+            if (frames8 <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    cd2.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    cd2.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames8;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames8;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(1992294400, frames8);
                     cd2.fastCheck.set(cd2.key("shovelDelay"), cdInst);
@@ -1173,17 +1173,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.action = en.mob.boss.BossAction.ShovelAtk;
         var cd2: tool.Cooldown = this.cd;
         var frames4: Float = Math.ffloor(inf4.charge * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("shovelDelay"));
-        if (get2 == null || !(frames4 < get2.frames) || !false) {
-            if (frames4 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("shovelDelay"));
+        if (toolCdInst == null || !(frames4 < toolCdInst.frames) || !false) {
+            if (frames4 <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    cd2.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    cd2.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames4;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames4;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(1992294400, frames4);
                     cd2.fastCheck.set(cd2.key("shovelDelay"), cdInst);
@@ -1201,17 +1201,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cdInst: tool.Cooldown.ToolCdInst;
         var cd2: tool.Cooldown = this.cd;
         var frames4: Float = Math.ffloor(inf5.coolDown / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("shovelUp"));
-        if (get2 == null || !(frames4 < get2.frames) || !false) {
-            if (frames4 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("shovelUp"));
+        if (toolCdInst == null || !(frames4 < toolCdInst.frames) || !false) {
+            if (frames4 <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    cd2.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    cd2.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames4;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames4;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(1994391552, frames4);
                     cd2.fastCheck.set(cd2.key("shovelUp"), cdInst);
@@ -1321,17 +1321,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.onCeiling = true;
         var cd2: tool.Cooldown = this.cd;
         var frames9: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("addLigament"));
-        if (get2 == null || !(frames9 < get2.frames) || !false) {
-            if (frames9 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("addLigament"));
+        if (toolCdInst == null || !(frames9 < toolCdInst.frames) || !false) {
+            if (frames9 <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    cd2.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    cd2.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames9;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames9;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(1996488704, frames9);
                     cd2.fastCheck.set(cd2.key("addLigament"), cdInst);
@@ -1341,17 +1341,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var cd3: tool.Cooldown = this.cd;
         var frames3: Float = Math.ffloor(1.0 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("isHittableTimer"));
-        if (get3 == null || !(frames3 < get3.frames) || !false) {
-            if (frames3 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd3.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd3.fastCheck.remove(get3.k);
+        var toolCdInst2: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("isHittableTimer"));
+        if (toolCdInst2 == null || !(frames3 < toolCdInst2.frames) || !false) {
+            if (frames3 <= 0.0 && toolCdInst2 != null) {
+                if (toolCdInst2 != null) {
+                    cd3.cdList.remove(toolCdInst2);
+                    toolCdInst2.frames = 0.0;
+                    cd3.fastCheck.remove(toolCdInst2.k);
                 }
             } else {
-                if (get3 != null) {
-                    get3.frames = frames3;
+                if (toolCdInst2 != null) {
+                    toolCdInst2.frames = frames3;
                 } else {
                     cdInst2 = new tool.Cooldown.ToolCdInst(1998585856, frames3);
                     cd3.fastCheck.set(cd3.key("isHittableTimer"), cdInst2);
@@ -1382,11 +1382,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var sickle: en.mob.boss.gardener.Sickle;
         var sickleCd: tool.Cooldown;
         var value22: Float;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var sickleCd2: tool.Cooldown;
         var value23: Float;
-        var get3: tool.Cooldown.ToolCdInst;
+        var toolCdInst2: tool.Cooldown.ToolCdInst;
         var cdInst2: tool.Cooldown.ToolCdInst;
         atkVine.playReleaseSfx(null, null);
         var bossRushModifiers2: { var enabled: Bool; var moreSeeds: Int; var sicklesOnEveryAttack: Bool; var spawnPitcher: Bool; var spawnSpiker: Bool; } = this.bossRushModifiers;
@@ -1467,17 +1467,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.set_isHittable(false);
         var arg0Cd: tool.Cooldown = this.cd;
         var frames10: Float = Math.ffloor(0.5 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("isHittableTimer"));
-        if (get2 == null || !(frames10 < get2.frames) || !false) {
-            if (frames10 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("isHittableTimer"));
+        if (toolCdInst == null || !(frames10 < toolCdInst.frames) || !false) {
+            if (frames10 <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    arg0Cd.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    arg0Cd.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames10;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames10;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(1998585856, frames10);
                     arg0Cd.fastCheck.set(arg0Cd.key("isHittableTimer"), cdInst);
@@ -1569,17 +1569,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.action = en.mob.boss.BossAction.Spore;
         var cd2: tool.Cooldown = this.cd;
         var frames2: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("throwSpores"));
-        if (get2 == null || !(frames2 < get2.frames) || !false) {
-            if (frames2 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("throwSpores"));
+        if (toolCdInst == null || !(frames2 < toolCdInst.frames) || !false) {
+            if (frames2 <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    cd2.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    cd2.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames2;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames2;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(2000683008, frames2);
                     cd2.fastCheck.set(cd2.key("throwSpores"), cdInst);
@@ -1608,11 +1608,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var sickle: en.mob.boss.gardener.Sickle;
         var sickleCd: tool.Cooldown;
         var value22: Float;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var sickleCd2: tool.Cooldown;
         var value23: Float;
-        var get3: tool.Cooldown.ToolCdInst;
+        var toolCdInst2: tool.Cooldown.ToolCdInst;
         var cdInst2: tool.Cooldown.ToolCdInst;
         atkSpore.playReleaseSfx(null, null);
         var bossRushModifiers2: { var enabled: Bool; var moreSeeds: Int; var sicklesOnEveryAttack: Bool; var spawnPitcher: Bool; var spawnSpiker: Bool; } = this.bossRushModifiers;
@@ -1861,8 +1861,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this._level.lAudio.playEventAt(hxd.Res.sfx.weapon.weapon_throwtorch_release, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 this.createSpores();
                 var i: Int = 0;
-                var n: Int = 5 + Std.random(6);
-                while (i < n) {
+                var rand: Int = 5 + Std.random(6);
+                while (i < rand) {
                     i++;
                     this._level.fx.swampButterFly((this.cx + this.xr) * 24.0 - 1.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 72.0, this.butterflyColors[Std.random(6)]);
                 }
@@ -1890,8 +1890,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this._level != null && (this._level == null ? null : this._level.map) != null) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var arg0Cx: Int = this.cx;
-                var n2: Int = this.cy + 1;
-                if (!(levelMap.hasColl(arg0Cx, n2) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+                var belowCy: Int = this.cy + 1;
+                if (!(levelMap.hasColl(arg0Cx, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                         var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                         var cx: Int = this.cx;
@@ -1941,7 +1941,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var cx: Int;
-        var n: Int;
+        var belowCy: Int;
         var value: Float;
         var levelMap3: LevelMap;
         var value2: Float;
@@ -1963,8 +1963,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         levelMap2 = this._level.map;
                     }
                     cx = this.cx;
-                    n = this.cy + 1;
-                    if ((levelMap2.hasColl(cx, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    belowCy = this.cy + 1;
+                    if ((levelMap2.hasColl(cx, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -2014,9 +2014,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.isAngryIntroAnim = true;
                 var i: Int;
                 i = 0;
-                var n: Int;
-                n = 20 + Std.random(11);
-                while (i < n) {
+                var rand: Int;
+                rand = 20 + Std.random(11);
+                while (i < rand) {
                     i++;
                     var gameHero2: en.Hero;
                     gameHero2 = this._level.game.hero;
@@ -2228,25 +2228,25 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 n2 = this.tw_roomTopLeftPointY + offsetY;
                 var value: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                 var value2: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-                var value3: Float;
-                value3 = value2 - this.hei / 2.0;
+                var ty: Float;
+                ty = value2 - this.hei / 2.0;
                 var eOffX: Float;
                 eOffX = e.offX;
                 var eOffY: Float;
                 eOffY = e.offY;
-                var value4: Float;
-                value4 = (this.cx + this.xr) * 24.0;
-                var value5: Float;
-                value5 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var value6: Float;
-                value6 = Math.sqrt((value4 - eOffX) * (value4 - eOffX) + (value5 - eOffY) * (value5 - eOffY));
+                var xPx: Float;
+                xPx = (this.cx + this.xr) * 24.0;
+                var centerY: Float;
+                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var dist: Float;
+                dist = Math.sqrt((xPx - eOffX) * (xPx - eOffX) + (centerY - eOffY) * (centerY - eOffY));
                 var value7: Float;
-                value7 = value6 / ((cast 18) * 24.0);
-                var value8: Float;
-                value8 = n;
-                var value9: Float;
-                value9 = n2;
-                e.render(value8, value9, value - 20.0, value3, (value7 < 0.0 ? 0.0 : (value7 > 1.0 ? 1.0 : value7)));
+                value7 = dist / ((cast 18) * 24.0);
+                var fx: Float;
+                fx = n;
+                var fy: Float;
+                fy = n2;
+                e.render(fx, fy, value - 20.0, ty, (value7 < 0.0 ? 0.0 : (value7 > 1.0 ? 1.0 : value7)));
                 var visible2: Bool;
                 visible2 = this.visible;
                 e.visible = visible2;
@@ -2272,25 +2272,25 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 n4 = this.tw_roomTopLeftPointY + offsetY;
                 var value10: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                 var value11: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-                var value12: Float;
-                value12 = value11 - this.hei / 2.0;
+                var ty: Float;
+                ty = value11 - this.hei / 2.0;
                 var eOffX2: Float;
                 eOffX2 = e.offX;
                 var eOffY2: Float;
                 eOffY2 = e.offY;
-                var value13: Float;
-                value13 = (this.cx + this.xr) * 24.0;
-                var value14: Float;
-                value14 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var value15: Float;
-                value15 = Math.sqrt((value13 - eOffX2) * (value13 - eOffX2) + (value14 - eOffY2) * (value14 - eOffY2));
+                var xPx: Float;
+                xPx = (this.cx + this.xr) * 24.0;
+                var centerY: Float;
+                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var dist: Float;
+                dist = Math.sqrt((xPx - eOffX2) * (xPx - eOffX2) + (centerY - eOffY2) * (centerY - eOffY2));
                 var value16: Float;
-                value16 = value15 / ((cast 18) * 24.0);
-                var value17: Float;
-                value17 = n3;
-                var value18: Float;
-                value18 = n4;
-                e.render(value17, value18, value10 - 20.0, value12, (value16 < 0.0 ? 0.0 : (value16 > 1.0 ? 1.0 : value16)));
+                value16 = dist / ((cast 18) * 24.0);
+                var fx: Float;
+                fx = n3;
+                var fy: Float;
+                fy = n4;
+                e.render(fx, fy, value10 - 20.0, ty, (value16 < 0.0 ? 0.0 : (value16 > 1.0 ? 1.0 : value16)));
                 var visible3: Bool;
                 visible3 = this.visible;
                 e.visible = visible3;
@@ -2316,25 +2316,25 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 n6 = this.tw_roomTopLeftPointY + offsetY;
                 var value19: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                 var value20: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-                var value21: Float;
-                value21 = value20 - this.hei / 2.0;
+                var ty: Float;
+                ty = value20 - this.hei / 2.0;
                 var eOffX3: Float;
                 eOffX3 = e.offX;
                 var eOffY3: Float;
                 eOffY3 = e.offY;
-                var value22: Float;
-                value22 = (this.cx + this.xr) * 24.0;
-                var value23: Float;
-                value23 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var value24: Float;
-                value24 = Math.sqrt((value22 - eOffX3) * (value22 - eOffX3) + (value23 - eOffY3) * (value23 - eOffY3));
+                var xPx: Float;
+                xPx = (this.cx + this.xr) * 24.0;
+                var centerY: Float;
+                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var dist: Float;
+                dist = Math.sqrt((xPx - eOffX3) * (xPx - eOffX3) + (centerY - eOffY3) * (centerY - eOffY3));
                 var value25: Float;
-                value25 = value24 / ((cast 18) / 2.0 * 24.0);
-                var value26: Float;
-                value26 = n5;
-                var value27: Float;
-                value27 = n6;
-                e.render(value26, value27, value19 - 20.0, value21, (value25 < 0.0 ? 0.0 : (value25 > 1.0 ? 1.0 : value25)));
+                value25 = dist / ((cast 18) / 2.0 * 24.0);
+                var fx: Float;
+                fx = n5;
+                var fy: Float;
+                fy = n6;
+                e.render(fx, fy, value19 - 20.0, ty, (value25 < 0.0 ? 0.0 : (value25 > 1.0 ? 1.0 : value25)));
                 var visible4: Bool;
                 visible4 = this.visible;
                 e.visible = visible4;
@@ -2354,31 +2354,31 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     offsetX = 0;
                     offsetY = 0;
                 }
-                var n7: Int;
-                n7 = this.tw_roomRightPointX - offsetX;
+                var dx: Int;
+                dx = this.tw_roomRightPointX - offsetX;
                 var n8: Int;
                 n8 = this.tw_roomTopRightPointY + offsetY;
                 var value28: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                 var value29: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-                var value30: Float;
-                value30 = value29 - this.hei / 2.0;
+                var ty: Float;
+                ty = value29 - this.hei / 2.0;
                 var eOffX4: Float;
                 eOffX4 = e.offX;
                 var eOffY4: Float;
                 eOffY4 = e.offY;
-                var value31: Float;
-                value31 = (this.cx + this.xr) * 24.0;
-                var value32: Float;
-                value32 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var value33: Float;
-                value33 = Math.sqrt((value31 - eOffX4) * (value31 - eOffX4) + (value32 - eOffY4) * (value32 - eOffY4));
+                var xPx: Float;
+                xPx = (this.cx + this.xr) * 24.0;
+                var centerY: Float;
+                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var dist: Float;
+                dist = Math.sqrt((xPx - eOffX4) * (xPx - eOffX4) + (centerY - eOffY4) * (centerY - eOffY4));
                 var value34: Float;
-                value34 = value33 / ((cast 18) / 2.0 * 24.0);
-                var value35: Float;
-                value35 = n7;
-                var value36: Float;
-                value36 = n8;
-                e.render(value35, value36, value28 + 20.0, value30, (value34 < 0.0 ? 0.0 : (value34 > 1.0 ? 1.0 : value34)));
+                value34 = dist / ((cast 18) / 2.0 * 24.0);
+                var dx2: Float;
+                dx2 = dx;
+                var fy: Float;
+                fy = n8;
+                e.render(dx2, fy, value28 + 20.0, ty, (value34 < 0.0 ? 0.0 : (value34 > 1.0 ? 1.0 : value34)));
                 var visible5: Bool;
                 visible5 = this.visible;
                 e.visible = visible5;
@@ -2398,31 +2398,31 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     offsetX = 0;
                     offsetY = 0;
                 }
-                var n9: Int;
-                n9 = this.tw_roomRightPointX - offsetX;
+                var dx: Int;
+                dx = this.tw_roomRightPointX - offsetX;
                 var n10: Int;
                 n10 = this.tw_roomTopRightPointY + offsetY;
                 var value37: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                 var value38: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-                var value39: Float;
-                value39 = value38 - this.hei / 2.0;
+                var ty: Float;
+                ty = value38 - this.hei / 2.0;
                 var eOffX5: Float;
                 eOffX5 = e.offX;
                 var eOffY5: Float;
                 eOffY5 = e.offY;
-                var value40: Float;
-                value40 = (this.cx + this.xr) * 24.0;
-                var value41: Float;
-                value41 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                var value42: Float;
-                value42 = Math.sqrt((value40 - eOffX5) * (value40 - eOffX5) + (value41 - eOffY5) * (value41 - eOffY5));
+                var xPx: Float;
+                xPx = (this.cx + this.xr) * 24.0;
+                var centerY: Float;
+                centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                var dist: Float;
+                dist = Math.sqrt((xPx - eOffX5) * (xPx - eOffX5) + (centerY - eOffY5) * (centerY - eOffY5));
                 var value43: Float;
-                value43 = value42 / ((cast 18) * 24.0);
-                var value44: Float;
-                value44 = n9;
-                var value45: Float;
-                value45 = n10;
-                e.render(value44, value45, value37 + 20.0, value39, (value43 < 0.0 ? 0.0 : (value43 > 1.0 ? 1.0 : value43)));
+                value43 = dist / ((cast 18) * 24.0);
+                var dx2: Float;
+                dx2 = dx;
+                var fy: Float;
+                fy = n10;
+                e.render(dx2, fy, value37 + 20.0, ty, (value43 < 0.0 ? 0.0 : (value43 > 1.0 ? 1.0 : value43)));
                 var visible6: Bool;
                 visible6 = this.visible;
                 e.visible = visible6;
@@ -2446,8 +2446,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 n12 = this.tw_roomTopRightPointY + offsetY;
                 var value46: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                 var value47: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-                var value48: Float;
-                value48 = value47 - this.hei / 2.0;
+                var ty: Float;
+                ty = value47 - this.hei / 2.0;
                 var value49: Float;
                 if (this.isLigamentComingBack()) {
                     value49 = 1.0;
@@ -2456,19 +2456,19 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     eOffX6 = e.offX;
                     var eOffY6: Float;
                     eOffY6 = e.offY;
-                    var value50: Float;
-                    value50 = (this.cx + this.xr) * 24.0;
-                    var value51: Float;
-                    value51 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var xPx: Float;
+                    xPx = (this.cx + this.xr) * 24.0;
+                    var centerY: Float;
+                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                     var value52: Float;
-                    value52 = Math.sqrt((value50 - eOffX6) * (value50 - eOffX6) + (value51 - eOffY6) * (value51 - eOffY6)) / ((cast 18) * 24.0);
+                    value52 = Math.sqrt((xPx - eOffX6) * (xPx - eOffX6) + (centerY - eOffY6) * (centerY - eOffY6)) / ((cast 18) * 24.0);
                     value49 = (value52 < 0.0 ? 0.0 : (value52 > 1.0 ? 1.0 : value52));
                 }
-                var value53: Float;
-                value53 = n11;
-                var value54: Float;
-                value54 = n12;
-                e.render(value53, value54, value46 + 20.0, value48, value49);
+                var fx: Float;
+                fx = n11;
+                var fy: Float;
+                fy = n12;
+                e.render(fx, fy, value46 + 20.0, ty, value49);
                 var visible7: Bool;
                 visible7 = this.visible;
                 e.visible = visible7;
@@ -2483,8 +2483,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         this.counter++;
-        var value: Float = this.cy + this.yr;
-        if (value < this.roomOffsetY + 7) {
+        var cellY: Float = this.cy + this.yr;
+        if (cellY < this.roomOffsetY + 7) {
             this.cy = this.roomOffsetY + 7;
             this.yr = 0.0;
             this.dy = 0.0;
@@ -2520,12 +2520,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
-                    var n: Int;
-                    n = this.cy + 1;
+                    var belowCy: Int;
+                    belowCy = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag2 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -2890,20 +2890,20 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.currentNbLoop = nbLoop;
         var aTarget: Entity = this.aTarget;
         var distC: Float;
-        var value: Float;
+        var centerY: Float;
         if (aTarget == null) {
             distC = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (aTarget == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float;
-                value3 = this.cx + this.xr - (aTarget.cx + aTarget.xr);
-                value = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei);
-                value2 = value3 * value3 + value * value;
+                var dx: Float;
+                dx = this.cx + this.xr - (aTarget.cx + aTarget.xr);
+                centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget.cy + aTarget.yr - 0.020833333333333332 * aTarget.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            distC = Math.sqrt(value2);
+            distC = Math.sqrt(distSq);
         }
         var flag: Bool;
         if (!this.onCeiling) {
@@ -3166,12 +3166,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
-                    var n: Int;
-                    n = this.cy + 1;
+                    var belowCy: Int;
+                    belowCy = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag2 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -3278,9 +3278,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     this.spr.get_anim().play(super.getOldSkillInfos("wateringCan").execAnim, null, null).loop(null);
                 }
                 var gameHero: en.Hero = this._level.game.hero;
-                var value: Float = gameHero.cx + gameHero.xr - (this.cx + this.xr);
+                var dx: Float = gameHero.cx + gameHero.xr - (this.cx + this.xr);
                 var flag: Bool;
-                if ((value < 0.0 ? -value : value) < 2.0) {
+                if ((dx < 0.0 ? -dx : dx) < 2.0) {
                     var gameHero2: en.Hero = this._level.game.hero;
                     flag = gameHero2.collisionMode == CollisionMode.Ladder || gameHero2.collisionMode == CollisionMode.WallGrab;
                 } else {
@@ -3327,12 +3327,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
-                    var n: Int;
-                    n = this.cy + 1;
+                    var belowCy: Int;
+                    belowCy = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -3381,8 +3381,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.gravity = 0.0;
             var aTarget: Entity = this.aTarget;
-            var value: Float = aTarget.cx + aTarget.xr - (this.cx + this.xr);
-            if ((value < 0.0 ? -value : value) > 1.3) {
+            var dx: Float = aTarget.cx + aTarget.xr - (this.cx + this.xr);
+            if ((dx < 0.0 ? -dx : dx) > 1.3) {
                 this.dy = 0.0;
                 if (this.aTarget.cx < this.cx) {
                     var dx2: Float;
@@ -3544,17 +3544,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var cd2: tool.Cooldown = this.cd;
                     ffloor = Math.ffloor(1.0 / this.currentSpeed * this.cd.baseFps * 1000.0);
                     ffloor /= 1000.0;
-                    var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("loadJumpSickle"));
-                    if (get2 == null || !(ffloor < get2.frames) || !false) {
-                        if (ffloor <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                cd2.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                cd2.fastCheck.remove(get2.k);
+                    var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("loadJumpSickle"));
+                    if (toolCdInst == null || !(ffloor < toolCdInst.frames) || !false) {
+                        if (ffloor <= 0.0 && toolCdInst != null) {
+                            if (toolCdInst != null) {
+                                cd2.cdList.remove(toolCdInst);
+                                toolCdInst.frames = 0.0;
+                                cd2.fastCheck.remove(toolCdInst.k);
                             }
                         } else {
-                            if (get2 != null) {
-                                get2.frames = ffloor;
+                            if (toolCdInst != null) {
+                                toolCdInst.frames = ffloor;
                             } else {
                                 var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(2040528896, ffloor);
                                 cd2.fastCheck.set(cd2.key("loadJumpSickle"), cdInst);
@@ -3570,17 +3570,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var cd3: tool.Cooldown = this.cd;
                     ffloor = Math.ffloor(0.4 / this.currentSpeed * this.cd.baseFps * 1000.0);
                     ffloor /= 1000.0;
-                    var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("jumpSickle"));
-                    if (get3 == null || !(ffloor < get3.frames) || !false) {
-                        if (ffloor <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd3.fastCheck.remove(get3.k);
+                    var toolCdInst: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(cd3.key("jumpSickle"));
+                    if (toolCdInst == null || !(ffloor < toolCdInst.frames) || !false) {
+                        if (ffloor <= 0.0 && toolCdInst != null) {
+                            if (toolCdInst != null) {
+                                cd3.cdList.remove(toolCdInst);
+                                toolCdInst.frames = 0.0;
+                                cd3.fastCheck.remove(toolCdInst.k);
                             }
                         } else {
-                            if (get3 != null) {
-                                get3.frames = ffloor;
+                            if (toolCdInst != null) {
+                                toolCdInst.frames = ffloor;
                             } else {
                                 var cdInst2: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(2044723200, ffloor);
                                 cd3.fastCheck.set(cd3.key("jumpSickle"), cdInst2);
@@ -3591,17 +3591,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var cd4: tool.Cooldown = this.cd;
                     ffloor = Math.ffloor(0.7 / this.currentSpeed * this.cd.baseFps * 1000.0);
                     ffloor /= 1000.0;
-                    var get4: tool.Cooldown.ToolCdInst = cd4.fastCheck.get(cd4.key("prepareAirSickle"));
-                    if (get4 == null || !(ffloor < get4.frames) || !false) {
-                        if (ffloor <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                cd4.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                cd4.fastCheck.remove(get4.k);
+                    var toolCdInst2: tool.Cooldown.ToolCdInst = cd4.fastCheck.get(cd4.key("prepareAirSickle"));
+                    if (toolCdInst2 == null || !(ffloor < toolCdInst2.frames) || !false) {
+                        if (ffloor <= 0.0 && toolCdInst2 != null) {
+                            if (toolCdInst2 != null) {
+                                cd4.cdList.remove(toolCdInst2);
+                                toolCdInst2.frames = 0.0;
+                                cd4.fastCheck.remove(toolCdInst2.k);
                             }
                         } else {
-                            if (get4 != null) {
-                                get4.frames = ffloor;
+                            if (toolCdInst2 != null) {
+                                toolCdInst2.frames = ffloor;
                             } else {
                                 var cdInst3: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(2046820352, ffloor);
                                 cd4.fastCheck.set(cd4.key("prepareAirSickle"), cdInst3);
@@ -3782,12 +3782,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     var cx2: Int;
                     cx2 = this.cx;
-                    var n: Int;
-                    n = this.cy + 1;
+                    var belowCy: Int;
+                    belowCy = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag2 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -3828,12 +3828,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
                     var cx3: Int;
                     cx3 = this.cx;
-                    var n2: Int;
-                    n2 = this.cy + 1;
+                    var belowCy: Int;
+                    belowCy = this.cy + 1;
                     var levelMap6: LevelMap;
                     var cx4: Int;
                     var cy2: Int;
-                    if ((levelMap5.hasColl(cx3, n2)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap5.hasColl(cx3, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag3 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -3931,8 +3931,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
                 this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_burry, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
-            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("burrying"));
-            var frames: Float = (get4 == null ? 0.0 : get4.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("burrying"));
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             if (frames / this.cd.baseFps < 1.0 / this.currentSpeed && this.mushes.length > 0) {
                 var mushe: en.mob.boss.gardener.Mushroom = this.mushes[0];
                 var distXFirstMush: Float = ((mushe.cx + mushe.xr) * 24.0 - (this.cx + this.xr) * 24.0) / 100.0;
@@ -3941,8 +3941,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_shovelDig, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 }
             }
-            var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("burrying"));
-            var frames2: Float = (get6 == null ? 0.0 : get6.frames);
+            var toolCdInst2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("burrying"));
+            var frames2: Float = (toolCdInst2 == null ? 0.0 : toolCdInst2.frames);
             if (frames2 / this.cd.baseFps < 0.3 / this.currentSpeed) {
                 this.isBuried = true;
                 this.set_isHittable(false);
@@ -4146,12 +4146,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
-                var n: Int;
-                n = this.cy + 1;
+                var belowCy: Int;
+                belowCy = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[cx2 + n * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -4195,17 +4195,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!this.cd.has("cantInterruptSkill")) {
             var cd2: tool.Cooldown = this.cd;
             var frames: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ai"));
-            if (get2 == null || !(frames < get2.frames)) {
-                if (frames <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ai"));
+            if (toolCdInst == null || !(frames < toolCdInst.frames)) {
+                if (frames <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd2.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd2.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(54525952, frames);
@@ -4221,17 +4221,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!this.cd.has("cantInterruptSkill")) {
             var cd2: tool.Cooldown = this.cd;
             var frames2: Float = Math.ffloor(frames * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ai"));
-            if (get2 == null || !(frames2 < get2.frames)) {
-                if (frames2 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ai"));
+            if (toolCdInst == null || !(frames2 < toolCdInst.frames)) {
+                if (frames2 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        cd2.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        cd2.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames2;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames2;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(54525952, frames2);
@@ -4255,8 +4255,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var lifePercent: Int = Std.int(this.life / this.maxLife * 100.0);
         var lifePercent2: Float = lifePercent;
         var value: Float = 100.0 / this.totalLifeQuarter;
-        var value2: Float = this.currentLifeQuarter - 1;
-        if (lifePercent2 < value * value2 && this.isNextStepANewPhase == false) {
+        var prevCurrentLifeQuarter: Float = this.currentLifeQuarter - 1;
+        if (lifePercent2 < value * prevCurrentLifeQuarter && this.isNextStepANewPhase == false) {
             this.currentLifeQuarter--;
             this.isNextStepANewPhase = true;
         }
@@ -4285,12 +4285,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var cx2: Int;
                     cx2 = this.cx;
-                    var n: Int;
-                    n = this.cy + 1;
+                    var belowCy: Int;
+                    belowCy = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag2 = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -4442,23 +4442,23 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.setAffectS(5, 99999.0);
         Boot.ME.slowMo(1.5, 0.3, true, false);
         var gameHero: en.Hero = this._level.game.hero;
-        var value: Float;
+        var dist: Float;
         if (gameHero == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (gameHero == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var value3: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                var value4: Float = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
         var value5: Float;
-        if (value <= 5.0) {
+        if (dist <= 5.0) {
             var gameHero2: Entity = this._level.game.hero;
             this._level.game.hero.bump((gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1)) * (1.0 + Math.random() * 0.19999999999999996), -(0.2 + Math.random() * 0.3), null);
         }

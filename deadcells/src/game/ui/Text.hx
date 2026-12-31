@@ -183,11 +183,11 @@ class Text extends h2d.HtmlText {
         if (value == null) {
             value = 1.0;
         }
-        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-        backgroundColor.x = (n >> 16 & 255) / 255.0;
-        backgroundColor.y = (n >> 8 & 255) / 255.0;
-        backgroundColor.z = (n & 255) / 255.0;
-        backgroundColor.w = (n >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+        backgroundColor.x = (color >> 16 & 255) / 255.0;
+        backgroundColor.y = (color >> 8 & 255) / 255.0;
+        backgroundColor.z = (color & 255) / 255.0;
+        backgroundColor.w = (color >>> 24) / 255.0;
         this.background.set_visible(false);
         super.addChildAt(this.background, 0);
     }
@@ -433,11 +433,11 @@ class Text extends h2d.HtmlText {
             if (value == null) {
                 value = 1.0;
             }
-            var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | optionsTextBackgroundColor;
-            backgroundColor.x = (n >> 16 & 255) / 255.0;
-            backgroundColor.y = (n >> 8 & 255) / 255.0;
-            backgroundColor.z = (n & 255) / 255.0;
-            backgroundColor.w = (n >>> 24) / 255.0;
+            var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | optionsTextBackgroundColor;
+            backgroundColor.x = (color >> 16 & 255) / 255.0;
+            backgroundColor.y = (color >> 8 & 255) / 255.0;
+            backgroundColor.z = (color & 255) / 255.0;
+            backgroundColor.w = (color >>> 24) / 255.0;
             this.background.alpha = Main.ME.options.textBackgroundAlpha;
             var background4: HSprite = this.background;
             var xMax: Int = this.xMax;

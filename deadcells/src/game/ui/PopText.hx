@@ -35,8 +35,8 @@ class PopText extends Process {
         tw2.createMs(this.text.x, toX, 200.0);
         var tw3: Tweenie = this.tw;
         var textY: Float = this.text.y;
-        var value2: Float = (25 + Std.random(11)) * this.get_pixelScale();
-        var toY: Float = textY - Std.int(value2);
+        var rand: Float = (25 + Std.random(11)) * this.get_pixelScale();
+        var toY: Float = textY - Std.int(rand);
 
         tw3.createMs(this.text.y, toY, 200.0);
 

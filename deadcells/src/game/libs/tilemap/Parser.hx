@@ -450,9 +450,9 @@ class Parser {
             while (y >= 0 && y < this.hei) {
                 var flag: Bool;
                 if (sideSel != null) { var flag2: Bool;
-                    var n2: Int = from.a.x - 1;
+                    var leftAX: Int = from.a.x - 1;
                     var outsideVal = sideSel.outsideVal;
-                    var outsideVal2 = (n2 < 0 || n2 >= this.wid ? outsideVal : (y < 0 || y >= this.hei ? outsideVal : this.grid[y * this.wid + n2]));
+                    var outsideVal2 = (leftAX < 0 || leftAX >= this.wid ? outsideVal : (y < 0 || y >= this.hei ? outsideVal : this.grid[y * this.wid + leftAX]));
                     if (sideSel.earlyFilter != null && !sideSel.earlyFilter(outsideVal2)) {
                         flag2 = false;
                     } else {
@@ -564,9 +564,9 @@ class Parser {
         while (x >= 0 && x < this.wid) {
             var flag3: Bool;
             if (sideSel != null) { var flag2: Bool;
-                var n3: Int = from.a.y - 1;
+                var aboveAY: Int = from.a.y - 1;
                 var sideSelOutsideVal2 = sideSel.outsideVal;
-                var sideSelOutsideVal3 = (x < 0 || x >= this.wid ? sideSelOutsideVal2 : (n3 < 0 || n3 >= this.hei ? sideSelOutsideVal2 : this.grid[n3 * this.wid + x]));
+                var sideSelOutsideVal3 = (x < 0 || x >= this.wid ? sideSelOutsideVal2 : (aboveAY < 0 || aboveAY >= this.hei ? sideSelOutsideVal2 : this.grid[aboveAY * this.wid + x]));
                 if (sideSel.earlyFilter != null && !sideSel.earlyFilter(sideSelOutsideVal3)) {
                     flag2 = false;
                 } else {
@@ -591,8 +591,8 @@ class Parser {
                     }
                 }
                 if (flag2) { var valid2: Bool;
-                    var n4: Int = from.b.y;
-                    var outside = sideSel.outsideVal; var outside2 = (x < 0 || x >= this.wid ? outside : (n4 < 0 || n4 >= this.hei ? outside : this.grid[n4 * this.wid + x]));
+                    var bY: Int = from.b.y;
+                    var outside = sideSel.outsideVal; var outside2 = (x < 0 || x >= this.wid ? outside : (bY < 0 || bY >= this.hei ? outside : this.grid[bY * this.wid + x]));
                     if (sideSel.earlyFilter != null && !sideSel.earlyFilter(outside2)) {
                         valid2 = false;
                     } else {

@@ -89,12 +89,12 @@ class TombstoneEntity extends Entity {
                     }
                     var cx2: Int;
                     cx2 = this.cx;
-                    var n: Int;
-                    n = this.cy + 1;
+                    var belowCy: Int;
+                    belowCy = this.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -139,10 +139,10 @@ class TombstoneEntity extends Entity {
         var depth: Int = (this.etheral ? Const.DP_FOREGROUND : Const.DP_ROOM_MAIN_BACK);
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        var value: Null<Float> = 0.5;
-        var value2: Null<Float> = 0.9;
+        var xr: Null<Float> = 0.5;
+        var yr: Null<Float> = 0.9;
         var depth2: Null<Int> = depth;
-        super.initSprite(assetsGameElements, spriteName, value, value2, depth2, null, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
+        super.initSprite(assetsGameElements, spriteName, xr, yr, depth2, null, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/gameElements_n.png", hxd.res.Image) : hxd.res.Image)));
         this.sprScaleX = -1.0;
         super.set_sprAlpha((this.etheral ? 0.5 : 1.0));
         super.set_easeSpritePos(true);
@@ -205,9 +205,9 @@ class TombstoneEntity extends Entity {
         }
         if (flag2) {
             var spr: HSprite = this.spr;
-            var n: Int = -this.dir;
-            var value3: Float = 0.15 + Math.random() * 0.05000000000000002;
-            spr.rotation = n * value3;
+            var negDir: Int = -this.dir;
+            var rand: Float = 0.15 + Math.random() * 0.05000000000000002;
+            spr.rotation = negDir * rand;
             var groundSprite4: HSprite = this.groundSprite;
             groundSprite4.rotation = -this.spr.rotation;
         }
@@ -235,9 +235,9 @@ class TombstoneEntity extends Entity {
     public override function onTouchGround(): Void {
         super.onTouchGround();
         var spr: HSprite = this.spr;
-        var n: Int = -this.dir;
-        var value: Float = 0.15 + Math.random() * 0.05000000000000002;
-        spr.rotation = n * value;
+        var negDir: Int = -this.dir;
+        var rand: Float = 0.15 + Math.random() * 0.05000000000000002;
+        spr.rotation = negDir * rand;
         this.groundSprite.set_visible(true);
         var groundSprite: HSprite = this.groundSprite;
         groundSprite.rotation = -this.spr.rotation;
@@ -254,10 +254,10 @@ class TombstoneEntity extends Entity {
         }
         var hasColl: Bool;
         if (!this.killOnLand) {
-            var map: LevelMap = this._level.map;
+            var levelMap: LevelMap = this._level.map;
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;
-            hasColl = map.hasColl(cx2, cy2);
+            hasColl = levelMap.hasColl(cx2, cy2);
         } else {
             hasColl = true;
         }
@@ -351,28 +351,28 @@ class TombstoneEntity extends Entity {
                 while (reset.team.opposingTeams != null && reset.teamIdx < reset.team.opposingTeams.length && reset.team.opposingTeams[reset.teamIdx] != null && reset.memberIdx < reset.team.opposingTeams[reset.teamIdx].asMobs.length) {
                     var mob: en.Mob;
                     mob = reset.next();
-                    var flag2: Bool;
+                    var inRange: Bool;
                     if (mob != this.doomedMob) {
                         var doomedMob: Entity = this.doomedMob;
-                        var value: Float;
+                        var dist: Float;
                         if (doomedMob == null) {
-                            value = 99999.0;
+                            dist = 99999.0;
                         } else {
-                            var value2: Float;
-                            value2 = (mob.cx + mob.xr) * 24.0;
-                            var value3: Float;
-                            value3 = (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5;
-                            var value4: Float;
-                            value4 = (doomedMob.cx + doomedMob.xr) * 24.0;
-                            var value5: Float;
-                            value5 = (doomedMob.cy + doomedMob.yr) * 24.0 - doomedMob.hei * 0.5;
-                            value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
+                            var mobX: Float;
+                            mobX = (mob.cx + mob.xr) * 24.0;
+                            var mobCenterY: Float;
+                            mobCenterY = (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5;
+                            var doomedMobX: Float;
+                            doomedMobX = (doomedMob.cx + doomedMob.xr) * 24.0;
+                            var doomedMobCenterY: Float;
+                            doomedMobCenterY = (doomedMob.cy + doomedMob.yr) * 24.0 - doomedMob.hei * 0.5;
+                            dist = Math.sqrt((mobX - doomedMobX) * (mobX - doomedMobX) + (mobCenterY - doomedMobCenterY) * (mobCenterY - doomedMobCenterY));
                         }
-                        flag2 = value <= cast(weaponSkillInf.props.range, Float) * 24.0;
+                        inRange = dist <= cast(weaponSkillInf.props.range, Float) * 24.0;
                     } else {
-                        flag2 = false;
+                        inRange = false;
                     }
-                    if (flag2) {
+                    if (inRange) {
                         this.targetMobs.push(mob);
                         mob.customStatuses.remove("affectTombstone");
                         mob.refreshIcons();
@@ -462,11 +462,11 @@ class TombstoneEntity extends Entity {
         if (this.doomedMob.life <= 0) {
             this.killOnLand = false;
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("kill"));
-            if (get2 != null) {
-                cd2.cdList.remove(get2);
-                get2.frames = 0.0;
-                cd2.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("kill"));
+            if (toolCdInst != null) {
+                cd2.cdList.remove(toolCdInst);
+                toolCdInst.frames = 0.0;
+                cd2.fastCheck.remove(toolCdInst.k);
             }
             this.doWeaponGlas();
         } else {
@@ -475,18 +475,18 @@ class TombstoneEntity extends Entity {
                 parentCd = this.parent.cd;
                 var frames: Float;
                 frames = Math.ffloor(0.3 * this.parent.cd.baseFps * 1000.0) / 1000.0;
-                var get3: tool.Cooldown.ToolCdInst;
-                get3 = parentCd.fastCheck.get(parentCd.key("checkTombstoneStatuses"));
-                if (get3 == null || !(frames < get3.frames) || !false) {
-                    if (frames <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            parentCd.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            parentCd.fastCheck.remove(get3.k);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = parentCd.fastCheck.get(parentCd.key("checkTombstoneStatuses"));
+                if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
+                    if (frames <= 0.0 && toolCdInst != null) {
+                        if (toolCdInst != null) {
+                            parentCd.cdList.remove(toolCdInst);
+                            toolCdInst.frames = 0.0;
+                            parentCd.fastCheck.remove(toolCdInst.k);
                         }
                     } else {
-                        if (get3 != null) {
-                            get3.frames = frames;
+                        if (toolCdInst != null) {
+                            toolCdInst.frames = frames;
                         } else {
                             var cdInst: tool.Cooldown.ToolCdInst;
                             cdInst = new tool.Cooldown.ToolCdInst(1432354816, frames);
@@ -536,8 +536,8 @@ class TombstoneEntity extends Entity {
         if (this._level != null && (this._level == null ? null : this._level.map) != null) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var cx2: Int = this.cx;
-            var n: Int = this.cy + 1;
-            if (!((cx2 >= 0 && cx2 < levelMap.wid && n >= 0 && n < levelMap.hei ? levelMap.collisions[cx2 + n * levelMap.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
+            var belowCy: Int = this.cy + 1;
+            if (!((cx2 >= 0 && cx2 < levelMap.wid && belowCy >= 0 && belowCy < levelMap.hei ? levelMap.collisions[cx2 + belowCy * levelMap.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0)) {
                 if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                     var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                     var cx: Int = this.cx;

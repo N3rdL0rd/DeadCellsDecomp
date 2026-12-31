@@ -76,8 +76,8 @@ class BloodFountainTrigger extends GameCinematic {
         if (fountain == null) {
             dir = hero.dir;
         } else {
-            var value: Float = hero.cx + hero.xr;
-            dir = ((fountain.cx + fountain.xr) * 24.0 < value * 24.0 ? -1 : 1);
+            var heroCellX: Float = hero.cx + hero.xr;
+            dir = ((fountain.cx + fountain.xr) * 24.0 < heroCellX * 24.0 ? -1 : 1);
         }
         var dir2: Int = (-dir >= 0 ? 1 : -1);
         if (hero.onDirChange != null && hero.dir != dir2) {

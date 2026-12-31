@@ -126,8 +126,8 @@ class Mushroom extends en.Interactive {
                                     }
                                     var value3: Float;
                                     value3 = infPower6 * value2;
-                                    var value4: Float = (Type.typeof(infPower5[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
-                                    infPower3 = value4;
+                                    var infPower: Float = (Type.typeof(infPower5[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3);
+                                    infPower3 = infPower;
                                 } else {
                                     infPower3 = infPower5[0];
                                 }
@@ -196,8 +196,8 @@ class Mushroom extends en.Interactive {
                                     }
                                     var value6: Float;
                                     value6 = infPower12 * value5;
-                                    var value7: Float = (Type.typeof(infPower11[0]) == Type.ValueType.TInt ? Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) : value6);
-                                    infPower9 = value7;
+                                    var infPower: Float = (Type.typeof(infPower11[0]) == Type.ValueType.TInt ? Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) : value6);
+                                    infPower9 = infPower;
                                 } else {
                                     infPower9 = infPower11[0];
                                 }
@@ -259,8 +259,8 @@ class Mushroom extends en.Interactive {
         var cd3: tool.Cooldown = this.cd;
         cd3.setF("noCollide", this.cd.baseFps, false);
         if (this.sideOfTheRoom == 0) {
-            var get3: SpriteLib = Assets.lib.get("atlas/GardenerMushroom.atlas");
-            super.initSprite(get3, null, 0.5, 0.38, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.GardenerMushroom0_n));
+            var lib: SpriteLib = Assets.lib.get("atlas/GardenerMushroom.atlas");
+            super.initSprite(lib, null, 0.5, 0.38, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.GardenerMushroom0_n));
             this.spr.get_anim().play("appear", null, null);
         } else {
             var assetsGameElements: SpriteLib = Assets.gameElements;
@@ -496,18 +496,18 @@ class Mushroom extends en.Interactive {
             if (e == null) {
                 distC = 99999.0;
             } else {
-                var value: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale: Float = 0.020833333333333332;
-                    var value2: Float;
-                    value2 = this.cx + this.xr - (e.cx + e.xr);
-                    var value3: Float;
-                    value3 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                    value = value2 * value2 + value3 * value3;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                distC = Math.sqrt(value);
+                distC = Math.sqrt(distSq);
             }
             var dmg: Float;
             dmg = 1.0;
@@ -542,15 +542,15 @@ class Mushroom extends en.Interactive {
                 if (e == null) {
                     dist = 99999.0;
                 } else {
-                    var value5: Float;
-                    value5 = (this.cx + this.xr) * 24.0;
-                    var value6: Float;
-                    value6 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var value7: Float;
-                    value7 = (e.cx + e.xr) * 24.0;
-                    var value8: Float;
-                    value8 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    dist = Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8));
+                    var xPx: Float;
+                    xPx = (this.cx + this.xr) * 24.0;
+                    var centerY: Float;
+                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var eX: Float;
+                    eX = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float;
+                    eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    dist = Math.sqrt((xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY));
                 }
                 var forceX: Float;
                 forceX = cast(this.inf.props.bump, Float) * ((e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0) / dist;
@@ -564,11 +564,11 @@ class Mushroom extends en.Interactive {
         }
         var viewport: Viewport = this._level.viewport;
         var margin: Int = 100;
-        var value9: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+        var dx: Float = (this.cx + this.xr) * 24.0 - viewport.x;
         var flag: Bool;
-        if ((value9 < 0.0 ? -value9 : value9) <= ((viewport.wid >> 1) + margin : Float)) {
-            var value10: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
-            flag = (value10 < 0.0 ? -value10 : value10) <= ((viewport.hei >> 1) + margin : Float);
+        if ((dx < 0.0 ? -dx : dx) <= ((viewport.wid >> 1) + margin : Float)) {
+            var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+            flag = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + margin : Float);
         } else {
             flag = false;
         }
@@ -639,12 +639,12 @@ class Mushroom extends en.Interactive {
                     var levelMap3: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
                     var cx3: Int;
                     cx3 = gameHero.cx;
-                    var n: Int;
-                    n = gameHero.cy + 1;
+                    var belowGameHeroCy: Int;
+                    belowGameHeroCy = gameHero.cy + 1;
                     var levelMap4: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap3.hasColl(cx3, n)) && gameHero.yr >= (gameHero._level == null ? null : gameHero._level.map).getGroundYr(gameHero.cx, gameHero.cy, gameHero.xr, gameHero.yr) && gameHero.dy == 0.0) {
+                    if ((levelMap3.hasColl(cx3, belowGameHeroCy)) && gameHero.yr >= (gameHero._level == null ? null : gameHero._level.map).getGroundYr(gameHero.cx, gameHero.cy, gameHero.xr, gameHero.yr) && gameHero.dy == 0.0) {
                         flag2 = true;
                     } else {
                         if (!gameHero.ignoreSlopes && Math.abs(gameHero.dy) < 0.1) {
@@ -671,45 +671,45 @@ class Mushroom extends en.Interactive {
             }
         } else {
             var gameHero2: en.Hero = this._level.game.hero;
-            var value: Float;
+            var dist: Float;
             if (gameHero2 == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (gameHero2 == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - roundtripScale * this.hei - (gameHero2.cy + gameHero2.yr - roundtripScale * gameHero2.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (gameHero2.cy + gameHero2.yr - roundtripScale * gameHero2.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
             var flag3: Bool;
-            if (!(value < 1.5)) {
+            if (!(dist < 1.5)) {
                 var gameHero3: en.Hero;
                 gameHero3 = this._level.game.hero;
-                var value5: Float;
+                var dist: Float;
                 if (gameHero3 == null) {
-                    value5 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value6: Float;
+                    var distSq: Float;
                     if (gameHero3 == null) {
-                        value6 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var roundtripScale:Float = 0.020833333333333332;
-                        var value7: Float;
-                        value7 = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
-                        var value8: Float;
-                        value8 = this.cy + this.yr - roundtripScale * this.hei - (gameHero3.cy + gameHero3.yr - roundtripScale * gameHero3.hei);
-                        value6 = value7 * value7 + value8 * value8;
+                        var dx: Float;
+                        dx = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
+                        var centerY: Float;
+                        centerY = this.cy + this.yr - roundtripScale * this.hei - (gameHero3.cy + gameHero3.yr - roundtripScale * gameHero3.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value5 = Math.sqrt(value6);
+                    dist = Math.sqrt(distSq);
                 }
-                flag3 = value5 < 2.5 && (this._level.game.hero.cx < this.cx && this.sideOfTheRoom == 1 || this.cx < this._level.game.hero.cx && this.sideOfTheRoom == -1);
+                flag3 = dist < 2.5 && (this._level.game.hero.cx < this.cx && this.sideOfTheRoom == 1 || this.cx < this._level.game.hero.cx && this.sideOfTheRoom == -1);
             } else {
                 flag3 = true;
             }
@@ -726,24 +726,24 @@ class Mushroom extends en.Interactive {
         var flag4: Bool;
         if (this.thrown) {
             var gameHero4: en.Hero = this._level.game.hero;
-            var value9: Float;
+            var dist: Float;
             if (gameHero4 == null) {
-                value9 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value10: Float;
+                var distSq: Float;
                 if (gameHero4 == null) {
-                    value10 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value11: Float;
-                    value11 = this.cx + this.xr - (gameHero4.cx + gameHero4.xr);
-                    var value12: Float;
-                    value12 = this.cy + this.yr - roundtripScale * this.hei - (gameHero4.cy + gameHero4.yr - roundtripScale * gameHero4.hei);
-                    value10 = value11 * value11 + value12 * value12;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (gameHero4.cx + gameHero4.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - roundtripScale * this.hei - (gameHero4.cy + gameHero4.yr - roundtripScale * gameHero4.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value9 = Math.sqrt(value10);
+                dist = Math.sqrt(distSq);
             }
-            flag4 = value9 < 2.0;
+            flag4 = dist < 2.0;
         } else {
             flag4 = false;
         }
@@ -821,9 +821,9 @@ class Mushroom extends en.Interactive {
                 }
                 var cx2: Int;
                 cx2 = this.cx;
-                var n: Int;
-                n = this.cy + 1;
-                if (levelMap2.hasColl(cx2, n) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                var belowCy: Int;
+                belowCy = this.cy + 1;
+                if (levelMap2.hasColl(cx2, belowCy) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
                     var levelMap3: LevelMap;

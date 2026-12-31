@@ -111,32 +111,32 @@ class Indulgence extends Power {
                 var kind2: tool.InventItemKind;
                 kind2 = item4.kind;
                 switch (kind2) {
-                    case Weapon(enumParam385):
-                        enumParam = enumParam385;
-                    case Active(enumParam386):
-                        enumParam = enumParam386;
-                    case Talisman(enumParam387):
-                        enumParam = enumParam387;
-                    case BagItem(enumParam388):
-                        enumParam = enumParam388;
+                    case Weapon(id):
+                        enumParam = id;
+                    case Active(id):
+                        enumParam = id;
+                    case Talisman(id):
+                        enumParam = id;
+                    case BagItem(id):
+                        enumParam = id;
                     case __D_Passive:
                         enumParam = null;
-                    case Consumable(enumParam389):
-                        enumParam = enumParam389;
-                    case PreciousLoot(enumParam390):
-                        enumParam = enumParam390;
-                    case Meta(enumParam391):
-                        enumParam = enumParam391;
-                    case Perk(enumParam392):
-                        enumParam = enumParam392;
-                    case Skin(enumParam393):
-                        enumParam = enumParam393;
-                    case Head(enumParam394):
-                        enumParam = enumParam394;
-                    case Aspect(enumParam395):
-                        enumParam = enumParam395;
-                    case BossRushStatueUnlock(enumParam396):
-                        enumParam = enumParam396;
+                    case Consumable(id):
+                        enumParam = id;
+                    case PreciousLoot(id):
+                        enumParam = id;
+                    case Meta(id):
+                        enumParam = id;
+                    case Perk(id):
+                        enumParam = id;
+                    case Skin(id):
+                        enumParam = id;
+                    case Head(id):
+                        enumParam = id;
+                    case Aspect(id):
+                        enumParam = id;
+                    case BossRushStatueUnlock(id):
+                        enumParam = id;
                 }
                 item4._itemData = dataItem.byId.get(enumParam);
             }
@@ -245,32 +245,32 @@ class Indulgence extends Power {
                     var kind3: tool.InventItemKind;
                     kind3 = item5.kind;
                     switch (kind3) {
-                        case Weapon(enumParam397):
-                            enumParam = enumParam397;
-                        case Active(enumParam398):
-                            enumParam = enumParam398;
-                        case Talisman(enumParam399):
-                            enumParam = enumParam399;
-                        case BagItem(enumParam400):
-                            enumParam = enumParam400;
+                        case Weapon(id):
+                            enumParam = id;
+                        case Active(id):
+                            enumParam = id;
+                        case Talisman(id):
+                            enumParam = id;
+                        case BagItem(id):
+                            enumParam = id;
                         case __D_Passive:
                             enumParam = null;
-                        case Consumable(enumParam401):
-                            enumParam = enumParam401;
-                        case PreciousLoot(enumParam402):
-                            enumParam = enumParam402;
-                        case Meta(enumParam403):
-                            enumParam = enumParam403;
-                        case Perk(enumParam404):
-                            enumParam = enumParam404;
-                        case Skin(enumParam405):
-                            enumParam = enumParam405;
-                        case Head(enumParam406):
-                            enumParam = enumParam406;
-                        case Aspect(enumParam407):
-                            enumParam = enumParam407;
-                        case BossRushStatueUnlock(enumParam408):
-                            enumParam = enumParam408;
+                        case Consumable(id):
+                            enumParam = id;
+                        case PreciousLoot(id):
+                            enumParam = id;
+                        case Meta(id):
+                            enumParam = id;
+                        case Perk(id):
+                            enumParam = id;
+                        case Skin(id):
+                            enumParam = id;
+                        case Head(id):
+                            enumParam = id;
+                        case Aspect(id):
+                            enumParam = id;
+                        case BossRushStatueUnlock(id):
+                            enumParam = id;
                     }
                     item5._itemData = dataItem2.byId.get(enumParam);
                 }
@@ -297,32 +297,32 @@ class Indulgence extends Power {
                     var kind4: tool.InventItemKind;
                     kind4 = item6.kind;
                     switch (kind4) {
-                        case Weapon(enumParam409):
-                            enumParam = enumParam409;
-                        case Active(enumParam410):
-                            enumParam = enumParam410;
-                        case Talisman(enumParam411):
-                            enumParam = enumParam411;
-                        case BagItem(enumParam412):
-                            enumParam = enumParam412;
+                        case Weapon(id):
+                            enumParam = id;
+                        case Active(id):
+                            enumParam = id;
+                        case Talisman(id):
+                            enumParam = id;
+                        case BagItem(id):
+                            enumParam = id;
                         case __D_Passive:
                             enumParam = null;
-                        case Consumable(enumParam413):
-                            enumParam = enumParam413;
-                        case PreciousLoot(enumParam414):
-                            enumParam = enumParam414;
-                        case Meta(enumParam415):
-                            enumParam = enumParam415;
-                        case Perk(enumParam416):
-                            enumParam = enumParam416;
-                        case Skin(enumParam417):
-                            enumParam = enumParam417;
-                        case Head(enumParam418):
-                            enumParam = enumParam418;
-                        case Aspect(enumParam419):
-                            enumParam = enumParam419;
-                        case BossRushStatueUnlock(enumParam420):
-                            enumParam = enumParam420;
+                        case Consumable(id):
+                            enumParam = id;
+                        case PreciousLoot(id):
+                            enumParam = id;
+                        case Meta(id):
+                            enumParam = id;
+                        case Perk(id):
+                            enumParam = id;
+                        case Skin(id):
+                            enumParam = id;
+                        case Head(id):
+                            enumParam = id;
+                        case Aspect(id):
+                            enumParam = id;
+                        case BossRushStatueUnlock(id):
+                            enumParam = id;
                     }
                     item6._itemData = dataItem3.byId.get(enumParam);
                 }
@@ -343,32 +343,32 @@ class Indulgence extends Power {
                     var kind5: tool.InventItemKind;
                     kind5 = item7.kind;
                     switch (kind5) {
-                        case Weapon(enumParam421):
-                            enumParam = enumParam421;
-                        case Active(enumParam422):
-                            enumParam = enumParam422;
-                        case Talisman(enumParam423):
-                            enumParam = enumParam423;
-                        case BagItem(enumParam424):
-                            enumParam = enumParam424;
+                        case Weapon(id):
+                            enumParam = id;
+                        case Active(id):
+                            enumParam = id;
+                        case Talisman(id):
+                            enumParam = id;
+                        case BagItem(id):
+                            enumParam = id;
                         case __D_Passive:
                             enumParam = null;
-                        case Consumable(enumParam425):
-                            enumParam = enumParam425;
-                        case PreciousLoot(enumParam426):
-                            enumParam = enumParam426;
-                        case Meta(enumParam427):
-                            enumParam = enumParam427;
-                        case Perk(enumParam428):
-                            enumParam = enumParam428;
-                        case Skin(enumParam429):
-                            enumParam = enumParam429;
-                        case Head(enumParam430):
-                            enumParam = enumParam430;
-                        case Aspect(enumParam431):
-                            enumParam = enumParam431;
-                        case BossRushStatueUnlock(enumParam432):
-                            enumParam = enumParam432;
+                        case Consumable(id):
+                            enumParam = id;
+                        case PreciousLoot(id):
+                            enumParam = id;
+                        case Meta(id):
+                            enumParam = id;
+                        case Perk(id):
+                            enumParam = id;
+                        case Skin(id):
+                            enumParam = id;
+                        case Head(id):
+                            enumParam = id;
+                        case Aspect(id):
+                            enumParam = id;
+                        case BossRushStatueUnlock(id):
+                            enumParam = id;
                     }
                     item7._itemData = dataItem4.byId.get(enumParam);
                 }
@@ -404,71 +404,71 @@ class Indulgence extends Power {
                 owner2 = this.owner;
                 var is2: Bool;
                 var tr0_var361_2: Bool;
-                var tr0_var9: level.LevelMap;
-                var tr0_var129: level.LevelMap;
-                var tr0_var16: level.LevelMap;
-                var tr0_var215: level.LevelMap;
-                var tr0_var41: level.LevelTypes.SpotFlags;
-                var tr0_var231: level.LevelMap;
-                var tr0_var35: level.LevelMap;
-                var tr0_var322: level.LevelMap;
-                var tr0_var332: level.LevelTypes.SpotFlags;
+                var levelMap: level.LevelMap;
+                var levelMap2: level.LevelMap;
+                var levelMap3: level.LevelMap;
+                var levelMap4: level.LevelMap;
+                var fastSpot: level.LevelTypes.SpotFlags;
+                var levelMap5: level.LevelMap;
+                var levelMap6: level.LevelMap;
+                var levelMap7: level.LevelMap;
+                var fastSpot2: level.LevelTypes.SpotFlags;
                 var tr0_var354: Int;
-                var tr0_var364: level.LevelMap;
-                var tr0_var397: level.LevelMap;
-                var tr0_var451: level.LevelMap;
-                var tr0_var461: level.LevelTypes.SpotFlags;
-                var tr0_var480: level.LevelMap;
-                var tr0_var516: level.LevelMap;
-                var tr0_var573: level.LevelMap;
-                var tr0_var584: level.LevelTypes.SpotFlags;
+                var levelMap8: level.LevelMap;
+                var levelMap9: level.LevelMap;
+                var levelMap10: level.LevelMap;
+                var fastSpot3: level.LevelTypes.SpotFlags;
+                var levelMap11: level.LevelMap;
+                var levelMap12: level.LevelMap;
+                var levelMap13: level.LevelMap;
+                var fastSpot4: level.LevelTypes.SpotFlags;
                 var tr0_var615: Int;
 
                 var tr0_rtLimit0:Null<Int> = null;
                 var tr0_rtOwner0:Entity = owner2;
-                var tr0_var13: Bool;
+                var hasColl: Bool;
                 if (Std.is(item, en.inter.Door) || Std.is(item, en.active.EtheralDoorSocle)) {
                     if (owner2._level == null) {
-                        tr0_var9 = null;
+                        levelMap = null;
                     } else {
-                        tr0_var9 = owner2._level.map;
+                        levelMap = owner2._level.map;
                     }
                     var tr0_eCx: Int = item.cx;
                     var tr0_eCy: Int = item.cy;
-                    tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                    hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
                 } else {
-                    tr0_var13 = false;
+                    hasColl = false;
                 }
-                if (tr0_var13) {
+                if (hasColl) {
                     tr0_var361_2 = owner2.sightCheckCase(item.cx - 1, item.cy, (null : Null<Int>)) || owner2.sightCheckCase(item.cx + 1, item.cy, (null : Null<Int>));
                 } else {
-                    var tr0_var95: Int = Std.int((owner2.cx + owner2.xr) * 24.0 / 24.0);
-                    var tr0_var106: Int = Std.int(((owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5) / 24.0);
-                    var tr0_var115: Int = Std.int((item.cx + item.xr) * 24.0 / 24.0);
-                    var tr0_var126: Int = Std.int(((item.cy + item.yr) * 24.0 - item.hei * 0.5) / 24.0);
+                    var ownerCx: Int = Std.int((owner2.cx + owner2.xr) * 24.0 / 24.0);
+                    var ownerCenterCy: Int = Std.int(((owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5) / 24.0);
+                    var targetCx: Int = Std.int((item.cx + item.xr) * 24.0 / 24.0);
+                    var targetCenterCy: Int = Std.int(((item.cy + item.yr) * 24.0 - item.hei * 0.5) / 24.0);
                     if (tr0_rtLimit0 != null) {
-                        var tr0_var127: Int = tr0_var95;
-                        var tr0_var29: Int = tr0_var106;
-                        var tr0_var30: Int = tr0_var115;
-                        var tr0_var31: Int = tr0_var126;
+                        var tr0_var127: Int = ownerCx;
+                        var tr0_var29: Int = ownerCenterCy;
+                        var tr0_var30: Int = targetCx;
+                        var tr0_var31: Int = targetCenterCy;
                         if ((owner2 : Entity)._level == null) {
-                            tr0_var129 = null;
+                            levelMap2 = null;
                         } else {
-                            tr0_var129 = (owner2 : Entity)._level.map;
+                            levelMap2 = (owner2 : Entity)._level.map;
                         }
                         var tr0_var37: Bool;
-                        if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                        if (!(ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) || levelMap2.hasColl(ownerCx, ownerCenterCy) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0) {
                             if (true) {
                                 if ((owner2 : Entity)._level == null) {
-                                    tr0_var16 = null;
+                                    levelMap3 = null;
                                 } else {
-                                    tr0_var16 = (owner2 : Entity)._level.map;
+                                    levelMap3 = (owner2 : Entity)._level.map;
                                 }
-                                if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                    if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                        if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                            var tr0_rtIndex = tr0_var106 - 1;
-                                            tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                                if (ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) {
+                                    if (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0) {
+                                        if (levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) {
+                                            var tr0_rtIndex = ownerCenterCy - 1;
+                                            tr0_var37 = ownerCx >= 0 && ownerCx < levelMap3.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap3.hei && levelMap3.collisions[ownerCx + (tr0_rtIndex) * levelMap3.wid] & 512 != 0;
                                         } else {
                                             tr0_var37 = true;
                                         }
@@ -487,17 +487,17 @@ class Indulgence extends Power {
                         var tr0_var40: Bool;
                         if (!tr0_var37) {
                             if ((owner2 : Entity)._level == null) {
-                                tr0_var215 = null;
+                                levelMap4 = null;
                             } else {
-                                tr0_var215 = (owner2 : Entity)._level.map;
+                                levelMap4 = (owner2 : Entity)._level.map;
                             }
                             var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                            var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                            if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                            var cellIdx: Int = ownerCx + ownerCenterCy * levelMap4.wid;
+                            if (cellIdx >= levelMap4.fastSpots.length) {
                                 tr0_var40 = false;
                             } else {
-                                tr0_var41 = tr0_var215.fastSpots[tr0_var220];
-                                if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                fastSpot = levelMap4.fastSpots[cellIdx];
+                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                             }
                         } else {
                             tr0_var40 = true;
@@ -505,23 +505,23 @@ class Indulgence extends Power {
                         var tr0_var341: Bool;
                         if (tr0_var40) {
                             if ((owner2 : Entity)._level == null) {
-                                tr0_var231 = null;
+                                levelMap5 = null;
                             } else {
-                                tr0_var231 = (owner2 : Entity)._level.map;
+                                levelMap5 = (owner2 : Entity)._level.map;
                             }
                             var tr0_var44: Bool;
-                            if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                            if (!(targetCx >= 0 && targetCx < levelMap5.wid && targetCenterCy >= 0 && targetCenterCy < levelMap5.hei) || levelMap5.hasColl(targetCx, targetCenterCy) && levelMap5.collisions[targetCx + targetCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (true) {
                                     if ((owner2 : Entity)._level == null) {
-                                        tr0_var35 = null;
+                                        levelMap6 = null;
                                     } else {
-                                        tr0_var35 = (owner2 : Entity)._level.map;
+                                        levelMap6 = (owner2 : Entity)._level.map;
                                     }
-                                    if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                        if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                            if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                                var tr0_rtIndex = tr0_var126 - 1;
-                                                tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                    if (targetCx >= 0 && targetCx < levelMap6.wid && targetCenterCy >= 0 && targetCenterCy < levelMap6.hei) {
+                                        if (levelMap6.collisions[targetCx + targetCenterCy * levelMap6.wid] & 8 != 0) {
+                                            if (levelMap6.hasColl(targetCx, targetCenterCy + 1)) {
+                                                var tr0_rtIndex = targetCenterCy - 1;
+                                                tr0_var44 = targetCx >= 0 && targetCx < levelMap6.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap6.hei && levelMap6.collisions[targetCx + (tr0_rtIndex) * levelMap6.wid] & 512 != 0;
                                             } else {
                                                 tr0_var44 = true;
                                             }
@@ -540,17 +540,17 @@ class Indulgence extends Power {
                             var tr0_var45: Bool;
                             if (!tr0_var44) {
                                 if ((owner2 : Entity)._level == null) {
-                                    tr0_var322 = null;
+                                    levelMap7 = null;
                                 } else {
-                                    tr0_var322 = (owner2 : Entity)._level.map;
+                                    levelMap7 = (owner2 : Entity)._level.map;
                                 }
                                 var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                                var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                                if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                                var cellIdx: Int = targetCx + targetCenterCy * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     tr0_var45 = false;
                                 } else {
-                                    tr0_var332 = tr0_var322.fastSpots[tr0_var327];
-                                    if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
+                                    if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -562,16 +562,16 @@ class Indulgence extends Power {
                         if (tr0_var341) {
                             tr0_var361_2 = false;
                         } else {
-                            var tr0_var344: Int = tr0_var126 - tr0_var106;
-                            var tr0_var345: Int = tr0_var115 - tr0_var95;
-                            var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                            var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                            var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                            var diff: Int = targetCenterCy - ownerCenterCy;
+                            var diff2: Int = targetCx - ownerCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var tr0_var350: Bool = absDiff > absDiff2;
                             if (tr0_var350) {
-                                tr0_var127 = tr0_var106;
-                                tr0_var29 = tr0_var95;
-                                tr0_var30 = tr0_var126;
-                                tr0_var31 = tr0_var115;
+                                tr0_var127 = ownerCenterCy;
+                                tr0_var29 = ownerCx;
+                                tr0_var30 = targetCenterCy;
+                                tr0_var31 = targetCx;
                             }
                             if (tr0_var30 < tr0_var127) {
                                 var tr0_var351: Int = tr0_var127;
@@ -581,34 +581,34 @@ class Indulgence extends Power {
                                 tr0_var29 = tr0_var31;
                                 tr0_var31 = tr0_var352;
                             }
-                            var tr0_var353: Int = tr0_var30 - tr0_var127;
-                            var tr0_var354: Int = tr0_var31 - tr0_var29;
-                            var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                            var tr0_var356: Int = Math.floor(tr0_var356T);
-                            var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                            var diff3: Int = tr0_var30 - tr0_var127;
+                            var diff4: Int = tr0_var31 - tr0_var29;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            var absDiff4: Int = Math.floor(absDiff3);
+                            var tr0_var360: Int = Math.floor(diff3 / 2.0);
                             var tr0_var49: Int = tr0_var29;
                             var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                             var tr0_var361: Bool = true;
                             if (tr0_var350) {
-                                for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
+                                for (i in tr0_var127...(tr0_var30 + 1)) {
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var364 = null;
+                                        levelMap8 = null;
                                     } else {
-                                        tr0_var364 = tr0_rtOwner0._level.map;
+                                        levelMap8 = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var58: Bool;
-                                    if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                    if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                         if (true) {
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var397 = null;
+                                                levelMap9 = null;
                                             } else {
-                                                tr0_var397 = tr0_rtOwner0._level.map;
+                                                levelMap9 = tr0_rtOwner0._level.map;
                                             }
-                                            if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                                if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                    if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                        var tr0_rtIndex = tr0_var362 - 1;
-                                                        tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                            if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                                if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
+                                                    if (levelMap9.hasColl(tr0_var49, i + 1)) {
+                                                        var tr0_rtIndex = i - 1;
+                                                        tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap9.hei && levelMap9.collisions[tr0_var49 + (tr0_rtIndex) * levelMap9.wid] & 512 != 0;
                                                     } else {
                                                         tr0_var58 = true;
                                                     }
@@ -627,17 +627,17 @@ class Indulgence extends Power {
                                     var tr0_var60: Bool;
                                     if (!tr0_var58) {
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var451 = null;
+                                            levelMap10 = null;
                                         } else {
-                                            tr0_var451 = tr0_rtOwner0._level.map;
+                                            levelMap10 = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                        var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                        if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                        var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
+                                        if (cellIdx >= levelMap10.fastSpots.length) {
                                             tr0_var60 = false;
                                         } else {
-                                            tr0_var461 = tr0_var451.fastSpots[tr0_var456];
-                                            if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
+                                            if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -646,33 +646,33 @@ class Indulgence extends Power {
                                         tr0_var361 = false;
                                         break;
                                     }
-                                    var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                    tr0_var360 = tr0_var471;
-                                    if (tr0_var471 < 0) {
+                                    var diff: Int = tr0_var360 - absDiff4;
+                                    tr0_var360 = diff;
+                                    if (diff < 0) {
                                         tr0_var49 += tr0_var50;
-                                        tr0_var360 += tr0_var353;
+                                        tr0_var360 += diff3;
                                     }
                                 }
                             } else {
-                                for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
+                                for (i in tr0_var127...(tr0_var30 + 1)) {
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var480 = null;
+                                        levelMap11 = null;
                                     } else {
-                                        tr0_var480 = tr0_rtOwner0._level.map;
+                                        levelMap11 = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var571: Bool;
-                                    if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                    if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                         if (true) {
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var516 = null;
+                                                levelMap12 = null;
                                             } else {
-                                                tr0_var516 = tr0_rtOwner0._level.map;
+                                                levelMap12 = tr0_rtOwner0._level.map;
                                             }
-                                            if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                                if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                    if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                            if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
+                                                if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
+                                                    if (levelMap12.hasColl(i, tr0_var49 + 1)) {
                                                         var tr0_rtIndex = tr0_var49 - 1;
-                                                        tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                        tr0_var571 = i >= 0 && i < levelMap12.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap12.hei && levelMap12.collisions[i + (tr0_rtIndex) * levelMap12.wid] & 512 != 0;
                                                     } else {
                                                         tr0_var571 = true;
                                                     }
@@ -691,17 +691,17 @@ class Indulgence extends Power {
                                     var tr0_var581: Bool;
                                     if (!tr0_var571) {
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var573 = null;
+                                            levelMap13 = null;
                                         } else {
-                                            tr0_var573 = tr0_rtOwner0._level.map;
+                                            levelMap13 = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                        var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                        if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                        var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
+                                        if (cellIdx >= levelMap13.fastSpots.length) {
                                             tr0_var581 = false;
                                         } else {
-                                            tr0_var584 = tr0_var573.fastSpots[tr0_var578];
-                                            if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
+                                            if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                         }
                                     } else {
                                         tr0_var581 = true;
@@ -710,35 +710,35 @@ class Indulgence extends Power {
                                         tr0_var361 = false;
                                         break;
                                     }
-                                    var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                    tr0_var360 = tr0_var594;
-                                    if (tr0_var594 < 0) {
+                                    var diff: Int = tr0_var360 - absDiff4;
+                                    tr0_var360 = diff;
+                                    if (diff < 0) {
                                         tr0_var49 += tr0_var50;
-                                        tr0_var360 += tr0_var353;
+                                        tr0_var360 += diff3;
                                     }
                                 }
                             }
                             tr0_var361_2 = tr0_var361;
                         }
                     } else {
-                        var tr0_var598: Int = tr0_var95;
-                        var tr0_var599: Int = tr0_var106;
-                        var tr0_var600: Int = tr0_var115;
-                        var tr0_var601: Int = tr0_var126;
+                        var tr0_var598: Int = ownerCx;
+                        var tr0_var599: Int = ownerCenterCy;
+                        var tr0_var600: Int = targetCx;
+                        var tr0_var601: Int = targetCenterCy;
                         var tr0_var61: ((Int, Int) -> Bool) = (true ? owner2.isPositionEmptyWithoutOneWay : owner2.isPositionEmpty);
-                        if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                        if (!(tr0_var61(ownerCx, ownerCenterCy) && tr0_var61(targetCx, targetCenterCy))) {
                             tr0_var361_2 = false;
                         } else {
-                            var tr0_var605: Int = tr0_var126 - tr0_var106;
-                            var tr0_var606: Int = tr0_var115 - tr0_var95;
-                            var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                            var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                            var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                            var diff: Int = targetCenterCy - ownerCenterCy;
+                            var diff2: Int = targetCx - ownerCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var tr0_var611: Bool = absDiff > absDiff2;
                             if (tr0_var611) {
-                                tr0_var598 = tr0_var106;
-                                tr0_var599 = tr0_var95;
-                                tr0_var600 = tr0_var126;
-                                tr0_var601 = tr0_var115;
+                                tr0_var598 = ownerCenterCy;
+                                tr0_var599 = ownerCx;
+                                tr0_var600 = targetCenterCy;
+                                tr0_var601 = targetCx;
                             }
                             if (tr0_var600 < tr0_var598) {
                                 var tr0_var612: Int = tr0_var598;
@@ -748,38 +748,38 @@ class Indulgence extends Power {
                                 tr0_var599 = tr0_var601;
                                 tr0_var601 = tr0_var613;
                             }
-                            var tr0_var614: Int = tr0_var600 - tr0_var598;
-                            var tr0_var615: Int = tr0_var601 - tr0_var599;
-                            var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                            var tr0_var619: Int = Math.floor(tr0_var619T);
-                            var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                            var diff3: Int = tr0_var600 - tr0_var598;
+                            var diff4: Int = tr0_var601 - tr0_var599;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            var absDiff4: Int = Math.floor(absDiff3);
+                            var tr0_var623: Int = Math.floor(diff3 / 2.0);
                             var tr0_var624: Int = tr0_var599;
                             var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                             var tr0_var626: Bool = true;
                             if (tr0_var611) {
-                                for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                    if (!tr0_var61(tr0_var624, tr0_var630)) {
+                                for (i in tr0_var598...(tr0_var600 + 1)) {
+                                    if (!tr0_var61(tr0_var624, i)) {
                                         tr0_var626 = false;
                                         break;
                                     }
-                                    var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                    tr0_var623 = tr0_var633;
-                                    if (tr0_var633 < 0) {
+                                    var diff: Int = tr0_var623 - absDiff4;
+                                    tr0_var623 = diff;
+                                    if (diff < 0) {
                                         tr0_var624 += tr0_var625;
-                                        tr0_var623 += tr0_var614;
+                                        tr0_var623 += diff3;
                                     }
                                 }
                             } else {
-                                for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                    if (!tr0_var61(tr0_var640, tr0_var624)) {
+                                for (i in tr0_var598...(tr0_var600 + 1)) {
+                                    if (!tr0_var61(i, tr0_var624)) {
                                         tr0_var626 = false;
                                         break;
                                     }
-                                    var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                    tr0_var623 = tr0_var643;
-                                    if (tr0_var643 < 0) {
+                                    var diff: Int = tr0_var623 - absDiff4;
+                                    tr0_var623 = diff;
+                                    if (diff < 0) {
                                         tr0_var624 += tr0_var625;
-                                        tr0_var623 += tr0_var614;
+                                        tr0_var623 += diff3;
                                     }
                                 }
                             }
@@ -807,14 +807,14 @@ class Indulgence extends Power {
                 value = (cx9 + item.xr) * 24.0;
                 var x2: Float;
                 x2 = viewport.x;
-                var value2: Float;
-                value2 = value - viewport.x;
-                var value3: Float;
-                value3 = (value2 < 0.0 ? -value2 : value2);
+                var diff: Float;
+                diff = value - viewport.x;
+                var absDiff: Float;
+                absDiff = (diff < 0.0 ? -diff : diff);
                 var wid: Int;
                 wid = viewport.wid;
                 var flag3: Bool;
-                if (viewport.wid >> 1 >= value3) {
+                if (viewport.wid >> 1 >= absDiff) {
                     var cy8: Int;
                     cy8 = item.cy;
                     var cy9: Float;
@@ -829,13 +829,13 @@ class Indulgence extends Power {
                     value5 = value4 - item.hei * 0.5;
                     var y2: Float;
                     y2 = viewport.y;
-                    var value6: Float;
-                    value6 = value5 - viewport.y;
-                    var value7: Float;
-                    value7 = (value6 < 0.0 ? -value6 : value6);
+                    var diff: Float;
+                    diff = value5 - viewport.y;
+                    var absDiff: Float;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                     var hei7: Int;
                     hei7 = viewport.hei;
-                    flag3 = value7 <= viewport.hei >> 1;
+                    flag3 = absDiff <= viewport.hei >> 1;
                 } else {
                     flag3 = false;
                 }
@@ -859,13 +859,13 @@ class Indulgence extends Power {
         dh.score(function(element6) {
             var owner6: Entity;
             owner6 = this.owner;
-            var value8: Float;
+            var dist: Float;
             if (owner6 == null) {
-                value8 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value9: Float;
+                var distSq: Float;
                 if (owner6 == null) {
-                    value9 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var cx18: Int;
                     cx18 = element6.cx;
@@ -907,11 +907,11 @@ class Indulgence extends Power {
                     hei3 = owner6.hei;
                     var value15: Float;
                     value15 = value14 - 0.020833333333333332 * owner6.hei;
-                    value9 = value11 * value11 + (value13 - value15) * (value13 - value15);
+                    distSq = value11 * value11 + (value13 - value15) * (value13 - value15);
                 }
-                value8 = Math.sqrt(value9);
+                dist = Math.sqrt(distSq);
             }
-            return -value8 / 2.0;
+            return -dist / 2.0;
         });
         dh.score(function(element7) return (element7.affects[28].length > 0 || element7.affects[5].length > 0) ? -100.0 : 0.0);
         dh.score(function(element8) return (element8.affects[23].length > 0 || element8.affects[8].length > 0) ? -2.0 : 0.0);

@@ -45,8 +45,8 @@ class LightningRod extends Power {
             return;
         }
         item.getCountdown = function(): { var i: Int; @:optional var max: Null<Int>; } {
-        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
-        var frames: Float = (get2 == null ? 0.0 : get2.frames);
+        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
+        var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
         return { i: Std.int(frames / this.cd.baseFps), max: null };
     };
         var flag: Bool = ((runningPowers.length != 1 && (runningPowers.length < 2 || runningPowers[0].first)) ? false : true);
@@ -119,9 +119,9 @@ class LightningRod extends Power {
         var fxLineWhite2: tool.FxTileCache.FxTile = assetsFxTile2._fxLineWhite[Std.random(assetsFxTile2._fxLineWhite.length)];
         var lineColor: Int = 4871097;
         var rod5: en.Rod = this.rod;
-        var value: Float = (rod5.cx + rod5.xr) * 24.0;
+        var rodX: Float = (rod5.cx + rod5.xr) * 24.0;
         var rod6: en.Rod = this.rod;
-        var value2: Float = (rod6.cy + rod6.yr) * 24.0 - rod6.hei * 0.5;
+        var rodCenterY: Float = (rod6.cy + rod6.yr) * 24.0 - rod6.hei * 0.5;
         var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
         var ceil: ((Float) -> Int) = MLib.ceil;
         var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
@@ -134,8 +134,8 @@ class LightningRod extends Power {
         var fx: Fx = fx2;
         var fxLineWhite: tool.FxTileCache.FxTile = fxLineWhite2;
         var color: Int = lineColor;
-        var x: Float = value;
-        var y: Float = value2;
+        var x: Float = rodX;
+        var y: Float = rodCenterY;
         var p: HParticle = fx.allocTop(fxLethalFall, x, y + 20.0, (null : { var __alloc: Int; }));
         p.colorize(color);
         {
@@ -173,12 +173,12 @@ class LightningRod extends Power {
             p = fx.allocTop(fxLineWhite, x + rnd(0.0, 2.0, true), y - rnd(1.0, 4.0), (null : { var __alloc: Int; }));
             p.colorize(color);
             var rnd4: Float = rnd(2.0, 5.0);
-            var value3: Float = y - p.y;
-            var value4: Float = Math.atan2(value3, x - p.x);
-            var value5: Float = Math.cos(value4);
-            p.dx = -value5 * rnd4;
-            var value6: Float = Math.sin(value4);
-            p.dy = -value6 * rnd4;
+            var dy: Float = y - p.y;
+            var ang: Float = Math.atan2(dy, x - p.x);
+            var cosVal: Float = Math.cos(ang);
+            p.dx = -cosVal * rnd4;
+            var sinVal: Float = Math.sin(ang);
+            p.dy = -sinVal * rnd4;
             var rotation: Float = Math.atan2(p.dy, p.dx);
             p.rotation = rotation;
             p.scaleMul = rnd(0.85, 0.9);
@@ -217,12 +217,12 @@ class LightningRod extends Power {
             px = (pt.x + 0.5) * 24.0;
             var py: Float;
             py = (pt.y + 0.5) * 24.0;
-            var value: Float;
-            value = (e.cx + e.xr) * 24.0;
-            var value2: Float;
-            value2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var eX: Float;
+            eX = (e.cx + e.xr) * 24.0;
+            var eCenterY: Float;
+            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             var dist: Float;
-            dist = Math.sqrt((value - px) * (value - px) + (value2 - py) * (value2 - py));
+            dist = Math.sqrt((eX - px) * (eX - px) + (eCenterY - py) * (eCenterY - py));
             if (thicknessBolt >= dist) {
                 return true;
             }
@@ -262,9 +262,9 @@ class LightningRod extends Power {
         var prevPoint: tool.FPoint;
         if (this.first || this.prevPow == null) {
             var rod13: en.Rod = this.rod;
-            var value: Float = (rod13.cx + rod13.xr) * 24.0;
+            var rodX: Float = (rod13.cx + rod13.xr) * 24.0;
             var rod2: en.Rod = this.rod;
-            var value2: Float = (rod2.cy + rod2.yr) * 24.0 - rod2.hei * 0.5;
+            var rodCenterY: Float = (rod2.cy + rod2.yr) * 24.0 - rod2.hei * 0.5;
             var itemData: Rows.ItemRow2;
             if (this.item == null) {
                 itemData = null;
@@ -272,7 +272,7 @@ class LightningRod extends Power {
                 var item3: tool.InventItem = this.item;
                 itemData = (cast item3.getItemData());
             }
-            prevPoint2 = new tool.FPoint(value, value2 - cast(itemData.props.height, Float) * 24.0);
+            prevPoint2 = new tool.FPoint(rodX, rodCenterY - cast(itemData.props.height, Float) * 24.0);
             prevPoint = prevPoint2;
         } else {
             var prevPowRod: en.Rod = this.prevPow.rod;
@@ -295,90 +295,90 @@ class LightningRod extends Power {
         th.filterOutIf((e) -> e.cd.has("lightningRod" + this.item.permanentId));
         th.filterOutIf(function(e: Entity): Bool {
             var rod2: en.Rod = this.rod;
-            var value3: Float;
+            var dist: Float;
             if (e == null) {
-                value3 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value4: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value4 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var rpHalf = 0.020833333333333332;
-                    var value5: Float = rod2.cx + rod2.xr - (e.cx + e.xr);
-                    var value6: Float = rod2.cy + rod2.yr - rpHalf * rod2.hei - (e.cy + e.yr - rpHalf * e.hei);
-                    value4 = value5 * value5 + value6 * value6;
+                    var dx: Float = rod2.cx + rod2.xr - (e.cx + e.xr);
+                    var rodCenterY: Float = rod2.cy + rod2.yr - rpHalf * rod2.hei - (e.cy + e.yr - rpHalf * e.hei);
+                    distSq = dx * dx + rodCenterY * rodCenterY;
                 }
-                value3 = Math.sqrt(value4);
+                dist = Math.sqrt(distSq);
             }
             var flag: Bool;
-            if (!(cast(range, Float) < value3)) {
+            if (!(cast(range, Float) < dist)) {
                 var rod3: en.Rod = this.rod;
                 var tr0_var361_2: Bool;
-                var tr0_var9: level.LevelMap;
-                var tr0_var129: level.LevelMap;
-                var tr0_var16: level.LevelMap;
-                var tr0_var215: level.LevelMap;
-                var tr0_var41: level.LevelTypes.SpotFlags;
-                var tr0_var231: level.LevelMap;
-                var tr0_var35: level.LevelMap;
-                var tr0_var322: level.LevelMap;
-                var tr0_var332: level.LevelTypes.SpotFlags;
+                var levelMap: level.LevelMap;
+                var levelMap2: level.LevelMap;
+                var levelMap3: level.LevelMap;
+                var levelMap4: level.LevelMap;
+                var fastSpot: level.LevelTypes.SpotFlags;
+                var levelMap5: level.LevelMap;
+                var levelMap6: level.LevelMap;
+                var levelMap7: level.LevelMap;
+                var fastSpot2: level.LevelTypes.SpotFlags;
                 var tr0_var354: Int;
-                var tr0_var364: level.LevelMap;
-                var tr0_var397: level.LevelMap;
-                var tr0_var451: level.LevelMap;
-                var tr0_var461: level.LevelTypes.SpotFlags;
-                var tr0_var480: level.LevelMap;
-                var tr0_var516: level.LevelMap;
-                var tr0_var573: level.LevelMap;
-                var tr0_var584: level.LevelTypes.SpotFlags;
+                var levelMap8: level.LevelMap;
+                var levelMap9: level.LevelMap;
+                var levelMap10: level.LevelMap;
+                var fastSpot3: level.LevelTypes.SpotFlags;
+                var levelMap11: level.LevelMap;
+                var levelMap12: level.LevelMap;
+                var levelMap13: level.LevelMap;
+                var fastSpot4: level.LevelTypes.SpotFlags;
                 var tr0_var615: Int;
                 var tr0_rtFlag0:Bool = false;
                 var tr0_rtLimit0:Null<Int> = null;
                 var tr0_rtOwner0:Entity = rod3;
-                var tr0_var13: Bool;
+                var hasColl: Bool;
                 if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     if (rod3._level == null) {
-                        tr0_var9 = null;
+                        levelMap = null;
                     } else {
-                        tr0_var9 = rod3._level.map;
+                        levelMap = rod3._level.map;
                     }
                     var tr0_eCx: Int = e.cx;
                     var tr0_eCy: Int = e.cy;
-                    tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
+                    hasColl = levelMap.hasColl(tr0_eCx, tr0_eCy);
                 } else {
-                    tr0_var13 = false;
+                    hasColl = false;
                 }
-                if (tr0_var13) {
+                if (hasColl) {
                     tr0_var361_2 = rod3.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || rod3.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
-                    var tr0_var95: Int = Std.int((rod3.cx + rod3.xr) * 24.0 / 24.0);
-                    var tr0_var106: Int = Std.int(((rod3.cy + rod3.yr) * 24.0 - rod3.hei * 0.5) / 24.0);
-                    var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                    var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                    var rodCx: Int = Std.int((rod3.cx + rod3.xr) * 24.0 / 24.0);
+                    var rodCenterCy: Int = Std.int(((rod3.cy + rod3.yr) * 24.0 - rod3.hei * 0.5) / 24.0);
+                    var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                     if (tr0_rtLimit0 != null) {
-                        var tr0_var127: Int = tr0_var95;
-                        var tr0_var29: Int = tr0_var106;
-                        var tr0_var30: Int = tr0_var115;
-                        var tr0_var31: Int = tr0_var126;
+                        var tr0_var127: Int = rodCx;
+                        var tr0_var29: Int = rodCenterCy;
+                        var tr0_var30: Int = eCx;
+                        var tr0_var31: Int = eCenterCy;
                         if ((rod3 : Entity)._level == null) {
-                            tr0_var129 = null;
+                            levelMap2 = null;
                         } else {
-                            tr0_var129 = (rod3 : Entity)._level.map;
+                            levelMap2 = (rod3 : Entity)._level.map;
                         }
                         var tr0_var37: Bool;
-                        if (!(tr0_var95 >= 0 && tr0_var95 < tr0_var129.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var129.hei) || tr0_var129.hasColl(tr0_var95, tr0_var106) && tr0_var129.collisions[tr0_var95 + tr0_var106 * tr0_var129.wid] & 4 == 0) {
+                        if (!(rodCx >= 0 && rodCx < levelMap2.wid && rodCenterCy >= 0 && rodCenterCy < levelMap2.hei) || levelMap2.hasColl(rodCx, rodCenterCy) && levelMap2.collisions[rodCx + rodCenterCy * levelMap2.wid] & 4 == 0) {
                             if (tr0_rtFlag0) {
                                 if ((rod3 : Entity)._level == null) {
-                                    tr0_var16 = null;
+                                    levelMap3 = null;
                                 } else {
-                                    tr0_var16 = (rod3 : Entity)._level.map;
+                                    levelMap3 = (rod3 : Entity)._level.map;
                                 }
-                                if (tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_var106 >= 0 && tr0_var106 < tr0_var16.hei) {
-                                    if (tr0_var16.collisions[tr0_var95 + tr0_var106 * tr0_var16.wid] & 8 != 0) {
-                                        if (tr0_var16.hasColl(tr0_var95, tr0_var106 + 1)) {
-                                            var tr0_rtIndex = tr0_var106 - 1;
-                                            tr0_var37 = tr0_var95 >= 0 && tr0_var95 < tr0_var16.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var16.hei && tr0_var16.collisions[tr0_var95 + (tr0_rtIndex) * tr0_var16.wid] & 512 != 0;
+                                if (rodCx >= 0 && rodCx < levelMap3.wid && rodCenterCy >= 0 && rodCenterCy < levelMap3.hei) {
+                                    if (levelMap3.collisions[rodCx + rodCenterCy * levelMap3.wid] & 8 != 0) {
+                                        if (levelMap3.hasColl(rodCx, rodCenterCy + 1)) {
+                                            var tr0_rtIndex = rodCenterCy - 1;
+                                            tr0_var37 = rodCx >= 0 && rodCx < levelMap3.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap3.hei && levelMap3.collisions[rodCx + (tr0_rtIndex) * levelMap3.wid] & 512 != 0;
                                         } else {
                                             tr0_var37 = true;
                                         }
@@ -397,17 +397,17 @@ class LightningRod extends Power {
                         var tr0_var40: Bool;
                         if (!tr0_var37) {
                             if ((rod3 : Entity)._level == null) {
-                                tr0_var215 = null;
+                                levelMap4 = null;
                             } else {
-                                tr0_var215 = (rod3 : Entity)._level.map;
+                                levelMap4 = (rod3 : Entity)._level.map;
                             }
                             var tr0_var217: Int = cast(tr0_rtLimit0, Int);
-                            var tr0_var220: Int = tr0_var95 + tr0_var106 * tr0_var215.wid;
-                            if (tr0_var220 >= tr0_var215.fastSpots.length) {
+                            var cellIdx: Int = rodCx + rodCenterCy * levelMap4.wid;
+                            if (cellIdx >= levelMap4.fastSpots.length) {
                                 tr0_var40 = false;
                             } else {
-                                tr0_var41 = tr0_var215.fastSpots[tr0_var220];
-                                if (tr0_var41 != null && (tr0_var217 > 31 ? tr0_var41.high : tr0_var41.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
+                                fastSpot = levelMap4.fastSpots[cellIdx];
+                                if (fastSpot != null && (tr0_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr0_var217 != 0) { tr0_var40 = true; } else { tr0_var40 = false; }
                             }
                         } else {
                             tr0_var40 = true;
@@ -415,23 +415,23 @@ class LightningRod extends Power {
                         var tr0_var341: Bool;
                         if (tr0_var40) {
                             if ((rod3 : Entity)._level == null) {
-                                tr0_var231 = null;
+                                levelMap5 = null;
                             } else {
-                                tr0_var231 = (rod3 : Entity)._level.map;
+                                levelMap5 = (rod3 : Entity)._level.map;
                             }
                             var tr0_var44: Bool;
-                            if (!(tr0_var115 >= 0 && tr0_var115 < tr0_var231.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var231.hei) || tr0_var231.hasColl(tr0_var115, tr0_var126) && tr0_var231.collisions[tr0_var115 + tr0_var126 * tr0_var231.wid] & 4 == 0) {
+                            if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                                 if (tr0_rtFlag0) {
                                     if ((rod3 : Entity)._level == null) {
-                                        tr0_var35 = null;
+                                        levelMap6 = null;
                                     } else {
-                                        tr0_var35 = (rod3 : Entity)._level.map;
+                                        levelMap6 = (rod3 : Entity)._level.map;
                                     }
-                                    if (tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_var126 >= 0 && tr0_var126 < tr0_var35.hei) {
-                                        if (tr0_var35.collisions[tr0_var115 + tr0_var126 * tr0_var35.wid] & 8 != 0) {
-                                            if (tr0_var35.hasColl(tr0_var115, tr0_var126 + 1)) {
-                                                var tr0_rtIndex = tr0_var126 - 1;
-                                                tr0_var44 = tr0_var115 >= 0 && tr0_var115 < tr0_var35.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var35.hei && tr0_var35.collisions[tr0_var115 + (tr0_rtIndex) * tr0_var35.wid] & 512 != 0;
+                                    if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                                        if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                            if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                                var tr0_rtIndex = eCenterCy - 1;
+                                                tr0_var44 = eCx >= 0 && eCx < levelMap6.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (tr0_rtIndex) * levelMap6.wid] & 512 != 0;
                                             } else {
                                                 tr0_var44 = true;
                                             }
@@ -450,17 +450,17 @@ class LightningRod extends Power {
                             var tr0_var45: Bool;
                             if (!tr0_var44) {
                                 if ((rod3 : Entity)._level == null) {
-                                    tr0_var322 = null;
+                                    levelMap7 = null;
                                 } else {
-                                    tr0_var322 = (rod3 : Entity)._level.map;
+                                    levelMap7 = (rod3 : Entity)._level.map;
                                 }
                                 var tr0_var324: Int = cast(tr0_rtLimit0, Int);
-                                var tr0_var327: Int = tr0_var115 + tr0_var126 * tr0_var322.wid;
-                                if (tr0_var327 >= tr0_var322.fastSpots.length) {
+                                var cellIdx: Int = eCx + eCenterCy * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     tr0_var45 = false;
                                 } else {
-                                    tr0_var332 = tr0_var322.fastSpots[tr0_var327];
-                                    if (tr0_var332 != null && (tr0_var324 > 31 ? tr0_var332.high : tr0_var332.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
+                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
+                                    if (fastSpot2 != null && (tr0_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr0_var324 != 0) { tr0_var45 = true; } else { tr0_var45 = false; }
                                 }
                             } else {
                                 tr0_var45 = true;
@@ -472,16 +472,16 @@ class LightningRod extends Power {
                         if (tr0_var341) {
                             tr0_var361_2 = false;
                         } else {
-                            var tr0_var344: Int = tr0_var126 - tr0_var106;
-                            var tr0_var345: Int = tr0_var115 - tr0_var95;
-                            var tr0_var347: Int = (tr0_var344 < 0 ? -tr0_var344 : tr0_var344);
-                            var tr0_var349: Int = (tr0_var345 < 0 ? -tr0_var345 : tr0_var345);
-                            var tr0_var350: Bool = tr0_var347 > tr0_var349;
+                            var diff: Int = eCenterCy - rodCenterCy;
+                            var diff2: Int = eCx - rodCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var tr0_var350: Bool = absDiff > absDiff2;
                             if (tr0_var350) {
-                                tr0_var127 = tr0_var106;
-                                tr0_var29 = tr0_var95;
-                                tr0_var30 = tr0_var126;
-                                tr0_var31 = tr0_var115;
+                                tr0_var127 = rodCenterCy;
+                                tr0_var29 = rodCx;
+                                tr0_var30 = eCenterCy;
+                                tr0_var31 = eCx;
                             }
                             if (tr0_var30 < tr0_var127) {
                                 var tr0_var351: Int = tr0_var127;
@@ -491,34 +491,34 @@ class LightningRod extends Power {
                                 tr0_var29 = tr0_var31;
                                 tr0_var31 = tr0_var352;
                             }
-                            var tr0_var353: Int = tr0_var30 - tr0_var127;
-                            var tr0_var354: Int = tr0_var31 - tr0_var29;
-                            var tr0_var356T: Int = (tr0_var354 < 0 ? -tr0_var354 : tr0_var354);
-                            var tr0_var356: Int = Math.floor(tr0_var356T);
-                            var tr0_var360: Int = Math.floor(tr0_var353 / 2.0);
+                            var diff3: Int = tr0_var30 - tr0_var127;
+                            var diff4: Int = tr0_var31 - tr0_var29;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            var absDiff4: Int = Math.floor(absDiff3);
+                            var tr0_var360: Int = Math.floor(diff3 / 2.0);
                             var tr0_var49: Int = tr0_var29;
                             var tr0_var50: Int = (tr0_var29 < tr0_var31 ? 1 : -1);
                             var tr0_var361: Bool = true;
                             if (tr0_var350) {
-                                for (tr0_var362 in tr0_var127...(tr0_var30 + 1)) {
+                                for (i in tr0_var127...(tr0_var30 + 1)) {
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var364 = null;
+                                        levelMap8 = null;
                                     } else {
-                                        tr0_var364 = tr0_rtOwner0._level.map;
+                                        levelMap8 = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var58: Bool;
-                                    if (!(tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei) || (tr0_var49 >= 0 && tr0_var49 < tr0_var364.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var364.hei ? tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 1 != 0 : true) && tr0_var364.collisions[tr0_var49 + tr0_var362 * tr0_var364.wid] & 4 == 0) {
+                                    if (!(tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr0_var49 >= 0 && tr0_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr0_var49 + i * levelMap8.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var397 = null;
+                                                levelMap9 = null;
                                             } else {
-                                                tr0_var397 = tr0_rtOwner0._level.map;
+                                                levelMap9 = tr0_rtOwner0._level.map;
                                             }
-                                            if (tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_var362 >= 0 && tr0_var362 < tr0_var397.hei) {
-                                                if (tr0_var397.collisions[tr0_var49 + tr0_var362 * tr0_var397.wid] & 8 != 0) {
-                                                    if (tr0_var397.hasColl(tr0_var49, tr0_var362 + 1)) {
-                                                        var tr0_rtIndex = tr0_var362 - 1;
-                                                        tr0_var58 = tr0_var49 >= 0 && tr0_var49 < tr0_var397.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var397.hei && tr0_var397.collisions[tr0_var49 + (tr0_rtIndex) * tr0_var397.wid] & 512 != 0;
+                                            if (tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                                if (levelMap9.collisions[tr0_var49 + i * levelMap9.wid] & 8 != 0) {
+                                                    if (levelMap9.hasColl(tr0_var49, i + 1)) {
+                                                        var tr0_rtIndex = i - 1;
+                                                        tr0_var58 = tr0_var49 >= 0 && tr0_var49 < levelMap9.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap9.hei && levelMap9.collisions[tr0_var49 + (tr0_rtIndex) * levelMap9.wid] & 512 != 0;
                                                     } else {
                                                         tr0_var58 = true;
                                                     }
@@ -537,17 +537,17 @@ class LightningRod extends Power {
                                     var tr0_var60: Bool;
                                     if (!tr0_var58) {
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var451 = null;
+                                            levelMap10 = null;
                                         } else {
-                                            tr0_var451 = tr0_rtOwner0._level.map;
+                                            levelMap10 = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var453: Int = cast(tr0_rtLimit0, Int);
-                                        var tr0_var456: Int = tr0_var49 + tr0_var362 * tr0_var451.wid;
-                                        if (tr0_var456 >= tr0_var451.fastSpots.length) {
+                                        var cellIdx: Int = tr0_var49 + i * levelMap10.wid;
+                                        if (cellIdx >= levelMap10.fastSpots.length) {
                                             tr0_var60 = false;
                                         } else {
-                                            tr0_var461 = tr0_var451.fastSpots[tr0_var456];
-                                            if (tr0_var461 != null && (tr0_var453 > 31 ? tr0_var461.high : tr0_var461.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
+                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
+                                            if (fastSpot3 != null && (tr0_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr0_var453 != 0) { tr0_var60 = true; } else { tr0_var60 = false; }
                                         }
                                     } else {
                                         tr0_var60 = true;
@@ -556,33 +556,33 @@ class LightningRod extends Power {
                                         tr0_var361 = false;
                                         break;
                                     }
-                                    var tr0_var471: Int = tr0_var360 - tr0_var356;
-                                    tr0_var360 = tr0_var471;
-                                    if (tr0_var471 < 0) {
+                                    var diff: Int = tr0_var360 - absDiff4;
+                                    tr0_var360 = diff;
+                                    if (diff < 0) {
                                         tr0_var49 += tr0_var50;
-                                        tr0_var360 += tr0_var353;
+                                        tr0_var360 += diff3;
                                     }
                                 }
                             } else {
-                                for (tr0_var478 in tr0_var127...(tr0_var30 + 1)) {
+                                for (i in tr0_var127...(tr0_var30 + 1)) {
                                     if (tr0_rtOwner0._level == null) {
-                                        tr0_var480 = null;
+                                        levelMap11 = null;
                                     } else {
-                                        tr0_var480 = tr0_rtOwner0._level.map;
+                                        levelMap11 = tr0_rtOwner0._level.map;
                                     }
                                     var tr0_var571: Bool;
-                                    if (!(tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei) || (tr0_var478 >= 0 && tr0_var478 < tr0_var480.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var480.hei ? tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 1 != 0 : true) && tr0_var480.collisions[tr0_var478 + tr0_var49 * tr0_var480.wid] & 4 == 0) {
+                                    if (!(i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr0_var49 >= 0 && tr0_var49 < levelMap11.hei ? levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr0_var49 * levelMap11.wid] & 4 == 0) {
                                         if (tr0_rtFlag0) {
                                             if (tr0_rtOwner0._level == null) {
-                                                tr0_var516 = null;
+                                                levelMap12 = null;
                                             } else {
-                                                tr0_var516 = tr0_rtOwner0._level.map;
+                                                levelMap12 = tr0_rtOwner0._level.map;
                                             }
-                                            if (tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_var49 >= 0 && tr0_var49 < tr0_var516.hei) {
-                                                if (tr0_var516.collisions[tr0_var478 + tr0_var49 * tr0_var516.wid] & 8 != 0) {
-                                                    if (tr0_var516.hasColl(tr0_var478, tr0_var49 + 1)) {
+                                            if (i >= 0 && i < levelMap12.wid && tr0_var49 >= 0 && tr0_var49 < levelMap12.hei) {
+                                                if (levelMap12.collisions[i + tr0_var49 * levelMap12.wid] & 8 != 0) {
+                                                    if (levelMap12.hasColl(i, tr0_var49 + 1)) {
                                                         var tr0_rtIndex = tr0_var49 - 1;
-                                                        tr0_var571 = tr0_var478 >= 0 && tr0_var478 < tr0_var516.wid && tr0_rtIndex >= 0 && tr0_rtIndex < tr0_var516.hei && tr0_var516.collisions[tr0_var478 + (tr0_rtIndex) * tr0_var516.wid] & 512 != 0;
+                                                        tr0_var571 = i >= 0 && i < levelMap12.wid && tr0_rtIndex >= 0 && tr0_rtIndex < levelMap12.hei && levelMap12.collisions[i + (tr0_rtIndex) * levelMap12.wid] & 512 != 0;
                                                     } else {
                                                         tr0_var571 = true;
                                                     }
@@ -601,17 +601,17 @@ class LightningRod extends Power {
                                     var tr0_var581: Bool;
                                     if (!tr0_var571) {
                                         if (tr0_rtOwner0._level == null) {
-                                            tr0_var573 = null;
+                                            levelMap13 = null;
                                         } else {
-                                            tr0_var573 = tr0_rtOwner0._level.map;
+                                            levelMap13 = tr0_rtOwner0._level.map;
                                         }
                                         var tr0_var575: Int = cast(tr0_rtLimit0, Int);
-                                        var tr0_var578: Int = tr0_var478 + tr0_var49 * tr0_var573.wid;
-                                        if (tr0_var578 >= tr0_var573.fastSpots.length) {
+                                        var cellIdx: Int = i + tr0_var49 * levelMap13.wid;
+                                        if (cellIdx >= levelMap13.fastSpots.length) {
                                             tr0_var581 = false;
                                         } else {
-                                            tr0_var584 = tr0_var573.fastSpots[tr0_var578];
-                                            if (tr0_var584 != null && (tr0_var575 > 31 ? tr0_var584.high : tr0_var584.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
+                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
+                                            if (fastSpot4 != null && (tr0_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr0_var575 != 0) { tr0_var581 = true; } else { tr0_var581 = false; }
                                         }
                                     } else {
                                         tr0_var581 = true;
@@ -620,35 +620,35 @@ class LightningRod extends Power {
                                         tr0_var361 = false;
                                         break;
                                     }
-                                    var tr0_var594: Int = tr0_var360 - tr0_var356;
-                                    tr0_var360 = tr0_var594;
-                                    if (tr0_var594 < 0) {
+                                    var diff: Int = tr0_var360 - absDiff4;
+                                    tr0_var360 = diff;
+                                    if (diff < 0) {
                                         tr0_var49 += tr0_var50;
-                                        tr0_var360 += tr0_var353;
+                                        tr0_var360 += diff3;
                                     }
                                 }
                             }
                             tr0_var361_2 = tr0_var361;
                         }
                     } else {
-                        var tr0_var598: Int = tr0_var95;
-                        var tr0_var599: Int = tr0_var106;
-                        var tr0_var600: Int = tr0_var115;
-                        var tr0_var601: Int = tr0_var126;
+                        var tr0_var598: Int = rodCx;
+                        var tr0_var599: Int = rodCenterCy;
+                        var tr0_var600: Int = eCx;
+                        var tr0_var601: Int = eCenterCy;
                         var tr0_var61: ((Int, Int) -> Bool) = (tr0_rtFlag0 ? rod3.isPositionEmptyWithoutOneWay : rod3.isPositionEmpty);
-                        if (!(tr0_var61(tr0_var95, tr0_var106) && tr0_var61(tr0_var115, tr0_var126))) {
+                        if (!(tr0_var61(rodCx, rodCenterCy) && tr0_var61(eCx, eCenterCy))) {
                             tr0_var361_2 = false;
                         } else {
-                            var tr0_var605: Int = tr0_var126 - tr0_var106;
-                            var tr0_var606: Int = tr0_var115 - tr0_var95;
-                            var tr0_var608: Int = (tr0_var605 < 0 ? -tr0_var605 : tr0_var605);
-                            var tr0_var610: Int = (tr0_var606 < 0 ? -tr0_var606 : tr0_var606);
-                            var tr0_var611: Bool = tr0_var608 > tr0_var610;
+                            var diff: Int = eCenterCy - rodCenterCy;
+                            var diff2: Int = eCx - rodCx;
+                            var absDiff: Int = (diff < 0 ? -diff : diff);
+                            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                            var tr0_var611: Bool = absDiff > absDiff2;
                             if (tr0_var611) {
-                                tr0_var598 = tr0_var106;
-                                tr0_var599 = tr0_var95;
-                                tr0_var600 = tr0_var126;
-                                tr0_var601 = tr0_var115;
+                                tr0_var598 = rodCenterCy;
+                                tr0_var599 = rodCx;
+                                tr0_var600 = eCenterCy;
+                                tr0_var601 = eCx;
                             }
                             if (tr0_var600 < tr0_var598) {
                                 var tr0_var612: Int = tr0_var598;
@@ -658,38 +658,38 @@ class LightningRod extends Power {
                                 tr0_var599 = tr0_var601;
                                 tr0_var601 = tr0_var613;
                             }
-                            var tr0_var614: Int = tr0_var600 - tr0_var598;
-                            var tr0_var615: Int = tr0_var601 - tr0_var599;
-                            var tr0_var619T: Int = (tr0_var615 < 0 ? -tr0_var615 : tr0_var615);
-                            var tr0_var619: Int = Math.floor(tr0_var619T);
-                            var tr0_var623: Int = Math.floor(tr0_var614 / 2.0);
+                            var diff3: Int = tr0_var600 - tr0_var598;
+                            var diff4: Int = tr0_var601 - tr0_var599;
+                            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                            var absDiff4: Int = Math.floor(absDiff3);
+                            var tr0_var623: Int = Math.floor(diff3 / 2.0);
                             var tr0_var624: Int = tr0_var599;
                             var tr0_var625: Int = (tr0_var599 < tr0_var601 ? 1 : -1);
                             var tr0_var626: Bool = true;
                             if (tr0_var611) {
-                                for (tr0_var630 in tr0_var598...(tr0_var600 + 1)) {
-                                    if (!tr0_var61(tr0_var624, tr0_var630)) {
+                                for (i in tr0_var598...(tr0_var600 + 1)) {
+                                    if (!tr0_var61(tr0_var624, i)) {
                                         tr0_var626 = false;
                                         break;
                                     }
-                                    var tr0_var633: Int = tr0_var623 - tr0_var619;
-                                    tr0_var623 = tr0_var633;
-                                    if (tr0_var633 < 0) {
+                                    var diff: Int = tr0_var623 - absDiff4;
+                                    tr0_var623 = diff;
+                                    if (diff < 0) {
                                         tr0_var624 += tr0_var625;
-                                        tr0_var623 += tr0_var614;
+                                        tr0_var623 += diff3;
                                     }
                                 }
                             } else {
-                                for (tr0_var640 in tr0_var598...(tr0_var600 + 1)) {
-                                    if (!tr0_var61(tr0_var640, tr0_var624)) {
+                                for (i in tr0_var598...(tr0_var600 + 1)) {
+                                    if (!tr0_var61(i, tr0_var624)) {
                                         tr0_var626 = false;
                                         break;
                                     }
-                                    var tr0_var643: Int = tr0_var623 - tr0_var619;
-                                    tr0_var623 = tr0_var643;
-                                    if (tr0_var643 < 0) {
+                                    var diff: Int = tr0_var623 - absDiff4;
+                                    tr0_var623 = diff;
+                                    if (diff < 0) {
                                         tr0_var624 += tr0_var625;
-                                        tr0_var623 += tr0_var614;
+                                        tr0_var623 += diff3;
                                     }
                                 }
                             }
@@ -1062,89 +1062,89 @@ class LightningRod extends Power {
         if (flag5) {
             for (entity in this.owner._level.listCurrentQuadElements) {
                 var rod14: en.Rod = this.rod;
-                var value7: Float;
+                var dist: Float;
                 if (entity == null) {
-                    value7 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value10: Float;
+                    var distSq: Float;
                     if (entity == null) {
-                        value10 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var half = 0.020833333333333332;
                         var dx = rod14.cx + rod14.xr - (entity.cx + entity.xr);
                         var dy = rod14.cy + rod14.yr - half * rod14.hei - (entity.cy + entity.yr - half * entity.hei);
-                        value10 = dx * dx + dy * dy;
+                        distSq = dx * dx + dy * dy;
                     }
-                    value7 = Math.sqrt(value10);
+                    dist = Math.sqrt(distSq);
                 }
                 var tr1_var361_2: Bool;
-                if (cast(range, Float) >= value7) {
+                if (cast(range, Float) >= dist) {
                     var rod15: en.Rod = this.rod;
-                    var tr1_var9: level.LevelMap;
-                    var tr1_var129: level.LevelMap;
-                    var tr1_var16: level.LevelMap;
-                    var tr1_var215: level.LevelMap;
-                    var tr1_var41: level.LevelTypes.SpotFlags;
-                    var tr1_var231: level.LevelMap;
-                    var tr1_var35: level.LevelMap;
-                    var tr1_var322: level.LevelMap;
-                    var tr1_var332: level.LevelTypes.SpotFlags;
+                    var levelMap: level.LevelMap;
+                    var levelMap2: level.LevelMap;
+                    var levelMap3: level.LevelMap;
+                    var levelMap4: level.LevelMap;
+                    var fastSpot: level.LevelTypes.SpotFlags;
+                    var levelMap5: level.LevelMap;
+                    var levelMap6: level.LevelMap;
+                    var levelMap7: level.LevelMap;
+                    var fastSpot2: level.LevelTypes.SpotFlags;
                     var tr1_var354: Int;
-                    var tr1_var364: level.LevelMap;
-                    var tr1_var397: level.LevelMap;
-                    var tr1_var451: level.LevelMap;
-                    var tr1_var461: level.LevelTypes.SpotFlags;
-                    var tr1_var480: level.LevelMap;
-                    var tr1_var516: level.LevelMap;
-                    var tr1_var573: level.LevelMap;
-                    var tr1_var584: level.LevelTypes.SpotFlags;
+                    var levelMap8: level.LevelMap;
+                    var levelMap9: level.LevelMap;
+                    var levelMap10: level.LevelMap;
+                    var fastSpot3: level.LevelTypes.SpotFlags;
+                    var levelMap11: level.LevelMap;
+                    var levelMap12: level.LevelMap;
+                    var levelMap13: level.LevelMap;
+                    var fastSpot4: level.LevelTypes.SpotFlags;
                     var tr1_var615: Int;
                     var tr1_rtFlag0:Bool = false;
                     var tr1_rtLimit0:Null<Int> = null;
                     var tr1_rtOwner0:Entity = rod15;
-                    var tr1_var13: Bool;
+                    var hasColl: Bool;
                     if (Std.is(entity, en.inter.Door) || Std.is(entity, en.active.EtheralDoorSocle)) {
                         if (rod15._level == null) {
-                            tr1_var9 = null;
+                            levelMap = null;
                         } else {
-                            tr1_var9 = rod15._level.map;
+                            levelMap = rod15._level.map;
                         }
                         var tr1_eCx: Int = entity.cx;
                         var tr1_eCy: Int = entity.cy;
-                        tr1_var13 = tr1_var9.hasColl(tr1_eCx, tr1_eCy);
+                        hasColl = levelMap.hasColl(tr1_eCx, tr1_eCy);
                     } else {
-                        tr1_var13 = false;
+                        hasColl = false;
                     }
-                    if (tr1_var13) {
+                    if (hasColl) {
                         tr1_var361_2 = rod15.sightCheckCase(entity.cx - 1, entity.cy, (null : Null<Int>)) || rod15.sightCheckCase(entity.cx + 1, entity.cy, (null : Null<Int>));
                     } else {
-                        var tr1_var95: Int = Std.int((rod15.cx + rod15.xr) * 24.0 / 24.0);
-                        var tr1_var106: Int = Std.int(((rod15.cy + rod15.yr) * 24.0 - rod15.hei * 0.5) / 24.0);
-                        var tr1_var115: Int = Std.int((entity.cx + entity.xr) * 24.0 / 24.0);
-                        var tr1_var126: Int = Std.int(((entity.cy + entity.yr) * 24.0 - entity.hei * 0.5) / 24.0);
+                        var rodCx: Int = Std.int((rod15.cx + rod15.xr) * 24.0 / 24.0);
+                        var rodCenterCy: Int = Std.int(((rod15.cy + rod15.yr) * 24.0 - rod15.hei * 0.5) / 24.0);
+                        var entityCx: Int = Std.int((entity.cx + entity.xr) * 24.0 / 24.0);
+                        var entityCenterCy: Int = Std.int(((entity.cy + entity.yr) * 24.0 - entity.hei * 0.5) / 24.0);
                         if (tr1_rtLimit0 != null) {
-                            var tr1_var127: Int = tr1_var95;
-                            var tr1_var29: Int = tr1_var106;
-                            var tr1_var30: Int = tr1_var115;
-                            var tr1_var31: Int = tr1_var126;
+                            var tr1_var127: Int = rodCx;
+                            var tr1_var29: Int = rodCenterCy;
+                            var tr1_var30: Int = entityCx;
+                            var tr1_var31: Int = entityCenterCy;
                             if ((rod15 : Entity)._level == null) {
-                                tr1_var129 = null;
+                                levelMap2 = null;
                             } else {
-                                tr1_var129 = (rod15 : Entity)._level.map;
+                                levelMap2 = (rod15 : Entity)._level.map;
                             }
                             var tr1_var37: Bool;
-                            if (!(tr1_var95 >= 0 && tr1_var95 < tr1_var129.wid && tr1_var106 >= 0 && tr1_var106 < tr1_var129.hei) || tr1_var129.hasColl(tr1_var95, tr1_var106) && tr1_var129.collisions[tr1_var95 + tr1_var106 * tr1_var129.wid] & 4 == 0) {
+                            if (!(rodCx >= 0 && rodCx < levelMap2.wid && rodCenterCy >= 0 && rodCenterCy < levelMap2.hei) || levelMap2.hasColl(rodCx, rodCenterCy) && levelMap2.collisions[rodCx + rodCenterCy * levelMap2.wid] & 4 == 0) {
                                 if (tr1_rtFlag0) {
                                     if ((rod15 : Entity)._level == null) {
-                                        tr1_var16 = null;
+                                        levelMap3 = null;
                                     } else {
-                                        tr1_var16 = (rod15 : Entity)._level.map;
+                                        levelMap3 = (rod15 : Entity)._level.map;
                                     }
-                                    if (tr1_var95 >= 0 && tr1_var95 < tr1_var16.wid && tr1_var106 >= 0 && tr1_var106 < tr1_var16.hei) {
-                                        if (tr1_var16.collisions[tr1_var95 + tr1_var106 * tr1_var16.wid] & 8 != 0) {
-                                            if (tr1_var16.hasColl(tr1_var95, tr1_var106 + 1)) {
-                                                var tr1_rtIndex = tr1_var106 - 1;
-                                                tr1_var37 = tr1_var95 >= 0 && tr1_var95 < tr1_var16.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var16.hei && tr1_var16.collisions[tr1_var95 + (tr1_rtIndex) * tr1_var16.wid] & 512 != 0;
+                                    if (rodCx >= 0 && rodCx < levelMap3.wid && rodCenterCy >= 0 && rodCenterCy < levelMap3.hei) {
+                                        if (levelMap3.collisions[rodCx + rodCenterCy * levelMap3.wid] & 8 != 0) {
+                                            if (levelMap3.hasColl(rodCx, rodCenterCy + 1)) {
+                                                var tr1_rtIndex = rodCenterCy - 1;
+                                                tr1_var37 = rodCx >= 0 && rodCx < levelMap3.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap3.hei && levelMap3.collisions[rodCx + (tr1_rtIndex) * levelMap3.wid] & 512 != 0;
                                             } else {
                                                 tr1_var37 = true;
                                             }
@@ -1163,17 +1163,17 @@ class LightningRod extends Power {
                             var tr1_var40: Bool;
                             if (!tr1_var37) {
                                 if ((rod15 : Entity)._level == null) {
-                                    tr1_var215 = null;
+                                    levelMap4 = null;
                                 } else {
-                                    tr1_var215 = (rod15 : Entity)._level.map;
+                                    levelMap4 = (rod15 : Entity)._level.map;
                                 }
                                 var tr1_var217: Int = cast(tr1_rtLimit0, Int);
-                                var tr1_var220: Int = tr1_var95 + tr1_var106 * tr1_var215.wid;
-                                if (tr1_var220 >= tr1_var215.fastSpots.length) {
+                                var cellIdx: Int = rodCx + rodCenterCy * levelMap4.wid;
+                                if (cellIdx >= levelMap4.fastSpots.length) {
                                     tr1_var40 = false;
                                 } else {
-                                    tr1_var41 = tr1_var215.fastSpots[tr1_var220];
-                                    if (tr1_var41 != null && (tr1_var217 > 31 ? tr1_var41.high : tr1_var41.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
+                                    fastSpot = levelMap4.fastSpots[cellIdx];
+                                    if (fastSpot != null && (tr1_var217 > 31 ? fastSpot.high : fastSpot.low) & 1 << tr1_var217 != 0) { tr1_var40 = true; } else { tr1_var40 = false; }
                                 }
                             } else {
                                 tr1_var40 = true;
@@ -1181,23 +1181,23 @@ class LightningRod extends Power {
                             var tr1_var341: Bool;
                             if (tr1_var40) {
                                 if ((rod15 : Entity)._level == null) {
-                                    tr1_var231 = null;
+                                    levelMap5 = null;
                                 } else {
-                                    tr1_var231 = (rod15 : Entity)._level.map;
+                                    levelMap5 = (rod15 : Entity)._level.map;
                                 }
                                 var tr1_var44: Bool;
-                                if (!(tr1_var115 >= 0 && tr1_var115 < tr1_var231.wid && tr1_var126 >= 0 && tr1_var126 < tr1_var231.hei) || tr1_var231.hasColl(tr1_var115, tr1_var126) && tr1_var231.collisions[tr1_var115 + tr1_var126 * tr1_var231.wid] & 4 == 0) {
+                                if (!(entityCx >= 0 && entityCx < levelMap5.wid && entityCenterCy >= 0 && entityCenterCy < levelMap5.hei) || levelMap5.hasColl(entityCx, entityCenterCy) && levelMap5.collisions[entityCx + entityCenterCy * levelMap5.wid] & 4 == 0) {
                                     if (tr1_rtFlag0) {
                                         if ((rod15 : Entity)._level == null) {
-                                            tr1_var35 = null;
+                                            levelMap6 = null;
                                         } else {
-                                            tr1_var35 = (rod15 : Entity)._level.map;
+                                            levelMap6 = (rod15 : Entity)._level.map;
                                         }
-                                        if (tr1_var115 >= 0 && tr1_var115 < tr1_var35.wid && tr1_var126 >= 0 && tr1_var126 < tr1_var35.hei) {
-                                            if (tr1_var35.collisions[tr1_var115 + tr1_var126 * tr1_var35.wid] & 8 != 0) {
-                                                if (tr1_var35.hasColl(tr1_var115, tr1_var126 + 1)) {
-                                                    var tr1_rtIndex = tr1_var126 - 1;
-                                                    tr1_var44 = tr1_var115 >= 0 && tr1_var115 < tr1_var35.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var35.hei && tr1_var35.collisions[tr1_var115 + (tr1_rtIndex) * tr1_var35.wid] & 512 != 0;
+                                        if (entityCx >= 0 && entityCx < levelMap6.wid && entityCenterCy >= 0 && entityCenterCy < levelMap6.hei) {
+                                            if (levelMap6.collisions[entityCx + entityCenterCy * levelMap6.wid] & 8 != 0) {
+                                                if (levelMap6.hasColl(entityCx, entityCenterCy + 1)) {
+                                                    var tr1_rtIndex = entityCenterCy - 1;
+                                                    tr1_var44 = entityCx >= 0 && entityCx < levelMap6.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap6.hei && levelMap6.collisions[entityCx + (tr1_rtIndex) * levelMap6.wid] & 512 != 0;
                                                 } else {
                                                     tr1_var44 = true;
                                                 }
@@ -1216,17 +1216,17 @@ class LightningRod extends Power {
                                 var tr1_var45: Bool;
                                 if (!tr1_var44) {
                                     if ((rod15 : Entity)._level == null) {
-                                        tr1_var322 = null;
+                                        levelMap7 = null;
                                     } else {
-                                        tr1_var322 = (rod15 : Entity)._level.map;
+                                        levelMap7 = (rod15 : Entity)._level.map;
                                     }
                                     var tr1_var324: Int = cast(tr1_rtLimit0, Int);
-                                    var tr1_var327: Int = tr1_var115 + tr1_var126 * tr1_var322.wid;
-                                    if (tr1_var327 >= tr1_var322.fastSpots.length) {
+                                    var cellIdx: Int = entityCx + entityCenterCy * levelMap7.wid;
+                                    if (cellIdx >= levelMap7.fastSpots.length) {
                                         tr1_var45 = false;
                                     } else {
-                                        tr1_var332 = tr1_var322.fastSpots[tr1_var327];
-                                        if (tr1_var332 != null && (tr1_var324 > 31 ? tr1_var332.high : tr1_var332.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
+                                        fastSpot2 = levelMap7.fastSpots[cellIdx];
+                                        if (fastSpot2 != null && (tr1_var324 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << tr1_var324 != 0) { tr1_var45 = true; } else { tr1_var45 = false; }
                                     }
                                 } else {
                                     tr1_var45 = true;
@@ -1238,16 +1238,16 @@ class LightningRod extends Power {
                             if (tr1_var341) {
                                 tr1_var361_2 = false;
                             } else {
-                                var tr1_var344: Int = tr1_var126 - tr1_var106;
-                                var tr1_var345: Int = tr1_var115 - tr1_var95;
-                                var tr1_var347: Int = (tr1_var344 < 0 ? -tr1_var344 : tr1_var344);
-                                var tr1_var349: Int = (tr1_var345 < 0 ? -tr1_var345 : tr1_var345);
-                                var tr1_var350: Bool = tr1_var347 > tr1_var349;
+                                var diff: Int = entityCenterCy - rodCenterCy;
+                                var diff2: Int = entityCx - rodCx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var tr1_var350: Bool = absDiff > absDiff2;
                                 if (tr1_var350) {
-                                    tr1_var127 = tr1_var106;
-                                    tr1_var29 = tr1_var95;
-                                    tr1_var30 = tr1_var126;
-                                    tr1_var31 = tr1_var115;
+                                    tr1_var127 = rodCenterCy;
+                                    tr1_var29 = rodCx;
+                                    tr1_var30 = entityCenterCy;
+                                    tr1_var31 = entityCx;
                                 }
                                 if (tr1_var30 < tr1_var127) {
                                     var tr1_var351: Int = tr1_var127;
@@ -1257,34 +1257,34 @@ class LightningRod extends Power {
                                     tr1_var29 = tr1_var31;
                                     tr1_var31 = tr1_var352;
                                 }
-                                var tr1_var353: Int = tr1_var30 - tr1_var127;
-                                var tr1_var354: Int = tr1_var31 - tr1_var29;
-                                var tr1_var356T: Int = (tr1_var354 < 0 ? -tr1_var354 : tr1_var354);
-                                var tr1_var356: Int = Math.floor(tr1_var356T);
-                                var tr1_var360: Int = Math.floor(tr1_var353 / 2.0);
+                                var diff3: Int = tr1_var30 - tr1_var127;
+                                var diff4: Int = tr1_var31 - tr1_var29;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                var absDiff4: Int = Math.floor(absDiff3);
+                                var tr1_var360: Int = Math.floor(diff3 / 2.0);
                                 var tr1_var49: Int = tr1_var29;
                                 var tr1_var50: Int = (tr1_var29 < tr1_var31 ? 1 : -1);
                                 var tr1_var361: Bool = true;
                                 if (tr1_var350) {
-                                    for (tr1_var362 in tr1_var127...(tr1_var30 + 1)) {
+                                    for (i in tr1_var127...(tr1_var30 + 1)) {
                                         if (tr1_rtOwner0._level == null) {
-                                            tr1_var364 = null;
+                                            levelMap8 = null;
                                         } else {
-                                            tr1_var364 = tr1_rtOwner0._level.map;
+                                            levelMap8 = tr1_rtOwner0._level.map;
                                         }
                                         var tr1_var58: Bool;
-                                        if (!(tr1_var49 >= 0 && tr1_var49 < tr1_var364.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var364.hei) || (tr1_var49 >= 0 && tr1_var49 < tr1_var364.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var364.hei ? tr1_var364.collisions[tr1_var49 + tr1_var362 * tr1_var364.wid] & 1 != 0 : true) && tr1_var364.collisions[tr1_var49 + tr1_var362 * tr1_var364.wid] & 4 == 0) {
+                                        if (!(tr1_var49 >= 0 && tr1_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (tr1_var49 >= 0 && tr1_var49 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[tr1_var49 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[tr1_var49 + i * levelMap8.wid] & 4 == 0) {
                                             if (tr1_rtFlag0) {
                                                 if (tr1_rtOwner0._level == null) {
-                                                    tr1_var397 = null;
+                                                    levelMap9 = null;
                                                 } else {
-                                                    tr1_var397 = tr1_rtOwner0._level.map;
+                                                    levelMap9 = tr1_rtOwner0._level.map;
                                                 }
-                                                if (tr1_var49 >= 0 && tr1_var49 < tr1_var397.wid && tr1_var362 >= 0 && tr1_var362 < tr1_var397.hei) {
-                                                    if (tr1_var397.collisions[tr1_var49 + tr1_var362 * tr1_var397.wid] & 8 != 0) {
-                                                        if (tr1_var397.hasColl(tr1_var49, tr1_var362 + 1)) {
-                                                            var tr1_rtIndex = tr1_var362 - 1;
-                                                            tr1_var58 = tr1_var49 >= 0 && tr1_var49 < tr1_var397.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var397.hei && tr1_var397.collisions[tr1_var49 + (tr1_rtIndex) * tr1_var397.wid] & 512 != 0;
+                                                if (tr1_var49 >= 0 && tr1_var49 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
+                                                    if (levelMap9.collisions[tr1_var49 + i * levelMap9.wid] & 8 != 0) {
+                                                        if (levelMap9.hasColl(tr1_var49, i + 1)) {
+                                                            var tr1_rtIndex = i - 1;
+                                                            tr1_var58 = tr1_var49 >= 0 && tr1_var49 < levelMap9.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap9.hei && levelMap9.collisions[tr1_var49 + (tr1_rtIndex) * levelMap9.wid] & 512 != 0;
                                                         } else {
                                                             tr1_var58 = true;
                                                         }
@@ -1303,17 +1303,17 @@ class LightningRod extends Power {
                                         var tr1_var60: Bool;
                                         if (!tr1_var58) {
                                             if (tr1_rtOwner0._level == null) {
-                                                tr1_var451 = null;
+                                                levelMap10 = null;
                                             } else {
-                                                tr1_var451 = tr1_rtOwner0._level.map;
+                                                levelMap10 = tr1_rtOwner0._level.map;
                                             }
                                             var tr1_var453: Int = cast(tr1_rtLimit0, Int);
-                                            var tr1_var456: Int = tr1_var49 + tr1_var362 * tr1_var451.wid;
-                                            if (tr1_var456 >= tr1_var451.fastSpots.length) {
+                                            var cellIdx: Int = tr1_var49 + i * levelMap10.wid;
+                                            if (cellIdx >= levelMap10.fastSpots.length) {
                                                 tr1_var60 = false;
                                             } else {
-                                                tr1_var461 = tr1_var451.fastSpots[tr1_var456];
-                                                if (tr1_var461 != null && (tr1_var453 > 31 ? tr1_var461.high : tr1_var461.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
+                                                fastSpot3 = levelMap10.fastSpots[cellIdx];
+                                                if (fastSpot3 != null && (tr1_var453 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << tr1_var453 != 0) { tr1_var60 = true; } else { tr1_var60 = false; }
                                             }
                                         } else {
                                             tr1_var60 = true;
@@ -1322,33 +1322,33 @@ class LightningRod extends Power {
                                             tr1_var361 = false;
                                             break;
                                         }
-                                        var tr1_var471: Int = tr1_var360 - tr1_var356;
-                                        tr1_var360 = tr1_var471;
-                                        if (tr1_var471 < 0) {
+                                        var diff: Int = tr1_var360 - absDiff4;
+                                        tr1_var360 = diff;
+                                        if (diff < 0) {
                                             tr1_var49 += tr1_var50;
-                                            tr1_var360 += tr1_var353;
+                                            tr1_var360 += diff3;
                                         }
                                     }
                                 } else {
-                                    for (tr1_var478 in tr1_var127...(tr1_var30 + 1)) {
+                                    for (i in tr1_var127...(tr1_var30 + 1)) {
                                         if (tr1_rtOwner0._level == null) {
-                                            tr1_var480 = null;
+                                            levelMap11 = null;
                                         } else {
-                                            tr1_var480 = tr1_rtOwner0._level.map;
+                                            levelMap11 = tr1_rtOwner0._level.map;
                                         }
                                         var tr1_var571: Bool;
-                                        if (!(tr1_var478 >= 0 && tr1_var478 < tr1_var480.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var480.hei) || (tr1_var478 >= 0 && tr1_var478 < tr1_var480.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var480.hei ? tr1_var480.collisions[tr1_var478 + tr1_var49 * tr1_var480.wid] & 1 != 0 : true) && tr1_var480.collisions[tr1_var478 + tr1_var49 * tr1_var480.wid] & 4 == 0) {
+                                        if (!(i >= 0 && i < levelMap11.wid && tr1_var49 >= 0 && tr1_var49 < levelMap11.hei) || (i >= 0 && i < levelMap11.wid && tr1_var49 >= 0 && tr1_var49 < levelMap11.hei ? levelMap11.collisions[i + tr1_var49 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i + tr1_var49 * levelMap11.wid] & 4 == 0) {
                                             if (tr1_rtFlag0) {
                                                 if (tr1_rtOwner0._level == null) {
-                                                    tr1_var516 = null;
+                                                    levelMap12 = null;
                                                 } else {
-                                                    tr1_var516 = tr1_rtOwner0._level.map;
+                                                    levelMap12 = tr1_rtOwner0._level.map;
                                                 }
-                                                if (tr1_var478 >= 0 && tr1_var478 < tr1_var516.wid && tr1_var49 >= 0 && tr1_var49 < tr1_var516.hei) {
-                                                    if (tr1_var516.collisions[tr1_var478 + tr1_var49 * tr1_var516.wid] & 8 != 0) {
-                                                        if (tr1_var516.hasColl(tr1_var478, tr1_var49 + 1)) {
+                                                if (i >= 0 && i < levelMap12.wid && tr1_var49 >= 0 && tr1_var49 < levelMap12.hei) {
+                                                    if (levelMap12.collisions[i + tr1_var49 * levelMap12.wid] & 8 != 0) {
+                                                        if (levelMap12.hasColl(i, tr1_var49 + 1)) {
                                                             var tr1_rtIndex = tr1_var49 - 1;
-                                                            tr1_var571 = tr1_var478 >= 0 && tr1_var478 < tr1_var516.wid && tr1_rtIndex >= 0 && tr1_rtIndex < tr1_var516.hei && tr1_var516.collisions[tr1_var478 + (tr1_rtIndex) * tr1_var516.wid] & 512 != 0;
+                                                            tr1_var571 = i >= 0 && i < levelMap12.wid && tr1_rtIndex >= 0 && tr1_rtIndex < levelMap12.hei && levelMap12.collisions[i + (tr1_rtIndex) * levelMap12.wid] & 512 != 0;
                                                         } else {
                                                             tr1_var571 = true;
                                                         }
@@ -1367,17 +1367,17 @@ class LightningRod extends Power {
                                         var tr1_var581: Bool;
                                         if (!tr1_var571) {
                                             if (tr1_rtOwner0._level == null) {
-                                                tr1_var573 = null;
+                                                levelMap13 = null;
                                             } else {
-                                                tr1_var573 = tr1_rtOwner0._level.map;
+                                                levelMap13 = tr1_rtOwner0._level.map;
                                             }
                                             var tr1_var575: Int = cast(tr1_rtLimit0, Int);
-                                            var tr1_var578: Int = tr1_var478 + tr1_var49 * tr1_var573.wid;
-                                            if (tr1_var578 >= tr1_var573.fastSpots.length) {
+                                            var cellIdx: Int = i + tr1_var49 * levelMap13.wid;
+                                            if (cellIdx >= levelMap13.fastSpots.length) {
                                                 tr1_var581 = false;
                                             } else {
-                                                tr1_var584 = tr1_var573.fastSpots[tr1_var578];
-                                                if (tr1_var584 != null && (tr1_var575 > 31 ? tr1_var584.high : tr1_var584.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
+                                                fastSpot4 = levelMap13.fastSpots[cellIdx];
+                                                if (fastSpot4 != null && (tr1_var575 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << tr1_var575 != 0) { tr1_var581 = true; } else { tr1_var581 = false; }
                                             }
                                         } else {
                                             tr1_var581 = true;
@@ -1386,35 +1386,35 @@ class LightningRod extends Power {
                                             tr1_var361 = false;
                                             break;
                                         }
-                                        var tr1_var594: Int = tr1_var360 - tr1_var356;
-                                        tr1_var360 = tr1_var594;
-                                        if (tr1_var594 < 0) {
+                                        var diff: Int = tr1_var360 - absDiff4;
+                                        tr1_var360 = diff;
+                                        if (diff < 0) {
                                             tr1_var49 += tr1_var50;
-                                            tr1_var360 += tr1_var353;
+                                            tr1_var360 += diff3;
                                         }
                                     }
                                 }
                                 tr1_var361_2 = tr1_var361;
                             }
                         } else {
-                            var tr1_var598: Int = tr1_var95;
-                            var tr1_var599: Int = tr1_var106;
-                            var tr1_var600: Int = tr1_var115;
-                            var tr1_var601: Int = tr1_var126;
+                            var tr1_var598: Int = rodCx;
+                            var tr1_var599: Int = rodCenterCy;
+                            var tr1_var600: Int = entityCx;
+                            var tr1_var601: Int = entityCenterCy;
                             var tr1_var61: ((Int, Int) -> Bool) = (tr1_rtFlag0 ? rod15.isPositionEmptyWithoutOneWay : rod15.isPositionEmpty);
-                            if (!(tr1_var61(tr1_var95, tr1_var106) && tr1_var61(tr1_var115, tr1_var126))) {
+                            if (!(tr1_var61(rodCx, rodCenterCy) && tr1_var61(entityCx, entityCenterCy))) {
                                 tr1_var361_2 = false;
                             } else {
-                                var tr1_var605: Int = tr1_var126 - tr1_var106;
-                                var tr1_var606: Int = tr1_var115 - tr1_var95;
-                                var tr1_var608: Int = (tr1_var605 < 0 ? -tr1_var605 : tr1_var605);
-                                var tr1_var610: Int = (tr1_var606 < 0 ? -tr1_var606 : tr1_var606);
-                                var tr1_var611: Bool = tr1_var608 > tr1_var610;
+                                var diff: Int = entityCenterCy - rodCenterCy;
+                                var diff2: Int = entityCx - rodCx;
+                                var absDiff: Int = (diff < 0 ? -diff : diff);
+                                var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                                var tr1_var611: Bool = absDiff > absDiff2;
                                 if (tr1_var611) {
-                                    tr1_var598 = tr1_var106;
-                                    tr1_var599 = tr1_var95;
-                                    tr1_var600 = tr1_var126;
-                                    tr1_var601 = tr1_var115;
+                                    tr1_var598 = rodCenterCy;
+                                    tr1_var599 = rodCx;
+                                    tr1_var600 = entityCenterCy;
+                                    tr1_var601 = entityCx;
                                 }
                                 if (tr1_var600 < tr1_var598) {
                                     var tr1_var612: Int = tr1_var598;
@@ -1424,38 +1424,38 @@ class LightningRod extends Power {
                                     tr1_var599 = tr1_var601;
                                     tr1_var601 = tr1_var613;
                                 }
-                                var tr1_var614: Int = tr1_var600 - tr1_var598;
-                                var tr1_var615: Int = tr1_var601 - tr1_var599;
-                                var tr1_var619T: Int = (tr1_var615 < 0 ? -tr1_var615 : tr1_var615);
-                                var tr1_var619: Int = Math.floor(tr1_var619T);
-                                var tr1_var623: Int = Math.floor(tr1_var614 / 2.0);
+                                var diff3: Int = tr1_var600 - tr1_var598;
+                                var diff4: Int = tr1_var601 - tr1_var599;
+                                var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                var absDiff4: Int = Math.floor(absDiff3);
+                                var tr1_var623: Int = Math.floor(diff3 / 2.0);
                                 var tr1_var624: Int = tr1_var599;
                                 var tr1_var625: Int = (tr1_var599 < tr1_var601 ? 1 : -1);
                                 var tr1_var626: Bool = true;
                                 if (tr1_var611) {
-                                    for (tr1_var630 in tr1_var598...(tr1_var600 + 1)) {
-                                        if (!tr1_var61(tr1_var624, tr1_var630)) {
+                                    for (i in tr1_var598...(tr1_var600 + 1)) {
+                                        if (!tr1_var61(tr1_var624, i)) {
                                             tr1_var626 = false;
                                             break;
                                         }
-                                        var tr1_var633: Int = tr1_var623 - tr1_var619;
-                                        tr1_var623 = tr1_var633;
-                                        if (tr1_var633 < 0) {
+                                        var diff: Int = tr1_var623 - absDiff4;
+                                        tr1_var623 = diff;
+                                        if (diff < 0) {
                                             tr1_var624 += tr1_var625;
-                                            tr1_var623 += tr1_var614;
+                                            tr1_var623 += diff3;
                                         }
                                     }
                                 } else {
-                                    for (tr1_var640 in tr1_var598...(tr1_var600 + 1)) {
-                                        if (!tr1_var61(tr1_var640, tr1_var624)) {
+                                    for (i in tr1_var598...(tr1_var600 + 1)) {
+                                        if (!tr1_var61(i, tr1_var624)) {
                                             tr1_var626 = false;
                                             break;
                                         }
-                                        var tr1_var643: Int = tr1_var623 - tr1_var619;
-                                        tr1_var623 = tr1_var643;
-                                        if (tr1_var643 < 0) {
+                                        var diff: Int = tr1_var623 - absDiff4;
+                                        tr1_var623 = diff;
+                                        if (diff < 0) {
                                             tr1_var624 += tr1_var625;
-                                            tr1_var623 += tr1_var614;
+                                            tr1_var623 += diff3;
                                         }
                                     }
                                 }
@@ -1780,9 +1780,9 @@ class LightningRod extends Power {
         var prevPointX: Float = prevPoint.x;
         var prevPointY: Float = prevPoint.y;
         var rod16: en.Rod = this.rod;
-        var value11: Float = (rod16.cx + rod16.xr) * 24.0;
+        var rodX: Float = (rod16.cx + rod16.xr) * 24.0;
         var rod17: en.Rod = this.rod;
-        var value12: Float = (rod17.cy + rod17.yr) * 24.0 - rod17.hei * 0.5;
+        var rodCenterY: Float = (rod17.cy + rod17.yr) * 24.0 - rod17.hei * 0.5;
         var itemData7: Rows.ItemRow2;
         if (this.item == null) {
             itemData7 = null;
@@ -1790,7 +1790,7 @@ class LightningRod extends Power {
             var item12: tool.InventItem = this.item;
             itemData7 = (cast item12.getItemData());
         }
-        level2.addTickLineAreaAffectS(prevPointX, prevPointY, value11, value12, 93, cast(itemData7.props.duration2, Float), dotDmg);
+        level2.addTickLineAreaAffectS(prevPointX, prevPointY, rodX, rodCenterY, 93, cast(itemData7.props.duration2, Float), dotDmg);
         var rod3: en.Rod = this.rod;
         var rod4: en.Rod = this.rod;
         this.owner._level.fx.deflagration((rod3.cx + rod3.xr) * 24.0, (rod4.cy + rod4.yr) * 24.0 - rod4.hei * 0.5, cast(range, Float) * 24.0, 300543, 4871097);
@@ -1815,16 +1815,16 @@ class LightningRod extends Power {
         lAudio.playEventAt(loadCache, (rod18.cx + rod18.xr) * 24.0, (rod7.cy + rod7.yr) * 24.0, null, null, null);
         var fx2: Fx = this.owner._level.fx;
         var rod8: en.Rod = this.rod;
-        var value13: Float = rod8.cx + rod8.xr;
+        var rodCellX: Float = rod8.cx + rod8.xr;
         var rod9: en.Rod = this.rod;
-        var value14: Float = rod9.cy + rod9.yr;
+        var rodCellY: Float = rod9.cy + rod9.yr;
         var rod10: en.Rod = this.rod;
-        var value15: Float = Std.int(prevPoint.x / 24.0);
-        var value16: Float = Std.int(prevPoint.y / 24.0);
-        var value17: Float = rod10.cx + rod10.xr;
-        var value18: Float = rod10.cy + rod10.yr - 0.020833333333333332 * rod10.hei;
-        var value19: Float = value15 + 0.5;
-        fx2.trueLightningBolt(prevPoint.x, prevPoint.y, value13 * 24.0, value14 * 24.0, Math.floor(2.0 * Math.sqrt((value17 - value19) * (value17 - value19) + (value18 - (value16 + 0.5)) * (value18 - (value16 + 0.5)))));
+        var cellX: Float = Std.int(prevPoint.x / 24.0);
+        var cellY: Float = Std.int(prevPoint.y / 24.0);
+        var rodCellX2: Float = rod10.cx + rod10.xr;
+        var rodCenterY2: Float = rod10.cy + rod10.yr - 0.020833333333333332 * rod10.hei;
+        var value19: Float = cellX + 0.5;
+        fx2.trueLightningBolt(prevPoint.x, prevPoint.y, rodCellX * 24.0, rodCellY * 24.0, Math.floor(2.0 * Math.sqrt((rodCellX2 - value19) * (rodCellX2 - value19) + (rodCenterY2 - (cellY + 0.5)) * (rodCenterY2 - (cellY + 0.5)))));
         var rod11: en.Rod = this.rod;
         var rod12: en.Rod = this.rod;
         this.owner._level.fx.dirtExplosion((rod11.cx + rod11.xr) * 24.0, (rod12.cy + rod12.yr) * 24.0, 72.0, 6507316, 6451334);
@@ -1839,12 +1839,12 @@ class LightningRod extends Power {
         var item: tool.InventItem;
         if (this.nextPow != null) {
             var nextPow: pow.LightningRod = this.nextPow;
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
             var frames: Float;
-            if (get2 == null) {
+            if (toolCdInst == null) {
                 frames = 0.0;
             } else {
-                frames = get2.frames;
+                frames = toolCdInst.frames;
             }
             var value: Float = frames / this.cd.baseFps;
             if (this.item == null) {
@@ -1881,12 +1881,12 @@ class LightningRod extends Power {
         var t: Float = 1.0 - (1.0 - this.cd._getRatio(this.cd.key("duration")));
         t = t * t * t;
         var cd2: tool.Cooldown = this.cd;
-        var value: Float = (0.15 + 0.2 * t) * this.cd.baseFps;
+        var frames: Float = (0.15 + 0.2 * t) * this.cd.baseFps;
         var flag: Bool;
         if (cd2.has("fx")) {
             flag = true;
         } else {
-            cd2.setF("fx", value, false);
+            cd2.setF("fx", frames, false);
             flag = false;
         }
         if (!flag) {

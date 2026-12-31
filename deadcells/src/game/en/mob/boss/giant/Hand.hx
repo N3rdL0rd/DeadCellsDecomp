@@ -165,12 +165,12 @@ class Hand extends en.mob.boss.giant.HandBase {
                 }
                 var cx2: Int;
                 cx2 = this.cx;
-                var n: Int;
-                n = this.cy + 1;
+                var belowCy: Int;
+                belowCy = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((levelMap2.hasColl(cx2, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -206,24 +206,24 @@ class Hand extends en.mob.boss.giant.HandBase {
             var giantCombatZoneCXMid: Int = this.giant.combatZoneCXMid;
             var leftHand: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
             var otherTargetX: Int = (giantCombatZoneCXMid + (leftHand.right ? 2 : -2)) * 24;
-            var value: Float = (this.cx + this.xr) * 24.0;
-            var value2: Float = (this.cy + this.yr) * 24.0;
+            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var yPx: Float = (this.cy + this.yr) * 24.0;
             var value3: Float = (this.giant.combatZoneCYMax - 1 - 5) * 24;
-            var flag: Bool;
-            if (Math.sqrt((value - targetX) * (value - targetX) + (value2 - value3) * (value2 - value3)) < 2.0) {
+            var inRange: Bool;
+            if (Math.sqrt((xPx - targetX) * (xPx - targetX) + (yPx - value3) * (yPx - value3)) < 2.0) {
                 var leftHand2: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
-                var value4: Float;
-                value4 = (leftHand2.cx + leftHand2.xr) * 24.0;
+                var leftHandX: Float;
+                leftHandX = (leftHand2.cx + leftHand2.xr) * 24.0;
                 var leftHand3: en.mob.boss.giant.Hand = (this.right ? this.giant.leftHand : this.giant.rightHand);
-                var value5: Float;
-                value5 = (leftHand3.cy + leftHand3.yr) * 24.0;
+                var leftHandY: Float;
+                leftHandY = (leftHand3.cy + leftHand3.yr) * 24.0;
                 var value6: Float;
                 value6 = (this.giant.combatZoneCYMax - 1 - 5) * 24;
-                flag = Math.sqrt((value4 - otherTargetX) * (value4 - otherTargetX) + (value5 - value6) * (value5 - value6)) < 2.0;
+                inRange = Math.sqrt((leftHandX - otherTargetX) * (leftHandX - otherTargetX) + (leftHandY - value6) * (leftHandY - value6)) < 2.0;
             } else {
-                flag = false;
+                inRange = false;
             }
-            if (flag) {
+            if (inRange) {
                 var oldSkill: OldSkill;
                 oldSkill = super.getOldSkill("doubleStomp");
                 if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -338,13 +338,13 @@ class Hand extends en.mob.boss.giant.HandBase {
                     var targetX: Float;
                     targetX = (this.giant.combatZoneCXMin + 2) * 24 + dlen * (this.consecutiveStompCount - 1);
                     super.moveTo(targetX, (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.15, null);
-                    var value: Float;
-                    value = (this.cx + this.xr) * 24.0;
-                    var value2: Float;
-                    value2 = (this.cy + this.yr) * 24.0;
+                    var xPx: Float;
+                    xPx = (this.cx + this.xr) * 24.0;
+                    var yPx: Float;
+                    yPx = (this.cy + this.yr) * 24.0;
                     var value3: Float;
                     value3 = (this.giant.combatZoneCYMax - 1 - 8) * 24;
-                    if (Math.sqrt((value - targetX) * (value - targetX) + (value2 - value3) * (value2 - value3)) < 2.0) {
+                    if (Math.sqrt((xPx - targetX) * (xPx - targetX) + (yPx - value3) * (yPx - value3)) < 2.0) {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
                         cd3.setF("stomping", 99999.0 * this.cd.baseFps, false);
@@ -479,8 +479,8 @@ class Hand extends en.mob.boss.giant.HandBase {
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
         super.tryToPreventDeath(a, prevLife);
         super.setAction(en.mob.boss.giant.GHAction.GH_Grounded);
-        var n: Int = this.superCharges - 1;
-        this.superCharges = (n < 0 ? 0 : n);
+        var prevSuperCharges: Int = this.superCharges - 1;
+        this.superCharges = (prevSuperCharges < 0 ? 0 : prevSuperCharges);
         this.giant.updateSuperCharges(this.right, this.superCharges);
         for (hand in this.giant.hands) {
             if (hand != this && hand.curAction != en.mob.boss.giant.GHAction.GH_ChargeSuper) {

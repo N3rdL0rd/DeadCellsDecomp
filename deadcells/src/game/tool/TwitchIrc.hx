@@ -238,8 +238,8 @@ class TwitchIrc {
             msg = null;
             var found: Bool;
             found = false;
-            var n: Int = this.bufpos - 1;
-            for (i in 0...n) {
+            var prevBufpos: Int = this.bufpos - 1;
+            for (i in 0...prevBufpos) {
                 if (this.buf.get(i) == 13 && this.buf.get(i + 1) == 10) {
                     if (i > 0) {
                         msg = this.buf.sub(0, i).toString();
@@ -413,8 +413,8 @@ class TwitchIrc {
     }
 
     public function _error(e: Dynamic): Void {
-        var n: Int = this.failure + 1;
-        this.failure = (n < 1 ? 1 : (n > 15 ? 15 : n));
+        var nextFailure: Int = this.failure + 1;
+        this.failure = (nextFailure < 1 ? 1 : (nextFailure > 15 ? 15 : nextFailure));
         this.close();
         this.reconnect = Sys.time() + 2.0 * Math.pow(1.5, this.failure);
     }

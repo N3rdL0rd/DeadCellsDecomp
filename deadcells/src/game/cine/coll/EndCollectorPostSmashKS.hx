@@ -30,11 +30,11 @@ class EndCollectorPostSmashKS extends GameCinematic {
         var hero3: en.Hero = this.hero;
         var roomAt: Room;
         roomAt = (hero3._level == null ? null : ((hero3._level == null ? null : hero3._level.map)).getRoomAt(hero3.cx, hero3.cy));
-        var n: Int = roomAt.x;
+        var roomAtX: Int = roomAt.x;
         var hero2: en.Hero = this.hero;
         var roomAt2: Room;
         roomAt2 = (hero2._level == null ? null : ((hero2._level == null ? null : hero2._level.map)).getRoomAt(hero2.cx, hero2.cy));
-        this.roomCenterX = (n + (roomAt2.x + roomAt2.wid)) * 0.5 * 24.0;
+        this.roomCenterX = (roomAtX + (roomAt2.x + roomAt2.wid)) * 0.5 * 24.0;
         var hero4: en.Hero = this.hero;
         this.exitDir = ((hero4.cx + hero4.xr) * 24.0 >= this.roomCenterX ? -1 : 1);
         this.collectorCorpse = (cast pr.Game.ME.curLevel.entitiesByClass.get(36999) : Array<en.CollectorCorpse>)[0];
@@ -102,28 +102,28 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.hero.spr.get_anim().stopWithStateAnims();
     }, 0, null);
         this.cm.__add(function() {
-        var value: Float;
+        var absDiff: Float;
         var left: Int;
         var pf: Platform;
         var arg0Hero: en.Hero = this.hero;
         var arg0Hero2: en.Hero = this.hero;
-        var value2: Float = (arg0Hero2.cx + arg0Hero2.xr) * 24.0;
+        var arg0HeroX: Float = (arg0Hero2.cx + arg0Hero2.xr) * 24.0;
         var arg0Hero3: en.Hero = this.hero;
         var dirToExit: Int = this.exitDir;
         if (arg0Hero3.get_pf() == null) {
-            value = 0.0;
+            absDiff = 0.0;
         } else {
-            var value3: Float = arg0Hero3.cx + arg0Hero3.xr;
+            var arg0HeroCellX: Float = arg0Hero3.cx + arg0Hero3.xr;
             if (dirToExit == -1) {
                 left = arg0Hero3.get_pf().left;
             } else {
                 pf = arg0Hero3.get_pf();
                 left = pf.left + pf.wid - 1 + 1;
             }
-            var value4: Float = value3 - left;
-            value = value4 < 0.0 ? -value4 : value4;
+            var diff: Float = arg0HeroCellX - left;
+            absDiff = diff < 0.0 ? -diff : diff;
         }
-        this.walkUntil(arg0Hero, value2 + (value - 1.0) * this.exitDir * 24.0, null, 0.1, true, cast 99999, null);
+        this.walkUntil(arg0Hero, arg0HeroX + (absDiff - 1.0) * this.exitDir * 24.0, null, 0.1, true, cast 99999, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
@@ -179,13 +179,13 @@ class EndCollectorPostSmashKS extends GameCinematic {
         var flag: Bool;
         if (this.cd.fastCheck.exists(#if deadcells_windows 849346560 #else 847249408 #end)) {
             var cd2: Cooldown = this.cd;
-            var value: Float = (1.0 + Math.random() * 0.5) * cd2.baseFps;
+            var rand: Float = (1.0 + Math.random() * 0.5) * cd2.baseFps;
             var flag2: Bool;
             if (cd2.has("smash")) {
                 flag2 = true;
             } else {
                 var value2: Float;
-                cd2.setF("smash", value, true, null);
+                cd2.setF("smash", rand, true, null);
                 flag2 = false;
             }
             flag = !flag2;

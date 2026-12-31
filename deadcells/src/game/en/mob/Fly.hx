@@ -48,9 +48,9 @@ class Fly extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
         var dpForeground: Int = Const.DP_FOREGROUND;
-        super.initSprite(get2, "fly", 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.macFly_n));
+        super.initSprite(lib, "fly", 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.macFly_n));
         this.spr.get_anim().registerStateAnim("fly", 0, 0.5, null);
     }
 
@@ -107,28 +107,28 @@ class Fly extends en.Mob {
     }
 
     public override function inDetectArea(e: Entity): Bool {
-        var value: Float;
+        var dist: Float;
         if (e == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (e == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
                 var roundtripScale:Float = 0.020833333333333332;
-                var value3: Float;
-                value3 = this.cx + this.xr - (e.cx + e.xr);
-                var value4: Float;
-                value4 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float;
+                dx = this.cx + this.xr - (e.cx + e.xr);
+                var centerY: Float;
+                centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
         var hasColl: Bool;
-        if (value < (cast 15) * 0.6) {
+        if (dist < (cast 15) * 0.6) {
             var flag: Bool = false;
             var n: Null<Int> = null;
-            var this2: Entity = this;
+            var entity: Entity = this;
             if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 var levelMap: LevelMap;
                 if (this._level == null) {
@@ -150,15 +150,15 @@ class Fly extends en.Mob {
             }
             return true;
         }
-        var n2: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-        var n3: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-        var n4: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-        var n5: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+        var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+        var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+        var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+        var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
         if (n != null) {
-            var n6: Int = n2;
-            var n7: Int = n3;
-            var n8: Int = n4;
-            var n9: Int = n5;
+            var n6: Int = cx;
+            var n7: Int = centerCy;
+            var n8: Int = eCx;
+            var n9: Int = eCenterCy;
             var levelMap2: LevelMap;
             if ((this : Entity)._level == null) {
                 levelMap2 = null;
@@ -167,18 +167,18 @@ class Fly extends en.Mob {
             }
             var levelMap3: LevelMap;
             var flag2: Bool;
-            if (!(n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) || levelMap2.hasColl(n2, n3) && levelMap2.collisions[n2 + n3 * levelMap2.wid] & 4 == 0) {
+            if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                 if (flag) {
                     if ((this : Entity)._level == null) {
                         levelMap3 = null;
                     } else {
                         levelMap3 = (this : Entity)._level.map;
                     }
-                    if (n2 >= 0 && n2 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) {
-                        if (levelMap3.collisions[n2 + n3 * levelMap3.wid] & 8 != 0) {
-                            if (levelMap3.hasColl(n2, n3 + 1)) {
-                                var rtIndex = n3 - 1;
-                                flag2 = n2 >= 0 && n2 < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n2 + (rtIndex) * levelMap3.wid] & 512 != 0;
+                    if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                        if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                            if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                var rtIndex = centerCy - 1;
+                                flag2 = cx >= 0 && cx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[cx + (rtIndex) * levelMap3.wid] & 512 != 0;
                             } else {
                                 flag2 = true;
                             }
@@ -204,13 +204,13 @@ class Fly extends en.Mob {
                 }
                 var n10: Int;
                 n10 = cast(n, Int);
-                var n11: Int;
-                n11 = n2 + n3 * levelMap4.wid;
-                if (n11 >= levelMap4.fastSpots.length) {
+                var cellIdx: Int;
+                cellIdx = cx + centerCy * levelMap4.wid;
+                if (cellIdx >= levelMap4.fastSpots.length) {
                     flag3 = false;
                 } else {
                     var fastSpot: SpotFlags;
-                    fastSpot = levelMap4.fastSpots[n11];
+                    fastSpot = levelMap4.fastSpots[cellIdx];
                     if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag3 = true; } else { flag3 = false; }
                 }
             } else {
@@ -226,18 +226,18 @@ class Fly extends en.Mob {
                 }
                 var levelMap6: LevelMap;
                 var flag5: Bool;
-                if (!(n4 >= 0 && n4 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) || levelMap5.hasColl(n4, n5) && levelMap5.collisions[n4 + n5 * levelMap5.wid] & 4 == 0) {
+                if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                     if (flag) {
                         if ((this : Entity)._level == null) {
                             levelMap6 = null;
                         } else {
                             levelMap6 = (this : Entity)._level.map;
                         }
-                        if (n4 >= 0 && n4 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) {
-                            if (levelMap6.collisions[n4 + n5 * levelMap6.wid] & 8 != 0) {
-                                if (levelMap6.hasColl(n4, n5 + 1)) {
-                                    var rtIndex = n5 - 1;
-                                    flag5 = n4 >= 0 && n4 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n4 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                        if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                            if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                    var rtIndex = eCenterCy - 1;
+                                    flag5 = eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                 } else {
                                     flag5 = true;
                                 }
@@ -263,13 +263,13 @@ class Fly extends en.Mob {
                     }
                     var n12: Int;
                     n12 = cast(n, Int);
-                    var n13: Int;
-                    n13 = n4 + n5 * levelMap7.wid;
-                    if (n13 >= levelMap7.fastSpots.length) {
+                    var cellIdx: Int;
+                    cellIdx = eCx + eCenterCy * levelMap7.wid;
+                    if (cellIdx >= levelMap7.fastSpots.length) {
                         flag6 = false;
                     } else {
                         var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap7.fastSpots[n13];
+                        fastSpot2 = levelMap7.fastSpots[cellIdx];
                         if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag6 = true; } else { flag6 = false; }
                     }
                 } else {
@@ -282,16 +282,16 @@ class Fly extends en.Mob {
             if (flag4) {
                 return false;
             }
-            var n14: Int = n5 - n3;
-            var n15: Int = n4 - n2;
-            var n16: Int = (n14 < 0 ? -n14 : n14);
-            var n17: Int = (n15 < 0 ? -n15 : n15);
-            var flag7: Bool = n16 > n17;
+            var diff: Int = eCenterCy - centerCy;
+            var diff2: Int = eCx - cx;
+            var absDiff: Int = (diff < 0 ? -diff : diff);
+            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+            var flag7: Bool = absDiff > absDiff2;
             if (flag7) {
-                n6 = n3;
-                n7 = n2;
-                n8 = n5;
-                n9 = n4;
+                n6 = centerCy;
+                n7 = cx;
+                n8 = eCenterCy;
+                n9 = eCx;
             }
             if (n8 < n6) {
                 var n18: Int;
@@ -303,11 +303,11 @@ class Fly extends en.Mob {
                 n7 = n9;
                 n9 = n19;
             }
-            var n20: Int = n8 - n6;
-            var n21: Int = n9 - n7;
-            var n22: Int = (n21 < 0 ? -n21 : n21);
-            var n23: Int = Math.floor(n22);
-            var n24: Int = Math.floor(n20 / 2.0);
+            var diff3: Int = n8 - n6;
+            var diff4: Int = n9 - n7;
+            var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+            var absDiff4: Int = Math.floor(absDiff3);
+            var n24: Int = Math.floor(diff3 / 2.0);
             var n25: Int = n7;
             var n26: Int = (n7 < n9 ? 1 : -1);
             var result: Bool = true;
@@ -315,19 +315,19 @@ class Fly extends en.Mob {
                 var n27: Int;
                 for (i in n6...(n8 + 1)) {
                     var levelMap8: LevelMap;
-                    if (this2._level == null) {
+                    if (entity._level == null) {
                         levelMap8 = null;
                     } else {
-                        levelMap8 = this2._level.map;
+                        levelMap8 = entity._level.map;
                     }
                     var levelMap9: LevelMap;
                     var flag8: Bool;
                     if (!(n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei) || (n25 >= 0 && n25 < levelMap8.wid && i >= 0 && i < levelMap8.hei ? levelMap8.collisions[n25 + i * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n25 + i * levelMap8.wid] & 4 == 0) {
                         if (flag) {
-                            if (this2._level == null) {
+                            if (entity._level == null) {
                                 levelMap9 = null;
                             } else {
-                                levelMap9 = this2._level.map;
+                                levelMap9 = entity._level.map;
                             }
                             if (n25 >= 0 && n25 < levelMap9.wid && i >= 0 && i < levelMap9.hei) {
                                 if (levelMap9.collisions[n25 + i * levelMap9.wid] & 8 != 0) {
@@ -352,21 +352,21 @@ class Fly extends en.Mob {
                     var flag9: Bool;
                     if (!flag8) {
                         var levelMap10: LevelMap;
-                        if (this2._level == null) {
+                        if (entity._level == null) {
                             levelMap10 = null;
                         } else {
-                            levelMap10 = this2._level.map;
+                            levelMap10 = entity._level.map;
                         }
                         var n28: Int;
                         n28 = cast(n, Int);
                         var wid4: Int;
-                        var n29: Int;
-                        n29 = n25 + i * levelMap10.wid;
-                        if (n29 >= levelMap10.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = n25 + i * levelMap10.wid;
+                        if (cellIdx >= levelMap10.fastSpots.length) {
                             flag9 = false;
                         } else {
                             var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap10.fastSpots[n29];
+                            fastSpot3 = levelMap10.fastSpots[cellIdx];
                             if (fastSpot3 != null && (n28 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n28 != 0) { flag9 = true; } else { flag9 = false; }
                         }
                     } else {
@@ -376,31 +376,31 @@ class Fly extends en.Mob {
                         result = false;
                         break;
                     }
-                    var n30: Int;
-                    n30 = n24 - n23;
-                    n24 = n30;
-                    if (n30 < 0) {
+                    var diff: Int;
+                    diff = n24 - absDiff4;
+                    n24 = diff;
+                    if (diff < 0) {
                         n25 += n26;
-                        n24 += n20;
+                        n24 += diff3;
                     }
                 }
             } else {
                 var n31: Int;
                 for (i2 in n6...(n8 + 1)) {
                     var levelMap11: LevelMap;
-                    if (this2._level == null) {
+                    if (entity._level == null) {
                         levelMap11 = null;
                     } else {
-                        levelMap11 = this2._level.map;
+                        levelMap11 = entity._level.map;
                     }
                     var levelMap12: LevelMap;
                     var flag10: Bool;
                     if (!(i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei) || (i2 >= 0 && i2 < levelMap11.wid && n25 >= 0 && n25 < levelMap11.hei ? levelMap11.collisions[i2 + n25 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i2 + n25 * levelMap11.wid] & 4 == 0) {
                         if (flag) {
-                            if (this2._level == null) {
+                            if (entity._level == null) {
                                 levelMap12 = null;
                             } else {
-                                levelMap12 = this2._level.map;
+                                levelMap12 = entity._level.map;
                             }
                             if (i2 >= 0 && i2 < levelMap12.wid && n25 >= 0 && n25 < levelMap12.hei) {
                                 if (levelMap12.collisions[i2 + n25 * levelMap12.wid] & 8 != 0) {
@@ -425,21 +425,21 @@ class Fly extends en.Mob {
                     var flag11: Bool;
                     if (!flag10) {
                         var levelMap13: LevelMap;
-                        if (this2._level == null) {
+                        if (entity._level == null) {
                             levelMap13 = null;
                         } else {
-                            levelMap13 = this2._level.map;
+                            levelMap13 = entity._level.map;
                         }
                         var n32: Int;
                         n32 = cast(n, Int);
                         var wid7: Int;
-                        var n33: Int;
-                        n33 = i2 + n25 * levelMap13.wid;
-                        if (n33 >= levelMap13.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = i2 + n25 * levelMap13.wid;
+                        if (cellIdx >= levelMap13.fastSpots.length) {
                             flag11 = false;
                         } else {
                             var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap13.fastSpots[n33];
+                            fastSpot4 = levelMap13.fastSpots[cellIdx];
                             if (fastSpot4 != null && (n32 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n32 != 0) { flag11 = true; } else { flag11 = false; }
                         }
                     } else {
@@ -449,43 +449,43 @@ class Fly extends en.Mob {
                         result = false;
                         break;
                     }
-                    var n34: Int;
-                    n34 = n24 - n23;
-                    n24 = n34;
-                    if (n34 < 0) {
+                    var diff: Int;
+                    diff = n24 - absDiff4;
+                    n24 = diff;
+                    if (diff < 0) {
                         n25 += n26;
-                        n24 += n20;
+                        n24 += diff3;
                     }
                 }
             }
             return result;
         }
-        var n35: Int = n2;
-        var n36: Int = n3;
-        var n37: Int = n4;
-        var n38: Int = n5;
+        var n35: Int = cx;
+        var n36: Int = centerCy;
+        var n37: Int = eCx;
+        var n38: Int = eCenterCy;
         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
         if (flag) {
             isPositionEmptyWithoutOneWay = this.isPositionEmptyWithoutOneWay;
         } else {
             isPositionEmptyWithoutOneWay = this.isPositionEmpty;
         }
-        var n39: Int;
-        var n40: Int;
-        if (!(isPositionEmptyWithoutOneWay(n2, n3) && isPositionEmptyWithoutOneWay(n4, n5))) {
+        var diff: Int;
+        var absDiff4: Int;
+        if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
             return false;
         } else {
-            var n41: Int = n5 - n3;
-            n39 = n4 - n2;
-            n40 = (n41 < 0 ? -n41 : n41);
+            var diff2: Int = eCenterCy - centerCy;
+            diff = eCx - cx;
+            absDiff4 = (diff2 < 0 ? -diff2 : diff2);
         }
-        var n42: Int = (n39 < 0 ? -n39 : n39);
-        var flag12: Bool = n40 > n42;
+        var absDiff: Int = (diff < 0 ? -diff : diff);
+        var flag12: Bool = absDiff4 > absDiff;
         if (flag12) {
-            n35 = n3;
-            n36 = n2;
-            n37 = n5;
-            n38 = n4;
+            n35 = centerCy;
+            n36 = cx;
+            n37 = eCenterCy;
+            n38 = eCx;
         }
         if (n37 < n35) {
             var n43: Int = n35;
@@ -495,11 +495,11 @@ class Fly extends en.Mob {
             n36 = n38;
             n38 = n44;
         }
-        var n45: Int = n37 - n35;
-        var n46: Int = n38 - n36;
-        var n47: Int = (n46 < 0 ? -n46 : n46);
-        var n48: Int = Math.floor(n47);
-        var n49: Int = Math.floor(n45 / 2.0);
+        var diff2: Int = n37 - n35;
+        var diff3: Int = n38 - n36;
+        var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+        var absDiff3: Int = Math.floor(absDiff2);
+        var n49: Int = Math.floor(diff2 / 2.0);
         var n50: Int = n36;
         var n51: Int = (n36 < n38 ? 1 : -1);
         var result2: Bool = true;
@@ -509,12 +509,12 @@ class Fly extends en.Mob {
                     result2 = false;
                     break;
                 }
-                var n52: Int;
-                n52 = n49 - n48;
-                n49 = n52;
-                if (n52 < 0) {
+                var diff: Int;
+                diff = n49 - absDiff3;
+                n49 = diff;
+                if (diff < 0) {
                     n50 += n51;
-                    n49 += n45;
+                    n49 += diff2;
                 }
             }
         } else {
@@ -523,12 +523,12 @@ class Fly extends en.Mob {
                     result2 = false;
                     break;
                 }
-                var n53: Int;
-                n53 = n49 - n48;
-                n49 = n53;
-                if (n53 < 0) {
+                var diff: Int;
+                diff = n49 - absDiff3;
+                n49 = diff;
+                if (diff < 0) {
                     n50 += n51;
-                    n49 += n45;
+                    n49 += diff2;
                 }
             }
         }
@@ -561,16 +561,16 @@ class Fly extends en.Mob {
         if (this.aTarget != null) {
             for (e in this._team.asMobs) {
                 if (e != this && e.aTarget == null && e.type == this.type) {
-                    var value: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var sequenceScale: Float = 0.020833333333333332;
-                        var value2: Float = this.cx + this.xr - (e.cx + e.xr);
-                        var value3: Float = this.cy + this.yr - sequenceScale * this.hei - (e.cy + e.yr - sequenceScale * e.hei);
-                        value = value2 * value2 + value3 * value3;
+                        var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                        var centerY: Float = this.cy + this.yr - sequenceScale * this.hei - (e.cy + e.yr - sequenceScale * e.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    flag = value <= 4.0;
+                    flag = distSq <= 4.0;
                 } else {
                     flag = false;
                 }
@@ -653,11 +653,11 @@ class Fly extends en.Mob {
                     move = this.move;
                     var aTarget3: Entity;
                     aTarget3 = this.aTarget;
-                    var value: Float;
-                    value = (aTarget3.cx + aTarget3.xr) * 24.0 + Math.cos(a) * d;
+                    var offsetX: Float;
+                    offsetX = (aTarget3.cx + aTarget3.xr) * 24.0 + Math.cos(a) * d;
                     var aTarget4: Entity;
                     aTarget4 = this.aTarget;
-                    move.gotoPixel(value, (aTarget4.cy + aTarget4.yr) * 24.0 - aTarget4.hei * 0.5 + Math.sin(a) * d);
+                    move.gotoPixel(offsetX, (aTarget4.cy + aTarget4.yr) * 24.0 - aTarget4.hei * 0.5 + Math.sin(a) * d);
                 } else {
                     if (!this.cd.has("sideSwitch")) {
                         var cd3: tool.Cooldown;
@@ -710,17 +710,17 @@ class Fly extends en.Mob {
         for (e in (cast this._level.entitiesByClass.get(12691) : Array<en.mob.Fly>)) {
             var flag: Bool;
             if (e != this && !e.destroyed) {
-                var value: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value2: Float;
-                    value2 = this.cx + this.xr - (e.cx + e.xr);
-                    var value3: Float;
-                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    value = value2 * value2 + value3 * value3;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                flag = value <= 36.0;
+                flag = distSq <= 36.0;
             } else {
                 flag = false;
             }
@@ -729,15 +729,15 @@ class Fly extends en.Mob {
                 if (e == null) {
                     d = 99999.0;
                 } else {
-                    var value4: Float;
-                    value4 = (this.cx + this.xr) * 24.0;
-                    var value5: Float;
-                    value5 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var value6: Float;
-                    value6 = (e.cx + e.xr) * 24.0;
-                    var value7: Float;
-                    value7 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-                    d = (value4 - value6) * (value4 - value6) + (value5 - value7) * (value5 - value7);
+                    var xPx: Float;
+                    xPx = (this.cx + this.xr) * 24.0;
+                    var centerY: Float;
+                    centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var eX: Float;
+                    eX = (e.cx + e.xr) * 24.0;
+                    var eCenterY: Float;
+                    eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                    d = (xPx - eX) * (xPx - eX) + (centerY - eCenterY) * (centerY - eCenterY);
                 }
                 var r: Int;
                 r = flyRadius * 2;

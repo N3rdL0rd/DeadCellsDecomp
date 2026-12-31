@@ -131,8 +131,8 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 p.set_lifeS(rnd(1.5, 3.0));
                 var rnd2: Float = rnd(0.1, 0.3);
                 var pFps: Float = p.fps;
-                var value: Float = rnd2 * pFps;
-                p.delayF = value;
+                var delayF: Float = rnd2 * pFps;
+                p.delayF = delayF;
             }
             var n2: Int = 45;
             for (i in 0...n2) {
@@ -407,15 +407,15 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
                 var p: HParticle;
                 p = fx.allocBg(_assetsTile._fxDirt[Std.random(_assetsTile._fxDirt.length)], x + rnd(0.0, 2.0, true), y + rnd(0.0, 2.0, true), (null : { var __alloc: Int; }));
                 var colorRatio: Float = 1.0;
-                var value: Float = (16777215 >>> 16 : UInt);
-                var value2: Float = value + (((color >>> 16) : UInt) - value) * colorRatio;
-                p.r = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) / 255.0;
-                var value3: Float = (16777215 >>> 8 & 255 : UInt);
-                var value4: Float = value3 + (((color >>> 8 & 255) : UInt) - value3) * colorRatio;
-                p.g = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
-                var value5: Float = (16777215 & 255 : UInt);
-                var value6: Float = value5 + (((color & 255) : UInt) - value5) * colorRatio;
-                p.b = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
+                var red: Float = (16777215 >>> 16 : UInt);
+                var mixedRed: Float = red + (((color >>> 16) : UInt) - red) * colorRatio;
+                p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+                var green: Float = (16777215 >>> 8 & 255 : UInt);
+                var mixedGreen: Float = green + (((color >>> 8 & 255) : UInt) - green) * colorRatio;
+                p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+                var blue: Float = (16777215 & 255 : UInt);
+                var mixedBlue: Float = blue + (((color & 255) : UInt) - blue) * colorRatio;
+                p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
                 p.setFadeS(rnd(0.5, 0.9) * maxAlpha, 0.2, 0.2);
                 p.dx = 0.0;
                 p.dy = 0.0;

@@ -253,12 +253,12 @@ class RotatingBall extends en.LevelTrap {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
-            var value: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
-            var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
-            var value3: Float = (e.cx + e.xr) * 24.0;
-            var value4: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            var value5: Float = Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2));
-            if (this.bRadius + e.radius >= value5 && !e.cd.hasSetS("ballHit", (cast 1), false)) {
+            var offsetX: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
+            var offsetY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
+            var eX: Float = (e.cx + e.xr) * 24.0;
+            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var dist: Float = Math.sqrt((eX - offsetX) * (eX - offsetX) + (eCenterY - offsetY) * (eCenterY - offsetY));
+            if (this.bRadius + e.radius >= dist && !e.cd.hasSetS("ballHit", (cast 1), false)) {
                 var values: Array<Float> = [15.0];
                 var rand: libs.Rand = null;
                 var value6: Float;
@@ -326,9 +326,9 @@ class RotatingBall extends en.LevelTrap {
 
     public override function postUpdate(): Void {
         var e: HSprite;
-        var value: Float;
+        var cellX: Float;
         var value2: Float;
-        var value3: Float;
+        var centerY: Float;
         var value4: Float;
         super.postUpdate();
         var spr: HSprite = this.spr;
@@ -345,12 +345,12 @@ class RotatingBall extends en.LevelTrap {
         var chainsLength: Int = this.chains.length;
         for (i in 0...chainsLength) {
             e = this.chains[i];
-            value = this.cx + this.xr;
+            cellX = this.cx + this.xr;
             value2 = Math.cos(this.ang) * i * this.radius / this.chains.length;
-            e.x = value * 24.0 + value2;
-            value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            e.x = cellX * 24.0 + value2;
+            centerY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             value4 = Math.sin(this.ang) * i * this.radius / this.chains.length;
-            e.y = value3 + value4;
+            e.y = centerY + value4;
             e.rotation = this.ang;
         }
         var ball2: HSprite = this.ball;

@@ -233,8 +233,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/DookuHumanoid.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.DookuHumanoid0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/DookuHumanoid.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.DookuHumanoid0_n));
         super.setColorMap("DookuHumanoid", "default", null);
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("idle", 0, null, () -> true);
@@ -396,22 +396,22 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.removeAllAffects(133);
         this.setAffectS(5, 99999.0);
         var gameHero2: en.Hero = this._level.game.hero;
-        var value: Float;
+        var dist: Float;
         if (gameHero2 == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (gameHero2 == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
                 var rpHalf = 0.020833333333333332;
-                var value3: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                var value4: Float = this.cy + this.yr - rpHalf * this.hei - (gameHero2.cy + gameHero2.yr - rpHalf * gameHero2.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                var centerY: Float = this.cy + this.yr - rpHalf * this.hei - (gameHero2.cy + gameHero2.yr - rpHalf * gameHero2.hei);
+                distSq = dx * dx + centerY * centerY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        if (value <= 5.0) {
+        if (dist <= 5.0) {
             var gameHero: Entity = this._level.game.hero;
             var gameHero3: en.Hero = this._level.game.hero;
             gameHero3.bump((gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1)) * (1.0 + Math.random() * 0.19999999999999996), -(0.2 + Math.random() * 0.3), null);
@@ -539,7 +539,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function onDamage(a: tool.atk.AttackData): Void {
         var taunt: String;
-        var enumParam: String;
+        var kindId: String;
         var enumParam2: String;
         var flag: Bool;
         super.onDamage(a);
@@ -559,9 +559,9 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         } else {
             if (a.sourceItem != null) {
-                enumParam = a.sourceItem.getKindId();
+                kindId = a.sourceItem.getKindId();
                 enumParam2 = "SpawnCat";
-                if (enumParam != "SpawnCat") {
+                if (kindId != "SpawnCat") {
                     flag = a.sourceItem.getKindId() == "CatAttack";
                 } else {
                     flag = true;
@@ -615,8 +615,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (aTarget == null) {
                 dir3 = this.dir;
             } else {
-                var value2: Float = this.cx + this.xr;
-                dir3 = ((aTarget.cx + aTarget.xr) * 24.0 < value2 * 24.0 ? -1 : 1);
+                var cellX: Float = this.cx + this.xr;
+                dir3 = ((aTarget.cx + aTarget.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
             }
             var dir4: Int = (dir3 >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != dir4) {
@@ -712,8 +712,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (aTarget == null) {
                 dir3 = this.dir;
             } else {
-                var value2: Float = this.cx + this.xr;
-                dir3 = ((aTarget.cx + aTarget.xr) * 24.0 < value2 * 24.0 ? -1 : 1);
+                var cellX: Float = this.cx + this.xr;
+                dir3 = ((aTarget.cx + aTarget.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
             }
             var dir4: Int = (dir3 >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != dir4) {
@@ -810,11 +810,11 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontCircle(inf2.radius, null, null);
         var propsCount2: Int = cast(inf2.props.count, Int);
-        var list: Array<Int> = ([] : Array<Int>);
+        var spawnOrder2: Array<Int> = ([] : Array<Int>);
         if (propsCount2 > 0) {
-            list[propsCount2 - 1] = cast(null, Int);
+            spawnOrder2[propsCount2 - 1] = cast(null, Int);
         }
-        var spawnOrder: Array<Int> = list;
+        var spawnOrder: Array<Int> = spawnOrder2;
         var i:Int=0; var propsCount=inf2.props.count;
         while(i<cast(propsCount,Int)){var i=i++;
             spawnOrder[i]=i;
@@ -982,15 +982,15 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     b.init();
                     b.initOrigin((this.cx + this.xr) * 24.0 + this.dir * cast(this.shootAngInf.props.x, Float), (this.cy - 2) * 24);
                     var shootFx: HParticle = this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
-                    var value5: Float = 16777215 >>> 16;
-                    var value6: Float = value5 + ((16711680 >>> 16) - value5) * 1.0;
-                    shootFx.r = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
-                    var value7: Float = 16777215 >>> 8 & 255;
-                    var value8: Float = value7 + ((16711680 >>> 8 & 255) - value7) * 1.0;
-                    shootFx.g = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
-                    var value9: Float = 16777215 & 255;
-                    var value11: Float = value9 + ((16711680 & 255) - value9) * 1.0;
-                    shootFx.b = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) / 255.0;
+                    var red: Float = 16777215 >>> 16;
+                    var mixedRed: Float = red + ((16711680 >>> 16) - red) * 1.0;
+                    shootFx.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+                    var green: Float = 16777215 >>> 8 & 255;
+                    var mixedGreen: Float = green + ((16711680 >>> 8 & 255) - green) * 1.0;
+                    shootFx.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+                    var blue: Float = 16777215 & 255;
+                    var mixedBlue: Float = blue + ((16711680 & 255) - blue) * 1.0;
+                    shootFx.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
                     b.maxDist = 840.0;
                     b.tail = en.BulletTail.Line(16737860, 1.0, null);
                     var bSpr: HSprite = b.spr;
@@ -1122,10 +1122,10 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var fx2: Fx = this._level.fx;
             var sbDookuFx: HSpriteBatch = this.sbDookuFx;
             var dir7: Float = this.cx + this.xr;
-            var value13: Float = this.cy + this.yr;
+            var cellY: Float = this.cy + this.yr;
             var dir: Int = this.dir;
             var castSpeed: Float = atk8.getCastSpeed();
-            this.grabAtkFx = fx2.playDookuAnim(sbDookuFx, "fxAtkSoulDrain", dir7 * 24.0, value13 * 24.0, dir, true, 1000, 1.0, castSpeed);
+            this.grabAtkFx = fx2.playDookuAnim(sbDookuFx, "fxAtkSoulDrain", dir7 * 24.0, cellY * 24.0, dir, true, 1000, 1.0, castSpeed);
             this.grabFxAlpha = this.tw.createMs(this.grabAtkFx.a, 0>1.0, 500.0);
             ticksDone = 0;
             return 0;
@@ -1318,14 +1318,14 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.addFrontCircle(inf.radius, false, null);
         atk.dynOnChargeStart = () -> {
         var dir: Int;
-        var value6: Float;
+        var cellX: Float;
         if (dirToHero) {
             var aTarget: Entity = this.aTarget;
             if (aTarget == null) {
                 dir = this.dir;
             } else {
-                value6 = this.cx + this.xr;
-                dir = ((aTarget.cx + aTarget.xr) * 24.0 < value6 * 24.0 ? -1 : 1);
+                cellX = this.cx + this.xr;
+                dir = ((aTarget.cx + aTarget.xr) * 24.0 < cellX * 24.0 ? -1 : 1);
             }
             var dir2: Int = (dir >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != dir2) {
@@ -1378,11 +1378,11 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             heroSq = 99999.0;
                         } else {
                             var roundtripScale: Float = 0.020833333333333332;
-                            var value4: Float;
-                            value4 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                            var value5: Float;
-                            value5 = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
-                            heroSq = value4 * value4 + value5 * value5;
+                            var dx: Float;
+                            dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                            var centerY: Float;
+                            centerY = this.cy + this.yr - roundtripScale * this.hei - (gameHero.cy + gameHero.yr - roundtripScale * gameHero.hei);
+                            heroSq = dx * dx + centerY * centerY;
                         }
                         heroDist = Math.sqrt(heroSq);
                     }
@@ -1778,9 +1778,9 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 var x3: Int;
                 x3 = element1.x;
-                var n: Int;
-                n = element1.y + 1;
-                !(levelMap2.hasColl(x3, n));
+                var belowElementY: Int;
+                belowElementY = element1.y + 1;
+                !(levelMap2.hasColl(x3, belowElementY));
             } : true;
         });
         h.remove(function(element2) {
@@ -1795,15 +1795,15 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return roomAt != null ? !roomAt.hasMarkerAt("CustomSpot", element2.x, element2.y) : true;
         });
         h.remove(function(element3) {
-            var value: Float;
-            value = this.cx + this.xr;
-            var value2: Float;
-            value2 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+            var cellX: Float;
+            cellX = this.cx + this.xr;
+            var centerY: Float;
+            centerY = this.cy + this.yr - 0.020833333333333332 * this.hei;
             var value3: Float;
             value3 = element3.x + 0.5;
             var value4: Float;
             value4 = element3.y + 0.5;
-            return Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4)) < 3.0;
+            return Math.sqrt((cellX - value3) * (cellX - value3) + (centerY - value4) * (centerY - value4)) < 3.0;
         });
         if (addRandom) {
             h.score(function(element4) {
@@ -1856,11 +1856,11 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     aTargetCx = this.aTarget.cx;
                     var aTargetCy: Float;
                     aTargetCy = this.aTarget.cy;
-                    var value5: Float;
-                    value5 = Math.sqrt((x4 - aTargetCx) * (x4 - aTargetCx) + (y3 - aTargetCy) * (y3 - aTargetCy));
-                    var value6: Float;
-                    value6 = (value5 < 0.0 ? -value5 : value5);
-                    return -(value6 < 0.0 ? 0.0 : (value6 > 15.0 ? 15.0 : value6)) * 5.0;
+                    var dist: Float;
+                    dist = Math.sqrt((x4 - aTargetCx) * (x4 - aTargetCx) + (y3 - aTargetCy) * (y3 - aTargetCy));
+                    var absDist: Float;
+                    absDist = (dist < 0.0 ? -dist : dist);
+                    return -(absDist < 0.0 ? 0.0 : (absDist > 15.0 ? 15.0 : absDist)) * 5.0;
                 });
             case FarFromTarget:
                 h.score(function(element10) {
@@ -1872,11 +1872,11 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     aTargetCx2 = this.aTarget.cx;
                     var aTargetCy2: Float;
                     aTargetCy2 = this.aTarget.cy;
-                    var value7: Float;
-                    value7 = Math.sqrt((x5 - aTargetCx2) * (x5 - aTargetCx2) + (y4 - aTargetCy2) * (y4 - aTargetCy2));
-                    var value8: Float;
-                    value8 = (value7 < 0.0 ? -value7 : value7);
-                    return (value8 < 0.0 ? 0.0 : (value8 > 13.0 ? 13.0 : value8)) * 0.7;
+                    var dist: Float;
+                    dist = Math.sqrt((x5 - aTargetCx2) * (x5 - aTargetCx2) + (y4 - aTargetCy2) * (y4 - aTargetCy2));
+                    var absDist: Float;
+                    absDist = (dist < 0.0 ? -dist : dist);
+                    return (absDist < 0.0 ? 0.0 : (absDist > 13.0 ? 13.0 : absDist)) * 0.7;
                 });
             case MidDistance:
                 h.score(function(element11) {
@@ -1888,11 +1888,11 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     aTargetCx3 = this.aTarget.cx;
                     var aTargetCy3: Float;
                     aTargetCy3 = this.aTarget.cy;
-                    var value9: Float;
-                    value9 = Math.sqrt((x6 - aTargetCx3) * (x6 - aTargetCx3) + (y5 - aTargetCy3) * (y5 - aTargetCy3));
-                    var value10: Float;
-                    value10 = (value9 < 0.0 ? -value9 : value9);
-                    return (value10 < 0.0 ? 0.0 : (value10 > 12.0 ? 12.0 : value10)) * 0.1;
+                    var dist: Float;
+                    dist = Math.sqrt((x6 - aTargetCx3) * (x6 - aTargetCx3) + (y5 - aTargetCy3) * (y5 - aTargetCy3));
+                    var absDist: Float;
+                    absDist = (dist < 0.0 ? -dist : dist);
+                    return (absDist < 0.0 ? 0.0 : (absDist > 12.0 ? 12.0 : absDist)) * 0.1;
                 });
         }
         return cast h.getBest();
@@ -1983,8 +1983,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var newPosY: Float = this.get_handY() + offsetY;
             var newCx: Int = Std.int(newPosX / 24.0);
             var newCy: Int = Std.int(newPosY / 24.0);
-            var map: LevelMap = this._level.map;
-            if (!(map.hasColl(newCx, newCy))) {
+            var levelMap: LevelMap = this._level.map;
+            if (!(levelMap.hasColl(newCx, newCy))) {
                 this.grabbedHero.cx = newCx;
                 this.grabbedHero.cy = newCy;
                 this.grabbedHero.xr = (newPosX - this.grabbedHero.cx * 24) / 24.0;

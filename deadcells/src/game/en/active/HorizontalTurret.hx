@@ -125,8 +125,8 @@ class HorizontalTurret extends en.active.Turret {
     public override function initStats(): Void {
         super.initStats();
         this.rangeCase = Std.int(Std.int(cast 11) * 1.5);
-        var n: Int = this.rangeCase + 1;
-        for (x in -this.rangeCase...n) {
+        var nextRangeCase: Int = this.rangeCase + 1;
+        for (x in -this.rangeCase...nextRangeCase) {
             super.addActiveCell(x, -1);
             if ((x < 0 ? -x : x) >= 3) {
                 super.addActiveCell(x, -2);
@@ -227,7 +227,7 @@ class HorizontalTurret extends en.active.Turret {
     public function subShoot(e: Entity, offY: Float): Void {
         var propsDps2: Float;
         var value: Float;
-        var value2: Float;
+        var propsDps4: Float;
         var itemData: Rows.ItemRow2;
         if (e == null) {
             return;
@@ -281,8 +281,8 @@ class HorizontalTurret extends en.active.Turret {
                                     value = 0.9 + rand.rand() * 0.20000000000000007;
                                 }
                                 var value5: Float = propsDp * value;
-                                value2 = (Type.typeof(propsDps3[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
-                                propsDps2 = value2;
+                                propsDps4 = (Type.typeof(propsDps3[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
+                                propsDps2 = propsDps4;
                             }
                         } else {
                             if (flag) {

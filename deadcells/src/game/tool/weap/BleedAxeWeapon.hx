@@ -32,15 +32,15 @@ class BleedAxeWeapon extends tool.Cooldown.Weapon {
             value = 1.0;
         }
         b.removeAllLights(true);
-        var value2: Float = 0.9 + Math.random() * 0.20000000000000007;
-        b.createLight(cast(c, Int), 1.2 * cast(value, Float), 5.0 * value2, 0.35);
+        var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
+        b.createLight(cast(c, Int), 1.2 * cast(value, Float), 5.0 * rand, 0.35);
         b.beforeHit = (e, a) -> a.setTag(2, e.affects[89].length > 0 || e.affects[90].length > 0);
         b.onBulletHit = (e, a) -> {
             if (a.isSuccess()) {
                 var fx2: Fx = this.owner._level.fx;
-                var value3: Float = e.cx + e.xr;
+                var eCellX: Float = e.cx + e.xr;
                 var scaleHeroValueToTier: Float = (b.cy + b.yr) * 24.0 - b.hei * 0.5;
-                fx2.bloodHitFree(value3 * 24.0, scaleHeroValueToTier, b.dir);
+                fx2.bloodHitFree(eCellX * 24.0, scaleHeroValueToTier, b.dir);
                 e.bump(b.dir * cast(this.get_curSkillInf().props.bump, Float), 0.0, null);
                 e.setAffectS(8, cast(this.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(23, 1, 5, null));
                 var propsDuration: Float = cast(inf.props.duration, Float);

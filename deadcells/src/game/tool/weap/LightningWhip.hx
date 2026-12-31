@@ -55,23 +55,23 @@ class LightningWhip extends tool.Cooldown.Weapon {
             while (true) {
                 var flag: Bool;
                 if (d < cast(range, Float)) {
-                    var map2: LevelMap;
-                    map2 = this.owner._level.map;
+                    var levelMap: LevelMap;
+                    levelMap = this.owner._level.map;
                     var n: Int;
                     n = this.owner.cx + this.owner.dir * d;
-                    var n2: Int;
-                    n2 = Std.int(this.get_shootY() / 24.0);
-                    if (n >= 0 && n < map2.wid && n2 >= 0 && n2 < map2.hei ? map2.collisions[n + n2 * map2.wid] & 1 != 0 : true) {
-                        var map3: LevelMap;
-                        map3 = this.owner._level.map;
-                        var n3: Int;
+                    var shootCy: Int;
+                    shootCy = Std.int(this.get_shootY() / 24.0);
+                    if (n >= 0 && n < levelMap.wid && shootCy >= 0 && shootCy < levelMap.hei ? levelMap.collisions[n + shootCy * levelMap.wid] & 1 != 0 : true) {
+                        var levelMap: LevelMap;
+                        levelMap = this.owner._level.map;
+                        var idx: Int;
                         var spotBit: Int = 30;
-                        n3 = this.owner.cx + this.owner.dir * d + Std.int(this.get_shootY() / 24.0) * map3.wid;
-                        if (n3 >= map3.fastSpots.length) {
+                        idx = this.owner.cx + this.owner.dir * d + Std.int(this.get_shootY() / 24.0) * levelMap.wid;
+                        if (idx >= levelMap.fastSpots.length) {
                             flag = false;
                         } else {
                             var fastSpot: SpotFlags;
-                            fastSpot = map3.fastSpots[n3];
+                            fastSpot = levelMap.fastSpots[idx];
                             flag = fastSpot != null && ((31 < spotBit ? fastSpot.high : fastSpot.low)) & 1 << spotBit != 0;
                         }
                     } else {
@@ -103,22 +103,22 @@ class LightningWhip extends tool.Cooldown.Weapon {
         }
         @:bypassAccessor owner3.dir = dir;
         var owner4: en.Hero = this.owner;
-        var value: Float;
+        var dist: Float;
         if (e == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (e == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float = owner4.cx + owner4.xr - (e.cx + e.xr);
-                var value4: Float;
-                value4 = owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float = owner4.cx + owner4.xr - (e.cx + e.xr);
+                var ownerCenterY: Float;
+                ownerCenterY = owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                distSq = dx * dx + ownerCenterY * ownerCenterY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        if (value - e.radius > cast(range, Float)) {
+        if (dist - e.radius > cast(range, Float)) {
             var owner5: en.Hero = this.owner;
             var a: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner5.cx + owner5.xr) * 24.0));
             var r: Float = cast(range, Float) - 1.5;
@@ -160,9 +160,9 @@ class LightningWhip extends tool.Cooldown.Weapon {
                 var fx4: Fx;
                 fx4 = this.owner._level.fx;
                 fx4.lightningBoltWhip((e.cx + e.xr) * 24.0, (((e.cy + e.yr) * 24.0) - e.hei * 0.5), (next.cx + next.xr) * 24.0, ((next.cy + next.yr) * 24.0) - next.hei * 0.5, 8.0 + Math.random() * 7.0, 16691261, 16777153, true);
-                var value5: Float;
-                value5 = e.cx + e.xr;
-                this.checkForQuadTreeElementsOnWay(value5 * 24.0, (((e.cy + e.yr) * 24.0) - e.hei * 0.5), (next.cx + next.xr) * 24.0, (next.cy + next.yr) * 24.0 - next.hei * 0.5);
+                var eCellX: Float;
+                eCellX = e.cx + e.xr;
+                this.checkForQuadTreeElementsOnWay(eCellX * 24.0, (((e.cy + e.yr) * 24.0) - e.hei * 0.5), (next.cx + next.xr) * 24.0, (next.cy + next.yr) * 24.0 - next.hei * 0.5);
                 e = next;
                 a = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 var power: Dynamic;
@@ -244,25 +244,25 @@ class LightningWhip extends tool.Cooldown.Weapon {
         if (this.owner._level != null) {
             var n: Null<Int> = 5;
             var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
-            var flag2: Bool;
+            var hasFlag: Bool;
             if (null != null) {
-                flag2 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    flag2 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
                 } else {
                     if (n != null) {
-                        flag2 = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                        hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
                     } else {
                         if (null != null) {
-                            flag2 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                         } else {
-                            flag2 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                            hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                         }
                     }
                 }
             }
-            flag = !flag2;
+            flag = !hasFlag;
         } else {
             flag = true;
         }

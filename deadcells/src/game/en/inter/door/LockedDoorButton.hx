@@ -38,10 +38,10 @@ class LockedDoorButton extends en.Interactive {
         var n: Int = Std.int(clamp2 * 255.0 + 0.499) << 24;
         var x2: Float = scrollerAmbientLight.x;
         var clamp3: Float = clamp(x2);
-        var n2: Int = n | Std.int(clamp3 * 255.0 + 0.499) << 16;
+        var color: Int = n | Std.int(clamp3 * 255.0 + 0.499) << 16;
         var y2: Float = scrollerAmbientLight.y;
         var clamp4: Float = clamp(y2);
-        var n3: Int = n2 | Std.int(clamp4 * 255.0 + 0.499) << 8;
+        var n3: Int = color | Std.int(clamp4 * 255.0 + 0.499) << 8;
         var z2: Float = scrollerAmbientLight.z;
         var clamp5: Float = clamp(z2);
         var n4: Int = n3 | Std.int(clamp5 * 255.0 + 0.499) & 16777215;
@@ -51,10 +51,10 @@ class LockedDoorButton extends en.Interactive {
         var n5: Int = Std.int(clamp6 * 255.0 + 0.499) << 24;
         var x3: Float = scrollerFogColor.x;
         var clamp7: Float = clamp(x3);
-        var n6: Int = n5 | Std.int(clamp7 * 255.0 + 0.499) << 16;
+        var color2: Int = n5 | Std.int(clamp7 * 255.0 + 0.499) << 16;
         var y3: Float = scrollerFogColor.y;
         var clamp8: Float = clamp(y3);
-        var n7: Int = n6 | Std.int(clamp8 * 255.0 + 0.499) << 8;
+        var n7: Int = color2 | Std.int(clamp8 * 255.0 + 0.499) << 8;
         var z3: Float = scrollerFogColor.z;
         var clamp9: Float = clamp(z3);
         var n8: Int = n7 | Std.int(clamp9 * 255.0 + 0.499) & 16777215;
@@ -62,13 +62,13 @@ class LockedDoorButton extends en.Interactive {
         var n9: Int;
         switch (enumIndex) {
             case 1:
-                var value: Float = ((n4 >>> 16 : UInt));
-                var value2: Float = value + ((((n8 >>> 16 : UInt))) - value) * 0.5;
-                var value3: Float = ((n4 >>> 8 & 255 : UInt));
-                var value4: Float = value3 + ((((n8 >>> 8 & 255 : UInt))) - value3) * 0.5;
+                var red: Float = ((n4 >>> 16 : UInt));
+                var mixedRed: Float = red + ((((n8 >>> 16 : UInt))) - red) * 0.5;
+                var green: Float = ((n4 >>> 8 & 255 : UInt));
+                var mixedGreen: Float = green + ((((n8 >>> 8 & 255 : UInt))) - green) * 0.5;
                 var value5: Float = (n4 & 255 : UInt);
                 var value6: Float = value5 + (((n8 & 255 : UInt)) - value5) * 0.5;
-                n9 = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) << 16 | Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) << 8 | Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0)));
+                n9 = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0)));
             case 4:
                 var info: { var b: Int; var g: Int; var r: Int; } = cast n4;
                 var info2: { var b: Int; var g: Int; var r: Int; } = cast n8;
@@ -80,13 +80,13 @@ class LockedDoorButton extends en.Interactive {
             default:
                 throw "error";
         }
-        var value7: Float = ((n9 >>> 16) : UInt);
-        var value8: Float = value7 + ((((0 : UInt) >>> 16) : UInt) - value7) * 0.6;
-        var value9: Float = ((n9 >>> 8 & 255) : UInt);
-        var value10: Float = value9 + ((((0 : UInt) >>> 8 & 255) : UInt) - value9) * 0.6;
+        var red: Float = ((n9 >>> 16) : UInt);
+        var mixedRed: Float = red + ((((0 : UInt) >>> 16) : UInt) - red) * 0.6;
+        var green: Float = ((n9 >>> 8 & 255) : UInt);
+        var mixedGreen: Float = green + ((((0 : UInt) >>> 8 & 255) : UInt) - green) * 0.6;
         var value11: Float = ((n9 & 255) : UInt);
         var value12: Float = value11 + ((((0 : UInt) & 255) : UInt) - value11) * 0.6;
-        super.colorize(Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) << 16 | Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) << 8 | Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))), 0.5);
+        super.colorize(Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))), 0.5);
         super.set_sprAlpha(0.75);
     }
 
@@ -111,7 +111,7 @@ class LockedDoorButton extends en.Interactive {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var frames: Float;
         var flag: Bool;
         var i: tool.InventItem;
@@ -241,11 +241,11 @@ class LockedDoorButton extends en.Interactive {
                 if (by.lastSay != null) {
                     byCd = by.cd;
                     byCd2 = by.cd;
-                    get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                    if (get2 == null) {
+                    toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
+                    if (toolCdInst == null) {
                         frames = 0.0;
                     } else {
-                        frames = get2.frames;
+                        frames = toolCdInst.frames;
                     }
                     byCd.setF("keepSaying", frames / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();

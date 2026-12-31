@@ -33,11 +33,11 @@ class HoleGenerator {
             diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
             diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
             var candidates: Array<h2d.col.Voronoi.Cell> = ([] : Array<h2d.col.Voronoi.Cell>);
-            var n: Int = 0;
+            var i: Int = 0;
             var diagCells: Array<h2d.col.Voronoi.Cell> = cast diag.cells;
-            while (n < diagCells.length) {
-                c = diagCells[n];
-                n++;
+            while (i < diagCells.length) {
+                c = diagCells[i];
+                i++;
                 cb = c.getBbox();
                 if (cb.x <= 0.0 || cb.x + cb.width >= wid || cb.y <= 0.0 || cb.y + cb.height >= hei) {
                     continue;
@@ -46,11 +46,11 @@ class HoleGenerator {
             }
             Lib.shuffleArray((cast candidates : Array<Dynamic>), rnd.random);
             var n2: Int = wid * hei;
-            var list: Array<Bool> = [];
+            var tmpGrid2: Array<Bool> = [];
             if (n2 > 0) {
-                list[n2 - 1] = cast(null, Bool);
+                tmpGrid2[n2 - 1] = cast(null, Bool);
             }
-            var tmpGrid: Array<Bool> = list;
+            var tmpGrid: Array<Bool> = tmpGrid2;
             for (c in candidates) {
                 for (i in 0...tmpGrid.length) {
                     tmpGrid[i] = false;

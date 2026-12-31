@@ -71,9 +71,9 @@ class BibleBullet extends en.Bullet {
         super.initGfx();
         this.pageSb = this._level.fx.createExternalBatch();
         this._level.scroller.addChildAt(this.pageSb, Const.DP_FOREGROUND);
-        var get2: SpriteLib = Assets.lib.get("atlas/bibleRigged.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/bibleRigged.atlas");
         var dpForeground: Int = Const.DP_FOREGROUND;
-        super.initSprite(get2, null, 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.bibleRigged0_n));
+        super.initSprite(lib, null, 0.5, 0.5, dpForeground, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.bibleRigged0_n));
         this.spr.get_anim().play("idle", null, null).loop(null);
     }
 
@@ -131,8 +131,8 @@ class BibleBullet extends en.Bullet {
             this.rotSpeed *= cast(this.itemInf.props.prct, Float);
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("destroy"));
-            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("destroy"));
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             cd2.setF("destroy", (frames / this.cd.baseFps + cast(this.itemInf.props.duration2, Float)) * cd3.baseFps, false);
         }
     }
@@ -229,22 +229,22 @@ class BibleBullet extends en.Bullet {
             }
             return true;
         }
-        var n2: Int = Std.int((parent3.cx + parent3.xr) * 24.0 / 24.0);
-        var n3: Int = Std.int(((parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5) / 24.0);
-        var n4: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-        var n5: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+        var parentCx: Int = Std.int((parent3.cx + parent3.xr) * 24.0 / 24.0);
+        var parentCenterCy: Int = Std.int(((parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5) / 24.0);
+        var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+        var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
         if (n != null) {
-            var n6: Int = n2;
-            var n7: Int = n3;
-            var n8: Int = n4;
-            var n9: Int = n5;
+            var n6: Int = parentCx;
+            var n7: Int = parentCenterCy;
+            var n8: Int = eCx;
+            var n9: Int = eCenterCy;
             var levelMap2: LevelMap = (parent3._level == null ? null : parent3._level.map);
             var levelMap3: LevelMap;
             var flag3: Bool;
-            if (!(n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) || levelMap2.hasColl(n2, n3) && levelMap2.collisions[n2 + n3 * levelMap2.wid] & 4 == 0) {
+            if (!(parentCx >= 0 && parentCx < levelMap2.wid && parentCenterCy >= 0 && parentCenterCy < levelMap2.hei) || levelMap2.hasColl(parentCx, parentCenterCy) && levelMap2.collisions[parentCx + parentCenterCy * levelMap2.wid] & 4 == 0) {
                 if (flag2) {
                     levelMap3 = (parent3._level == null ? null : parent3._level.map);
-                    flag3 = n2 >= 0 && n2 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei && (levelMap3.collisions[n2 + n3 * levelMap3.wid] & 8 != 0 && (!(levelMap3.hasColl(n2, n3 + 1)) || ({ var rtIndex = n3 - 1; n2 >= 0 && n2 < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n2 + (rtIndex) * levelMap3.wid] & 512 != 0; })));
+                    flag3 = parentCx >= 0 && parentCx < levelMap3.wid && parentCenterCy >= 0 && parentCenterCy < levelMap3.hei && (levelMap3.collisions[parentCx + parentCenterCy * levelMap3.wid] & 8 != 0 && (!(levelMap3.hasColl(parentCx, parentCenterCy + 1)) || ({ var rtIndex = parentCenterCy - 1; parentCx >= 0 && parentCx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[parentCx + (rtIndex) * levelMap3.wid] & 512 != 0; })));
                 } else {
                     flag3 = false;
                 }
@@ -256,13 +256,13 @@ class BibleBullet extends en.Bullet {
                 var levelMap4: LevelMap = (parent3._level == null ? null : parent3._level.map);
                 var n10: Int;
                 n10 = cast(n, Int);
-                var n11: Int;
-                n11 = n2 + n3 * levelMap4.wid;
-                if (n11 >= levelMap4.fastSpots.length) {
+                var cellIdx: Int;
+                cellIdx = parentCx + parentCenterCy * levelMap4.wid;
+                if (cellIdx >= levelMap4.fastSpots.length) {
                     flag4 = false;
                 } else {
                     var fastSpot: SpotFlags;
-                    fastSpot = levelMap4.fastSpots[n11];
+                    fastSpot = levelMap4.fastSpots[cellIdx];
                     if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag4 = true; } else { flag4 = false; }
                 }
             } else {
@@ -273,10 +273,10 @@ class BibleBullet extends en.Bullet {
                 var levelMap5: LevelMap = (parent3._level == null ? null : parent3._level.map);
                 var levelMap6: LevelMap;
                 var flag6: Bool;
-                if (!(n4 >= 0 && n4 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) || levelMap5.hasColl(n4, n5) && levelMap5.collisions[n4 + n5 * levelMap5.wid] & 4 == 0) {
+                if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                     if (flag2) {
                         levelMap6 = (parent3._level == null ? null : parent3._level.map);
-                        flag6 = n4 >= 0 && n4 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei && (levelMap6.collisions[n4 + n5 * levelMap6.wid] & 8 != 0 && (!(levelMap6.hasColl(n4, n5 + 1)) || ({ var rtIndex = n5 - 1; n4 >= 0 && n4 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n4 + (rtIndex) * levelMap6.wid] & 512 != 0; })));
+                        flag6 = eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei && (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0 && (!(levelMap6.hasColl(eCx, eCenterCy + 1)) || ({ var rtIndex = eCenterCy - 1; eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0; })));
                     } else {
                         flag6 = false;
                     }
@@ -288,13 +288,13 @@ class BibleBullet extends en.Bullet {
                     var levelMap7: LevelMap = (parent3._level == null ? null : parent3._level.map);
                     var n12: Int;
                     n12 = cast(n, Int);
-                    var n13: Int;
-                    n13 = n4 + n5 * levelMap7.wid;
-                    if (n13 >= levelMap7.fastSpots.length) {
+                    var cellIdx: Int;
+                    cellIdx = eCx + eCenterCy * levelMap7.wid;
+                    if (cellIdx >= levelMap7.fastSpots.length) {
                         flag7 = false;
                     } else {
                         var fastSpot2: SpotFlags;
-                        fastSpot2 = levelMap7.fastSpots[n13];
+                        fastSpot2 = levelMap7.fastSpots[cellIdx];
                         if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag7 = true; } else { flag7 = false; }
                     }
                 } else {
@@ -307,16 +307,16 @@ class BibleBullet extends en.Bullet {
             if (flag5) {
                 return false;
             }
-            var n14: Int = n5 - n3;
-            var n15: Int = n4 - n2;
-            var n16: Int = (n14 < 0 ? -n14 : n14);
-            var n17: Int = (n15 < 0 ? -n15 : n15);
-            var flag8: Bool = n16 > n17;
+            var diff: Int = eCenterCy - parentCenterCy;
+            var diff2: Int = eCx - parentCx;
+            var absDiff: Int = (diff < 0 ? -diff : diff);
+            var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+            var flag8: Bool = absDiff > absDiff2;
             if (flag8) {
-                n6 = n3;
-                n7 = n2;
-                n8 = n5;
-                n9 = n4;
+                n6 = parentCenterCy;
+                n7 = parentCx;
+                n8 = eCenterCy;
+                n9 = eCx;
             }
             if (n8 < n6) {
                 var n18: Int;
@@ -328,10 +328,10 @@ class BibleBullet extends en.Bullet {
                 n7 = n9;
                 n9 = n19;
             }
-            var n20: Int = n8 - n6;
-            var n21: Int = n9 - n7;
-            var n22: Int = Math.floor(((n21 < 0 ? -n21 : n21) : Int));
-            var n23: Int = Math.floor(n20 / 2.0);
+            var diff3: Int = n8 - n6;
+            var diff4: Int = n9 - n7;
+            var absDiff3: Int = Math.floor(((diff4 < 0 ? -diff4 : diff4) : Int));
+            var n23: Int = Math.floor(diff3 / 2.0);
             var n24: Int = n7;
             var n25: Int = (n7 < n9 ? 1 : -1);
             var result: Bool = true;
@@ -356,13 +356,13 @@ class BibleBullet extends en.Bullet {
                         var n26: Int;
                         n26 = cast(n, Int);
                         var wid4: Int;
-                        var n27: Int;
-                        n27 = n24 + i * levelMap10.wid;
-                        if (n27 >= levelMap10.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = n24 + i * levelMap10.wid;
+                        if (cellIdx >= levelMap10.fastSpots.length) {
                             flag10 = false;
                         } else {
                             var fastSpot3: SpotFlags;
-                            fastSpot3 = levelMap10.fastSpots[n27];
+                            fastSpot3 = levelMap10.fastSpots[cellIdx];
                             if (fastSpot3 != null && (n26 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n26 != 0) { flag10 = true; } else { flag10 = false; }
                         }
                     } else {
@@ -372,12 +372,12 @@ class BibleBullet extends en.Bullet {
                         result = false;
                         break;
                     }
-                    var n28: Int;
-                    n28 = n23 - n22;
-                    n23 = n28;
-                    if (n28 < 0) {
+                    var diff: Int;
+                    diff = n23 - absDiff3;
+                    n23 = diff;
+                    if (diff < 0) {
                         n24 += n25;
-                        n23 += n20;
+                        n23 += diff3;
                     }
                 }
             } else {
@@ -401,13 +401,13 @@ class BibleBullet extends en.Bullet {
                         var n29: Int;
                         n29 = cast(n, Int);
                         var wid7: Int;
-                        var n30: Int;
-                        n30 = i2 + n24 * levelMap13.wid;
-                        if (n30 >= levelMap13.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = i2 + n24 * levelMap13.wid;
+                        if (cellIdx >= levelMap13.fastSpots.length) {
                             flag12 = false;
                         } else {
                             var fastSpot4: SpotFlags;
-                            fastSpot4 = levelMap13.fastSpots[n30];
+                            fastSpot4 = levelMap13.fastSpots[cellIdx];
                             if (fastSpot4 != null && (n29 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n29 != 0) { flag12 = true; } else { flag12 = false; }
                         }
                     } else {
@@ -417,38 +417,38 @@ class BibleBullet extends en.Bullet {
                         result = false;
                         break;
                     }
-                    var n31: Int;
-                    n31 = n23 - n22;
-                    n23 = n31;
-                    if (n31 < 0) {
+                    var diff: Int;
+                    diff = n23 - absDiff3;
+                    n23 = diff;
+                    if (diff < 0) {
                         n24 += n25;
-                        n23 += n20;
+                        n23 += diff3;
                     }
                 }
             }
             return result;
         }
-        var n32: Int = n2;
-        var n33: Int = n3;
-        var n34: Int = n4;
-        var n35: Int = n5;
+        var n32: Int = parentCx;
+        var n33: Int = parentCenterCy;
+        var n34: Int = eCx;
+        var n35: Int = eCenterCy;
         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (flag2 ? parent3.isPositionEmptyWithoutOneWay : parent3.isPositionEmpty);
-        var n36: Int;
-        var n37: Int;
-        if (!(isPositionEmptyWithoutOneWay(n2, n3) && isPositionEmptyWithoutOneWay(n4, n5))) {
+        var diff: Int;
+        var absDiff3: Int;
+        if (!(isPositionEmptyWithoutOneWay(parentCx, parentCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
             return false;
         } else {
-            var n38: Int = n5 - n3;
-            n36 = n4 - n2;
-            n37 = (n38 < 0 ? -n38 : n38);
+            var diff2: Int = eCenterCy - parentCenterCy;
+            diff = eCx - parentCx;
+            absDiff3 = (diff2 < 0 ? -diff2 : diff2);
         }
-        var n39: Int = (n36 < 0 ? -n36 : n36);
-        var flag13: Bool = n37 > n39;
+        var absDiff: Int = (diff < 0 ? -diff : diff);
+        var flag13: Bool = absDiff3 > absDiff;
         if (flag13) {
-            n32 = n3;
-            n33 = n2;
-            n34 = n5;
-            n35 = n4;
+            n32 = parentCenterCy;
+            n33 = parentCx;
+            n34 = eCenterCy;
+            n35 = eCx;
         }
         if (n34 < n32) {
             var n40: Int = n32;
@@ -458,10 +458,10 @@ class BibleBullet extends en.Bullet {
             n33 = n35;
             n35 = n41;
         }
-        var n42: Int = n34 - n32;
-        var n43: Int = n35 - n33;
-        var n44: Int = Math.floor(((n43 < 0 ? -n43 : n43) : Int));
-        var n45: Int = Math.floor(n42 / 2.0);
+        var diff2: Int = n34 - n32;
+        var diff3: Int = n35 - n33;
+        var absDiff2: Int = Math.floor(((diff3 < 0 ? -diff3 : diff3) : Int));
+        var n45: Int = Math.floor(diff2 / 2.0);
         var n46: Int = n33;
         var n47: Int = (n33 < n35 ? 1 : -1);
         var result2: Bool = true;
@@ -471,12 +471,12 @@ class BibleBullet extends en.Bullet {
                     result2 = false;
                     break;
                 }
-                var n48: Int;
-                n48 = n45 - n44;
-                n45 = n48;
-                if (n48 < 0) {
+                var diff: Int;
+                diff = n45 - absDiff2;
+                n45 = diff;
+                if (diff < 0) {
                     n46 += n47;
-                    n45 += n42;
+                    n45 += diff2;
                 }
             }
         } else {
@@ -485,12 +485,12 @@ class BibleBullet extends en.Bullet {
                     result2 = false;
                     break;
                 }
-                var n49: Int;
-                n49 = n45 - n44;
-                n45 = n49;
-                if (n49 < 0) {
+                var diff: Int;
+                diff = n45 - absDiff2;
+                n45 = diff;
+                if (diff < 0) {
                     n46 += n47;
-                    n45 += n42;
+                    n45 += diff2;
                 }
             }
         }

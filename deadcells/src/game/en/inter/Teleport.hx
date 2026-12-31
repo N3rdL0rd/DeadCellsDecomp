@@ -51,30 +51,30 @@ class Teleport extends en.Interactive {
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var n: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = levelMap.infos.flagsProps;
-        var flag: Bool;
+        var hasFlag: Bool;
         if (null != null) {
-            flag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                flag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (n != null) {
-                    flag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
                 } else {
                     if (null != null) {
-                        flag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                     } else {
-                        flag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                     }
                 }
             }
         }
-        if (flag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) {
-            var flag2: Null<Bool> = true;
-            if (flag2 == null) {
-                flag2 = false;
+        if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) {
+            var perma: Null<Bool> = true;
+            if (perma == null) {
+                perma = false;
             }
-            (new en.inter.DarknessRemover(this._level, this.cx - 3, this.cy, cast 6, flag2)).init();
+            (new en.inter.DarknessRemover(this._level, this.cx - 3, this.cy, cast 6, perma)).init();
         }
         if (this.opened && !this.broken) {
             this.initOpenedGfx(false);
@@ -175,12 +175,12 @@ class Teleport extends en.Interactive {
         var flag: Bool;
         var n: Int;
         super.minimapTracking();
-        var map: LevelMap = this._level.map;
-        var n2: Int = this.cx + this.cy * map.wid;
-        if (n2 >= map.fastSpots.length) {
+        var levelMap: LevelMap = this._level.map;
+        var cellIdx: Int = this.cx + this.cy * levelMap.wid;
+        if (cellIdx >= levelMap.fastSpots.length) {
             flag = false;
         } else {
-            var fastSpot: SpotFlags = map.fastSpots[n2];
+            var fastSpot: SpotFlags = levelMap.fastSpots[cellIdx];
             var spotK: Int = 24;
             if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag = true; } else { flag = false; }
         }
@@ -231,12 +231,12 @@ class Teleport extends en.Interactive {
 					}
 					var byCx: Int;
 					byCx = by.cx;
-					var n: Int;
-					n = by.cy + 1;
+					var belowByCy: Int;
+					belowByCy = by.cy + 1;
 					var levelMap3: LevelMap;
 					var cx: Int;
 					var cy: Int;
-					if (levelMap2.hasColl(byCx, n) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+					if (levelMap2.hasColl(byCx, belowByCy) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
 						flag = true;
 					} else if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
 						if (by._level == null) {
@@ -271,9 +271,9 @@ class Teleport extends en.Interactive {
         }
         var flag: Bool;
         if (!this.opened) {
-            var n: Int;
+            var cellToRoom2: Int;
             if (this._level == null) {
-                n = -1;
+                cellToRoom2 = -1;
             } else {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
@@ -281,11 +281,11 @@ class Teleport extends en.Interactive {
                 var cy2: Int;
                 cy2 = this.cy;
                 var cellToRoom: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy2 >= 0 && cy2 < levelMap.hei ? levelMap.cellToRoom[cx2 + cy2 * levelMap.wid] : -1);
-                n = cellToRoom;
+                cellToRoom2 = cellToRoom;
             }
-            var n2: Int;
+            var cellToRoom: Int;
             if (e._level == null) {
-                n2 = -1;
+                cellToRoom = -1;
             } else {
                 var levelMap2: LevelMap = (e._level == null ? null : e._level.map);
                 var eCx: Int;
@@ -293,9 +293,9 @@ class Teleport extends en.Interactive {
                 var eCy: Int;
                 eCy = e.cy;
                 var cellToRoom2: Int = (eCx >= 0 && eCx < levelMap2.wid && eCy >= 0 && eCy < levelMap2.hei ? levelMap2.cellToRoom[eCx + eCy * levelMap2.wid] : -1);
-                n2 = cellToRoom2;
+                cellToRoom = cellToRoom2;
             }
-            flag = n == n2;
+            flag = cellToRoom2 == cellToRoom;
         } else {
             flag = false;
         }
@@ -394,24 +394,24 @@ class Teleport extends en.Interactive {
                 }
                 var flag2: Bool;
                 if (!flag) {
-                    var value: Float;
+                    var dist: Float;
                     if (e == null) {
-                        value = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value2: Float;
+                        var distSq: Float;
                         if (e == null) {
-                            value2 = 99999.0;
+                            distSq = 99999.0;
                         } else {
                             var ratio: Float = 0.020833333333333332;
-                            var value3: Float;
-                            value3 = (this.cx + this.xr) - (e.cx + e.xr);
-                            var value4: Float = (this.cy + this.yr) - ratio * this.hei - ((e.cy + e.yr) - ratio * e.hei);
-                            value2 = value3 * value3 + value4 * value4;
+                            var dx: Float;
+                            dx = (this.cx + this.xr) - (e.cx + e.xr);
+                            var centerY: Float = (this.cy + this.yr) - ratio * this.hei - ((e.cy + e.yr) - ratio * e.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value = Math.sqrt(value2);
+                        dist = Math.sqrt(distSq);
                     }
                     var flag3: Bool;
-                    if (value <= 11.0) {
+                    if (dist <= 11.0) {
                         var hasColl: Bool;
                         var rtFlag:Bool = false;
                         var rtLimit:Null<Int> = null;
@@ -430,35 +430,35 @@ class Teleport extends en.Interactive {
                         if (hasColl) {
                             flag3 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                         } else {
-                            var n: Int;
-                            n = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                            var n2: Int;
-                            n2 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                            var n3: Int;
-                            n3 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                            var n4: Int;
-                            n4 = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+                            var cx: Int;
+                            cx = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                            var centerCy: Int;
+                            centerCy = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                            var eCx: Int;
+                            eCx = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                            var eCenterCy: Int;
+                            eCenterCy = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                             if (rtLimit != null) {
                                 var n5: Int;
-                                n5 = n;
+                                n5 = cx;
                                 var n6: Int;
-                                n6 = n2;
+                                n6 = centerCy;
                                 var n7: Int;
-                                n7 = n3;
+                                n7 = eCx;
                                 var n8: Int;
-                                n8 = n4;
+                                n8 = eCenterCy;
                                 var levelMap3: LevelMap;
                                 levelMap3 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                 var levelMap4: LevelMap;
                                 var flag4: Bool;
-                                if (!(n >= 0 && n < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) || levelMap3.hasColl(n, n2) && levelMap3.collisions[n + n2 * levelMap3.wid] & 4 == 0) {
+                                if (!(cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) || levelMap3.hasColl(cx, centerCy) && levelMap3.collisions[cx + centerCy * levelMap3.wid] & 4 == 0) {
                                     if (rtFlag) {
                                         levelMap4 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                                        if (n >= 0 && n < levelMap4.wid && n2 >= 0 && n2 < levelMap4.hei) {
-                                            if (levelMap4.collisions[n + n2 * levelMap4.wid] & 8 != 0) {
-                                                if (levelMap4.hasColl(n, n2 + 1)) {
-                                                    var rtIndex = n2 - 1;
-                                                    flag4 = n >= 0 && n < levelMap4.wid && rtIndex >= 0 && rtIndex < levelMap4.hei && levelMap4.collisions[n + (rtIndex) * levelMap4.wid] & 512 != 0;
+                                        if (cx >= 0 && cx < levelMap4.wid && centerCy >= 0 && centerCy < levelMap4.hei) {
+                                            if (levelMap4.collisions[cx + centerCy * levelMap4.wid] & 8 != 0) {
+                                                if (levelMap4.hasColl(cx, centerCy + 1)) {
+                                                    var rtIndex = centerCy - 1;
+                                                    flag4 = cx >= 0 && cx < levelMap4.wid && rtIndex >= 0 && rtIndex < levelMap4.hei && levelMap4.collisions[cx + (rtIndex) * levelMap4.wid] & 512 != 0;
                                                 } else {
                                                     flag4 = true;
                                                 }
@@ -480,13 +480,13 @@ class Teleport extends en.Interactive {
                                     levelMap5 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                     var rtLimit2: Int;
                                     rtLimit2 = cast(rtLimit, Int);
-                                    var n9: Int;
-                                    n9 = n + n2 * levelMap5.wid;
-                                    if (n9 >= levelMap5.fastSpots.length) {
+                                    var cellIdx: Int;
+                                    cellIdx = cx + centerCy * levelMap5.wid;
+                                    if (cellIdx >= levelMap5.fastSpots.length) {
                                         flag5 = false;
                                     } else {
                                         var fastSpot: SpotFlags;
-                                        fastSpot = levelMap5.fastSpots[n9];
+                                        fastSpot = levelMap5.fastSpots[cellIdx];
                                         if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag5 = true; } else { flag5 = false; }
                                     }
                                 } else {
@@ -498,14 +498,14 @@ class Teleport extends en.Interactive {
                                     levelMap6 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                     var levelMap7: LevelMap;
                                     var flag7: Bool;
-                                    if (!(n3 >= 0 && n3 < levelMap6.wid && n4 >= 0 && n4 < levelMap6.hei) || levelMap6.hasColl(n3, n4) && levelMap6.collisions[n3 + n4 * levelMap6.wid] & 4 == 0) {
+                                    if (!(eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) || levelMap6.hasColl(eCx, eCenterCy) && levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 4 == 0) {
                                         if (rtFlag) {
                                             levelMap7 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
-                                            if (n3 >= 0 && n3 < levelMap7.wid && n4 >= 0 && n4 < levelMap7.hei) {
-                                                if (levelMap7.collisions[n3 + n4 * levelMap7.wid] & 8 != 0) {
-                                                    if (levelMap7.hasColl(n3, n4 + 1)) {
-                                                        var rtIndex = n4 - 1;
-                                                        flag7 = n3 >= 0 && n3 < levelMap7.wid && rtIndex >= 0 && rtIndex < levelMap7.hei && levelMap7.collisions[n3 + (rtIndex) * levelMap7.wid] & 512 != 0;
+                                            if (eCx >= 0 && eCx < levelMap7.wid && eCenterCy >= 0 && eCenterCy < levelMap7.hei) {
+                                                if (levelMap7.collisions[eCx + eCenterCy * levelMap7.wid] & 8 != 0) {
+                                                    if (levelMap7.hasColl(eCx, eCenterCy + 1)) {
+                                                        var rtIndex = eCenterCy - 1;
+                                                        flag7 = eCx >= 0 && eCx < levelMap7.wid && rtIndex >= 0 && rtIndex < levelMap7.hei && levelMap7.collisions[eCx + (rtIndex) * levelMap7.wid] & 512 != 0;
                                                     } else {
                                                         flag7 = true;
                                                     }
@@ -527,13 +527,13 @@ class Teleport extends en.Interactive {
                                         levelMap8 = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                                         var rtLimit3: Int;
                                         rtLimit3 = cast(rtLimit, Int);
-                                        var n10: Int;
-                                        n10 = n3 + n4 * levelMap8.wid;
-                                        if (n10 >= levelMap8.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = eCx + eCenterCy * levelMap8.wid;
+                                        if (cellIdx >= levelMap8.fastSpots.length) {
                                             flag8 = false;
                                         } else {
                                             var fastSpot2: SpotFlags;
-                                            fastSpot2 = levelMap8.fastSpots[n10];
+                                            fastSpot2 = levelMap8.fastSpots[cellIdx];
                                             if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag8 = true; } else { flag8 = false; }
                                         }
                                     } else {
@@ -546,21 +546,21 @@ class Teleport extends en.Interactive {
                                 if (flag6) {
                                     flag3 = false;
                                 } else {
-                                    var n11: Int;
-                                    n11 = n4 - n2;
-                                    var n12: Int;
-                                    n12 = n3 - n;
-                                    var n13: Int;
-                                    n13 = (n11 < 0 ? -n11 : n11);
-                                    var n14: Int;
-                                    n14 = (n12 < 0 ? -n12 : n12);
+                                    var diff: Int;
+                                    diff = eCenterCy - centerCy;
+                                    var diff2: Int;
+                                    diff2 = eCx - cx;
+                                    var absDiff: Int;
+                                    absDiff = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int;
+                                    absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                                     var flag9: Bool;
-                                    flag9 = n13 > n14;
+                                    flag9 = absDiff > absDiff2;
                                     if (flag9) {
-                                        n5 = n2;
-                                        n6 = n;
-                                        n7 = n4;
-                                        n8 = n3;
+                                        n5 = centerCy;
+                                        n6 = cx;
+                                        n7 = eCenterCy;
+                                        n8 = eCx;
                                     }
                                     if (n7 < n5) {
                                         var n15: Int;
@@ -572,15 +572,15 @@ class Teleport extends en.Interactive {
                                         n6 = n8;
                                         n8 = n16;
                                     }
-                                    var n17: Int;
-                                    n17 = n7 - n5;
-                                    var n18: Int;
-                                    n18 = n8 - n6;
-                                    var n19: Int;
-                                    var n20: Int = (n18 < 0 ? -n18 : n18);
-                                    n19 = Math.floor(n20);
+                                    var diff3: Int;
+                                    diff3 = n7 - n5;
+                                    var diff4: Int;
+                                    diff4 = n8 - n6;
+                                    var absDiff4: Int;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    absDiff4 = Math.floor(absDiff3);
                                     var n21: Int;
-                                    n21 = Math.floor(n17 / 2.0);
+                                    n21 = Math.floor(diff3 / 2.0);
                                     var n22: Int;
                                     n22 = n6;
                                     var n23: Int;
@@ -623,13 +623,13 @@ class Teleport extends en.Interactive {
                                                 var rtLimit4: Int;
                                                 rtLimit4 = cast(rtLimit, Int);
                                                 var wid4: Int;
-                                                var n24: Int;
-                                                n24 = n22 + i * levelMap11.wid;
-                                                if (n24 >= levelMap11.fastSpots.length) {
+                                                var cellIdx: Int;
+                                                cellIdx = n22 + i * levelMap11.wid;
+                                                if (cellIdx >= levelMap11.fastSpots.length) {
                                                     flag12 = false;
                                                 } else {
                                                     var fastSpot3: SpotFlags;
-                                                    fastSpot3 = levelMap11.fastSpots[n24];
+                                                    fastSpot3 = levelMap11.fastSpots[cellIdx];
                                                     if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag12 = true; } else { flag12 = false; }
                                                 }
                                             } else {
@@ -639,10 +639,10 @@ class Teleport extends en.Interactive {
                                                 flag10 = false;
                                                 break;
                                             }
-                                            n21 -= n19;
+                                            n21 -= absDiff4;
                                             if (n21 < 0) {
                                                 n22 += n23;
-                                                n21 += n17;
+                                                n21 += diff3;
                                             }
                                         }
                                     } else {
@@ -681,13 +681,13 @@ class Teleport extends en.Interactive {
                                                 var rtLimit5: Int;
                                                 rtLimit5 = cast(rtLimit, Int);
                                                 var wid7: Int;
-                                                var n25: Int;
-                                                n25 = i2 + n22 * levelMap14.wid;
-                                                if (n25 >= levelMap14.fastSpots.length) {
+                                                var cellIdx: Int;
+                                                cellIdx = i2 + n22 * levelMap14.wid;
+                                                if (cellIdx >= levelMap14.fastSpots.length) {
                                                     flag14 = false;
                                                 } else {
                                                     var fastSpot4: SpotFlags;
-                                                    fastSpot4 = levelMap14.fastSpots[n25];
+                                                    fastSpot4 = levelMap14.fastSpots[cellIdx];
                                                     if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag14 = true; } else { flag14 = false; }
                                                 }
                                             } else {
@@ -697,10 +697,10 @@ class Teleport extends en.Interactive {
                                                 flag10 = false;
                                                 break;
                                             }
-                                            n21 -= n19;
+                                            n21 -= absDiff4;
                                             if (n21 < 0) {
                                                 n22 += n23;
-                                                n21 += n17;
+                                                n21 += diff3;
                                             }
                                         }
                                     }
@@ -708,33 +708,33 @@ class Teleport extends en.Interactive {
                                 }
                             } else {
                                 var n26: Int;
-                                n26 = n;
+                                n26 = cx;
                                 var n27: Int;
-                                n27 = n2;
+                                n27 = centerCy;
                                 var n28: Int;
-                                n28 = n3;
+                                n28 = eCx;
                                 var n29: Int;
-                                n29 = n4;
+                                n29 = eCenterCy;
                                 var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
                                 isPositionEmptyWithoutOneWay = (rtFlag ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                                if (!(isPositionEmptyWithoutOneWay(n, n2) && isPositionEmptyWithoutOneWay(n3, n4))) {
+                                if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                                     flag3 = false;
                                 } else {
-                                    var n30: Int;
-                                    n30 = n4 - n2;
-                                    var n31: Int;
-                                    n31 = n3 - n;
-                                    var n32: Int;
-                                    n32 = (n30 < 0 ? -n30 : n30);
-                                    var n33: Int;
-                                    n33 = (n31 < 0 ? -n31 : n31);
+                                    var diff: Int;
+                                    diff = eCenterCy - centerCy;
+                                    var diff2: Int;
+                                    diff2 = eCx - cx;
+                                    var absDiff: Int;
+                                    absDiff = (diff < 0 ? -diff : diff);
+                                    var absDiff2: Int;
+                                    absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                                     var flag15: Bool;
-                                    flag15 = n32 > n33;
+                                    flag15 = absDiff > absDiff2;
                                     if (flag15) {
-                                        n26 = n2;
-                                        n27 = n;
-                                        n28 = n4;
-                                        n29 = n3;
+                                        n26 = centerCy;
+                                        n27 = cx;
+                                        n28 = eCenterCy;
+                                        n29 = eCx;
                                     }
                                     if (n28 < n26) {
                                         var n34: Int;
@@ -746,15 +746,15 @@ class Teleport extends en.Interactive {
                                         n27 = n29;
                                         n29 = n35;
                                     }
-                                    var n36: Int;
-                                    n36 = n28 - n26;
-                                    var n37: Int;
-                                    n37 = n29 - n27;
-                                    var n38: Int;
-                                    var n39: Int = (n37 < 0 ? -n37 : n37);
-                                    n38 = Math.floor(n39);
+                                    var diff3: Int;
+                                    diff3 = n28 - n26;
+                                    var diff4: Int;
+                                    diff4 = n29 - n27;
+                                    var absDiff4: Int;
+                                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                                    absDiff4 = Math.floor(absDiff3);
                                     var n40: Int;
-                                    n40 = Math.floor(n36 / 2.0);
+                                    n40 = Math.floor(diff3 / 2.0);
                                     var n41: Int;
                                     n41 = n27;
                                     var n42: Int;
@@ -767,10 +767,10 @@ class Teleport extends en.Interactive {
                                                 flag16 = false;
                                                 break;
                                             }
-                                            n40 -= n38;
+                                            n40 -= absDiff4;
                                             if (n40 < 0) {
                                                 n41 += n42;
-                                                n40 += n36;
+                                                n40 += diff3;
                                             }
                                         }
                                     } else {
@@ -779,10 +779,10 @@ class Teleport extends en.Interactive {
                                                 flag16 = false;
                                                 break;
                                             }
-                                            n40 -= n38;
+                                            n40 -= absDiff4;
                                             if (n40 < 0) {
                                                 n41 += n42;
-                                                n40 += n36;
+                                                n40 += diff3;
                                             }
                                         }
                                     }
@@ -794,26 +794,26 @@ class Teleport extends en.Interactive {
                         flag3 = false;
                     }
                     if (!flag3) {
-                        var value5: Float;
+                        var dist: Float;
                         if (e == null) {
-                            value5 = 99999.0;
+                            dist = 99999.0;
                         } else {
-                            var value6: Float;
+                            var distSq: Float;
                             if (e == null) {
-                                value6 = 99999.0;
+                                distSq = 99999.0;
                             } else {
                                 var ratio: Float = 0.020833333333333332;
-                                var value7: Float;
-                                value7 = (this.cx + this.xr) - (e.cx + e.xr);
-                                var value8: Float = (this.cy + this.yr) - ratio * this.hei - ((e.cy + e.yr) - ratio * e.hei);
-                                value6 = value7 * value7 + value8 * value8;
+                                var dx: Float;
+                                dx = (this.cx + this.xr) - (e.cx + e.xr);
+                                var centerY: Float = (this.cy + this.yr) - ratio * this.hei - ((e.cy + e.yr) - ratio * e.hei);
+                                distSq = dx * dx + centerY * centerY;
                             }
-                            value5 = Math.sqrt(value6);
+                            dist = Math.sqrt(distSq);
                         }
-                        if (value5 <= 17.0) {
-                            var n43: Int;
+                        if (dist <= 17.0) {
+                            var cellToRoom2: Int;
                             if (this._level == null) {
-                                n43 = -1;
+                                cellToRoom2 = -1;
                             } else {
                                 var levelMap15: LevelMap = (this._level == null ? null : this._level.map);
                                 var cx8: Int;
@@ -827,11 +827,11 @@ class Teleport extends en.Interactive {
                                 } else {
                                     cellToRoom = -1;
                                 }
-                                n43 = cellToRoom;
+                                cellToRoom2 = cellToRoom;
                             }
-                            var n44: Int;
+                            var cellToRoom: Int;
                             if (e._level == null) {
-                                n44 = -1;
+                                cellToRoom = -1;
                             } else {
                                 var levelMap16: LevelMap = (e._level == null ? null : e._level.map);
                                 var eCx10: Int;
@@ -845,9 +845,9 @@ class Teleport extends en.Interactive {
                                 } else {
                                     cellToRoom2 = -1;
                                 }
-                                n44 = cellToRoom2;
+                                cellToRoom = cellToRoom2;
                             }
-                            flag2 = n43 == n44;
+                            flag2 = cellToRoom2 == cellToRoom;
                         } else {
                             flag2 = false;
                         }
@@ -961,10 +961,10 @@ class Teleport extends en.Interactive {
                 if (this._level == null) {
                     id = -1;
                 } else {
-                    var map: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
-                    id = (cx >= 0 && cx < map.wid && cy >= 0 && cy < map.hei ? map.cellToRoom[cx + cy * map.wid] : -1);
+                    id = (cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.cellToRoom[cx + cy * levelMap.wid] : -1);
                 }
                 id;
             }) == ({
@@ -972,10 +972,10 @@ class Teleport extends en.Interactive {
                 if (hero._level == null) {
                     id = -1;
                 } else {
-                    var map: LevelMap = (hero._level == null ? null : hero._level.map);
+                    var levelMap: LevelMap = (hero._level == null ? null : hero._level.map);
                     var cx: Int = hero.cx;
                     var cy: Int = hero.cy;
-                    id = (cx >= 0 && cx < map.wid && cy >= 0 && cy < map.hei ? map.cellToRoom[cx + cy * map.wid] : -1);
+                    id = (cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.cellToRoom[cx + cy * levelMap.wid] : -1);
                 }
                 id;
             })
@@ -984,10 +984,10 @@ class Teleport extends en.Interactive {
                 if (this._level == null) {
                     id = -1;
                 } else {
-                    var map: LevelMap = (this._level == null ? null : this._level.map);
+                    var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                     var cx: Int = this.cx;
                     var cy: Int = this.cy;
-                    id = (cx >= 0 && cx < map.wid && cy >= 0 && cy < map.hei ? map.cellToRoom[cx + cy * map.wid] : -1);
+                    id = (cx >= 0 && cx < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.cellToRoom[cx + cy * levelMap.wid] : -1);
                 }
                 id;
             }))

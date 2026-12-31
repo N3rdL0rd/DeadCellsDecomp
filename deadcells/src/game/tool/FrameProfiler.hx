@@ -38,17 +38,17 @@ class FrameProfiler {
             vTotal = (vTotal < 0 ? 0 : (vTotal > 65535 ? 65535 : vTotal));
             vRun = (vRun < 0 ? 0 : (vRun > 65535 ? 65535 : vRun));
             var frames2: haxe.io.Bytes = this.frames;
-            var n: Int = (this.index : Int) % (this.length : Int) * 4;
-            if ((n + 1 : UInt) >= (frames2.length : UInt)) {
+            var pos: Int = (this.index : Int) % (this.length : Int) * 4;
+            if ((pos + 1 : UInt) >= (frames2.length : UInt)) {
                 throw haxe.io.Error.OutsideBounds;
             }
-            (@:privateAccess frames2.b).setUI16(n, vRun);
+            (@:privateAccess frames2.b).setUI16(pos, vRun);
             var frames3: haxe.io.Bytes = this.frames;
-            var n2: Int = (this.index : Int) % (this.length : Int) * 4 + 2;
-            if ((n2 + 1 : UInt) >= (frames3.length : UInt)) {
+            var pos2: Int = (this.index : Int) % (this.length : Int) * 4 + 2;
+            if ((pos2 + 1 : UInt) >= (frames3.length : UInt)) {
                 throw haxe.io.Error.OutsideBounds;
             }
-            (@:privateAccess frames3.b).setUI16(n2, vTotal);
+            (@:privateAccess frames3.b).setUI16(pos2, vTotal);
             this.index++;
         }
         this.last = now;

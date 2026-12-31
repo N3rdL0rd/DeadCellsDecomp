@@ -482,11 +482,11 @@ class BeholderPit extends BiomeDisp {
         super.addPixelTile(this.groupBackWallProps, t, px, py, 786432, null, null, null, null, null);
         if (fxLevelCandle != null && frame > 1) {
             var sbAlcovesTorches: HSpriteBatch = this.sbAlcovesTorches;
-            var str: String = "fxCandlePillar_" + frame;
+            var group: String = "fxCandlePillar_" + frame;
             if (sbAlcovesTorches.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
                 sbAlcovesTorches.tile.setTexture(fxLevelCandle.pages[0].innerTex);
             }
-            var fx: HSpriteBE = new HSpriteBE(sbAlcovesTorches, fxLevelCandle, str, 0);
+            var fx: HSpriteBE = new HSpriteBE(sbAlcovesTorches, fxLevelCandle, group, 0);
             var fxPivot: SpritePivot = fx.pivot;
             fxPivot.centerFactorX = 0.0;
             fxPivot.centerFactorY = 0.0;
@@ -502,7 +502,7 @@ class BeholderPit extends BiomeDisp {
                     fx.onAnimManAlloc(fx._animManager);
                 }
             }
-            fx._animManager.play(str, 99999, null);
+            fx._animManager.play(group, 99999, null);
             var fxPivot2: SpritePivot = fx.pivot;
             fxPivot2.centerFactorX = 0.5;
             fxPivot2.centerFactorY = 1.0;

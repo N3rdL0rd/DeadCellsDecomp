@@ -81,9 +81,9 @@ class GlitchedKnight extends en.inter.Npc {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                 cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                 this.lastSay.hideBg();
                 this.lastSay.tf.set_textColor(16777215);
@@ -102,9 +102,9 @@ class GlitchedKnight extends en.inter.Npc {
                     cd3 = this.cd;
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
-                    var get2: tool.Cooldown.ToolCdInst;
-                    get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                    var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                     cd3.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd2.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
@@ -193,29 +193,29 @@ class GlitchedKnight extends en.inter.Npc {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var h: en.Hero = this._level.game.hero;
-        var flag: Bool;
+        var inRange: Bool;
         if (this.progress < 1) {
-            var value: Float;
+            var dist: Float;
             if (h == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (h == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value3: Float = this.cx + this.xr - (h.cx + h.xr);
-                    var value4: Float = this.cy + this.yr - roundtripScale * this.hei - (h.cy + h.yr - roundtripScale * h.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float = this.cx + this.xr - (h.cx + h.xr);
+                    var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (h.cy + h.yr - roundtripScale * h.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            flag = value <= 6.0;
+            inRange = dist <= 6.0;
         } else {
-            flag = false;
+            inRange = false;
         }
         var flag2: Bool;
-        if (flag) {
+        if (inRange) {
             var flag3:Bool = false;
             var n:Null<Int> = null;
             var roundtripReceiver:Entity = this;
@@ -231,30 +231,30 @@ class GlitchedKnight extends en.inter.Npc {
             if (hasColl) {
                 flag2 = super.sightCheckCase(h.cx - 1, h.cy, (null : Null<Int>)) || super.sightCheckCase(h.cx + 1, h.cy, (null : Null<Int>));
             } else {
-                var n2: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                var n3: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var n4: Int = Std.int((h.cx + h.xr) * 24.0 / 24.0);
-                var n5: Int = Std.int(((h.cy + h.yr) * 24.0 - h.hei * 0.5) / 24.0);
+                var cx: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
+                var centerCy: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
+                var hCx: Int = Std.int((h.cx + h.xr) * 24.0 / 24.0);
+                var hCenterCy: Int = Std.int(((h.cy + h.yr) * 24.0 - h.hei * 0.5) / 24.0);
                 if (n != null) {
-                    var n6: Int = n2;
-                    var n7: Int = n3;
-                    var n8: Int = n4;
-                    var n9: Int = n5;
+                    var n6: Int = cx;
+                    var n7: Int = centerCy;
+                    var n8: Int = hCx;
+                    var n9: Int = hCenterCy;
                     var levelMap2: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                     var levelMap3: LevelMap;
                     var flag4: Bool;
-                    if (!(n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) || levelMap2.hasColl(n2, n3) && levelMap2.collisions[n2 + n3 * levelMap2.wid] & 4 == 0) {
+                    if (!(cx >= 0 && cx < levelMap2.wid && centerCy >= 0 && centerCy < levelMap2.hei) || levelMap2.hasColl(cx, centerCy) && levelMap2.collisions[cx + centerCy * levelMap2.wid] & 4 == 0) {
                         if (flag3) {
                             if ((this : Entity)._level == null) {
                                 levelMap3 = null;
                             } else {
                                 levelMap3 = (this : Entity)._level.map;
                             }
-                            if (n2 >= 0 && n2 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) {
-                                if (levelMap3.collisions[n2 + n3 * levelMap3.wid] & 8 != 0) {
-                                    if (levelMap3.hasColl(n2, n3 + 1)) {
-                                        var roundtripIndex = n3 - 1;
-                                        flag4 = n2 >= 0 && n2 < levelMap3.wid && roundtripIndex >= 0 && roundtripIndex < levelMap3.hei && levelMap3.collisions[n2 + (roundtripIndex) * levelMap3.wid] & 512 != 0;
+                            if (cx >= 0 && cx < levelMap3.wid && centerCy >= 0 && centerCy < levelMap3.hei) {
+                                if (levelMap3.collisions[cx + centerCy * levelMap3.wid] & 8 != 0) {
+                                    if (levelMap3.hasColl(cx, centerCy + 1)) {
+                                        var roundtripIndex = centerCy - 1;
+                                        flag4 = cx >= 0 && cx < levelMap3.wid && roundtripIndex >= 0 && roundtripIndex < levelMap3.hei && levelMap3.collisions[cx + (roundtripIndex) * levelMap3.wid] & 512 != 0;
                                     } else {
                                         flag4 = true;
                                     }
@@ -274,11 +274,11 @@ class GlitchedKnight extends en.inter.Npc {
                     if (!flag4) {
                         var levelMap4: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var n10: Int = cast(n, Int);
-                        var n11: Int = n2 + n3 * levelMap4.wid;
-                        if (n11 >= levelMap4.fastSpots.length) {
+                        var cellIdx: Int = cx + centerCy * levelMap4.wid;
+                        if (cellIdx >= levelMap4.fastSpots.length) {
                             flag5 = false;
                         } else {
-                            var fastSpot: SpotFlags = levelMap4.fastSpots[n11];
+                            var fastSpot: SpotFlags = levelMap4.fastSpots[cellIdx];
                             if (fastSpot != null && (n10 > 31 ? fastSpot.high : fastSpot.low) & 1 << n10 != 0) { flag5 = true; } else { flag5 = false; }
                         }
                     } else {
@@ -289,18 +289,18 @@ class GlitchedKnight extends en.inter.Npc {
                         var levelMap5: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                         var levelMap6: LevelMap;
                         var flag7: Bool;
-                        if (!(n4 >= 0 && n4 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) || levelMap5.hasColl(n4, n5) && levelMap5.collisions[n4 + n5 * levelMap5.wid] & 4 == 0) {
+                        if (!(hCx >= 0 && hCx < levelMap5.wid && hCenterCy >= 0 && hCenterCy < levelMap5.hei) || levelMap5.hasColl(hCx, hCenterCy) && levelMap5.collisions[hCx + hCenterCy * levelMap5.wid] & 4 == 0) {
                             if (flag3) {
                                 if ((this : Entity)._level == null) {
                                     levelMap6 = null;
                                 } else {
                                     levelMap6 = (this : Entity)._level.map;
                                 }
-                                if (n4 >= 0 && n4 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) {
-                                    if (levelMap6.collisions[n4 + n5 * levelMap6.wid] & 8 != 0) {
-                                        if (levelMap6.hasColl(n4, n5 + 1)) {
-                                            var roundtripIndex = n5 - 1;
-                                            flag7 = n4 >= 0 && n4 < levelMap6.wid && roundtripIndex >= 0 && roundtripIndex < levelMap6.hei && levelMap6.collisions[n4 + (roundtripIndex) * levelMap6.wid] & 512 != 0;
+                                if (hCx >= 0 && hCx < levelMap6.wid && hCenterCy >= 0 && hCenterCy < levelMap6.hei) {
+                                    if (levelMap6.collisions[hCx + hCenterCy * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(hCx, hCenterCy + 1)) {
+                                            var roundtripIndex = hCenterCy - 1;
+                                            flag7 = hCx >= 0 && hCx < levelMap6.wid && roundtripIndex >= 0 && roundtripIndex < levelMap6.hei && levelMap6.collisions[hCx + (roundtripIndex) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             flag7 = true;
                                         }
@@ -320,11 +320,11 @@ class GlitchedKnight extends en.inter.Npc {
                         if (!flag7) {
                             var levelMap7: LevelMap = ((this : Entity)._level == null ? null : (this : Entity)._level.map);
                             var n12: Int = cast(n, Int);
-                            var n13: Int = n4 + n5 * levelMap7.wid;
-                            if (n13 >= levelMap7.fastSpots.length) {
+                            var cellIdx: Int = hCx + hCenterCy * levelMap7.wid;
+                            if (cellIdx >= levelMap7.fastSpots.length) {
                                 flag8 = false;
                             } else {
-                                var fastSpot2: SpotFlags = levelMap7.fastSpots[n13];
+                                var fastSpot2: SpotFlags = levelMap7.fastSpots[cellIdx];
                                 if (fastSpot2 != null && (n12 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << n12 != 0) { flag8 = true; } else { flag8 = false; }
                             }
                         } else {
@@ -337,16 +337,16 @@ class GlitchedKnight extends en.inter.Npc {
                     if (flag6) {
                         flag2 = false;
                     } else {
-                        var n14: Int = n5 - n3;
-                        var n15: Int = n4 - n2;
-                        var n16: Int = (n14 < 0 ? -n14 : n14);
-                        var n17: Int = (n15 < 0 ? -n15 : n15);
-                        var flag9: Bool = n16 > n17;
+                        var diff: Int = hCenterCy - centerCy;
+                        var diff2: Int = hCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag9: Bool = absDiff > absDiff2;
                         if (flag9) {
-                            n6 = n3;
-                            n7 = n2;
-                            n8 = n5;
-                            n9 = n4;
+                            n6 = centerCy;
+                            n7 = cx;
+                            n8 = hCenterCy;
+                            n9 = hCx;
                         }
                         if (n8 < n6) {
                             var n18: Int = n6;
@@ -356,11 +356,11 @@ class GlitchedKnight extends en.inter.Npc {
                             n7 = n9;
                             n9 = n19;
                         }
-                        var n20: Int = n8 - n6;
-                        var n21: Int = n9 - n7;
-                        var n22: Int = (n21 < 0 ? -n21 : n21);
-                        var n23: Int = Math.floor(n22);
-                        var n24: Int = Math.floor(n20 / 2.0);
+                        var diff3: Int = n8 - n6;
+                        var diff4: Int = n9 - n7;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var n24: Int = Math.floor(diff3 / 2.0);
                         var n25: Int = n7;
                         var n26: Int = (n7 < n9 ? 1 : -1);
                         var flag10: Bool = true;
@@ -395,11 +395,11 @@ class GlitchedKnight extends en.inter.Npc {
                                 if (!flag11) {
                                     var levelMap10: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var n27: Int = cast(n, Int);
-                                    var n28: Int = n25 + i * levelMap10.wid;
-                                    if (n28 >= levelMap10.fastSpots.length) {
+                                    var cellIdx: Int = n25 + i * levelMap10.wid;
+                                    if (cellIdx >= levelMap10.fastSpots.length) {
                                         flag12 = false;
                                     } else {
-                                        var fastSpot3: SpotFlags = levelMap10.fastSpots[n28];
+                                        var fastSpot3: SpotFlags = levelMap10.fastSpots[cellIdx];
                                         if (fastSpot3 != null && (n27 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << n27 != 0) { flag12 = true; } else { flag12 = false; }
                                     }
                                 } else {
@@ -409,10 +409,10 @@ class GlitchedKnight extends en.inter.Npc {
                                     flag10 = false;
                                     break;
                                 }
-                                n24 -= n23;
+                                n24 -= absDiff4;
                                 if (n24 < 0) {
                                     n25 += n26;
-                                    n24 += n20;
+                                    n24 += diff3;
                                 }
                             }
                         } else {
@@ -446,11 +446,11 @@ class GlitchedKnight extends en.inter.Npc {
                                 if (!flag13) {
                                     var levelMap13: LevelMap = (roundtripReceiver._level == null ? null : roundtripReceiver._level.map);
                                     var n29: Int = cast(n, Int);
-                                    var n30: Int = i2 + n25 * levelMap13.wid;
-                                    if (n30 >= levelMap13.fastSpots.length) {
+                                    var cellIdx: Int = i2 + n25 * levelMap13.wid;
+                                    if (cellIdx >= levelMap13.fastSpots.length) {
                                         flag14 = false;
                                     } else {
-                                        var fastSpot4: SpotFlags = levelMap13.fastSpots[n30];
+                                        var fastSpot4: SpotFlags = levelMap13.fastSpots[cellIdx];
                                         if (fastSpot4 != null && (n29 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << n29 != 0) { flag14 = true; } else { flag14 = false; }
                                     }
                                 } else {
@@ -460,34 +460,34 @@ class GlitchedKnight extends en.inter.Npc {
                                     flag10 = false;
                                     break;
                                 }
-                                n24 -= n23;
+                                n24 -= absDiff4;
                                 if (n24 < 0) {
                                     n25 += n26;
-                                    n24 += n20;
+                                    n24 += diff3;
                                 }
                             }
                         }
                         flag2 = flag10;
                     }
                 } else {
-                    var n31: Int = n2;
-                    var n32: Int = n3;
-                    var n33: Int = n4;
-                    var n34: Int = n5;
+                    var n31: Int = cx;
+                    var n32: Int = centerCy;
+                    var n33: Int = hCx;
+                    var n34: Int = hCenterCy;
                     var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (flag3 ? this.isPositionEmptyWithoutOneWay : this.isPositionEmpty);
-                    if (!(isPositionEmptyWithoutOneWay(n2, n3) && isPositionEmptyWithoutOneWay(n4, n5))) {
+                    if (!(isPositionEmptyWithoutOneWay(cx, centerCy) && isPositionEmptyWithoutOneWay(hCx, hCenterCy))) {
                         flag2 = false;
                     } else {
-                        var n35: Int = n5 - n3;
-                        var n36: Int = n4 - n2;
-                        var n37: Int = (n35 < 0 ? -n35 : n35);
-                        var n38: Int = (n36 < 0 ? -n36 : n36);
-                        var flag15: Bool = n37 > n38;
+                        var diff: Int = hCenterCy - centerCy;
+                        var diff2: Int = hCx - cx;
+                        var absDiff: Int = (diff < 0 ? -diff : diff);
+                        var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                        var flag15: Bool = absDiff > absDiff2;
                         if (flag15) {
-                            n31 = n3;
-                            n32 = n2;
-                            n33 = n5;
-                            n34 = n4;
+                            n31 = centerCy;
+                            n32 = cx;
+                            n33 = hCenterCy;
+                            n34 = hCx;
                         }
                         if (n33 < n31) {
                             var n39: Int = n31;
@@ -497,11 +497,11 @@ class GlitchedKnight extends en.inter.Npc {
                             n32 = n34;
                             n34 = n40;
                         }
-                        var n41: Int = n33 - n31;
-                        var n42: Int = n34 - n32;
-                        var n43: Int = (n42 < 0 ? -n42 : n42);
-                        var n44: Int = Math.floor(n43);
-                        var n45: Int = Math.floor(n41 / 2.0);
+                        var diff3: Int = n33 - n31;
+                        var diff4: Int = n34 - n32;
+                        var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                        var absDiff4: Int = Math.floor(absDiff3);
+                        var n45: Int = Math.floor(diff3 / 2.0);
                         var n46: Int = n32;
                         var n47: Int = (n32 < n34 ? 1 : -1);
                         var flag16: Bool = true;
@@ -511,10 +511,10 @@ class GlitchedKnight extends en.inter.Npc {
                                     flag16 = false;
                                     break;
                                 }
-                                n45 -= n44;
+                                n45 -= absDiff4;
                                 if (n45 < 0) {
                                     n46 += n47;
-                                    n45 += n41;
+                                    n45 += diff3;
                                 }
                             }
                         } else {
@@ -523,10 +523,10 @@ class GlitchedKnight extends en.inter.Npc {
                                     flag16 = false;
                                     break;
                                 }
-                                n45 -= n44;
+                                n45 -= absDiff4;
                                 if (n45 < 0) {
                                     n46 += n47;
-                                    n45 += n41;
+                                    n45 += diff3;
                                 }
                             }
                         }
@@ -567,14 +567,14 @@ class GlitchedKnight extends en.inter.Npc {
         if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {
             var gameHero: en.Hero = this._level.game.hero;
             var dir: Int = (gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1));
-            var flag18: Bool;
+            var tooFar: Bool;
             if (dir != this.dir) {
-                var value5: Float = this._level.game.hero.cx - this.cx;
-                flag18 = (value5 < 0.0 ? -value5 : value5) >= 2.0;
+                var dx: Float = this._level.game.hero.cx - this.cx;
+                tooFar = (dx < 0.0 ? -dx : dx) >= 2.0;
             } else {
-                flag18 = false;
+                tooFar = false;
             }
-            this.setHeadFlip(flag18);
+            this.setHeadFlip(tooFar);
         }
     }
 

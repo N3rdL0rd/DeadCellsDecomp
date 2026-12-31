@@ -35,15 +35,15 @@ class Rampart extends tool.weap.BaseShield {
         }
         if (a.isBlocked()) {
             if (this.owner.affects[28].length > 0 && this.owner.cd.has("rampartBubble")) {
-                var flag: Bool;
+                var aSourceAlive: Bool;
                 if (!a.hasTag(18) && (a.source == null || a.carrier != null || a.hasTag(14) || a.hasTag(29))) {
-                    flag = false;
+                    aSourceAlive = false;
                 } else {
                     var aSource: Entity;
                     aSource = a.source;
-                    flag = aSource.life > 0 && !aSource.destroyed;
+                    aSourceAlive = aSource.life > 0 && !aSource.destroyed;
                 }
-                if (flag) {
+                if (aSourceAlive) {
                     super.onShieldBlock(a, false);
                     this.owner._level.fx.frontShieldHit(this.owner, 6921449);
                     var owner3: en.Hero;
@@ -75,12 +75,12 @@ class Rampart extends tool.weap.BaseShield {
             var ownerCd2: tool.Cooldown = this.owner.cd;
             var ownerCd: tool.Cooldown = this.owner.cd;
             var item2: tool.InventItem = this.item;
-            var value: Float = cast(item2.getItemData().props.tick, Float) * ownerCd.baseFps;
+            var frames: Float = cast(item2.getItemData().props.tick, Float) * ownerCd.baseFps;
             var flag2: Bool;
             if (ownerCd2.has("warnEndRampartBubbleTick")) {
                 flag2 = true;
             } else {
-                ownerCd2.setF("warnEndRampartBubbleTick", value, false);
+                ownerCd2.setF("warnEndRampartBubbleTick", frames, false);
                 flag2 = false;
             }
             flag = !flag2;
@@ -88,8 +88,8 @@ class Rampart extends tool.weap.BaseShield {
             flag = false;
         }
         if (flag) {
-            var get3: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("warnEndRampartBubble"));
-            var frames: Float = (get3 == null ? 0.0 : get3.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(this.owner.cd.key("warnEndRampartBubble"));
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             var value2: Float = frames / this.owner.cd.baseFps;
             var item3: tool.InventItem = this.item;
             var lastWarning: Bool = value2 < cast(item3.getItemData().props.tick, Float);

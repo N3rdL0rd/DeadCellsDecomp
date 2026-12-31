@@ -465,22 +465,22 @@ class Const {
                 values2[n - 1] = cast(null, Float);
             }
             var lifeBonuses: Array<Float> = values2;
-            var info: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeStartScale"));
-            var values3: Array<Float> = (info == null ? null : cast info.value0);
+            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeStartScale"));
+            var values3: Array<Float> = (truelleData == null ? null : cast truelleData.value0);
             var delta: Float = 0 - values3[idx];
             for (t in 1...lifeBonuses.length) {
                 if (t <= 1) {
                     lifeBonuses[t] = 0.0;
                 } else {
-                    var info2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeTierCap"));
-                    var values4: Array<Float> = (info2 == null ? null : cast info2.value0);
+                    var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeTierCap"));
+                    var values4: Array<Float> = (truelleData == null ? null : cast truelleData.value0);
                     var cap: Float = values4[idx];
                     var value: Float;
                     if (cap < t - 1) {
                         value = 0;
                     } else {
-                        var info3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeStartScale"));
-                        var values5: Array<Float> = (info3 == null ? null : cast info3.value0);
+                        var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("HeroLifeStartScale"));
+                        var values5: Array<Float> = (truelleData == null ? null : cast truelleData.value0);
                         value = values5[idx] + (t - 2) / (cap - 1.0) * delta;
                     }
                     lifeBonuses[t] = value;

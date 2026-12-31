@@ -42,12 +42,12 @@ class Morpher extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/morpher.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.morpher_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/morpher.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.morpher_n));
         this.spr.get_anim().registerStateAnim("explodeLoad", 21, 2.5, () -> this.phase == 3);
         this.spr.get_anim().registerStateAnim("explodeLoad", 20, cast 1, () -> this.phase == 2);
         this.spr.get_anim().registerStateAnim("fall", 11, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -55,7 +55,7 @@ class Morpher extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         var flag2: Bool;
@@ -67,7 +67,7 @@ class Morpher extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap3: LevelMap;
         var levelMap: LevelMap;
         var arg0Cx: Int;
         var n: Int;
@@ -75,7 +75,7 @@ class Morpher extends en.Mob {
         var levelMap2: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var value: LevelMap;
+        var levelMap4: LevelMap;
         var cx: Int;
         var cy: Int;
         flag = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && { var value = (this._level == null ? null : this._level.map); var cx = this.cx; var cy = this.cy; cx >= 0 && cx < value.wid && cy >= 0 && cy < value.hei && value.collisions[cx + cy * value.wid] & 512 != 0; });
@@ -131,17 +131,17 @@ class Morpher extends en.Mob {
         this.setLocksAround(cast 10);
         var cd2: tool.Cooldown = this.cd;
         var frames: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("suicide"));
-        if (get2 == null || !(frames < get2.frames) || !false) {
-            if (frames <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("suicide"));
+        if (toolCdInst == null || !(frames < toolCdInst.frames) || !false) {
+            if (frames <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    cd2.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    cd2.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(664797184, frames);
                     cd2.fastCheck.set(cd2.key("suicide"), cdInst);
@@ -169,12 +169,12 @@ class Morpher extends en.Mob {
             var value: Float = (n2 + this3.tacticTier) / 3.0;
             var frames: Int = Std.int(value);
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, frames);
-            var value2: Float = baseAng + 6.28 * i / cast(n, Int) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
+            var ang: Float = baseAng + 6.28 * i / cast(n, Int) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
             inf5 = inf2;
             props = inf5.props;
             var propsSpeed: Null<Float> = inf5.props.speed;
-            var value3: Float = 0.9 + Math.random() * 0.20000000000000007;
-            var b: en.bu.MagicBall = new en.bu.MagicBall(this, atk, value2, cast(propsSpeed, Float) * value3, 10771309);
+            var rand: Float = 0.9 + Math.random() * 0.20000000000000007;
+            var b: en.bu.MagicBall = new en.bu.MagicBall(this, atk, ang, cast(propsSpeed, Float) * rand, 10771309);
             b.init();
             b.maxDist = (cast 11) * 1.5 * 24.0;
             b.ignoreWalls = true;
@@ -189,8 +189,8 @@ class Morpher extends en.Mob {
         s = super.createOldSkill(inf3.id, null);
         s.setTimers(0.0, 0.8 * cast(durationS, Float) / cast(inf3.props.count, Int), null);
         s.dynOnExecute = (inf) -> {
-        var value4: Float = 0.4 + Math.random() * 0.7999999999999999;
-        var g: en.gr.MorpherPop = new en.gr.MorpherPop(this, value4);
+        var rand: Float = 0.4 + Math.random() * 0.7999999999999999;
+        var g: en.gr.MorpherPop = new en.gr.MorpherPop(this, rand);
         g.init();
         g.throwFree(Math.random() * 0.7 * (Std.random(2) * 2 - 1), -(0.3 + Math.random() * 0.39999999999999997));
         var h: en.Hero = this._level.game.hero;
@@ -210,8 +210,8 @@ class Morpher extends en.Mob {
         s = super.createOldSkill(inf4.id, null);
         s.setTimers(0.0, 0.8 * cast(durationS, Float) / cast(inf4.props.count, Int), null);
         s.dynOnExecute = (inf) -> {
-        var value4: Float = 0.4 + Math.random() * 0.7999999999999999;
-        var g: en.gr.MorpherPop = new en.gr.MorpherPop(this, value4);
+        var rand: Float = 0.4 + Math.random() * 0.7999999999999999;
+        var g: en.gr.MorpherPop = new en.gr.MorpherPop(this, rand);
         g.init();
         g.throwFree(Math.random() * 0.7 * (Std.random(2) * 2 - 1), -(0.3 + Math.random() * 0.39999999999999997));
         var h: en.Hero = this._level.game.hero;
@@ -239,23 +239,23 @@ class Morpher extends en.Mob {
     public override function behaviourAi(): Void {
         var h: en.Hero = this._level.game.hero;
         if (h != null && h.life > 0 && !h.destroyed && this.willMorph()) {
-            var value: Float;
+            var dist: Float;
             if (h == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (h == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (h.cx + h.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (h.cx + h.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (h.cy + h.yr - 0.020833333333333332 * h.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            if (value <= 10.0 && super.get_pf() != null) {
+            if (dist <= 10.0 && super.get_pf() != null) {
                 var pf: Platform;
                 pf = super.get_pf();
                 var dir: Int = (h == null ? this.dir : ((h.cx + h.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
@@ -284,20 +284,20 @@ class Morpher extends en.Mob {
                         eCd2 = e.cd;
                         var frames: Float;
                         frames = Math.ffloor(sec * e.cd.baseFps * 1000.0) / 1000.0;
-                        var get3: tool.Cooldown.ToolCdInst;
-                        get3 = eCd2.fastCheck.get(eCd2.key("triggerLock"));
-                        if (get3 != null && frames < get3.frames && false) {
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = eCd2.fastCheck.get(eCd2.key("triggerLock"));
+                        if (toolCdInst != null && frames < toolCdInst.frames && false) {
                             continue;
                         }
-                        if (frames <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                eCd2.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                eCd2.fastCheck.remove(get3.k);
+                        if (frames <= 0.0 && toolCdInst != null) {
+                            if (toolCdInst != null) {
+                                eCd2.cdList.remove(toolCdInst);
+                                toolCdInst.frames = 0.0;
+                                eCd2.fastCheck.remove(toolCdInst.k);
                             }
                         } else {
-                            if (get3 != null) {
-                                get3.frames = frames;
+                            if (toolCdInst != null) {
+                                toolCdInst.frames = frames;
                             } else {
                                 var cdInst: tool.Cooldown.ToolCdInst;
                                 cdInst = new tool.Cooldown.ToolCdInst(662700032, frames);
@@ -336,35 +336,35 @@ class Morpher extends en.Mob {
         var n5: Int;
         var n6: Int;
         super.fixedUpdate();
-        var flag: Bool;
+        var inRange: Bool;
         if (!this.willMorph() && super.getOldSkill("morph").active) {
             var gameHero: en.Hero = this._level.game.hero;
-            var value: Float;
-            var value2: Float;
+            var dist: Float;
+            var distSq: Float;
             if (gameHero == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
                 if (gameHero == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var ctlHalf = 0.020833333333333332;
-                    var value3: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var value4: Float = this.cy + this.yr - ctlHalf * this.hei - (gameHero.cy + gameHero.yr - ctlHalf * gameHero.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var centerY: Float = this.cy + this.yr - ctlHalf * this.hei - (gameHero.cy + gameHero.yr - ctlHalf * gameHero.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            flag = value <= 15.0;
+            inRange = dist <= 15.0;
         } else {
-            flag = false;
+            inRange = false;
         }
         var flag2: Bool;
-        if (flag) {
+        if (inRange) {
             var viewport: Viewport = this._level.viewport;
-            var value5: Float = (this.cx + this.xr) * 24.0 - viewport.x;
-            if ((value5 < 0.0 ? -value5 : value5) <= (viewport.wid >> 1) + -5) {
-                var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
-                flag2 = (value2 < 0.0 ? -value2 : value2) <= ((viewport.hei >> 1) + -5 : Float);
+            var dx: Float = (this.cx + this.xr) * 24.0 - viewport.x;
+            if ((dx < 0.0 ? -dx : dx) <= (viewport.wid >> 1) + -5) {
+                var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport.y;
+                flag2 = (dy < 0.0 ? -dy : dy) <= ((viewport.hei >> 1) + -5 : Float);
             } else {
                 flag2 = false;
             }
@@ -381,28 +381,28 @@ class Morpher extends en.Mob {
             ctlCD.setF("triggerLock", (7.0 + Math.random()) * ctlRate.baseFps, false);
             super.lookAt(this._level.game.hero);
             for (e in (cast this._level.entitiesByClass.get(35982) : Array<en.mob.Morpher>)) {
-                var flag3: Bool;
+                var inRange: Bool;
                 if (e != this) {
-                    var value6: Float;
-                var value2: Float;
+                    var dist: Float;
+                var distSq: Float;
                     if (e == null) {
-                        value6 = 99999.0;
+                        dist = 99999.0;
                     } else {
                         if (e == null) {
-                            value2 = 99999.0;
+                            distSq = 99999.0;
                         } else {
                             var ctlHalf = 0.020833333333333332;
-                            var value3: Float = this.cx + this.xr - (e.cx + e.xr);
-                            var value7: Float = this.cy + this.yr - ctlHalf * this.hei - (e.cy + e.yr - ctlHalf * e.hei);
-                            value2 = value3 * value3 + value7 * value7;
+                            var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                            var centerY: Float = this.cy + this.yr - ctlHalf * this.hei - (e.cy + e.yr - ctlHalf * e.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value6 = Math.sqrt(value2);
+                        dist = Math.sqrt(distSq);
                     }
-                    flag3 = value6 <= 20.0;
+                    inRange = dist <= 20.0;
                 } else {
-                    flag3 = false;
+                    inRange = false;
                 }
-                if (flag3) {
+                if (inRange) {
                     var ctlCD = e.cd;
                     var ctlRate = e.cd;
                     ctlCD.setF("triggerLock", (9.0 + Math.random()) * ctlRate.baseFps, false);

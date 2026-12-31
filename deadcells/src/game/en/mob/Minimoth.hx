@@ -28,18 +28,18 @@ class Minimoth extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/Minimoth.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Minimoth0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/Minimoth.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Minimoth0_n));
         this.spr.get_anim().registerStateAnim("roll", 12, cast 2, () -> this.cd.has("rolling"));
         this.spr.get_anim().registerStateAnim("fall", 11, 1.5, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            get2 = this._level == null ? null : this._level.map;
-            if (get2 != null) {
+            levelMap4 = this._level == null ? null : this._level.map;
+            if (levelMap4 != null) {
                 levelMap = this._level == null ? null : this._level.map;
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     levelMap2 = this._level == null ? null : this._level.map;
@@ -74,14 +74,14 @@ class Minimoth extends en.Mob {
     });
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
-        var get2: LevelMap;
+        var levelMap4: LevelMap;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
         var flag: Bool;
         if (this._level != null) {
-            get2 = this._level == null ? null : this._level.map;
-            if (get2 != null) {
+            levelMap4 = this._level == null ? null : this._level.map;
+            if (levelMap4 != null) {
                 levelMap = this._level == null ? null : this._level.map;
                 if (levelMap.hasColl(this.cx, this.cy + 1)) {
                     levelMap2 = this._level == null ? null : this._level.map;
@@ -139,8 +139,8 @@ class Minimoth extends en.Mob {
         var shockDir: Int = 0;
         var shockWaveHit: ((Float, Float) -> Void) = (x2, y) -> {
         var e: tool.Team.TeamIterator;
-        var value: Float;
-        var value2: Float;
+        var eX: Float;
+        var eCenterY: Float;
         var flag: Bool;
         var cdInst: tool.Cooldown.ToolCdInst;
         var flag2: Bool;
@@ -153,16 +153,16 @@ class Minimoth extends en.Mob {
         }
         while (e.hasNext()) {
             var e: Entity = e.next();
-            value = (e.cx + e.xr) * 24.0;
-            value2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            if ((value - x2) * (value - x2) + (value2 - y) * (value2 - y) <= 2304.0) {
+            eX = (e.cx + e.xr) * 24.0;
+            eCenterY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            if ((eX - x2) * (eX - x2) + (eCenterY - y) * (eCenterY - y) <= 2304.0) {
                 var e1Cd: tool.Cooldown = e.cd;
                 var n3: Int = 1835008000 | (this.__uid & 2097151);
-                var value3: Float = 0.5 * e.cd.baseFps;
+                var frames: Float = 0.5 * e.cd.baseFps;
                 if (e1Cd.fastCheck.exists(n3)) {
                     flag = true;
                 } else {
-                    e1Cd._setF(n3, value3, false);
+                    e1Cd._setF(n3, frames, false);
                     flag = false;
                 }
                 flag2 = !flag;
@@ -184,7 +184,7 @@ class Minimoth extends en.Mob {
         var levelMap: LevelMap;
         var this2: en.mob.Minimoth;
         var cy2: Int;
-        var n: Int;
+        var belowOtherCy: Int;
         var levelMap2: LevelMap;
         var cy3: Int;
         var hasColl: Bool;
@@ -195,13 +195,13 @@ class Minimoth extends en.Mob {
         var cx2: Float;
         var minimoth: en.mob.Minimoth;
         var level2: pr.Level;
-        var map2: LevelMap;
+        var levelMap5: LevelMap;
         var minimoth2: en.mob.Minimoth;
         var cy4: Int;
         var levelMap3: LevelMap;
         var this4: en.mob.Minimoth;
         var cy5: Int;
-        var n2: Int;
+        var belowOtherCy2: Int;
         var levelMap4: LevelMap;
         var cy6: Int;
         var hasColl2: Bool;
@@ -212,7 +212,7 @@ class Minimoth extends en.Mob {
         var cx3: Float;
         var minimoth3: en.mob.Minimoth;
         var level3: pr.Level;
-        var map3: LevelMap;
+        var levelMap6: LevelMap;
         var minimoth4: en.mob.Minimoth;
         var cy7: Int;
         this.wave.playReleaseSfx(null, null);
@@ -227,8 +227,8 @@ class Minimoth extends en.Mob {
                 levelMap = this._level.map;
             }
             this2 = this;
-            n = this2.cy + 1;
-            if (levelMap.hasColl(cx, n)) {
+            belowOtherCy = this2.cy + 1;
+            if (levelMap.hasColl(cx, belowOtherCy)) {
                 if (this._level == null) {
                     levelMap2 = null;
                 } else {
@@ -259,8 +259,8 @@ class Minimoth extends en.Mob {
                 levelMap3 = this._level.map;
             }
             this4 = this;
-            n2 = this4.cy + 1;
-            if (levelMap3.hasColl(cx, n2)) {
+            belowOtherCy2 = this4.cy + 1;
+            if (levelMap3.hasColl(cx, belowOtherCy2)) {
                 if (this._level == null) {
                     levelMap4 = null;
                 } else {
@@ -329,33 +329,33 @@ class Minimoth extends en.Mob {
             if (flag || this.cd.has("onGroundRecent")) {
                 this.dx += this.dir * 0.3;
             }
-            var flag2: Bool;
+            var noColl: Bool;
             if (super.get_pf() != null) {
                 var pf: Platform = super.get_pf();
                 if (this.dir == -1) {
                     if (!(pf.lMap.hasColl((pf.left - 1), pf.walkY))) {
-                        flag2 = !(pf.lMap.hasColl((pf.left - 1), (pf.walkY + 1)));
+                        noColl = !(pf.lMap.hasColl((pf.left - 1), (pf.walkY + 1)));
                     } else {
-                        flag2 = false;
+                        noColl = false;
                     }
                 } else {
                     if (!(pf.lMap.hasColl((pf.left + pf.wid - 1 + 1), pf.walkY))) {
-                        flag2 = !(pf.lMap.hasColl((pf.left + pf.wid - 1 + 1), (pf.walkY + 1)));
+                        noColl = !(pf.lMap.hasColl((pf.left + pf.wid - 1 + 1), (pf.walkY + 1)));
                     } else {
-                        flag2 = false;
+                        noColl = false;
                     }
                 }
             } else {
-                flag2 = false;
+                noColl = false;
             }
             var flag3: Bool;
-            if (flag2) {
-                var value: Float;
+            if (noColl) {
+                var absDiff: Float;
                 var dir: Int = this.dir;
                 if (super.get_pf() == null) {
-                    value = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value2: Float = this.cx + this.xr;
+                    var cellX: Float = this.cx + this.xr;
                     var left: Int;
                     if (dir == -1) {
                         left = super.get_pf().left;
@@ -363,10 +363,10 @@ class Minimoth extends en.Mob {
                         var pf2: Platform = super.get_pf();
                         left = pf2.left + pf2.wid - 1 + 1;
                     }
-                    var value3: Float = value2 - left;
-                    value = (value3 < 0.0 ? -value3 : value3);
+                    var diff: Float = cellX - left;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                flag3 = value <= 2.0;
+                flag3 = absDiff <= 2.0;
             } else {
                 flag3 = false;
             }
@@ -402,16 +402,16 @@ class Minimoth extends en.Mob {
             if (aTarget2 == null) {
                 distTo = 99999.0;
             } else {
-                var value4: Float;
+                var distSq: Float;
                 if (aTarget2 == null) {
-                    value4 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var roundtripScale:Float = 0.020833333333333332;
-                    var value5: Float = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
-                    var value6: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget2.cy + aTarget2.yr - roundtripScale * aTarget2.hei);
-                    value4 = value5 * value5 + value6 * value6;
+                    var dx: Float = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
+                    var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (aTarget2.cy + aTarget2.yr - roundtripScale * aTarget2.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                distTo = Math.sqrt(value4);
+                distTo = Math.sqrt(distSq);
             }
             if (this.aTarget.get_pf() == super.get_pf() && this.aTarget.canBeDetected()) {
                 super.lookAtDelayed(this.aTarget);
@@ -428,8 +428,8 @@ class Minimoth extends en.Mob {
                             var pf3: Platform = super.get_pf();
                             left2 = pf3.left + pf3.wid - 1 + 1;
                         }
-                        var value7: Float = posX1 - left2;
-                        dirToEnd = (value7 < 0.0 ? -value7 : value7);
+                        var diff: Float = posX1 - left2;
+                        dirToEnd = (diff < 0.0 ? -diff : diff);
                     }
                     if (!(this.roll.coolDownF > 0.0) && dirToEnd > 2.0) {
                         this.move.stop();
@@ -450,9 +450,9 @@ class Minimoth extends en.Mob {
                 if (distTo <= 4.0) {
                     this.move.stop();
                 } else {
-                    var value8: Float;
+                    var absDiff: Float;
                     if (super.get_pf() == null) {
-                        value8 = 0.0;
+                        absDiff = 0.0;
                     } else {
                         var posX2: Float = this.cx + this.xr;
                         var left3: Int;
@@ -462,10 +462,10 @@ class Minimoth extends en.Mob {
                             var pf4: Platform = super.get_pf();
                             left3 = pf4.left + pf4.wid - 1 + 1;
                         }
-                        var value9: Float = posX2 - left3;
-                        value8 = (value9 < 0.0 ? -value9 : value9);
+                        var diff: Float = posX2 - left3;
+                        absDiff = (diff < 0.0 ? -diff : diff);
                     }
-                    if (value8 <= 1.0) {
+                    if (absDiff <= 1.0) {
                         super.lookAtDelayed(this.aTarget);
                         super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
                     } else {

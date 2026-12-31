@@ -149,13 +149,13 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
             atk.addTag(2);
             atk.addTag(14);
             tool.atk.AttackUtils.hit(atk, e);
-            var n: Null<Int> = 1;
+            var plays: Null<Int> = 1;
             var flag: Null<Bool> = true;
             if (flag == null) {
                 flag = false;
             }
-            if (n == null) {
-                n = 99999;
+            if (plays == null) {
+                plays = 99999;
             }
             var p: HSprite = new HSprite(Assets.fxWeapon, "fxThunderSTS", 0, null);
             if (null != null) {
@@ -169,7 +169,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
             if (null != null) {
                 p.smooth = null;
             }
-            p.get_anim().play("fxThunderSTS", n, null);
+            p.get_anim().play("fxThunderSTS", plays, null);
             if (cast(flag, Bool)) {
                 p.get_anim().killAfterPlay();
             }

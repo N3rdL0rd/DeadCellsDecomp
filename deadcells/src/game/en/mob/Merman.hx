@@ -35,8 +35,8 @@ class Merman extends en.mob.Archer {
     }
 
     public override function seeThroughOneWays(e: Entity): Bool {
-        var value: Float = e.cy - this.cy;
-        return (value < 0.0 ? -value : value) < 3.0;
+        var dy: Float = e.cy - this.cy;
+        return (dy < 0.0 ? -dy : dy) < 3.0;
     }
 
     public override function initSkills(): Void {

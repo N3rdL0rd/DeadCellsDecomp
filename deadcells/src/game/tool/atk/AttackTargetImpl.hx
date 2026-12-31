@@ -282,8 +282,8 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                         }
                                         var value2: Float;
                                         value2 = propsPrct14 * value;
-                                        var value3: Float = (Type.typeof(propsPrct13[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                                        propsPrct11 = value3;
+                                        var propsPrct: Float = (Type.typeof(propsPrct13[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
+                                        propsPrct11 = propsPrct;
                                     } else {
                                         propsPrct11 = propsPrct13[0];
                                     }
@@ -356,8 +356,8 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     }
                                     var value5: Float;
                                     value5 = propsPrct20 * value4;
-                                    var value6: Float = (Type.typeof(propsPrct19[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
-                                    propsPrct17 = value6;
+                                    var propsPrct: Float = (Type.typeof(propsPrct19[0]) == Type.ValueType.TInt ? Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) : value5);
+                                    propsPrct17 = propsPrct;
                                 } else {
                                     propsPrct17 = propsPrct19[0];
                                 }
@@ -431,8 +431,8 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                         }
                                         var value8: Float;
                                         value8 = propsPrct26 * value7;
-                                        var value9: Float = (Type.typeof(propsPrct25[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
-                                        propsPrct23 = value9;
+                                        var propsPrct: Float = (Type.typeof(propsPrct25[0]) == Type.ValueType.TInt ? Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) : value8);
+                                        propsPrct23 = propsPrct;
                                     } else {
                                         propsPrct23 = propsPrct25[0];
                                     }
@@ -507,8 +507,8 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                         }
                                         var value11: Float;
                                         value11 = propsPrct32 * value10;
-                                        var value12: Float = (Type.typeof(propsPrct31[0]) == Type.ValueType.TInt ? Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) : value11);
-                                        propsPrct29 = value12;
+                                        var propsPrct: Float = (Type.typeof(propsPrct31[0]) == Type.ValueType.TInt ? Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) : value11);
+                                        propsPrct29 = propsPrct;
                                     } else {
                                         propsPrct29 = propsPrct31[0];
                                     }
@@ -583,8 +583,8 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                         }
                                         var value14: Float;
                                         value14 = propsPrct38 * value13;
-                                        var value15: Float = (Type.typeof(propsPrct37[0]) == Type.ValueType.TInt ? Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) : value14);
-                                        propsPrct35 = value15;
+                                        var propsPrct: Float = (Type.typeof(propsPrct37[0]) == Type.ValueType.TInt ? Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) : value14);
+                                        propsPrct35 = propsPrct;
                                     } else {
                                         propsPrct35 = propsPrct37[0];
                                     }
@@ -656,8 +656,8 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     }
                                     var value17: Float;
                                     value17 = propsPrct44 * value16;
-                                    var value18: Float = (Type.typeof(propsPrct43[0]) == Type.ValueType.TInt ? Std.int((value17 > 0.0 ? value17 + 0.5 : (value17 < 0.0 ? value17 - 0.5 : 0.0))) : value17);
-                                    propsPrct41 = value18;
+                                    var propsPrct: Float = (Type.typeof(propsPrct43[0]) == Type.ValueType.TInt ? Std.int((value17 > 0.0 ? value17 + 0.5 : (value17 < 0.0 ? value17 - 0.5 : 0.0))) : value17);
+                                    propsPrct41 = propsPrct;
                                 } else {
                                     propsPrct41 = propsPrct43[0];
                                 }
@@ -728,8 +728,8 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                     }
                                     var value20: Float;
                                     value20 = propsPrct50 * value19;
-                                    var value21: Float = (Type.typeof(propsPrct49[0]) == Type.ValueType.TInt ? Std.int((value20 > 0.0 ? value20 + 0.5 : (value20 < 0.0 ? value20 - 0.5 : 0.0))) : value20);
-                                    propsPrct47 = value21;
+                                    var propsPrct: Float = (Type.typeof(propsPrct49[0]) == Type.ValueType.TInt ? Std.int((value20 > 0.0 ? value20 + 0.5 : (value20 < 0.0 ? value20 - 0.5 : 0.0))) : value20);
+                                    propsPrct47 = propsPrct;
                                 } else {
                                     propsPrct47 = propsPrct49[0];
                                 }
@@ -840,17 +840,17 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 } else {
                     var ffloor: Float = Math.ffloor(value * 1000.0);
                     ffloor /= 1000.0;
-                    var get2: tool.Cooldown.ToolCdInst = parentCd.fastCheck.get(parentCd.key("poisonAffixAdd"));
-                    if (!(get2 != null && ffloor < get2.frames && false)) {
-                        if (ffloor <= 0.0 && get2 != null) {
-                            if (get2 != null) {
-                                parentCd.cdList.remove(get2);
-                                get2.frames = 0.0;
-                                parentCd.fastCheck.remove(get2.k);
+                    var toolCdInst: tool.Cooldown.ToolCdInst = parentCd.fastCheck.get(parentCd.key("poisonAffixAdd"));
+                    if (!(toolCdInst != null && ffloor < toolCdInst.frames && false)) {
+                        if (ffloor <= 0.0 && toolCdInst != null) {
+                            if (toolCdInst != null) {
+                                parentCd.cdList.remove(toolCdInst);
+                                toolCdInst.frames = 0.0;
+                                parentCd.fastCheck.remove(toolCdInst.k);
                             }
                         } else {
-                            if (get2 != null) {
-                                get2.frames = ffloor;
+                            if (toolCdInst != null) {
+                                toolCdInst.frames = ffloor;
                             } else {
                                 var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-1923088384, ffloor);
                                 parentCd.fastCheck.set(parentCd.key("poisonAffixAdd"), cdInst);
@@ -880,17 +880,17 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 } else {
                     var ffloor2: Float = Math.ffloor(value2 * 1000.0);
                     ffloor2 /= 1000.0;
-                    var get3: tool.Cooldown.ToolCdInst = parentCd3.fastCheck.get(parentCd3.key("bleedAffixAdd"));
-                    if (!(get3 != null && ffloor2 < get3.frames && false)) {
-                        if (ffloor2 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                parentCd3.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                parentCd3.fastCheck.remove(get3.k);
+                    var toolCdInst: tool.Cooldown.ToolCdInst = parentCd3.fastCheck.get(parentCd3.key("bleedAffixAdd"));
+                    if (!(toolCdInst != null && ffloor2 < toolCdInst.frames && false)) {
+                        if (ffloor2 <= 0.0 && toolCdInst != null) {
+                            if (toolCdInst != null) {
+                                parentCd3.cdList.remove(toolCdInst);
+                                toolCdInst.frames = 0.0;
+                                parentCd3.fastCheck.remove(toolCdInst.k);
                             }
                         } else {
-                            if (get3 != null) {
-                                get3.frames = ffloor2;
+                            if (toolCdInst != null) {
+                                toolCdInst.frames = ffloor2;
                             } else {
                                 var cdInst2: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-1920991232, ffloor2);
                                 parentCd3.fastCheck.set(parentCd3.key("bleedAffixAdd"), cdInst2);
@@ -920,17 +920,17 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 } else {
                     var ffloor3: Float = Math.ffloor(value3 * 1000.0);
                     ffloor3 /= 1000.0;
-                    var get4: tool.Cooldown.ToolCdInst = parentCd5.fastCheck.get(parentCd5.key("fireAffixAdd"));
-                    if (!(get4 != null && ffloor3 < get4.frames && false)) {
-                        if (ffloor3 <= 0.0 && get4 != null) {
-                            if (get4 != null) {
-                                parentCd5.cdList.remove(get4);
-                                get4.frames = 0.0;
-                                parentCd5.fastCheck.remove(get4.k);
+                    var toolCdInst: tool.Cooldown.ToolCdInst = parentCd5.fastCheck.get(parentCd5.key("fireAffixAdd"));
+                    if (!(toolCdInst != null && ffloor3 < toolCdInst.frames && false)) {
+                        if (ffloor3 <= 0.0 && toolCdInst != null) {
+                            if (toolCdInst != null) {
+                                parentCd5.cdList.remove(toolCdInst);
+                                toolCdInst.frames = 0.0;
+                                parentCd5.fastCheck.remove(toolCdInst.k);
                             }
                         } else {
-                            if (get4 != null) {
-                                get4.frames = ffloor3;
+                            if (toolCdInst != null) {
+                                toolCdInst.frames = ffloor3;
                             } else {
                                 var cdInst3: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-1918894080, ffloor3);
                                 parentCd5.fastCheck.set(parentCd5.key("fireAffixAdd"), cdInst3);
@@ -953,12 +953,12 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             if (atk.hasAffix("SuperBleedOnCrit") && atk.hitResult == HitResult.Critical) {
                 var parentCd7: tool.Cooldown = this.parent.cd;
                 var parentCd8: tool.Cooldown = this.parent.cd;
-                var value4: Float = cast((cast Data.affix.byId.get("SuperBleedOnCrit") : Rows.AffixRow).props.coolDown, Float) * parentCd8.baseFps;
+                var frames: Float = cast((cast Data.affix.byId.get("SuperBleedOnCrit") : Rows.AffixRow).props.coolDown, Float) * parentCd8.baseFps;
                 var flag8: Bool;
                 if (parentCd7.has("bleedAffixAdd")) {
                     flag8 = true;
                 } else {
-                    parentCd7.setF("bleedAffixAdd", value4, false);
+                    parentCd7.setF("bleedAffixAdd", frames, false);
                     flag8 = false;
                 }
                 flag7 = !flag8;

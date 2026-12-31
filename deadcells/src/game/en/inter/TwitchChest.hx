@@ -250,32 +250,32 @@ class TwitchChest extends en.Interactive {
         var gameLog: LogManager = this._level.game.log;
         var text: String = Lang.t.get("La communauté est parvenue à ouvrir le coffre !",null);
         switch (this.items[0].kind) {
-            case Weapon(enumParam247):
-                item = Assets.getItem(enumParam247);
-            case Active(enumParam248):
-                item = Assets.getItem(enumParam248);
-            case Talisman(enumParam249):
-                item = Assets.getItem(enumParam249);
-            case BagItem(enumParam250):
-                item = Assets.getItem(enumParam250);
+            case Weapon(id):
+                item = Assets.getItem(id);
+            case Active(id):
+                item = Assets.getItem(id);
+            case Talisman(id):
+                item = Assets.getItem(id);
+            case BagItem(id):
+                item = Assets.getItem(id);
             case __D_Passive:
                 item = null;
-            case Consumable(enumParam251):
-                item = Assets.getItem(enumParam251);
-            case PreciousLoot(enumParam252):
-                item = Assets.getItem(enumParam252);
-            case Meta(enumParam253):
-                item = Assets.getItem(enumParam253);
-            case Perk(enumParam254):
-                item = Assets.getItem(enumParam254);
-            case Skin(enumParam255):
-                item = Assets.getItem(enumParam255);
-            case Head(enumParam256):
-                item = Assets.getItem(enumParam256);
-            case Aspect(enumParam257):
-                item = Assets.getItem(enumParam257);
-            case BossRushStatueUnlock(enumParam258):
-                item = Assets.getItem(enumParam258);
+            case Consumable(id):
+                item = Assets.getItem(id);
+            case PreciousLoot(id):
+                item = Assets.getItem(id);
+            case Meta(id):
+                item = Assets.getItem(id);
+            case Perk(id):
+                item = Assets.getItem(id);
+            case Skin(id):
+                item = Assets.getItem(id);
+            case Head(id):
+                item = Assets.getItem(id);
+            case Aspect(id):
+                item = Assets.getItem(id);
+            case BossRushStatueUnlock(id):
+                item = Assets.getItem(id);
         }
         gameLog.twitch(text, null, null, item);
         this.items = ([] : Array<tool.InventItem>);
@@ -344,13 +344,13 @@ class TwitchChest extends en.Interactive {
             var e: Entity = e.next();
             var flag: Bool;
             if (e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
-                var value: Float;
+                var dist: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var cx3: Int;
                         cx3 = this.cx;
@@ -392,11 +392,11 @@ class TwitchChest extends en.Interactive {
                         e1Hei = e.hei;
                         var value8: Float;
                         value8 = value6 - (value7 - 0.020833333333333332 * e.hei);
-                        value2 = value4 * value4 + value8 * value8;
+                        distSq = value4 * value4 + value8 * value8;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
-                flag = value <= 20.0;
+                flag = dist <= 20.0;
             } else {
                 flag = false;
             }
@@ -757,7 +757,7 @@ class TwitchChest extends en.Interactive {
                 var yr4: Float = this.yr;
                 var value10: Float = (cy7 + this.yr) * 24.0;
                 var hei4: Float = this.hei;
-                var value11: Float = value10 - this.hei * 0.5;
+                var fy: Float = value10 - this.hei * 0.5;
                 var e1Cx7: Int = e.cx;
                 var e1Cx8: Float = e.cx;
                 var e1Xr3: Float = e.xr;
@@ -767,11 +767,11 @@ class TwitchChest extends en.Interactive {
                 var e1Yr3: Float = e.yr;
                 var value13: Float = (e1Cy8 + e.yr) * 24.0;
                 var e1Hei3: Float = e.hei;
-                fx2.lightningBolt(value9 * 24.0, value11, value12 * 24.0, value13 - e.hei * 0.5, 0.0, 1436303, 1799908, 0.5, true, null);
+                fx2.lightningBolt(value9 * 24.0, fy, value12 * 24.0, value13 - e.hei * 0.5, 0.0, 1436303, 1799908, 0.5, true, null);
                 var level3: pr.Level = this._level;
-                var map: LevelMap = this._level.map;
-                var mobDmgTier: Int = map.mobDmgTier;
-                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, dmg, map.mobDmgTier);
+                var levelMap: LevelMap = this._level.map;
+                var mobDmgTier: Int = levelMap.mobDmgTier;
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, dmg, levelMap.mobDmgTier);
                 a.addTag(7);
                 tool.atk.AttackUtils.hit(a, e);
             }
@@ -850,23 +850,23 @@ class TwitchChest extends en.Interactive {
         super.postUpdate();
         var d: Float = 99999.0;
         for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
-            var value: Float;
+            var dist: Float;
             if (e == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (e == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (e.cx + e.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (e.cx + e.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            var value5: Float = (d < value - 1.0 ? d : value - 1.0);
+            var value5: Float = (d < dist - 1.0 ? d : dist - 1.0);
             d = value5;
         }
         var value6: Float = 1.0 - d / 9.0;

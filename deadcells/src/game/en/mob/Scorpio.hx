@@ -25,8 +25,8 @@ class Scorpio extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/spitter.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.spitter_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/spitter.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.spitter_n));
         var spr: HSprite = this.spr;
         var scaleX: Float = 0.9 + Math.random() * 0.09999999999999998;
         spr.scaleX = scaleX;
@@ -36,7 +36,7 @@ class Scorpio extends en.Mob {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
+        var belowCy: Int;
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
@@ -50,8 +50,8 @@ class Scorpio extends en.Mob {
             if (levelMap != null) {
                 levelMap2 = (this._level == null ? null : this._level.map);
                 arg0Cx = this.cx;
-                n = this.cy + 1;
-                if (levelMap2.hasColl(arg0Cx, n)) {
+                belowCy = this.cy + 1;
+                if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
                     levelMap3 = (this._level == null ? null : this._level.map);
                     groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
@@ -90,7 +90,7 @@ class Scorpio extends en.Mob {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
+        var belowCy: Int;
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
@@ -101,8 +101,8 @@ class Scorpio extends en.Mob {
             if (levelMap != null) {
                 levelMap2 = (this._level == null ? null : this._level.map);
                 arg0Cx = this.cx;
-                n = this.cy + 1;
-                if (levelMap2.hasColl(arg0Cx, n)) {
+                belowCy = this.cy + 1;
+                if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
                     levelMap3 = (this._level == null ? null : this._level.map);
                     groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);
@@ -139,7 +139,7 @@ class Scorpio extends en.Mob {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var arg0Cx: Int;
-        var n: Int;
+        var belowCy: Int;
         var arg0Yr: Float;
         var levelMap3: LevelMap;
         var groundYr: Float;
@@ -151,8 +151,8 @@ class Scorpio extends en.Mob {
             if (levelMap != null) {
                 levelMap2 = (this._level == null ? null : this._level.map);
                 arg0Cx = this.cx;
-                n = this.cy + 1;
-                if (levelMap2.hasColl(arg0Cx, n)) {
+                belowCy = this.cy + 1;
+                if (levelMap2.hasColl(arg0Cx, belowCy)) {
                     arg0Yr = this.yr;
                     levelMap3 = (this._level == null ? null : this._level.map);
                     groundYr = levelMap3.getGroundYr(this.cx, this.cy, this.xr, this.yr);

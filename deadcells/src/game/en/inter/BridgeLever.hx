@@ -45,9 +45,9 @@ class BridgeLever extends en.Interactive {
         }
         var bridges: Array<en.inter.PurpleBridge> = ([] : Array<en.inter.PurpleBridge>);
         for (item in (cast this._level.entitiesByClass.get(4310) : Array<en.inter.PurpleBridge>)) {
-            var n: Int;
+            var cellToRoom2: Int;
             if (item._level == null) {
-                n = -1;
+                cellToRoom2 = -1;
             } else {
                 var levelMap: LevelMap;
                 if (item._level == null) {
@@ -63,11 +63,11 @@ class BridgeLever extends en.Interactive {
                 } else {
                     cellToRoom = -1;
                 }
-                n = cellToRoom;
+                cellToRoom2 = cellToRoom;
             }
-            var n2: Int;
+            var cellToRoom: Int;
             if ((this : BridgeLever)._level == null) {
-                n2 = -1;
+                cellToRoom = -1;
             } else {
                 var levelMap2: LevelMap;
                 if ((this : BridgeLever)._level == null) {
@@ -83,9 +83,9 @@ class BridgeLever extends en.Interactive {
                 } else {
                     cellToRoom2 = -1;
                 }
-                n2 = cellToRoom2;
+                cellToRoom = cellToRoom2;
             }
-            if (n == n2) {
+            if (cellToRoom2 == cellToRoom) {
                 bridges.push(item);
             }
         }
@@ -126,9 +126,9 @@ class BridgeLever extends en.Interactive {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/Levier.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/Levier.atlas");
         var dpRoomBack: Int = Const.DP_ROOM_BACK;
-        super.initSprite(get2, "Start", 0.5, 0.5, dpRoomBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Levier0_n));
+        super.initSprite(lib, "Start", 0.5, 0.5, dpRoomBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Levier0_n));
         super.setGlowColor(9459750, null, null, null);
     }
 

@@ -69,10 +69,10 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
     public override function isUsingInputs(): Bool {
         if (super.isUsingInputs()) {
             var heroController: tool.Controller.ControllerAccess = this.hero.controller;
-            var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = heroController.getMovementSticks(true);
             var leftDeadZone: Null<Float> = heroController.leftDeadZone;
-            var axisValue: Float = heroController.axisValue(12, 10, movementSticks, leftDeadZone, n);
+            var axisValue: Float = heroController.axisValue(12, 10, movementSticks, leftDeadZone, scale);
             return axisValue > 0.0;
         }
         return false;
@@ -86,10 +86,10 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
             hero2.tutoTip.hide();
         }
         var heroController: tool.Controller.ControllerAccess = this.hero.controller;
-        var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+        var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
         var movementSticks: Array<Int> = heroController.getMovementSticks(null);
         var leftDeadZone2: Null<Float> = heroController.leftDeadZone;
-        var axisValue: Float = heroController.axisValue(11, 13, movementSticks, leftDeadZone2, n);
+        var axisValue: Float = heroController.axisValue(11, 13, movementSticks, leftDeadZone2, scale);
         if (axisValue < 0.0) {
             var hero4: en.Hero = this.hero;
             if (hero4.onDirChange != null && hero4.dir != -1) {
@@ -98,10 +98,10 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
             @:bypassAccessor hero4.dir = -1;
         } else {
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
-            var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = heroController2.getMovementSticks(null);
             var leftDeadZone3: Null<Float> = heroController2.leftDeadZone;
-            var axisValue2: Float = heroController2.axisValue(11, 13, movementSticks2, leftDeadZone3, n2);
+            var axisValue2: Float = heroController2.axisValue(11, 13, movementSticks2, leftDeadZone3, scale);
             if (axisValue2 > 0.0) {
                 var hero5: en.Hero = this.hero;
                 if (hero5.onDirChange != null && hero5.dir != 1) {

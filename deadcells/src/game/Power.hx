@@ -73,8 +73,8 @@ class Power implements hxbit.Serializable {
         var owner: Entity = this.owner;
         if (owner.life > 0 && !owner.destroyed) {
             this.cd.update(this.owner._level.tmod);
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
-            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             if (frames / this.cd.baseFps <= 0.0) {
                 this.onDurationEnd();
                 if (!this.destroyed) {

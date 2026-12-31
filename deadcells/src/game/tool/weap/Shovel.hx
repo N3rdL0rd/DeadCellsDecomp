@@ -10,8 +10,8 @@ class Shovel extends tool.Cooldown.Weapon {
         if ((pr.Game.ME != null || pr.Game.ME.hero != null) && this.owner.hasSkin(null, "ShovelKnight")) {
             var hud: HUD = pr.Game.ME.hud;
             var item: tool.InventItem = this.item;
-            var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("ShovelKnight");
-            hud.updateIcon(item, Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size));
+            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("ShovelKnight");
+            hud.updateIcon(item, Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size));
         }
     }
 
@@ -29,12 +29,12 @@ class Shovel extends tool.Cooldown.Weapon {
                     n = (value > 0.0 ? 1 : -1);
                     var value2: Float;
                     value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-                    var value3: Float;
+                    var absDiff: Float;
                     if (owner2.get_pf() == null) {
-                        value3 = 0.0;
+                        absDiff = 0.0;
                     } else {
-                        var value4: Float;
-                        value4 = owner2.cx + owner2.xr;
+                        var ownerCellX: Float;
+                        ownerCellX = owner2.cx + owner2.xr;
                         var left: Int;
                         if (n == -1) {
                             left = owner2.get_pf().left;
@@ -43,11 +43,11 @@ class Shovel extends tool.Cooldown.Weapon {
                             pf = owner2.get_pf();
                             left = pf.left + pf.wid - 1 + 1;
                         }
-                        var value5: Float;
-                        value5 = value4 - left;
-                        value3 = (value5 < 0.0 ? -value5 : value5);
+                        var diff: Float;
+                        diff = ownerCellX - left;
+                        absDiff = (diff < 0.0 ? -diff : diff);
                     }
-                    if (value2 < value3) {
+                    if (value2 < absDiff) {
                         (cast owner2 : Entity).bump(value, 0.0, true);
                     }
                 }
@@ -59,12 +59,12 @@ class Shovel extends tool.Cooldown.Weapon {
                     n2 = (value6 > 0.0 ? 1 : -1);
                     var value7: Float;
                     value7 = 0.5 + (owner3.dx + owner3.bdx + (value6 < 0.0 ? -value6 : value6)) * 5.0;
-                    var value8: Float;
+                    var absDiff: Float;
                     if (owner3.get_pf() == null) {
-                        value8 = 0.0;
+                        absDiff = 0.0;
                     } else {
-                        var value9: Float;
-                        value9 = owner3.cx + owner3.xr;
+                        var ownerCellX: Float;
+                        ownerCellX = owner3.cx + owner3.xr;
                         var left2: Int;
                         if (n2 == -1) {
                             left2 = owner3.get_pf().left;
@@ -73,11 +73,11 @@ class Shovel extends tool.Cooldown.Weapon {
                             pf2 = owner3.get_pf();
                             left2 = pf2.left + pf2.wid - 1 + 1;
                         }
-                        var value10: Float;
-                        value10 = value9 - left2;
-                        value8 = (value10 < 0.0 ? -value10 : value10);
+                        var diff: Float;
+                        diff = ownerCellX - left2;
+                        absDiff = (diff < 0.0 ? -diff : diff);
                     }
-                    if (value7 < value8) {
+                    if (value7 < absDiff) {
                         (cast owner3 : Entity).bump(value6, 0.0, true);
                     }
                 }
@@ -89,12 +89,12 @@ class Shovel extends tool.Cooldown.Weapon {
                     n3 = (value11 > 0.0 ? 1 : -1);
                     var value12: Float;
                     value12 = 0.5 + (owner4.dx + owner4.bdx + (value11 < 0.0 ? -value11 : value11)) * 5.0;
-                    var value13: Float;
+                    var absDiff: Float;
                     if (owner4.get_pf() == null) {
-                        value13 = 0.0;
+                        absDiff = 0.0;
                     } else {
-                        var value14: Float;
-                        value14 = owner4.cx + owner4.xr;
+                        var ownerCellX: Float;
+                        ownerCellX = owner4.cx + owner4.xr;
                         var left3: Int;
                         if (n3 == -1) {
                             left3 = owner4.get_pf().left;
@@ -103,11 +103,11 @@ class Shovel extends tool.Cooldown.Weapon {
                             pf3 = owner4.get_pf();
                             left3 = pf3.left + pf3.wid - 1 + 1;
                         }
-                        var value15: Float;
-                        value15 = value14 - left3;
-                        value13 = (value15 < 0.0 ? -value15 : value15);
+                        var diff: Float;
+                        diff = ownerCellX - left3;
+                        absDiff = (diff < 0.0 ? -diff : diff);
                     }
-                    if (value12 < value13) {
+                    if (value12 < absDiff) {
                         (cast owner4 : Entity).bump(value11, 0.0, true);
                     }
                 }

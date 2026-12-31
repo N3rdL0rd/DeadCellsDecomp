@@ -148,38 +148,38 @@ class ShopMimicManager extends Entity {
     }
 
     public function getBonusAttackType(item: tool.InventItem): en.mob.BonusAttackType {
-        var enumParam: String;
+        var kindId: String;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
         var itemKind: tool.InventItemKind = item.kind;
         switch (itemKind) {
-            case Weapon(enumParam30):
-                enumParam = enumParam30;
-            case Active(enumParam31):
-                enumParam = enumParam31;
-            case Talisman(enumParam32):
-                enumParam = enumParam32;
-            case BagItem(enumParam33):
-                enumParam = enumParam33;
+            case Weapon(id):
+                kindId = id;
+            case Active(id):
+                kindId = id;
+            case Talisman(id):
+                kindId = id;
+            case BagItem(id):
+                kindId = id;
             case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam34):
-                enumParam = enumParam34;
-            case PreciousLoot(enumParam35):
-                enumParam = enumParam35;
-            case Meta(enumParam36):
-                enumParam = enumParam36;
-            case Perk(enumParam37):
-                enumParam = enumParam37;
-            case Skin(enumParam38):
-                enumParam = enumParam38;
-            case Head(enumParam39):
-                enumParam = enumParam39;
-            case Aspect(enumParam40):
-                enumParam = enumParam40;
-            case BossRushStatueUnlock(enumParam41):
-                enumParam = enumParam41;
+                kindId = null;
+            case Consumable(id):
+                kindId = id;
+            case PreciousLoot(id):
+                kindId = id;
+            case Meta(id):
+                kindId = id;
+            case Perk(id):
+                kindId = id;
+            case Skin(id):
+                kindId = id;
+            case Head(id):
+                kindId = id;
+            case Aspect(id):
+                kindId = id;
+            case BossRushStatueUnlock(id):
+                kindId = id;
         }
-        var category: Int = (cast dataItem.byId.get(enumParam) : Rows.ItemRow2).group;
+        var category: Int = (cast dataItem.byId.get(kindId) : Rows.ItemRow2).group;
         switch (category) {
             case 0, 1, 3:
             case 4:

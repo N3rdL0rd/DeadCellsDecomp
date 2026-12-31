@@ -134,9 +134,9 @@ class UnstableGround extends en.LevelTrap {
             }
             var collisions: Array<Int>;
             collisions = cast levelMap2.collisions;
-            var n: Int;
-            n = cx + this.cy * levelMap2.wid;
-            collisions[n] = c;
+            var cellIdx: Int;
+            cellIdx = cx + this.cy * levelMap2.wid;
+            collisions[cellIdx] = c;
             var leftEdge: Bool;
             leftEdge = i == 0;
             var rightEdge: Bool;
@@ -342,8 +342,8 @@ class UnstableGround extends en.LevelTrap {
         spr2.y -= 24.0 + this.sprOffsetY;
         if (this.cd.has("pfOpen")) {
             var beforeOpenS2: Float = this.beforeOpenS;
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("pfOpen"));
-            var frames: Float = (get2 == null ? 0.0 : get2.frames);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("pfOpen"));
+            var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
             var q: Float = (beforeOpenS2 - frames / this.cd.baseFps) / this.beforeOpenS;
             var spr3: HSprite = this.spr;
             var y: Float = spr3.y + Std.random(Std.int(q * 3.0) + 1) * (Std.random(2) * 2 - 1);

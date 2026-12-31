@@ -35,12 +35,12 @@ class CrossBow extends tool.weap.BaseBow {
             atk.overrideBaseDamage(1);
             atk.addTag(12);
             var owner: Entity = this.owner;
-            var value: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
+            var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
             var speed: Null<Float> = super.get_curSkillInf().props.speed;
             if (speed == null) {
                 speed = 1.0;
             }
-            var b: en.Bullet = new en.Bullet(owner, atk, value, speed, "smallArrow");
+            var b: en.Bullet = new en.Bullet(owner, atk, ang, speed, "smallArrow");
             b.init();
             b.shootFromWeapon(this);
             b.pierceCount += -99;
@@ -52,35 +52,35 @@ class CrossBow extends tool.weap.BaseBow {
                         bSpr.set(null, "kunai");
             b.ignoreTrashMobs = true;
             b.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
-        var value2: Float;
-        var value3: Float;
-        var value4: Float;
-        var value5: Float;
+        var dist3: Float;
+        var distSq: Float;
+        var dx: Float;
+        var arg0OwnerCenterY: Float;
         var dir: Int;
         var value6: Float;
-        var value7: Float;
-        var value8: Float;
-        var value9: Float;
+        var distSq2: Float;
+        var dx2: Float;
+        var arg0OwnerCenterY2: Float;
         var dir2: Int;
-        var value10: Float;
-        var value11: Float;
+        var dist: Float;
+        var dist2: Float;
         if (a == null || !a.isSuccess() || e.life <= 0 || e.destroyed) {
             return;
         }
         var arg0Owner: en.Hero = this.owner;
         if (e == null) {
-            value2 = 99999.0;
+            dist3 = 99999.0;
         } else {
             if (e == null) {
-                value3 = 99999.0;
+                distSq = 99999.0;
             } else {
-                value4 = arg0Owner.cx + arg0Owner.xr - (e.cx + e.xr);
-                value5 = arg0Owner.cy + arg0Owner.yr - 0.020833333333333332 * arg0Owner.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                value3 = value4 * value4 + value5 * value5;
+                dx = arg0Owner.cx + arg0Owner.xr - (e.cx + e.xr);
+                arg0OwnerCenterY = arg0Owner.cy + arg0Owner.yr - 0.020833333333333332 * arg0Owner.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                distSq = dx * dx + arg0OwnerCenterY * arg0OwnerCenterY;
             }
-            value2 = Math.sqrt(value3);
+            dist3 = Math.sqrt(distSq);
         }
-        if (value2 >= 3.0) {
+        if (dist3 >= 3.0) {
             var arg0Owner2: en.Hero = this.owner;
             dir = (arg0Owner2 == null ? e.dir : ((arg0Owner2.cx + arg0Owner2.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1));
             var propsBump: Float = cast(this.get_curSkillInf().props.bump, Float);
@@ -90,21 +90,21 @@ class CrossBow extends tool.weap.BaseBow {
                 value6 = 99999.0;
             } else {
                 if (e == null) {
-                    value7 = 99999.0;
+                    distSq2 = 99999.0;
                 } else {
-                    value8 = arg0Owner5.cx + arg0Owner5.xr - (e.cx + e.xr);
-                    value9 = arg0Owner5.cy + arg0Owner5.yr - 0.020833333333333332 * arg0Owner5.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                    value7 = value8 * value8 + value9 * value9;
+                    dx2 = arg0Owner5.cx + arg0Owner5.xr - (e.cx + e.xr);
+                    arg0OwnerCenterY2 = arg0Owner5.cy + arg0Owner5.yr - 0.020833333333333332 * arg0Owner5.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                    distSq2 = dx2 * dx2 + arg0OwnerCenterY2 * arg0OwnerCenterY2;
                 }
-                value6 = Math.sqrt(value7);
+                value6 = Math.sqrt(distSq2);
             }
             var value13: Float = value12 * value6 / cast(this.get_curSkillInf().props.range, Float);
             e.bump(value13, 0.0, null);
         }
-        var value14: Float = cast(this.get_curSkillInf().props.duration, Float) * (0.2 + 0.8 * e.getDiminishingFactor(24, 5, 15, null));
-        e.setAffectS(9, value14);
-        var value15: Float = cast(this.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(25, 1, 5, null);
-        e.setAffectS(15, value15);
+        var sec: Float = cast(this.get_curSkillInf().props.duration, Float) * (0.2 + 0.8 * e.getDiminishingFactor(24, 5, 15, null));
+        e.setAffectS(9, sec);
+        var sec2: Float = cast(this.get_curSkillInf().props.duration, Float) * e.getDiminishingFactor(25, 1, 5, null);
+        e.setAffectS(15, sec2);
         e.disableRepellingForS(this.get_curSkillInf().charge, true);
         this.owner._level.fx.hookGrab(e, 3247327);
         var fx2: Fx = this.owner._level.fx;
@@ -113,26 +113,26 @@ class CrossBow extends tool.weap.BaseBow {
         dir2 = (e == null ? arg0Owner6.dir : ((e.cx + e.xr) * 24.0 < (arg0Owner6.cx + arg0Owner6.xr) * 24.0 ? -1 : 1));
         var arg0Owner3: en.Hero = this.owner;
         if (e == null) {
-            value10 = 99999.0;
+            dist = 99999.0;
         } else {
-            var value16: Float = (arg0Owner3.cx + arg0Owner3.xr) * 24.0;
-            var value17: Float = (arg0Owner3.cy + arg0Owner3.yr) * 24.0 - arg0Owner3.hei * 0.5;
-            var value18: Float = (e.cx + e.xr) * 24.0;
-            var value19: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            value10 = Math.sqrt((value16 - value18) * (value16 - value18) + (value17 - value19) * (value17 - value19));
+            var arg0OwnerX: Float = (arg0Owner3.cx + arg0Owner3.xr) * 24.0;
+            var arg0OwnerCenterY: Float = (arg0Owner3.cy + arg0Owner3.yr) * 24.0 - arg0Owner3.hei * 0.5;
+            var eX: Float = (e.cx + e.xr) * 24.0;
+            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            dist = Math.sqrt((arg0OwnerX - eX) * (arg0OwnerX - eX) + (arg0OwnerCenterY - eCenterY) * (arg0OwnerCenterY - eCenterY));
         }
         var shootY: Float = this.get_shootY();
         var arg0Owner4: en.Hero = this.owner;
         if (e == null) {
-            value11 = 99999.0;
+            dist2 = 99999.0;
         } else {
-            var value20: Float = (arg0Owner4.cx + arg0Owner4.xr) * 24.0;
-            var value21: Float = (arg0Owner4.cy + arg0Owner4.yr) * 24.0 - arg0Owner4.hei * 0.5;
-            var value22: Float = (e.cx + e.xr) * 24.0;
-            var value23: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
-            value11 = Math.sqrt((value20 - value22) * (value20 - value22) + (value21 - value23) * (value21 - value23));
+            var arg0OwnerX: Float = (arg0Owner4.cx + arg0Owner4.xr) * 24.0;
+            var arg0OwnerCenterY: Float = (arg0Owner4.cy + arg0Owner4.yr) * 24.0 - arg0Owner4.hei * 0.5;
+            var eX: Float = (e.cx + e.xr) * 24.0;
+            var eCenterY: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            dist2 = Math.sqrt((arg0OwnerX - eX) * (arg0OwnerX - eX) + (arg0OwnerCenterY - eCenterY) * (arg0OwnerCenterY - eCenterY));
         }
-        fx2.lockChain(shootX + dir2 * value10 * 0.5, shootY, value11, (this.owner.dir == 1 ? 0.0 : 3.14), 3247327, null);
+        fx2.lockChain(shootX + dir2 * dist * 0.5, shootY, dist2, (this.owner.dir == 1 ? 0.0 : 3.14), 3247327, null);
     };
         }
     }
@@ -210,11 +210,11 @@ class CrossBow extends tool.weap.BaseBow {
                 break;
             }
             var ang: Float = (this.owner.dir == 1 ? this.angs[i] : 3.14 - this.angs[i]);
-            var value3: Null<Float> = 1.2;
-            if (value3 == null) {
-                value3 = 1.0;
+            var spd: Null<Float> = 1.2;
+            if (spd == null) {
+                spd = 1.0;
             }
-            var b: en.Bullet = new en.Bullet(this.owner, atk, ang, value3, "smallArrow");
+            var b: en.Bullet = new en.Bullet(this.owner, atk, ang, spd, "smallArrow");
             b.init();
             b.shootFromWeapon(this);
             b.maxDist = (cast 11) * 0.8 * 24.0;

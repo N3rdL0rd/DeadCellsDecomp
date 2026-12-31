@@ -45,20 +45,20 @@ class DiverseDeckBase extends PassivePower {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
-        var value: Float = 0.1 * this.cd.baseFps;
+        var frames: Float = 0.1 * this.cd.baseFps;
         var flag: Bool;
         if (cd2.has("shine")) {
             flag = true;
         } else {
-            cd2.setF("shine", value, false);
+            cd2.setF("shine", frames, false);
             flag = false;
         }
         if (!flag) {
             var fx2: Fx = this.owner._level.fx;
             var gameHero: en.Hero = this.owner._level.game.hero;
-            var value2: Float = gameHero.cx + gameHero.xr;
+            var gameHeroCellX: Float = gameHero.cx + gameHero.xr;
             var gameHero2: en.Hero = this.owner._level.game.hero;
-            var value3: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
+            var gameHeroCenterY: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
             var itemData: Rows.ItemRow2;
             if (this.item == null) {
                 itemData = null;
@@ -67,7 +67,7 @@ class DiverseDeckBase extends PassivePower {
                 item = this.item;
                 itemData = (cast item.getItemData());
             }
-            fx2.diverseDeckShine(value2 * 24.0, value3, cast(itemData.props.color, Int), this.owner._level.game.hero);
+            fx2.diverseDeckShine(gameHeroCellX * 24.0, gameHeroCenterY, cast(itemData.props.color, Int), this.owner._level.game.hero);
         }
     }
 
@@ -77,11 +77,11 @@ class DiverseDeckBase extends PassivePower {
             var flag: Bool;
             if (element1.life > 0 && !element1.destroyed && element1._targetable && this.owner.isOpponent(element1) && element1.canBeDetected()) {
                 var viewport: Viewport = this.owner._level.viewport;
-                var value: Float = (element1.cx + element1.xr) * 24.0 - viewport.x;
+                var dx: Float = (element1.cx + element1.xr) * 24.0 - viewport.x;
                 var flag2: Bool;
-                if ((value < 0.0 ? -value : value) <= (viewport.wid >> 1 : Float)) {
-                    var value2: Float = (element1.cy + element1.yr) * 24.0 - element1.hei * 0.5 - viewport.y;
-                    flag2 = (value2 < 0.0 ? -value2 : value2) <= (viewport.hei >> 1 : Float);
+                if ((dx < 0.0 ? -dx : dx) <= (viewport.wid >> 1 : Float)) {
+                    var dy: Float = (element1.cy + element1.yr) * 24.0 - element1.hei * 0.5 - viewport.y;
+                    flag2 = (dy < 0.0 ? -dy : dy) <= (viewport.hei >> 1 : Float);
                 } else {
                     flag2 = false;
                 }
@@ -134,8 +134,8 @@ class DiverseDeckBase extends PassivePower {
                                 if (flag3 || Cdb.NO_RANDOM) {
                                     life3 = life4[0];
                                 } else {
-                                    var value3: Float = life4[0] * (rand == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rand.rand() * 0.20000000000000007);
-                                    life3 = ((Type.typeof(life4[0]) == Type.ValueType.TInt ? Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) : value3));
+                                    var rand: Float = life4[0] * (rand == null ? 0.9 + Math.random() * 0.20000000000000007 : 0.9 + rand.rand() * 0.20000000000000007);
+                                    life3 = ((Type.typeof(life4[0]) == Type.ValueType.TInt ? Std.int((rand > 0.0 ? rand + 0.5 : (rand < 0.0 ? rand - 0.5 : 0.0))) : rand));
                                 }
                             } else {
                                 if (flag3) {
@@ -161,21 +161,21 @@ class DiverseDeckBase extends PassivePower {
         });
         dh.score(function(element9) {
             var owner4: Entity = this.owner;
-            var value4: Float;
+            var dist: Float;
             if (owner4 == null) {
-                value4 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value5: Float;
+                var distSq: Float;
                 if (owner4 == null) {
-                    value5 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value6: Float = element9.cx + element9.xr - (owner4.cx + owner4.xr);
-                    var value7: Float = element9.cy + element9.yr - 0.020833333333333332 * element9.hei - (owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei);
-                    value5 = value6 * value6 + value7 * value7;
+                    var dx: Float = element9.cx + element9.xr - (owner4.cx + owner4.xr);
+                    var elementCenterY: Float = element9.cy + element9.yr - 0.020833333333333332 * element9.hei - (owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei);
+                    distSq = dx * dx + elementCenterY * elementCenterY;
                 }
-                value4 = Math.sqrt(value5);
+                dist = Math.sqrt(distSq);
             }
-            return -value4 * 5.0;
+            return -dist * 5.0;
         });
         dh.score(function(element10) return (element10.affects[28].length <= 0 ? (element10.affects[5].length > 0 ? -300.0 : 0.0) : -300.0));
         dh.score(function(element11) return (element11.affects[23].length <= 0 ? (element11.affects[8].length > 0 ? -2.0 : 0.0) : -2.0));
@@ -258,32 +258,32 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                 var kind2: tool.InventItemKind;
                 kind2 = item3.kind;
                 switch (kind2) {
-                    case Weapon(enumParam279):
-                        enumParam = enumParam279;
-                    case Active(enumParam280):
-                        enumParam = enumParam280;
-                    case Talisman(enumParam281):
-                        enumParam = enumParam281;
-                    case BagItem(enumParam282):
-                        enumParam = enumParam282;
+                    case Weapon(id):
+                        enumParam = id;
+                    case Active(id):
+                        enumParam = id;
+                    case Talisman(id):
+                        enumParam = id;
+                    case BagItem(id):
+                        enumParam = id;
                     case __D_Passive:
                         enumParam = null;
-                    case Consumable(enumParam283):
-                        enumParam = enumParam283;
-                    case PreciousLoot(enumParam284):
-                        enumParam = enumParam284;
-                    case Meta(enumParam285):
-                        enumParam = enumParam285;
-                    case Perk(enumParam286):
-                        enumParam = enumParam286;
-                    case Skin(enumParam287):
-                        enumParam = enumParam287;
-                    case Head(enumParam288):
-                        enumParam = enumParam288;
-                    case Aspect(enumParam289):
-                        enumParam = enumParam289;
-                    case BossRushStatueUnlock(enumParam290):
-                        enumParam = enumParam290;
+                    case Consumable(id):
+                        enumParam = id;
+                    case PreciousLoot(id):
+                        enumParam = id;
+                    case Meta(id):
+                        enumParam = id;
+                    case Perk(id):
+                        enumParam = id;
+                    case Skin(id):
+                        enumParam = id;
+                    case Head(id):
+                        enumParam = id;
+                    case Aspect(id):
+                        enumParam = id;
+                    case BossRushStatueUnlock(id):
+                        enumParam = id;
                 }
                 item3._itemData = dataItem.byId.get(enumParam);
             }
@@ -307,32 +307,32 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                         var kind3: tool.InventItemKind;
                         kind3 = item4.kind;
                         switch (kind3) {
-                            case Weapon(enumParam291):
-                                enumParam = enumParam291;
-                            case Active(enumParam292):
-                                enumParam = enumParam292;
-                            case Talisman(enumParam293):
-                                enumParam = enumParam293;
-                            case BagItem(enumParam294):
-                                enumParam = enumParam294;
+                            case Weapon(id):
+                                enumParam = id;
+                            case Active(id):
+                                enumParam = id;
+                            case Talisman(id):
+                                enumParam = id;
+                            case BagItem(id):
+                                enumParam = id;
                             case __D_Passive:
                                 enumParam = null;
-                            case Consumable(enumParam295):
-                                enumParam = enumParam295;
-                            case PreciousLoot(enumParam296):
-                                enumParam = enumParam296;
-                            case Meta(enumParam297):
-                                enumParam = enumParam297;
-                            case Perk(enumParam298):
-                                enumParam = enumParam298;
-                            case Skin(enumParam299):
-                                enumParam = enumParam299;
-                            case Head(enumParam300):
-                                enumParam = enumParam300;
-                            case Aspect(enumParam301):
-                                enumParam = enumParam301;
-                            case BossRushStatueUnlock(enumParam302):
-                                enumParam = enumParam302;
+                            case Consumable(id):
+                                enumParam = id;
+                            case PreciousLoot(id):
+                                enumParam = id;
+                            case Meta(id):
+                                enumParam = id;
+                            case Perk(id):
+                                enumParam = id;
+                            case Skin(id):
+                                enumParam = id;
+                            case Head(id):
+                                enumParam = id;
+                            case Aspect(id):
+                                enumParam = id;
+                            case BossRushStatueUnlock(id):
+                                enumParam = id;
                         }
                         item4._itemData = dataItem2.byId.get(enumParam);
                     }
@@ -403,8 +403,8 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                                 }
                                 var value2: Float;
                                 value2 = aBaseDmg5 * value;
-                                var value3: Float = (Type.typeof(aBaseDmg4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                                aBaseDmg2 = value3;
+                                var aBaseDmg: Float = (Type.typeof(aBaseDmg4[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
+                                aBaseDmg2 = aBaseDmg;
                             } else {
                                 aBaseDmg2 = aBaseDmg4[0];
                             }
@@ -443,32 +443,32 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
                 var kind4: tool.InventItemKind;
                 kind4 = item5.kind;
                 switch (kind4) {
-                    case Weapon(enumParam303):
-                        enumParam = enumParam303;
-                    case Active(enumParam304):
-                        enumParam = enumParam304;
-                    case Talisman(enumParam305):
-                        enumParam = enumParam305;
-                    case BagItem(enumParam306):
-                        enumParam = enumParam306;
+                    case Weapon(id):
+                        enumParam = id;
+                    case Active(id):
+                        enumParam = id;
+                    case Talisman(id):
+                        enumParam = id;
+                    case BagItem(id):
+                        enumParam = id;
                     case __D_Passive:
                         enumParam = null;
-                    case Consumable(enumParam307):
-                        enumParam = enumParam307;
-                    case PreciousLoot(enumParam308):
-                        enumParam = enumParam308;
-                    case Meta(enumParam309):
-                        enumParam = enumParam309;
-                    case Perk(enumParam310):
-                        enumParam = enumParam310;
-                    case Skin(enumParam311):
-                        enumParam = enumParam311;
-                    case Head(enumParam312):
-                        enumParam = enumParam312;
-                    case Aspect(enumParam313):
-                        enumParam = enumParam313;
-                    case BossRushStatueUnlock(enumParam314):
-                        enumParam = enumParam314;
+                    case Consumable(id):
+                        enumParam = id;
+                    case PreciousLoot(id):
+                        enumParam = id;
+                    case Meta(id):
+                        enumParam = id;
+                    case Perk(id):
+                        enumParam = id;
+                    case Skin(id):
+                        enumParam = id;
+                    case Head(id):
+                        enumParam = id;
+                    case Aspect(id):
+                        enumParam = id;
+                    case BossRushStatueUnlock(id):
+                        enumParam = id;
                 }
                 item5._itemData = dataItem3.byId.get(enumParam);
             }
@@ -528,22 +528,22 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
         for (mob in (cast this.owner._level.entitiesByClass.get(32068) : Array<en.Mob>)) {
             var owner: en.Hero;
             owner = (cast this.owner : en.Hero);
-            var value: Float;
+            var dist: Float;
             if (mob == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (mob == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var rpHalf = 0.020833333333333332;
-                    var value3: Float;
-                    value3 = owner.cx + owner.xr - (mob.cx + mob.xr);
-                    var value4: Float;
-                    value4 = owner.cy + owner.yr - rpHalf * owner.hei - (mob.cy + mob.yr - rpHalf * mob.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = owner.cx + owner.xr - (mob.cx + mob.xr);
+                    var ownerCenterY: Float;
+                    ownerCenterY = owner.cy + owner.yr - rpHalf * owner.hei - (mob.cy + mob.yr - rpHalf * mob.hei);
+                    distSq = dx * dx + ownerCenterY * ownerCenterY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
             var itemData: Rows.ItemRow2;
             if (this.item == null) {
@@ -553,7 +553,7 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
                 item3 = this.item;
                 itemData = (cast item3.getItemData());
             }
-            if (cast(itemData.props.distance, Float) >= value) {
+            if (cast(itemData.props.distance, Float) >= dist) {
                 var paramEffects = mob.getAllAffects();
                 var higherDamageType: Null<Int>;
                 higherDamageType = null;
@@ -690,9 +690,9 @@ class DiverseDeckWatcher extends pow.DiverseDeck.DiverseDeckBase {
     public function gainCharge(): Void {
         var gameData: tool.GameData = this.owner._level.game.data;
         var diverseDeckWatcherGameDataChargekeyName: String = pow.DiverseDeck.DiverseDeckWatcher.gameDataChargekeyName;
-        var n: Int = this.getCharge() + 1;
+        var nextCharge: Int = this.getCharge() + 1;
         var maxChargeNeeded: Int = this.maxChargeNeeded;
-        gameData.gameFlags.set(diverseDeckWatcherGameDataChargekeyName, if (n < 0) 0 else if (maxChargeNeeded < n) maxChargeNeeded else n);
+        gameData.gameFlags.set(diverseDeckWatcherGameDataChargekeyName, if (nextCharge < 0) 0 else if (maxChargeNeeded < nextCharge) maxChargeNeeded else nextCharge);
         if (this.getCharge() >= this.maxChargeNeeded) {
             var owner: en.Hero = (cast this.owner : en.Hero);
             owner.customStatuses.remove("affectIntangibleEnd");

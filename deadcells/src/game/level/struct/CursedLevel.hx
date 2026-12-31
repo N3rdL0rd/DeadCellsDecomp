@@ -22,8 +22,8 @@ class CursedLevel extends level.LevelStruct {
         var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
         rng.seed = seed;
         var shopIndex: Int = 3 + ((Std.int(seed) & 1073741823) : Int) % 4;
-        var n: Int = combatCount + 1;
-        for (i in 0...n) {
+        var nextCombatCount: Int = combatCount + 1;
+        for (i in 0...nextCombatCount) {
             if (i == shopIndex) {
                 var createNode4: RoomNode;
                 createNode4 = super.createNode("Teleport", null, null, null);

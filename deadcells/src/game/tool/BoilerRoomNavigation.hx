@@ -65,9 +65,9 @@ class BoilerRoomNavigation extends Process {
         while (true) {
             var flag: Bool;
             if (open.length > 0) {
-                var n: Int = Std.int(Math.abs(currentCX - targetCX));
-                var n2: Int = Std.int(Math.abs(currentCY - targetCY));
-                var n3: Int = (n != 0 && n2 != 0 ? Std.int(10.0 * Math.sqrt(n * n + n2 * n2)) : 10 * (n + n2));
+                var absDx: Int = Std.int(Math.abs(currentCX - targetCX));
+                var absDy: Int = Std.int(Math.abs(currentCY - targetCY));
+                var n3: Int = (absDx != 0 && absDy != 0 ? Std.int(10.0 * Math.sqrt(absDx * absDx + absDy * absDy)) : 10 * (absDx + absDy));
                 flag = n3 > 15;
             } else {
                 flag = false;
@@ -97,11 +97,11 @@ class BoilerRoomNavigation extends Process {
                         neighbour = this.getNodeFromPosition(x, y);
                         if (!neighbour.open) {
                             neighbour.gCost = currentGCost;
-                            var n6: Int;
-                            n6 = Std.int(Math.abs(x - targetCX));
-                            var n7: Int;
-                            n7 = Std.int(Math.abs(y - targetCY));
-                            var hCost: Int = (n6 != 0 && n7 != 0 ? Std.int(10.0 * Math.sqrt(n6 * n6 + n7 * n7)) : 10 * (n6 + n7));
+                            var absDx: Int;
+                            absDx = Std.int(Math.abs(x - targetCX));
+                            var absDy: Int;
+                            absDy = Std.int(Math.abs(y - targetCY));
+                            var hCost: Int = (absDx != 0 && absDy != 0 ? Std.int(10.0 * Math.sqrt(absDx * absDx + absDy * absDy)) : 10 * (absDx + absDy));
                             neighbour.hCost = hCost;
                             neighbour.fCost = neighbour.gCost + neighbour.hCost;
                             neighbour.parent = currentNode;
@@ -127,9 +127,9 @@ class BoilerRoomNavigation extends Process {
             };
             open.sort(fn);
         }
-        var n8: Int = Std.int(Math.abs(currentCX - targetCX));
-        var n9: Int = Std.int(Math.abs(currentCY - targetCY));
-        var n10: Int = (n8 != 0 && n9 != 0 ? Std.int(10.0 * Math.sqrt(n8 * n8 + n9 * n9)) : 10 * (n8 + n9));
+        var absDx: Int = Std.int(Math.abs(currentCX - targetCX));
+        var absDy: Int = Std.int(Math.abs(currentCY - targetCY));
+        var n10: Int = (absDx != 0 && absDy != 0 ? Std.int(10.0 * Math.sqrt(absDx * absDx + absDy * absDy)) : 10 * (absDx + absDy));
         if (n10 <= 15) {
             while (currentNode.parent != null) {
                 path.push(new tool.CPoint(currentNode.x, currentNode.y));

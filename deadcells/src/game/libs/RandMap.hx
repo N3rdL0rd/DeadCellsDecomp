@@ -95,11 +95,11 @@ class RandMap {
 
     public function getDensityThreshold(density: Float): Float {
         var dataLength: Int = this.data.length;
-        var list: Array<Int> = ([] : Array<Int>);
+        var indices2: Array<Int> = ([] : Array<Int>);
         if (dataLength > 0) {
-            list[dataLength - 1] = cast(null, Int);
+            indices2[dataLength - 1] = cast(null, Int);
         }
-        var indices: Array<Int> = list;
+        var indices: Array<Int> = indices2;
         var dataLength2: Int = this.data.length;
         for (i in 0...dataLength2) {
             indices[i] = i;

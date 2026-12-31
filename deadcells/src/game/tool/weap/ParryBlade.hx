@@ -19,12 +19,12 @@ class ParryBlade extends tool.Cooldown.Weapon {
         if (owner2.life > 0 && !owner2.destroyed) {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var absDiff: Float;
             if (owner2.get_pf() == null) {
-                value3 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value4: Float;
-                value4 = owner2.cx + owner2.xr;
+                var ownerCellX: Float;
+                ownerCellX = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
@@ -33,11 +33,11 @@ class ParryBlade extends tool.Cooldown.Weapon {
                     pf = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float;
-                value5 = value4 - left;
-                value3 = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float;
+                diff = ownerCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value2 < value3) {
+            if (value2 < absDiff) {
                 (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
@@ -97,12 +97,12 @@ class ParryBlade extends tool.Cooldown.Weapon {
                             value3 = (eCx2 + e.xr) * 24.0;
                             var eRadius: Float;
                             eRadius = e.radius;
-                            var value4: Float;
-                            value4 = value3 - e.radius;
+                            var diff: Float;
+                            diff = value3 - e.radius;
                             var areaWidPx: Float;
                             areaWidPx = area.widPx;
                             var flag2: Bool;
-                            if (value >= value4 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= diff - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value5: Float;
                                 if (area.relativeTo == null) {
                                     value5 = area.x;
@@ -287,12 +287,12 @@ class ParryBlade extends tool.Cooldown.Weapon {
                             value23 = (eCx6 + e.xr) * 24.0;
                             var eRadius3: Float;
                             eRadius3 = e.radius;
-                            var value24: Float;
-                            value24 = value23 - e.radius;
+                            var diff: Float;
+                            diff = value23 - e.radius;
                             var areaWidPx5: Float;
                             areaWidPx5 = area.widPx;
                             var flag4: Bool;
-                            if (value21 >= value24 - area.widPx * 0.5) {
+                            if (value21 >= diff - area.widPx * 0.5) {
                                 var value25: Float;
                                 if (area.relativeTo == null) {
                                     value25 = area.x;
@@ -535,11 +535,11 @@ class ParryBlade extends tool.Cooldown.Weapon {
                             value50 = value49 + e.radius;
                             var areaWidPx8: Float;
                             areaWidPx8 = area.widPx;
-                            var value51: Float;
-                            value51 = area.widPx / 24.0;
+                            var wid: Float;
+                            wid = area.widPx / 24.0;
                             var eRadius6: Float;
                             eRadius6 = e.radius;
-                            flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + e.radius);
+                            flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (wid * 24.0 * 0.5 + e.radius);
                         } else {
                             var value52: Float;
                             if (area.relativeTo == null) {
@@ -741,36 +741,36 @@ class ParryBlade extends tool.Cooldown.Weapon {
                     item = this.item;
                     var itemKind: tool.InventItemKind;
                     itemKind = this.item.kind;
-                    var enumParam: String;
+                    var kindId: String;
                     switch (itemKind) {
-                        case Weapon(enumParam1987):
-                            enumParam = enumParam1987;
-                        case Active(enumParam1988):
-                            enumParam = enumParam1988;
-                        case Talisman(enumParam1989):
-                            enumParam = enumParam1989;
-                        case BagItem(enumParam1990):
-                            enumParam = enumParam1990;
+                        case Weapon(id):
+                            kindId = id;
+                        case Active(id):
+                            kindId = id;
+                        case Talisman(id):
+                            kindId = id;
+                        case BagItem(id):
+                            kindId = id;
                         case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam1991):
-                            enumParam = enumParam1991;
-                        case PreciousLoot(enumParam1992):
-                            enumParam = enumParam1992;
-                        case Meta(enumParam1993):
-                            enumParam = enumParam1993;
-                        case Perk(enumParam1994):
-                            enumParam = enumParam1994;
-                        case Skin(enumParam1995):
-                            enumParam = enumParam1995;
-                        case Head(enumParam1996):
-                            enumParam = enumParam1996;
-                        case Aspect(enumParam1997):
-                            enumParam = enumParam1997;
-                        case BossRushStatueUnlock(enumParam1998):
-                            enumParam = enumParam1998;
+                            kindId = null;
+                        case Consumable(id):
+                            kindId = id;
+                        case PreciousLoot(id):
+                            kindId = id;
+                        case Meta(id):
+                            kindId = id;
+                        case Perk(id):
+                            kindId = id;
+                        case Skin(id):
+                            kindId = id;
+                        case Head(id):
+                            kindId = id;
+                        case Aspect(id):
+                            kindId = id;
+                        case BossRushStatueUnlock(id):
+                            kindId = id;
                     }
-                    flag8 = enumParam == "Shovel" || !this.owner.cd.has("gRepel");
+                    flag8 = kindId == "Shovel" || !this.owner.cd.has("gRepel");
                 } else {
                     flag8 = false;
                 }
@@ -814,12 +814,12 @@ class ParryBlade extends tool.Cooldown.Weapon {
                             value74 = (bCx2 + b.xr) * 24.0;
                             var bRadius: Float;
                             bRadius = b.radius;
-                            var value75: Float;
-                            value75 = value74 - b.radius;
+                            var diff: Float;
+                            diff = value74 - b.radius;
                             var areaWidPx11: Float;
                             areaWidPx11 = area.widPx;
                             var flag10: Bool;
-                            if (value72 >= value75 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value72 >= diff - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value76: Float;
                                 if (area.relativeTo == null) {
                                     value76 = area.x;
@@ -1004,12 +1004,12 @@ class ParryBlade extends tool.Cooldown.Weapon {
                             value94 = (bCx6 + b.xr) * 24.0;
                             var bRadius3: Float;
                             bRadius3 = b.radius;
-                            var value95: Float;
-                            value95 = value94 - b.radius;
+                            var diff: Float;
+                            diff = value94 - b.radius;
                             var areaWidPx15: Float;
                             areaWidPx15 = area.widPx;
                             var flag12: Bool;
-                            if (value92 >= value95 - area.widPx * 0.5) {
+                            if (value92 >= diff - area.widPx * 0.5) {
                                 var value96: Float;
                                 if (area.relativeTo == null) {
                                     value96 = area.x;
@@ -1252,11 +1252,11 @@ class ParryBlade extends tool.Cooldown.Weapon {
                             value121 = value120 + b.radius;
                             var areaWidPx18: Float;
                             areaWidPx18 = area.widPx;
-                            var value122: Float;
-                            value122 = area.widPx / 24.0;
+                            var wid: Float;
+                            wid = area.widPx / 24.0;
                             var bRadius6: Float;
                             bRadius6 = b.radius;
-                            flag9 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (value122 * 24.0 * 0.5 + b.radius);
+                            flag9 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (wid * 24.0 * 0.5 + b.radius);
                         } else {
                             var value123: Float;
                             if (area.relativeTo == null) {
@@ -1493,12 +1493,12 @@ class ParryBlade extends tool.Cooldown.Weapon {
                         value145 = (fCx2 + f.xr) * 24.0;
                         var fRadius: Float;
                         fRadius = f.radius;
-                        var value146: Float;
-                        value146 = value145 - f.radius;
+                        var diff: Float;
+                        diff = value145 - f.radius;
                         var areaWidPx21: Float;
                         areaWidPx21 = area.widPx;
                         var flag17: Bool;
-                        if (value143 >= value146 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value143 >= diff - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value147: Float;
                             if (area.relativeTo == null) {
                                 value147 = area.x;
@@ -1683,12 +1683,12 @@ class ParryBlade extends tool.Cooldown.Weapon {
                         value165 = (fCx6 + f.xr) * 24.0;
                         var fRadius3: Float;
                         fRadius3 = f.radius;
-                        var value166: Float;
-                        value166 = value165 - f.radius;
+                        var diff: Float;
+                        diff = value165 - f.radius;
                         var areaWidPx25: Float;
                         areaWidPx25 = area.widPx;
                         var flag19: Bool;
-                        if (value163 >= value166 - area.widPx * 0.5) {
+                        if (value163 >= diff - area.widPx * 0.5) {
                             var value167: Float;
                             if (area.relativeTo == null) {
                                 value167 = area.x;
@@ -1931,11 +1931,11 @@ class ParryBlade extends tool.Cooldown.Weapon {
                         value192 = value191 + f.radius;
                         var areaWidPx28: Float;
                         areaWidPx28 = area.widPx;
-                        var value193: Float;
-                        value193 = area.widPx / 24.0;
+                        var wid: Float;
+                        wid = area.widPx / 24.0;
                         var fRadius6: Float;
                         fRadius6 = f.radius;
-                        flag16 = (value183 - value188) * (value183 - value188) + (value185 - value190) * (value185 - value190) <= value192 * (value193 * 24.0 * 0.5 + f.radius);
+                        flag16 = (value183 - value188) * (value183 - value188) + (value185 - value190) * (value185 - value190) <= value192 * (wid * 24.0 * 0.5 + f.radius);
                     } else {
                         var value194: Float;
                         if (area.relativeTo == null) {

@@ -216,17 +216,17 @@ class CritterGen {
                 var ptCx: Int = pt.cx;
                 var ptCy: Int = pt.cy;
                 var levelMap9: LevelMap = this.level.map;
-                var flag7: Bool = (ptCx >= 0 && ptCx < levelMap9.wid && ptCy >= 0 && ptCy < levelMap9.hei ? levelMap9.collisions[ptCx + ptCy * levelMap9.wid] & 1 != 0 : true);
+                var hasCollBit: Bool = (ptCx >= 0 && ptCx < levelMap9.wid && ptCy >= 0 && ptCy < levelMap9.hei ? levelMap9.collisions[ptCx + ptCy * levelMap9.wid] & 1 != 0 : true);
                 var h: Int;
-                if (flag7) {
+                if (hasCollBit) {
                     h = -1;
                 } else {
                     var n13: Int = 1;
                     while (true) {
                         var levelMap10: LevelMap = this.level.map;
                         var rpAy = ptCy - n13;
-                        var flag8: Bool = (ptCx >= 0 && ptCx < levelMap10.wid && rpAy >= 0 && rpAy < levelMap10.hei ? levelMap10.collisions[ptCx + (rpAy) * levelMap10.wid] & 1 != 0 : true);
-                        if (flag8 || n13 >= 10) {
+                        var hasCollBit: Bool = (ptCx >= 0 && ptCx < levelMap10.wid && rpAy >= 0 && rpAy < levelMap10.hei ? levelMap10.collisions[ptCx + (rpAy) * levelMap10.wid] & 1 != 0 : true);
+                        if (hasCollBit || n13 >= 10) {
                             break;
                         }
                         n13++;

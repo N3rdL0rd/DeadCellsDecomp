@@ -60,18 +60,18 @@ class MvFly extends tool.AutoMove {
             s = this.speed;
         }
         var parent4: Entity = this.parent;
-        var value: Float = (parent4.cx + parent4.xr) * 24.0;
+        var parentX: Float = (parent4.cx + parent4.xr) * 24.0;
         var parent5: Entity = this.parent;
-        var value2: Float = (parent5.cy + parent5.yr) * 24.0 - parent5.hei * 0.5;
+        var parentCenterY: Float = (parent5.cy + parent5.yr) * 24.0 - parent5.hei * 0.5;
         var tx2: Float = this.tx;
-        if ((value - tx2) * (value - tx2) + (value2 - this.ty) * (value2 - this.ty) >= 64.0) {
+        if ((parentX - tx2) * (parentX - tx2) + (parentCenterY - this.ty) * (parentCenterY - this.ty) >= 64.0) {
             if (this.linear) {
-                var value3: Float;
-                value3 = Math.cos(a);
-                this.parent.dx = s * value3;
-                var value4: Float;
-                value4 = Math.sin(a);
-                this.parent.dy = s * value4;
+                var cosVal: Float;
+                cosVal = Math.cos(a);
+                this.parent.dx = s * cosVal;
+                var sinVal: Float;
+                sinVal = Math.sin(a);
+                this.parent.dy = s * sinVal;
             } else {
                 var parent6: Entity;
                 parent6 = this.parent;

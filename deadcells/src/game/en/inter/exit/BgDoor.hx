@@ -287,16 +287,16 @@ class BgDoor extends en.inter.Exit {
             if (this.destLevel == null) {
                 dest = null;
             } else {
-                var get2: Rows.LevelRow2;
-                get2 = Data.level.byId.get(this.destLevel);
-                var transitionTo: Rows.LevelRow2 = ((cast get2 : Data.Level).transitionTo != null ? (cast ((cast get2 : Data.Level).transitionTo)) : get2);
+                var levelData: Rows.LevelRow2;
+                levelData = Data.level.byId.get(this.destLevel);
+                var transitionTo: Rows.LevelRow2 = ((cast levelData : Data.Level).transitionTo != null ? (cast ((cast levelData : Data.Level).transitionTo)) : levelData);
                 dest = transitionTo;
             }
-            var str: String = tname + dest.id;
-            tname = str;
+            var tname2: String = tname + dest.id;
+            tname = tname2;
             var slib: SpriteLib = this.slib;
             var zero: Int = 0;
-            if (!(str != null && zero >= 0 && slib.groups.exists(str) && (slib.groups.get(str) : LibGroup).frames.length > zero)) {
+            if (!(tname2 != null && zero >= 0 && slib.groups.exists(tname2) && (slib.groups.get(tname2) : LibGroup).frames.length > zero)) {
                 tname = "exitDoor";
             }
         } else {
@@ -386,7 +386,7 @@ class BgDoor extends en.inter.Exit {
             } else {
                 value9 = 0.0;
             }
-            var n2: Int = n | Std.int(value9 * 255.0 + 0.499) << 16;
+            var color: Int = n | Std.int(value9 * 255.0 + 0.499) << 16;
             var value10: Float;
             if (value6 < 0.0) {
                 value10 = 0.0;
@@ -397,7 +397,7 @@ class BgDoor extends en.inter.Exit {
                     value10 = value6;
                 }
             }
-            var n3: Int = n2 | Std.int(value10 * 255.0 + 0.499) << 8;
+            var n3: Int = color | Std.int(value10 * 255.0 + 0.499) << 8;
             var value11: Float;
             if (value7 < 0.0) {
                 value11 = 0.0;
@@ -447,12 +447,12 @@ class BgDoor extends en.inter.Exit {
             var gadd3: HSpriteBE = this.gadd;
             var destColor4: Int = cast(this.destColor, Int);
             var rtChannelWeight: Float = 1.0;
-            var value12: Float = (((16777215 : UInt) >>> 16) : UInt);
-            gadd3.r = libs.MLib.round(value12 + (((destColor4 >>> 16) : UInt) - value12) * rtChannelWeight) / 255.0;
-            var value13: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            gadd3.g = libs.MLib.round(value13 + (((destColor4 >>> 8 & 255) : UInt) - value13) * rtChannelWeight) / 255.0;
-            var value14: Float = (((16777215 : UInt) & 255) : UInt);
-            gadd3.b = libs.MLib.round(value14 + (((destColor4 & 255) : UInt) - value14) * rtChannelWeight) / 255.0;
+            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+            gadd3.r = libs.MLib.round(red + (((destColor4 >>> 16) : UInt) - red) * rtChannelWeight) / 255.0;
+            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            gadd3.g = libs.MLib.round(green + (((destColor4 >>> 8 & 255) : UInt) - green) * rtChannelWeight) / 255.0;
+            var blue: Float = (((16777215 : UInt) & 255) : UInt);
+            gadd3.b = libs.MLib.round(blue + (((destColor4 & 255) : UInt) - blue) * rtChannelWeight) / 255.0;
             this.gadd.a = 1.0;
         }
         this.hasGlowLight = true;
@@ -470,30 +470,30 @@ class BgDoor extends en.inter.Exit {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        var flag: Bool;
+        var inRange: Bool;
         if (!this.locked && (!this._level.game.isTraining() || this._level.map.id == "TrainingDojo") && (!this._level.game.isBossRush() || this._level.map.id == "BossRushHUB" || !this._level.game.bossRush.hasBossRemaining(null))) {
             var gameHero: en.Hero = this._level.game.hero;
-            var value: Float;
+            var dist: Float;
             if (gameHero == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (gameHero == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            flag = value <= 10.0;
+            inRange = dist <= 10.0;
         } else {
-            flag = false;
+            inRange = false;
         }
-        if (flag && this.cd.has("closeOnce")) {
+        if (inRange && this.cd.has("closeOnce")) {
             var cd2: tool.Cooldown = this.cd;
             cd2.unset("closeOnce");
             this.open();

@@ -34,7 +34,7 @@ class Arm {
         this.hand = hand;
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 15554833, outer: 15026451 }];
         this.glowShader = new GlowKey(colorsData);
-        var get2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var centerFactorX: Null<Float> = 0.5;
         var centerFactorY: Null<Float> = 0.1;
         var smooth1: Null<Bool> = null;
@@ -45,7 +45,7 @@ if (centerFactorY == null) {
         if (centerFactorX == null) {
             centerFactorX = 0.0;
         }
-        var hSprite: HSprite = new HSprite(get2, (hand.right ? "rightArm" : "leftArm"), 0);
+        var hSprite: HSprite = new HSprite(lib, (hand.right ? "rightArm" : "leftArm"), 0);
         if (parent1 != null) {
             parent1.addChild(hSprite);
         }
@@ -58,7 +58,7 @@ if (centerFactorY == null) {
             hSprite.smooth = smooth1;
         }
         this.upper = hSprite;
-        var get3: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var centerFactorX2: Null<Float> = 0.5;
         var centerFactorY2: Null<Float> = 0.9;
         var smooth2: Null<Bool> = null;
@@ -69,7 +69,7 @@ if (centerFactorY2 == null) {
         if (centerFactorX2 == null) {
             centerFactorX2 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(get3, (hand.right ? "rightForeArm" : "leftForeArm"), 0);
+        var hSprite2: HSprite = new HSprite(lib2, (hand.right ? "rightForeArm" : "leftForeArm"), 0);
         if (parent2 != null) {
             parent2.addChild(hSprite2);
         }
@@ -82,7 +82,7 @@ if (centerFactorY2 == null) {
             hSprite2.smooth = smooth2;
         }
         this.lower = hSprite2;
-        var get4: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib3: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var centerFactorX3: Null<Float> = 0.5;
         var centerFactorY3: Null<Float> = 0.66;
         var smooth3: Null<Bool> = null;
@@ -93,7 +93,7 @@ if (centerFactorY3 == null) {
         if (centerFactorX3 == null) {
             centerFactorX3 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(get4, (hand.right ? "rightHandBracelet" : "leftHandBracelet"), 0);
+        var hSprite3: HSprite = new HSprite(lib3, (hand.right ? "rightHandBracelet" : "leftHandBracelet"), 0);
         if (parent3 != null) {
             parent3.addChild(hSprite3);
         }
@@ -106,7 +106,7 @@ if (centerFactorY3 == null) {
             hSprite3.smooth = smooth3;
         }
         this.bracelet = hSprite3;
-        var get5: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib4: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var centerFactorX4: Null<Float> = 0.5;
         var centerFactorY4: Null<Float> = 0.1;
         var smooth4: Null<Bool> = null;
@@ -117,7 +117,7 @@ if (centerFactorY4 == null) {
         if (centerFactorX4 == null) {
             centerFactorX4 = 0.0;
         }
-        var hSprite4: HSprite = new HSprite(get5, (hand.right ? "rightArmGlow" : "leftArmGlow"), 0);
+        var hSprite4: HSprite = new HSprite(lib4, (hand.right ? "rightArmGlow" : "leftArmGlow"), 0);
         if (parent4 != null) {
             parent4.addChild(hSprite4);
         }
@@ -130,7 +130,7 @@ if (centerFactorY4 == null) {
             hSprite4.smooth = smooth4;
         }
         this.upperGlow = hSprite4;
-        var get6: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib5: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var centerFactorX5: Null<Float> = 0.5;
         var centerFactorY5: Null<Float> = 0.9;
         var smooth5: Null<Bool> = null;
@@ -141,7 +141,7 @@ if (centerFactorY5 == null) {
         if (centerFactorX5 == null) {
             centerFactorX5 = 0.0;
         }
-        var hSprite5: HSprite = new HSprite(get6, (hand.right ? "rightForeArmGlow" : "leftForeArmGlow"), 0);
+        var hSprite5: HSprite = new HSprite(lib5, (hand.right ? "rightForeArmGlow" : "leftForeArmGlow"), 0);
         if (parent5 != null) {
             parent5.addChild(hSprite5);
         }
@@ -154,7 +154,7 @@ if (centerFactorY5 == null) {
             hSprite5.smooth = smooth5;
         }
         this.lowerGlow = hSprite5;
-        var get7: SpriteLib = Assets.lib.get("atlas/giant.atlas");
+        var lib6: SpriteLib = Assets.lib.get("atlas/giant.atlas");
         var centerFactorX6: Null<Float> = 0.5;
         var centerFactorY6: Null<Float> = 0.66;
         var smooth6: Null<Bool> = null;
@@ -165,7 +165,7 @@ if (centerFactorY6 == null) {
         if (centerFactorX6 == null) {
             centerFactorX6 = 0.0;
         }
-        var hSprite6: HSprite = new HSprite(get7, (hand.right ? "rightHandBraceletGlow" : "leftHandBraceletGlow"), 0);
+        var hSprite6: HSprite = new HSprite(lib6, (hand.right ? "rightHandBraceletGlow" : "leftHandBraceletGlow"), 0);
         if (parent6 != null) {
             parent6.addChild(hSprite6);
         }
@@ -437,9 +437,9 @@ if (centerFactorY6 == null) {
             upperA = (this.angleRight - angleMid) * upperQX + angleMid;
         }
         var value4: Float = this.hand.get_idleY() - this.hand.spr.y;
-        var n2: Int = (this.hand.giant.combatZoneCYMax - 1 + 1) * 24;
+        var nextPrevCombatZoneCYMaxPx: Int = (this.hand.giant.combatZoneCYMax - 1 + 1) * 24;
         var idleY: Float = this.hand.get_idleY();
-        var upperQY: Float = value4 / (n2 - idleY);
+        var upperQY: Float = value4 / (nextPrevCombatZoneCYMaxPx - idleY);
         upperA += upperQY * 0.07 * (this.hand.right ? -1 : 1);
         var upper2: HSprite = this.upper;
         var x2: Float = this.hand.getArmAttachPoint().x;
@@ -456,8 +456,8 @@ if (centerFactorY6 == null) {
         var lowerDX: Float = handX - lowerTargetX;
         var lowerDY: Float = handY - lowerTargetY;
         var lower3: HSprite = this.lower;
-        var value5: Float = Math.atan2(lowerDY, lowerDX);
-        lower3.rotation = value5 - Math.PI / 2.0;
+        var ang: Float = Math.atan2(lowerDY, lowerDX);
+        lower3.rotation = ang - Math.PI / 2.0;
         var bracelet2: HSprite = this.bracelet;
         bracelet2.x = handX;
         bracelet2.y = handY;

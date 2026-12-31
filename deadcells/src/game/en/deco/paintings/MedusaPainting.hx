@@ -34,23 +34,23 @@ class MedusaPainting extends en.deco.paintings.AnimatedPaintingBase {
         var hero: en.Hero = pr.Game.ME.hero;
         var flag: Bool;
         if (!this.playedAnim && hero.life > 0 && !hero.destroyed) {
-            var value: Float;
+            var dist: Float;
             if (hero == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (hero == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (hero.cx + hero.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (hero.cx + hero.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            flag = value < this.resetDistCase;
+            flag = dist < this.resetDistCase;
         } else {
             flag = false;
         }
@@ -59,23 +59,23 @@ class MedusaPainting extends en.deco.paintings.AnimatedPaintingBase {
         } else {
             var flag2: Bool;
             if (this.shouldReset) {
-                var value5: Float;
+                var dist: Float;
                 if (hero == null) {
-                    value5 = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value6: Float;
+                    var distSq: Float;
                     if (hero == null) {
-                        value6 = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        var value7: Float;
-                        value7 = this.cx + this.xr - (hero.cx + hero.xr);
-                        var value8: Float;
-                        value8 = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
-                        value6 = value7 * value7 + value8 * value8;
+                        var dx: Float;
+                        dx = this.cx + this.xr - (hero.cx + hero.xr);
+                        var centerY: Float;
+                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value5 = Math.sqrt(value6);
+                    dist = Math.sqrt(distSq);
                 }
-                flag2 = value5 > this.resetDistCase;
+                flag2 = dist > this.resetDistCase;
             } else {
                 flag2 = false;
             }

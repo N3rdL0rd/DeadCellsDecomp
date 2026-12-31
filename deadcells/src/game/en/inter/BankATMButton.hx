@@ -89,9 +89,9 @@ class BankATMButton extends en.Interactive {
                     cd2 = this.cd;
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
-                    var get2: tool.Cooldown.ToolCdInst;
-                    get2 = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                    var frames: Float = (get2 == null ? 0.0 : get2.frames);
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                    var frames: Float = (toolCdInst == null ? 0.0 : toolCdInst.frames);
                     cd2.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(cast(color, Int));
@@ -120,8 +120,8 @@ class BankATMButton extends en.Interactive {
                         if (this.lastSay != null) {
                             var cd5: tool.Cooldown = this.cd;
                             var cd6: tool.Cooldown = this.cd;
-                            var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                            var frames: Float = get5 == null ? 0.0 : get5.frames;
+                            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                            var frames: Float = toolCdInst == null ? 0.0 : toolCdInst.frames;
                             cd5.setF("keepSaying", frames / this.cd.baseFps * 0.7 * cd6.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
@@ -134,8 +134,8 @@ class BankATMButton extends en.Interactive {
                         if (this.lastSay != null) {
                             var cd7: tool.Cooldown = this.cd;
                             var cd8: tool.Cooldown = this.cd;
-                            var get7: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                            var frames2: Float = get7 == null ? 0.0 : get7.frames;
+                            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                            var frames2: Float = toolCdInst == null ? 0.0 : toolCdInst.frames;
                             cd7.setF("keepSaying", frames2 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
@@ -148,8 +148,8 @@ class BankATMButton extends en.Interactive {
                         if (this.lastSay != null) {
                             var cd9: tool.Cooldown = this.cd;
                             var cd10: tool.Cooldown = this.cd;
-                            var get9: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                            var frames3: Float = get9 == null ? 0.0 : get9.frames;
+                            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                            var frames3: Float = toolCdInst == null ? 0.0 : toolCdInst.frames;
                             cd9.setF("keepSaying", frames3 / this.cd.baseFps * 0.7 * cd10.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
@@ -162,8 +162,8 @@ class BankATMButton extends en.Interactive {
                         if (this.lastSay != null) {
                             var cd11: tool.Cooldown = this.cd;
                             var cd12: tool.Cooldown = this.cd;
-                            var get11: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                            var frames4: Float = get11 == null ? 0.0 : get11.frames;
+                            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                            var frames4: Float = toolCdInst == null ? 0.0 : toolCdInst.frames;
                             cd11.setF("keepSaying", frames4 / this.cd.baseFps * 0.7 * cd12.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);
@@ -176,8 +176,8 @@ class BankATMButton extends en.Interactive {
                         if (this.lastSay != null) {
                             var cd4: tool.Cooldown = this.cd;
                             var cd3: tool.Cooldown = this.cd;
-                            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
-                            var frames5: Float = get3 == null ? 0.0 : get3.frames;
+                            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("keepSaying"));
+                            var frames5: Float = toolCdInst == null ? 0.0 : toolCdInst.frames;
                             cd4.setF("keepSaying", frames5 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                             this.lastSay.hideBg();
                             this.lastSay.tf.set_textColor(16777215);

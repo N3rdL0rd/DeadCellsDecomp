@@ -20,7 +20,7 @@ class ThrowingCards extends tool.Cooldown.Weapon {
 
     public override function get_shootY(): Float {
         var owner: en.Hero = this.owner;
-        var value: Float = owner.cy + owner.yr;
+        var ownerCellY: Float = owner.cy + owner.yr;
         var cycle: Int = super.get_cycle();
         var n: Int = switch (cycle) {
             case 0: 9;
@@ -28,7 +28,7 @@ class ThrowingCards extends tool.Cooldown.Weapon {
             case 2: 9;
             default: 0;
         }
-        return value * 24.0 - 36.0 + n;
+        return ownerCellY * 24.0 - 36.0 + n;
     }
 
     public override function onExecute(): Bool {
@@ -103,11 +103,11 @@ class ThrowingCards extends tool.Cooldown.Weapon {
                     cy3 = owner3.cy;
                     var value4: Float;
                     value4 = (cy3 + owner3.yr) * 24.0;
-                    var value5: Float;
-                    value5 = value4 - owner3.hei * 0.5 - ((ammo.cy + ammo.yr) * 24.0 - ammo.hei * 0.5);
+                    var y: Float;
+                    y = value4 - owner3.hei * 0.5 - ((ammo.cy + ammo.yr) * 24.0 - ammo.hei * 0.5);
                     var cx3: Float;
                     cx3 = owner2.cx;
-                    var ang: Float = Math.atan2(value5, (cx3 + owner2.xr) * 24.0 - (ammo.cx + ammo.xr) * 24.0);
+                    var ang: Float = Math.atan2(y, (cx3 + owner2.xr) * 24.0 - (ammo.cx + ammo.xr) * 24.0);
                     b = new en.bu.Card(this.owner, atk, ang, 1.2 + Math.random() * 0.10000000000000009, true);
                     b.init();
                     b.initOrigin((ammo.cx + ammo.xr) * 24.0 + 12.0 * Math.cos(ang), (ammo.cy + ammo.yr) * 24.0 - ammo.hei * 0.5 + 12.0 * Math.sin(ang));

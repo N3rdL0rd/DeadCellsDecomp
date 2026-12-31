@@ -39,9 +39,9 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                 var owner3: en.Hero = this.owner;
                 flag = owner3._level != null && (owner3._level == null ? null : owner3._level.map) != null && ((owner3._level == null ? null : owner3._level.map).hasColl(owner3.cx, owner3.cy + 1) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0 || !owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1 && ({ var slopeMap: LevelMap = (owner3._level == null ? null : owner3._level.map); var slopeX: Int = owner3.cx; var slopeY: Int = owner3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (flag) {
-                    var n: Int;
-                    n = dist + 1;
-                    for (x in 1...n) {
+                    var nextDist: Int;
+                    nextDist = dist + 1;
+                    for (x in 1...nextDist) {
                         if (this.owner.sightCheckCase(this.owner.cx + this.owner.dir * x, this.owner.cy, (null : Null<Int>))) {
                             var owner4: en.Hero;
                             owner4 = this.owner;
@@ -54,8 +54,8 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                             var cx4: Float;
                             cx4 = owner4.cx;
                             xr = owner4.xr;
-                            var value: Float;
-                            value = (cx4 + xr) * 24.0 + this.owner.dir * 24 * x;
+                            var x2: Float;
+                            x2 = (cx4 + xr) * 24.0 + this.owner.dir * 24 * x;
                             var cy2: Int;
                             cy2 = owner5.cy;
                             xr = owner5.cy;
@@ -63,7 +63,7 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                             yr2 = owner5.yr;
                             xr += owner5.yr;
                             xr *= 24.0;
-                            fx2.groundStones(value, xr, null, 0.5);
+                            fx2.groundStones(x2, xr, null, 0.5);
                         }
                     }
                     if (this.owner.sightCheckCase(this.owner.cx + this.owner.dir * dist, this.owner.cy, (null : Null<Int>))) {
@@ -129,12 +129,12 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                             n2 = (value2 > 0.0 ? 1 : -1);
                             var value3: Float;
                             value3 = 0.5 + (e.dx + e.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
-                            var value4: Float;
+                            var absDiff: Float;
                             if (e.get_pf() == null) {
-                                value4 = 0.0;
+                                absDiff = 0.0;
                             } else {
-                                var value5: Float;
-                                value5 = e.cx + e.xr;
+                                var eCellX: Float;
+                                eCellX = e.cx + e.xr;
                                 var left: Int;
                                 if (n2 == -1) {
                                     left = e.get_pf().left;
@@ -143,11 +143,11 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                                     pf = e.get_pf();
                                     left = pf.left + pf.wid - 1 + 1;
                                 }
-                                var value6: Float;
-                                value6 = value5 - left;
-                                value4 = (value6 < 0.0 ? -value6 : value6);
+                                var diff: Float;
+                                diff = eCellX - left;
+                                absDiff = (diff < 0.0 ? -diff : diff);
                             }
-                            if (value3 < value4) {
+                            if (value3 < absDiff) {
                                 e.bump(value2, 0.0, true);
                             }
                         }

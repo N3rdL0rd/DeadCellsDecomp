@@ -23,12 +23,12 @@ class ImpaleSpear extends tool.Cooldown.Weapon {
                 n = (value > 0.0 ? 1 : -1);
                 var value2: Float;
                 value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-                var value3: Float;
+                var absDiff: Float;
                 if (owner2.get_pf() == null) {
-                    value3 = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value4: Float;
-                    value4 = owner2.cx + owner2.xr;
+                    var ownerCellX: Float;
+                    ownerCellX = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner2.get_pf().left;
@@ -37,11 +37,11 @@ class ImpaleSpear extends tool.Cooldown.Weapon {
                         pf = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var value5: Float;
-                    value5 = value4 - left;
-                    value3 = (value5 < 0.0 ? -value5 : value5);
+                    var diff: Float;
+                    diff = ownerCellX - left;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                if (value2 < value3) {
+                if (value2 < absDiff) {
                     (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
@@ -72,17 +72,17 @@ class ImpaleSpear extends tool.Cooldown.Weapon {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var hasColl: Bool;
         if (!hasWall) {
-            var map2: LevelMap = this.owner._level.map;
-            var n: Int = e.cx + this.owner.dir;
+            var levelMap: LevelMap = this.owner._level.map;
+            var cx: Int = e.cx + this.owner.dir;
             var eCy: Int = e.cy;
-            if (!(map2.hasColl(n, eCy))) {
-                var map3: LevelMap;
-                map3 = this.owner._level.map;
-                var n2: Int;
-                n2 = e.cx + this.owner.dir;
-                var n3: Int;
-                n3 = e.cy - 1;
-                hasColl = map3.hasColl(n2, n3);
+            if (!(levelMap.hasColl(cx, eCy))) {
+                var levelMap: LevelMap;
+                levelMap = this.owner._level.map;
+                var cx: Int;
+                cx = e.cx + this.owner.dir;
+                var aboveECy: Int;
+                aboveECy = e.cy - 1;
+                hasColl = levelMap.hasColl(cx, aboveECy);
             } else {
                 hasColl = true;
             }
@@ -94,17 +94,17 @@ class ImpaleSpear extends tool.Cooldown.Weapon {
         }
         var hasColl2: Bool;
         if (!hasWall) {
-            var map4: LevelMap = this.owner._level.map;
-            var n4: Int = e.cx + this.owner.dir * 2;
+            var levelMap: LevelMap = this.owner._level.map;
+            var cx: Int = e.cx + this.owner.dir * 2;
             var eCy2: Int = e.cy;
-            if (!(map4.hasColl(n4, eCy2))) {
-                var map5: LevelMap;
-                map5 = this.owner._level.map;
-                var n5: Int;
-                n5 = e.cx + this.owner.dir * 2;
-                var n6: Int;
-                n6 = e.cy - 1;
-                hasColl2 = map5.hasColl(n5, n6);
+            if (!(levelMap.hasColl(cx, eCy2))) {
+                var levelMap: LevelMap;
+                levelMap = this.owner._level.map;
+                var cx: Int;
+                cx = e.cx + this.owner.dir * 2;
+                var aboveECy: Int;
+                aboveECy = e.cy - 1;
+                hasColl2 = levelMap.hasColl(cx, aboveECy);
             } else {
                 hasColl2 = true;
             }
@@ -118,53 +118,53 @@ class ImpaleSpear extends tool.Cooldown.Weapon {
         tool.atk.AttackUtils.hit(atk, e);
         if (atk.isSuccess() && super.get_curSkillInf().props.bump != null && e.get_pf() != null) {
             var pf: Platform = e.get_pf();
-            var flag: Bool;
+            var noColl: Bool;
             if (this.owner.dir == -1) {
                 var lMap2: LevelMap;
                 lMap2 = pf.lMap;
-                var n7: Int;
-                n7 = pf.left - 1;
+                var prevLeft: Int;
+                prevLeft = pf.left - 1;
                 var walkY2: Int;
                 walkY2 = pf.walkY;
-                if (!(lMap2.hasColl(n7, walkY2))) {
+                if (!(lMap2.hasColl(prevLeft, walkY2))) {
                     var lMap3: LevelMap;
                     lMap3 = pf.lMap;
-                    var n8: Int;
-                    n8 = pf.left - 1;
-                    var n9: Int;
-                    n9 = pf.walkY + 1;
-                    flag = !(lMap3.hasColl(n8, n9));
+                    var prevLeft: Int;
+                    prevLeft = pf.left - 1;
+                    var belowWalkY: Int;
+                    belowWalkY = pf.walkY + 1;
+                    noColl = !(lMap3.hasColl(prevLeft, belowWalkY));
                 } else {
-                    flag = false;
+                    noColl = false;
                 }
             } else {
                 var lMap4: LevelMap;
                 lMap4 = pf.lMap;
-                var n10: Int;
-                n10 = pf.left + pf.wid - 1 + 1;
+                var cx: Int;
+                cx = pf.left + pf.wid - 1 + 1;
                 var walkY3: Int;
                 walkY3 = pf.walkY;
-                if (!(lMap4.hasColl(n10, walkY3))) {
+                if (!(lMap4.hasColl(cx, walkY3))) {
                     var lMap5: LevelMap;
                     lMap5 = pf.lMap;
-                    var n11: Int;
-                    n11 = pf.left + pf.wid - 1 + 1;
-                    var n12: Int;
-                    n12 = pf.walkY + 1;
-                    flag = !(lMap5.hasColl(n11, n12));
+                    var cx: Int;
+                    cx = pf.left + pf.wid - 1 + 1;
+                    var belowWalkY: Int;
+                    belowWalkY = pf.walkY + 1;
+                    noColl = !(lMap5.hasColl(cx, belowWalkY));
                 } else {
-                    flag = false;
+                    noColl = false;
                 }
             }
-            if (flag) {
+            if (noColl) {
                 var ownerDir: Int;
                 ownerDir = this.owner.dir;
-                var value: Float;
+                var absDiff: Float;
                 if (e.get_pf() == null) {
-                    value = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value2: Float;
-                    value2 = e.cx + e.xr;
+                    var eCellX: Float;
+                    eCellX = e.cx + e.xr;
                     var left: Int;
                     if (ownerDir == -1) {
                         left = e.get_pf().left;
@@ -173,21 +173,21 @@ class ImpaleSpear extends tool.Cooldown.Weapon {
                         pf2 = e.get_pf();
                         left = pf2.left + pf2.wid - 1 + 1;
                     }
-                    var value3: Float;
-                    value3 = value2 - left;
-                    value = (value3 < 0.0 ? -value3 : value3);
+                    var diff: Float;
+                    diff = eCellX - left;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
                 var propsLimit: Float;
                 propsLimit = cast(super.get_curSkillInf().props.limit, Float);
-                if (propsLimit < value) {
+                if (propsLimit < absDiff) {
                     var ownerDir2: Int;
                     ownerDir2 = this.owner.dir;
-                    var value4: Float;
+                    var absDiff: Float;
                     if (e.get_pf() == null) {
-                        value4 = 0.0;
+                        absDiff = 0.0;
                     } else {
-                        var value5: Float;
-                        value5 = e.cx + e.xr;
+                        var eCellX: Float;
+                        eCellX = e.cx + e.xr;
                         var left2: Int;
                         if (ownerDir2 == -1) {
                             left2 = e.get_pf().left;
@@ -196,12 +196,12 @@ class ImpaleSpear extends tool.Cooldown.Weapon {
                             pf3 = e.get_pf();
                             left2 = pf3.left + pf3.wid - 1 + 1;
                         }
-                        var value6: Float;
-                        value6 = value5 - left2;
-                        value4 = (value6 < 0.0 ? -value6 : value6);
+                        var diff: Float;
+                        diff = eCellX - left2;
+                        absDiff = (diff < 0.0 ? -diff : diff);
                     }
                     var f: Float;
-                    f = (value4 - cast(super.get_curSkillInf().props.limit, Float)) / cast(super.get_curSkillInf().props.limit, Float);
+                    f = (absDiff - cast(super.get_curSkillInf().props.limit, Float)) / cast(super.get_curSkillInf().props.limit, Float);
                     var ownerDir3: Int;
                     ownerDir3 = this.owner.dir;
                     var propsBump: Float;

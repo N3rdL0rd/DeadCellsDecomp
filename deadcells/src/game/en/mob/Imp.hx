@@ -35,8 +35,8 @@ class Imp extends en.Mob {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/Imp.atlas");
-        super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Imp0_n));
+        var lib: SpriteLib = Assets.lib.get("atlas/Imp.atlas");
+        super.initSprite(lib, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.Imp0_n));
         this.spr.get_anim().registerStateAnim("Jump", 11, null, () -> this.isFalling());
         this.spr.get_anim().registerStateAnim("Run", 4, null, this.isWalking);
         this.spr.get_anim().registerStateAnim("Idle", 0, null, () -> true);
@@ -53,12 +53,12 @@ class Imp extends en.Mob {
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
                 var cx2: Int;
                 cx2 = this.cx;
-                var n: Int;
-                n = this.cy + 1;
+                var belowCy: Int;
+                belowCy = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((cx2 >= 0 && cx2 < levelMap2.wid && n >= 0 && n < levelMap2.hei ? levelMap2.collisions[cx2 + n * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((cx2 >= 0 && cx2 < levelMap2.wid && belowCy >= 0 && belowCy < levelMap2.hei ? levelMap2.collisions[cx2 + belowCy * levelMap2.wid] & 1 != 0 : true) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -85,11 +85,11 @@ class Imp extends en.Mob {
         }
         var frames: Float;
         if (this.cd.has("teleJumping")) {
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
-            if (get2 == null) {
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("teleJumping"));
+            if (toolCdInst == null) {
                 frames = 0.0;
             } else {
-                frames = get2.frames;
+                frames = toolCdInst.frames;
             }
         } else {
             return false;
@@ -132,27 +132,27 @@ class Imp extends en.Mob {
                 var levelMap: LevelMap = (self._level == null ? null : self._level.map);
                 var x2: Int;
                 x2 = item2.x;
-                var n: Int;
-                n = item2.y - 1;
-                var flag2: Bool;
-                if (!(levelMap.hasColl(x2, n))) {
+                var aboveItemY: Int;
+                aboveItemY = item2.y - 1;
+                var noColl: Bool;
+                if (!(levelMap.hasColl(x2, aboveItemY))) {
                     var levelMap2: LevelMap = (self._level == null ? null : self._level.map);
                     var x3: Int;
                     x3 = item2.x;
                     var y2: Int;
                     y2 = item2.y;
-                    flag2 = !(levelMap2.hasColl(x3, y2));
+                    noColl = !(levelMap2.hasColl(x3, y2));
                 } else {
-                    flag2 = false;
+                    noColl = false;
                 }
                 var hasColl: Bool;
-                if (flag2) {
+                if (noColl) {
                     var levelMap3: LevelMap = (self._level == null ? null : self._level.map);
                     var x4: Int;
                     x4 = item2.x;
-                    var n2: Int;
-                    n2 = item2.y + 1;
-                    hasColl = levelMap3.hasColl(x4, n2);
+                    var belowItemY: Int;
+                    belowItemY = item2.y + 1;
+                    hasColl = levelMap3.hasColl(x4, belowItemY);
                 } else {
                     hasColl = false;
                 }
@@ -169,17 +169,17 @@ class Imp extends en.Mob {
                 var item3: h2d.col.IPoint = untyped dh.all[i2].item;
                 var gameHero: en.Hero;
                 gameHero = self._level.game.hero;
-                var value: Float;
-                value = gameHero.cx + gameHero.xr;
-                var value2: Float;
-                value2 = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
+                var gameHeroCellX: Float;
+                gameHeroCellX = gameHero.cx + gameHero.xr;
+                var gameHeroCenterY: Float;
+                gameHeroCenterY = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
                 var value3: Float;
                 value3 = item3.x + 0.5;
                 var value4: Float;
                 value4 = item3.y + 0.5;
                 var all: tool.DecisionHelper.DecisionElement<Dynamic>;
                 all = dh.all[i2];
-                all.score += Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4)) * 5.0;
+                all.score += Math.sqrt((gameHeroCellX - value3) * (gameHeroCellX - value3) + (gameHeroCenterY - value4) * (gameHeroCenterY - value4)) * 5.0;
             }
         }
         for (i3 in 0...(dh.elementsCount)) {
@@ -224,12 +224,12 @@ class Imp extends en.Mob {
                 }
                 var cx2: Int;
                 cx2 = this.cx;
-                var n: Int;
-                n = this.cy + 1;
+                var belowCy: Int;
+                belowCy = this.cy + 1;
                 var levelMap3: LevelMap;
                 var cx: Int;
                 var cy: Int;
-                if ((levelMap2.hasColl(cx2, n)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
+                if ((levelMap2.hasColl(cx2, belowCy)) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
                     flag = true;
                 } else {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
@@ -297,31 +297,31 @@ class Imp extends en.Mob {
                 n2 = pf2.left + pf2.wid - 1 - this.pfEndMinDist;
             }
             var distToBorder: Float = Math.abs(n2 - this.cx);
-            var flag: Bool;
+            var inRange: Bool;
             if (distToBorder <= 2.0) {
                 var gameHero: en.Hero;
                 gameHero = this._level.game.hero;
-                var value: Float;
+                var dist: Float;
                 if (gameHero == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (gameHero == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
-                        var value3: Float;
-                        value3 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                        var value4: Float;
-                        value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-                        value2 = value3 * value3 + value4 * value4;
+                        var dx: Float;
+                        dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                        var centerY: Float;
+                        centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
-                flag = value < 3.0;
+                inRange = dist < 3.0;
             } else {
-                flag = false;
+                inRange = false;
             }
-            if (flag) {
+            if (inRange) {
                 this.forceTelejump();
             }
             var wid: Int = super.get_pf().wid;

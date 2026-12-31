@@ -43,7 +43,7 @@ class FlyingSwordDoor extends Entity {
 
     public function openDoor(offset: Null<Float> = 148.8): Void {
         this.startingPosX = (this.cx + this.xr) * 24.0;
-        var value: Float = (this.cy + this.yr) * 24.0;
+        var yPx: Float = (this.cy + this.yr) * 24.0;
         var spr: HSprite = this.spr;
         var iPoint: h2d.col.IPoint;
         if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
@@ -84,7 +84,7 @@ class FlyingSwordDoor extends Entity {
         }
         spr.rawTile.dx = iPoint.x;
         spr.rawTile.dy = iPoint.y;
-        this.startingPosY = value + spr.rawTile.height * 0.5;
+        this.startingPosY = yPx + spr.rawTile.height * 0.5;
         this.moveState = true;
         this.cachedPosition = (this.cx + this.xr) * 24.0;
         this.baseGround = (this.cy + this.yr) * 24.0;

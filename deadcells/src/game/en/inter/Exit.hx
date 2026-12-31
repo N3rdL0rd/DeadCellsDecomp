@@ -41,25 +41,25 @@ class Exit extends en.Interactive {
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var n: Null<Int> = 3;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = levelMap.infos.flagsProps;
-        var flag: Bool;
+        var hasFlag: Bool;
         if (null != null) {
-            flag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                flag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (n != null) {
-                    flag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0;
                 } else {
                     if (null != null) {
-                        flag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
                     } else {
-                        flag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                     }
                 }
             }
         }
-        if (flag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) {
+        if (hasFlag || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) {
             var flag2: Bool;
             if (super.get_pf() != null) {
                 var pf2: Platform;
@@ -73,11 +73,11 @@ class Exit extends en.Interactive {
                 flag2 = true;
             }
             var lDir: Int = (flag2 ? 1 : -1);
-            var flag3: Null<Bool> = true;
-            if (flag3 == null) {
-                flag3 = false;
+            var perma: Null<Bool> = true;
+            if (perma == null) {
+                perma = false;
             }
-            (new en.inter.DarknessRemover(lvl, this.cx + 3 * lDir, this.cy, cast 5, flag3)).init();
+            (new en.inter.DarknessRemover(lvl, this.cx + 3 * lDir, this.cy, cast 5, perma)).init();
         }
     }
 
@@ -87,17 +87,17 @@ class Exit extends en.Interactive {
         var destLevelData: Rows.LevelRow2;
         var game: pr.Game;
         var data: tool.GameData;
-        var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+        var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
         var tile: h2d.Tile;
         super.initGfx();
         if (this.destLevel == null) {
             dest = null;
         } else {
-            var get3: Rows.LevelRow2 = Data.level.byId.get(this.destLevel);
-            if ((cast get3 : Data.Level).transitionTo != null) {
-                transitionTo = (cast ((cast get3 : Data.Level).transitionTo));
+            var levelData: Rows.LevelRow2 = Data.level.byId.get(this.destLevel);
+            if ((cast levelData : Data.Level).transitionTo != null) {
+                transitionTo = (cast ((cast levelData : Data.Level).transitionTo));
             } else {
-                transitionTo = get3;
+                transitionTo = levelData;
             }
             dest = transitionTo;
         }
@@ -128,15 +128,15 @@ class Exit extends en.Interactive {
             }
             if (destHasBonusIncentive) {
                 this.explorationIncentive = true;
-                get2 = Data.truelle.byId.get("CellBonusIncentiveRatio");
-                tile = Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size);
+                truelleData = Data.truelle.byId.get("CellBonusIncentiveRatio");
+                tile = Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
                 this.setAboveIcon(tile);
             }
         }
         if (this._level.game.nextCursedLevels.indexOf(this.getDestBasedOnNextLevels(), null) != -1) {
             this.cursed = true;
-            var get4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("CursedMobs");
-            tile = Assets.truelleIcons.sub(get4.tile.x * get4.tile.size, get4.tile.y * get4.tile.size, get4.tile.size, get4.tile.size);
+            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("CursedMobs");
+            tile = Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size);
             this.setAboveIcon(tile);
         }
     }
@@ -206,8 +206,8 @@ class Exit extends en.Interactive {
         if (this.destLevel == null) {
             level2 = null;
         } else {
-            var get2: Rows.LevelRow2 = Data.level.byId.get(this.destLevel);
-            var transitionTo: Rows.LevelRow2 = ((cast get2 : Data.Level).transitionTo != null ? (cast ((cast get2 : Data.Level).transitionTo)) : get2);
+            var levelData: Rows.LevelRow2 = Data.level.byId.get(this.destLevel);
+            var transitionTo: Rows.LevelRow2 = ((cast levelData : Data.Level).transitionTo != null ? (cast ((cast levelData : Data.Level).transitionTo)) : levelData);
             level2 = transitionTo;
         }
         if (level2.id == "ModedLevel" && this.destName != null) {
@@ -215,26 +215,26 @@ class Exit extends en.Interactive {
         }
         var n: Null<Int> = 0;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this._level.map.infos.flagsProps;
-        var flag: Bool;
+        var hasFlag: Bool;
         if (null != null) {
-            flag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
         } else {
             if (null != null) {
-                flag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
             } else {
                 if (null != null) {
-                    flag = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
                 } else {
                     if (n != null) {
-                        flag = infosFlagsProps.metaFlags & 1 << cast(n, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(n, Int) != 0;
                     } else {
-                        flag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        hasFlag = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
                     }
                 }
             }
         }
         var flag2: Bool;
-        if (flag) {
+        if (hasFlag) {
             var rooms: Array<Room> = ([] : Array<Room>);
             for (room in this._level.map.rooms) {
                 if (room.rType == "Exit") {
@@ -253,8 +253,8 @@ class Exit extends en.Interactive {
         if (this.destLevel == null) {
             level3 = null;
         } else {
-            var get3: Rows.LevelRow2 = Data.level.byId.get(this.destLevel);
-            var transitionTo2: Rows.LevelRow2 = ((cast get3 : Data.Level).transitionTo != null ? (cast ((cast get3 : Data.Level).transitionTo)) : get3);
+            var levelData: Rows.LevelRow2 = Data.level.byId.get(this.destLevel);
+            var transitionTo2: Rows.LevelRow2 = ((cast levelData : Data.Level).transitionTo != null ? (cast ((cast levelData : Data.Level).transitionTo)) : levelData);
             level3 = transitionTo2;
         }
         return langT.get(level3.name, null);
@@ -278,12 +278,12 @@ class Exit extends en.Interactive {
                     var levelMap2: LevelMap = (by._level == null ? null : by._level.map);
                     var byCx: Int;
                     byCx = by.cx;
-                    var n: Int;
-                    n = by.cy + 1;
+                    var belowByCy: Int;
+                    belowByCy = by.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(byCx, n)) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
+                    if ((levelMap2.hasColl(byCx, belowByCy)) && by.yr >= (by._level == null ? null : by._level.map).getGroundYr(by.cx, by.cy, by.xr, by.yr) && by.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!by.ignoreSlopes && Math.abs(by.dy) < 0.1) {
@@ -327,8 +327,8 @@ class Exit extends en.Interactive {
         if (this.explorationIncentive && this._level.game.user.tutorial.dones.get("explorationBonusIncentive") != true) {
             var msgBox: ModalPopUp = new ModalPopUp();
             msgBox.text(Lang.t.get("Incentivized biomes || Incentive door desc",null), 16774541, true);
-            var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("ExplorationBonusIncentiveLevelRand");
-            msgBox.icon(Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size));
+            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("ExplorationBonusIncentiveLevelRand");
+            msgBox.icon(Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size));
             msgBox.text("", null);
             msgBox.text(Lang.t.get("You have visited this next biome way less than the other available from the current one.",null), null);
             msgBox.text(Lang.t.get("Visiting it will provide a bonus to cells and gold drop.",null), null);
@@ -337,8 +337,8 @@ class Exit extends en.Interactive {
         if (this.cursed && this._level.game.user.tutorial.dones.get("seenCursedLevel") != true) {
             var msgBox: ModalPopUp = new ModalPopUp();
             msgBox.text(Lang.t.get("U35_CURSED_LEVEL_POPUP_TITLE - Cursed Level",null), 16774541, true);
-            var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("CursedMobs");
-            msgBox.icon(Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size));
+            var truelleData: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("CursedMobs");
+            msgBox.icon(Assets.truelleIcons.sub(truelleData.tile.x * truelleData.tile.size, truelleData.tile.y * truelleData.tile.size, truelleData.tile.size, truelleData.tile.size));
             msgBox.text("", null);
             msgBox.text(Lang.t.get("U35_CURSED_LEVEL_POPUP_LINE1 - This level is cursed!",null), null);
             msgBox.text(Lang.t.get("U35_CURSED_LEVEL_POPUP_LINE2 - Cursed mobs will appear in it.",null), null);
@@ -380,8 +380,8 @@ class Exit extends en.Interactive {
                             }
                             var value2: Float;
                             value2 = propsCount3 * value;
-                            var value3: Float = (Type.typeof(propsCount2[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
-                            count = value3;
+                            var count2: Float = (Type.typeof(propsCount2[0]) == Type.ValueType.TInt ? Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) : value2);
+                            count = count2;
                         }
                     } else {
                         if (flag) {
@@ -443,21 +443,21 @@ class Exit extends en.Interactive {
             if (flag3) {
                 flag4 = true;
             } else {
-                var get2: String;
-                get2 = Lang.t.get("Nécessite le DLC ::dlcName::", { _dlcName: tool.DLC.getDLCName(id) });
-                var get3: String;
-                get3 = Lang.t.get("Aller sur la boutique || PC terminology for Shop", null);
+                var label: String;
+                label = Lang.t.get("Nécessite le DLC ::dlcName::", { _dlcName: tool.DLC.getDLCName(id) });
+                var label2: String;
+                label2 = Lang.t.get("Aller sur la boutique || PC terminology for Shop", null);
                 var game: pr.Game;
                 game = pr.Game.ME;
                 if (game != null && tool.DLC.canShowStore()) {
                     game.modalPause();
-                    new Confirmation(null, get2, () -> {
+                    new Confirmation(null, label, () -> {
                         game.resume();
                         tool.DLC.showStore(id);
                         return;
-                    }, () -> game.resume(), get3, Lang.t.get("Annuler", null), null);
+                    }, () -> game.resume(), label2, Lang.t.get("Annuler", null), null);
                 } else {
-                    super.popError(get2, null);
+                    super.popError(label, null);
                 }
                 flag4 = false;
             }
@@ -500,8 +500,8 @@ class Exit extends en.Interactive {
                                 lLevel = l.level;
                                 var user2: User = (this._level == null ? null : this._level.game.user);
                                 var cur: Float = (cast user2.userStats.incentivizedBiomesStats : haxe.Constraints.IMap<String, Float>).get(l.level);
-                                var value5: Float = cur + (l.level == this.destLevel ? probDelta : -probDelta);
-                                var clamped: Float = libs.MLib.fclamp(value5, 0.0, 1.0);
+                                var x: Float = cur + (l.level == this.destLevel ? probDelta : -probDelta);
+                                var clamped: Float = libs.MLib.fclamp(x, 0.0, 1.0);
                                 userStatsIncentivizedBiomesStats.set(lLevel, clamped);
                             }
                         }
@@ -606,30 +606,30 @@ class Exit extends en.Interactive {
                 }
             }
         }
-        var flag: Bool;
+        var inRange: Bool;
         if (!this.locked && (!this._level.game.isTraining() || this._level.map.id == "TrainingDojo") && (!this._level.game.isBossRush() || this._level.map.id == "BossRushHUB" || !this._level.game.bossRush.hasBossRemaining(null))) {
-            flag = false;
+            inRange = false;
         } else {
             var gameHero: en.Hero = this._level.game.hero;
-            var value: Float;
+            var dist: Float;
             if (gameHero == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (gameHero == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            flag = value <= 10.0;
+            inRange = dist <= 10.0;
         }
-        if (flag && !this.cd.hasSetS("closeOnce", 99999.0, false)) {
+        if (inRange && !this.cd.hasSetS("closeOnce", 99999.0, false)) {
             this.close();
         }
         if (!this.locked && this.destLevel != null) {

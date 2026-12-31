@@ -44,11 +44,11 @@ class BG extends h2d.Layers {
         if (value == null) {
             value = 1.0;
         }
-        var n: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
-        bgBlackColor.x = (n >> 16 & 255) / 255.0;
-        bgBlackColor.y = (n >> 8 & 255) / 255.0;
-        bgBlackColor.z = (n & 255) / 255.0;
-        bgBlackColor.w = (n >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 0;
+        bgBlackColor.x = (color >> 16 & 255) / 255.0;
+        bgBlackColor.y = (color >> 8 & 255) / 255.0;
+        bgBlackColor.z = (color & 255) / 255.0;
+        bgBlackColor.w = (color >>> 24) / 255.0;
         var alphaBlack2: Float;
         if (biome != null) {
             alphaBlack2 = biome.uiProps.alphaBlack;
@@ -138,11 +138,11 @@ class BG extends h2d.Layers {
         if (value2 == null) {
             value2 = 1.0;
         }
-        var n4: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 0;
-        botGradientColor.x = (n4 >> 16 & 255) / 255.0;
-        botGradientColor.y = (n4 >> 8 & 255) / 255.0;
-        botGradientColor.z = (n4 & 255) / 255.0;
-        botGradientColor.w = (n4 >>> 24) / 255.0;
+        var color2: Int = Std.int(cast(value2, Float) * 255.0) << 24 | 0;
+        botGradientColor.x = (color2 >> 16 & 255) / 255.0;
+        botGradientColor.y = (color2 >> 8 & 255) / 255.0;
+        botGradientColor.z = (color2 & 255) / 255.0;
+        botGradientColor.w = (color2 >>> 24) / 255.0;
         this.botGradient.alpha = ((biome != null ? biome.uiProps.alphaGradientBot : 0.2));
         super.addChildAt(this.botGradient, 0);
         if (lines) {

@@ -54,18 +54,18 @@ class RunicZDoor extends en.inter.ZDoor {
         this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         if (this.neededRunes > 0) {
             var assetsCommon: SpriteLib = Assets.common;
-            var n: Int = this.neededRunes - 1;
+            var prevNeededRunes: Int = this.neededRunes - 1;
             var assetsCommon2: SpriteLib = Assets.common;
             var zero: Int = 0;
             if (zero < 0 || !assetsCommon2.groups.exists("smallDoorMeta") || (assetsCommon2.groups.get("smallDoorMeta") : LibGroup).frames.length <= zero) {
                 throw "Unknown group " + "smallDoorMeta";
             }
-            var n2: Int = (assetsCommon2.groups.get("smallDoorMeta") : LibGroup).frames.length - 1;
+            var prevFrameCount: Int = (assetsCommon2.groups.get("smallDoorMeta") : LibGroup).frames.length - 1;
             var n3: Int;
-            if (n < 0) {
+            if (prevNeededRunes < 0) {
                 n3 = 0;
             } else {
-                n3 = (n2 < n ? n2 : n);
+                n3 = (prevFrameCount < prevNeededRunes ? prevFrameCount : prevNeededRunes);
             }
             var n4: Null<Int> = n3;
             var centerFactorX: Null<Float> = cast 1;

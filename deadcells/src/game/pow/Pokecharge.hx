@@ -34,48 +34,48 @@ class Pokecharge extends Power {
                 } else {
                     var ownerCx: Float;
                     ownerCx = owner.cx;
-                    var n: Int;
-                    n = Std.int((ownerCx + owner.xr) * 24.0 / 24.0);
+                    var cx: Int;
+                    cx = Std.int((ownerCx + owner.xr) * 24.0 / 24.0);
                     var ownerCy2: Float;
                     ownerCy2 = owner.cy;
                     var value: Float;
                     value = (ownerCy2 + owner.yr) * 24.0;
-                    var n2: Int;
-                    n2 = Std.int((value - owner.hei * 0.5) / 24.0);
+                    var cy: Int;
+                    cy = Std.int((value - owner.hei * 0.5) / 24.0);
                     var cx5: Float;
                     cx5 = item6.cx;
-                    var n3: Int;
-                    n3 = Std.int((cx5 + item6.xr) * 24.0 / 24.0);
+                    var cx2: Int;
+                    cx2 = Std.int((cx5 + item6.xr) * 24.0 / 24.0);
                     var cy5: Float;
                     cy5 = item6.cy;
                     var value2: Float;
                     value2 = (cy5 + item6.yr) * 24.0;
-                    var n4: Int;
-                    n4 = Std.int((value2 - item6.hei * 0.5) / 24.0);
+                    var cy2: Int;
+                    cy2 = Std.int((value2 - item6.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n5: Int;
-                        n5 = n;
+                        n5 = cx;
                         var n6: Int;
-                        n6 = n2;
+                        n6 = cy;
                         var n7: Int;
-                        n7 = n3;
+                        n7 = cx2;
                         var n8: Int;
-                        n8 = n4;
+                        n8 = cy2;
                         var levelMap2: LevelMap = (owner._level == null ? null : owner._level.map);
                         var flag4: Bool;
-                        flag4 = (n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei) && (!(levelMap2.hasColl(n, n2) && levelMap2.collisions[n + n2 * levelMap2.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (owner._level == null ? null : owner._level.map); n >= 0 && n < probeMap.wid && n2 >= 0 && n2 < probeMap.hei && (probeMap.collisions[n + n2 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n, n2 + 1)) || ({ var probeY: Int = n2 - 1; n >= 0 && n < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n + probeY * probeMap.wid] & 512 != 0; }))); }));
+                        flag4 = (cx >= 0 && cx < levelMap2.wid && cy >= 0 && cy < levelMap2.hei) && (!(levelMap2.hasColl(cx, cy) && levelMap2.collisions[cx + cy * levelMap2.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (owner._level == null ? null : owner._level.map); cx >= 0 && cx < probeMap.wid && cy >= 0 && cy < probeMap.hei && (probeMap.collisions[cx + cy * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx, cy + 1)) || ({ var probeY: Int = cy - 1; cx >= 0 && cx < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx + probeY * probeMap.wid] & 512 != 0; }))); }));
                         var flag5: Bool;
                         if (!flag4) {
                             var levelMap3: LevelMap = (owner._level == null ? null : owner._level.map);
                             var pickLimit2: Int;
                             pickLimit2 = cast(pickLimit, Int);
-                            var n9: Int;
-                            n9 = n + n2 * levelMap3.wid;
-                            if (n9 >= levelMap3.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = cx + cy * levelMap3.wid;
+                            if (cellIdx >= levelMap3.fastSpots.length) {
                                 flag5 = false;
                             } else {
                                 var fastSpot: SpotFlags;
-                                fastSpot = levelMap3.fastSpots[n9];
+                                fastSpot = levelMap3.fastSpots[cellIdx];
                                 if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag5 = true; } else { flag5 = false; }
                             }
                         } else {
@@ -85,19 +85,19 @@ class Pokecharge extends Power {
                         if (flag5) {
                             var levelMap4: LevelMap = (owner._level == null ? null : owner._level.map);
                             var flag7: Bool;
-                            flag7 = (n3 >= 0 && n3 < levelMap4.wid && n4 >= 0 && n4 < levelMap4.hei) && (!(levelMap4.hasColl(n3, n4) && levelMap4.collisions[n3 + n4 * levelMap4.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (owner._level == null ? null : owner._level.map); n3 >= 0 && n3 < probeMap.wid && n4 >= 0 && n4 < probeMap.hei && (probeMap.collisions[n3 + n4 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(n3, n4 + 1)) || ({ var probeY: Int = n4 - 1; n3 >= 0 && n3 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[n3 + probeY * probeMap.wid] & 512 != 0; }))); }));
+                            flag7 = (cx2 >= 0 && cx2 < levelMap4.wid && cy2 >= 0 && cy2 < levelMap4.hei) && (!(levelMap4.hasColl(cx2, cy2) && levelMap4.collisions[cx2 + cy2 * levelMap4.wid] & 4 == 0)) || (pickFlag && ({ var probeMap: LevelMap = (owner._level == null ? null : owner._level.map); cx2 >= 0 && cx2 < probeMap.wid && cy2 >= 0 && cy2 < probeMap.hei && (probeMap.collisions[cx2 + cy2 * probeMap.wid] & 8 != 0 && (!(probeMap.hasColl(cx2, cy2 + 1)) || ({ var probeY: Int = cy2 - 1; cx2 >= 0 && cx2 < probeMap.wid && probeY >= 0 && probeY < probeMap.hei && probeMap.collisions[cx2 + probeY * probeMap.wid] & 512 != 0; }))); }));
                             var flag8: Bool;
                             if (!flag7) {
                                 var levelMap5: LevelMap = (owner._level == null ? null : owner._level.map);
                                 var pickLimit3: Int;
                                 pickLimit3 = cast(pickLimit, Int);
-                                var n10: Int;
-                                n10 = n3 + n4 * levelMap5.wid;
-                                if (n10 >= levelMap5.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = cx2 + cy2 * levelMap5.wid;
+                                if (cellIdx >= levelMap5.fastSpots.length) {
                                     flag8 = false;
                                 } else {
                                     var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap5.fastSpots[n10];
+                                    fastSpot2 = levelMap5.fastSpots[cellIdx];
                                     if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag8 = true; } else { flag8 = false; }
                                 }
                             } else {
@@ -110,21 +110,21 @@ class Pokecharge extends Power {
                         if (flag6) {
                             flag3 = false;
                         } else {
-                            var n11: Int;
-                            n11 = n4 - n2;
-                            var n12: Int;
-                            n12 = n3 - n;
-                            var n13: Int;
-                            n13 = (n11 < 0 ? -n11 : n11);
-                            var n14: Int;
-                            n14 = (n12 < 0 ? -n12 : n12);
-                            var flag9: Bool;
-                            flag9 = n13 > n14;
-                            if (flag9) {
-                                n5 = n2;
-                                n6 = n;
-                                n7 = n4;
-                                n8 = n3;
+                            var dy: Int;
+                            dy = cy2 - cy;
+                            var dx: Int;
+                            dx = cx2 - cx;
+                            var absDy: Int;
+                            absDy = (dy < 0 ? -dy : dy);
+                            var absDx: Int;
+                            absDx = (dx < 0 ? -dx : dx);
+                            var steep: Bool;
+                            steep = absDy > absDx;
+                            if (steep) {
+                                n5 = cy;
+                                n6 = cx;
+                                n7 = cy2;
+                                n8 = cx2;
                             }
                             if (n7 < n5) {
                                 var n15: Int;
@@ -136,22 +136,22 @@ class Pokecharge extends Power {
                                 n6 = n8;
                                 n8 = n16;
                             }
-                            var n17: Int;
-                            n17 = n7 - n5;
-                            var n18: Int;
-                            n18 = n8 - n6;
-                            var n19: Int;
-                            var n20: Int = (n18 < 0 ? -n18 : n18);
-                            n19 = Math.floor(n20);
+                            var diff: Int;
+                            diff = n7 - n5;
+                            var diff2: Int;
+                            diff2 = n8 - n6;
+                            var absDiff2: Int;
+                            var absDiff: Int = (diff2 < 0 ? -diff2 : diff2);
+                            absDiff2 = Math.floor(absDiff);
                             var n21: Int;
-                            n21 = Math.floor(n17 / 2.0);
+                            n21 = Math.floor(diff / 2.0);
                             var n22: Int;
                             n22 = n6;
                             var n23: Int;
                             n23 = (n6 < n8 ? 1 : -1);
                             var flag10: Bool;
                             flag10 = true;
-                            if (flag9) {
+                            if (steep) {
                                 for (i3 in n5...n7 + 1) {
                                     var levelMap6: LevelMap = (owner._level == null ? null : owner._level.map);
                                     var flag11: Bool;
@@ -161,13 +161,13 @@ class Pokecharge extends Power {
                                         var levelMap7: LevelMap = (owner._level == null ? null : owner._level.map);
                                         var pickLimit4: Int;
                                         pickLimit4 = cast(pickLimit, Int);
-                                        var n24: Int;
-                                        n24 = n22 + i3 * levelMap7.wid;
-                                        if (n24 >= levelMap7.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = n22 + i3 * levelMap7.wid;
+                                        if (cellIdx >= levelMap7.fastSpots.length) {
                                             flag12 = false;
                                         } else {
                                             var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap7.fastSpots[n24];
+                                            fastSpot3 = levelMap7.fastSpots[cellIdx];
                                             if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag12 = true; } else { flag12 = false; }
                                         }
                                     } else {
@@ -177,12 +177,12 @@ class Pokecharge extends Power {
                                         flag10 = false;
                                         break;
                                     }
-                                    var n25: Int;
-                                    n25 = n21 - n19;
-                                    n21 = n25;
-                                    if (n25 < 0) {
+                                    var diff2: Int;
+                                    diff2 = n21 - absDiff2;
+                                    n21 = diff2;
+                                    if (diff2 < 0) {
                                         n22 += n23;
-                                        n21 += n17;
+                                        n21 += diff;
                                     }
                                 }
                             } else {
@@ -195,13 +195,13 @@ class Pokecharge extends Power {
                                         var levelMap9: LevelMap = (owner._level == null ? null : owner._level.map);
                                         var pickLimit5: Int;
                                         pickLimit5 = cast(pickLimit, Int);
-                                        var n26: Int;
-                                        n26 = i4 + n22 * levelMap9.wid;
-                                        if (n26 >= levelMap9.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = i4 + n22 * levelMap9.wid;
+                                        if (cellIdx >= levelMap9.fastSpots.length) {
                                             flag14 = false;
                                         } else {
                                             var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap9.fastSpots[n26];
+                                            fastSpot4 = levelMap9.fastSpots[cellIdx];
                                             if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag14 = true; } else { flag14 = false; }
                                         }
                                     } else {
@@ -211,12 +211,12 @@ class Pokecharge extends Power {
                                         flag10 = false;
                                         break;
                                     }
-                                    var n27: Int;
-                                    n27 = n21 - n19;
-                                    n21 = n27;
-                                    if (n27 < 0) {
+                                    var diff2: Int;
+                                    diff2 = n21 - absDiff2;
+                                    n21 = diff2;
+                                    if (diff2 < 0) {
                                         n22 += n23;
-                                        n21 += n17;
+                                        n21 += diff;
                                     }
                                 }
                             }
@@ -224,32 +224,32 @@ class Pokecharge extends Power {
                         }
                     } else {
                         var n28: Int;
-                        n28 = n;
+                        n28 = cx;
                         var n29: Int;
-                        n29 = n2;
+                        n29 = cy;
                         var n30: Int;
-                        n30 = n3;
+                        n30 = cx2;
                         var n31: Int;
-                        n31 = n4;
+                        n31 = cy2;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner.isPositionEmptyWithoutOneWay : owner.isPositionEmpty);
-                        if (!(isPositionEmptyWithoutOneWay(n, n2) && isPositionEmptyWithoutOneWay(n3, n4))) {
+                        if (!(isPositionEmptyWithoutOneWay(cx, cy) && isPositionEmptyWithoutOneWay(cx2, cy2))) {
                             flag3 = false;
                         } else {
-                            var n32: Int;
-                            n32 = n4 - n2;
-                            var n33: Int;
-                            n33 = n3 - n;
-                            var n34: Int;
-                            n34 = (n32 < 0 ? -n32 : n32);
-                            var n35: Int;
-                            n35 = (n33 < 0 ? -n33 : n33);
-                            var flag15: Bool;
-                            flag15 = n34 > n35;
-                            if (flag15) {
-                                n28 = n2;
-                                n29 = n;
-                                n30 = n4;
-                                n31 = n3;
+                            var dy: Int;
+                            dy = cy2 - cy;
+                            var dx: Int;
+                            dx = cx2 - cx;
+                            var absDy: Int;
+                            absDy = (dy < 0 ? -dy : dy);
+                            var absDx: Int;
+                            absDx = (dx < 0 ? -dx : dx);
+                            var steep: Bool;
+                            steep = absDy > absDx;
+                            if (steep) {
+                                n28 = cy;
+                                n29 = cx;
+                                n30 = cy2;
+                                n31 = cx2;
                             }
                             if (n30 < n28) {
                                 var n36: Int;
@@ -261,51 +261,51 @@ class Pokecharge extends Power {
                                 n29 = n31;
                                 n31 = n37;
                             }
-                            var n38: Int;
-                            n38 = n30 - n28;
-                            var n39: Int;
-                            n39 = n31 - n29;
-                            var n40: Int;
-                            var n41: Int = (n39 < 0 ? -n39 : n39);
-                            n40 = Math.floor(n41);
+                            var diff: Int;
+                            diff = n30 - n28;
+                            var diff2: Int;
+                            diff2 = n31 - n29;
+                            var absDiff2: Int;
+                            var absDiff: Int = (diff2 < 0 ? -diff2 : diff2);
+                            absDiff2 = Math.floor(absDiff);
                             var n42: Int;
-                            n42 = Math.floor(n38 / 2.0);
+                            n42 = Math.floor(diff / 2.0);
                             var n43: Int;
                             n43 = n29;
                             var n44: Int;
                             n44 = (n29 < n31 ? 1 : -1);
                             var flag16: Bool;
                             flag16 = true;
-                            if (flag15) {
+                            if (steep) {
                                 for (i5 in n28...n30 + 1) {
-                                    var flag17: Bool;
-                                    flag17 = isPositionEmptyWithoutOneWay(n43, i5);
-                                    if (!flag17) {
+                                    var isPositionEmptyWithoutOneWay2: Bool;
+                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(n43, i5);
+                                    if (!isPositionEmptyWithoutOneWay2) {
                                         flag16 = false;
                                         break;
                                     }
-                                    var n45: Int;
-                                    n45 = n42 - n40;
-                                    n42 = n45;
-                                    if (n45 < 0) {
+                                    var diff2: Int;
+                                    diff2 = n42 - absDiff2;
+                                    n42 = diff2;
+                                    if (diff2 < 0) {
                                         n43 += n44;
-                                        n42 += n38;
+                                        n42 += diff;
                                     }
                                 }
                             } else {
                                 for (i6 in n28...n30 + 1) {
-                                    var flag18: Bool;
-                                    flag18 = isPositionEmptyWithoutOneWay(i6, n43);
-                                    if (!flag18) {
+                                    var isPositionEmptyWithoutOneWay2: Bool;
+                                    isPositionEmptyWithoutOneWay2 = isPositionEmptyWithoutOneWay(i6, n43);
+                                    if (!isPositionEmptyWithoutOneWay2) {
                                         flag16 = false;
                                         break;
                                     }
-                                    var n46: Int;
-                                    n46 = n42 - n40;
-                                    n42 = n46;
-                                    if (n46 < 0) {
+                                    var diff2: Int;
+                                    diff2 = n42 - absDiff2;
+                                    n42 = diff2;
+                                    if (diff2 < 0) {
                                         n43 += n44;
-                                        n42 += n38;
+                                        n42 += diff;
                                     }
                                 }
                             }
@@ -315,13 +315,13 @@ class Pokecharge extends Power {
                 }
                 var flag19: Bool;
                 if (flag3) {
-                    var value3: Float;
+                    var dist: Float;
                     if (item6 == null) {
-                        value3 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value4: Float;
+                        var distSq: Float;
                         if (item6 == null) {
-                            value4 = 99999.0;
+                            distSq = 99999.0;
                         } else {
                             var ownerCx4: Float;
                             ownerCx4 = owner.cx;
@@ -345,9 +345,9 @@ class Pokecharge extends Power {
                             var value10: Float;
                             value10 = value9 - footOffset2 * item6.hei;
                             var deltaY2: Float = value8 - value10;
-                            value4 = value6 * value6 + deltaY2 * deltaY2;
+                            distSq = value6 * value6 + deltaY2 * deltaY2;
                         }
-                        value3 = Math.sqrt(value4);
+                        dist = Math.sqrt(distSq);
                     }
                     var itemData: Rows.ItemRow2;
                     if (self.item == null) {
@@ -357,7 +357,7 @@ class Pokecharge extends Power {
                         item7 = self.item;
                         itemData = (cast item7.getItemData());
                     }
-                    flag19 = value3 <= cast(itemData.props.distance, Float) * 1.5;
+                    flag19 = dist <= cast(itemData.props.distance, Float) * 1.5;
                 } else {
                     flag19 = false;
                 }
@@ -370,13 +370,13 @@ class Pokecharge extends Power {
             }
         }
         dh.score(function(element2) {
-            var value11: Float;
+            var dist: Float;
             if (element2 == null) {
-                value11 = 99999.0;
+                dist = 99999.0;
             } else {
-                var value12: Float;
+                var distSq: Float;
                 if (element2 == null) {
-                    value12 = 99999.0;
+                    distSq = 99999.0;
                 } else {
                     var ownerCx6: Float;
                     ownerCx6 = owner.cx;
@@ -400,11 +400,11 @@ class Pokecharge extends Power {
                     var value18: Float;
                     value18 = value17 - footOffset * element2.hei;
                     var deltaY: Float = value16 - value18;
-                    value12 = value14 * value14 + deltaY * deltaY;
+                    distSq = value14 * value14 + deltaY * deltaY;
                 }
-                value11 = Math.sqrt(value12);
+                dist = Math.sqrt(distSq);
             }
-            return -value11;
+            return -dist;
         });
         this.target = dh.getBest();
         this.ok = false;
@@ -461,8 +461,8 @@ class Pokecharge extends Power {
                 }
             }
             var owner2: en.Hero = (cast this.owner : en.Hero);
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
-                        owner2.lockControlsS((get3 == null ? 0.0 : get3.frames) / this.cd.baseFps + 0.06);
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("duration"));
+                        owner2.lockControlsS((toolCdInst == null ? 0.0 : toolCdInst.frames) / this.cd.baseFps + 0.06);
             this.owner._level.lAudio.playEventAt(hxd.Res.sfx.active.active_extractor, (owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 0.8, null, null);
         }
     }
@@ -512,21 +512,21 @@ class Pokecharge extends Power {
     public function isTooFar(): Bool {
         var owner: Entity = this.owner;
         var target: en.Mob = this.target;
-        var value: Float;
+        var dist: Float;
         if (target == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (target == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float;
-                value3 = owner.cx + owner.xr - (target.cx + target.xr);
-                var value4: Float;
-                value4 = owner.cy + owner.yr - 0.020833333333333332 * owner.hei - (target.cy + target.yr - 0.020833333333333332 * target.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float;
+                dx = owner.cx + owner.xr - (target.cx + target.xr);
+                var ownerCenterY: Float;
+                ownerCenterY = owner.cy + owner.yr - 0.020833333333333332 * owner.hei - (target.cy + target.yr - 0.020833333333333332 * target.hei);
+                distSq = dx * dx + ownerCenterY * ownerCenterY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
         var itemData: Rows.ItemRow2;
         if (this.item == null) {
@@ -535,7 +535,7 @@ class Pokecharge extends Power {
             var item: tool.InventItem = this.item;
             itemData = (cast item.getItemData());
         }
-        return value > cast(itemData.props.distance, Float);
+        return dist > cast(itemData.props.distance, Float);
     }
 
     public override function fixedUpdate(): Void {
@@ -591,12 +591,12 @@ class Pokecharge extends Power {
         var flag3: Bool;
         if (!this.cd.has("charging")) {
             var cd2: tool.Cooldown = this.cd;
-            var value: Float = 0.12 * this.cd.baseFps;
+            var frames: Float = 0.12 * this.cd.baseFps;
             var flag4: Bool;
             if (cd2.has("fx")) {
                 flag4 = true;
             } else {
-                cd2.setF("fx", value, false);
+                cd2.setF("fx", frames, false);
                 flag4 = false;
             }
             flag3 = !flag4;
@@ -607,10 +607,10 @@ class Pokecharge extends Power {
             var shootX: Float = this.owner.get_shootX();
             var shootY: Float = this.owner.get_shootY();
             var target8: en.Mob = this.target;
-            var value3: Float = (target8.cx + target8.xr) * 24.0;
+            var targetX: Float = (target8.cx + target8.xr) * 24.0;
             var target2: en.Mob = this.target;
-            var value4: Float = (target2.cy + target2.yr) * 24.0 - target2.hei * 0.5;
-            var d: Float = Math.sqrt((shootX - value3) * (shootX - value3) + (shootY - value4) * (shootY - value4));
+            var targetCenterY: Float = (target2.cy + target2.yr) * 24.0 - target2.hei * 0.5;
+            var d: Float = Math.sqrt((shootX - targetX) * (shootX - targetX) + (shootY - targetCenterY) * (shootY - targetCenterY));
             if (this.isTooFar()) {
                 var itemData: Rows.ItemRow2;
                 if (this.item == null) {
@@ -627,9 +627,9 @@ class Pokecharge extends Power {
                 }
             }
             var target3: en.Mob = this.target;
-            var value5: Float = (target3.cy + target3.yr) * 24.0 - target3.hei * 0.5 - this.owner.get_shootY();
+            var dy: Float = (target3.cy + target3.yr) * 24.0 - target3.hei * 0.5 - this.owner.get_shootY();
             var target4: en.Mob = this.target;
-            var a: Float = Math.atan2(value5, (target4.cx + target4.xr) * 24.0 - this.owner.get_shootX());
+            var a: Float = Math.atan2(dy, (target4.cx + target4.xr) * 24.0 - this.owner.get_shootX());
             var c: Int = (this.ok ? 8443688 : 14182761);
             this.owner._level.fx.lightningBolt(this.owner.get_shootX(), this.owner.get_shootY(), this.owner.get_shootX() + Math.cos(a) * d, this.owner.get_shootY() + Math.sin(a) * d, Math.random() * 3.0 * (Std.random(2) * 2 - 1), c, c, 0.8, true, false);
             if (this.ok) {

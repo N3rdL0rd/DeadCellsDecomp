@@ -69,12 +69,12 @@ class QueenRapier extends tool.Cooldown.Weapon {
                 n = (value > 0.0 ? 1 : -1);
                 var value2: Float;
                 value2 = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-                var value3: Float;
+                var absDiff: Float;
                 if (owner2.get_pf() == null) {
-                    value3 = 0.0;
+                    absDiff = 0.0;
                 } else {
-                    var value4: Float;
-                    value4 = owner2.cx + owner2.xr;
+                    var ownerCellX: Float;
+                    ownerCellX = owner2.cx + owner2.xr;
                     var left: Int;
                     if (n == -1) {
                         left = owner2.get_pf().left;
@@ -83,11 +83,11 @@ class QueenRapier extends tool.Cooldown.Weapon {
                         pf = owner2.get_pf();
                         left = pf.left + pf.wid - 1 + 1;
                     }
-                    var value5: Float;
-                    value5 = value4 - left;
-                    value3 = (value5 < 0.0 ? -value5 : value5);
+                    var diff: Float;
+                    diff = ownerCellX - left;
+                    absDiff = (diff < 0.0 ? -diff : diff);
                 }
-                if (value2 < value3) {
+                if (value2 < absDiff) {
                     (cast owner2 : Entity).bump(value, 0.0, true);
                 }
             }
@@ -135,20 +135,20 @@ class QueenRapier extends tool.Cooldown.Weapon {
     }
 
     public function queenStrike(target: Entity, x: Float, y: Float, angle: Float): Void {
-        var flag: Bool;
+        var notTargetAlive: Bool;
         if (target != null && target.life > 0 && !target.destroyed) {
             var targetCd: tool.Cooldown = target.cd;
-            var value: Float = 0.1 * target.cd.baseFps;
+            var frames: Float = 0.1 * target.cd.baseFps;
             if (targetCd.has("queenRapierStrike")) {
-                flag = true;
+                notTargetAlive = true;
             } else {
-                targetCd.setF("queenRapierStrike", value, false);
-                flag = false;
+                targetCd.setF("queenRapierStrike", frames, false);
+                notTargetAlive = false;
             }
         } else {
-            flag = true;
+            notTargetAlive = true;
         }
-        if (flag) {
+        if (notTargetAlive) {
             return;
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
@@ -322,15 +322,15 @@ class QueenRapier extends tool.Cooldown.Weapon {
         p.animXr = 0.5;
         p.animYr = 0.5;
         var rtChannelWeight101: Float = 1.0;
-        var value3: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var value4: Float = value3 + (((color >>> 16) : UInt) - value3) * rtChannelWeight101;
-        p.r = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
-        var value5: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var value6: Float = value5 + (((color >>> 8 & 255) : UInt) - value5) * rtChannelWeight101;
-        p.g = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
-        var value7: Float = (((16777215 : UInt) & 255) : UInt);
-        var value8: Float = value7 + (((color & 255) : UInt) - value7) * rtChannelWeight101;
-        p.b = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
+        var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var mixedRed: Float = red + (((color >>> 16) : UInt) - red) * rtChannelWeight101;
+        p.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+        var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var mixedGreen: Float = green + (((color >>> 8 & 255) : UInt) - green) * rtChannelWeight101;
+        p.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+        var blue: Float = (((16777215 : UInt) & 255) : UInt);
+        var mixedBlue: Float = blue + (((color & 255) : UInt) - blue) * rtChannelWeight101;
+        p.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
         p.rotation = ang;
         if (noFade) {
             p.a = alpha;
@@ -347,15 +347,15 @@ class QueenRapier extends tool.Cooldown.Weapon {
         p.animXr = 1.0;
         p.animYr = 0.5;
         var rtChannelWeight125: Float = 1.0;
-        var value9: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var value10: Float = value9 + (((color >>> 16) : UInt) - value9) * rtChannelWeight125;
-        p.r = Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0))) / 255.0;
-        var value11: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var value12: Float = value11 + (((color >>> 8 & 255) : UInt) - value11) * rtChannelWeight125;
-        p.g = Std.int((value12 > 0.0 ? value12 + 0.5 : (value12 < 0.0 ? value12 - 0.5 : 0.0))) / 255.0;
-        var value13: Float = (((16777215 : UInt) & 255) : UInt);
-        var value14: Float = value13 + (((color & 255) : UInt) - value13) * rtChannelWeight125;
-        p.b = Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) / 255.0;
+        var red2: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var mixedRed2: Float = red2 + (((color >>> 16) : UInt) - red2) * rtChannelWeight125;
+        p.r = Std.int((mixedRed2 > 0.0 ? mixedRed2 + 0.5 : (mixedRed2 < 0.0 ? mixedRed2 - 0.5 : 0.0))) / 255.0;
+        var green2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var mixedGreen2: Float = green2 + (((color >>> 8 & 255) : UInt) - green2) * rtChannelWeight125;
+        p.g = Std.int((mixedGreen2 > 0.0 ? mixedGreen2 + 0.5 : (mixedGreen2 < 0.0 ? mixedGreen2 - 0.5 : 0.0))) / 255.0;
+        var blue2: Float = (((16777215 : UInt) & 255) : UInt);
+        var mixedBlue2: Float = blue2 + (((color & 255) : UInt) - blue2) * rtChannelWeight125;
+        p.b = Std.int((mixedBlue2 > 0.0 ? mixedBlue2 + 0.5 : (mixedBlue2 < 0.0 ? mixedBlue2 - 0.5 : 0.0))) / 255.0;
         p.rotation = ang;
         if (noFade) {
             p.a = alpha;
@@ -372,15 +372,15 @@ class QueenRapier extends tool.Cooldown.Weapon {
         p.animXr = 0.0;
         p.animYr = 0.5;
         var rtChannelWeight149: Float = 1.0;
-        var value15: Float = (((16777215 : UInt) >>> 16) : UInt);
-        var value16: Float = value15 + (((color >>> 16) : UInt) - value15) * rtChannelWeight149;
-        p.r = Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0))) / 255.0;
-        var value17: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        var value18: Float = value17 + (((color >>> 8 & 255) : UInt) - value17) * rtChannelWeight149;
-        p.g = Std.int((value18 > 0.0 ? value18 + 0.5 : (value18 < 0.0 ? value18 - 0.5 : 0.0))) / 255.0;
-        var value19: Float = (((16777215 : UInt) & 255) : UInt);
-        var value20: Float = value19 + (((color & 255) : UInt) - value19) * rtChannelWeight149;
-        p.b = Std.int((value20 > 0.0 ? value20 + 0.5 : (value20 < 0.0 ? value20 - 0.5 : 0.0))) / 255.0;
+        var red3: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var mixedRed3: Float = red3 + (((color >>> 16) : UInt) - red3) * rtChannelWeight149;
+        p.r = Std.int((mixedRed3 > 0.0 ? mixedRed3 + 0.5 : (mixedRed3 < 0.0 ? mixedRed3 - 0.5 : 0.0))) / 255.0;
+        var green3: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var mixedGreen3: Float = green3 + (((color >>> 8 & 255) : UInt) - green3) * rtChannelWeight149;
+        p.g = Std.int((mixedGreen3 > 0.0 ? mixedGreen3 + 0.5 : (mixedGreen3 < 0.0 ? mixedGreen3 - 0.5 : 0.0))) / 255.0;
+        var blue3: Float = (((16777215 : UInt) & 255) : UInt);
+        var mixedBlue3: Float = blue3 + (((color & 255) : UInt) - blue3) * rtChannelWeight149;
+        p.b = Std.int((mixedBlue3 > 0.0 ? mixedBlue3 + 0.5 : (mixedBlue3 < 0.0 ? mixedBlue3 - 0.5 : 0.0))) / 255.0;
         p.rotation = ang;
         if (noFade) {
             p.a = alpha;
@@ -406,26 +406,26 @@ class QueenRapier extends tool.Cooldown.Weapon {
             if (!e.isOnScreen) {
                 continue;
             }
-            var value21: Float = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);
-            if (value21 == 0.0) {
+            var distSq: Float = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);
+            if (distSq == 0.0) {
                 pt = { x: x1, y: y1 };
             } else {
-                var value22: Float = (((e.cx + e.xr) * 24.0 - x1) * (x2 - x1) + ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - y1) * (y2 - y1)) / value21;
+                var value22: Float = (((e.cx + e.xr) * 24.0 - x1) * (x2 - x1) + ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - y1) * (y2 - y1)) / distSq;
                 var value23: Float = (value22 < 0.0 ? 0.0 : (value22 > 1.0 ? 1.0 : value22));
                 pt = { x: x1 + value23 * (x2 - x1), y: y1 + value23 * (y2 - y1) };
             }
-            var value24: Float = (e.cx + e.xr) * 24.0 - pt.x;
-            var value25: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - pt.y;
-            var value26: Float = Math.sqrt(value24 * value24 + value25 * value25);
-            if (e.radius + cast(this.itemInf.props.width, Float) * 24.0 >= value26) {
+            var dx: Float = (e.cx + e.xr) * 24.0 - pt.x;
+            var dy: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - pt.y;
+            var dist: Float = Math.sqrt(dx * dx + dy * dy);
+            if (e.radius + cast(this.itemInf.props.width, Float) * 24.0 >= dist) {
                 var n: Int = Std.int(x2 / 24.0);
                 var n2: Int = Std.int(y2 / 24.0);
                 var n3: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
                 var n4: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
-                var map2: LevelMap = this.owner._level.map;
+                var levelMap2: LevelMap = this.owner._level.map;
                 var levelMap: LevelMap;
                 var flag: Bool;
-                if (!(n >= 0 && n < map2.wid && n2 >= 0 && n2 < map2.hei) || map2.hasColl(n, n2) && map2.collisions[n + n2 * map2.wid] & 4 == 0) {
+                if (!(n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei) || levelMap2.hasColl(n, n2) && levelMap2.collisions[n + n2 * levelMap2.wid] & 4 == 0) {
                         levelMap = this.owner._level.map;
                         if (n >= 0 && n < levelMap.wid && n2 >= 0 && n2 < levelMap.hei) {
                             if (levelMap.collisions[n + n2 * levelMap.wid] & 8 != 0) {
@@ -446,10 +446,10 @@ class QueenRapier extends tool.Cooldown.Weapon {
                     }
                 var flag4: Bool;
                 if (flag) {
-                    var map3: LevelMap = this.owner._level.map;
+                    var levelMap: LevelMap = this.owner._level.map;
                     var levelMap2: LevelMap;
                     var flag2: Bool;
-                    if (!(n3 >= 0 && n3 < map3.wid && n4 >= 0 && n4 < map3.hei) || map3.hasColl(n3, n4) && map3.collisions[n3 + n4 * map3.wid] & 4 == 0) {
+                    if (!(n3 >= 0 && n3 < levelMap.wid && n4 >= 0 && n4 < levelMap.hei) || levelMap.hasColl(n3, n4) && levelMap.collisions[n3 + n4 * levelMap.wid] & 4 == 0) {
                             levelMap2 = this.owner._level.map;
                             if (n3 >= 0 && n3 < levelMap2.wid && n4 >= 0 && n4 < levelMap2.hei) {
                                 if (levelMap2.collisions[n3 + n4 * levelMap2.wid] & 8 != 0) {
@@ -476,11 +476,11 @@ class QueenRapier extends tool.Cooldown.Weapon {
                 if (flag4) {
                     canHitEnnemy = false;
                 } else {
-                    var n5: Int = n4 - n2;
-                    var n6: Int = n3 - n;
-                    var n7: Int = (n5 < 0 ? -n5 : n5);
-                    var n8: Int = (n6 < 0 ? -n6 : n6);
-                    var flag5: Bool = n7 > n8;
+                    var diff: Int = n4 - n2;
+                    var diff2: Int = n3 - n;
+                    var absDiff: Int = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int = (diff2 < 0 ? -diff2 : diff2);
+                    var flag5: Bool = absDiff > absDiff2;
                     if (flag5) {
                         var n9: Int = n;
                         n = n2;
@@ -497,20 +497,20 @@ class QueenRapier extends tool.Cooldown.Weapon {
                         n2 = n4;
                         n4 = n12;
                     }
-                    var value15 = n3 - n;
-                    var n13: Int = n4 - n2;
-                    var n14: Int = (n13 < 0 ? -n13 : n13);
-                    var n15: Int = Math.floor(n14);
-                    var n16: Int = Math.floor(value15 / 2.0);
+                    var diff3 = n3 - n;
+                    var diff4: Int = n4 - n2;
+                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                    var absDiff4: Int = Math.floor(absDiff3);
+                    var n16: Int = Math.floor(diff3 / 2.0);
                     var n17: Int = n2;
                     var n18: Int = (n2 < n4 ? 1 : -1);
-                    var flag3: Bool = true;
+                    var canHitEnnemy2: Bool = true;
                     if (flag5) {
                         for (i in n...(n3 + 1)) {
-                            var map4: LevelMap = this.owner._level.map;
+                            var levelMap: LevelMap = this.owner._level.map;
                             var levelMap3: LevelMap;
         var dataItem: Bool;
-                            if (!(n17 >= 0 && n17 < map4.wid && i >= 0 && i < map4.hei) || map4.hasColl(n17, i) && map4.collisions[n17 + i * map4.wid] & 4 == 0) {
+                            if (!(n17 >= 0 && n17 < levelMap.wid && i >= 0 && i < levelMap.hei) || levelMap.hasColl(n17, i) && levelMap.collisions[n17 + i * levelMap.wid] & 4 == 0) {
                                     levelMap3 = this.owner._level.map;
                                     if (n17 >= 0 && n17 < levelMap3.wid && i >= 0 && i < levelMap3.hei) {
                                         if (levelMap3.collisions[n17 + i * levelMap3.wid] & 8 != 0) {
@@ -530,22 +530,22 @@ class QueenRapier extends tool.Cooldown.Weapon {
                                     dataItem = true;
                                 }
                             if (!dataItem) {
-                                flag3 = false;
+                                canHitEnnemy2 = false;
                                 break;
                             }
-                            var n19: Int = n16 - n15;
-                            n16 = n19;
-                            if (n19 < 0) {
+                            var diff: Int = n16 - absDiff4;
+                            n16 = diff;
+                            if (diff < 0) {
                                 n17 += n18;
-                                n16 += value15;
+                                n16 += diff3;
                             }
                         }
                     } else {
                         for (i2 in n...(n3 + 1)) {
-                            var map5: LevelMap = this.owner._level.map;
+                            var levelMap: LevelMap = this.owner._level.map;
                             var levelMap4: LevelMap;
                             var flag6: Bool;
-                            if (!(i2 >= 0 && i2 < map5.wid && n17 >= 0 && n17 < map5.hei) || map5.hasColl(i2, n17) && map5.collisions[i2 + n17 * map5.wid] & 4 == 0) {
+                            if (!(i2 >= 0 && i2 < levelMap.wid && n17 >= 0 && n17 < levelMap.hei) || levelMap.hasColl(i2, n17) && levelMap.collisions[i2 + n17 * levelMap.wid] & 4 == 0) {
                                     levelMap4 = this.owner._level.map;
                                     if (i2 >= 0 && i2 < levelMap4.wid && n17 >= 0 && n17 < levelMap4.hei) {
                                         if (levelMap4.collisions[i2 + n17 * levelMap4.wid] & 8 != 0) {
@@ -565,18 +565,18 @@ class QueenRapier extends tool.Cooldown.Weapon {
                                     flag6 = true;
                                 }
                             if (!flag6) {
-                                flag3 = false;
+                                canHitEnnemy2 = false;
                                 break;
                             }
-                            var n20: Int = n16 - n15;
-                            n16 = n20;
-                            if (n20 < 0) {
+                            var diff: Int = n16 - absDiff4;
+                            n16 = diff;
+                            if (diff < 0) {
                                 n17 += n18;
-                                n16 += value15;
+                                n16 += diff3;
                             }
                         }
                     }
-                    canHitEnnemy = flag3;
+                    canHitEnnemy = canHitEnnemy2;
                 }
                 if (canHitEnnemy) {
                     this.queenStrike(e, pt.x, pt.y, angle);

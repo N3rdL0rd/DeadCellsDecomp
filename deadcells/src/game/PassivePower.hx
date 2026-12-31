@@ -1,16 +1,16 @@
 // This file has been completely decompiled.
 class PassivePower extends Power {
     public static function create(o: en.Hero, i: tool.InventItem): PassivePower {
-        var enumParam: String;
+        var kindId: String;
         var itemData: Rows.ItemRow2 = (cast i.getItemData());
         if (itemData.group != 0 && itemData.group != 1 && itemData.group != 2 && itemData.group != 3 || !i.hasTag("PassivePower")) {
             throw Std.string(i) + " is not an active or does not have the passivePower tag";
         }
-        enumParam = i.getKindId();
-        if (enumParam == null) {
+        kindId = i.getKindId();
+        if (kindId == null) {
             throw "No constructor for passive power " + Std.string(i);
         }
-        switch (enumParam) {
+        switch (kindId) {
             case "DiverseDeckCatalyst":
                 return new pow.DiverseDeck.DiverseDeckCatalyst(o, i);
             case "DiverseDeckElectro":

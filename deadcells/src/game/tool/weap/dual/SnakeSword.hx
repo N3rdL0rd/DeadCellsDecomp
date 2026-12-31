@@ -39,12 +39,12 @@ class SnakeSwordWeapon extends tool.weap.dual.SnakeSwordBase {
         if (owner2.life > 0 && !owner2.destroyed) {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var absDiff: Float;
             if (owner2.get_pf() == null) {
-                value3 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value4: Float;
-                value4 = owner2.cx + owner2.xr;
+                var ownerCellX: Float;
+                ownerCellX = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
@@ -53,16 +53,16 @@ class SnakeSwordWeapon extends tool.weap.dual.SnakeSwordBase {
                     pf = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float;
-                value5 = value4 - left;
-                value3 = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float;
+                diff = ownerCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value2 < value3) {
+            if (value2 < absDiff) {
                 (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
         var owner3: en.Hero = this.owner;
-        var value6: Float = (owner3.cx + owner3.xr) * 24.0;
+        var ownerX: Float = (owner3.cx + owner3.xr) * 24.0;
         var ownerDir: Float = this.owner.dir;
         var area: tool.Area;
         if (this.areas != null) {
@@ -70,7 +70,7 @@ class SnakeSwordWeapon extends tool.weap.dual.SnakeSwordBase {
         } else {
             area = null;
         }
-        var hitX: Float = value6 + ownerDir * area.widPx;
+        var hitX: Float = ownerX + ownerDir * area.widPx;
         var owner4: en.Hero = this.owner;
         var hitY: Float = (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5;
         return super.onExecute();
@@ -118,12 +118,12 @@ class SnakeSwordWeaponAlt extends tool.weap.dual.SnakeSwordBase {
         if (owner2.life > 0 && !owner2.destroyed) {
             var n: Int = (value > 0.0 ? 1 : -1);
             var value2: Float = 0.5 + (owner2.dx + owner2.bdx + (value < 0.0 ? -value : value)) * 5.0;
-            var value3: Float;
+            var absDiff: Float;
             if (owner2.get_pf() == null) {
-                value3 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value4: Float;
-                value4 = owner2.cx + owner2.xr;
+                var ownerCellX: Float;
+                ownerCellX = owner2.cx + owner2.xr;
                 var left: Int;
                 if (n == -1) {
                     left = owner2.get_pf().left;
@@ -132,16 +132,16 @@ class SnakeSwordWeaponAlt extends tool.weap.dual.SnakeSwordBase {
                     pf = owner2.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float;
-                value5 = value4 - left;
-                value3 = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float;
+                diff = ownerCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value2 < value3) {
+            if (value2 < absDiff) {
                 (cast owner2 : Entity).bump(value, 0.0, true);
             }
         }
         var owner3: en.Hero = this.owner;
-        var value6: Float = (owner3.cx + owner3.xr) * 24.0;
+        var ownerX: Float = (owner3.cx + owner3.xr) * 24.0;
         var ownerDir: Float = this.owner.dir;
         var area: tool.Area;
         if (this.areas != null) {
@@ -149,7 +149,7 @@ class SnakeSwordWeaponAlt extends tool.weap.dual.SnakeSwordBase {
         } else {
             area = null;
         }
-        var hitX: Float = value6 + ownerDir * area.widPx;
+        var hitX: Float = ownerX + ownerDir * area.widPx;
         var owner4: en.Hero = this.owner;
         var hitY: Float = (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5;
         return super.onExecute();
@@ -262,32 +262,32 @@ class SnakeSwordSwap extends tool.Cooldown.Weapon {
                 var kind3: tool.InventItemKind;
                 kind3 = item4.kind;
                 switch (kind3) {
-                    case Weapon(enumParam75):
-                        searchWp2 = enumParam75;
-                    case Active(enumParam76):
-                        searchWp2 = enumParam76;
-                    case Talisman(enumParam77):
-                        searchWp2 = enumParam77;
-                    case BagItem(enumParam78):
-                        searchWp2 = enumParam78;
+                    case Weapon(id):
+                        searchWp2 = id;
+                    case Active(id):
+                        searchWp2 = id;
+                    case Talisman(id):
+                        searchWp2 = id;
+                    case BagItem(id):
+                        searchWp2 = id;
                     case __D_Passive:
                         searchWp2 = null;
-                    case Consumable(enumParam79):
-                        searchWp2 = enumParam79;
-                    case PreciousLoot(enumParam80):
-                        searchWp2 = enumParam80;
-                    case Meta(enumParam81):
-                        searchWp2 = enumParam81;
-                    case Perk(enumParam82):
-                        searchWp2 = enumParam82;
-                    case Skin(enumParam83):
-                        searchWp2 = enumParam83;
-                    case Head(enumParam84):
-                        searchWp2 = enumParam84;
-                    case Aspect(enumParam85):
-                        searchWp2 = enumParam85;
-                    case BossRushStatueUnlock(enumParam86):
-                        searchWp2 = enumParam86;
+                    case Consumable(id):
+                        searchWp2 = id;
+                    case PreciousLoot(id):
+                        searchWp2 = id;
+                    case Meta(id):
+                        searchWp2 = id;
+                    case Perk(id):
+                        searchWp2 = id;
+                    case Skin(id):
+                        searchWp2 = id;
+                    case Head(id):
+                        searchWp2 = id;
+                    case Aspect(id):
+                        searchWp2 = id;
+                    case BossRushStatueUnlock(id):
+                        searchWp2 = id;
                 }
                 item4._itemData = dataItem2.byId.get(searchWp2);
             }

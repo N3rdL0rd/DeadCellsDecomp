@@ -137,7 +137,7 @@ class DiverseDeckLightningBall extends Entity {
         var eYr: Float;
         var value2: Float;
         var eHei: Float;
-        var value3: Float;
+        var fy: Float;
         var nextCx: Int;
         var nextCx2: Float;
         var nextXr: Float;
@@ -150,11 +150,11 @@ class DiverseDeckLightningBall extends Entity {
         super.onTouch(e);
         var eCd: tool.Cooldown = e.cd;
         var n: Int = 352321536 | (this.__uid & 2097151);
-        var value6: Float = 0.1 * e.cd.baseFps;
+        var frames: Float = 0.1 * e.cd.baseFps;
         if (eCd.fastCheck.exists(n)) {
             flag = true;
         } else {
-            eCd._setF(n, value6, false);
+            eCd._setF(n, frames, false);
             flag = false;
         }
         if (flag) {
@@ -207,7 +207,7 @@ class DiverseDeckLightningBall extends Entity {
                 eYr = e.yr;
                 value2 = (eCy2 + e.yr) * 24.0;
                 eHei = e.hei;
-                value3 = value2 - e.hei * 0.5;
+                fy = value2 - e.hei * 0.5;
                 nextCx = next.cx;
                 nextCx2 = next.cx;
                 nextXr = next.xr;
@@ -217,7 +217,7 @@ class DiverseDeckLightningBall extends Entity {
                 nextYr = next.yr;
                 value5 = (nextCy2 + next.yr) * 24.0;
                 nextHei = next.hei;
-                fx2.lightningBoltWhip(value * 24.0, value3, value4 * 24.0, value5 - next.hei * 0.5, 8.0 + Math.random() * 7.0, 16691261, 16777153, true);
+                fx2.lightningBoltWhip(value * 24.0, fy, value4 * 24.0, value5 - next.hei * 0.5, 8.0 + Math.random() * 7.0, 16691261, 16777153, true);
                 e = next;
                 if (!this.doDamage(next)) {
                     break;

@@ -458,29 +458,29 @@ class MonsterDoor extends en.inter.ZDoor {
                 case Purple:
                     installMaskCacheDirty = tool.DLC.installMask & 16 != 0;
             }
-            var flag: Bool;
+            var installMaskCacheDirty2: Bool;
             if (installMaskCacheDirty) {
-                flag = true;
+                installMaskCacheDirty2 = true;
             } else {
-                var get2: String;
-                get2 = Lang.t.get("Nécessite le DLC ::dlcName::", { _dlcName: tool.DLC.getDLCName(id) });
-                var get3: String;
-                get3 = Lang.t.get("Aller sur la boutique || PC terminology for Shop", null);
+                var label: String;
+                label = Lang.t.get("Nécessite le DLC ::dlcName::", { _dlcName: tool.DLC.getDLCName(id) });
+                var label2: String;
+                label2 = Lang.t.get("Aller sur la boutique || PC terminology for Shop", null);
                 var game: pr.Game;
                 game = pr.Game.ME;
                 if (game != null && tool.DLC.canShowStore()) {
                     game.modalPause();
-                    new Confirmation(null, get2, () -> {
+                    new Confirmation(null, label, () -> {
         game.resume();
         tool.DLC.showStore(id);
         return;
-    }, () -> game.resume(), get3, Lang.t.get("Annuler", null), null);
+    }, () -> game.resume(), label2, Lang.t.get("Annuler", null), null);
                 } else {
-                    super.popError(get2, null);
+                    super.popError(label, null);
                 }
-                flag = false;
+                installMaskCacheDirty2 = false;
             }
-            if (!flag) {
+            if (!installMaskCacheDirty2) {
                 return;
             }
             super.enter(by);

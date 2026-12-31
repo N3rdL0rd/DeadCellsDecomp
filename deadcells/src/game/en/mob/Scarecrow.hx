@@ -46,16 +46,16 @@ class Scarecrow extends en.Mob {
     }
 
     public function endDamageSession(): Void {
-        var value: Float = this.lastHit - this.firstHit;
+        var diff: Float = this.lastHit - this.firstHit;
         var value2: Float;
-        if (value > 0.0) {
-            var n: Int = Std.int(value + 0.5);
-            var n2: Int = (n < value ? n + 1 : n);
+        if (diff > 0.0) {
+            var n: Int = Std.int(diff + 0.5);
+            var n2: Int = (n < diff ? n + 1 : n);
             value2 = n2;
         } else {
-            if (value < 0.0) {
-                var n3: Int = Std.int(value - 0.5);
-                var n4: Int = (n3 < value ? n3 + 1 : n3);
+            if (diff < 0.0) {
+                var n3: Int = Std.int(diff - 0.5);
+                var n4: Int = (n3 < diff ? n3 + 1 : n3);
                 value2 = n4;
             } else {
                 value2 = 0.0;
@@ -259,16 +259,16 @@ class Scarecrow extends en.Mob {
             this.firstHit = pr.Game.ME.ftime;
         }
         this.lastHit = pr.Game.ME.ftime;
-        var value: Float = this.lastHit - this.firstHit;
+        var diff: Float = this.lastHit - this.firstHit;
         var value2: Float;
-        if (value > 0.0) {
-            var n: Int = Std.int(value + 0.5);
-            var n2: Int = (n < value ? n + 1 : n);
+        if (diff > 0.0) {
+            var n: Int = Std.int(diff + 0.5);
+            var n2: Int = (n < diff ? n + 1 : n);
             value2 = n2;
         } else {
-            if (value < 0.0) {
-                var n3: Int = Std.int(value - 0.5);
-                var n4: Int = (n3 < value ? n3 + 1 : n3);
+            if (diff < 0.0) {
+                var n3: Int = Std.int(diff - 0.5);
+                var n4: Int = (n3 < diff ? n3 + 1 : n3);
                 value2 = n4;
             } else {
                 value2 = 0.0;

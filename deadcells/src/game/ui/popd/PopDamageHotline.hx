@@ -49,19 +49,19 @@ class PopDamageHotline extends PopDamage {
             textLayer = this.textLayer[i];
             var textX: Float;
             textX = this.text.x;
-            var value: Float;
-            value = 0.5 * (i + 1) * Math.sin(this.jiggle);
+            var dy: Float;
+            dy = 0.5 * (i + 1) * Math.sin(this.jiggle);
             var value2: Float;
-            value2 = Std.int(this.get_pixelScale() * value);
+            value2 = Std.int(this.get_pixelScale() * dy);
             textLayer.x = textX + value2;
             var textLayer2: Text;
             textLayer2 = this.textLayer[i];
             var textY: Float;
             textY = this.text.y;
-            var value3: Float;
-            value3 = 0.5 * (i + 1) * Math.sin(this.jiggle);
+            var dy2: Float;
+            dy2 = 0.5 * (i + 1) * Math.sin(this.jiggle);
             var value4: Float;
-            value4 = Std.int(this.get_pixelScale() * value3);
+            value4 = Std.int(this.get_pixelScale() * dy2);
             textLayer2.y = textY + value4;
         }
     }

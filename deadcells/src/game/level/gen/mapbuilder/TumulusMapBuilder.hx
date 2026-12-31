@@ -78,14 +78,14 @@ class TumulusMapBuilder extends MapBuilder {
         var n: Int = roomHalfWidth + offset;
         var cx: Int;
         for (i in 0...n) {
-            var n2: Int;
-            n2 = roomCenterX - i;
-            cx = n2;
-            if (n2 < 0) {
+            var diff: Int;
+            diff = roomCenterX - i;
+            cx = diff;
+            if (diff < 0) {
                 lx = 0;
                 break;
             }
-            var cellToRoom: Int = (n2 >= 0 && n2 < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.cellToRoom[cx + cy * levelMap.wid] : -1);
+            var cellToRoom: Int = (diff >= 0 && diff < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.cellToRoom[cx + cy * levelMap.wid] : -1);
             if (cellToRoom != -1) {
                 lx = cx + nextToRoomOffset;
                 break;
@@ -94,14 +94,14 @@ class TumulusMapBuilder extends MapBuilder {
         }
         var n3: Int = roomHalfWidth + offset;
         for (i in 0...n3) {
-            var n4: Int;
-            n4 = roomCenterX + i;
-            cx = n4;
-            if (levelMap.wid < n4) {
-                rx = n4 - 1;
+            var cx2: Int;
+            cx2 = roomCenterX + i;
+            cx = cx2;
+            if (levelMap.wid < cx2) {
+                rx = cx2 - 1;
                 break;
             }
-            var cellToRoom2: Int = (n4 >= 0 && n4 < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.cellToRoom[cx + cy * levelMap.wid] : -1);
+            var cellToRoom2: Int = (cx2 >= 0 && cx2 < levelMap.wid && cy >= 0 && cy < levelMap.hei ? levelMap.cellToRoom[cx + cy * levelMap.wid] : -1);
             if (cellToRoom2 != -1) {
                 rx = cx - nextToRoomOffset;
                 break;
@@ -109,8 +109,8 @@ class TumulusMapBuilder extends MapBuilder {
             rx = cx;
         }
         var paddingFFAbove: Int = 1;
-        var n5: Int = rx + 1;
-        for (cx in lx...n5) {
+        var nextRx: Int = rx + 1;
+        for (cx in lx...nextRx) {
             for (ry in 0...fatalFallHeight) {
                 cy = room.y + room.hei + ry;
                 var canPlace: Bool;
@@ -306,25 +306,25 @@ class TumulusMapBuilder extends MapBuilder {
         var metaFlag: Null<Int> = null;
         var visualFlag: Null<Int> = null;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.infos.flagsProps;
-        var flag: Bool;
+        var hasFlag: Bool;
         if (n != null) {
-            flag = infosFlagsProps.genFlags & 1 << cast(n, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags & 1 << cast(n, Int) != 0;
         } else {
             if (lootFlag != null) {
-                flag = infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
             } else {
                 if (gameplayFlag != null) {
-                    flag = infosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
                 } else {
                     if (metaFlag != null) {
-                        flag = infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
                     } else {
-                        flag = visualFlag == null || infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
+                        hasFlag = visualFlag == null || infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
                     }
                 }
             }
         }
-        if (flag && !this.isSubLevel(dat)) {
+        if (hasFlag && !this.isSubLevel(dat)) {
             for (cx in 0...dat.wid) {
                 for (cy in 0...dat.hei) {
                     dat.setCell(cx, cy, ColType.Invisible);
@@ -344,11 +344,11 @@ class TumulusMapBuilder extends MapBuilder {
             }
         }
         var n2: Int = dat.wid * dat.hei;
-        var list: Array<Bool> = [];
+        var inRoomCells2: Array<Bool> = [];
         if (n2 > 0) {
-            list[n2 - 1] = cast(null, Bool);
+            inRoomCells2[n2 - 1] = cast(null, Bool);
         }
-        var inRoomCells: Array<Bool> = list;
+        var inRoomCells: Array<Bool> = inRoomCells2;
         for (i in 0...inRoomCells.length) {
             inRoomCells[i] = false;
         }

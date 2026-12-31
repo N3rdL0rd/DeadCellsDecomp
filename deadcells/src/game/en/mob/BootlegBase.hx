@@ -103,8 +103,8 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
         super.setAffectS(79, 99999.0);
         super.setAttackTarget(_necro.aTarget);
         var fx2: Fx = this._level.fx;
-        var value: Float = (_necro.cx + _necro.xr) * 24.0;
-        var value2: Float = (_necro.cy + _necro.yr) * 24.0 - _necro.hei * 0.5;
+        var _necroX: Float = (_necro.cx + _necro.xr) * 24.0;
+        var _necroCenterY: Float = (_necro.cy + _necro.yr) * 24.0 - _necro.hei * 0.5;
         var headX: Float = this.get_headX();
         var headY: Float = this.get_headY();
         if (_necro._infos == null) {
@@ -114,7 +114,7 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
         if (_necro._infos == null) {
             _necro._infos = Data.mob.byId.get(_necro.type);
         }
-        fx2.lightningBolt(value, value2, headX, headY, 0.5, cast(glowInnerColor, Int), cast(_necro._infos.glowOuterColor, Int), null, null, null);
+        fx2.lightningBolt(_necroX, _necroCenterY, headX, headY, 0.5, cast(glowInnerColor, Int), cast(_necro._infos.glowOuterColor, Int), null, null, null);
         return this;
     }
 

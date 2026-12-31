@@ -49,9 +49,9 @@ class SpeakingFlyingSword extends Entity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/FlyingSword.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/FlyingSword.atlas");
         var dpRoomMainBack: Int = Const.DP_ROOM_MAIN_BACK;
-        super.initSprite(get2, "idle", 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.FlyingSword0_n));
+        super.initSprite(lib, "idle", 0.5, 0.5, dpRoomMainBack, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.FlyingSword0_n));
         super.setGlowColor(cast((cast Data.item.byId.get("FlyingSword") : Rows.ItemRow2).props.color, Int), (cast Data.item.byId.get("FlyingSword") : Rows.ItemRow2).props.color2, null, null);
         this.spr.get_anim().play("idle", null, null).loop(null);
         this.visible = false;
@@ -106,9 +106,9 @@ class SpeakingFlyingSword extends Entity {
         var ig: ItemGen = new ItemGen(Std.random(999999), false);
         var swordItem: tool.InventItem = tool.InventItem.fromItem("FlyingSword", this._level.map.lootLevel);
         var user: User = (this._level == null ? null : this._level.game.user);
-        var flag: Null<Bool> = null;
-        var n: Null<Int> = null;
-        ig.generateStats(swordItem, user, up, legendary, colorless, flag, n, null);
+        var forceAdvanced: Null<Bool> = null;
+        var retry: Null<Int> = null;
+        ig.generateStats(swordItem, user, up, legendary, colorless, forceAdvanced, retry, null);
         swordItem.addAffix("Colorless");
         this._level.game.hero.inventory.add(swordItem);
         this._level.game.hero.onEquipedItemsChange(true);

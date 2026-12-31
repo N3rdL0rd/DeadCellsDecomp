@@ -79,24 +79,24 @@ class WiggleWhip extends tool.Cooldown.Weapon {
     }
 
     public function isNewAngle(angle: Float): Bool {
-        var value: Float;
+        var diff: Float;
         var value2: Float;
         if (!this.backToNeutral) {
-            value = angle - this.lastAngle;
-            var value3: Float = value / 6.283185307179586;
+            diff = angle - this.lastAngle;
+            var value3: Float = diff / 6.283185307179586;
             value2 = (value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0));
         } else {
             return true;
         }
         var value4: Int = Std.int(value2);
         var value5: Float;
-        if (value < -3.141592653589793) {
-            value5 = value - value4 * 6.283185307179586;
+        if (diff < -3.141592653589793) {
+            value5 = diff - value4 * 6.283185307179586;
         } else {
-            if (value > 3.141592653589793) {
-                value5 = value - value4 * 6.283185307179586;
+            if (diff > 3.141592653589793) {
+                value5 = diff - value4 * 6.283185307179586;
             } else {
-                value5 = value;
+                value5 = diff;
             }
         }
         return Math.abs(value5) > Math.PI / 3.0;
@@ -121,16 +121,16 @@ class WiggleWhip extends tool.Cooldown.Weapon {
         this.lastBoulderPosY = this.getBoulderPosY();
         if (applyInfluences) {
             var ownerController: tool.Controller.ControllerAccess = this.owner.controller;
-            var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = ownerController.getMovementSticks(null);
             var leftDeadZone2: Null<Float> = ownerController.leftDeadZone;
-            var axisValue: Float = ownerController.axisValue(11, 13, movementSticks, leftDeadZone2, n);
+            var axisValue: Float = ownerController.axisValue(11, 13, movementSticks, leftDeadZone2, scale);
             var lx: Float = axisValue;
             var ownerController2: tool.Controller.ControllerAccess = this.owner.controller;
-            var n2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            var scale2: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = ownerController2.getMovementSticks(true);
             var leftDeadZone3: Null<Float> = ownerController2.leftDeadZone;
-            var axisValue2: Float = ownerController2.axisValue(12, 10, movementSticks2, leftDeadZone3, n2);
+            var axisValue2: Float = ownerController2.axisValue(12, 10, movementSticks2, leftDeadZone3, scale2);
             var ly: Float = -axisValue2;
             var intensity: Float = lx * lx + ly * ly;
             var angle: Float = Math.atan2(ly, lx);
@@ -214,18 +214,18 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                 var rtBody = this;
                 var chainDx2: Float;
                 chainDx2 = rtBody.chainDx;
-                var value2: Float;
-                value2 = Math.cos(bounceAngle);
+                var cosVal: Float;
+                cosVal = Math.cos(bounceAngle);
                 var chainDy2: Float;
                 chainDy2 = this.chainDy;
-                rtBody.chainDx = chainDx2 + value2 * (chainDy2 < 0.0 ? -chainDy2 : chainDy2) * this.bouncePct;
+                rtBody.chainDx = chainDx2 + cosVal * (chainDy2 < 0.0 ? -chainDy2 : chainDy2) * this.bouncePct;
                 var chainDy3: Float;
                 chainDy3 = rtBody.chainDy;
-                var value3: Float;
-                value3 = Math.sin(bounceAngle);
+                var sinVal: Float;
+                sinVal = Math.sin(bounceAngle);
                 var chainDx3: Float;
                 chainDx3 = this.chainDx;
-                rtBody.chainDy = chainDy3 + value3 * (chainDx3 < 0.0 ? -chainDx3 : chainDx3) * this.bouncePct;
+                rtBody.chainDy = chainDy3 + sinVal * (chainDx3 < 0.0 ? -chainDx3 : chainDx3) * this.bouncePct;
             } else {
                 var p2x: Float;
                 p2x = Math.cos(2.0 * currentAngle - ancientAngle) * oldR;
@@ -387,20 +387,20 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                 tick *= eCd2.baseFps;
                 var frames: Float;
                 frames = Math.ffloor(tick * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.ToolCdInst;
-                get2 = eCd.fastCheck.get(eCd.key("WiggleChainHit"));
-                if (get2 != null && frames < get2.frames && false) {
+                var toolCdInst: tool.Cooldown.ToolCdInst;
+                toolCdInst = eCd.fastCheck.get(eCd.key("WiggleChainHit"));
+                if (toolCdInst != null && frames < toolCdInst.frames && false) {
                     continue;
                 }
-                if (frames <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        eCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        eCd.fastCheck.remove(get2.k);
+                if (frames <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        eCd.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        eCd.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(1356857344, frames);
@@ -451,34 +451,34 @@ class WiggleWhip extends tool.Cooldown.Weapon {
         if (hasColl) {
             flag = (cast owner : Entity).sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || (cast owner : Entity).sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
         } else {
-            var n: Int = Std.int((owner.cx + owner.xr) * 24.0 / 24.0);
-            var n2: Int = Std.int(((owner.cy + owner.yr) * 24.0 - owner.hei * 0.5) / 24.0);
-            var n3: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-            var n4: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
+            var ownerCx: Int = Std.int((owner.cx + owner.xr) * 24.0 / 24.0);
+            var ownerCenterCy: Int = Std.int(((owner.cy + owner.yr) * 24.0 - owner.hei * 0.5) / 24.0);
+            var eCx: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+            var eCenterCy: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
             if (rtLimit != null) {
                 var n5: Int;
-                n5 = n;
+                n5 = ownerCx;
                 var n6: Int;
-                n6 = n2;
+                n6 = ownerCenterCy;
                 var n7: Int;
-                n7 = n3;
+                n7 = eCx;
                 var n8: Int;
-                n8 = n4;
+                n8 = eCenterCy;
                 var levelMap2: LevelMap = (owner._level == null ? null : owner._level.map);
                 var levelMap3: LevelMap;
                 var flag2: Bool;
-                if (!(n >= 0 && n < levelMap2.wid && n2 >= 0 && n2 < levelMap2.hei) || levelMap2.hasColl(n, n2) && levelMap2.collisions[n + n2 * levelMap2.wid] & 4 == 0) {
+                if (!(ownerCx >= 0 && ownerCx < levelMap2.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap2.hei) || levelMap2.hasColl(ownerCx, ownerCenterCy) && levelMap2.collisions[ownerCx + ownerCenterCy * levelMap2.wid] & 4 == 0) {
                     if (rtFlag) {
                         if (owner._level == null) {
                             levelMap3 = null;
                         } else {
                             levelMap3 = owner._level.map;
                         }
-                        if (n >= 0 && n < levelMap3.wid && n2 >= 0 && n2 < levelMap3.hei) {
-                            if (levelMap3.collisions[n + n2 * levelMap3.wid] & 8 != 0) {
-                                if (levelMap3.hasColl(n, n2 + 1)) {
-                                    var rtIndex = n2 - 1;
-                                    flag2 = n >= 0 && n < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[n + (rtIndex) * levelMap3.wid] & 512 != 0;
+                        if (ownerCx >= 0 && ownerCx < levelMap3.wid && ownerCenterCy >= 0 && ownerCenterCy < levelMap3.hei) {
+                            if (levelMap3.collisions[ownerCx + ownerCenterCy * levelMap3.wid] & 8 != 0) {
+                                if (levelMap3.hasColl(ownerCx, ownerCenterCy + 1)) {
+                                    var rtIndex = ownerCenterCy - 1;
+                                    flag2 = ownerCx >= 0 && ownerCx < levelMap3.wid && rtIndex >= 0 && rtIndex < levelMap3.hei && levelMap3.collisions[ownerCx + (rtIndex) * levelMap3.wid] & 512 != 0;
                                 } else {
                                     flag2 = true;
                                 }
@@ -499,13 +499,13 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                     var levelMap4: LevelMap = (owner._level == null ? null : owner._level.map);
                     var rtLimit2: Int;
                     rtLimit2 = cast(rtLimit, Int);
-                    var n9: Int;
-                    n9 = n + n2 * levelMap4.wid;
-                    if (n9 >= levelMap4.fastSpots.length) {
+                    var cellIdx: Int;
+                    cellIdx = ownerCx + ownerCenterCy * levelMap4.wid;
+                    if (cellIdx >= levelMap4.fastSpots.length) {
                         flag3 = false;
                     } else {
                         var fastSpot: SpotFlags;
-                        fastSpot = levelMap4.fastSpots[n9];
+                        fastSpot = levelMap4.fastSpots[cellIdx];
                         if (fastSpot != null && (rtLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << rtLimit2 != 0) { flag3 = true; } else { flag3 = false; }
                     }
                 } else {
@@ -516,18 +516,18 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                     var levelMap5: LevelMap = (owner._level == null ? null : owner._level.map);
                     var levelMap6: LevelMap;
                     var flag5: Bool;
-                    if (!(n3 >= 0 && n3 < levelMap5.wid && n4 >= 0 && n4 < levelMap5.hei) || levelMap5.hasColl(n3, n4) && levelMap5.collisions[n3 + n4 * levelMap5.wid] & 4 == 0) {
+                    if (!(eCx >= 0 && eCx < levelMap5.wid && eCenterCy >= 0 && eCenterCy < levelMap5.hei) || levelMap5.hasColl(eCx, eCenterCy) && levelMap5.collisions[eCx + eCenterCy * levelMap5.wid] & 4 == 0) {
                         if (rtFlag) {
                             if (owner._level == null) {
                                 levelMap6 = null;
                             } else {
                                 levelMap6 = owner._level.map;
                             }
-                            if (n3 >= 0 && n3 < levelMap6.wid && n4 >= 0 && n4 < levelMap6.hei) {
-                                if (levelMap6.collisions[n3 + n4 * levelMap6.wid] & 8 != 0) {
-                                    if (levelMap6.hasColl(n3, n4 + 1)) {
-                                        var rtIndex = n4 - 1;
-                                        flag5 = n3 >= 0 && n3 < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[n3 + (rtIndex) * levelMap6.wid] & 512 != 0;
+                            if (eCx >= 0 && eCx < levelMap6.wid && eCenterCy >= 0 && eCenterCy < levelMap6.hei) {
+                                if (levelMap6.collisions[eCx + eCenterCy * levelMap6.wid] & 8 != 0) {
+                                    if (levelMap6.hasColl(eCx, eCenterCy + 1)) {
+                                        var rtIndex = eCenterCy - 1;
+                                        flag5 = eCx >= 0 && eCx < levelMap6.wid && rtIndex >= 0 && rtIndex < levelMap6.hei && levelMap6.collisions[eCx + (rtIndex) * levelMap6.wid] & 512 != 0;
                                     } else {
                                         flag5 = true;
                                     }
@@ -548,13 +548,13 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                         var levelMap7: LevelMap = (owner._level == null ? null : owner._level.map);
                         var rtLimit3: Int;
                         rtLimit3 = cast(rtLimit, Int);
-                        var n10: Int;
-                        n10 = n3 + n4 * levelMap7.wid;
-                        if (n10 >= levelMap7.fastSpots.length) {
+                        var cellIdx: Int;
+                        cellIdx = eCx + eCenterCy * levelMap7.wid;
+                        if (cellIdx >= levelMap7.fastSpots.length) {
                             flag6 = false;
                         } else {
                             var fastSpot2: SpotFlags;
-                            fastSpot2 = levelMap7.fastSpots[n10];
+                            fastSpot2 = levelMap7.fastSpots[cellIdx];
                             if (fastSpot2 != null && (rtLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << rtLimit3 != 0) { flag6 = true; } else { flag6 = false; }
                         }
                     } else {
@@ -567,21 +567,21 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                 if (flag4) {
                     flag = false;
                 } else {
-                    var n11: Int;
-                    n11 = n4 - n2;
-                    var n12: Int;
-                    n12 = n3 - n;
-                    var n13: Int;
-                    n13 = (n11 < 0 ? -n11 : n11);
-                    var n14: Int;
-                    n14 = (n12 < 0 ? -n12 : n12);
+                    var diff: Int;
+                    diff = eCenterCy - ownerCenterCy;
+                    var diff2: Int;
+                    diff2 = eCx - ownerCx;
+                    var absDiff: Int;
+                    absDiff = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int;
+                    absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                     var flag7: Bool;
-                    flag7 = n13 > n14;
+                    flag7 = absDiff > absDiff2;
                     if (flag7) {
-                        n5 = n2;
-                        n6 = n;
-                        n7 = n4;
-                        n8 = n3;
+                        n5 = ownerCenterCy;
+                        n6 = ownerCx;
+                        n7 = eCenterCy;
+                        n8 = eCx;
                     }
                     if (n7 < n5) {
                         var n15: Int;
@@ -593,15 +593,15 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                         n6 = n8;
                         n8 = n16;
                     }
-                    var n17: Int;
-                    n17 = n7 - n5;
-                    var n18: Int;
-                    n18 = n8 - n6;
-                    var n19: Int;
-                    var n20: Int = (n18 < 0 ? -n18 : n18);
-                    n19 = Math.floor(n20);
+                    var diff3: Int;
+                    diff3 = n7 - n5;
+                    var diff4: Int;
+                    diff4 = n8 - n6;
+                    var absDiff4: Int;
+                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                    absDiff4 = Math.floor(absDiff3);
                     var n21: Int;
-                    n21 = Math.floor(n17 / 2.0);
+                    n21 = Math.floor(diff3 / 2.0);
                     var n22: Int;
                     n22 = n6;
                     var n23: Int;
@@ -647,13 +647,13 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                                 var rtLimit4: Int;
                                 rtLimit4 = cast(rtLimit, Int);
                                 var wid4: Int;
-                                var n25: Int;
-                                n25 = n22 + i * levelMap10.wid;
-                                if (n25 >= levelMap10.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = n22 + i * levelMap10.wid;
+                                if (cellIdx >= levelMap10.fastSpots.length) {
                                     flag10 = false;
                                 } else {
                                     var fastSpot3: SpotFlags;
-                                    fastSpot3 = levelMap10.fastSpots[n25];
+                                    fastSpot3 = levelMap10.fastSpots[cellIdx];
                                     if (fastSpot3 != null && (rtLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << rtLimit4 != 0) { flag10 = true; } else { flag10 = false; }
                                 }
                             } else {
@@ -663,12 +663,12 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                                 flag8 = false;
                                 break;
                             }
-                            var n26: Int;
-                            n26 = n21 - n19;
-                            n21 = n26;
-                            if (n26 < 0) {
+                            var diff: Int;
+                            diff = n21 - absDiff4;
+                            n21 = diff;
+                            if (diff < 0) {
                                 n22 += n23;
-                                n21 += n17;
+                                n21 += diff3;
                             }
                         }
                     } else {
@@ -710,13 +710,13 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                                 var rtLimit5: Int;
                                 rtLimit5 = cast(rtLimit, Int);
                                 var wid7: Int;
-                                var n28: Int;
-                                n28 = i2 + n22 * levelMap13.wid;
-                                if (n28 >= levelMap13.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = i2 + n22 * levelMap13.wid;
+                                if (cellIdx >= levelMap13.fastSpots.length) {
                                     flag12 = false;
                                 } else {
                                     var fastSpot4: SpotFlags;
-                                    fastSpot4 = levelMap13.fastSpots[n28];
+                                    fastSpot4 = levelMap13.fastSpots[cellIdx];
                                     if (fastSpot4 != null && (rtLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << rtLimit5 != 0) { flag12 = true; } else { flag12 = false; }
                                 }
                             } else {
@@ -726,12 +726,12 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                                 flag8 = false;
                                 break;
                             }
-                            var n29: Int;
-                            n29 = n21 - n19;
-                            n21 = n29;
-                            if (n29 < 0) {
+                            var diff: Int;
+                            diff = n21 - absDiff4;
+                            n21 = diff;
+                            if (diff < 0) {
                                 n22 += n23;
-                                n21 += n17;
+                                n21 += diff3;
                             }
                         }
                     }
@@ -739,32 +739,32 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                 }
             } else {
                 var n30: Int;
-                n30 = n;
+                n30 = ownerCx;
                 var n31: Int;
-                n31 = n2;
+                n31 = ownerCenterCy;
                 var n32: Int;
-                n32 = n3;
+                n32 = eCx;
                 var n33: Int;
-                n33 = n4;
+                n33 = eCenterCy;
                 var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (rtFlag ? owner.isPositionEmptyWithoutOneWay : owner.isPositionEmpty);
-                if (!(isPositionEmptyWithoutOneWay(n, n2) && isPositionEmptyWithoutOneWay(n3, n4))) {
+                if (!(isPositionEmptyWithoutOneWay(ownerCx, ownerCenterCy) && isPositionEmptyWithoutOneWay(eCx, eCenterCy))) {
                     flag = false;
                 } else {
-                    var n34: Int;
-                    n34 = n4 - n2;
-                    var n35: Int;
-                    n35 = n3 - n;
-                    var n36: Int;
-                    n36 = (n34 < 0 ? -n34 : n34);
-                    var n37: Int;
-                    n37 = (n35 < 0 ? -n35 : n35);
+                    var diff: Int;
+                    diff = eCenterCy - ownerCenterCy;
+                    var diff2: Int;
+                    diff2 = eCx - ownerCx;
+                    var absDiff: Int;
+                    absDiff = (diff < 0 ? -diff : diff);
+                    var absDiff2: Int;
+                    absDiff2 = (diff2 < 0 ? -diff2 : diff2);
                     var flag13: Bool;
-                    flag13 = n36 > n37;
+                    flag13 = absDiff > absDiff2;
                     if (flag13) {
-                        n30 = n2;
-                        n31 = n;
-                        n32 = n4;
-                        n33 = n3;
+                        n30 = ownerCenterCy;
+                        n31 = ownerCx;
+                        n32 = eCenterCy;
+                        n33 = eCx;
                     }
                     if (n32 < n30) {
                         var n38: Int;
@@ -776,15 +776,15 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                         n31 = n33;
                         n33 = n39;
                     }
-                    var n40: Int;
-                    n40 = n32 - n30;
-                    var n41: Int;
-                    n41 = n33 - n31;
-                    var n42: Int;
-                    var n43: Int = (n41 < 0 ? -n41 : n41);
-                    n42 = Math.floor(n43);
+                    var diff3: Int;
+                    diff3 = n32 - n30;
+                    var diff4: Int;
+                    diff4 = n33 - n31;
+                    var absDiff4: Int;
+                    var absDiff3: Int = (diff4 < 0 ? -diff4 : diff4);
+                    absDiff4 = Math.floor(absDiff3);
                     var n44: Int;
-                    n44 = Math.floor(n40 / 2.0);
+                    n44 = Math.floor(diff3 / 2.0);
                     var n45: Int;
                     n45 = n31;
                     var n46: Int;
@@ -798,12 +798,12 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                                 flag14 = false;
                                 break;
                             }
-                            var n48: Int;
-                            n48 = n44 - n42;
-                            n44 = n48;
-                            if (n48 < 0) {
+                            var diff: Int;
+                            diff = n44 - absDiff4;
+                            n44 = diff;
+                            if (diff < 0) {
                                 n45 += n46;
-                                n44 += n40;
+                                n44 += diff3;
                             }
                         }
                     } else {
@@ -813,12 +813,12 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                                 flag14 = false;
                                 break;
                             }
-                            var n50: Int;
-                            n50 = n44 - n42;
-                            n44 = n50;
-                            if (n50 < 0) {
+                            var diff: Int;
+                            diff = n44 - absDiff4;
+                            n44 = diff;
+                            if (diff < 0) {
                                 n45 += n46;
-                                n44 += n40;
+                                n44 += diff3;
                             }
                         }
                     }
@@ -831,8 +831,8 @@ class WiggleWhip extends tool.Cooldown.Weapon {
         }
         var diffX: Float = chainX - (e.cx + e.xr) * 24.0;
         var diffY: Float = chainY - ((e.cy + e.yr) * 24.0 - e.hei * 0.5);
-        var value: Float = Math.sqrt(diffX * diffX + diffY * diffY);
-        if (chainRadius + e.radius >= value) {
+        var dist: Float = Math.sqrt(diffX * diffX + diffY * diffY);
+        if (chainRadius + e.radius >= dist) {
             return true;
         }
         return false;

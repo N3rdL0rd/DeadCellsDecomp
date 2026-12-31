@@ -43,12 +43,12 @@ class HeadCheckHelper {
         if (tool.HeadCheckHelper.checkUnlocked("BlackHoleBlue")) {
             return false;
         }
-        var list: Array<String> = ([] : Array<String>);
+        var allUpgradesArray2: Array<String> = ([] : Array<String>);
         var varItem: Rows.ItemRow2 = cast Data.item.byId.get("BlackHoleBlue");
         for (linkedItem in (cast varItem.commonProps.linkedItems : Array<{ var item: String; }>)) {
-            list.push(linkedItem.item);
+            allUpgradesArray2.push(linkedItem.item);
         }
-        var allUpgradesArray: Array<String> = list;
+        var allUpgradesArray: Array<String> = allUpgradesArray2;
         for (upgradeItem in allUpgradesArray) {
             if (Cdb.itemHasTag(Data.item.byId.get(upgradeItem), Cdb.META_KEY)) {
                 var user: User = (pr.Game.ME == null ? null : pr.Game.ME.user);

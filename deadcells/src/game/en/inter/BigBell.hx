@@ -292,9 +292,9 @@ class BigBell extends en.Interactive {
         var ball2: HSprite = this.ball;
         var x: Float = this.spr.x + Math.cos(this.bAng + 1.57) * (this.hei + 21.0);
         var sprY: Float = this.spr.y;
-        var value7: Float = Math.sin(this.bAng + 1.57);
+        var sinVal: Float = Math.sin(this.bAng + 1.57);
         ball2.x = x;
-        ball2.y = sprY + value7 * (this.hei + 21.0);
+        ball2.y = sprY + sinVal * (this.hei + 21.0);
         var ball3: HSprite = this.ball;
         ball3.rotation = this.bAng;
     }

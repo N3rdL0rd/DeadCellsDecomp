@@ -43,8 +43,8 @@ class CollectorSaying extends Pkg_ui_Process {
         this.root.addChildAt(this.tf, 1);
         this.box = UIBox.drawBoxCollector(0.0, 0.0, this.padding, this.padding, this.bgColor);
         this.root.addChildAt(this.box, 0);
-        var get2: Int = cast(Text.COLORS.get("CO"), Int);
-        this.tf.set_textColor(get2);
+        var color: Int = cast(Text.COLORS.get("CO"), Int);
+        this.tf.set_textColor(color);
         this.text = str;
         var tf3: Text = this.tf;
         var uMaxWid: Float = this.uMaxWid;

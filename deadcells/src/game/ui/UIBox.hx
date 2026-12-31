@@ -210,11 +210,11 @@ class UIBox extends h2d.Layers {
 
     public function colorizeSG(col: Int): Void {
         var sgColor: h3d.Vector = this.sg.color;
-        var n: Int = Std.int(255.0) << 24 | col;
-        sgColor.x = (n >> 16 & 255) / 255.0;
-        sgColor.y = (n >> 8 & 255) / 255.0;
-        sgColor.z = (n & 255) / 255.0;
-        sgColor.w = (n >>> 24) / 255.0;
+        var color: Int = Std.int(255.0) << 24 | col;
+        sgColor.x = (color >> 16 & 255) / 255.0;
+        sgColor.y = (color >> 8 & 255) / 255.0;
+        sgColor.z = (color & 255) / 255.0;
+        sgColor.w = (color >>> 24) / 255.0;
     }
 
     public function setBG(colBG: Int, alpha: Float = 0.8): Void {

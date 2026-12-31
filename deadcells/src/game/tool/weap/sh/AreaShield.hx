@@ -41,16 +41,16 @@ class AreaShield extends tool.weap.BaseShield {
             if (!Std.is(e, en.Mob)) {
                 continue;
             }
-            var flag: Bool;
+            var inRange: Bool;
             if (e != excluded && e.canBeHitBy(this.owner)) {
                 var owner5: en.Hero = this.owner;
-                var value: Float;
+                var dist: Float;
                 if (e == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (e == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var cx2: Int;
                         cx2 = owner5.cx;
@@ -92,18 +92,18 @@ class AreaShield extends tool.weap.BaseShield {
                         e1Hei = e.hei;
                         var value8: Float;
                         value8 = value7 - 0.020833333333333332 * e.hei;
-                        value2 = value4 * value4 + (value6 - value8) * (value6 - value8);
+                        distSq = value4 * value4 + (value6 - value8) * (value6 - value8);
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
                 var curSkillInf: Rows.StrikeRow = super.get_curSkillInf();
                 var props2: Rows.StrikeRowProps = curSkillInf.props;
-                flag = value <= cast(curSkillInf.props.range, Float);
+                inRange = dist <= cast(curSkillInf.props.range, Float);
             } else {
-                flag = false;
+                inRange = false;
             }
             var flag2: Bool;
-            if (flag) {
+            if (inRange) {
                 var owner6: en.Hero = this.owner;
                 var flag3: Bool;
                 if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
@@ -125,11 +125,11 @@ class AreaShield extends tool.weap.BaseShield {
                 if (flag3) {
                     var e1Cx4: Int;
                     e1Cx4 = e.cx;
-                    var n: Int;
-                    n = e.cx - 1;
+                    var leftECx: Int;
+                    leftECx = e.cx - 1;
                     var e1Cy4: Int;
                     e1Cy4 = e.cy;
-                    flag2 = owner6.sightCheckCase(n, e.cy, (null : Null<Int>)) || owner6.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
+                    flag2 = owner6.sightCheckCase(leftECx, e.cy, (null : Null<Int>)) || owner6.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var cx4: Int;
                     cx4 = owner6.cx;
@@ -137,8 +137,8 @@ class AreaShield extends tool.weap.BaseShield {
                     cx5 = owner6.cx;
                     var xr3: Float;
                     xr3 = owner6.xr;
-                    var n2: Int;
-                    n2 = Std.int((cx5 + owner6.xr) * 24.0 / 24.0);
+                    var cx: Int;
+                    cx = Std.int((cx5 + owner6.xr) * 24.0 / 24.0);
                     var cy4: Int;
                     cy4 = owner6.cy;
                     var cy5: Float;
@@ -157,8 +157,8 @@ class AreaShield extends tool.weap.BaseShield {
                     e1Cx6 = e.cx;
                     var e1Xr2: Float;
                     e1Xr2 = e.xr;
-                    var n4: Int;
-                    n4 = Std.int((e1Cx6 + e.xr) * 24.0 / 24.0);
+                    var cx2: Int;
+                    cx2 = Std.int((e1Cx6 + e.xr) * 24.0 / 24.0);
                     var e1Cy5: Int;
                     e1Cy5 = e.cy;
                     var e1Cy6: Float;
@@ -173,38 +173,38 @@ class AreaShield extends tool.weap.BaseShield {
                     n5 = Std.int((value10 - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n6: Int;
-                        n6 = n2;
+                        n6 = cx;
                         var n7: Int;
                         n7 = n3;
                         var n8: Int;
-                        n8 = n4;
+                        n8 = cx2;
                         var n9: Int;
                         n9 = n5;
                         var levelMap2: LevelMap = (owner6._level == null ? null : owner6._level.map);
                         var levelMap3: LevelMap;
                         var flag4: Bool;
-                        if (n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) {
+                        if (cx >= 0 && cx < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) {
                             var flag5: Bool;
-                            if (n2 >= 0 && n2 < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) {
+                            if (cx >= 0 && cx < levelMap2.wid && n3 >= 0 && n3 < levelMap2.hei) {
                                 var wid3: Int;
                                 wid3 = levelMap2.wid;
-                                flag5 = levelMap2.collisions[n2 + n3 * levelMap2.wid] & 1 != 0;
+                                flag5 = levelMap2.collisions[cx + n3 * levelMap2.wid] & 1 != 0;
                             } else {
                                 flag5 = true;
                             }
                             if (flag5) {
                                 var wid5: Int;
                                 wid5 = levelMap2.wid;
-                                if (levelMap2.collisions[n2 + n3 * levelMap2.wid] & 4 == 0) {
+                                if (levelMap2.collisions[cx + n3 * levelMap2.wid] & 4 == 0) {
                                     if (pickFlag) {
                                         if (owner6._level == null) {
                                             levelMap3 = null;
                                         } else {
                                             levelMap3 = owner6._level.map;
                                         }
-                                        if ((n2 >= 0 && n2 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) && (levelMap3.collisions[n2 + n3 * levelMap3.wid] & 8 != 0)) {
-                                            if (levelMap3.hasColl(n2, n3 + 1)) {
-                                                flag4 = ({ var probeY: Int = n3 - 1; n2 >= 0 && n2 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n2 + probeY * levelMap3.wid] & 512 != 0; });
+                                        if ((cx >= 0 && cx < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) && (levelMap3.collisions[cx + n3 * levelMap3.wid] & 8 != 0)) {
+                                            if (levelMap3.hasColl(cx, n3 + 1)) {
+                                                flag4 = ({ var probeY: Int = n3 - 1; cx >= 0 && cx < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[cx + probeY * levelMap3.wid] & 512 != 0; });
                                             } else {
                                                 flag4 = true;
                                             }
@@ -227,9 +227,9 @@ class AreaShield extends tool.weap.BaseShield {
                                 } else {
                                     levelMap3 = owner6._level.map;
                                 }
-                                if ((n2 >= 0 && n2 < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) && (levelMap3.collisions[n2 + n3 * levelMap3.wid] & 8 != 0)) {
-                                    if (levelMap3.hasColl(n2, n3 + 1)) {
-                                        flag4 = ({ var probeY: Int = n3 - 1; n2 >= 0 && n2 < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[n2 + probeY * levelMap3.wid] & 512 != 0; });
+                                if ((cx >= 0 && cx < levelMap3.wid && n3 >= 0 && n3 < levelMap3.hei) && (levelMap3.collisions[cx + n3 * levelMap3.wid] & 8 != 0)) {
+                                    if (levelMap3.hasColl(cx, n3 + 1)) {
+                                        flag4 = ({ var probeY: Int = n3 - 1; cx >= 0 && cx < levelMap3.wid && probeY >= 0 && probeY < levelMap3.hei && levelMap3.collisions[cx + probeY * levelMap3.wid] & 512 != 0; });
                                     } else {
                                         flag4 = true;
                                     }
@@ -247,15 +247,15 @@ class AreaShield extends tool.weap.BaseShield {
                             pickLimit2 = cast(pickLimit, Int);
                             var wid6: Int;
                             wid6 = levelMap4.wid;
-                            var n10: Int;
-                            n10 = n2 + n3 * levelMap4.wid;
-                            if (n10 >= levelMap4.fastSpots.length) {
+                            var cellIdx: Int;
+                            cellIdx = cx + n3 * levelMap4.wid;
+                            if (cellIdx >= levelMap4.fastSpots.length) {
                                 flag6 = false;
                             } else {
                                 var fastSpots2: Array<SpotFlags>;
                                 fastSpots2 = cast levelMap4.fastSpots;
                                 var fastSpot: SpotFlags;
-                                fastSpot = levelMap4.fastSpots[n10];
+                                fastSpot = levelMap4.fastSpots[cellIdx];
                                 if (fastSpot != null && (pickLimit2 > 31 ? fastSpot.high : fastSpot.low) & 1 << pickLimit2 != 0) { flag6 = true; } else { flag6 = false; }
                             }
                         } else {
@@ -266,28 +266,28 @@ class AreaShield extends tool.weap.BaseShield {
                             var levelMap5: LevelMap = (owner6._level == null ? null : owner6._level.map);
                             var levelMap6: LevelMap;
                             var flag8: Bool;
-                            if (n4 >= 0 && n4 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) {
+                            if (cx2 >= 0 && cx2 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) {
                                 var flag9: Bool;
-                                if (n4 >= 0 && n4 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) {
+                                if (cx2 >= 0 && cx2 < levelMap5.wid && n5 >= 0 && n5 < levelMap5.hei) {
                                     var wid7: Int;
                                     wid7 = levelMap5.wid;
-                                    flag9 = levelMap5.collisions[n4 + n5 * levelMap5.wid] & 1 != 0;
+                                    flag9 = levelMap5.collisions[cx2 + n5 * levelMap5.wid] & 1 != 0;
                                 } else {
                                     flag9 = true;
                                 }
                                 if (flag9) {
                                     var wid8: Int;
                                     wid8 = levelMap5.wid;
-                                    if (levelMap5.collisions[n4 + n5 * levelMap5.wid] & 4 == 0) {
+                                    if (levelMap5.collisions[cx2 + n5 * levelMap5.wid] & 4 == 0) {
                                         if (pickFlag) {
                                             if (owner6._level == null) {
                                                 levelMap6 = null;
                                             } else {
                                                 levelMap6 = owner6._level.map;
                                             }
-                                            if ((n4 >= 0 && n4 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) && (levelMap6.collisions[n4 + n5 * levelMap6.wid] & 8 != 0)) {
-                                                if (levelMap6.hasColl(n4, n5 + 1)) {
-                                                    flag8 = ({ var probeY: Int = n5 - 1; n4 >= 0 && n4 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n4 + probeY * levelMap6.wid] & 512 != 0; });
+                                            if ((cx2 >= 0 && cx2 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) && (levelMap6.collisions[cx2 + n5 * levelMap6.wid] & 8 != 0)) {
+                                                if (levelMap6.hasColl(cx2, n5 + 1)) {
+                                                    flag8 = ({ var probeY: Int = n5 - 1; cx2 >= 0 && cx2 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[cx2 + probeY * levelMap6.wid] & 512 != 0; });
                                                 } else {
                                                     flag8 = true;
                                                 }
@@ -310,9 +310,9 @@ class AreaShield extends tool.weap.BaseShield {
                                     } else {
                                         levelMap6 = owner6._level.map;
                                     }
-                                    if ((n4 >= 0 && n4 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) && (levelMap6.collisions[n4 + n5 * levelMap6.wid] & 8 != 0)) {
-                                        if (levelMap6.hasColl(n4, n5 + 1)) {
-                                            flag8 = ({ var probeY: Int = n5 - 1; n4 >= 0 && n4 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[n4 + probeY * levelMap6.wid] & 512 != 0; });
+                                    if ((cx2 >= 0 && cx2 < levelMap6.wid && n5 >= 0 && n5 < levelMap6.hei) && (levelMap6.collisions[cx2 + n5 * levelMap6.wid] & 8 != 0)) {
+                                        if (levelMap6.hasColl(cx2, n5 + 1)) {
+                                            flag8 = ({ var probeY: Int = n5 - 1; cx2 >= 0 && cx2 < levelMap6.wid && probeY >= 0 && probeY < levelMap6.hei && levelMap6.collisions[cx2 + probeY * levelMap6.wid] & 512 != 0; });
                                         } else {
                                             flag8 = true;
                                         }
@@ -330,15 +330,15 @@ class AreaShield extends tool.weap.BaseShield {
                                 pickLimit3 = cast(pickLimit, Int);
                                 var wid9: Int;
                                 wid9 = levelMap7.wid;
-                                var n11: Int;
-                                n11 = n4 + n5 * levelMap7.wid;
-                                if (n11 >= levelMap7.fastSpots.length) {
+                                var cellIdx: Int;
+                                cellIdx = cx2 + n5 * levelMap7.wid;
+                                if (cellIdx >= levelMap7.fastSpots.length) {
                                     flag10 = false;
                                 } else {
                                     var fastSpots3: Array<SpotFlags>;
                                     fastSpots3 = cast levelMap7.fastSpots;
                                     var fastSpot2: SpotFlags;
-                                    fastSpot2 = levelMap7.fastSpots[n11];
+                                    fastSpot2 = levelMap7.fastSpots[cellIdx];
                                     if (fastSpot2 != null && (pickLimit3 > 31 ? fastSpot2.high : fastSpot2.low) & 1 << pickLimit3 != 0) { flag10 = true; } else { flag10 = false; }
                                 }
                             } else {
@@ -351,21 +351,21 @@ class AreaShield extends tool.weap.BaseShield {
                         if (flag7) {
                             flag2 = false;
                         } else {
-                            var n12: Int;
-                            n12 = n5 - n3;
-                            var n13: Int;
-                            n13 = n4 - n2;
-                            var n14: Int;
-                            n14 = (n12 < 0 ? -n12 : n12);
-                            var n15: Int;
-                            n15 = (n13 < 0 ? -n13 : n13);
+                            var diff: Int;
+                            diff = n5 - n3;
+                            var dx: Int;
+                            dx = cx2 - cx;
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
+                            var absDx: Int;
+                            absDx = (dx < 0 ? -dx : dx);
                             var flag11: Bool;
-                            flag11 = n14 > n15;
+                            flag11 = absDiff > absDx;
                             if (flag11) {
                                 n6 = n3;
-                                n7 = n2;
+                                n7 = cx;
                                 n8 = n5;
-                                n9 = n4;
+                                n9 = cx2;
                             }
                             if (n8 < n6) {
                                 var n16: Int;
@@ -377,15 +377,15 @@ class AreaShield extends tool.weap.BaseShield {
                                 n7 = n9;
                                 n9 = n17;
                             }
-                            var n18: Int;
-                            n18 = n8 - n6;
-                            var n19: Int;
-                            n19 = n9 - n7;
-                            var n20: Int;
-                            var n21: Int = (n19 < 0 ? -n19 : n19);
-                            n20 = Math.floor(n21);
+                            var diff2: Int;
+                            diff2 = n8 - n6;
+                            var diff3: Int;
+                            diff3 = n9 - n7;
+                            var absDiff3: Int;
+                            var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                            absDiff3 = Math.floor(absDiff2);
                             var n22: Int;
-                            n22 = Math.floor(n18 / 2.0);
+                            n22 = Math.floor(diff2 / 2.0);
                             var n23: Int;
                             n23 = n7;
                             var n24: Int;
@@ -463,15 +463,15 @@ class AreaShield extends tool.weap.BaseShield {
                                         pickLimit4 = cast(pickLimit, Int);
                                         var wid11: Int;
                                         wid11 = levelMap10.wid;
-                                        var n26: Int;
-                                        n26 = n23 + i * levelMap10.wid;
-                                        if (n26 >= levelMap10.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = n23 + i * levelMap10.wid;
+                                        if (cellIdx >= levelMap10.fastSpots.length) {
                                             flag15 = false;
                                         } else {
                                             var fastSpots4: Array<SpotFlags>;
                                             fastSpots4 = cast levelMap10.fastSpots;
                                             var fastSpot3: SpotFlags;
-                                            fastSpot3 = levelMap10.fastSpots[n26];
+                                            fastSpot3 = levelMap10.fastSpots[cellIdx];
                                             if (fastSpot3 != null && (pickLimit4 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << pickLimit4 != 0) { flag15 = true; } else { flag15 = false; }
                                         }
                                     } else {
@@ -481,12 +481,12 @@ class AreaShield extends tool.weap.BaseShield {
                                         flag12 = false;
                                         break;
                                     }
-                                    var n27: Int;
-                                    n27 = n22 - n20;
-                                    n22 = n27;
-                                    if (n27 < 0) {
+                                    var diff: Int;
+                                    diff = n22 - absDiff3;
+                                    n22 = diff;
+                                    if (diff < 0) {
                                         n23 += n24;
-                                        n22 += n18;
+                                        n22 += diff2;
                                     }
                                 }
                             } else {
@@ -560,15 +560,15 @@ class AreaShield extends tool.weap.BaseShield {
                                         pickLimit5 = cast(pickLimit, Int);
                                         var wid14: Int;
                                         wid14 = levelMap13.wid;
-                                        var n29: Int;
-                                        n29 = i2 + n23 * levelMap13.wid;
-                                        if (n29 >= levelMap13.fastSpots.length) {
+                                        var cellIdx: Int;
+                                        cellIdx = i2 + n23 * levelMap13.wid;
+                                        if (cellIdx >= levelMap13.fastSpots.length) {
                                             flag18 = false;
                                         } else {
                                             var fastSpots5: Array<SpotFlags>;
                                             fastSpots5 = cast levelMap13.fastSpots;
                                             var fastSpot4: SpotFlags;
-                                            fastSpot4 = levelMap13.fastSpots[n29];
+                                            fastSpot4 = levelMap13.fastSpots[cellIdx];
                                             if (fastSpot4 != null && (pickLimit5 > 31 ? fastSpot4.high : fastSpot4.low) & 1 << pickLimit5 != 0) { flag18 = true; } else { flag18 = false; }
                                         }
                                     } else {
@@ -578,12 +578,12 @@ class AreaShield extends tool.weap.BaseShield {
                                         flag12 = false;
                                         break;
                                     }
-                                    var n30: Int;
-                                    n30 = n22 - n20;
-                                    n22 = n30;
-                                    if (n30 < 0) {
+                                    var diff: Int;
+                                    diff = n22 - absDiff3;
+                                    n22 = diff;
+                                    if (diff < 0) {
                                         n23 += n24;
-                                        n22 += n18;
+                                        n22 += diff2;
                                     }
                                 }
                             }
@@ -591,30 +591,30 @@ class AreaShield extends tool.weap.BaseShield {
                         }
                     } else {
                         var n31: Int;
-                        n31 = n2;
+                        n31 = cx;
                         var n32: Int;
                         n32 = n3;
                         var n33: Int;
-                        n33 = n4;
+                        n33 = cx2;
                         var n34: Int;
                         n34 = n5;
                         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool) = (pickFlag ? owner6.isPositionEmptyWithoutOneWay : owner6.isPositionEmpty);
-                        if (isPositionEmptyWithoutOneWay(n2, n3) && isPositionEmptyWithoutOneWay(n4, n5)) {
-                            var n35: Int;
-                            n35 = n5 - n3;
-                            var n36: Int;
-                            n36 = n4 - n2;
-                            var n37: Int;
-                            n37 = (n35 < 0 ? -n35 : n35);
-                            var n38: Int;
-                            n38 = (n36 < 0 ? -n36 : n36);
+                        if (isPositionEmptyWithoutOneWay(cx, n3) && isPositionEmptyWithoutOneWay(cx2, n5)) {
+                            var diff: Int;
+                            diff = n5 - n3;
+                            var dx: Int;
+                            dx = cx2 - cx;
+                            var absDiff: Int;
+                            absDiff = (diff < 0 ? -diff : diff);
+                            var absDx: Int;
+                            absDx = (dx < 0 ? -dx : dx);
                             var flag19: Bool;
-                            flag19 = n37 > n38;
+                            flag19 = absDiff > absDx;
                             if (flag19) {
                                 n31 = n3;
-                                n32 = n2;
+                                n32 = cx;
                                 n33 = n5;
-                                n34 = n4;
+                                n34 = cx2;
                             }
                             if (n33 < n31) {
                                 var n39: Int;
@@ -626,15 +626,15 @@ class AreaShield extends tool.weap.BaseShield {
                                 n32 = n34;
                                 n34 = n40;
                             }
-                            var n41: Int;
-                            n41 = n33 - n31;
-                            var n42: Int;
-                            n42 = n34 - n32;
-                            var n43: Int;
-                            var n44: Int = (n42 < 0 ? -n42 : n42);
-                            n43 = Math.floor(n44);
+                            var diff2: Int;
+                            diff2 = n33 - n31;
+                            var diff3: Int;
+                            diff3 = n34 - n32;
+                            var absDiff3: Int;
+                            var absDiff2: Int = (diff3 < 0 ? -diff3 : diff3);
+                            absDiff3 = Math.floor(absDiff2);
                             var n45: Int;
-                            n45 = Math.floor(n41 / 2.0);
+                            n45 = Math.floor(diff2 / 2.0);
                             var n46: Int;
                             n46 = n32;
                             var n47: Int;
@@ -649,12 +649,12 @@ class AreaShield extends tool.weap.BaseShield {
                                         flag20 = false;
                                         break;
                                     }
-                                    var n49: Int;
-                                    n49 = n45 - n43;
-                                    n45 = n49;
-                                    if (n49 < 0) {
+                                    var diff: Int;
+                                    diff = n45 - absDiff3;
+                                    n45 = diff;
+                                    if (diff < 0) {
                                         n46 += n47;
-                                        n45 += n41;
+                                        n45 += diff2;
                                     }
                                 }
                             } else {
@@ -665,12 +665,12 @@ class AreaShield extends tool.weap.BaseShield {
                                         flag20 = false;
                                         break;
                                     }
-                                    var n51: Int;
-                                    n51 = n45 - n43;
-                                    n45 = n51;
-                                    if (n51 < 0) {
+                                    var diff: Int;
+                                    diff = n45 - absDiff3;
+                                    n45 = diff;
+                                    if (diff < 0) {
                                         n46 += n47;
-                                        n45 += n41;
+                                        n45 += diff2;
                                     }
                                 }
                             }
@@ -761,11 +761,11 @@ class AreaShield extends tool.weap.BaseShield {
                     curSkillInf2 = super.get_curSkillInf();
                     var props3: Rows.StrikeRowProps;
                     props3 = curSkillInf2.props;
-                    var value15: Float;
-                    value15 = dir * cast(curSkillInf2.props.bump, Float) * (0.8 + Math.random() * 0.3999999999999999);
+                    var rand: Float;
+                    rand = dir * cast(curSkillInf2.props.bump, Float) * (0.8 + Math.random() * 0.3999999999999999);
                     var random: Float;
                     random = Math.random();
-                    e.bump(value15, -(0.2 + random * 0.09999999999999998), null);
+                    e.bump(rand, -(0.2 + random * 0.09999999999999998), null);
                     var f: Float;
                     f = e.getDiminishingFactor(44, 5, 15, null);
                     if (f > 0.0) {

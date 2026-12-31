@@ -273,11 +273,11 @@ class StatsPanel extends Process {
         if (value8 == null) {
             value8 = 1.0;
         }
-        var n4: Int = Std.int(cast(value8, Float) * 255.0) << 24 | 1383997;
-        gbColor.x = (n4 >> 16 & 255) / 255.0;
-        gbColor.y = (n4 >> 8 & 255) / 255.0;
-        gbColor.z = (n4 & 255) / 255.0;
-        gbColor.w = (n4 >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value8, Float) * 255.0) << 24 | 1383997;
+        gbColor.x = (color >> 16 & 255) / 255.0;
+        gbColor.y = (color >> 8 & 255) / 255.0;
+        gbColor.z = (color & 255) / 255.0;
+        gbColor.w = (color >>> 24) / 255.0;
         var n8: Null<Int> = 0;
         var centerFactorX4: Null<Float> = cast 0;
         var centerFactorY4: Null<Float> = cast 0;
@@ -312,11 +312,11 @@ class StatsPanel extends Process {
         if (value9 == null) {
             value9 = 1.0;
         }
-        var n9: Int = Std.int(cast(value9, Float) * 255.0) << 24 | 1383997;
-        gtColor.x = (n9 >> 16 & 255) / 255.0;
-        gtColor.y = (n9 >> 8 & 255) / 255.0;
-        gtColor.z = (n9 & 255) / 255.0;
-        gtColor.w = (n9 >>> 24) / 255.0;
+        var color2: Int = Std.int(cast(value9, Float) * 255.0) << 24 | 1383997;
+        gtColor.x = (color2 >> 16 & 255) / 255.0;
+        gtColor.y = (color2 >> 8 & 255) / 255.0;
+        gtColor.z = (color2 & 255) / 255.0;
+        gtColor.w = (color2 >>> 24) / 255.0;
         this.fContent = new h2d.Flow(this.contentMask);
         this.fContent.set_isVertical(true);
         this.fContent.onBeforeReflow = () -> {
@@ -578,7 +578,7 @@ class StatsPanel extends Process {
                 default: Data.item.byId.get("Flask4");
             }
             var item4: h2d.Tile = Assets.getItem(item.id);
-            var get4: String = Lang.t.get(item.name, null);
+            var label: String = Lang.t.get(item.name, null);
             var gameplayDesc2: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
             var flow3: h2d.Flow = new h2d.Flow(this.fContent);
             flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
@@ -594,7 +594,7 @@ class StatsPanel extends Process {
             flow4.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
             flow4.set_isVertical(true);
             maxWidth = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap2.tile.width * bitmap2.scaleX - flow3.horizontalSpacing);
-            var makeText4: Text = Assets.makeText(get4, null, true, flow4);
+            var makeText4: Text = Assets.makeText(label, null, true, flow4);
             makeText4.maxWidthWanted = maxWidth;
             makeText4.onResize();
             var makeText5: Text = Assets.makeText(gameplayDesc2, Text.COLORS.get("ST"), false, flow4);
@@ -613,7 +613,7 @@ class StatsPanel extends Process {
                 default: Data.item.byId.get("Money5");
             }
             var item5: h2d.Tile = Assets.getItem(item.id);
-            var get5: String = Lang.t.get(item.name, null);
+            var label: String = Lang.t.get(item.name, null);
             var gameplayDesc3: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
             var flow5: h2d.Flow = new h2d.Flow(this.fContent);
             flow5.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
@@ -629,7 +629,7 @@ class StatsPanel extends Process {
             flow6.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
             flow6.set_isVertical(true);
             maxWidth = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap3.tile.width * bitmap3.scaleX - flow5.horizontalSpacing);
-            var makeText6: Text = Assets.makeText(get5, null, true, flow6);
+            var makeText6: Text = Assets.makeText(label, null, true, flow6);
             makeText6.maxWidthWanted = maxWidth;
             makeText6.onResize();
             var makeText7: Text = Assets.makeText(gameplayDesc3, Text.COLORS.get("ST"), false, flow6);
@@ -645,7 +645,7 @@ class StatsPanel extends Process {
                 item = Data.item.byId.get("Recycling2");
             }
             var item6: h2d.Tile = Assets.getItem(item.id);
-            var get6: String = Lang.t.get(item.name, null);
+            var label: String = Lang.t.get(item.name, null);
             var gameplayDesc4: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
             var flow7: h2d.Flow = new h2d.Flow(this.fContent);
             flow7.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
@@ -661,7 +661,7 @@ class StatsPanel extends Process {
             flow8.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
             flow8.set_isVertical(true);
             maxWidth = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap4.tile.width * bitmap4.scaleX - flow7.horizontalSpacing);
-            var makeText8: Text = Assets.makeText(get6, null, true, flow8);
+            var makeText8: Text = Assets.makeText(label, null, true, flow8);
             makeText8.maxWidthWanted = maxWidth;
             makeText8.onResize();
             var makeText9: Text = Assets.makeText(gameplayDesc4, Text.COLORS.get("ST"), false, flow8);
@@ -698,7 +698,7 @@ class StatsPanel extends Process {
         if (pr.Game.ME.user.itemMeta.hasUnlockedItem("RandomCC")) {
             item = Data.item.byId.get("RandomCC");
             var item7: h2d.Tile = Assets.getItem(item.id);
-            var get7: String = Lang.t.get(item.name, null);
+            var label: String = Lang.t.get(item.name, null);
             var gameplayDesc5: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
             var flow9: h2d.Flow = new h2d.Flow(this.fContent);
             flow9.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
@@ -714,7 +714,7 @@ class StatsPanel extends Process {
             flow10.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
             flow10.set_isVertical(true);
             maxWidthWanted = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap5.tile.width * bitmap5.scaleX - flow9.horizontalSpacing);
-            var makeText10: Text = Assets.makeText(get7, null, true, flow10);
+            var makeText10: Text = Assets.makeText(label, null, true, flow10);
             makeText10.maxWidthWanted = maxWidthWanted;
             makeText10.onResize();
             var makeText11: Text = Assets.makeText(gameplayDesc5, Text.COLORS.get("ST"), false, flow10);
@@ -725,7 +725,7 @@ class StatsPanel extends Process {
         if (pr.Game.ME.user.itemMeta.hasUnlockedItem("RandomBow")) {
             item = Data.item.byId.get("RandomBow");
             var item8: h2d.Tile = Assets.getItem(item.id);
-            var get8: String = Lang.t.get(item.name, null);
+            var label: String = Lang.t.get(item.name, null);
             var gameplayDesc6: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
             var flow11: h2d.Flow = new h2d.Flow(this.fContent);
             flow11.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
@@ -741,7 +741,7 @@ class StatsPanel extends Process {
             flow12.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
             flow12.set_isVertical(true);
             maxWidthWanted = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap6.tile.width * bitmap6.scaleX - flow11.horizontalSpacing);
-            var makeText12: Text = Assets.makeText(get8, null, true, flow12);
+            var makeText12: Text = Assets.makeText(label, null, true, flow12);
             makeText12.maxWidthWanted = maxWidthWanted;
             makeText12.onResize();
             var makeText13: Text = Assets.makeText(gameplayDesc6, Text.COLORS.get("ST"), false, flow12);
@@ -752,7 +752,7 @@ class StatsPanel extends Process {
         if (pr.Game.ME.user.itemMeta.hasUnlockedItem("RandomShield")) {
             item = Data.item.byId.get("RandomShield");
             var item9: h2d.Tile = Assets.getItem(item.id);
-            var get9: String = Lang.t.get(item.name, null);
+            var label: String = Lang.t.get(item.name, null);
             var gameplayDesc7: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
             var flow13: h2d.Flow = new h2d.Flow(this.fContent);
             flow13.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
@@ -768,7 +768,7 @@ class StatsPanel extends Process {
             flow14.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
             flow14.set_isVertical(true);
             maxWidthWanted = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap7.tile.width * bitmap7.scaleX - flow13.horizontalSpacing);
-            var makeText14: Text = Assets.makeText(get9, null, true, flow14);
+            var makeText14: Text = Assets.makeText(label, null, true, flow14);
             makeText14.maxWidthWanted = maxWidthWanted;
             makeText14.onResize();
             var makeText15: Text = Assets.makeText(gameplayDesc7, Text.COLORS.get("ST"), false, flow14);
@@ -803,7 +803,7 @@ class StatsPanel extends Process {
         if (pr.Game.ME.user.itemMeta.hasUnlockedItem("ShopRerolls")) {
             item = Data.item.byId.get("ShopRerolls");
             var item10: h2d.Tile = Assets.getItem(item.id);
-            var get10: String = Lang.t.get(item.name, null);
+            var label: String = Lang.t.get(item.name, null);
             var gameplayDesc8: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
             var flow15: h2d.Flow = new h2d.Flow(this.fContent);
             flow15.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
@@ -817,7 +817,7 @@ class StatsPanel extends Process {
             flow16.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
             flow16.set_isVertical(true);
             var maxWidthWanted2: Int = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap8.tile.width * bitmap8.scaleX - flow15.horizontalSpacing);
-            var makeText16: Text = Assets.makeText(get10, null, true, flow16);
+            var makeText16: Text = Assets.makeText(label, null, true, flow16);
             makeText16.maxWidthWanted = maxWidthWanted2;
             makeText16.onResize();
             var makeText17: Text = Assets.makeText(gameplayDesc8, Text.COLORS.get("ST"), false, flow16);
@@ -827,7 +827,7 @@ class StatsPanel extends Process {
         if (pr.Game.ME.user.itemMeta.hasUnlockedItem("ShopCategories")) {
             item = Data.item.byId.get("ShopCategories");
             var item11: h2d.Tile = Assets.getItem(item.id);
-            var get11: String = Lang.t.get(item.name, null);
+            var label: String = Lang.t.get(item.name, null);
             var gameplayDesc9: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
             var flow17: h2d.Flow = new h2d.Flow(this.fContent);
             flow17.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
@@ -841,7 +841,7 @@ class StatsPanel extends Process {
             flow18.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
             flow18.set_isVertical(true);
             var maxWidthWanted3: Int = Std.int((cast(this.fContent.maxWidth, Int) : Int) - this.fContent.paddingLeft - this.fContent.paddingRight - bitmap9.tile.width * bitmap9.scaleX - flow17.horizontalSpacing);
-            var makeText18: Text = Assets.makeText(get11, null, true, flow18);
+            var makeText18: Text = Assets.makeText(label, null, true, flow18);
             makeText18.maxWidthWanted = maxWidthWanted3;
             makeText18.onResize();
             var makeText19: Text = Assets.makeText(gameplayDesc9, Text.COLORS.get("ST"), false, flow18);
@@ -920,8 +920,8 @@ class StatsPanel extends Process {
         for (i in pr.Game.ME.user.itemMeta.getAllUnlockedWeapons()) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
-            var get2: Rows.ItemRow2;
-            get2 = dataItem.byId.get(i);
+            var item: Rows.ItemRow2;
+            item = dataItem.byId.get(i);
             var fromItem: tool.InventItem;
             fromItem = tool.InventItem.fromItem(i, null);
             var flow3: h2d.Flow;
@@ -944,22 +944,22 @@ class StatsPanel extends Process {
             value = Skill.ICONBG_SIZE + (skill.mainBg == null ? 0 : 2);
             var n3: Int;
             n3 = n2 - Std.int(skill.get_pixelScale() * value);
-            var value2: Float;
-            value2 = n3 - flow3.horizontalSpacing;
-            var value3: Int;
-            value3 = Std.int(value2);
+            var diff: Float;
+            diff = n3 - flow3.horizontalSpacing;
+            var diff2: Int;
+            diff2 = Std.int(diff);
             var makeText4: Text;
             makeText4 = Assets.makeText(fromItem.getOnlyName(), null, true, flow4);
-            makeText4.maxWidthWanted = value3;
+            makeText4.maxWidthWanted = diff2;
             makeText4.onResize();
             var makeText5: Text;
             makeText5 = Assets.makeText(fromItem.getGameplayDesc(null), null, false, flow4);
-            makeText5.maxWidthWanted = value3;
+            makeText5.maxWidthWanted = diff2;
             makeText5.onResize();
-            if (get2.ambiantDesc != null) {
+            if (item.ambiantDesc != null) {
                 var makeText6: Text;
-                makeText6 = Assets.makeText(Lang.t.get(get2.ambiantDesc, null), Text.COLORS.get("ST"), false, flow4);
-                makeText6.maxWidthWanted = value3;
+                makeText6 = Assets.makeText(Lang.t.get(item.ambiantDesc, null), Text.COLORS.get("ST"), false, flow4);
+                makeText6.maxWidthWanted = diff2;
                 makeText6.onResize();
             }
         }
@@ -1035,8 +1035,8 @@ class StatsPanel extends Process {
         for (i in pr.Game.ME.user.itemMeta.getAllUnlockedSkills()) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
-            var get2: Rows.ItemRow2;
-            get2 = dataItem.byId.get(i);
+            var item: Rows.ItemRow2;
+            item = dataItem.byId.get(i);
             var fromItem: tool.InventItem;
             fromItem = tool.InventItem.fromItem(i, null);
             var flow3: h2d.Flow;
@@ -1059,22 +1059,22 @@ class StatsPanel extends Process {
             value = Skill.ICONBG_SIZE + (skill.mainBg == null ? 0 : 2);
             var n3: Int;
             n3 = n2 - Std.int(skill.get_pixelScale() * value);
-            var value2: Float;
-            value2 = n3 - flow3.horizontalSpacing;
-            var value3: Int;
-            value3 = Std.int(value2);
+            var diff: Float;
+            diff = n3 - flow3.horizontalSpacing;
+            var diff2: Int;
+            diff2 = Std.int(diff);
             var makeText4: Text;
             makeText4 = Assets.makeText(fromItem.getOnlyName(), null, true, flow4);
-            makeText4.maxWidthWanted = value3;
+            makeText4.maxWidthWanted = diff2;
             makeText4.onResize();
             var makeText5: Text;
             makeText5 = Assets.makeText(fromItem.getGameplayDesc(null), null, false, flow4);
-            makeText5.maxWidthWanted = value3;
+            makeText5.maxWidthWanted = diff2;
             makeText5.onResize();
-            if (get2.ambiantDesc != null) {
+            if (item.ambiantDesc != null) {
                 var makeText6: Text;
-                makeText6 = Assets.makeText(Lang.t.get(get2.ambiantDesc, null), Text.COLORS.get("ST"), false, flow4);
-                makeText6.maxWidthWanted = value3;
+                makeText6 = Assets.makeText(Lang.t.get(item.ambiantDesc, null), Text.COLORS.get("ST"), false, flow4);
+                makeText6.maxWidthWanted = diff2;
                 makeText6.onResize();
             }
         }
@@ -1151,8 +1151,8 @@ class StatsPanel extends Process {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
             if ((cast dataItem.byId.get(i) : Rows.ItemRow2).droppable) {
-                var get2: Rows.ItemRow2;
-                get2 = Data.item.byId.get(i);
+                var itemData: Rows.ItemRow2;
+                itemData = Data.item.byId.get(i);
                 var fromItem: tool.InventItem;
                 fromItem = tool.InventItem.fromItem(i, null);
                 var flow3: h2d.Flow;
@@ -1178,20 +1178,20 @@ class StatsPanel extends Process {
                 var value: Float;
                 var iconSpace: Float = iconbgSize + n3;
                 value = n2 - Std.int(skill.get_pixelScale() * iconSpace) - flow3.horizontalSpacing;
-                var value2: Int;
-                value2 = Std.int(value);
+                var maxWidthWanted: Int;
+                maxWidthWanted = Std.int(value);
                 var makeText4: Text;
                 makeText4 = Assets.makeText(fromItem.getOnlyName(), null, true, flow4);
-                makeText4.maxWidthWanted = value2;
+                makeText4.maxWidthWanted = maxWidthWanted;
                 makeText4.onResize();
                 var makeText5: Text;
                 makeText5 = Assets.makeText(fromItem.getGameplayDesc(null), null, false, flow4);
-                makeText5.maxWidthWanted = value2;
+                makeText5.maxWidthWanted = maxWidthWanted;
                 makeText5.onResize();
-                if (get2.ambiantDesc != null) {
+                if (itemData.ambiantDesc != null) {
                     var makeText6: Text;
-                    makeText6 = Assets.makeText(Lang.t.get(get2.ambiantDesc, null), Text.COLORS.get("ST"), false, flow4);
-                    makeText6.maxWidthWanted = value2;
+                    makeText6 = Assets.makeText(Lang.t.get(itemData.ambiantDesc, null), Text.COLORS.get("ST"), false, flow4);
+                    makeText6.maxWidthWanted = maxWidthWanted;
                     makeText6.onResize();
                 }
             }
@@ -1636,9 +1636,9 @@ class StatsPanel extends Process {
             if (precision == null) precision = 2;
             var digits = cast(precision,Int);
             if (0 >= digits) {
-                var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
-                var value3: Float = value2;
-                npkS = value3;
+                var npkS3 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
+                var npkS2: Float = npkS3;
+                npkS = npkS2;
             } else {
                 var value4: Float = Math.pow(10.0, digits);
                 var value5: Float = value * value4;
@@ -1678,9 +1678,9 @@ class StatsPanel extends Process {
             if (precision == null) precision = 2;
             var digits = cast(precision,Int);
             if (0 >= digits) {
-                var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
-                var value3: Float = value2;
-                npkF = value3;
+                var npkF3 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
+                var npkF2: Float = npkF3;
+                npkF = npkF2;
             } else {
                 var value4: Float = Math.pow(10.0, digits);
                 var value5: Float = value * value4;
@@ -1746,9 +1746,9 @@ class StatsPanel extends Process {
             if (precision == null) precision = 2;
             var digits = cast(precision,Int);
             if (0 >= digits) {
-                var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
-                var value3: Float = value2;
-                npkS = value3;
+                var npkS3 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
+                var npkS2: Float = npkS3;
+                npkS = npkS2;
             } else {
                 var value4: Float = Math.pow(10.0, digits);
                 var value5: Float = value * value4;
@@ -1766,9 +1766,9 @@ class StatsPanel extends Process {
             if (precision == null) precision = 2;
             var digits = cast(precision,Int);
             if (0 >= digits) {
-                var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
-                var value3: Float = value2;
-                npkF = value3;
+                var npkF3 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
+                var npkF2: Float = npkF3;
+                npkF = npkF2;
             } else {
                 var value4: Float = Math.pow(10.0, digits);
                 var value5: Float = value * value4;
@@ -1856,9 +1856,9 @@ class StatsPanel extends Process {
             if (precision == null) precision = 2;
             var digits = cast(precision,Int);
             if (0 >= digits) {
-                var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
-                var value3: Float = value2;
-                npkS = value3;
+                var npkS3 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
+                var npkS2: Float = npkS3;
+                npkS = npkS2;
             } else {
                 var value4: Float = Math.pow(10.0, digits);
                 var value5: Float = value * value4;
@@ -1876,9 +1876,9 @@ class StatsPanel extends Process {
             if (precision == null) precision = 2;
             var digits = cast(precision,Int);
             if (0 >= digits) {
-                var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
-                var value3: Float = value2;
-                npkF = value3;
+                var npkF3 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
+                var npkF2: Float = npkF3;
+                npkF = npkF2;
             } else {
                 var value4: Float = Math.pow(10.0, digits);
                 var value5: Float = value * value4;
@@ -2083,10 +2083,10 @@ class StatsPanel extends Process {
                         flow6.set_isVertical(true);
                         flow6.set_verticalSpacing(Std.int(this.get_pixelScale() * 3.0));
                         Assets.makeText(Lang.t.get((cast Data.mob.byId.get(msId) : Rows.MobRow).name, null), Text.COLORS.get("MO"), true, flow6);
-                        var get2: String = Lang.t.get("Que vous avez tué", null);
+                        var label: String = Lang.t.get("Que vous avez tué", null);
                         var minWidth2: Int = cast(flow5.minWidth, Int);
                         var flow2: h2d.Flow = new h2d.Flow((flow6 != null ? flow6 : this.fContent));
-                        var makeText4: Text = Assets.makeText(get2, null, true, flow2);
+                        var makeText4: Text = Assets.makeText(label, null, true, flow2);
                         var n3: Int = Std.int(cast(this.fContent.minWidth, Int) * 0.75 - minWidth2);
                         var properties3: h2d.Flow.FlowProperties = flow2.getProperties(makeText4);
                         var minWidth: Null<Int> = n3;
@@ -2094,10 +2094,10 @@ class StatsPanel extends Process {
                         makeText4.maxWidthWanted = cast(minWidth, Int);
                         makeText4.onResize();
                         Assets.makeText(Lang.t.untranslated("{" + Std.string(msKilled) + "@PE}"), null, true, flow2);
-                        var get3: String = Lang.t.get("Qui vous ont tué", null);
+                        var label2: String = Lang.t.get("Qui vous ont tué", null);
                         var minWidth3: Int = cast(flow5.minWidth, Int);
                         var flow7: h2d.Flow = new h2d.Flow((flow6 != null ? flow6 : this.fContent));
-                        var makeText5: Text = Assets.makeText(get3, null, true, flow7);
+                        var makeText5: Text = Assets.makeText(label2, null, true, flow7);
                         var n4: Int = Std.int(cast(this.fContent.minWidth, Int) * 0.75 - minWidth3);
                         var properties4: h2d.Flow.FlowProperties = flow7.getProperties(makeText5);
                         var minWidth4: Null<Int> = n4;
@@ -2143,9 +2143,9 @@ class StatsPanel extends Process {
         if (precision == null) precision = 2;
         var digits = cast(precision,Int);
         if (0 >= digits) {
-            var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
-            var value3: Float = value2;
-            prct = value3;
+            var prct3 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
+            var prct2: Float = prct3;
+            prct = prct2;
         } else {
             var value4: Float = Math.pow(10.0, digits);
             var value5: Float = value * value4;
@@ -2180,9 +2180,9 @@ class StatsPanel extends Process {
         if (precision == null) precision = 2;
         var digits = cast(precision,Int);
         if (0 >= digits) {
-            var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
-            var value3: Float = value2;
-            prct = value3;
+            var prct3 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
+            var prct2: Float = prct3;
+            prct = prct2;
         } else {
             var value4: Float = Math.pow(10.0, digits);
             var value5: Float = value * value4;
@@ -2218,9 +2218,9 @@ class StatsPanel extends Process {
         if (precision == null) precision = 2;
         var digits = cast(precision,Int);
         if (0 >= digits) {
-            var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
-            var value3: Float = value2;
-            prct = value3;
+            var prct3 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
+            var prct2: Float = prct3;
+            prct = prct2;
         } else {
             var value4: Float = Math.pow(10.0, digits);
             var value5: Float = value * value4;
@@ -2256,9 +2256,9 @@ class StatsPanel extends Process {
         if (precision == null) precision = 2;
         var digits = cast(precision,Int);
         if (0 >= digits) {
-            var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
-            var value3: Float = value2;
-            prct = value3;
+            var prct3 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
+            var prct2: Float = prct3;
+            prct = prct2;
         } else {
             var value4: Float = Math.pow(10.0, digits);
             var value5: Float = value * value4;
@@ -2294,9 +2294,9 @@ class StatsPanel extends Process {
         if (precision == null) precision = 2;
         var digits = cast(precision,Int);
         if (0 >= digits) {
-            var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
-            var value3: Float = value2;
-            prct = value3;
+            var prct3 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
+            var prct2: Float = prct3;
+            prct = prct2;
         } else {
             var value4: Float = Math.pow(10.0, digits);
             var value5: Float = value * value4;
@@ -2332,9 +2332,9 @@ class StatsPanel extends Process {
         if (precision == null) precision = 2;
         var digits = cast(precision,Int);
         if (0 >= digits) {
-            var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
-            var value3: Float = value2;
-            prct = value3;
+            var prct3 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
+            var prct2: Float = prct3;
+            prct = prct2;
         } else {
             var value4: Float = Math.pow(10.0, digits);
             var value5: Float = value * value4;
@@ -7432,24 +7432,24 @@ class StatsPanel extends Process {
             var fContent2: h2d.Flow = this.fContent;
             var y2: Float = fContent2.y;
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            var n: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+            var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks: Array<Int> = controller2.getCameraSticks(true);
             var negKey1: Int = 31;
             var posKey1: Int = 29;
             var deadZone1: Null<Float> = controller2.rightDeadZone;
-            var axisValue: Float = controller2.axisValue(negKey1, posKey1, cameraSticks, deadZone1, n);
+            var axisValue: Float = controller2.axisValue(negKey1, posKey1, cameraSticks, deadZone1, scale);
             var value: Float;
             if (axisValue != 0.0) {
                 var controller3: tool.Controller.ControllerAccess;
                 controller3 = this.controller;
-                var n2: Int;
-                n2 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var scale: Int;
+                scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int>;
                 cameraSticks2 = controller3.getCameraSticks(true);
                 var negKey2: Int = 31;
                 var posKey2: Int = 29;
                 var deadZone2: Null<Float> = controller3.rightDeadZone;
-                var axisValue2: Float = controller3.axisValue(negKey2, posKey2, cameraSticks2, deadZone2, n2);
+                var axisValue2: Float = controller3.axisValue(negKey2, posKey2, cameraSticks2, deadZone2, scale);
                 value = -axisValue2 * 5.0;
             } else {
                 value = 5.0;
@@ -7460,24 +7460,24 @@ class StatsPanel extends Process {
             var fContent3: h2d.Flow = this.fContent;
             var y3: Float = fContent3.y;
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            var n3: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+            var scale: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks3: Array<Int> = controller4.getCameraSticks(true);
             var negKey3: Int = 31;
             var posKey3: Int = 29;
             var deadZone3: Null<Float> = controller4.rightDeadZone;
-            var axisValue3: Float = controller4.axisValue(negKey3, posKey3, cameraSticks3, deadZone3, n3);
+            var axisValue3: Float = controller4.axisValue(negKey3, posKey3, cameraSticks3, deadZone3, scale);
             var value2: Float;
             if (axisValue3 != 0.0) {
                 var controller5: tool.Controller.ControllerAccess;
                 controller5 = this.controller;
-                var n4: Int;
-                n4 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var scale: Int;
+                scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks4: Array<Int>;
                 cameraSticks4 = controller5.getCameraSticks(true);
                 var negKey4: Int = 31;
                 var posKey4: Int = 29;
                 var deadZone4: Null<Float> = controller5.rightDeadZone;
-                var axisValue4: Float = controller5.axisValue(negKey4, posKey4, cameraSticks4, deadZone4, n4);
+                var axisValue4: Float = controller5.axisValue(negKey4, posKey4, cameraSticks4, deadZone4, scale);
                 value2 = axisValue4 * 5.0;
             } else {
                 value2 = 5.0;
@@ -7685,13 +7685,13 @@ class StatsPanel extends Process {
             if (!isDown) {
                 var controller3: tool.Controller.ControllerAccess;
                 controller3 = this.controller;
-                var n: Int;
-                n = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var scale: Int;
+                scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int>;
                 cameraSticks = controller3.getCameraSticks(true);
                 var rightDeadZone2: Null<Float>;
                 rightDeadZone2 = controller3.rightDeadZone;
-                var axisValue: Float = controller3.axisValue(31, 29, cameraSticks, rightDeadZone2, n);
+                var axisValue: Float = controller3.axisValue(31, 29, cameraSticks, rightDeadZone2, scale);
                 flag2 = axisValue < 0.0;
             } else {
                 flag2 = true;
@@ -7706,13 +7706,13 @@ class StatsPanel extends Process {
             if (!isDown2) {
                 var controller4: tool.Controller.ControllerAccess;
                 controller4 = this.controller;
-                var n2: Int;
-                n2 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var scale: Int;
+                scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int>;
                 cameraSticks2 = controller4.getCameraSticks(true);
                 var rightDeadZone3: Null<Float>;
                 rightDeadZone3 = controller4.rightDeadZone;
-                var axisValue2: Float = controller4.axisValue(31, 29, cameraSticks2, rightDeadZone3, n2);
+                var axisValue2: Float = controller4.axisValue(31, 29, cameraSticks2, rightDeadZone3, scale);
                 flag3 = axisValue2 > 0.0;
             } else {
                 flag3 = true;

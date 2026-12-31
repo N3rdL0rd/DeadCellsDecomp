@@ -61,23 +61,23 @@ class IceShield extends tool.weap.BaseShield {
     public function getIntensityFromDist(target: Entity, maxRangeCase: Float): Float {
         var fullDist: Int = 3;
         var owner: en.Hero = this.owner;
-        var value: Float;
+        var dist: Float;
         if (target == null) {
-            value = 99999.0;
+            dist = 99999.0;
         } else {
-            var value2: Float;
+            var distSq: Float;
             if (target == null) {
-                value2 = 99999.0;
+                distSq = 99999.0;
             } else {
-                var value3: Float;
-                value3 = owner.cx + owner.xr - (target.cx + target.xr);
-                var value4: Float;
-                value4 = owner.cy + owner.yr - 0.020833333333333332 * owner.hei - (target.cy + target.yr - 0.020833333333333332 * target.hei);
-                value2 = value3 * value3 + value4 * value4;
+                var dx: Float;
+                dx = owner.cx + owner.xr - (target.cx + target.xr);
+                var ownerCenterY: Float;
+                ownerCenterY = owner.cy + owner.yr - 0.020833333333333332 * owner.hei - (target.cy + target.yr - 0.020833333333333332 * target.hei);
+                distSq = dx * dx + ownerCenterY * ownerCenterY;
             }
-            value = Math.sqrt(value2);
+            dist = Math.sqrt(distSq);
         }
-        var dc: Float = value - target.radius / 24.0;
+        var dc: Float = dist - target.radius / 24.0;
         if (fullDist >= dc) {
             return 1.0;
         }
@@ -92,12 +92,12 @@ class IceShield extends tool.weap.BaseShield {
         th.filterBySight(null, (null : Null<Int>));
         th.filterByGrenadeDistance(cast(range, Float));
         libs.misc.Bresenham.iterateDisc(this.owner.cx, this.owner.cy, Std.int(cast(range, Float)), function(x: Int, y: Int) {
-        var map2: level.LevelMap = this.owner._level.map;
+        var levelMap: level.LevelMap = this.owner._level.map;
         var n: Int = y + 1;
         var flag: Bool;
-        if ((x >= 0 && x < map2.wid && n >= 0 && n < map2.hei ? map2.collisions[x + n * map2.wid] & 1 != 0 : true)) {
-            var map3: level.LevelMap = this.owner._level.map;
-            flag = !(x < 0 || x >= map3.wid || y < 0 || y >= map3.hei || map3.collisions[x + y * map3.wid] & 1 != 0);
+        if ((x >= 0 && x < levelMap.wid && n >= 0 && n < levelMap.hei ? levelMap.collisions[x + n * levelMap.wid] & 1 != 0 : true)) {
+            var levelMap: level.LevelMap = this.owner._level.map;
+            flag = !(x < 0 || x >= levelMap.wid || y < 0 || y >= levelMap.hei || levelMap.collisions[x + y * levelMap.wid] & 1 != 0);
         } else {
             flag = false;
         }

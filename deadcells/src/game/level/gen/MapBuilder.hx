@@ -98,25 +98,25 @@ class MapBuilder {
         var metaFlag: Null<Int> = null;
         var visualFlag: Null<Int> = null;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.infos.flagsProps;
-        var flag: Bool;
+        var hasFlag: Bool;
         if (n != null) {
-            flag = infosFlagsProps.genFlags & 1 << cast(n, Int) != 0;
+            hasFlag = infosFlagsProps.genFlags & 1 << cast(n, Int) != 0;
         } else {
             if (lootFlag != null) {
-                flag = infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
+                hasFlag = infosFlagsProps.lootFlags & 1 << cast(lootFlag, Int) != 0;
             } else {
                 if (gameplayFlag != null) {
-                    flag = infosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
+                    hasFlag = infosFlagsProps.gameplayFlags & 1 << cast(gameplayFlag, Int) != 0;
                 } else {
                     if (metaFlag != null) {
-                        flag = infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
+                        hasFlag = infosFlagsProps.metaFlags & 1 << cast(metaFlag, Int) != 0;
                     } else {
-                        flag = visualFlag == null || infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
+                        hasFlag = visualFlag == null || infosFlagsProps.visualFlags & 1 << cast(visualFlag, Int) != 0;
                     }
                 }
             }
         }
-        if (flag && !root.isZRoot) {
+        if (hasFlag && !root.isZRoot) {
             for (cx in 0...dat.wid) {
                 for (cy in 0...dat.hei) {
                     dat.setCell(cx, cy, ColType.Invisible);
@@ -139,11 +139,11 @@ class MapBuilder {
             }
         }
         var n2: Int = dat.wid * dat.hei;
-        var list: Array<Bool> = [];
+        var inRoomCells2: Array<Bool> = [];
         if (n2 > 0) {
-            list[n2 - 1] = cast(null, Bool);
+            inRoomCells2[n2 - 1] = cast(null, Bool);
         }
-        var inRoomCells: Array<Bool> = list;
+        var inRoomCells: Array<Bool> = inRoomCells2;
         for (i in 0...inRoomCells.length) {
             inRoomCells[i] = false;
         }
@@ -300,9 +300,9 @@ class MapBuilder {
         var infosFlagsProps7: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
         var plain: Bool;
         var rdY5: Int;
-        var n12: Int;
+        var cy2: Int;
         var plain3: ColType;
-        var n13: Int;
+        var cellIdx: Int;
         var n14: Null<Int>;
         var infosFlagsProps8: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
         var flag11: Bool;
@@ -311,7 +311,7 @@ class MapBuilder {
         var flag13: Bool;
         var n16: Int;
         var flag14: Bool;
-        var flag15: Bool;
+        var hasCollBit: Bool;
         var datHei: Int;
         var n17: Null<Int> = 0;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.infos.flagsProps;
@@ -444,9 +444,9 @@ class MapBuilder {
                         infosFlagsProps7 = this.infos.flagsProps;
                         plain = (n11 != null ? infosFlagsProps7.genFlags & 1 << n11 != 0 : (noLoot != null ? infosFlagsProps7.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps7.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps7.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps7.visualFlags & 1 << noVisual != 0 : true)))));
                         for (dy in 0...rd.y) {
-                            n12 = rd.y - 1 - dy;
-                            if (inRoomCells[cx + n12 * dat.wid]) {
-                                if (dat.hasColl(cx, n12)) {
+                            cy2 = rd.y - 1 - dy;
+                            if (inRoomCells[cx + cy2 * dat.wid]) {
+                                if (dat.hasColl(cx, cy2)) {
                                     break;
                                 }
                             }
@@ -455,9 +455,9 @@ class MapBuilder {
                             } else {
                                 plain3 = ColType.Invisible;
                             }
-                            dat.setCell(cx, n12, plain3);
-                            n13 = cx + n12 * dat.wid;
-                            inRoomCells[n13] = true;
+                            dat.setCell(cx, cy2, plain3);
+                            cellIdx = cx + cy2 * dat.wid;
+                            inRoomCells[cellIdx] = true;
                         }
                     }
                 }
@@ -491,23 +491,23 @@ class MapBuilder {
                                 }
                                 if (flag14) {
                                     if (cx >= 0 && cx < dat.wid && n16 - 1 >= 0 && n16 - 1 < dat.hei) {
-                                        flag15 = dat.collisions[cx + (n16 - 1) * dat.wid] & 512 != 0;
+                                        hasCollBit = dat.collisions[cx + (n16 - 1) * dat.wid] & 512 != 0;
                                     } else {
-                                        flag15 = false;
+                                        hasCollBit = false;
                                     }
                                 } else {
-                                    flag15 = true;
+                                    hasCollBit = true;
                                 }
                             } else {
-                                flag15 = false;
+                                hasCollBit = false;
                             }
                         } else {
-                            flag15 = false;
+                            hasCollBit = false;
                         }
                     } else {
-                        flag15 = true;
+                        hasCollBit = true;
                     }
-                    if (flag15) {
+                    if (hasCollBit) {
                         datHei = dat.hei;
                         for (cy in rd.y + rd.hei...datHei) {
                             if (inRoomCells[cx + cy * dat.wid]) {

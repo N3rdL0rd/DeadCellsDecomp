@@ -44,7 +44,7 @@ class KingSkin extends Entity {
         super.initSprite(spriteLib, defaultAnimGroup, 0.5, 0.5, Const.DP_ROOM_MAIN_HERO, true, null, normalTexture);
         this.spr.get_anim().registerStateAnim("rollEnd", 14, 0.6, function(): Bool {
         var arg0Dx2: LevelMap;
-        var list: LevelMap;
+        var levelMap3: LevelMap;
         var arg0Cx: Int;
         var n: Int;
         var arg0Yr: Float;
@@ -147,14 +147,14 @@ class KingSkin extends Entity {
     });
         this.spr.get_anim().registerStateAnim("walk", 4, null, function(): Bool {
         var arg0Dx2: LevelMap;
-        var n8: LevelMap;
+        var levelMap2: LevelMap;
         var arg0Cx: Int;
         var levelMap5: Int;
         var arg0Yr: Float;
         var levelMap: LevelMap;
         var groundYr: Float;
         var flag: Bool;
-        var n9: LevelMap;
+        var levelMap3: LevelMap;
         var n11: Int;
         var levelMap9: Int;
         var flag5: Bool;
@@ -167,13 +167,13 @@ class KingSkin extends Entity {
     });
         this.spr.get_anim().registerStateAnim("run", 2, null, function(): Bool {
         var levelMap3: LevelMap;
-        var n8: LevelMap;
+        var levelMap: LevelMap;
         var arg0Cx: Int;
         var levelMap5: Int;
         var arg0Yr: Float;
         var levelMap6: LevelMap;
         var flag6: Bool;
-        var n11: LevelMap;
+        var levelMap2: LevelMap;
         var levelMap7: Int;
         var n7: Int;
         var flag4: Bool;
@@ -225,13 +225,13 @@ class KingSkin extends Entity {
                 var anim2: AnimManager = this.spr.get_anim();
                 var value3 = ["castA"];
                 var list: Array<String> = ["idle", id];
-                var value4: Null<Float> = 1.5;
-                if (value4 == null) {
-                    value4 = 1.0;
+                var spd: Null<Float> = 1.5;
+                if (spd == null) {
+                    spd = 1.0;
                 }
                 for (item in value3) {
                     for (item2 in list) {
-                        anim2.registerTransition(item, item2, "castAIdle", value4, false, null);
+                        anim2.registerTransition(item, item2, "castAIdle", spd, false, null);
                     }
                 }
             }
@@ -239,13 +239,13 @@ class KingSkin extends Entity {
                 var anim3: AnimManager = this.spr.get_anim();
                 var value5 = ["land"];
                 var list2: Array<String> = ["idle", id];
-                var value6: Null<Float> = 1.5;
-                if (value6 == null) {
-                    value6 = 1.0;
+                var spd: Null<Float> = 1.5;
+                if (spd == null) {
+                    spd = 1.0;
                 }
                 for (item3 in value5) {
                     for (item4 in list2) {
-                        anim3.registerTransition(item3, item4, "rise", value6, false, null);
+                        anim3.registerTransition(item3, item4, "rise", spd, false, null);
                     }
                 }
             }
@@ -253,13 +253,13 @@ class KingSkin extends Entity {
                 var anim4: AnimManager = this.spr.get_anim();
                 var value7 = ["crouch"];
                 var list3: Array<String> = ["idle", id];
-                var value8: Null<Float> = 1.5;
-                if (value8 == null) {
-                    value8 = 1.0;
+                var spd: Null<Float> = 1.5;
+                if (spd == null) {
+                    spd = 1.0;
                 }
                 for (item5 in value7) {
                     for (item6 in list3) {
-                        anim4.registerTransition(item5, item6, "rise", value8, false, null);
+                        anim4.registerTransition(item5, item6, "rise", spd, false, null);
                     }
                 }
             }
@@ -267,13 +267,13 @@ class KingSkin extends Entity {
                 var anim5: AnimManager = this.spr.get_anim();
                 var value9 = ["endClimb"];
                 var list4: Array<String> = ["idle", id];
-                var value10: Null<Float> = 1.25;
-                if (value10 == null) {
-                    value10 = 1.0;
+                var spd: Null<Float> = 1.25;
+                if (spd == null) {
+                    spd = 1.0;
                 }
                 for (item7 in value9) {
                     for (item8 in list4) {
-                        anim5.registerTransition(item7, item8, "rise", value10, false, null);
+                        anim5.registerTransition(item7, item8, "rise", spd, false, null);
                     }
                 }
             }
@@ -287,13 +287,13 @@ class KingSkin extends Entity {
                 var anim6: AnimManager = this.spr.get_anim();
                 var value11 = ["blockDashShield"];
                 var list5: Array<String> = ["idle", id];
-                var value12: Null<Float> = cast 2;
-                if (value12 == null) {
-                    value12 = 1.0;
+                var spd: Null<Float> = cast 2;
+                if (spd == null) {
+                    spd = 1.0;
                 }
                 for (item9 in value11) {
                     for (item10 in list5) {
-                        anim6.registerTransition(item9, item10, "blockEndDashShield", value12, false, null);
+                        anim6.registerTransition(item9, item10, "blockEndDashShield", spd, false, null);
                     }
                 }
             }

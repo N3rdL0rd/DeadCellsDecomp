@@ -46,21 +46,21 @@ class FireBomb extends en.gr.GrenadeSkill {
 
     public override dynamic function onTrigger(): Void {
         var propsPower2: Float;
-        var value2: Float;
-        var value3: Float;
+        var dist: Float;
+        var distSq: Float;
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var item3: tool.InventItem = this.item;
         Bresenham.iterateDisc(cx2, cy2, Std.int(cast(item3.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float)), function(x: Int, y: Int) {
         if (((this._level == null ? null : this._level.map).hasColl(x, y + 1) ? !((this._level == null ? null : this._level.map).hasColl(x, y)) : false) && this.sightCheckCase(x, y, (null : Null<Int>))) {
             var level2: pr.Level = this._level;
-            var value4: Float = 0.8 + Math.random() * 0.3999999999999999;
+            var rand: Float = 0.8 + Math.random() * 0.3999999999999999;
             var arg0Item: tool.InventItem = this.item;
-            var value5: Float = value4 * cast(arg0Item.getItemData().props.aoeDuration, Float);
+            var aoeDurationS: Float = rand * cast(arg0Item.getItemData().props.aoeDuration, Float);
             var arg0Item2: tool.InventItem = this.item;
             var propsDuration: Null<Float> = arg0Item2.getItemData().props.duration;
             var arg0Item3: tool.InventItem = this.item;
-            level2.addAreaAffectS(x, y, value5, 88, cast(propsDuration, Float), Const.scaleHeroValueToTier(arg0Item3.getItemData().props.dps, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);
+            level2.addAreaAffectS(x, y, aoeDurationS, 88, cast(propsDuration, Float), Const.scaleHeroValueToTier(arg0Item3.getItemData().props.dps, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);
         }
     });
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
@@ -141,19 +141,19 @@ class FireBomb extends en.gr.GrenadeSkill {
             if ((genBit != null ? infosFlagsProps.genFlags & 1 << cast(genBit, Int) != 0 : (lootBit != null ? infosFlagsProps.lootFlags & 1 << cast(lootBit, Int) != 0 : (n != null ? infosFlagsProps.gameplayFlags & 1 << cast(n, Int) != 0 : (metaBit != null ? infosFlagsProps.metaFlags & 1 << cast(metaBit, Int) != 0 : (visBit != null ? infosFlagsProps.visualFlags & 1 << cast(visBit, Int) != 0 : true)))))) {
                 for (listCurrentQuadElement in this._level.listCurrentQuadElements) {
                     if (listCurrentQuadElement == null) {
-                        value2 = 99999.0;
+                        dist = 99999.0;
                     } else {
                         if (listCurrentQuadElement == null) {
-                            value3 = 99999.0;
+                            distSq = 99999.0;
                         } else {
                             var k: Float = 0.020833333333333332;
-                            var value7: Float = this.cx + this.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
-                            var value8: Float = this.cy + this.yr - k * this.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - k * listCurrentQuadElement.hei);
-                            value3 = value7 * value7 + value8 * value8;
+                            var dx: Float = this.cx + this.xr - (listCurrentQuadElement.cx + listCurrentQuadElement.xr);
+                            var centerY: Float = this.cy + this.yr - k * this.hei - (listCurrentQuadElement.cy + listCurrentQuadElement.yr - k * listCurrentQuadElement.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value2 = Math.sqrt(value3);
+                        dist = Math.sqrt(distSq);
                     }
-                    if (value2 < value6) {
+                    if (dist < value6) {
                         if (0.0 >= propsPower2) {
                             continue;
                         }
@@ -171,10 +171,10 @@ class FireBomb extends en.gr.GrenadeSkill {
             }
         }
         var fx2: Fx = this._level.fx;
-        var value9: Float = (this.cx + this.xr) * 24.0;
-        var value10: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx: Float = (this.cx + this.xr) * 24.0;
+        var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item11: tool.InventItem = this.item;
-        fx2.fireNova(value9, value10, 24.0 * (cast(item11.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float)));
+        fx2.fireNova(xPx, centerY, 24.0 * (cast(item11.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float)));
         var value11: Null<Float> = 0.2;
         var value12: Null<Float> = 0.1;
         if (value12 == null) {
@@ -185,10 +185,10 @@ class FireBomb extends en.gr.GrenadeSkill {
         }
         this._level.fx.customMask(16291847, cast(value11, Float), 0.04, cast(value12, Float), cast(value12, Float) * 1.5, null);
         var level3: pr.Level = this._level;
-        var value13: Float = (this.cx + this.xr) * 24.0;
-        var value14: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var xPx2: Float = (this.cx + this.xr) * 24.0;
+        var centerY2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var item12: tool.InventItem = this.item;
-        FlashLight.create(level3, value13, value14, 16711680, 24.0 * (cast(item12.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float)), 0.8, cast 2, null);
+        FlashLight.create(level3, xPx2, centerY2, 16711680, 24.0 * (cast(item12.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float)), 0.8, cast 2, null);
         this._level.viewport.shakeS(0.5, 0.5, 1.0);
     }
 }

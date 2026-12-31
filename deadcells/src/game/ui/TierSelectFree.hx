@@ -412,7 +412,7 @@ class TierSelectFree extends TierSelect {
         var flag6: Bool;
         var flag7: Bool;
         var isDownDir2: Bool;
-        var flag8: Bool;
+        var notIsDownDir: Bool;
         var flag9: Bool;
         var flag10: Bool;
         var isDownDir3: Bool;
@@ -431,11 +431,11 @@ class TierSelectFree extends TierSelect {
             var controller4: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction5004: Int = 10;
             isDownDir2 = controller4.isDownDir(10);
-            flag8 = !isDownDir2;
+            notIsDownDir = !isDownDir2;
         } else {
-            flag8 = false;
+            notIsDownDir = false;
         }
-        if (flag8) {
+        if (notIsDownDir) {
             var controller5: tool.Controller.ControllerAccess = this.controller;
             var rtInputAction7227: Int = 12;
             isDownDir3 = controller5.isDownDir(12);

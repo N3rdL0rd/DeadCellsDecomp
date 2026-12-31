@@ -19,7 +19,7 @@ class MagicSalve extends tool.Cooldown.Weapon {
 
     public override function get_shootY(): Float {
         var owner: en.Hero = this.owner;
-        var value: Float = owner.cy + owner.yr;
+        var ownerCellY: Float = owner.cy + owner.yr;
         var cycle: Int = super.get_cycle();
         var n: Int = switch (cycle) {
             case 0: 7;
@@ -29,7 +29,7 @@ class MagicSalve extends tool.Cooldown.Weapon {
             case 4: -8;
             default: 0;
         }
-        return value * 24.0 - 36.0 + n;
+        return ownerCellY * 24.0 - 36.0 + n;
     }
 
     public override function onExecute(): Bool {

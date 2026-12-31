@@ -91,10 +91,10 @@ class SmallSoul extends Entity {
             return;
         }
         if (!this.cd.has("naturalEase")) {
-            var value: Float = (this.cx + this.xr) * 24.0;
-            var x: Float = value + (cast(this.targetX, Float) - value) * 0.3;
-            var value2: Float = (this.cy + this.yr) * 24.0;
-            var y: Float = value2 + (cast(this.targetY, Float) - value2) * 0.3;
+            var xPx: Float = (this.cx + this.xr) * 24.0;
+            var x: Float = xPx + (cast(this.targetX, Float) - xPx) * 0.3;
+            var yPx: Float = (this.cy + this.yr) * 24.0;
+            var y: Float = yPx + (cast(this.targetY, Float) - yPx) * 0.3;
             this.setPosEased(x, y);
         } else {
             this.frict = Math.max(0.0, 1.0 - 0.1 * this.followFactor);
@@ -106,8 +106,8 @@ class SmallSoul extends Entity {
             var value4: Float = speedVector.y * 0.1;
             speedVector.y = this.dy + value4 * this.followFactor;
             var maxSpeed: Float = 1.5;
-            var value5: Float = Math.sqrt(speedVector.x * speedVector.x + speedVector.y * speedVector.y);
-            if (maxSpeed < value5) {
+            var dist: Float = Math.sqrt(speedVector.x * speedVector.x + speedVector.y * speedVector.y);
+            if (maxSpeed < dist) {
                 speedVector.normalize();
                 speedVector.x *= maxSpeed;
                 speedVector.y *= maxSpeed;

@@ -43,8 +43,8 @@ class AlucardDeath extends GameCinematic {
         if (hero == null) {
             dir = npc.dir;
         } else {
-            var value: Float = npc.cx + npc.xr;
-            dir = ((hero.cx + hero.xr) * 24.0 < value * 24.0 ? -1 : 1);
+            var npcCellX: Float = npc.cx + npc.xr;
+            dir = ((hero.cx + hero.xr) * 24.0 < npcCellX * 24.0 ? -1 : 1);
         }
         var dir2: Int = (dir >= 0 ? 1 : -1);
         if (npc.onDirChange != null && npc.dir != dir2) {

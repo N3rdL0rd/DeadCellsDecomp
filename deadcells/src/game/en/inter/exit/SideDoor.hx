@@ -141,7 +141,7 @@ class SideDoor extends en.inter.Exit {
             } else {
                 value9 = 0.0;
             }
-            var n2: Int = n | Std.int(value9 * 255.0 + 0.499) << 16;
+            var color: Int = n | Std.int(value9 * 255.0 + 0.499) << 16;
             var value10: Float;
             if (value6 < 0.0) {
                 value10 = 0.0;
@@ -152,7 +152,7 @@ class SideDoor extends en.inter.Exit {
                     value10 = value6;
                 }
             }
-            var n3: Int = n2 | Std.int(value10 * 255.0 + 0.499) << 8;
+            var n3: Int = color | Std.int(value10 * 255.0 + 0.499) << 8;
             var value11: Float;
             if (value7 < 0.0) {
                 value11 = 0.0;
@@ -199,12 +199,12 @@ class SideDoor extends en.inter.Exit {
             var gadd3: HSpriteBE = this.gadd;
             var destColor4: Int = cast(this.destColor, Int);
             var rtChannelWeight: Float = 1.0;
-            var value12: Float = (((16777215 : UInt) >>> 16) : UInt);
-            gadd3.r = libs.MLib.round(value12 + (((destColor4 >>> 16) : UInt) - value12) * rtChannelWeight) / 255.0;
-            var value13: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            gadd3.g = libs.MLib.round(value13 + (((destColor4 >>> 8 & 255) : UInt) - value13) * rtChannelWeight) / 255.0;
-            var value14: Float = (((16777215 : UInt) & 255) : UInt);
-            gadd3.b = libs.MLib.round(value14 + (((destColor4 & 255) : UInt) - value14) * rtChannelWeight) / 255.0;
+            var red: Float = (((16777215 : UInt) >>> 16) : UInt);
+            gadd3.r = libs.MLib.round(red + (((destColor4 >>> 16) : UInt) - red) * rtChannelWeight) / 255.0;
+            var green: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            gadd3.g = libs.MLib.round(green + (((destColor4 >>> 8 & 255) : UInt) - green) * rtChannelWeight) / 255.0;
+            var blue: Float = (((16777215 : UInt) & 255) : UInt);
+            gadd3.b = libs.MLib.round(blue + (((destColor4 & 255) : UInt) - blue) * rtChannelWeight) / 255.0;
             this.gadd.a = 1.0;
         }
     }

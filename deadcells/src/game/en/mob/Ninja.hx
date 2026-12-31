@@ -161,8 +161,8 @@ class Ninja extends en.Mob {
     };
         a.dynOnTouchEntity = (e) -> {
         var power: Dynamic = inf.power;
-        var n: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, n);
+        var tier: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, tier);
         tool.atk.AttackUtils.hit(a, e);
         return;
     };
@@ -191,17 +191,17 @@ class Ninja extends en.Mob {
     };
         a2.dynOnExecute = function(_arg: Float) {
         var arg0Cd: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("opportunity"));
-        if (get2 != null) {
-            arg0Cd.cdList.remove(get2);
-            get2.frames = 0.0;
-            arg0Cd.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("opportunity"));
+        if (toolCdInst != null) {
+            arg0Cd.cdList.remove(toolCdInst);
+            toolCdInst.frames = 0.0;
+            arg0Cd.fastCheck.remove(toolCdInst.k);
         }
     };
         a2.dynOnTouchEntity = (inf) -> {
         var power: Dynamic = inf1.power;
-        var n: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, n);
+        var tier: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, tier);
         tool.atk.AttackUtils.hit(a, inf);
         return;
     };
@@ -212,19 +212,19 @@ class Ninja extends en.Mob {
             var eCd: tool.Cooldown = e.cd;
             var frames: Float = Math.ffloor(1.2 * e.cd.baseFps * 1000.0) / 1000.0;
             var fastCheck: haxe.ds.IntMap<Dynamic> = eCd.fastCheck;
-            var get2: tool.Cooldown.ToolCdInst = eCd.fastCheck.get(eCd.key("crawlLock"));
-            if (get2 != null && frames < get2.frames && false) {
+            var toolCdInst: tool.Cooldown.ToolCdInst = eCd.fastCheck.get(eCd.key("crawlLock"));
+            if (toolCdInst != null && frames < toolCdInst.frames && false) {
                 continue;
             }
-            if (frames <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    eCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    eCd.fastCheck.remove(get2.k);
+            if (frames <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    eCd.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    eCd.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-2101346304, frames);
                     eCd.fastCheck.set(eCd.key("crawlLock"), cdInst);
@@ -259,17 +259,17 @@ class Ninja extends en.Mob {
             this.crawlX = tcx;
             var arg0Cd: tool.Cooldown = this.cd;
             var frames2: Float = Math.ffloor(1.33 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("opportunity"));
-            if (get2 == null || !(frames2 < get2.frames) || !false) {
-                if (frames2 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
+            var toolCdInst: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("opportunity"));
+            if (toolCdInst == null || !(frames2 < toolCdInst.frames) || !false) {
+                if (frames2 <= 0.0 && toolCdInst != null) {
+                    if (toolCdInst != null) {
+                        arg0Cd.cdList.remove(toolCdInst);
+                        toolCdInst.frames = 0.0;
+                        arg0Cd.fastCheck.remove(toolCdInst.k);
                     }
                 } else {
-                    if (get2 != null) {
-                        get2.frames = frames2;
+                    if (toolCdInst != null) {
+                        toolCdInst.frames = frames2;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-2103443456, frames2);
                         arg0Cd.fastCheck.set(arg0Cd.key("opportunity"), cdInst);
@@ -288,17 +288,17 @@ class Ninja extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var frames3: Float = Math.ffloor((0.8 + Math.random() * 0.5999999999999999) * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("avoiding"));
-        if (get2 == null || !(frames3 < get2.frames) || !false) {
-            if (frames3 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
+        var toolCdInst: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("avoiding"));
+        if (toolCdInst == null || !(frames3 < toolCdInst.frames) || !false) {
+            if (frames3 <= 0.0 && toolCdInst != null) {
+                if (toolCdInst != null) {
+                    cd2.cdList.remove(toolCdInst);
+                    toolCdInst.frames = 0.0;
+                    cd2.fastCheck.remove(toolCdInst.k);
                 }
             } else {
-                if (get2 != null) {
-                    get2.frames = frames3;
+                if (toolCdInst != null) {
+                    toolCdInst.frames = frames3;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-2099249152, frames3);
                     cd2.fastCheck.set(cd2.key("avoiding"), cdInst);
@@ -344,30 +344,30 @@ class Ninja extends en.Mob {
         s2.setTimers(inf4.charge, inf4.coolDown, null);
         s2.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 9711313); };
         s2.dynOnChargeStart = () -> {
-        var value2: Float;
-        var value3: Float;
-        var flag: Bool;
+        var dist: Float;
+        var distSq: Float;
+        var inRange: Bool;
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         for (e in (cast this._level.entitiesByClass.get(11511) : Array<en.mob.Ninja>)) {
             if (e != this) {
                 if (e == null) {
-                    value2 = 99999.0;
+                    dist = 99999.0;
                 } else {
                     if (e == null) {
-                        value3 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var roundtripScale: Float = 0.020833333333333332;
-                        var value4: Float = this.cx + this.xr - (e.cx + e.xr);
-                        var value5: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                        value3 = value4 * value4 + value5 * value5;
+                        var dx: Float = this.cx + this.xr - (e.cx + e.xr);
+                        var centerY: Float = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value2 = Math.sqrt(value3);
+                    dist = Math.sqrt(distSq);
                 }
-                flag = value2 <= 5.0;
+                inRange = dist <= 5.0;
             } else {
-                flag = false;
+                inRange = false;
             }
-            if (flag) {
+            if (inRange) {
                 var eCd: tool.Cooldown = e.cd;
                 var eCd2: tool.Cooldown = e.cd;
                 eCd.setF("blockTeleport", cast(inf4.props.stunTime, Float) * (0.8 + Math.random() * 0.3999999999999999) * eCd2.baseFps, false);
@@ -391,23 +391,23 @@ class Ninja extends en.Mob {
         var flag: Bool;
         if (this.life > 0 && !this.destroyed && a.source != null && Std.is(a.source, en.Hero)) {
             var aSource2: Entity = a.source;
-            var value: Float;
+            var dist: Float;
             if (aSource2 == null) {
-                value = 99999.0;
+                dist = 99999.0;
             } else {
-                var value2: Float;
+                var distSq: Float;
                 if (aSource2 == null) {
-                    value2 = 99999.0;
+                    distSq = 99999.0;
                 } else {
-                    var value3: Float;
-                    value3 = this.cx + this.xr - (aSource2.cx + aSource2.xr);
-                    var value4: Float;
-                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aSource2.cy + aSource2.yr - 0.020833333333333332 * aSource2.hei);
-                    value2 = value3 * value3 + value4 * value4;
+                    var dx: Float;
+                    dx = this.cx + this.xr - (aSource2.cx + aSource2.xr);
+                    var centerY: Float;
+                    centerY = this.cy + this.yr - 0.020833333333333332 * this.hei - (aSource2.cy + aSource2.yr - 0.020833333333333332 * aSource2.hei);
+                    distSq = dx * dx + centerY * centerY;
                 }
-                value = Math.sqrt(value2);
+                dist = Math.sqrt(distSq);
             }
-            flag = value <= 9.0;
+            flag = dist <= 9.0;
         } else {
             flag = false;
         }
@@ -418,17 +418,17 @@ class Ninja extends en.Mob {
         } else {
             flag2 = false;
         }
-        var flag3: Bool;
+        var tooFar: Bool;
         if (flag2) {
             var aSource4: Entity = a.source;
             var aSource: Entity = a.source;
             var dir: Int = (aSource == null ? this.dir : ((aSource.cx + aSource.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var value5: Float;
+            var absDiff: Float;
             if (aSource4.get_pf() == null) {
-                value5 = 0.0;
+                absDiff = 0.0;
             } else {
-                var value6: Float;
-                value6 = aSource4.cx + aSource4.xr;
+                var aSourceCellX: Float;
+                aSourceCellX = aSource4.cx + aSource4.xr;
                 var left: Int;
                 if (dir == -1) {
                     left = aSource4.get_pf().left;
@@ -437,15 +437,15 @@ class Ninja extends en.Mob {
                     pf = aSource4.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value7: Float;
-                value7 = value6 - left;
-                value5 = (value7 < 0.0 ? -value7 : value7);
+                var diff: Float;
+                diff = aSourceCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            flag3 = value5 >= 3.0;
+            tooFar = absDiff >= 3.0;
         } else {
-            flag3 = false;
+            tooFar = false;
         }
-        if (flag3) {
+        if (tooFar) {
             var cd2: tool.Cooldown = this.cd;
             cd2.setF("wantToFlee", 2.0 * this.cd.baseFps, false);
         }
@@ -460,32 +460,32 @@ class Ninja extends en.Mob {
         if (this.aTarget == null) {
             super.behaviour_platformPatrol();
         } else {
-            var flag2: Bool;
+            var inRange: Bool;
             if (super.canTeleportNow() && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf()) {
                 var aTarget5: Entity;
                 aTarget5 = this.aTarget;
-                var value: Float;
+                var dist: Float;
                 if (aTarget5 == null) {
-                    value = 99999.0;
+                    dist = 99999.0;
                 } else {
-                    var value2: Float;
+                    var distSq: Float;
                     if (aTarget5 == null) {
-                        value2 = 99999.0;
+                        distSq = 99999.0;
                     } else {
                         var roundtripScale: Float = 0.020833333333333332;
-                        var value3: Float;
-                        value3 = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
-                        var value4: Float;
-                        value4 = this.cy + this.yr - roundtripScale * this.hei - (aTarget5.cy + aTarget5.yr - roundtripScale * aTarget5.hei);
-                        value2 = value3 * value3 + value4 * value4;
+                        var dx: Float;
+                        dx = this.cx + this.xr - (aTarget5.cx + aTarget5.xr);
+                        var centerY: Float;
+                        centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget5.cy + aTarget5.yr - roundtripScale * aTarget5.hei);
+                        distSq = dx * dx + centerY * centerY;
                     }
-                    value = Math.sqrt(value2);
+                    dist = Math.sqrt(distSq);
                 }
-                flag2 = value <= 40.0;
+                inRange = dist <= 40.0;
             } else {
-                flag2 = false;
+                inRange = false;
             }
-            if (flag2 && super.getOldSkill("teleport").isReady() && !this.cd.has("blockTeleport") && !this.cd.hasSetS("teleportCheck", 0.3, false) && !super.moveBlocked()) {
+            if (inRange && super.getOldSkill("teleport").isReady() && !this.cd.has("blockTeleport") && !this.cd.hasSetS("teleportCheck", 0.3, false) && !super.moveBlocked()) {
                 var pfCells: Array<Int>;
                 pfCells = ([] : Array<Int>);
                 var pf: Platform;
@@ -527,44 +527,44 @@ class Ninja extends en.Mob {
                 if (!this.cd.has("crawlLock") && !super.hasSkillCharging() && super.getOldSkill("crawl").isReady()) {
                     var aTarget6: Entity;
                     aTarget6 = this.aTarget;
-                    var value5: Float;
+                    var dist: Float;
                     if (aTarget6 == null) {
-                        value5 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value6: Float;
+                        var distSq: Float;
                         if (aTarget6 == null) {
-                            value6 = 99999.0;
+                            distSq = 99999.0;
                         } else {
                             var roundtripScale: Float = 0.020833333333333332;
-                            var value7: Float;
-                            value7 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                            var value8: Float;
-                            value8 = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
-                            value6 = value7 * value7 + value8 * value8;
+                            var dx: Float;
+                            dx = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                            var centerY: Float;
+                            centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget6.cy + aTarget6.yr - roundtripScale * aTarget6.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value5 = Math.sqrt(value6);
+                        dist = Math.sqrt(distSq);
                     }
                     var flag3: Bool;
-                    if (value5 <= 9.0) {
+                    if (dist <= 9.0) {
                         var aTarget2: Entity;
                         aTarget2 = this.aTarget;
                         flag3 = aTarget2.dir == ((aTarget2.cx + aTarget2.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? -1 : 1);
                     } else {
                         flag3 = false;
                     }
-                    var flag4: Bool;
+                    var tooFar: Bool;
                     if (flag3) {
                         var aTarget7: Entity;
                         aTarget7 = this.aTarget;
                         var aTarget3: Entity;
                         aTarget3 = this.aTarget;
                         var dir3: Int = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
-                        var value9: Float;
+                        var absDiff: Float;
                         if (aTarget7.get_pf() == null) {
-                            value9 = 0.0;
+                            absDiff = 0.0;
                         } else {
-                            var value10: Float;
-                            value10 = aTarget7.cx + aTarget7.xr;
+                            var aTargetCellX: Float;
+                            aTargetCellX = aTarget7.cx + aTarget7.xr;
                             var left: Int;
                             if (dir3 == -1) {
                                 left = aTarget7.get_pf().left;
@@ -573,44 +573,44 @@ class Ninja extends en.Mob {
                                 pf2 = aTarget7.get_pf();
                                 left = pf2.left + pf2.wid - 1 + 1;
                             }
-                            var value11: Float;
-                            value11 = value10 - left;
-                            value9 = (value11 < 0.0 ? -value11 : value11);
+                            var diff: Float;
+                            diff = aTargetCellX - left;
+                            absDiff = (diff < 0.0 ? -diff : diff);
                         }
-                        flag4 = value9 >= 3.0;
+                        tooFar = absDiff >= 3.0;
                     } else {
-                        flag4 = false;
+                        tooFar = false;
                     }
-                    if (flag4) {
+                    if (tooFar) {
                         if (this.cd.has("wantToFlee")) {
                             super.getOldSkill("crawl").prepare(null);
                         } else {
                             for (e in (cast this._level.entitiesByClass.get(11511) : Array<en.mob.Ninja>)) {
-                                var flag5: Bool;
+                                var inRange: Bool;
                                 if (e != this) {
-                                    var value12: Float;
+                                    var dist: Float;
                                     if (e == null) {
-                                        value12 = 99999.0;
+                                        dist = 99999.0;
                                     } else {
-                                        var value13: Float;
+                                        var distSq: Float;
                                         if (e == null) {
-                                            value13 = 99999.0;
+                                            distSq = 99999.0;
                                         } else {
                                             var roundtripScale: Float = 0.020833333333333332;
-                                            var value14: Float;
-                                            value14 = this.cx + this.xr - (e.cx + e.xr);
-                                            var value15: Float;
-                                            value15 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                                            value13 = value14 * value14 + value15 * value15;
+                                            var dx: Float;
+                                            dx = this.cx + this.xr - (e.cx + e.xr);
+                                            var centerY: Float;
+                                            centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                                            distSq = dx * dx + centerY * centerY;
                                         }
-                                        value12 = Math.sqrt(value13);
+                                        dist = Math.sqrt(distSq);
                                     }
-                                    flag5 = value12 <= 6.0;
+                                    inRange = dist <= 6.0;
                                 } else {
-                                    flag5 = false;
+                                    inRange = false;
                                 }
                                 var flag6: Bool;
-                                if (flag5) {
+                                if (inRange) {
                                     var aTarget8: Entity;
                                     aTarget8 = this.aTarget;
                                     var aTarget9: Entity;
@@ -629,33 +629,33 @@ class Ninja extends en.Mob {
                         }
                     }
                 }
-                var flag7: Bool;
+                var inRange: Bool;
                 if (!this.cd.has("jumpLock") && !super.hasSkillCharging()) {
                     var aTarget10: Entity;
                     aTarget10 = this.aTarget;
-                    var value16: Float;
+                    var dist: Float;
                     if (aTarget10 == null) {
-                        value16 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value17: Float;
+                        var distSq: Float;
                         if (aTarget10 == null) {
-                            value17 = 99999.0;
+                            distSq = 99999.0;
                         } else {
                             var roundtripScale: Float = 0.020833333333333332;
-                            var value18: Float;
-                            value18 = this.cx + this.xr - (aTarget10.cx + aTarget10.xr);
-                            var value19: Float;
-                            value19 = this.cy + this.yr - roundtripScale * this.hei - (aTarget10.cy + aTarget10.yr - roundtripScale * aTarget10.hei);
-                            value17 = value18 * value18 + value19 * value19;
+                            var dx: Float;
+                            dx = this.cx + this.xr - (aTarget10.cx + aTarget10.xr);
+                            var centerY: Float;
+                            centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget10.cy + aTarget10.yr - roundtripScale * aTarget10.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value16 = Math.sqrt(value17);
+                        dist = Math.sqrt(distSq);
                     }
-                    flag7 = value16 <= 5.0;
+                    inRange = dist <= 5.0;
                 } else {
-                    flag7 = false;
+                    inRange = false;
                 }
                 var flag8: Bool;
-                if (flag7) {
+                if (inRange) {
                     var aTarget11: Entity;
                     aTarget11 = this.aTarget;
                     var dir: Int;
@@ -669,12 +669,12 @@ class Ninja extends en.Mob {
                     var aTarget12: Entity;
                     aTarget12 = this.aTarget;
                     var dir7: Int = (aTarget12 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget12.cx + aTarget12.xr) * 24.0 ? -1 : 1));
-                    var value20: Float;
+                    var absDiff: Float;
                     if (super.get_pf() == null) {
-                        value20 = 0.0;
+                        absDiff = 0.0;
                     } else {
-                        var value21: Float;
-                        value21 = this.cx + this.xr;
+                        var cellX: Float;
+                        cellX = this.cx + this.xr;
                         var left2: Int;
                         if (-dir7 == -1) {
                             left2 = super.get_pf().left;
@@ -683,12 +683,12 @@ class Ninja extends en.Mob {
                             pf3 = super.get_pf();
                             left2 = pf3.left + pf3.wid - 1 + 1;
                         }
-                        var value22: Float;
-                        value22 = value21 - left2;
-                        value20 = (value22 < 0.0 ? -value22 : value22);
+                        var diff: Float;
+                        diff = cellX - left2;
+                        absDiff = (diff < 0.0 ? -diff : diff);
                     }
                     var flag9: Bool;
-                    if (value20 > 4.0 && super.getOldSkill("jumpBack").isReady()) {
+                    if (absDiff > 4.0 && super.getOldSkill("jumpBack").isReady()) {
                         if (Std.is(this.aTarget, en.Hero)) {
                             var aTarget4: en.Hero;
                             aTarget4 = (cast this.aTarget : en.Hero);
@@ -704,48 +704,48 @@ class Ninja extends en.Mob {
                     }
                     if (flag9) {
                         for (e in (cast this._level.entitiesByClass.get(11511) : Array<en.mob.Ninja>)) {
-                            var flag10: Bool;
+                            var inRange: Bool;
                             if (e != this) {
-                                var value23: Float;
+                                var dist: Float;
                                 if (e == null) {
-                                    value23 = 99999.0;
+                                    dist = 99999.0;
                                 } else {
-                                    var value24: Float;
+                                    var distSq: Float;
                                     if (e == null) {
-                                        value24 = 99999.0;
+                                        distSq = 99999.0;
                                     } else {
                                         var roundtripScale: Float = 0.020833333333333332;
-                                        var value25: Float;
-                                        value25 = this.cx + this.xr - (e.cx + e.xr);
-                                        var value26: Float;
-                                        value26 = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
-                                        value24 = value25 * value25 + value26 * value26;
+                                        var dx: Float;
+                                        dx = this.cx + this.xr - (e.cx + e.xr);
+                                        var centerY: Float;
+                                        centerY = this.cy + this.yr - roundtripScale * this.hei - (e.cy + e.yr - roundtripScale * e.hei);
+                                        distSq = dx * dx + centerY * centerY;
                                     }
-                                    value23 = Math.sqrt(value24);
+                                    dist = Math.sqrt(distSq);
                                 }
-                                flag10 = value23 <= 3.0;
+                                inRange = dist <= 3.0;
                             } else {
-                                flag10 = false;
+                                inRange = false;
                             }
-                            if (flag10) {
+                            if (inRange) {
                                 var eCd: tool.Cooldown;
                                 eCd = e.cd;
                                 var frames: Float;
                                 frames = Math.ffloor(e.cd.baseFps * 1000.0) / 1000.0;
-                                var get3: tool.Cooldown.ToolCdInst;
-                                get3 = eCd.fastCheck.get(eCd.key("jumpLock"));
-                                if (get3 != null && frames < get3.frames && false) {
+                                var toolCdInst: tool.Cooldown.ToolCdInst;
+                                toolCdInst = eCd.fastCheck.get(eCd.key("jumpLock"));
+                                if (toolCdInst != null && frames < toolCdInst.frames && false) {
                                     continue;
                                 }
-                                if (frames <= 0.0 && get3 != null) {
-                                    if (get3 != null) {
-                                        eCd.cdList.remove(get3);
-                                        get3.frames = 0.0;
-                                        eCd.fastCheck.remove(get3.k);
+                                if (frames <= 0.0 && toolCdInst != null) {
+                                    if (toolCdInst != null) {
+                                        eCd.cdList.remove(toolCdInst);
+                                        toolCdInst.frames = 0.0;
+                                        eCd.fastCheck.remove(toolCdInst.k);
                                     }
                                 } else {
-                                    if (get3 != null) {
-                                        get3.frames = frames;
+                                    if (toolCdInst != null) {
+                                        toolCdInst.frames = frames;
                                     } else {
                                         var cdInst: tool.Cooldown.ToolCdInst;
                                         cdInst = new tool.Cooldown.ToolCdInst(538968064, frames);
@@ -762,24 +762,24 @@ class Ninja extends en.Mob {
                 if (!this.cd.has("avoiding")) {
                     var aTarget13: Entity;
                     aTarget13 = this.aTarget;
-                    var value27: Float;
+                    var dist: Float;
                     if (aTarget13 == null) {
-                        value27 = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value28: Float;
+                        var distSq: Float;
                         if (aTarget13 == null) {
-                            value28 = 99999.0;
+                            distSq = 99999.0;
                         } else {
                             var roundtripScale: Float = 0.020833333333333332;
-                            var value29: Float;
-                            value29 = this.cx + this.xr - (aTarget13.cx + aTarget13.xr);
-                            var value30: Float;
-                            value30 = this.cy + this.yr - roundtripScale * this.hei - (aTarget13.cy + aTarget13.yr - roundtripScale * aTarget13.hei);
-                            value28 = value29 * value29 + value30 * value30;
+                            var dx: Float;
+                            dx = this.cx + this.xr - (aTarget13.cx + aTarget13.xr);
+                            var centerY: Float;
+                            centerY = this.cy + this.yr - roundtripScale * this.hei - (aTarget13.cy + aTarget13.yr - roundtripScale * aTarget13.hei);
+                            distSq = dx * dx + centerY * centerY;
                         }
-                        value27 = Math.sqrt(value28);
+                        dist = Math.sqrt(distSq);
                     }
-                    flag11 = value27 <= 3.0;
+                    flag11 = dist <= 3.0;
                 } else {
                     flag11 = true;
                 }
@@ -790,20 +790,20 @@ class Ninja extends en.Mob {
                     this.move.goto(this.aTarget.cx, this.aTarget.cy);
                 }
             } else {
-                var value31: Float;
-                value31 = this.cx - this.aTarget.cx;
-                if ((value31 < 0.0 ? -value31 : value31) <= 4.0) {
+                var dx: Float;
+                dx = this.cx - this.aTarget.cx;
+                if ((dx < 0.0 ? -dx : dx) <= 4.0) {
                     this.move.stop();
                 } else {
                     var aTarget14: Entity;
                     aTarget14 = this.aTarget;
                     var dir8: Int = (aTarget14 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget14.cx + aTarget14.xr) * 24.0 ? -1 : 1));
-                    var value32: Float;
+                    var absDiff: Float;
                     if (super.get_pf() == null) {
-                        value32 = 0.0;
+                        absDiff = 0.0;
                     } else {
-                        var value33: Float;
-                        value33 = this.cx + this.xr;
+                        var cellX: Float;
+                        cellX = this.cx + this.xr;
                         var left3: Int;
                         if (dir8 == -1) {
                             left3 = super.get_pf().left;
@@ -812,11 +812,11 @@ class Ninja extends en.Mob {
                             pf4 = super.get_pf();
                             left3 = pf4.left + pf4.wid - 1 + 1;
                         }
-                        var value34: Float;
-                        value34 = value33 - left3;
-                        value32 = (value34 < 0.0 ? -value34 : value34);
+                        var diff: Float;
+                        diff = cellX - left3;
+                        absDiff = (diff < 0.0 ? -diff : diff);
                     }
-                    if (value32 <= 1.0) {
+                    if (absDiff <= 1.0) {
                         super.lookAtDelayed(this.aTarget);
                         super.reduceThreat(this.aTarget, (cast 3) * 2.0 / 30.0);
                     } else {

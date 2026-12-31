@@ -40,8 +40,8 @@ class FlyingSwordJealousCat extends GameCinematic {
             pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
         });
         this.cm.__add(function() {
-        var value: Float;
-        var value2: Float;
+        var absDiff: Float;
+        var arg0HeroCellX: Float;
         var left: Int;
         var pf: Platform;
         var arg0Hero: en.Hero = this.hero;
@@ -50,19 +50,19 @@ class FlyingSwordJealousCat extends GameCinematic {
             var n: Int = (value3 > 0.0 ? 1 : -1);
             var value4: Float = 0.5 + (arg0Hero.dx + arg0Hero.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
             if (arg0Hero.get_pf() == null) {
-                value = 0.0;
+                absDiff = 0.0;
             } else {
-                value2 = arg0Hero.cx + arg0Hero.xr;
+                arg0HeroCellX = arg0Hero.cx + arg0Hero.xr;
                 if (n == -1) {
                     left = arg0Hero.get_pf().left;
                 } else {
                     pf = arg0Hero.get_pf();
                     left = pf.left + pf.wid - 1 + 1;
                 }
-                var value5: Float = value2 - left;
-                value = (value5 < 0.0 ? -value5 : value5);
+                var diff: Float = arg0HeroCellX - left;
+                absDiff = (diff < 0.0 ? -diff : diff);
             }
-            if (value4 < value) {
+            if (value4 < absDiff) {
                 (arg0Hero : Entity).bump(value3, -0.1, true);
             }
         }

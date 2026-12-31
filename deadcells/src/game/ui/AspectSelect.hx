@@ -114,7 +114,7 @@ class AspectSelect extends Process {
             var centerFactorX: Float;
             var pivot5: h2d.Flow;
             var value: Float;
-            var fn: UIBox;
+            var box: UIBox;
             var n: Int;
             var fn2: (Void -> Dynamic);
             var fn3: (Void -> Float);
@@ -238,11 +238,11 @@ class AspectSelect extends Process {
         if (value11 == null) {
             value11 = 1.0;
         }
-        var n5: Int = Std.int(cast(value11, Float) * 255.0) << 24 | 1383997;
-        gtColor.x = (n5 >> 16 & 255) / 255.0;
-        gtColor.y = (n5 >> 8 & 255) / 255.0;
-        gtColor.z = (n5 & 255) / 255.0;
-        gtColor.w = (n5 >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value11, Float) * 255.0) << 24 | 1383997;
+        gtColor.x = (color >> 16 & 255) / 255.0;
+        gtColor.y = (color >> 8 & 255) / 255.0;
+        gtColor.z = (color & 255) / 255.0;
+        gtColor.w = (color >>> 24) / 255.0;
         var n6: Null<Int> = 0;
         var centerFactorX3: Null<Float> = cast 0;
         var centerFactorY3: Null<Float> = cast 0;
@@ -277,11 +277,11 @@ class AspectSelect extends Process {
         if (value12 == null) {
             value12 = 1.0;
         }
-        var n7: Int = Std.int(cast(value12, Float) * 255.0) << 24 | 1383997;
-        gbColor.x = (n7 >> 16 & 255) / 255.0;
-        gbColor.y = (n7 >> 8 & 255) / 255.0;
-        gbColor.z = (n7 & 255) / 255.0;
-        gbColor.w = (n7 >>> 24) / 255.0;
+        var color2: Int = Std.int(cast(value12, Float) * 255.0) << 24 | 1383997;
+        gbColor.x = (color2 >> 16 & 255) / 255.0;
+        gbColor.y = (color2 >> 8 & 255) / 255.0;
+        gbColor.z = (color2 & 255) / 255.0;
+        gbColor.w = (color2 >>> 24) / 255.0;
         this.warning = Assets.makeText(Lang.t.get("U34_ASPECT_WARNING || Aspect warning",null), 16711680, true, this.fbMain);
         this.curAspectId = 0;
         Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_select, null);
@@ -929,7 +929,7 @@ class AspectSelect extends Process {
                     }
                     untranslated = langT2.untranslated("{" + enumParam3 + "@CL}");
                 } else {
-                    var flag:Bool;
+                    var hasTier:Bool;
                     if (rtTier == null) {
                         if (ii._itemData == null) {
                             var dataItem = Data.item;
@@ -965,11 +965,11 @@ class AspectSelect extends Process {
                             }
                             ii._itemData = dataItem.byId.get(str);
                         }
-                        flag = ii._itemData.tier1 != null;
+                        hasTier = ii._itemData.tier1 != null;
                     } else {
-                        flag = false;
+                        hasTier = false;
                     }
-                    if (flag) {
+                    if (hasTier) {
                         if (ii._itemData == null) {
                             var dataItem2 = Data.item;
                             var iiKind5 = ii.kind;
@@ -1334,36 +1334,36 @@ class AspectSelect extends Process {
                                     if (ii._itemData == null) {
                                         var dataItem4 = Data.item;
                                         var iiKind9 = ii.kind;
-                                        var enumParam3:String;
+                                        var kindId:String;
                                         switch (iiKind9) {
-                                            case Weapon(enumParam1730):
-                                                enumParam3 = enumParam1730;
-                                            case Active(enumParam1731):
-                                                enumParam3 = enumParam1731;
-                                            case Talisman(enumParam1732):
-                                                enumParam3 = enumParam1732;
-                                            case BagItem(enumParam1733):
-                                                enumParam3 = enumParam1733;
+                                            case Weapon(id):
+                                                kindId = id;
+                                            case Active(id):
+                                                kindId = id;
+                                            case Talisman(id):
+                                                kindId = id;
+                                            case BagItem(id):
+                                                kindId = id;
                                             case __D_Passive:
-                                                enumParam3 = null;
-                                            case Consumable(enumParam1734):
-                                                enumParam3 = enumParam1734;
-                                            case PreciousLoot(enumParam1735):
-                                                enumParam3 = enumParam1735;
-                                            case Meta(enumParam1736):
-                                                enumParam3 = enumParam1736;
-                                            case Perk(enumParam1737):
-                                                enumParam3 = enumParam1737;
-                                            case Skin(enumParam1738):
-                                                enumParam3 = enumParam1738;
-                                            case Head(enumParam1739):
-                                                enumParam3 = enumParam1739;
-                                            case Aspect(enumParam1740):
-                                                enumParam3 = enumParam1740;
-                                            case BossRushStatueUnlock(enumParam1741):
-                                                enumParam3 = enumParam1741;
+                                                kindId = null;
+                                            case Consumable(id):
+                                                kindId = id;
+                                            case PreciousLoot(id):
+                                                kindId = id;
+                                            case Meta(id):
+                                                kindId = id;
+                                            case Perk(id):
+                                                kindId = id;
+                                            case Skin(id):
+                                                kindId = id;
+                                            case Head(id):
+                                                kindId = id;
+                                            case Aspect(id):
+                                                kindId = id;
+                                            case BossRushStatueUnlock(id):
+                                                kindId = id;
                                         }
-                                        ii._itemData = dataItem4.byId.get(enumParam3);
+                                        ii._itemData = dataItem4.byId.get(kindId);
                                     }
                                     untranslated = ii.getHtmlName(ii._itemData.tier1);
                                 } else {
@@ -2530,7 +2530,7 @@ class AspectSelect extends Process {
         var groupName2: String;
         var lib2: SpriteLib;
         var groupName3: String;
-        var str2: LibGroup;
+        var libGroup: LibGroup;
         var sprite: HSprite;
         var pixelScale: Float = this.get_pixelScale();
         subIcon.scaleX = pixelScale;
@@ -2541,8 +2541,8 @@ class AspectSelect extends Process {
         tName.onResize();
         var n: Int = Std.int(this.get_pixelScale() * 3.0);
         fbAspect.set_horizontalSpacing(n);
-        var n2: Int = Std.int(this.aspectMask.width - this.aspectFlow.x);
-        var maxWidth: Null<Int> = fbAspect.set_maxWidth(n2);
+        var diff: Int = Std.int(this.aspectMask.width - this.aspectFlow.x);
+        var maxWidth: Null<Int> = fbAspect.set_maxWidth(diff);
         fbAspect.set_minWidth(maxWidth);
         var minWidth: Int = Std.int(0.3 * cast(fbAspect.minWidth, Int));
         fbAspect.getProperties(tName).minWidth = minWidth;

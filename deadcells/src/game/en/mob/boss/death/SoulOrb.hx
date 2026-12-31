@@ -93,11 +93,11 @@ class SoulOrb extends Entity {
         var value: Float = 1.0 - this.curDist / 3.0;
         var spiralLerpRatio: Float = (value > 0.0 ? value : 0.0);
         var parentDeath: en.mob.boss.death.Death = this.get_parentDeath();
-        var value2: Float = (parentDeath.cx + parentDeath.xr) * 24.0;
-        var destX: Float = value2 + (this.get_parentDeath().coreX() - value2) * spiralLerpRatio + Math.cos(curAng) * this.curDist * 24.0;
+        var parentDeathX: Float = (parentDeath.cx + parentDeath.xr) * 24.0;
+        var destX: Float = parentDeathX + (this.get_parentDeath().coreX() - parentDeathX) * spiralLerpRatio + Math.cos(curAng) * this.curDist * 24.0;
         var parentDeath2: en.mob.boss.death.Death = this.get_parentDeath();
-        var value3: Float = (parentDeath2.cy + parentDeath2.yr) * 24.0 - parentDeath2.hei * 0.5;
-        var destY: Float = value3 + (this.get_parentDeath().coreY() - value3) * spiralLerpRatio + Math.sin(curAng) * this.curDist * 24.0;
+        var parentDeathCenterY: Float = (parentDeath2.cy + parentDeath2.yr) * 24.0 - parentDeath2.hei * 0.5;
+        var destY: Float = parentDeathCenterY + (this.get_parentDeath().coreY() - parentDeathCenterY) * spiralLerpRatio + Math.sin(curAng) * this.curDist * 24.0;
         if (this.initPos) {
             this.setPosPixel(this.startX + (destX - this.startX) * this.initPosRatio, this.startY + (destY - this.startY) * this.initPosRatio);
         } else {

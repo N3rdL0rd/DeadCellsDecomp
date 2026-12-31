@@ -182,11 +182,11 @@ class ExitToAdele extends GameCinematic {
         if (value == null) {
             value = 1.0;
         }
-        var n2: Int = Std.int(cast(value, Float) * 255.0) << 24 | 65348;
-        gradientColor.x = (n2 >> 16 & 255) / 255.0;
-        gradientColor.y = (n2 >> 8 & 255) / 255.0;
-        gradientColor.z = (n2 & 255) / 255.0;
-        gradientColor.w = (n2 >>> 24) / 255.0;
+        var color: Int = Std.int(cast(value, Float) * 255.0) << 24 | 65348;
+        gradientColor.x = (color >> 16 & 255) / 255.0;
+        gradientColor.y = (color >> 8 & 255) / 255.0;
+        gradientColor.z = (color & 255) / 255.0;
+        gradientColor.w = (color >>> 24) / 255.0;
         var gradient3: libs.heaps.slib.HSprite = this.gradient;
         var customStageWidth: Int;
         if (libs.Process.CUSTOM_STAGE_WIDTH > 0) {

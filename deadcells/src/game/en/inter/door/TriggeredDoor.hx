@@ -122,9 +122,9 @@ class TriggeredDoor extends en.inter.Door {
                     byCd = by.cd;
                     var byCd2: tool.Cooldown;
                     byCd2 = by.cd;
-                    var get2: tool.Cooldown.ToolCdInst;
-                    get2 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                    byCd.setF("keepSaying", (get2 == null ? 0.0 : get2.frames) / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
+                    var toolCdInst: tool.Cooldown.ToolCdInst;
+                    toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
+                    byCd.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
                     by.lastSay.tf.set_textColor(16777215);
                 }
@@ -152,9 +152,9 @@ class TriggeredDoor extends en.inter.Door {
                         byCd3 = by.cd;
                         var byCd4: tool.Cooldown;
                         byCd4 = by.cd;
-                        var get4: tool.Cooldown.ToolCdInst;
-                        get4 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                        byCd3.setF("keepSaying", (get4 == null ? 0.0 : get4.frames) / by.cd.baseFps * 0.7 * byCd4.baseFps, false);
+                        var toolCdInst: tool.Cooldown.ToolCdInst;
+                        toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
+                        byCd3.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / by.cd.baseFps * 0.7 * byCd4.baseFps, false);
                         by.lastSay.hideBg();
                         by.lastSay.tf.set_textColor(16777215);
                     }
@@ -182,9 +182,9 @@ class TriggeredDoor extends en.inter.Door {
                             byCd5 = by.cd;
                             var byCd6: tool.Cooldown;
                             byCd6 = by.cd;
-                            var get6: tool.Cooldown.ToolCdInst;
-                            get6 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                            byCd5.setF("keepSaying", (get6 == null ? 0.0 : get6.frames) / by.cd.baseFps * 0.7 * byCd6.baseFps, false);
+                            var toolCdInst: tool.Cooldown.ToolCdInst;
+                            toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
+                            byCd5.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / by.cd.baseFps * 0.7 * byCd6.baseFps, false);
                             by.lastSay.hideBg();
                             by.lastSay.tf.set_textColor(16777215);
                         }
@@ -204,9 +204,9 @@ class TriggeredDoor extends en.inter.Door {
                             byCd7 = by.cd;
                             var byCd8: tool.Cooldown;
                             byCd8 = by.cd;
-                            var get8: tool.Cooldown.ToolCdInst;
-                            get8 = by.cd.fastCheck.get(by.cd.key("keepSaying"));
-                            byCd7.setF("keepSaying", (get8 == null ? 0.0 : get8.frames) / by.cd.baseFps * 0.7 * byCd8.baseFps, false);
+                            var toolCdInst: tool.Cooldown.ToolCdInst;
+                            toolCdInst = by.cd.fastCheck.get(by.cd.key("keepSaying"));
+                            byCd7.setF("keepSaying", (toolCdInst == null ? 0.0 : toolCdInst.frames) / by.cd.baseFps * 0.7 * byCd8.baseFps, false);
                             by.lastSay.hideBg();
                             by.lastSay.tf.set_textColor(16777215);
                         }
@@ -220,9 +220,9 @@ class TriggeredDoor extends en.inter.Door {
         super.onDistantTrigger(trigger, by);
         if (this._closed) {
             this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_iron1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
-            var value: Float = by.cx + by.xr - (this.cx + this.xr);
-            var value2: Float = by.cy + by.yr - 0.020833333333333332 * by.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
-            if (Math.sqrt(value * value + value2 * value2) >= 6.0 && !this.cd.hasSetS("notif", 99999.0, false)) {
+            var dx: Float = by.cx + by.xr - (this.cx + this.xr);
+            var byCenterY: Float = by.cy + by.yr - 0.020833333333333332 * by.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
+            if (Math.sqrt(dx * dx + byCenterY * byCenterY) >= 6.0 && !this.cd.hasSetS("notif", 99999.0, false)) {
                 var e: Pointer;
                 e = new Pointer(this, Lang.t.get("Porte ouverte",null), 12.0, 7308211);
                 e.killOnReach = true;

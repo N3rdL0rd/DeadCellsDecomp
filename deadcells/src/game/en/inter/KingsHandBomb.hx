@@ -122,9 +122,9 @@ class KingsHandBomb extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.lastTimer != Std.int(({ var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive")); (get2 == null ? 0.0 : get2.frames); }) / this.cd.baseFps + 1.0)) {
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive"));
-            this.lastTimer = Std.int(((get3 == null ? 0.0 : get3.frames)) / this.cd.baseFps + 1.0);
+        if (this.lastTimer != Std.int(({ var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive")); (toolCdInst == null ? 0.0 : toolCdInst.frames); }) / this.cd.baseFps + 1.0)) {
+            var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive"));
+            this.lastTimer = Std.int(((toolCdInst == null ? 0.0 : toolCdInst.frames)) / this.cd.baseFps + 1.0);
             this.pText.set_text(Lang.t.untranslated(this.lastTimer + "s"));
         }
         var flag: Bool;
@@ -153,8 +153,8 @@ class KingsHandBomb extends en.Interactive {
             var cy2: Int = this.cy;
             this._level.fx.khBombFallAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (((this._level == null ? null : this._level.map)).getGroundY(this.cx, cy2) - cy2) * 24, 16764687, 1.0 - this.cd._getRatio(this.cd.key("wait")));
         }
-        var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive"));
-        if (((get6 == null ? 0.0 : get6.frames)) / this.cd.baseFps <= 3.0) {
+        var toolCdInst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive"));
+        if (((toolCdInst == null ? 0.0 : toolCdInst.frames)) / this.cd.baseFps <= 3.0) {
             var spr3: HSprite = this.spr;
             var y3: Float = spr3.y;
             var bob: Float = Math.sin(pr.Game.ME.ftime * 0.25) * 6.0;

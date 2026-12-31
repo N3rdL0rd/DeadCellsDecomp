@@ -36,12 +36,12 @@ class JumpCastlevania extends tool.mainSkills.Jump {
                     }
                     var cx2: Int;
                     cx2 = hero2.cx;
-                    var n: Int;
-                    n = hero2.cy + 1;
+                    var belowHeroCy: Int;
+                    belowHeroCy = hero2.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, n)) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowHeroCy)) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1) {
@@ -110,17 +110,17 @@ class JumpCastlevania extends tool.mainSkills.Jump {
                         } else {
                             levelMap6 = hero4._level.map;
                         }
-                        var n2: Int;
-                        n2 = hero4.cx + hero4.dir;
+                        var cx: Int;
+                        cx = hero4.cx + hero4.dir;
                         var cy3: Int;
                         cy3 = hero4.cy;
-                        if (n2 >= 0 && n2 < levelMap6.wid && cy3 >= 0 && cy3 < levelMap6.hei) {
-                            if (levelMap6.hasCollEq(n2, cy3, 225, 1)) {
+                        if (cx >= 0 && cx < levelMap6.wid && cy3 >= 0 && cy3 < levelMap6.hei) {
+                            if (levelMap6.hasCollEq(cx, cy3, 225, 1)) {
                                 var flag6: Bool;
-                                if (n2 >= 0 && n2 < levelMap6.wid && cy3 >= 0 && cy3 < levelMap6.hei) {
-                                    if (levelMap6.collisions[n2 + cy3 * levelMap6.wid] & 8 != 0) {
-                                        if (levelMap6.hasColl(n2, cy3 + 1)) {
-                                            flag6 = n2 >= 0 && n2 < levelMap6.wid && cy3 - 1 >= 0 && cy3 - 1 < levelMap6.hei && levelMap6.collisions[n2 + (cy3 - 1) * levelMap6.wid] & 512 != 0;
+                                if (cx >= 0 && cx < levelMap6.wid && cy3 >= 0 && cy3 < levelMap6.hei) {
+                                    if (levelMap6.collisions[cx + cy3 * levelMap6.wid] & 8 != 0) {
+                                        if (levelMap6.hasColl(cx, cy3 + 1)) {
+                                            flag6 = cx >= 0 && cx < levelMap6.wid && cy3 - 1 >= 0 && cy3 - 1 < levelMap6.hei && levelMap6.collisions[cx + (cy3 - 1) * levelMap6.wid] & 512 != 0;
                                         } else {
                                             flag6 = true;
                                         }
@@ -196,9 +196,9 @@ class JumpCastlevania extends tool.mainSkills.Jump {
             this.hero.bdy = 0.0;
         }
         var heroController: tool.Controller.ControllerAccess = this.hero.controller;
-        var n: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+        var scale: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
         var axisValue: Float;
-        axisValue = heroController.axisValue(11, 13, heroController.getMovementSticks(null), heroController.leftDeadZone, n);
+        axisValue = heroController.axisValue(11, 13, heroController.getMovementSticks(null), heroController.leftDeadZone, scale);
         var isNeutral: Bool = axisValue == 0.0;
         this.hero.dy = -cast(this.skillInfos.props.power, Float);
         this.hero.dx = ((isNeutral ? 0.0 : this.hero.dir * cast(this.skillInfos.props.power, Float) * cast(this.skillInfos.props.pct, Float)));
@@ -235,12 +235,12 @@ class JumpCastlevania extends tool.mainSkills.Jump {
                     var levelMap2: LevelMap = (hero._level == null ? null : hero._level.map);
                     var cx2: Int;
                     cx2 = hero.cx;
-                    var n: Int;
-                    n = hero.cy + 1;
+                    var belowHeroCy: Int;
+                    belowHeroCy = hero.cy + 1;
                     var levelMap3: LevelMap;
                     var cx: Int;
                     var cy: Int;
-                    if ((levelMap2.hasColl(cx2, n)) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
+                    if ((levelMap2.hasColl(cx2, belowHeroCy)) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0) {
                         flag = true;
                     } else {
                         if (!hero.ignoreSlopes && Math.abs(hero.dy) < 0.1) {

@@ -37,11 +37,11 @@ class EnterRoomMedusa extends GameCinematic {
         if (medusa._infos == null) {
             medusa._infos = Data.mob.byId.get(medusa.type);
         }
-        var get2: hxd.res.Sound = tool.MusicManager.get(medusa._infos.props.combatMusic, null);
+        var loop: hxd.res.Sound = tool.MusicManager.get(medusa._infos.props.combatMusic, null);
         if (medusa._infos == null) {
             medusa._infos = Data.mob.byId.get(medusa.type);
         }
-        me.overrideMusic(get2, tool.MusicManager.get(medusa._infos.props.combatMusicIntro, null), null);
+        me.overrideMusic(loop, tool.MusicManager.get(medusa._infos.props.combatMusicIntro, null), null);
     }, 0, null);
         }
         this.cm.__add(function(): Void {

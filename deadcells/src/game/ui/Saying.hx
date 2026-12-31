@@ -330,20 +330,20 @@ class Saying extends Process {
     }
 
     public function playSpeechSfx(): Void {
-        var flag: Bool;
+        var noSfxDeck: Bool;
         if (this.sfxDeck != null) {
             var cd2: Cooldown = this.cd;
             var value: Float = 0.075 * this.cd.baseFps;
             if (cd2.has("speech")) {
-                flag = true;
+                noSfxDeck = true;
             } else {
                 cd2.setF("speech", value, true, null);
-                flag = false;
+                noSfxDeck = false;
             }
         } else {
-            flag = true;
+            noSfxDeck = true;
         }
-        if (flag) {
+        if (noSfxDeck) {
             return;
         }
         if (this.onSfxPlay != null) {

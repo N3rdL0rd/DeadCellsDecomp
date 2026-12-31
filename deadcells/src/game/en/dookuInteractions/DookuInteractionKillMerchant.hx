@@ -45,23 +45,23 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
                 if (merchant.isOnScreen) {
                     var parentHero: en.Hero;
                     parentHero = this.parent.hero;
-                    var value: Float;
+                    var dist: Float;
                     if (parentHero == null) {
-                        value = 99999.0;
+                        dist = 99999.0;
                     } else {
-                        var value2: Float;
+                        var distSq: Float;
                         if (parentHero == null) {
-                            value2 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            var value3: Float;
-                            value3 = merchant.cx + merchant.xr - (parentHero.cx + parentHero.xr);
-                            var value4: Float;
-                            value4 = merchant.cy + merchant.yr - 0.020833333333333332 * merchant.hei - (parentHero.cy + parentHero.yr - 0.020833333333333332 * parentHero.hei);
-                            value2 = value3 * value3 + value4 * value4;
+                            var dx: Float;
+                            dx = merchant.cx + merchant.xr - (parentHero.cx + parentHero.xr);
+                            var merchantCenterY: Float;
+                            merchantCenterY = merchant.cy + merchant.yr - 0.020833333333333332 * merchant.hei - (parentHero.cy + parentHero.yr - 0.020833333333333332 * parentHero.hei);
+                            distSq = dx * dx + merchantCenterY * merchantCenterY;
                         }
-                        value = Math.sqrt(value2);
+                        dist = Math.sqrt(distSq);
                     }
-                    flag = value < cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.radius, Float);
+                    flag = dist < cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.radius, Float);
                 } else {
                     flag = false;
                 }
@@ -108,33 +108,33 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
             dataDookuInteraction = Data.dookuInteraction;
             var byId2: haxe.ds.StringMap<Dynamic>;
             byId2 = dataDookuInteraction.byId;
-            var get2: Rows.DookuInteractionRow;
-            get2 = dataDookuInteraction.byId.get(this.type);
+            var dookuInteraction: Rows.DookuInteractionRow;
+            dookuInteraction = dataDookuInteraction.byId.get(this.type);
             var props2: Rows.DookuInteractionRowProps;
-            props2 = get2.props;
-            var value: Float;
-            value = -cast(get2.props.bumpX, Float);
+            props2 = dookuInteraction.props;
+            var negBumpX: Float;
+            negBumpX = -cast(dookuInteraction.props.bumpX, Float);
             var dataDookuInteraction2: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataDookuInteraction2 = Data.dookuInteraction;
             var byId3: haxe.ds.StringMap<Dynamic>;
             byId3 = dataDookuInteraction2.byId;
-            var get3: Rows.DookuInteractionRow;
-            get3 = dataDookuInteraction2.byId.get(this.type);
+            var dookuInteraction2: Rows.DookuInteractionRow;
+            dookuInteraction2 = dataDookuInteraction2.byId.get(this.type);
             var props3: Rows.DookuInteractionRowProps;
-            props3 = get3.props;
+            props3 = dookuInteraction2.props;
             var propsBumpX: Float;
-            propsBumpX = cast(get3.props.bumpX, Float);
+            propsBumpX = cast(dookuInteraction2.props.bumpX, Float);
             var value2: Float;
-            value2 = value + Math.random() * (propsBumpX - value);
+            value2 = negBumpX + Math.random() * (propsBumpX - negBumpX);
             var dataDookuInteraction3: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataDookuInteraction3 = Data.dookuInteraction;
             var byId4: haxe.ds.StringMap<Dynamic>;
             byId4 = dataDookuInteraction3.byId;
-            var get4: Rows.DookuInteractionRow;
-            get4 = dataDookuInteraction3.byId.get(this.type);
+            var dookuInteraction3: Rows.DookuInteractionRow;
+            dookuInteraction3 = dataDookuInteraction3.byId.get(this.type);
             var props4: Rows.DookuInteractionRowProps;
-            props4 = get4.props;
-            e.bump(value2, cast(get4.props.bumpY, Float), null);
+            props4 = dookuInteraction3.props;
+            e.bump(value2, cast(dookuInteraction3.props.bumpY, Float), null);
         }
     }
 

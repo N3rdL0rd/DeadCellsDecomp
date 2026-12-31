@@ -32,10 +32,10 @@ class TrainingTierChooser extends en.Interactive {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var get2: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
+        var lib: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
         var dpRoomBack: Int = Const.DP_ROOM_BACK;
-        super.initSprite(get2, "scrollerHotel", 0.5, cast 1, dpRoomBack, null, null, ImageExtender.toNormalMap(hxd.Res.atlas.bossRushZone_n));
-        var get3: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
+        super.initSprite(lib, "scrollerHotel", 0.5, cast 1, dpRoomBack, null, null, ImageExtender.toNormalMap(hxd.Res.atlas.bossRushZone_n));
+        var lib2: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
         var n: Null<Int> = 0;
         var centerFactorX: Null<Float> = 0.5;
         var centerFactorY: Null<Float> = cast 1;
@@ -50,7 +50,7 @@ class TrainingTierChooser extends en.Interactive {
         if (n == null) {
             n = 0;
         }
-        var hSprite: HSprite = new HSprite(get3, "scrollerHotelGlow", n);
+        var hSprite: HSprite = new HSprite(lib2, "scrollerHotelGlow", n);
         if (spr2 != null) {
             spr2.addChild(hSprite);
         }
@@ -63,7 +63,7 @@ class TrainingTierChooser extends en.Interactive {
             hSprite.smooth = smooth;
         }
         this.brutalitySprite = hSprite;
-        var get4: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
+        var lib3: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
         var n2: Null<Int> = 1;
         var centerFactorX2: Null<Float> = 0.5;
         var centerFactorY2: Null<Float> = cast 1;
@@ -78,7 +78,7 @@ class TrainingTierChooser extends en.Interactive {
         if (n2 == null) {
             n2 = 0;
         }
-        var hSprite2: HSprite = new HSprite(get4, "scrollerHotelGlow", n2);
+        var hSprite2: HSprite = new HSprite(lib3, "scrollerHotelGlow", n2);
         if (spr3 != null) {
             spr3.addChild(hSprite2);
         }
@@ -91,7 +91,7 @@ class TrainingTierChooser extends en.Interactive {
             hSprite2.smooth = smooth2;
         }
         this.tacticSprite = hSprite2;
-        var get5: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
+        var lib4: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
         var n3: Null<Int> = 2;
         var centerFactorX3: Null<Float> = 0.5;
         var centerFactorY3: Null<Float> = cast 1;
@@ -106,7 +106,7 @@ class TrainingTierChooser extends en.Interactive {
         if (n3 == null) {
             n3 = 0;
         }
-        var hSprite3: HSprite = new HSprite(get5, "scrollerHotelGlow", n3);
+        var hSprite3: HSprite = new HSprite(lib4, "scrollerHotelGlow", n3);
         if (spr4 != null) {
             spr4.addChild(hSprite3);
         }

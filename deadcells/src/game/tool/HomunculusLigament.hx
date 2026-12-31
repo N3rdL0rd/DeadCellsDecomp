@@ -56,15 +56,15 @@ class HomunculusLigament {
                     value = 1.0;
                 }
                 var value2: Float = cast(value, Float);
-                var value3: Float = 16777215 >>> 16;
-                var value4: Float = value3 + ((((color2 >>> 16 : UInt))) - value3) * value2;
-                e.r = Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) / 255.0;
-                var value5: Float = 16777215 >>> 8 & 255;
-                var value6: Float = value5 + ((((color2 >>> 8 & 255 : UInt))) - value5) * value2;
-                e.g = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
-                var value7: Float = 16777215 & 255;
-                var value8: Float = value7 + (((color2 & 255 : UInt)) - value7) * value2;
-                e.b = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / 255.0;
+                var red: Float = 16777215 >>> 16;
+                var mixedRed: Float = red + ((((color2 >>> 16 : UInt))) - red) * value2;
+                e.r = Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) / 255.0;
+                var green: Float = 16777215 >>> 8 & 255;
+                var mixedGreen: Float = green + ((((color2 >>> 8 & 255 : UInt))) - green) * value2;
+                e.g = Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) / 255.0;
+                var blue: Float = 16777215 & 255;
+                var mixedBlue: Float = blue + (((color2 & 255 : UInt)) - blue) * value2;
+                e.b = Std.int((mixedBlue > 0.0 ? mixedBlue + 0.5 : (mixedBlue < 0.0 ? mixedBlue - 0.5 : 0.0))) / 255.0;
             }
             this.parts.push(e);
         }
@@ -78,8 +78,8 @@ class HomunculusLigament {
     public function render(fx: Float, fy: Float, tx: Float, ty: Float, tension: Float): Void {
         fx += this.offX;
         fy += this.offY;
-        var n: Int = this.parts.length - 1;
-        for (i in 0...n) {
+        var prevPartCount: Int = this.parts.length - 1;
+        for (i in 0...prevPartCount) {
             var e: HSpriteBE;
             e = this.parts[i];
             var me: pr.Game;

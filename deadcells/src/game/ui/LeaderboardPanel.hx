@@ -355,13 +355,13 @@ class LeaderboardPanel extends Process {
             if (!isDown) {
                 var controller3: tool.Controller.ControllerAccess;
                 controller3 = this.controller;
-                var n: Int;
-                n = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var scale: Int;
+                scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int>;
                 cameraSticks = controller3.getCameraSticks(true);
                 var rightDeadZone2: Null<Float>;
                 rightDeadZone2 = controller3.rightDeadZone;
-                var axisValue: Float = controller3.axisValue(31, 29, cameraSticks, rightDeadZone2, n);
+                var axisValue: Float = controller3.axisValue(31, 29, cameraSticks, rightDeadZone2, scale);
                 flag = axisValue > 0.0;
             } else {
                 flag = true;
@@ -379,13 +379,13 @@ class LeaderboardPanel extends Process {
             if (!isDown2) {
                 var controller4: tool.Controller.ControllerAccess;
                 controller4 = this.controller;
-                var n2: Int;
-                n2 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var scale: Int;
+                scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks2: Array<Int>;
                 cameraSticks2 = controller4.getCameraSticks(true);
                 var rightDeadZone3: Null<Float>;
                 rightDeadZone3 = controller4.rightDeadZone;
-                var axisValue2: Float = controller4.axisValue(31, 29, cameraSticks2, rightDeadZone3, n2);
+                var axisValue2: Float = controller4.axisValue(31, 29, cameraSticks2, rightDeadZone3, scale);
                 flag2 = axisValue2 < 0.0;
             } else {
                 flag2 = true;
@@ -414,13 +414,13 @@ class LeaderboardPanel extends Process {
             if (flag3) {
                 var controller11: tool.Controller.ControllerAccess;
                 controller11 = this.controller;
-                var n3: Int;
-                n3 = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var scale: Int;
+                scale = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks3: Array<Int>;
                 cameraSticks3 = controller11.getCameraSticks(true);
                 var rightDeadZone4: Null<Float>;
                 rightDeadZone4 = controller11.rightDeadZone;
-                var axisValue3: Float = controller11.axisValue(31, 29, cameraSticks3, rightDeadZone4, n3);
+                var axisValue3: Float = controller11.axisValue(31, 29, cameraSticks3, rightDeadZone4, scale);
                 flag4 = axisValue3 == 0.0;
             } else {
                 flag4 = false;

@@ -142,40 +142,40 @@ class CellFlask extends en.deco.Pendulum {
 
     public function setItem(ii: tool.InventItem, immediate: Bool = true): Void {
         var t: h2d.Tile;
-        var flag: Bool;
-        var flag2: Bool;
-        var flag3: Bool;
+        var hasTier: Bool;
+        var hasTier2: Bool;
+        var hasTier3: Bool;
 
 
         this.invItem = ii.clone(false, null);
         var iiKind: tool.InventItemKind = ii.kind;
         switch (iiKind) {
-            case Weapon(enumParam557):
-                t = Assets.getItem(enumParam557);
-            case Active(enumParam558):
-                t = Assets.getItem(enumParam558);
-            case Talisman(enumParam559):
-                t = Assets.getItem(enumParam559);
-            case BagItem(enumParam560):
-                t = Assets.getItem(enumParam560);
+            case Weapon(id):
+                t = Assets.getItem(id);
+            case Active(id):
+                t = Assets.getItem(id);
+            case Talisman(id):
+                t = Assets.getItem(id);
+            case BagItem(id):
+                t = Assets.getItem(id);
             case __D_Passive:
                 t = null;
-            case Consumable(enumParam561):
-                t = Assets.getItem(enumParam561);
-            case PreciousLoot(enumParam562):
-                t = Assets.getItem(enumParam562);
-            case Meta(enumParam563):
-                t = Assets.getItem(enumParam563);
-            case Perk(enumParam564):
-                t = Assets.getItem(enumParam564);
-            case Skin(enumParam565):
-                t = Assets.getItem(enumParam565);
-            case Head(enumParam566):
-                t = Assets.getItem(enumParam566);
-            case Aspect(enumParam567):
-                t = Assets.getItem(enumParam567);
-            case BossRushStatueUnlock(enumParam568):
-                t = Assets.getItem(enumParam568);
+            case Consumable(id):
+                t = Assets.getItem(id);
+            case PreciousLoot(id):
+                t = Assets.getItem(id);
+            case Meta(id):
+                t = Assets.getItem(id);
+            case Perk(id):
+                t = Assets.getItem(id);
+            case Skin(id):
+                t = Assets.getItem(id);
+            case Head(id):
+                t = Assets.getItem(id);
+            case Aspect(id):
+                t = Assets.getItem(id);
+            case BossRushStatueUnlock(id):
+                t = Assets.getItem(id);
         }
         t.dx = -Std.int(0.5 * t.width);
         t.dy = -Std.int(0.5 * t.height);
@@ -186,11 +186,11 @@ class CellFlask extends en.deco.Pendulum {
         var tier12: String = ii.getItemData().tier1;
         if (tier12 == "Brutality") {
             if (ii.getItemData().tier1 != null) {
-                flag = ii.getItemData().tier2 != null;
+                hasTier = ii.getItemData().tier2 != null;
             } else {
-                flag = false;
+                hasTier = false;
             }
-            if (flag) {
+            if (hasTier) {
                 var tier22: String = ii.getItemData().tier2;
                 if (tier22 == "Tactic") {
                     colorLiquid = "RedPurple";
@@ -206,11 +206,11 @@ class CellFlask extends en.deco.Pendulum {
             var tier13: String = ii.getItemData().tier1;
             if (tier13 == "Tactic") {
                 if (ii.getItemData().tier1 != null) {
-                    flag2 = ii.getItemData().tier2 != null;
+                    hasTier2 = ii.getItemData().tier2 != null;
                 } else {
-                    flag2 = false;
+                    hasTier2 = false;
                 }
-                if (flag2) {
+                if (hasTier2) {
                     var tier23: String = ii.getItemData().tier2;
                     if (tier23 == "Brutality") {
                         flip = true;
@@ -228,11 +228,11 @@ class CellFlask extends en.deco.Pendulum {
                 var tier14: String = ii.getItemData().tier1;
                 if (tier14 == "Survival") {
                     if (ii.getItemData().tier1 != null) {
-                        flag3 = ii.getItemData().tier2 != null;
+                        hasTier3 = ii.getItemData().tier2 != null;
                     } else {
-                        flag3 = false;
+                        hasTier3 = false;
                     }
-                    if (flag3) {
+                    if (hasTier3) {
                         var tier24: String = ii.getItemData().tier2;
                         if (tier24 == "Brutality") {
                             flip = true;
@@ -372,8 +372,8 @@ class CellFlask extends en.deco.Pendulum {
             var item: h2d.Bitmap = this.item;
             var y: Float = Math.sin(Std.int(pr.Game.ME.ftime) / this.dVItem) * this.dItem;
             item.y = y;
-            var value: Float = Math.cos(Std.int(pr.Game.ME.ftime) / this.dGlow);
-            this.glow.alpha = value * 0.1 + 0.25;
+            var cosVal: Float = Math.cos(Std.int(pr.Game.ME.ftime) / this.dGlow);
+            this.glow.alpha = cosVal * 0.1 + 0.25;
         }
     }
 

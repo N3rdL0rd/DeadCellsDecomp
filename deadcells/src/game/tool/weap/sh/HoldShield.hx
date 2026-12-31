@@ -29,14 +29,14 @@ class HoldShield extends tool.weap.BaseShield {
 
     public override function onOwnerAttackResultReceived(a: tool.atk.AttackData): Void {
         super.onOwnerAttackResultReceived(a);
-        var flag: Bool;
+        var ownerAlive: Bool;
         if (a.hitResult == HitResult.Block && this.owner != null) {
             var owner: en.Hero = this.owner;
-            flag = owner.life > 0 && !owner.destroyed;
+            ownerAlive = owner.life > 0 && !owner.destroyed;
         } else {
-            flag = false;
+            ownerAlive = false;
         }
-        if (flag && !this.owner.cd.hasSetF("holdShieldHitSfx", 0.1 * this.owner.cd.baseFps, false)) {
+        if (ownerAlive && !this.owner.cd.hasSetF("holdShieldHitSfx", 0.1 * this.owner.cd.baseFps, false)) {
             super.playHitSfx(null, null);
             if (!this.parriedOnce) {
                 this.owner._level.fx.shieldWarning(this.owner, 26367, 1.0);
@@ -95,19 +95,19 @@ class HoldShield extends tool.weap.BaseShield {
                 var int: Float;
                 int = 1.0 - (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
                 if (int > 0.0 && !this.owner.cd.hasSetF("holdShieldWarn", (0.15 - int * 0.09) * this.owner.cd.baseFps, false)) {
-                    var value2: Float;
-                    value2 = (((2080480 : UInt) >>> 16) : UInt);
-                    var value3: Float;
-                    value3 = value2 + ((((16711680 : UInt) >>> 16) : UInt) - value2) * int;
-                    var value4: Float;
-                    value4 = (((2080480 : UInt) >>> 8 & 255) : UInt);
-                    var value5: Float;
-                    value5 = value4 + ((((16711680 : UInt) >>> 8 & 255) : UInt) - value4) * int;
+                    var red: Float;
+                    red = (((2080480 : UInt) >>> 16) : UInt);
+                    var mixedRed: Float;
+                    mixedRed = red + ((((16711680 : UInt) >>> 16) : UInt) - red) * int;
+                    var green: Float;
+                    green = (((2080480 : UInt) >>> 8 & 255) : UInt);
+                    var mixedGreen: Float;
+                    mixedGreen = green + ((((16711680 : UInt) >>> 8 & 255) : UInt) - green) * int;
                     var value6: Float;
                     value6 = (((2080480 : UInt) & 255) : UInt);
                     var value7: Float;
                     value7 = value6 + ((((16711680 : UInt) & 255) : UInt) - value6) * int;
-                    this.owner._level.fx.shieldWarning(this.owner, Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0))) << 16 | Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))), int);
+                    this.owner._level.fx.shieldWarning(this.owner, Std.int((mixedRed > 0.0 ? mixedRed + 0.5 : (mixedRed < 0.0 ? mixedRed - 0.5 : 0.0))) << 16 | Std.int((mixedGreen > 0.0 ? mixedGreen + 0.5 : (mixedGreen < 0.0 ? mixedGreen - 0.5 : 0.0))) << 8 | Std.int((value7 > 0.0 ? value7 + 0.5 : (value7 < 0.0 ? value7 - 0.5 : 0.0))), int);
                 }
             } else {
                 this.owner.cd.setF("refillLock", 0.2 * this.owner.cd.baseFps, true);
@@ -143,14 +143,14 @@ class HoldShield extends tool.weap.BaseShield {
         } else {
             flag = false;
         }
-        var flag2: Bool;
+        var hasAmmo: Bool;
         if (flag) {
-            flag2 = item3.getItemData().commonProps.ammo != null;
+            hasAmmo = item3.getItemData().commonProps.ammo != null;
         } else {
-            flag2 = false;
+            hasAmmo = false;
         }
         var maxAmmo2: Int;
-        if (flag2) {
+        if (hasAmmo) {
             var maxAmmo: Int = item3.getMaxAmmo();
             maxAmmo2 = n < 0 ? 0 : (maxAmmo < n ? maxAmmo : n);
         } else {

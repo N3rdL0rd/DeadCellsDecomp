@@ -33,14 +33,14 @@ class MobBecomesElite extends pr.InfectionRule {
         var reset: tool.Team.TeamMobIterator;
         var team: tool.Team;
         var mob: en.Mob;
-        var value: Float;
-        var value2: Float;
-        var value3: Float;
-        var value4: Float;
+        var dist: Float;
+        var distSq: Float;
+        var dx: Float;
+        var mobCenterY: Float;
         var flag2: Bool;
         var mobCd: tool.Cooldown;
         var value5: Float;
-        var get2: tool.Cooldown.ToolCdInst;
+        var toolCdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var cd2: Cooldown;
         var value6: Float;
@@ -92,18 +92,18 @@ class MobBecomesElite extends pr.InfectionRule {
                     }
                     mob = reset.next();
                     if (hero == null) {
-                        value = 99999.0;
+                        dist = 99999.0;
                     } else {
                         if (hero == null) {
-                            value2 = 99999.0;
+                            distSq = 99999.0;
                         } else {
-                            value3 = mob.cx + mob.xr - (hero.cx + hero.xr);
-                            value4 = mob.cy + mob.yr - 0.020833333333333332 * mob.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
-                            value2 = value3 * value3 + value4 * value4;
+                            dx = mob.cx + mob.xr - (hero.cx + hero.xr);
+                            mobCenterY = mob.cy + mob.yr - 0.020833333333333332 * mob.hei - (hero.cy + hero.yr - 0.020833333333333332 * hero.hei);
+                            distSq = dx * dx + mobCenterY * mobCenterY;
                         }
-                        value = Math.sqrt(value2);
+                        dist = Math.sqrt(distSq);
                     }
-                    if (value < this.infectionRange && !mob.elite && mob.canBeElite()) {
+                    if (dist < this.infectionRange && !mob.elite && mob.canBeElite()) {
                         if (mob._infos == null) {
                             mob._infos = Data.mob.byId.get(mob.type);
                         }

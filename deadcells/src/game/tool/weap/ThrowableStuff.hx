@@ -18,9 +18,9 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
                 var item: tool.InventItem;
                 item = this.item;
                 item.getItemData();
-                var n: Int;
-                n = (cast(item._itemData.commonProps.ammo, Int) : Int) - 1;
-                while (i < n) {
+                var prevAmmo: Int;
+                prevAmmo = (cast(item._itemData.commonProps.ammo, Int) : Int) - 1;
+                while (i < prevAmmo) {
                     i++;
                     this.gainAmmo();
                 }
@@ -34,35 +34,35 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
         }
         pr.Game.ME.hud.highlightItem(this.item);
         var item: tool.InventItem = this.item;
-        var n: Int = item.ammo + 1;
+        var nextAmmo: Int = item.ammo + 1;
         var flag: Bool;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             flag = false;
         } else {
             flag = item.getKindId() != null;
         }
-        var flag2: Bool;
+        var hasAmmo: Bool;
         if (flag) {
-            flag2 = item.getItemData().commonProps.ammo != null;
+            hasAmmo = item.getItemData().commonProps.ammo != null;
         } else {
-            flag2 = false;
+            hasAmmo = false;
         }
         var ammo: Int;
-        if (flag2) {
+        if (hasAmmo) {
             var maxAmmo: Int = item.getMaxAmmo();
             var maxAmmo2: Int;
-            if (n < 0) {
+            if (nextAmmo < 0) {
                 maxAmmo2 = 0;
             } else {
-                if (maxAmmo < n) {
+                if (maxAmmo < nextAmmo) {
                     maxAmmo2 = maxAmmo;
                 } else {
-                    maxAmmo2 = n;
+                    maxAmmo2 = nextAmmo;
                 }
             }
             ammo = maxAmmo2;
         } else {
-            ammo = n;
+            ammo = nextAmmo;
         }
         @:bypassAccessor item.ammo = ammo;
         super.updateAmmoHud();

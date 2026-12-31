@@ -94,8 +94,8 @@ class ItemSelector extends GridSelector {
         flow.x = x;
         var flow2: h2d.Flow = this.rightFlow;
         var customStageHeight: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var value2: Float = customStageHeight - this.itemDesc.hei;
-        var y: Float = Std.int(value2) >> 1;
+        var diff: Float = customStageHeight - this.itemDesc.hei;
+        var y: Float = Std.int(diff) >> 1;
         flow2.y = y;
         this.itemDesc.setItem((super.getEntryAt(this.curX, this.curY).isLocked ? null : this.getInventItem()));
     }
