@@ -7,7 +7,7 @@ import level.Room;
 import ui.Confirmation;
 import libs.heaps.Emitter;
 import libs.data.GetText;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import shader.NormalMap;

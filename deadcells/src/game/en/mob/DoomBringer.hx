@@ -10,7 +10,7 @@ import libs.data.GetText;
 import libs.data.SoundType;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class DoomBringer extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.DoomBringer {

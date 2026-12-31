@@ -5,7 +5,7 @@ import tool.skill.OldSkill;
 import level.LevelMap;
 import level.Platform;
 import libs.heaps.ImageExtender;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class Morpher extends en.Mob {
     public static var __eclids: Array<Int> = [35982, 32068, 38538];

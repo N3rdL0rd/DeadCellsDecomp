@@ -7,7 +7,7 @@ import level.LevelAudio.Event;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.AnimInstance;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;

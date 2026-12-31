@@ -8,7 +8,7 @@ import level.Platform;
 import level.Room;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class JavelinSnake extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.JavelinSnake {

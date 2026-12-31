@@ -5,7 +5,7 @@ import achievements.EAchievement;
 import libs.heaps.HParticle;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class Werewolf extends en.mob.Rampager {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, mini: Bool): en.mob.Werewolf {

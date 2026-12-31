@@ -5,7 +5,7 @@ import achievements.EAchievement;
 import tool.skill.OldSkill;
 import ui.LightTip;
 import libs.data.GetText;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import tool.Cooldown.Weapon;
 
 class Pet extends Entity {

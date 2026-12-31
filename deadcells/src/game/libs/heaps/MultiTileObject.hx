@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package libs.heaps;
 
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
 import shader.NormalMap;
 

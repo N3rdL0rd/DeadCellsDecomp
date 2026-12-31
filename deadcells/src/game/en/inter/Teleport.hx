@@ -11,7 +11,7 @@ import ui.HUD;
 import ui.LightTip;
 import cine.TeleportationRoR;
 import libs.data.GetText;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSpriteBE;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpritePivot;

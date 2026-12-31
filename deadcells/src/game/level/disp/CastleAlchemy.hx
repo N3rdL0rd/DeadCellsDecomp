@@ -14,7 +14,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.AnimInstance;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class CastleAlchemy extends Castle {
     public var smokes: Array<{ var roomWidth: Int; var roomX: Int; var shelf: { var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: HSprite; var xmin: Int; var ymin: Int; }; var speed: Float; var sprites: Array<DynElem>; var width: Int; }>;

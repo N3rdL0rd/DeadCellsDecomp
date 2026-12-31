@@ -4,7 +4,7 @@ package en.mob;
 import level.LevelMap;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class EliteSideKick extends en.Mob {
     public static function preloadGfx(): SpriteLib {

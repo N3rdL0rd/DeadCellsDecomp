@@ -3,7 +3,7 @@ package en.mob;
 
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class FlyingCrow extends en.Mob {
     public static var flyingMagnitude: Float = 0.05;

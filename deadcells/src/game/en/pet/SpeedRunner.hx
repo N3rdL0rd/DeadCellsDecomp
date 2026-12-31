@@ -2,7 +2,7 @@
 package en.pet;
 
 import libs.heaps.ImageExtender;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import tool.Cooldown.Weapon;
 import en.Active;

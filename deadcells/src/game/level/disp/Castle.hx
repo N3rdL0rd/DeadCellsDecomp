@@ -24,7 +24,7 @@ import light.PointLight;
 import shader.GlowKey;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.AnimInstance;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class Castle extends BiomeDisp {
     public var biome: String;

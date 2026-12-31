@@ -1,273 +1,234 @@
-// This file has been completely decompiled.
+// From deepnightLibs (dn/heaps/slib/HSpriteBE.hx), Copyright (c) 2019 Sébastien Bénard, MIT License.
+// Adapted to the version of Motion Twin's library that Dead Cells was built with.
 package libs.heaps.slib;
 
-import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
-import libs.heaps.slib.HSpriteBatch;
+import h2d.Drawable;
+import h2d.SpriteBatch;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.SpriteInterface;
-import libs.heaps.slib.SpriteLib.FrameData;
-import libs.heaps.slib.SpriteLib.LibGroup;
-import libs.heaps.slib.SpritePivot;
+import libs.MLib;
 
-class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface {
-    public var _animManager: AnimManager;
-    public var lib: SpriteLib;
-    public var groupName: String;
-    public var group: LibGroup;
-    public var frame: Int;
-    public var frameData: FrameData;
-    public var pivot: SpritePivot;
-    public var destroyed: Bool;
-    public var onAnimManAlloc: ((AnimManager) -> Void);
-    public var onFrameChange: (Void -> Void);
-    public var allocated: Bool;
-    @:extern public var animAllocated: Bool;
-    public var anim(get, never): AnimManager;
+class HSpriteBE extends BatchElement implements SpriteInterface {
+	public var anim(get,never) : AnimManager;
+	var _animManager : AnimManager;
 
-    public function new(sb: HSpriteBatch, l: SpriteLib, g: String, f: Int = 0) {
-        if (l.pages.length > 1) {
-            throw "Cannot access tile when there is multiple pages";
-        }
-        super(l.pages[0].clone());
-        this.destroyed = false;
-        this.pivot = new SpritePivot();
-        sb.add(this);
-        var flag: Bool = false;
-        if (l != null && this.lib != l) {
-            flag = true;
-            if (g == null) {
-                this.groupName = null;
-                this.group = null;
-                this.frameData = null;
-            }
-            if (this.allocated && this.lib != null) {
-                this.lib.removeChild(this);
-            }
-            this.lib = l;
-            if (this.allocated) {
-                this.lib.addChild(this);
-            }
-            if (this.pivot.isUndefined) {
-                var pivot: SpritePivot;
-                pivot = this.pivot;
-                pivot.centerFactorX = this.lib.defaultCenterX;
-                pivot.centerFactorY = this.lib.defaultCenterY;
-                pivot.usingFactor = true;
-                pivot.isUndefined = false;
-                this.updateTile();
-            }
-        }
-        if (g != null && g != this.groupName) {
-            flag = true;
-            this.groupName = g;
-        }
-        if (f != this.frame) {
-            flag = true;
-            this.frame = f;
-        }
-        if (!this.destroyed && this.groupName != null && flag) {
-            var lib3: SpriteLib = this.lib;
-            var groupName2: String = this.groupName;
-            var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            this.group = currentGroup;
-            var lib2: SpriteLib = this.lib;
-            var groupName3: String = this.groupName;
-            var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[f]);
-            this.frameData = frame;
-            if (this.frameData == null) {
-                throw 'Unknown frame: ${this.groupName}($f)';
-            }
-            this.updateTile();
-            if (this.onFrameChange != null) {
-                this.onFrameChange();
-            }
-        }
-    }
+	public var lib : SpriteLib;
+	public var groupName : String;
+	public var group : LibGroup;
+	public var frame : Int;
+	public var frameData : FrameData;
+	public var pivot : SpritePivot;
+	public var destroyed : Bool;
+	@:extern public var animAllocated : Bool;
 
-    public function onAdd(): Void {
-        if (this.allocated) {
-            return;
-        }
-        this.allocated = true;
-        if (this.lib != null) {
-            this.lib.addChild(this);
-        }
-    }
+	public var onAnimManAlloc : Null<AnimManager->Void>;
+	public var onFrameChange: Null<Void->Void>;
 
-    public function onRemove(): Void {
-        if (!this.allocated) {
-            return;
-        }
-        this.allocated = false;
-        if (this.lib != null) {
-            this.lib.removeChild(this);
-        }
-    }
+	var allocated : Bool;
 
-    public function get_anim(): AnimManager {
-        if (this._animManager == null) {
-            this._animManager = new AnimManager(this);
-            if (this.batch != null) {
-                this.batch.hasUpdate = true;
-            }
-            if (this.onAnimManAlloc != null) {
-                this.onAnimManAlloc(this._animManager);
-            }
-        }
-        return this._animManager;
-    }
+	public function new(sb:HSpriteBatch, l:SpriteLib, g:String, f=0) {
+		super( l.tile.clone() );
+		destroyed = false;
 
-    public function toString(): String {
-        return 'HSpriteBE_${this.groupName}[${this.frame}]';
-    }
+		pivot = new SpritePivot();
 
-    public function set(l: SpriteLib, g: String, f: Int = 0, stopAllAnims: Bool = false): Void {
-        var changed: Bool = false;
-        if (l != null && this.lib != l) {
-            changed = true;
-            if (g == null) {
-                this.groupName = null;
-                this.group = null;
-                this.frameData = null;
-            }
-            if (this.allocated && this.lib != null) {
-                this.lib.removeChild(this);
-            }
-            this.lib = l;
-            if (this.allocated) {
-                this.lib.addChild(this);
-            }
-            if (this.pivot.isUndefined) {
-                var pivot: SpritePivot;
-                pivot = this.pivot;
-                pivot.centerFactorX = this.lib.defaultCenterX;
-                pivot.centerFactorY = this.lib.defaultCenterY;
-                pivot.usingFactor = true;
-                pivot.isUndefined = false;
-                this.updateTile();
-            }
-        }
-        if (g != null && g != this.groupName) {
-            changed = true;
-            this.groupName = g;
-        }
-        if (f != this.frame) {
-            changed = true;
-            this.frame = f;
-        }
-        if (!this.destroyed && this.groupName != null && changed) {
-            if (stopAllAnims && this._animManager != null) {
-                if (this._animManager == null) {
-                    this._animManager = new AnimManager(this);
-                    if (this.batch != null) {
-                        this.batch.hasUpdate = true;
-                    }
-                    if (this.onAnimManAlloc != null) {
-                        this.onAnimManAlloc(this._animManager);
-                    }
-                }
-                this._animManager.stopWithoutStateAnims(null, null);
-            }
-            var lib3: SpriteLib = this.lib;
-            var groupName2: String = this.groupName;
-            var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            this.group = currentGroup;
-            var lib2: SpriteLib = this.lib;
-            var groupName3: String = this.groupName;
-            var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[f]);
-            this.frameData = frame;
-            if (this.frameData == null) {
-                throw 'Unknown frame: ${this.groupName}($f)';
-            }
-            this.updateTile();
-            if (this.onFrameChange != null) {
-                this.onFrameChange();
-            }
-        }
-    }
+		sb.add(this);
+		set(l,g,f);
+	}
 
-    public function setFrame(f: Int): Void {
-        var changed: Bool = f != this.frame;
-        this.frame = f;
-        if (!this.destroyed && this.groupName != null && changed) {
-            var lib: SpriteLib = this.lib;
-            var groupName: String = this.groupName;
-            var frame: Int = this.frame;
-            var currentGroup: LibGroup = (groupName == null ? lib.currentGroup : lib.groups.get(groupName));
-            var frame3: FrameData = (currentGroup == null ? null : currentGroup.frames[frame]);
-            this.frameData = frame3;
-            if (this.frameData == null) {
-                throw 'Unknown frame: ${this.groupName}(${this.frame})';
-            }
-            if (this.onFrameChange != null) {
-                this.onFrameChange();
-            }
-            this.updateTile();
-        }
-    }
+	@:allow(HSpriteBatch)
+	function onAdd(){
+		if( allocated ) return;
+		allocated = true;
+		if( lib != null )
+			lib.addChild( this );
+	}
 
-    public function totalFrames(): Int {
-        return this.group.frames.length;
-    }
+	@:allow(HSpriteBatch)
+	function onRemove(){
+		if( !allocated ) return;
+		allocated = false;
+		if( lib != null )
+			lib.removeChild( this );
+	}
 
-    public function updateTile(): Void {
-        if (this.destroyed || this.groupName == null) {
-            return;
-        }
-        var fd: FrameData = this.frameData;
-        this.lib.updTile(this.t, this.groupName, this.frame, (null : TileFlipMode));
-        var checkedPivot = this.pivot;
-        if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
-            var value: Float = -this.pivot.coordX - fd.realX;
-            var offset427: Int = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
-            this.t.dx = offset427;
-            var value2: Float = -this.pivot.coordY - fd.realY;
-            var offset587: Int = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
-            this.t.dy = offset587;
-        }
-        var checkedPivot2 = this.pivot;
-        if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
-            var offset806: Int = Std.int(fd.realWid * this.pivot.centerFactorX + fd.realX);
-            this.t.dx = -offset806;
-            var offset890: Int = Std.int(fd.realHei * this.pivot.centerFactorY + fd.realY);
-            this.t.dy = -offset890;
-        }
-    }
+	inline function get_anim() {
+		if( _animManager==null ) {
+			_animManager = new AnimManager(this);
+			if( batch!=null )
+				batch.hasUpdate = true;
+			if( onAnimManAlloc!=null )
+				onAnimManAlloc(_animManager);
+		}
 
-    public override function remove(): Void {
-        super.remove();
-        if (!this.destroyed) {
-            this.destroyed = true;
-            if (this._animManager != null) {
-                this._animManager.destroy();
-                this._animManager = null;
-            }
-        }
-    }
+		return _animManager;
+	}
 
-    public override function update(et: Float): Bool {
-        if (this._animManager != null) {
-            if (this._animManager == null) {
-                this._animManager = new AnimManager(this);
-                if (this.batch != null) {
-                    this.batch.hasUpdate = true;
-                }
-                if (this.onAnimManAlloc != null) {
-                    this.onAnimManAlloc(this._animManager);
-                }
-            }
-            var animManager: AnimManager = this._animManager;
-            var tmod: Float = (!Math.isNaN(SpriteLib.TMOD) ? SpriteLib.TMOD : et * hxd.Timer.wantedFPS);
-            if (animManager.needUpdates) {
-                animManager._update(tmod);
-            }
-        }
-        return super.update(et);
-    }
 
-    public function __string(): hl.Bytes {
-        return (@:privateAccess this.toString().bytes);
-    }
+	public inline function disposeAnimManager() {
+		if( _animManager!=null ) {
+			_animManager.destroy();
+			_animManager = null;
+		}
+	}
+
+	public function toString() return "HSpriteBE_"+groupName+"["+frame+"]";
+
+	public inline function set( ?l:SpriteLib, ?g:String, f=0, stopAllAnims=false ) {
+		var changed = false;
+		if( l!=null && lib!=l ) {
+			changed = true;
+			// Reset existing frame data
+			if( g==null ) {
+				groupName = null;
+				group = null;
+				frameData = null;
+			}
+
+			// Register SpriteLib
+			if( allocated && lib!=null )
+				lib.removeChild(this);
+			lib = l;
+			if( allocated )
+				lib.addChild(this);
+			if( pivot.isUndefined )
+				setCenterRatio(lib.defaultCenterX, lib.defaultCenterY);
+		}
+
+		if( g!=null && g!=groupName ) {
+			changed = true;
+			groupName = g;
+		}
+
+		if( f!=frame ) {
+			changed = true;
+			frame = f;
+		}
+
+		if( isReady() && changed ) {
+			if( stopAllAnims && _animManager!=null )
+				anim.stopWithoutStateAnims();
+
+			group = lib.getGroup(groupName);
+			frameData = lib.getFrameData(groupName, f);
+			if( frameData==null )
+				throw 'Unknown frame: $groupName($f)';
+
+			updateTile();
+
+			if( onFrameChange!=null )
+				onFrameChange();
+		}
+	}
+
+
+
+	public inline function setRandom(?l:SpriteLib, g:String, rndFunc:Int->Int) {
+		set(l, g, lib.getRandomFrame(g, rndFunc));
+	}
+
+	public inline function setRandomFrame(?rndFunc:Int->Int) {
+		if( isReady() )
+			setRandom(groupName, rndFunc==null ? Std.random : rndFunc);
+	}
+
+	public inline function isGroup(k) {
+		return groupName==k;
+	}
+
+	public inline function is(k, ?f=-1) return groupName==k && (f<0 || frame==f);
+
+	public inline function isReady() {
+		return !destroyed && groupName!=null;
+	}
+
+	public function fitToBox(w:Float, ?h:Null<Float>, ?useFrameDataRealSize=false) {
+		if( useFrameDataRealSize )
+			setScale( MLib.fmin( w/frameData.realWid, (h==null?w:h)/frameData.realHei ) );
+		else
+			setScale( MLib.fmin( w/t.width, (h==null?w:h)/t.height ) );
+	}
+
+	public inline function setScale(v:Float) scale = v;
+	public inline function setPos(x:Float, y:Float) setPosition(x,y);
+	public inline function setPosition(x:Float, y:Float) {
+		this.x = x;
+		this.y = y;
+	}
+
+	public function setFrame(f:Int) {
+		var changed = f!=frame;
+		frame = f;
+
+		if( isReady() && changed ) {
+			frameData = lib.getFrameData(groupName, frame);
+			if( frameData==null )
+				throw 'Unknown frame: $groupName($frame)';
+
+			if( onFrameChange!=null )
+				onFrameChange();
+
+			updateTile();
+		}
+	}
+
+	public inline function setPivotCoord(x:Float, y:Float) {
+		pivot.setCoord(x, y);
+		updateTile();
+	}
+
+	public inline function setCenterRatio(xRatio:Float, yRatio:Float) {
+		pivot.setCenterRatio(xRatio, yRatio);
+		updateTile();
+	}
+
+	public inline function totalFrames() {
+		return group.frames.length;
+	}
+
+
+	public inline function uncolorize() {
+		libs.misc.Color.uncolorizeBatchElement(this);
+	}
+	public inline function colorize(c:UInt, ?ratio=1.0) {
+		libs.misc.Color.colorizeBatchElement(this, c, ratio);
+	}
+	public inline function isColorized() return r!=1 || g!=1 || b!=1;
+
+
+	function updateTile() {
+		if( !isReady() )
+			return;
+
+
+		var fd = frameData;
+		lib.updTile(t, groupName, frame, (null:TileFlipMode));
+
+		if ( pivot.isUsingCoord() ) {
+			t.dx = MLib.round(-pivot.coordX - fd.realX);
+			t.dy = MLib.round(-pivot.coordY - fd.realY);
+		}
+
+		if ( pivot.isUsingFactor() ){
+			t.dx = -Std.int(fd.realWid * pivot.centerFactorX + fd.realX);
+			t.dy = -Std.int(fd.realHei * pivot.centerFactorY + fd.realY);
+		}
+	}
+
+	public inline function dispose() remove();
+	override function remove() {
+		super.remove();
+
+		if( !destroyed ) {
+			destroyed = true;
+			disposeAnimManager();
+		}
+	}
+
+	override function update(et:Float) {
+		if( _animManager!=null )
+			anim.update( !Math.isNaN(SpriteLib.TMOD) ? SpriteLib.TMOD : et*hxd.Timer.wantedFPS );
+
+		return super.update(et);
+	}
 }

@@ -2,7 +2,7 @@
 package en.gr;
 
 import level.LevelAudio.Event;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
 import libs.misc.Bresenham;
 import libs.misc.Tweenie.TType;

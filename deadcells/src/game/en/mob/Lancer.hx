@@ -8,7 +8,7 @@ import level.Room;
 import libs.heaps.HParticle;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 
 class Lancer extends en.Mob {

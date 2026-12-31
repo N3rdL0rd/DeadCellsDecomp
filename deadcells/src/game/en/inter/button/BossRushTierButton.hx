@@ -2,7 +2,7 @@
 package en.inter.button;
 
 import libs.data.GetText;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class BossRushTierButton extends en.inter.button.Button {
     @:generated public static var __eclids: Array<Int> = [47479, 62836, 47977, 38538];

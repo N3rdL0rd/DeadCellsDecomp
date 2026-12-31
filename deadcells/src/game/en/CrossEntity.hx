@@ -5,7 +5,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 
 import ui.HUD;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import tool.Cooldown.Weapon;
 
 class CrossFake extends HSprite {

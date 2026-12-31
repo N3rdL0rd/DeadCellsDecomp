@@ -5,7 +5,7 @@ import tool.skill.OldSkill;
 import level.LevelMap;
 import level.Platform;
 import libs.heaps.ImageExtender;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class OrbLauncher extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.OrbLauncher {

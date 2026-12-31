@@ -3,7 +3,7 @@ package en;
 
 import cine.HomunculusAnal;
 import libs.data.GetText;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import shader.ColorMap;
 import ui.Tooltip;
 

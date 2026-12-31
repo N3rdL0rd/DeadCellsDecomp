@@ -6,7 +6,7 @@ import level.LevelTypes.SpotFlags;
 import ui.HUD;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;

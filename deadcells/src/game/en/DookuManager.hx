@@ -6,7 +6,7 @@ import level.disp.DookuArena;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import cine.FakeKillDooku;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.misc.Tweenie;
 

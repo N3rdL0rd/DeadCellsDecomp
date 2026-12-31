@@ -5,7 +5,7 @@ import level.LevelMap;
 import libs.RandDeck;
 import libs.heaps.GamePad;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import tool.Cooldown.Weapon;
 import en.Active;

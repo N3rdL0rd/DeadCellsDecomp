@@ -11,7 +11,7 @@ import level.Platform;
 import libs.RandDeck;
 import libs.data.GetText;
 import libs.heaps.ImageExtender;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class FlyingSword extends en.Pet {
     public static var __eclids: Array<Int> = [43084, 48197, 38538];

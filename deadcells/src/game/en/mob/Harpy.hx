@@ -7,7 +7,7 @@ import level.LevelTypes.SpotFlags;
 import libs.heaps.HParticle;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.misc.Bresenham;
 
 class Harpy extends en.Mob {

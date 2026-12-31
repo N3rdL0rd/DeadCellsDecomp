@@ -2,7 +2,7 @@
 package ui;
 import Options;
 
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.misc.Color;
 import ui.Text;
 

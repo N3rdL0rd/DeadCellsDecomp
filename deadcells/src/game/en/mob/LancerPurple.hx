@@ -2,7 +2,7 @@
 package en.mob;
 
 import libs.heaps.ImageExtender;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class LancerPurple extends en.mob.Lancer {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.LancerPurple {

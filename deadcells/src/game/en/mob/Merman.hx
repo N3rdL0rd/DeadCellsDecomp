@@ -3,7 +3,7 @@ package en.mob;
 
 import tool.skill.OldSkill;
 import libs.heaps.ImageExtender;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class Merman extends en.mob.Archer {
     @:generated public static var __eclids: Array<Int> = [9590, 57532, 32068, 38538];

@@ -3,7 +3,7 @@ package en.bu;
 
 import achievements.EAchievement;
 import libs.heaps.ImageExtender;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 
 class Shark extends en.Bullet {

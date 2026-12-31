@@ -7,7 +7,7 @@ import level.Room;
 import libs.Rand;
 import libs.RandDeck;
 import libs.data.GetText;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 

@@ -4,7 +4,7 @@ package ui;
 import libs.Process as Pkg_libs_Process;
 import libs.heaps.HParticle;
 import libs.heaps.HParticle.ParticlePool;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.Cooldown;

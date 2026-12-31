@@ -3,7 +3,7 @@ package en;
 
 import level.LevelDisp;
 import level.LevelTypes.Marker;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import light.PointLight;

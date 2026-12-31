@@ -5,7 +5,7 @@ import cine.HeroDeathBase;
 import pr.ts.DlcPTitleScreenBg;
 import libs.Process;
 import libs.data.GetText;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.misc.Tweenie;

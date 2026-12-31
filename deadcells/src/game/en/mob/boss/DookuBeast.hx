@@ -18,7 +18,7 @@ import libs.RandList;
 import libs.StdUtils.ArrayStd;
 import libs.heaps.HParticle;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpritePivot;

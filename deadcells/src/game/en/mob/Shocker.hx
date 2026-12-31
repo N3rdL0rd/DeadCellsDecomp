@@ -4,7 +4,7 @@ package en.mob;
 import tool.skill.OldSkill;
 import level.LevelMap;
 import libs.heaps.ImageExtender;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.misc.Bresenham;
 
 class Shocker extends en.Mob {

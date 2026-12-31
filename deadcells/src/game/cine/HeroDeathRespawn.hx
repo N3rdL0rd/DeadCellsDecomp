@@ -4,7 +4,7 @@ package cine;
 import level.LevelMap;
 import level.Room;
 import ui.HUD;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;

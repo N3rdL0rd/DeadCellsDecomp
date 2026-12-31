@@ -9,7 +9,7 @@ import ui.Pointer;
 import libs.RandList;
 import libs.data.GetText;
 import libs.heaps.ImageExtender;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.misc.Bresenham;
 import ui.LogManager;
 

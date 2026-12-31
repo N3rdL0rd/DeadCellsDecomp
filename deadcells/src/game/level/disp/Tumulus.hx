@@ -12,7 +12,7 @@ import libs.heaps.Emitter;
 import libs.Rand;
 import libs.heaps.StaticGeometryGroup;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSpriteBE;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpritePivot;

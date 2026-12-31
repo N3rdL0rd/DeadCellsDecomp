@@ -7,7 +7,7 @@ import level.LevelTypes.SpotFlags;
 import level.Platform;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class Stomper extends en.Mob {
     public static var __eclids: Array<Int> = [36422, 32068, 38538];

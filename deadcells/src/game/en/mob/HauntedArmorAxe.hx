@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package en.mob;
 
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 
 class HauntedArmorAxe extends Entity {

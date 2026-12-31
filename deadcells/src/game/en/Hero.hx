@@ -35,7 +35,7 @@ import libs.data.GetText.LocaleString;
 import libs.data.SoundType;
 import libs.heaps.GamePad;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.HSpriteBE;
 import libs.heaps.slib.HSpriteBatch;

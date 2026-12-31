@@ -4,7 +4,7 @@ package cine;
 import libs.Process;
 import libs.heaps.HKeyFrames;
 import libs.heaps.HParticle.ParticlePool;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.misc.Tweenie.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;

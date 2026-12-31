@@ -9,7 +9,7 @@ import level.BiomeDisp;
 import libs.Rand;
 import libs.RandDeck;
 import libs.heaps.HParticle;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSpriteBE;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.FrameData;
@@ -825,11 +825,11 @@ class AncientTemple extends BiomeDisp {
                 fx.frame = rpFrame;
             }
             if (!fx.destroyed && fx.groupName != null && changed) {
-                var lib3: libs.heaps.slib.AnimManager.SpriteLib = fx.lib;
+                var lib3: libs.heaps.slib.SpriteLib = fx.lib;
                 var groupName2: String = fx.groupName;
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 fx.group = currentGroup;
-                var lib2: libs.heaps.slib.AnimManager.SpriteLib = fx.lib;
+                var lib2: libs.heaps.slib.SpriteLib = fx.lib;
                 var groupName3: String = fx.groupName;
                 var currentGroup2: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
                 fx.frameData = (currentGroup2 == null ? null : currentGroup2.frames[rpFrame]);

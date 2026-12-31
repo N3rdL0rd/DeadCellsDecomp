@@ -5,7 +5,7 @@ import level.LevelMap;
 import ui.LightTip;
 import libs.data.GetText;
 import libs.heaps.ImageExtender;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class Gift extends en.Interactive {
     public static var __eclids: Array<Int> = [26054, 47977, 38538];

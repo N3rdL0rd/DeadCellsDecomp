@@ -5,7 +5,7 @@ import cine.HeroDeathBase;
 import level.LevelMap;
 import libs.heaps.HParticle;
 import libs.heaps.HParticle.ParticlePool;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
 import libs.misc.Color;
 import libs.misc.Tweenie.TType;

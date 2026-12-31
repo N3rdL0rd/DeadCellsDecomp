@@ -10,7 +10,7 @@ import level.Platform;
 import level.Room;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class U28_Steal extends en.Mob {
     public static var __eclids: Array<Int> = [17725, 32068, 38538];

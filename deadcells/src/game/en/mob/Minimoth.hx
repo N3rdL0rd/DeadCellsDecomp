@@ -5,7 +5,7 @@ import level.LevelMap;
 import level.Platform;
 import libs.Delayer;
 import libs.heaps.ImageExtender;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class Minimoth extends en.Mob {
     public static var __eclids: Array<Int> = [12519, 32068, 38538];

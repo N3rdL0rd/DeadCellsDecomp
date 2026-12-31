@@ -4,7 +4,7 @@ package en;
 import level.LevelMap;
 import libs.RandDeck;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import shader.ColorMap;
 

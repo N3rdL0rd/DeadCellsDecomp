@@ -5,7 +5,7 @@ import level.LevelMap;
 import level.LevelTypes.Marker;
 import level.Room;
 import level.BiomeDisp;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
 
 class Throne extends BiomeDisp {

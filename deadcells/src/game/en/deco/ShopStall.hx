@@ -2,7 +2,7 @@
 package en.deco;
 
 import level.MerchantType;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import light.PointLight;
 import shader.GlowKey;
 

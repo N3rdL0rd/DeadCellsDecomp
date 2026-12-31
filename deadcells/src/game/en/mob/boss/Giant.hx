@@ -10,7 +10,7 @@ import libs.RandDeck;
 import libs.RandMap;
 import libs.heaps.HParticle;
 import libs.heaps.HParticle.ParticlePool;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.FrameData;

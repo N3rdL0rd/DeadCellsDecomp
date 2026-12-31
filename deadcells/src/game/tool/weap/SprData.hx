@@ -2,7 +2,7 @@
 package tool.weap;
 
 import libs.heaps.slib.AnimManager.StateAnim;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class SprData {
     public var lib: SpriteLib;

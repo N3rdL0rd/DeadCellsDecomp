@@ -9,7 +9,7 @@ import libs.heaps.slib.SpritePivot;
 import level.GameplayMod;
 import libs.data.GetText;
 import libs.data.GetText.LocaleString;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.misc.Tweenie;
@@ -1884,7 +1884,7 @@ class CustomGame extends Process {
         var lastPage: Int;
         var frameData: FrameData;
         {
-            var rpLib: libs.heaps.slib.AnimManager.SpriteLib = null;
+            var rpLib: libs.heaps.slib.SpriteLib = null;
             var groupName: String = (cgw.isEnable ? "checkOn" : "checkOff");
             var rpFrame = 0;
             if (rpLib != null) {
@@ -1917,11 +1917,11 @@ class CustomGame extends Process {
                 bmp.groupName = groupName;
             }
             if (!bmp.destroyed && bmp.lib != null && bmp.groupName != null) {
-                var lib3: libs.heaps.slib.AnimManager.SpriteLib = bmp.lib;
+                var lib3: libs.heaps.slib.SpriteLib = bmp.lib;
                 var groupName2: String = bmp.groupName;
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 bmp.group = currentGroup;
-                var lib2: libs.heaps.slib.AnimManager.SpriteLib = bmp.lib;
+                var lib2: libs.heaps.slib.SpriteLib = bmp.lib;
                 var groupName3: String = bmp.groupName;
                 var currentGroup2: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
                 bmp.frameData = (currentGroup2 == null ? null : currentGroup2.frames[rpFrame]);
@@ -2285,7 +2285,7 @@ class CustomGame extends Process {
         var frameData: FrameData;
         cgw.set_isEnable(!cgw.isEnable);
         {
-            var rpLib: libs.heaps.slib.AnimManager.SpriteLib = null;
+            var rpLib: libs.heaps.slib.SpriteLib = null;
             var groupName: String = (cgw.isEnable ? "checkOn" : "checkOff");
             var rpFrame = 0;
             if (rpLib != null) {
@@ -2318,11 +2318,11 @@ class CustomGame extends Process {
                 bmp.groupName = groupName;
             }
             if (!bmp.destroyed && bmp.lib != null && bmp.groupName != null) {
-                var lib3: libs.heaps.slib.AnimManager.SpriteLib = bmp.lib;
+                var lib3: libs.heaps.slib.SpriteLib = bmp.lib;
                 var groupName2: String = bmp.groupName;
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 bmp.group = currentGroup;
-                var lib2: libs.heaps.slib.AnimManager.SpriteLib = bmp.lib;
+                var lib2: libs.heaps.slib.SpriteLib = bmp.lib;
                 var groupName3: String = bmp.groupName;
                 var currentGroup2: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
                 bmp.frameData = (currentGroup2 == null ? null : currentGroup2.frames[rpFrame]);
@@ -2815,7 +2815,7 @@ class CustomGame extends Process {
         var lastPage: Int;
         var frameData: FrameData;
         {
-            var rpLib: libs.heaps.slib.AnimManager.SpriteLib = null;
+            var rpLib: libs.heaps.slib.SpriteLib = null;
             var groupName: String = (cgw.isEnable ? "checkOn" : "checkOff");
             var rpFrame = 0;
             if (rpLib != null) {
@@ -2848,11 +2848,11 @@ class CustomGame extends Process {
                 bmp.groupName = groupName;
             }
             if (!bmp.destroyed && bmp.lib != null && bmp.groupName != null) {
-                var lib3: libs.heaps.slib.AnimManager.SpriteLib = bmp.lib;
+                var lib3: libs.heaps.slib.SpriteLib = bmp.lib;
                 var groupName2: String = bmp.groupName;
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 bmp.group = currentGroup;
-                var lib2: libs.heaps.slib.AnimManager.SpriteLib = bmp.lib;
+                var lib2: libs.heaps.slib.SpriteLib = bmp.lib;
                 var groupName3: String = bmp.groupName;
                 var currentGroup2: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
                 bmp.frameData = (currentGroup2 == null ? null : currentGroup2.frames[rpFrame]);

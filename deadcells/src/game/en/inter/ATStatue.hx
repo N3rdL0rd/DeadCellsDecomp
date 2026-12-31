@@ -2,7 +2,7 @@
 package en.inter;
 
 import level.LevelTypes.Mob as Pkg_level_LevelTypes_Mob;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;

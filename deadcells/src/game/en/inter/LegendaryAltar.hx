@@ -7,7 +7,7 @@ import level.Platform;
 import ui.HUD;
 import libs.data.GetText;
 import libs.heaps.ImageExtender;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import ui.Tooltip;
 import ui.hud.MiniMap;
 import ui.icon.Icon;

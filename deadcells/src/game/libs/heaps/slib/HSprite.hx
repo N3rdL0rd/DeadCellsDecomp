@@ -1,575 +1,300 @@
-// This file has been completely decompiled.
+// From deepnightLibs (dn/heaps/slib/HSprite.hx), Copyright (c) 2019 Sébastien Bénard, MIT License.
+// Adapted to the version of Motion Twin's library that Dead Cells was built with.
 package libs.heaps.slib;
 
-import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
-import libs.heaps.slib.SpriteInterface;
-import libs.heaps.slib.SpriteLib.FrameData;
-import libs.heaps.slib.SpriteLib.LibGroup;
-import libs.heaps.slib.SpritePivot;
+import h2d.Drawable;
+import libs.heaps.slib.*;
+import libs.heaps.slib.SpriteLib;
+import libs.MLib;
 import shader.NormalMap;
 
+#if !heaps
+#error "Heaps required"
+#end
+
 class HSprite extends h2d.Drawable implements SpriteInterface {
-    public var _animManager: AnimManager;
-    public var lib: SpriteLib;
-    public var groupName: String;
-    public var group: LibGroup;
-    public var frame: Int;
-    public var frameData: FrameData;
-    public var pivot: SpritePivot;
-    public var destroyed: Bool;
-    public var onAnimManAlloc: ((AnimManager) -> Void);
-    public var onFrameChange: (Void -> Void);
-    public var onPageChange: (Void -> Void);
-    public var rawTile: h2d.Tile;
-    public var lastPage: Int;
-    public var syncOnlyIfVisible: Bool;
-    @:extern public var animAllocated: Bool;
-    public var anim(get, never): AnimManager;
+	public var anim(get,never) : AnimManager;
+	var _animManager : AnimManager;
 
-    extern public inline function syncTile(): Void {
-        var offset: h2d.col.IPoint;
-        if (!this.destroyed && this.lib != null && this.groupName != null && this.frameData != null) {
-            var frameData: FrameData = this.frameData;
-            this.rawTile.setPosition(frameData.x, frameData.y);
-            this.rawTile.setSize(frameData.wid, frameData.hei);
-            var realX: Float = frameData.realX;
-            var realY: Float = frameData.realY;
-            var realWid: Float = frameData.realWid;
-            var realHei: Float = frameData.realHei;
-            offset = new h2d.col.IPoint();
-            if (this.pivot.isUsingCoord()) {
-                offset.x = -Std.int(this.pivot.coordX + realX);
-                offset.y = -Std.int(this.pivot.coordY + realY);
-            } else if (this.pivot.isUsingFactor()) {
-                offset.x = -Std.int(realWid * this.pivot.centerFactorX + realX);
-                offset.y = -Std.int(realHei * this.pivot.centerFactorY + realY);
-            }
-        } else {
-            var rawTileWidth: Float = this.rawTile.width;
-            var rawTileHeight: Float = this.rawTile.height;
-            offset = new h2d.col.IPoint();
-            if (this.pivot.isUsingCoord()) {
-                offset.x = -Std.int(this.pivot.coordX);
-                offset.y = -Std.int(this.pivot.coordY);
-            } else if (this.pivot.isUsingFactor()) {
-                offset.x = -Std.int(rawTileWidth * this.pivot.centerFactorX);
-                offset.y = -Std.int(rawTileHeight * this.pivot.centerFactorY);
-            }
-        }
-        this.rawTile.dx = offset.x;
-        this.rawTile.dy = offset.y;
-    }
+	public var lib : SpriteLib;
+	public var groupName : Null<String>;
+	public var group : Null<LibGroup>;
+	public var frame(default,null) : Int;
+	public var frameData : Null<FrameData>;
+	public var pivot : SpritePivot;
+	public var destroyed : Bool;
+	@:extern public var animAllocated : Bool;
 
-    public function new(l: SpriteLib, g: String, f: Int = 0, parent: h2d.Object = null) {
-        super(parent);
-        this.destroyed = false;
-        this.pivot = new SpritePivot();
-        this.lastPage = -1;
-        this.syncOnlyIfVisible = true;
-        if (l != null) {
-            if (l != null) {
-                if (l.pages == null || l.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (g == null) {
-                    this.groupName = null;
-                    this.group = null;
-                    this.frameData = null;
-                }
-                if (this.allocated && this.lib != null) {
-                    this.lib.removeChild(this);
-                }
-                this.lib = l;
-                if (this.allocated) {
-                    this.lib.addChild(this);
-                }
-                if (this.pivot.isUndefined) {
-                    var pivot: SpritePivot;
-                    pivot = this.pivot;
-                    pivot.centerFactorX = this.lib.defaultCenterX;
-                    pivot.centerFactorY = this.lib.defaultCenterY;
-                    pivot.usingFactor = true;
-                    pivot.isUndefined = false;
-                }
-            }
-            if (g != null && g != this.groupName) {
-                this.groupName = g;
-            }
-            if (!this.destroyed && this.lib != null && this.groupName != null) {
-                var lib3: SpriteLib;
-                lib3 = this.lib;
-                var groupName2: String;
-                groupName2 = this.groupName;
-                var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-                this.group = currentGroup;
-                var lib2: SpriteLib;
-                lib2 = this.lib;
-                var groupName3: String;
-                groupName3 = this.groupName;
-                var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-                var frame: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[f]);
-                this.frameData = frame;
-                if (this.frameData == null) {
-                    throw 'Unknown frame: ${this.groupName}($f)';
-                }
-                if (this.rawTile == null) {
-                    this.rawTile = this.lib.pages[this.frameData.page].clone();
-                } else {
-                    this.rawTile.setTexture(this.lib.pages[this.frameData.page].innerTex);
-                }
-                if (this.lastPage != this.frameData.page && this.onPageChange != null) {
-                    this.onPageChange();
-                }
-                this.lastPage = this.frameData.page;
-                this.setFrame(f);
-            } else {
-                this.setEmptyTexture();
-            }
-        } else {
-            this.setEmptyTexture();
-        }
-    }
+	public var onAnimManAlloc : Null<AnimManager->Void>;
+	public var onFrameChange : Null<Void->Void>;
+	public var onPageChange : Null<Void->Void>;
+	public var syncOnlyIfVisible : Bool;
 
-    public override function toString(): String {
-        return 'HSprite_${this.groupName}[${this.frame}]';
-    }
+	var rawTile  : h2d.Tile;
+	var lastPage : Int;
+	public var tile(get,never) : h2d.Tile;
 
-    public function get_anim(): AnimManager {
-        if (this._animManager == null) {
-            this._animManager = new AnimManager(this);
-            if (this.onAnimManAlloc != null) {
-                this.onAnimManAlloc(this._animManager);
-            }
-        }
-        return this._animManager;
-    }
 
-    public function setEmptyTexture(): Void {
-        this.rawTile = h2d.Tile.fromColor(8453888, 4, 4, null, null);
-    }
+	public function new(?l:SpriteLib, ?g:String, f=0, ?parent:h2d.Object) {
+		super(parent);
+		destroyed = false;
 
-    public inline function set(l: SpriteLib, g: String, frame: Int = 0, stopAllAnims: Bool = false): Void {
-        if (l != null) {
-            if (l.pages == null || l.pages.length == 0) {
-                throw "sprite sheet has no backing texture, please generate one";
-            }
-            if (g == null) {
-                this.groupName = null;
-                this.group = null;
-                this.frameData = null;
-            }
-            if (this.allocated && this.lib != null) {
-                this.lib.removeChild(this);
-            }
-            this.lib = l;
-            if (this.allocated) {
-                this.lib.addChild(this);
-            }
-            if (this.pivot.isUndefined) {
-                var pivot: SpritePivot;
-                pivot = this.pivot;
-                pivot.centerFactorX = this.lib.defaultCenterX;
-                pivot.centerFactorY = this.lib.defaultCenterY;
-                pivot.usingFactor = true;
-                pivot.isUndefined = false;
-            }
-        }
-        if (g != null && g != this.groupName) {
-            this.groupName = g;
-        }
-        if (!this.destroyed && this.lib != null && this.groupName != null) {
-            if (stopAllAnims && this._animManager != null) {
-                this.get_anim().stopWithoutStateAnims(null, null);
-            }
-            var lib3: SpriteLib = this.lib;
-            var groupName2: String = this.groupName;
-            var currentGroup: LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
-            this.group = currentGroup;
-            var lib2: SpriteLib = this.lib;
-            var groupName3: String = this.groupName;
-            var currentGroup2: LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
-            var frame2: FrameData = (currentGroup2 == null ? null : currentGroup2.frames[frame]);
-            this.frameData = frame2;
-            if (this.frameData == null) {
-                throw 'Unknown frame: ${this.groupName}($frame)';
-            }
-            if (this.rawTile == null) {
-                this.rawTile = this.lib.pages[this.frameData.page].clone();
-            } else {
-                this.rawTile.setTexture(this.lib.pages[this.frameData.page].innerTex);
-            }
-            if (this.lastPage != this.frameData.page && this.onPageChange != null) {
-                this.onPageChange();
-            }
-            this.lastPage = this.frameData.page;
-            this.setFrame(frame);
-        } else {
-            this.setEmptyTexture();
-        }
-    }
+		pivot = new SpritePivot();
+		lastPage = -1;
+		syncOnlyIfVisible = true;
 
-    public function setFrame(f: Int): Void {
-        var old: Int = this.frame;
-        this.frame = f;
-        if (!this.destroyed && this.lib != null && this.groupName != null) {
-            var prev: FrameData = this.frameData;
-            var lib: SpriteLib = this.lib;
-            var groupName: String = this.groupName;
-            var frame: Int = this.frame;
-            var currentGroup: LibGroup = (groupName == null ? lib.currentGroup : lib.groups.get(groupName));
-            var frame2: FrameData = (currentGroup == null ? null : currentGroup.frames[frame]);
-            this.frameData = frame2;
-            if (this.frameData == null) {
-                throw 'Unknown frame: ${this.groupName}(${this.frame})';
-            }
-            var lastPage: Int = this.lastPage;
-            if (lastPage != this.frameData.page) {
-                this.rawTile.setTexture(this.lib.pages[this.frameData.page].innerTex);
-                this.lastPage = this.frameData.page;
-                if (this.onPageChange != null) {
-                    this.onPageChange();
-                }
-            }
-            if (this.onFrameChange != null) {
-                this.onFrameChange();
-            }
-        }
-    }
+		if( l!=null )
+			set(l, g, f);
+		else
+			setEmptyTexture();
+	}
 
-    public function fitToBox(w: Float, h: Null<Float>, useFrameDataRealSize: Null<Bool> = false): Void {
-        if (cast(useFrameDataRealSize, Bool) && this.frameData != null) {
-            var value: Float = w / this.frameData.realWid;
-            var value2: Null<Float> = (h == null ? w : h);
-            var value3: Float = cast(value2, Float) / this.frameData.realHei;
-            var value4: Float = (value < value3 ? value : value3);
-            this.scaleX = value4;
-            this.scaleY = value4;
-        } else {
-            var offset: h2d.col.IPoint;
-            if (!this.destroyed && this.lib != null && this.groupName != null && this.frameData != null) {
-                var frameData2: FrameData = this.frameData;
-                this.rawTile.setPosition(frameData2.x, frameData2.y);
-                this.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var realX2: Float = frameData2.realX;
-                var realY2: Float = frameData2.realY;
-                var realWid2: Float = frameData2.realWid;
-                var realHei2: Float = frameData2.realHei;
-                offset = new h2d.col.IPoint();
-                var pivot1: SpritePivot = this.pivot;
-                if (!pivot1.isUndefined && !pivot1.usingFactor) {
-                    offset.x = -Std.int(this.pivot.coordX + realX2);
-                    offset.y = -Std.int(this.pivot.coordY + realY2);
-                } else {
-                    var pivot2: SpritePivot = this.pivot;
-                    if (!pivot2.isUndefined && pivot2.usingFactor) {
-                        offset.x = -Std.int(realWid2 * this.pivot.centerFactorX + realX2);
-                        offset.y = -Std.int(realHei2 * this.pivot.centerFactorY + realY2);
-                    }
-                }
-            } else {
-                var rawTileWidth: Float = this.rawTile.width;
-                var rawTileHeight: Float = this.rawTile.height;
-                offset = new h2d.col.IPoint();
-                var pivot3: SpritePivot = this.pivot;
-                if (!pivot3.isUndefined && !pivot3.usingFactor) {
-                    offset.x = -Std.int(this.pivot.coordX);
-                    offset.y = -Std.int(this.pivot.coordY);
-                } else {
-                    var pivot4: SpritePivot = this.pivot;
-                    if (!pivot4.isUndefined && pivot4.usingFactor) {
-                        offset.x = -Std.int(rawTileWidth * this.pivot.centerFactorX);
-                        offset.y = -Std.int(rawTileHeight * this.pivot.centerFactorY);
-                    }
-                }
-            }
-            this.rawTile.dx = offset.x;
-            this.rawTile.dy = offset.y;
-            var value5: Float = w / this.rawTile.width;
-            if (!this.destroyed && this.lib != null && this.groupName != null && this.frameData != null) {
-                var frameData3: FrameData = this.frameData;
-                this.rawTile.setPosition(frameData3.x, frameData3.y);
-                this.rawTile.setSize(frameData3.wid, frameData3.hei);
-                var realX3: Float = frameData3.realX;
-                var realY3: Float = frameData3.realY;
-                var realWid3: Float = frameData3.realWid;
-                var realHei3: Float = frameData3.realHei;
-                offset = new h2d.col.IPoint();
-                var pivot5: SpritePivot = this.pivot;
-                if (!pivot5.isUndefined && !pivot5.usingFactor) {
-                    offset.x = -Std.int(this.pivot.coordX + realX3);
-                    offset.y = -Std.int(this.pivot.coordY + realY3);
-                } else {
-                    var pivot6: SpritePivot = this.pivot;
-                    if (!pivot6.isUndefined && pivot6.usingFactor) {
-                        offset.x = -Std.int(realWid3 * this.pivot.centerFactorX + realX3);
-                        offset.y = -Std.int(realHei3 * this.pivot.centerFactorY + realY3);
-                    }
-                }
-            } else {
-                var rawTileWidth2: Float = this.rawTile.width;
-                var rawTileHeight2: Float = this.rawTile.height;
-                offset = new h2d.col.IPoint();
-                var pivot7: SpritePivot = this.pivot;
-                if (!pivot7.isUndefined && !pivot7.usingFactor) {
-                    offset.x = -Std.int(this.pivot.coordX);
-                    offset.y = -Std.int(this.pivot.coordY);
-                } else {
-                    var pivot8: SpritePivot = this.pivot;
-                    if (!pivot8.isUndefined && pivot8.usingFactor) {
-                        offset.x = -Std.int(rawTileWidth2 * this.pivot.centerFactorX);
-                        offset.y = -Std.int(rawTileHeight2 * this.pivot.centerFactorY);
-                    }
-                }
-            }
-            this.rawTile.dx = offset.x;
-            this.rawTile.dy = offset.y;
-            var value6: Null<Float> = (h == null ? w : h);
-            var value7: Float = cast(value6, Float) / this.rawTile.height;
-            var value8: Float = (value5 < value7 ? value5 : value7);
-            this.scaleX = value8;
-            this.scaleY = value8;
-        }
-    }
+	override function toString() return "HSprite_"+groupName+"["+frame+"]";
 
-    public function totalFrames(): Int {
-        return this.group.frames.length;
-    }
+	function get_anim() {
+		if( _animManager==null ) {
+			_animManager = new libs.heaps.slib.AnimManager(this);
+			if( onAnimManAlloc!=null )
+				onAnimManAlloc(_animManager);
+		}
 
-    public function addOrUpdateNormalMapTexture(normalMapTexture: h3d.mat.Texture): Void {
-        var normalMapShader: NormalMap = (cast super.getShader(NormalMap) : NormalMap);
-        if (normalMapShader == null) {
-            normalMapShader = new NormalMap(normalMapTexture);
-            var normalMapShaderScale__: h3d.Vector = normalMapShader.scale;
-            normalMapShaderScale__.x = (this.scaleX < 0.0 ? -1.0 : 1.0);
-            normalMapShaderScale__.y = 1.0;
-            normalMapShaderScale__.z = 1.0;
-            normalMapShaderScale__.w = 1.0;
-            (cast super.addShader(normalMapShader) : NormalMap);
-        } else {
-            var texture__Id: Int = normalMapShader.texture.id;
-            if (texture__Id != normalMapTexture.id) {
-                normalMapShader.texture = normalMapTexture;
-            } else {
-                tool.log.LogUtils.logWarning("Trying to add an already registered normal map texture on sprite " + this.groupName + ".", cast { fileName: "libs/heaps/slib/HSprite.hx", lineNumber: 218, className: "libs.heaps.slib.HSprite", methodName: "addOrUpdateNormalMapTexture" });
-            }
-        }
-    }
+		return _animManager;
+	}
 
-    public override function onAdd(): Void {
-        super.onAdd();
-        this.destroyed = false;
-        if (this.lib != null) {
-            this.lib.addChild(this);
-        }
-    }
 
-    public override function onRemove(): Void {
-        super.onRemove();
-        this.destroyed = true;
-        if (this.lib != null) {
-            this.lib.removeChild(this);
-        }
-        if (this._animManager != null) {
-            this._animManager.destroy();
-            this._animManager = null;
-        }
-    }
+	public inline function disposeAnimManager() {
+		if( _animManager!=null ) {
+			_animManager.destroy();
+			_animManager = null;
+		}
+	}
 
-    public override function getBoundsRec(relativeTo: h2d.Object, out: h2d.col.Bounds, forSize: Bool): Void {
-        super.getBoundsRec(relativeTo, out, forSize);
-        if (this.frameData != null) {
-            var realWid: Float = this.frameData.realWid;
-            var realHei: Float = this.frameData.realHei;
-            var dx: Int = 0;
-            var dy: Int = 0;
-            if (this.pivot.isUsingCoord()) {
-                dx = -Std.int(this.pivot.coordX);
-                dy = -Std.int(this.pivot.coordY);
-            } else if (this.pivot.isUsingFactor()) {
-                dx = -Std.int(realWid * this.pivot.centerFactorX);
-                dy = -Std.int(realHei * this.pivot.centerFactorY);
-            }
-            super.addBounds(relativeTo, out, dx, dy, this.frameData.realWid, this.frameData.realHei);
-        } else {
-            var offset: h2d.col.IPoint;
-            if (!this.destroyed && this.lib != null && this.groupName != null && this.frameData != null) {
-                var frameData2: FrameData = this.frameData;
-                this.rawTile.setPosition(frameData2.x, frameData2.y);
-                this.rawTile.setSize(frameData2.wid, frameData2.hei);
-                var realX2: Float = frameData2.realX;
-                var realY2: Float = frameData2.realY;
-                var realWid2: Float = frameData2.realWid;
-                var realHei2: Float = frameData2.realHei;
-                offset = new h2d.col.IPoint();
-                if (this.pivot.isUsingCoord()) {
-                    offset.x = -Std.int(this.pivot.coordX + realX2);
-                    offset.y = -Std.int(this.pivot.coordY + realY2);
-                } else if (this.pivot.isUsingFactor()) {
-                    offset.x = -Std.int(realWid2 * this.pivot.centerFactorX + realX2);
-                    offset.y = -Std.int(realHei2 * this.pivot.centerFactorY + realY2);
-                }
-            } else {
-                var rawTileWidth: Float = this.rawTile.width;
-                var rawTileHeight: Float = this.rawTile.height;
-                offset = new h2d.col.IPoint();
-                if (this.pivot.isUsingCoord()) {
-                    offset.x = -Std.int(this.pivot.coordX);
-                    offset.y = -Std.int(this.pivot.coordY);
-                } else if (this.pivot.isUsingFactor()) {
-                    offset.x = -Std.int(rawTileWidth * this.pivot.centerFactorX);
-                    offset.y = -Std.int(rawTileHeight * this.pivot.centerFactorY);
-                }
-            }
-            this.rawTile.dx = offset.x;
-            this.rawTile.dy = offset.y;
-            var rawTileDx: Int = this.rawTile.dx;
-            if (!this.destroyed && this.lib != null && this.groupName != null && this.frameData != null) {
-                var frameData3: FrameData = this.frameData;
-                this.rawTile.setPosition(frameData3.x, frameData3.y);
-                this.rawTile.setSize(frameData3.wid, frameData3.hei);
-                var realX3: Float = frameData3.realX;
-                var realY3: Float = frameData3.realY;
-                var realWid3: Float = frameData3.realWid;
-                var realHei3: Float = frameData3.realHei;
-                offset = new h2d.col.IPoint();
-                if (this.pivot.isUsingCoord()) {
-                    offset.x = -Std.int(this.pivot.coordX + realX3);
-                    offset.y = -Std.int(this.pivot.coordY + realY3);
-                } else if (this.pivot.isUsingFactor()) {
-                    offset.x = -Std.int(realWid3 * this.pivot.centerFactorX + realX3);
-                    offset.y = -Std.int(realHei3 * this.pivot.centerFactorY + realY3);
-                }
-            } else {
-                var rawTileWidth2: Float = this.rawTile.width;
-                var rawTileHeight2: Float = this.rawTile.height;
-                offset = new h2d.col.IPoint();
-                if (this.pivot.isUsingCoord()) {
-                    offset.x = -Std.int(this.pivot.coordX);
-                    offset.y = -Std.int(this.pivot.coordY);
-                } else if (this.pivot.isUsingFactor()) {
-                    offset.x = -Std.int(rawTileWidth2 * this.pivot.centerFactorX);
-                    offset.y = -Std.int(rawTileHeight2 * this.pivot.centerFactorY);
-                }
-            }
-            this.rawTile.dx = offset.x;
-            this.rawTile.dy = offset.y;
-            var rawTileDy: Int = this.rawTile.dy;
-            if (!this.destroyed && this.lib != null && this.groupName != null && this.frameData != null) {
-                var frameData4: FrameData = this.frameData;
-                this.rawTile.setPosition(frameData4.x, frameData4.y);
-                this.rawTile.setSize(frameData4.wid, frameData4.hei);
-                var realX4: Float = frameData4.realX;
-                var realY4: Float = frameData4.realY;
-                var realWid4: Float = frameData4.realWid;
-                var realHei4: Float = frameData4.realHei;
-                offset = new h2d.col.IPoint();
-                if (this.pivot.isUsingCoord()) {
-                    offset.x = -Std.int(this.pivot.coordX + realX4);
-                    offset.y = -Std.int(this.pivot.coordY + realY4);
-                } else if (this.pivot.isUsingFactor()) {
-                    offset.x = -Std.int(realWid4 * this.pivot.centerFactorX + realX4);
-                    offset.y = -Std.int(realHei4 * this.pivot.centerFactorY + realY4);
-                }
-            } else {
-                var rawTileWidth3: Float = this.rawTile.width;
-                var rawTileHeight3: Float = this.rawTile.height;
-                offset = new h2d.col.IPoint();
-                if (this.pivot.isUsingCoord()) {
-                    offset.x = -Std.int(this.pivot.coordX);
-                    offset.y = -Std.int(this.pivot.coordY);
-                } else if (this.pivot.isUsingFactor()) {
-                    offset.x = -Std.int(rawTileWidth3 * this.pivot.centerFactorX);
-                    offset.y = -Std.int(rawTileHeight3 * this.pivot.centerFactorY);
-                }
-            }
-            this.rawTile.dx = offset.x;
-            this.rawTile.dy = offset.y;
-            var rawTileWidth4: Int = this.rawTile.width;
-            if (!this.destroyed && this.lib != null && this.groupName != null && this.frameData != null) {
-                var frameData5: FrameData = this.frameData;
-                this.rawTile.setPosition(frameData5.x, frameData5.y);
-                this.rawTile.setSize(frameData5.wid, frameData5.hei);
-                var realX5: Float = frameData5.realX;
-                var realY5: Float = frameData5.realY;
-                var realWid5: Float = frameData5.realWid;
-                var realHei5: Float = frameData5.realHei;
-                offset = new h2d.col.IPoint();
-                if (this.pivot.isUsingCoord()) {
-                    offset.x = -Std.int(this.pivot.coordX + realX5);
-                    offset.y = -Std.int(this.pivot.coordY + realY5);
-                } else if (this.pivot.isUsingFactor()) {
-                    offset.x = -Std.int(realWid5 * this.pivot.centerFactorX + realX5);
-                    offset.y = -Std.int(realHei5 * this.pivot.centerFactorY + realY5);
-                }
-            } else {
-                var rawTileWidth5: Float = this.rawTile.width;
-                var rawTileHeight4: Float = this.rawTile.height;
-                offset = new h2d.col.IPoint();
-                if (this.pivot.isUsingCoord()) {
-                    offset.x = -Std.int(this.pivot.coordX);
-                    offset.y = -Std.int(this.pivot.coordY);
-                } else if (this.pivot.isUsingFactor()) {
-                    offset.x = -Std.int(rawTileWidth5 * this.pivot.centerFactorX);
-                    offset.y = -Std.int(rawTileHeight4 * this.pivot.centerFactorY);
-                }
-            }
-            this.rawTile.dx = offset.x;
-            this.rawTile.dy = offset.y;
-            super.addBounds(relativeTo, out, rawTileDx, rawTileDy, rawTileWidth4, this.rawTile.height);
-        }
-    }
+	public inline function setPos(x:Float, y:Float) setPosition(x,y);
 
-    public override function draw(ctx: h2d.RenderContext): Void {
-        var iPoint: h2d.col.IPoint;
-        if (!this.destroyed && this.lib != null && this.groupName != null && this.frameData != null) {
-            var frameData: FrameData = this.frameData;
-            this.rawTile.setPosition(frameData.x, frameData.y);
-            this.rawTile.setSize(frameData.wid, frameData.hei);
-            var realX2: Float = frameData.realX;
-            var realY2: Float = frameData.realY;
-            var realWid: Float = frameData.realWid;
-            var realHei: Float = frameData.realHei;
-            iPoint = new h2d.col.IPoint();
-            if (this.pivot.isUsingCoord()) {
-                iPoint.x = -Std.int(this.pivot.coordX + realX2);
-                iPoint.y = -Std.int(this.pivot.coordY + realY2);
-            } else {
-                if (this.pivot.isUsingFactor()) {
-                    iPoint.x = -Std.int(realWid * this.pivot.centerFactorX + realX2);
-                    iPoint.y = -Std.int(realHei * this.pivot.centerFactorY + realY2);
-                }
-            }
-        } else {
-            var rawTileWidth: Float = this.rawTile.width;
-            var rawTileHeight: Float = this.rawTile.height;
-            iPoint = new h2d.col.IPoint();
-            if (this.pivot.isUsingCoord()) {
-                iPoint.x = -Std.int(this.pivot.coordX);
-                iPoint.y = -Std.int(this.pivot.coordY);
-            } else {
-                if (this.pivot.isUsingFactor()) {
-                    iPoint.x = -Std.int(rawTileWidth * this.pivot.centerFactorX);
-                    iPoint.y = -Std.int(rawTileHeight * this.pivot.centerFactorY);
-                }
-            }
-        }
-        this.rawTile.dx = iPoint.x;
-        this.rawTile.dy = iPoint.y;
-        super.emitTile(ctx, this.rawTile);
-    }
+	public function setTexture(t : h3d.mat.Texture) {
+		rawTile = h2d.Tile.fromTexture(t);
+	}
 
-    public override function sync(ctx: h2d.RenderContext): Void {
-        if (this.syncOnlyIfVisible && !this.visible) {
-            return;
-        }
-        super.sync(ctx);
-        if (this._animManager != null) {
-            var anim: AnimManager = this.get_anim();
-            var tmod: Float = (!Math.isNaN(SpriteLib.TMOD) ? SpriteLib.TMOD : ctx.elapsedTime * hxd.Timer.wantedFPS);
-            if (anim.needUpdates) {
-                anim._update(tmod);
-            }
-        }
-    }
+	public function setEmptyTexture() {
+		rawTile = h2d.Tile.fromColor(0x80FF00,4,4);
+	}
+
+	public inline function set( ?l:SpriteLib, ?g:String, frame=0, stopAllAnims=false ) {
+		if( l!=null ) {
+			// Update internal tile
+			if ( l.pages==null || l.pages.length == 0 )
+				throw "sprite sheet has no backing texture, please generate one";
+
+			// Reset existing frame data
+			if( g==null ) {
+				groupName = null;
+				group = null;
+				frameData = null;
+			}
+
+			// Register SpriteLib
+			if( allocated && lib != null )
+				lib.removeChild(this);
+			lib = l;
+			if( allocated )
+				lib.addChild(this);
+			if( pivot.isUndefined )
+				setCenterRatio(lib.defaultCenterX, lib.defaultCenterY);
+		}
+
+		if( g!=null && g!=groupName )
+			groupName = g;
+
+		if( isReady() ) {
+			if( stopAllAnims && _animManager!=null )
+				anim.stopWithoutStateAnims();
+
+			group = lib.getGroup(groupName);
+			frameData = lib.getFrameData(groupName, frame);
+			if( frameData==null )
+				throw 'Unknown frame: $groupName($frame)';
+
+			if (rawTile == null) rawTile = lib.pages[frameData.page].clone();
+			else rawTile.setTexture(lib.pages[frameData.page].getTexture());
+			if( lastPage != frameData.page && onPageChange!=null )
+				onPageChange();
+			lastPage = frameData.page;
+			setFrame(frame);
+		}
+		else
+			setEmptyTexture();
+	}
+
+	public inline function setRandom(?l:SpriteLib, g:String, rndFunc:Int->Int) {
+		set(l, g, lib.getRandomFrame(g, rndFunc));
+	}
+
+	public inline function setRandomFrame(?rndFunc:Int->Int) {
+		if( isReady() )
+			setRandom(groupName, rndFunc==null ? Std.random : rndFunc);
+	}
+
+	public inline function isGroup(k) {
+		return groupName==k;
+	}
+
+	public inline function is(k, ?f=-1) return groupName==k && (f<0 || frame==f);
+
+	public inline function isReady() {
+		return !destroyed && lib!=null && groupName!=null;
+	}
+
+	public function setFrame(f:Int) {
+		var old = frame;
+		frame = f;
+
+		if( isReady() ) {
+			var prev = frameData;
+			frameData = lib.getFrameData(groupName, frame);
+			if( frameData==null )
+				throw 'Unknown frame: $groupName($frame)';
+
+			if( lastPage != frameData.page ) {
+				rawTile.setTexture(lib.pages[frameData.page].getTexture());
+				lastPage = frameData.page;
+				if( onPageChange!=null )
+					onPageChange();
+			}
+
+			if( onFrameChange!=null )
+				onFrameChange();
+		}
+	}
+
+	public function fitToBox(w:Float, ?h:Null<Float>, ?useFrameDataRealSize=false) {
+		if( useFrameDataRealSize && frameData!=null )
+			setScale( MLib.fmin( w/frameData.realWid, (h==null?w:h)/frameData.realHei ) );
+		else
+			setScale( MLib.fmin( w/tile.width, (h==null?w:h)/tile.height ) );
+	}
+
+	public inline function setPivotCoord(x:Float, y:Float) {
+		pivot.setCoord(x, y);
+	}
+
+	public inline function setCenterRatio(xRatio:Float, yRatio:Float) {
+		pivot.setCenterRatio(xRatio, yRatio);
+	}
+
+	public inline function totalFrames() {
+		return group.frames.length;
+	}
+
+	public function addOrUpdateNormalMapTexture(normalMapTexture:h3d.mat.Texture) {
+		var normalMapShader = getShader(NormalMap);
+		if( normalMapShader==null ) {
+			normalMapShader = new NormalMap(normalMapTexture);
+			normalMapShader.scale.set(scaleX<0 ? -1 : 1, 1, 1, 1);
+			addShader(normalMapShader);
+		}
+		else if( normalMapShader.texture.id!=normalMapTexture.id )
+			normalMapShader.texture = normalMapTexture;
+		else
+			tool.log.LogUtils.logWarning("Trying to add an already registered normal map texture on sprite " + groupName + ".", cast { fileName: "libs/heaps/slib/HSprite.hx", lineNumber: 218, className: "libs.heaps.slib.HSprite", methodName: "addOrUpdateNormalMapTexture" });
+	}
+
+	public inline function colorize(col:UInt, ?alpha=1.0) {
+		color.setColor(libs.misc.Color.addAlphaF(col, alpha));
+	}
+	public inline function uncolorize() {
+		color.set(1,1,1,1);
+	}
+
+	override function onAdd(){
+		super.onAdd();
+
+		destroyed = false;
+
+		if( lib != null )
+			lib.addChild( this );
+	}
+
+	override function onRemove() {
+		super.onRemove();
+
+		destroyed = true;
+
+		if( lib!=null )
+			lib.removeChild(this);
+
+		disposeAnimManager();
+	}
+
+
+	override function getBoundsRec( relativeTo, out, forSize ) {
+		super.getBoundsRec(relativeTo, out, forSize);
+		if( frameData!=null ) {
+			var realWid : Float = frameData.realWid;
+			var realHei : Float = frameData.realHei;
+			var dx = 0;
+			var dy = 0;
+			if( pivot.isUsingCoord() ) {
+				dx = -Std.int(pivot.coordX);
+				dy = -Std.int(pivot.coordY);
+			}
+			else if( pivot.isUsingFactor() ) {
+				dx = -Std.int(realWid * pivot.centerFactorX);
+				dy = -Std.int(realHei * pivot.centerFactorY);
+			}
+			addBounds(relativeTo, out, dx, dy, frameData.realWid, frameData.realHei);
+		}
+		else
+			addBounds(relativeTo, out, tile.dx, tile.dy, tile.width, tile.height);
+	}
+
+	inline function get_tile() {
+		var offset : h2d.col.IPoint;
+		if( isReady() && frameData!=null ) {
+			var fd = frameData;
+			rawTile.setPosition(fd.x, fd.y);
+			rawTile.setSize(fd.wid, fd.hei);
+			var realX : Float = fd.realX;
+			var realY : Float = fd.realY;
+			var realWid : Float = fd.realWid;
+			var realHei : Float = fd.realHei;
+
+			// Apply pivot
+			offset = new h2d.col.IPoint();
+			if( pivot.isUsingCoord() ) {
+				offset.x = -Std.int(pivot.coordX + realX);
+				offset.y = -Std.int(pivot.coordY + realY);
+			}
+			else if( pivot.isUsingFactor() ) {
+				offset.x = -Std.int(realWid*pivot.centerFactorX + realX);
+				offset.y = -Std.int(realHei*pivot.centerFactorY + realY);
+			}
+		} else {
+			var rawTileWidth : Float = rawTile.width;
+			var rawTileHeight : Float = rawTile.height;
+			offset = new h2d.col.IPoint();
+			if( pivot.isUsingCoord() ) {
+				offset.x = -Std.int(pivot.coordX);
+				offset.y = -Std.int(pivot.coordY);
+			}
+			else if( pivot.isUsingFactor() ) {
+				offset.x = -Std.int(rawTileWidth*pivot.centerFactorX);
+				offset.y = -Std.int(rawTileHeight*pivot.centerFactorY);
+			}
+		}
+		rawTile.dx = offset.x;
+		rawTile.dy = offset.y;
+		return rawTile;
+	}
+
+	override function draw( ctx : h2d.RenderContext ) {
+		emitTile(ctx, tile);
+	}
+
+	override function sync(ctx:h2d.RenderContext) {
+		if( syncOnlyIfVisible && !visible )
+			return;
+		super.sync(ctx);
+		if( _animManager!=null )
+			anim.update( !Math.isNaN(SpriteLib.TMOD) ? SpriteLib.TMOD : ctx.elapsedTime*hxd.Timer.wantedFPS );
+	}
 }

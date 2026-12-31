@@ -6,7 +6,7 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import level.Platform;
 import libs.heaps.ImageExtender;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class Archer extends en.Mob {
     public static var __eclids: Array<Int> = [57532, 32068, 38538];

@@ -2,7 +2,7 @@
 package en.mob.boss.collector;
 
 import level.LevelMap;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 
 class CollectorEnergyBall extends Entity {

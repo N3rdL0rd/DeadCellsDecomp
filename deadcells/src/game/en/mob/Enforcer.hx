@@ -9,7 +9,7 @@ import libs.MLib;
 import libs.heaps.HParticle;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class Enforcer extends en.Mob {
     public static var __eclids: Array<Int> = [25112, 32068, 38538];

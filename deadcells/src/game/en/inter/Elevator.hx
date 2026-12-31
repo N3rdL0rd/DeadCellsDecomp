@@ -5,7 +5,7 @@ import achievements.EAchievement;
 import level.LevelMap;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.HSpriteBE;
 import libs.heaps.slib.HSpriteBatch;

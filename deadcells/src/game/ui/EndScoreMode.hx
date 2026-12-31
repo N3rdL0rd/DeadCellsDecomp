@@ -4,7 +4,7 @@ package ui;
 import achievements.EAchievement;
 import libs.Process as Pkg_libs_Process;
 import libs.data.GetText;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Cinematic;

@@ -4,7 +4,7 @@ package en;
 import level.LevelAudio.Event;
 import level.LevelMap;
 import ui.HUD;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;

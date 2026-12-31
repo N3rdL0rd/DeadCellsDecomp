@@ -6,7 +6,7 @@ import level.Platform;
 import ui.HUD;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.AnimInstance;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
 
 class AlucardShield extends tool.weap.BaseShield {

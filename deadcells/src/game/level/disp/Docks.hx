@@ -19,7 +19,7 @@ import shader.ReflectIgnored;
 import shader.Reflected;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.AnimInstance;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class Docks extends BiomeDisp {
     public var water: h2d.col.Bounds;

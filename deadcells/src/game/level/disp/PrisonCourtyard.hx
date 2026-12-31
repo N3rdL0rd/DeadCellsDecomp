@@ -9,7 +9,7 @@ import level.LevelTypes.SpotFlags;
 import level.BiomeDisp;
 import libs.Rand;
 import libs.RandDeck;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import light.Scatterer;
 import shader.Foggy;

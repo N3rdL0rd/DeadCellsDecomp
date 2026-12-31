@@ -2,7 +2,7 @@
 package libs.heaps;
 
 import libs.heaps.MultiTileObject.MultiTileObject_h2d_TileGroup;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.TileFlipMode;
 

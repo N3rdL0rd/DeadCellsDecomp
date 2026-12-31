@@ -1,61 +1,54 @@
-// This file has been completely decompiled.
+// From deepnightLibs (dn/heaps/slib/HSpriteBatch.hx), Copyright (c) 2019 Sébastien Bénard, MIT License.
+// Adapted to the version of Motion Twin's library that Dead Cells was built with.
 package libs.heaps.slib;
+import h2d.SpriteBatch.BatchElement;
 
-import libs.heaps.slib.HSpriteBE;
-
+@:access(h2d.BatchElement)
 class HSpriteBatch extends h2d.SpriteBatch {
-    public var syncOnlyIfVisible: Bool;
+	public var syncOnlyIfVisible : Bool;
 
-    public function new(t: h2d.Tile, parent: h2d.Object) {
-        super(t, parent);
-        this.syncOnlyIfVisible = true;
-    }
+	public function new(t:h2d.Tile, ?parent:h2d.Object) {
+		super(t, parent);
+		syncOnlyIfVisible = true;
+	}
 
-    public override function onAdd(): Void {
-        super.onAdd();
-        var c: h2d.SpriteBatch.BatchElement = this.first;
-        while (c != null) {
-            var is2: Bool;
-            is2 = Std.is(c, HSpriteBE);
-            if (is2) {
-                (cast c : HSpriteBE).onAdd();
-            }
-            c = c.next;
-        }
-    }
+	override function onAdd(){
+		super.onAdd();
+		var c = first;
+		while( c != null ){
+			if( Std.is(c,HSpriteBE) )
+				(cast c:HSpriteBE).onAdd();
+			c = c.next;
+		}
+	}
 
-    public override function onRemove(): Void {
-        super.onRemove();
-        var c: h2d.SpriteBatch.BatchElement = this.first;
-        while (c != null) {
-            var is2: Bool;
-            is2 = Std.is(c, HSpriteBE);
-            if (is2) {
-                (cast c : HSpriteBE).onRemove();
-            }
-            c = c.next;
-        }
-    }
+	override function onRemove(){
+		super.onRemove();
+		var c = first;
+		while( c != null ){
+			if( Std.is(c,HSpriteBE) )
+				(cast c:HSpriteBE).onRemove();
+			c = c.next;
+		}
+	}
 
-    public override function add(e: h2d.SpriteBatch.BatchElement, before: Bool = false): h2d.SpriteBatch.BatchElement {
-        e = super.add(e, before);
-        if (this.allocated && Std.is(e, HSpriteBE)) {
-            (cast e : HSpriteBE).onAdd();
-        }
-        return e;
-    }
+	override function add( e : BatchElement, before=false ){
+		e = super.add(e,before);
+		if( allocated && Std.is(e,HSpriteBE) )
+			(cast e:HSpriteBE).onAdd();
+		return e;
+	}
 
-    public override function delete(e: h2d.SpriteBatch.BatchElement): Void {
-        super.delete(e);
-        if (this.allocated && Std.is(e, HSpriteBE)) {
-            (cast e : HSpriteBE).onRemove();
-        }
-    }
+	override function delete( e : BatchElement ){
+		super.delete(e);
+		if( allocated && Std.is(e,HSpriteBE) )
+			(cast e:HSpriteBE).onRemove();
+	}
 
-    public override function sync(ctx: h2d.RenderContext): Void {
-        if (this.syncOnlyIfVisible && !this.visible) {
-            return;
-        }
-        super.sync(ctx);
-    }
+	override function sync(ctx:h2d.RenderContext) {
+		if( syncOnlyIfVisible && !visible )
+			return;
+		super.sync(ctx);
+	}
+
 }

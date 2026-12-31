@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package tool;
 
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
 
 class FxTileCache {

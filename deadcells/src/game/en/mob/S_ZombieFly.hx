@@ -6,7 +6,7 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 
 class S_ZombieFly extends en.Mob {

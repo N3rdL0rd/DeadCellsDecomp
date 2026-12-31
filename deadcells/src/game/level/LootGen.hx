@@ -15,7 +15,7 @@ import level.ZDoorType;
 import libs.Rand;
 import libs.RandList;
 import libs.StdUtils.ArrayStd;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.misc.Lib;
 import steam.Api;
 

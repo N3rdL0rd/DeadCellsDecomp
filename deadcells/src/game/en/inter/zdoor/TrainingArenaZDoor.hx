@@ -2,7 +2,7 @@
 package en.inter.zdoor;
 
 import level.LevelMap;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class TrainingArenaZDoor extends en.inter.ZDoor {
     @:generated public static var __eclids: Array<Int> = [24158, 3929, 47977, 38538];

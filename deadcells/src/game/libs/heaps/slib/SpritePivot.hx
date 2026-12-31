@@ -1,45 +1,59 @@
-// This file has been completely decompiled.
+// From deepnightLibs (dn/heaps/slib/SpritePivot.hx), Copyright (c) 2019 Sébastien Bénard, MIT License.
+// Adapted to the version of Motion Twin's library that Dead Cells was built with.
 package libs.heaps.slib;
 
 class SpritePivot {
-    public var isUndefined: Bool;
-    public var usingFactor: Bool;
-    public var coordX: Float;
-    public var coordY: Float;
-    public var centerFactorX: Float;
-    public var centerFactorY: Float;
+	public var isUndefined(default,null)	: Bool;
+	var usingFactor				: Bool;
 
-    public function new() {
-        this.isUndefined = true;
-    }
+	public var coordX			: Float;
+	public var coordY			: Float;
 
-    public inline function isUsingFactor(): Bool {
-        return !isUndefined && usingFactor;
-    }
+	public var centerFactorX	: Float;
+	public var centerFactorY	: Float;
 
-    public inline function isUsingCoord(): Bool {
-        return !isUndefined && !usingFactor;
-    }
+	public function new() {
+		isUndefined = true;
+	}
 
-    extern public inline function setCenterRatio(xr: Float, yr: Float): Void {
-        centerFactorX = xr;
-        centerFactorY = yr;
-        usingFactor = true;
-        isUndefined = false;
-    }
+	public inline function toString() {
+		return if( isUndefined ) "None";
+			else if( isUsingCoord() ) "Coord_"+Std.int(coordX)+","+Std.int(coordY);
+			else "Factor_"+Std.int(centerFactorX)+","+Std.int(centerFactorY);
+	}
 
-    public function copyFrom(from: libs.heaps.slib.SpritePivot): Void {
-        if (!from.isUndefined && !from.usingFactor) {
-            this.coordX = from.coordX;
-            this.coordY = from.coordY;
-            this.usingFactor = false;
-            this.isUndefined = false;
-        }
-        if (!from.isUndefined && from.usingFactor) {
-            this.centerFactorX = from.centerFactorX;
-            this.centerFactorY = from.centerFactorY;
-            this.usingFactor = true;
-            this.isUndefined = false;
-        }
-    }
+	public inline function isUsingFactor() return !isUndefined && usingFactor;
+	public inline function isUsingCoord() return !isUndefined && !usingFactor;
+
+	public inline function setCenterRatio(xr,yr) {
+		centerFactorX = xr;
+		centerFactorY = yr;
+		usingFactor = true;
+		isUndefined = false;
+	}
+
+	public inline function setCoord(x,y) {
+		coordX = x;
+		coordY = y;
+		usingFactor = false;
+		isUndefined = false;
+	}
+
+	public function makeUndefined() {
+		isUndefined = true;
+	}
+
+	public function copyFrom(from:SpritePivot) {
+		if( from.isUsingCoord() )
+			setCoord(from.coordX, from.coordY);
+
+		if( from.isUsingFactor() )
+			setCenterRatio(from.centerFactorX, from.centerFactorY);
+	}
+
+	public function clone() {
+		var p = new SpritePivot();
+		p.copyFrom(this);
+		return p;
+	}
 }

@@ -8,7 +8,7 @@ import level.Room;
 import level.BiomeDisp;
 import libs.Rand;
 import libs.RandDeck;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSpriteBE;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.LibGroup;

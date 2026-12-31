@@ -3,7 +3,7 @@ package en;
 
 import libs.RandDeck;
 import libs.heaps.ImageExtender;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class MessengerTtcl extends Entity {
     @:generated public static var __eclids: Array<Int> = [18055, 38538];

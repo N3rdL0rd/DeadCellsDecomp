@@ -3,7 +3,7 @@ package en.inter;
 
 import tool.skill.OldSkill;
 import libs.heaps.ImageExtender;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 
 class FireflyElite extends en.Interactive {

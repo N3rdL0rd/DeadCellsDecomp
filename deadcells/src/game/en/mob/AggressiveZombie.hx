@@ -8,7 +8,7 @@ import level.Platform;
 import libs.heaps.HParticle;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class AggressiveZombie extends en.Mob {
     public static var METAL_LEG_HIT_FRAME: Int = 24;

@@ -3,7 +3,7 @@ package tool.weap.bow;
 
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;

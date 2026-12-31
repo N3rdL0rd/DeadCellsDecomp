@@ -8,7 +8,7 @@ import level.LevelTypes.SpotFlags;
 import level.Platform;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class Defender extends en.Mob {
     public static var __eclids: Array<Int> = [8471, 32068, 38538];

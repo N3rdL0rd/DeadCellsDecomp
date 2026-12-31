@@ -2,7 +2,7 @@
 package libs.heaps;
 
 import libs.heaps.MultiTileObject.MultiTileObject_libs_heaps_slib_HSpriteBatch;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
 
 class SpriteBatchGroup extends MultiTileObject_libs_heaps_slib_HSpriteBatch {

@@ -1,20 +1,26 @@
-// This file has been completely decompiled.
+// From deepnightLibs (dn/heaps/slib/SpriteInterface.hx), Copyright (c) 2019 Sébastien Bénard, MIT License.
+// Adapted to the version of Motion Twin's library that Dead Cells was built with.
 package libs.heaps.slib;
 
-import libs.heaps.slib.AnimManager;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 interface SpriteInterface {
-    function totalFrames(): Int;
-    function toString(): String;
-    function setFrame(a0: Int): Void;
-    function set(a0: SpriteLib, a1: String, a2: Int = 0, a3: Bool = false): Void;
-    function remove(): Void;
-    var lib: SpriteLib;
-    var groupName: String;
-    function get_anim(): AnimManager;
-    var frame: Int;
-    var destroyed: Bool;
-    var animAllocated: Bool;
-    var anim(get, never): AnimManager;
+
+	public var lib : SpriteLib;
+	public var groupName : Null<String>;
+	public var frame(default,null) : Int;
+	public var destroyed : Bool;
+
+	public var animAllocated : Bool;
+	public var anim(get,never) : AnimManager;
+
+
+
+	private function toString() : String;
+	public function remove() : Void;
+
+	public function set(?l:SpriteLib, ?g:String, frame:Int=0, stopAllAnims:Bool=false) : Void;
+	public function setFrame(f:Int) : Void;
+
+	public function totalFrames() : Int;
 }

@@ -8,7 +8,7 @@ import level.Platform;
 import level.Room;
 import ui.LightTip;
 import libs.data.GetText;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class Npc extends en.Interactive {
     public static var __eclids: Array<Int> = [151, 47977, 38538];

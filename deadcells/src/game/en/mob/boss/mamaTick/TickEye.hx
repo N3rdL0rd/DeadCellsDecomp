@@ -1,7 +1,7 @@
 // This file has been completely decompiled.
 package en.mob.boss.mamaTick;
 
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class TickEye {
     public var x: Float;

@@ -3,7 +3,7 @@ package en.inter;
 
 import libs.data.GetText;
 import libs.heaps.ImageExtender;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 
 class GiftSub extends en.Interactive {
     public static var __eclids: Array<Int> = [44211, 47977, 38538];

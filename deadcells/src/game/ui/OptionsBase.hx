@@ -5,7 +5,7 @@ import ui.OptionsBase as Pkg_libs_Cooldown_OptionsBase;
 import libs.Process as Pkg_libs_Process;
 
 import libs.data.GetText;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
@@ -2045,7 +2045,7 @@ class OptionsBase extends Process {
             nextEntry(false);
         }
         {
-            var rpLib: libs.heaps.slib.AnimManager.SpriteLib = null;
+            var rpLib: libs.heaps.slib.SpriteLib = null;
             var groupName: String = (this.widgets[this.curWidgetId] != optionWidget ? "listArrowLOff" : "listArrowLOn");
             var rpFrame = 0;
             if (rpLib != null) {
@@ -2078,11 +2078,11 @@ class OptionsBase extends Process {
                 arrowL.groupName = groupName;
             }
             if (!arrowL.destroyed && arrowL.lib != null && arrowL.groupName != null) {
-                var lib3: libs.heaps.slib.AnimManager.SpriteLib = arrowL.lib;
+                var lib3: libs.heaps.slib.SpriteLib = arrowL.lib;
                 var groupName2: String = arrowL.groupName;
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 arrowL.group = currentGroup;
-                var lib2: libs.heaps.slib.AnimManager.SpriteLib = arrowL.lib;
+                var lib2: libs.heaps.slib.SpriteLib = arrowL.lib;
                 var groupName3: String = arrowL.groupName;
                 var currentGroup2: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
                 arrowL.frameData = (currentGroup2 == null ? null : currentGroup2.frames[rpFrame]);
@@ -2104,7 +2104,7 @@ class OptionsBase extends Process {
             }
         }
         {
-            var rpLib: libs.heaps.slib.AnimManager.SpriteLib = null;
+            var rpLib: libs.heaps.slib.SpriteLib = null;
             var groupName6: String = (this.widgets[this.curWidgetId] != optionWidget ? "listArrowROff" : "listArrowROn");
             var rpFrame = 0;
             if (rpLib != null) {
@@ -2137,11 +2137,11 @@ class OptionsBase extends Process {
                 arrowR.groupName = groupName6;
             }
             if (!arrowR.destroyed && arrowR.lib != null && arrowR.groupName != null) {
-                var lib3: libs.heaps.slib.AnimManager.SpriteLib = arrowR.lib;
+                var lib3: libs.heaps.slib.SpriteLib = arrowR.lib;
                 var groupName2: String = arrowR.groupName;
                 var currentGroup: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
                 arrowR.group = currentGroup;
-                var lib2: libs.heaps.slib.AnimManager.SpriteLib = arrowR.lib;
+                var lib2: libs.heaps.slib.SpriteLib = arrowR.lib;
                 var groupName3: String = arrowR.groupName;
                 var currentGroup2: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
                 arrowR.frameData = (currentGroup2 == null ? null : currentGroup2.frames[rpFrame]);

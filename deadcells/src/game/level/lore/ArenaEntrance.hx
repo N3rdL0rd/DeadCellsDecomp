@@ -3,7 +3,7 @@ package level.lore;
 
 import level.LoreManager;
 import level.Room;
-import libs.heaps.slib.AnimManager.SpriteLib;
+import libs.heaps.slib.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 
