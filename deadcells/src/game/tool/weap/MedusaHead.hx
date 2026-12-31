@@ -13,41 +13,7 @@ class MedusaHead extends tool.Cooldown.Weapon {
     public function new(owner: en.Hero, i: tool.InventItem) {
         super(owner, i);
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            var enumParam: String;
-            switch (kind) {
-                case Weapon(enumParam29):
-                    enumParam = enumParam29;
-                case Active(enumParam30):
-                    enumParam = enumParam30;
-                case Talisman(enumParam31):
-                    enumParam = enumParam31;
-                case BagItem(enumParam32):
-                    enumParam = enumParam32;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam33):
-                    enumParam = enumParam33;
-                case PreciousLoot(enumParam34):
-                    enumParam = enumParam34;
-                case Meta(enumParam35):
-                    enumParam = enumParam35;
-                case Perk(enumParam36):
-                    enumParam = enumParam36;
-                case Skin(enumParam37):
-                    enumParam = enumParam37;
-                case Head(enumParam38):
-                    enumParam = enumParam38;
-                case Aspect(enumParam39):
-                    enumParam = enumParam39;
-                case BossRushStatueUnlock(enumParam40):
-                    enumParam = enumParam40;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        this.itemInf = item._itemData;
+        this.itemInf = item.getItemData();
     }
 
     public override function get_cycle(): Int {

@@ -87,41 +87,7 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
         if (user.tutorial.complete("RichterSkill") && hero.tutoTip != null) {
             hero.tutoTip.hide();
         }
-        if (i._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var iKind: tool.InventItemKind = i.kind;
-            var enumParam: String;
-            switch (iKind) {
-                case Weapon(enumParam50):
-                    enumParam = enumParam50;
-                case Active(enumParam51):
-                    enumParam = enumParam51;
-                case Talisman(enumParam52):
-                    enumParam = enumParam52;
-                case BagItem(enumParam53):
-                    enumParam = enumParam53;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam54):
-                    enumParam = enumParam54;
-                case PreciousLoot(enumParam55):
-                    enumParam = enumParam55;
-                case Meta(enumParam56):
-                    enumParam = enumParam56;
-                case Perk(enumParam57):
-                    enumParam = enumParam57;
-                case Skin(enumParam58):
-                    enumParam = enumParam58;
-                case Head(enumParam59):
-                    enumParam = enumParam59;
-                case Aspect(enumParam60):
-                    enumParam = enumParam60;
-                case BossRushStatueUnlock(enumParam61):
-                    enumParam = enumParam61;
-            }
-            i._itemData = dataItem.byId.get(enumParam);
-        }
-        var neededHearts: Int = Std.int(i._itemData.castCD / 3.0);
+        var neededHearts: Int = Std.int(i.getItemData().castCD / 3.0);
         var mgr: tool.hero.activeSkills.RichterActiveSkillsManager = this;
         mgr.set_hearts(mgr.hearts - neededHearts);
         this.hudSetHearts(this.hearts, tool.hero.activeSkills.RichterActiveSkillsManager.MAX_HEARTS, false);

@@ -35,40 +35,7 @@ class MagicSalve extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         var item3: tool.InventItem = this.item;
-        var enumParam: String;
-        if (item3._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item3.kind;
-            switch (kind2) {
-                case Weapon(enumParam256):
-                    enumParam = enumParam256;
-                case Active(enumParam257):
-                    enumParam = enumParam257;
-                case Talisman(enumParam258):
-                    enumParam = enumParam258;
-                case BagItem(enumParam259):
-                    enumParam = enumParam259;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam260):
-                    enumParam = enumParam260;
-                case PreciousLoot(enumParam261):
-                    enumParam = enumParam261;
-                case Meta(enumParam262):
-                    enumParam = enumParam262;
-                case Perk(enumParam263):
-                    enumParam = enumParam263;
-                case Skin(enumParam264):
-                    enumParam = enumParam264;
-                case Head(enumParam265):
-                    enumParam = enumParam265;
-                case Aspect(enumParam266):
-                    enumParam = enumParam266;
-                case BossRushStatueUnlock(enumParam267):
-                    enumParam = enumParam267;
-            }
-            item3._itemData = dataItem.byId.get(enumParam);
-        }
+        item3.getItemData();
         var ang: Float;
         var inf: Rows.ItemRow2 = item3._itemData;
         var range: Float = (cast 11) * cast(inf.props.range, Float);
@@ -100,40 +67,7 @@ class MagicSalve extends tool.Cooldown.Weapon {
         }
         this.recentAng = ang;
         var item4: tool.InventItem = this.item;
-        if (item4._itemData == null) {
-            var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind3: tool.InventItemKind = item4.kind;
-            switch (kind3) {
-                case Weapon(enumParam268):
-                    enumParam = enumParam268;
-                case Active(enumParam269):
-                    enumParam = enumParam269;
-                case Talisman(enumParam270):
-                    enumParam = enumParam270;
-                case BagItem(enumParam271):
-                    enumParam = enumParam271;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam272):
-                    enumParam = enumParam272;
-                case PreciousLoot(enumParam273):
-                    enumParam = enumParam273;
-                case Meta(enumParam274):
-                    enumParam = enumParam274;
-                case Perk(enumParam275):
-                    enumParam = enumParam275;
-                case Skin(enumParam276):
-                    enumParam = enumParam276;
-                case Head(enumParam277):
-                    enumParam = enumParam277;
-                case Aspect(enumParam278):
-                    enumParam = enumParam278;
-                case BossRushStatueUnlock(enumParam279):
-                    enumParam = enumParam279;
-            }
-            item4._itemData = dataItem2.byId.get(enumParam);
-        }
-        inf = item4._itemData;
+        inf = item4.getItemData();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var b: en.bu.MagicSalve = new en.bu.MagicSalve(this.owner, atk, ang, cast(inf.props.speed, Float), cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
         b.init();

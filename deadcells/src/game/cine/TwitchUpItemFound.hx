@@ -14,38 +14,9 @@ class TwitchUpItemFound extends GameCinematic {
     public var icon: Icon;
 
     public function new(hero: en.Hero, e: Entity, item: tool.InventItem, iconX: Float, iconY: Float, onComplete: ((Bool) -> Void)) {
-        var enumParam: String;
         super();
         hero.cancelVelocities();
-        switch (item.kind) {
-            case Weapon(enumParam155):
-                enumParam = enumParam155;
-            case Active(enumParam156):
-                enumParam = enumParam156;
-            case Talisman(enumParam157):
-                enumParam = enumParam157;
-            case BagItem(enumParam158):
-                enumParam = enumParam158;
-            case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam159):
-                enumParam = enumParam159;
-            case PreciousLoot(enumParam160):
-                enumParam = enumParam160;
-            case Meta(enumParam161):
-                enumParam = enumParam161;
-            case Perk(enumParam162):
-                enumParam = enumParam162;
-            case Skin(enumParam163):
-                enumParam = enumParam163;
-            case Head(enumParam164):
-                enumParam = enumParam164;
-            case Aspect(enumParam165):
-                enumParam = enumParam165;
-            case BossRushStatueUnlock(enumParam166):
-                enumParam = enumParam166;
-        }
-        this.icon = Icon.createItemIcon(enumParam, null);
+        this.icon = Icon.createItemIcon(item.getKindId(), null);
         var ih: Int = this.icon.tile.height;
         this.icon.setCenterRatio(0.5, 0.5);
         pr.Game.ME.curLevel.scroller.addChildAt(this.icon, Const.DP_ROOM_MAIN);

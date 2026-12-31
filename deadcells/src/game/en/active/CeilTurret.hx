@@ -250,9 +250,6 @@ class CeilTurret extends en.active.Turret {
     public override function initStats(): Void {
         var itemData: Rows.ItemRow2;
         var item: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind: tool.InventItemKind;
-        var enumParam: String;
         super.initStats();
         if (this.floating) {
             this.shootCdS *= cast(({
@@ -260,40 +257,7 @@ class CeilTurret extends en.active.Turret {
                 itemData = null;
             } else {
                 item = this.item;
-                if (item._itemData == null) {
-                    dataItem = Data.item;
-                    kind = item.kind;
-                    switch (kind) {
-                        case Weapon(enumParam38):
-                            enumParam = enumParam38;
-                        case Active(enumParam39):
-                            enumParam = enumParam39;
-                        case Talisman(enumParam40):
-                            enumParam = enumParam40;
-                        case BagItem(enumParam41):
-                            enumParam = enumParam41;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam42):
-                            enumParam = enumParam42;
-                        case PreciousLoot(enumParam43):
-                            enumParam = enumParam43;
-                        case Meta(enumParam44):
-                            enumParam = enumParam44;
-                        case Perk(enumParam45):
-                            enumParam = enumParam45;
-                        case Skin(enumParam46):
-                            enumParam = enumParam46;
-                        case Head(enumParam47):
-                            enumParam = enumParam47;
-                        case Aspect(enumParam48):
-                            enumParam = enumParam48;
-                        case BossRushStatueUnlock(enumParam49):
-                            enumParam = enumParam49;
-                    }
-                    item._itemData = dataItem.byId.get(enumParam);
-                }
-                itemData = (cast item._itemData);
+                itemData = (cast item.getItemData());
             }
                 itemData;
             }).props.debuff, Float);
@@ -329,15 +293,12 @@ class CeilTurret extends en.active.Turret {
     public override function shoot(e: Entity): Void {
         var itemData: Rows.ItemRow2;
         var propsDps2: Float;
-        var str: String;
         var value: Float;
         var value2: Float;
         var itemData2: Rows.ItemRow2;
-        var value3: Float;
         var currentGroup: LibGroup;
         var currentGroup2: LibGroup;
         var frame: FrameData;
-        var value4: Float;
         super.shoot(e);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(413138944, 0.3 * this.cd.baseFps, false);
@@ -345,41 +306,7 @@ class CeilTurret extends en.active.Turret {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var enumParam: String;
-                var kind2: tool.InventItemKind = item3.kind;
-                switch (kind2) {
-                    case Weapon(enumParam394):
-                        enumParam = enumParam394;
-                    case Active(enumParam395):
-                        enumParam = enumParam395;
-                    case Talisman(enumParam396):
-                        enumParam = enumParam396;
-                    case BagItem(enumParam397):
-                        enumParam = enumParam397;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam398):
-                        enumParam = enumParam398;
-                    case PreciousLoot(enumParam399):
-                        enumParam = enumParam399;
-                    case Meta(enumParam400):
-                        enumParam = enumParam400;
-                    case Perk(enumParam401):
-                        enumParam = enumParam401;
-                    case Skin(enumParam402):
-                        enumParam = enumParam402;
-                    case Head(enumParam403):
-                        enumParam = enumParam403;
-                    case Aspect(enumParam404):
-                        enumParam = enumParam404;
-                    case BossRushStatueUnlock(enumParam405):
-                        enumParam = enumParam405;
-                }
-                item3._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item3._itemData);
+            itemData = (cast item3.getItemData());
         }
         var propsDps: Dynamic = itemData.props.dps;
         var rand: libs.Rand = null;
@@ -433,41 +360,7 @@ class CeilTurret extends en.active.Turret {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            if (item4._itemData == null) {
-                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var enumParam: String;
-                var kind3: tool.InventItemKind = item4.kind;
-                switch (kind3) {
-                    case Weapon(enumParam406):
-                        enumParam = enumParam406;
-                    case Active(enumParam407):
-                        enumParam = enumParam407;
-                    case Talisman(enumParam408):
-                        enumParam = enumParam408;
-                    case BagItem(enumParam409):
-                        enumParam = enumParam409;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam410):
-                        enumParam = enumParam410;
-                    case PreciousLoot(enumParam411):
-                        enumParam = enumParam411;
-                    case Meta(enumParam412):
-                        enumParam = enumParam412;
-                    case Perk(enumParam413):
-                        enumParam = enumParam413;
-                    case Skin(enumParam414):
-                        enumParam = enumParam414;
-                    case Head(enumParam415):
-                        enumParam = enumParam415;
-                    case Aspect(enumParam416):
-                        enumParam = enumParam416;
-                    case BossRushStatueUnlock(enumParam417):
-                        enumParam = enumParam417;
-                }
-                item4._itemData = dataItem2.byId.get(enumParam);
-            }
-            itemData2 = (cast item4._itemData);
+            itemData2 = (cast item4.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData2.props.effectCD, Float));
         atk.breachBonus = -1.0;
@@ -614,9 +507,6 @@ class CeilTurret extends en.active.Turret {
 
     public function startFloating(): Void {
         var itemData: Rows.ItemRow2;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind: tool.InventItemKind;
-        var enumParam: String;
         super.cancelVelocities();
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(413138944, 0.7 * this.cd.baseFps, false);
@@ -627,40 +517,7 @@ class CeilTurret extends en.active.Turret {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                dataItem = Data.item;
-                kind = item.kind;
-                switch (kind) {
-                    case Weapon(enumParam305):
-                        enumParam = enumParam305;
-                    case Active(enumParam306):
-                        enumParam = enumParam306;
-                    case Talisman(enumParam307):
-                        enumParam = enumParam307;
-                    case BagItem(enumParam308):
-                        enumParam = enumParam308;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam309):
-                        enumParam = enumParam309;
-                    case PreciousLoot(enumParam310):
-                        enumParam = enumParam310;
-                    case Meta(enumParam311):
-                        enumParam = enumParam311;
-                    case Perk(enumParam312):
-                        enumParam = enumParam312;
-                    case Skin(enumParam313):
-                        enumParam = enumParam313;
-                    case Head(enumParam314):
-                        enumParam = enumParam314;
-                    case Aspect(enumParam315):
-                        enumParam = enumParam315;
-                    case BossRushStatueUnlock(enumParam316):
-                        enumParam = enumParam316;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item._itemData);
+            itemData = (cast item.getItemData());
         }
         cd3._setF(-1881145344, cast(itemData.props.duration, Float) * cd4.baseFps, false);
         for (e in this.balloons) {

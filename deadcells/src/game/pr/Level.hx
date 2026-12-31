@@ -3352,7 +3352,6 @@ import ui.hud.MiniMap;
         var itemDrop2: en.inter.ItemDrop;
         var lCx: Int;
         var lCy: Int;
-        var iKind2: tool.InventItemKind;
         var bossCell: en.loot.BossCell;
         var lK2: LootType;
         for (l in this.newLoots) {
@@ -3420,36 +3419,7 @@ import ui.hud.MiniMap;
                                 }
                                 lCx = l.cx;
                                 lCy = l.cy;
-                                iKind2 = i.kind;
-                                switch (iKind2) {
-                                    case Weapon(enumParam161):
-                                        enumParam = enumParam161;
-                                    case Active(enumParam162):
-                                        enumParam = enumParam162;
-                                    case Talisman(enumParam163):
-                                        enumParam = enumParam163;
-                                    case BagItem(enumParam164):
-                                        enumParam = enumParam164;
-                                    case __D_Passive:
-                                        enumParam = null;
-                                    case Consumable(enumParam165):
-                                        enumParam = enumParam165;
-                                    case PreciousLoot(enumParam166):
-                                        enumParam = enumParam166;
-                                    case Meta(enumParam167):
-                                        enumParam = enumParam167;
-                                    case Perk(enumParam168):
-                                        enumParam = enumParam168;
-                                    case Skin(enumParam169):
-                                        enumParam = enumParam169;
-                                    case Head(enumParam170):
-                                        enumParam = enumParam170;
-                                    case Aspect(enumParam171):
-                                        enumParam = enumParam171;
-                                    case BossRushStatueUnlock(enumParam172):
-                                        enumParam = enumParam172;
-                                }
-                                bossCell = new en.loot.BossCell(this, lCx, lCy, enumParam);
+                                bossCell = new en.loot.BossCell(this, lCx, lCy, i.getKindId());
                                 bossCell.init();
                                 e = bossCell;
                             default:

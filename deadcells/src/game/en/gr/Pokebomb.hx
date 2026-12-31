@@ -63,45 +63,11 @@ class Pokebomb extends en.gr.GrenadeSkill {
     }
 
     public override dynamic function onTrigger(): Void {
-        var enumParam: String;
         var flag: Bool;
         var user: User;
         var th: tool.TargetHelper = this._team.get_targetHelper().init(this);
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            switch (kind) {
-                case Weapon(enumParam131):
-                    enumParam = enumParam131;
-                case Active(enumParam132):
-                    enumParam = enumParam132;
-                case Talisman(enumParam133):
-                    enumParam = enumParam133;
-                case BagItem(enumParam134):
-                    enumParam = enumParam134;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam135):
-                    enumParam = enumParam135;
-                case PreciousLoot(enumParam136):
-                    enumParam = enumParam136;
-                case Meta(enumParam137):
-                    enumParam = enumParam137;
-                case Perk(enumParam138):
-                    enumParam = enumParam138;
-                case Skin(enumParam139):
-                    enumParam = enumParam139;
-                case Head(enumParam140):
-                    enumParam = enumParam140;
-                case Aspect(enumParam141):
-                    enumParam = enumParam141;
-                case BossRushStatueUnlock(enumParam142):
-                    enumParam = enumParam142;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var range: Null<Float> = item._itemData.commonProps.explosionRange;
+        var range: Null<Float> = item.getItemData().commonProps.explosionRange;
         th.filterUntargetables();
         th.filterByClass(en.Mob);
         th.filterBySight(null, (null : Null<Int>));

@@ -44,9 +44,6 @@ class Heal extends tool.Cooldown.HeroMainSkill {
     public override function onEnd(): Void {
         var inf: Rows.ItemRow2;
         var heroInventory: tool.Inventory;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind: tool.InventItemKind;
-        var enumParam: String;
         super.onEnd();
         this.hero.cd._setS(673185792, 6, true);
         if (this.hero.inventory.hasItem("P_CorruptedHealing")) {
@@ -63,40 +60,7 @@ class Heal extends tool.Cooldown.HeroMainSkill {
             if (i.hasTag("Depleted") && i.hasTag("RefillOnFlaskUse")) {
                 this.hero.inventory.remove(i);
                 heroInventory = this.hero.inventory;
-                if (i._itemData == null) {
-                    dataItem = Data.item;
-                    iKind = i.kind;
-                    switch (iKind) {
-                        case Weapon(enumParam205):
-                            enumParam = enumParam205;
-                        case Active(enumParam206):
-                            enumParam = enumParam206;
-                        case Talisman(enumParam207):
-                            enumParam = enumParam207;
-                        case BagItem(enumParam208):
-                            enumParam = enumParam208;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam209):
-                            enumParam = enumParam209;
-                        case PreciousLoot(enumParam210):
-                            enumParam = enumParam210;
-                        case Meta(enumParam211):
-                            enumParam = enumParam211;
-                        case Perk(enumParam212):
-                            enumParam = enumParam212;
-                        case Skin(enumParam213):
-                            enumParam = enumParam213;
-                        case Head(enumParam214):
-                            enumParam = enumParam214;
-                        case Aspect(enumParam215):
-                            enumParam = enumParam215;
-                        case BossRushStatueUnlock(enumParam216):
-                            enumParam = enumParam216;
-                    }
-                    i._itemData = dataItem.byId.get(enumParam);
-                }
-                heroInventory.add(i.clone(true, i._itemData.commonProps.item));
+                heroInventory.add(i.clone(true, i.getItemData().commonProps.item));
                 changed = true;
             }
         }
@@ -230,37 +194,7 @@ class Heal extends tool.Cooldown.HeroMainSkill {
         if (enumParam != null) {
             var enumParam2: String = "FlaskRefill";
             if (enumParam == "FlaskRefill") {
-                var iKind2: tool.InventItemKind;
-                iKind2 = i.kind;
-                switch (iKind2) {
-                    case Weapon(enumParam49):
-                        enumParam2 = enumParam49;
-                    case Active(enumParam50):
-                        enumParam2 = enumParam50;
-                    case Talisman(enumParam51):
-                        enumParam2 = enumParam51;
-                    case BagItem(enumParam52):
-                        enumParam2 = enumParam52;
-                    case __D_Passive:
-                        enumParam2 = null;
-                    case Consumable(enumParam53):
-                        enumParam2 = enumParam53;
-                    case PreciousLoot(enumParam54):
-                        enumParam2 = enumParam54;
-                    case Meta(enumParam55):
-                        enumParam2 = enumParam55;
-                    case Perk(enumParam56):
-                        enumParam2 = enumParam56;
-                    case Skin(enumParam57):
-                        enumParam2 = enumParam57;
-                    case Head(enumParam58):
-                        enumParam2 = enumParam58;
-                    case Aspect(enumParam59):
-                        enumParam2 = enumParam59;
-                    case BossRushStatueUnlock(enumParam60):
-                        enumParam2 = enumParam60;
-                }
-                this.addHealingFlaskUnit(enumParam2);
+                this.addHealingFlaskUnit(i.getKindId());
             }
         }
     }

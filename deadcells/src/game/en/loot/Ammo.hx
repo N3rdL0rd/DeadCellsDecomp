@@ -246,9 +246,6 @@ class Ammo extends en.Loot {
 
     public function retrieve(h: en.Hero): Void {
         var flag: Bool;
-        var enumParam: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         var flag2: Bool;
         var maxAmmo2: Int;
         var maxAmmo3: Int;
@@ -260,72 +257,10 @@ class Ammo extends en.Loot {
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             flag = false;
         } else {
-            var kind2: tool.InventItemKind = item.kind;
-            switch (kind2) {
-                case Weapon(enumParam72):
-                    enumParam = enumParam72;
-                case Active(enumParam73):
-                    enumParam = enumParam73;
-                case Talisman(enumParam74):
-                    enumParam = enumParam74;
-                case BagItem(enumParam75):
-                    enumParam = enumParam75;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam76):
-                    enumParam = enumParam76;
-                case PreciousLoot(enumParam77):
-                    enumParam = enumParam77;
-                case Meta(enumParam78):
-                    enumParam = enumParam78;
-                case Perk(enumParam79):
-                    enumParam = enumParam79;
-                case Skin(enumParam80):
-                    enumParam = enumParam80;
-                case Head(enumParam81):
-                    enumParam = enumParam81;
-                case Aspect(enumParam82):
-                    enumParam = enumParam82;
-                case BossRushStatueUnlock(enumParam83):
-                    enumParam = enumParam83;
-            }
-            flag = enumParam != null;
+            flag = item.getKindId() != null;
         }
         if (flag) {
-            if (item._itemData == null) {
-                dataItem = Data.item;
-                kind3 = item.kind;
-                switch (kind3) {
-                    case Weapon(enumParam84):
-                        enumParam = enumParam84;
-                    case Active(enumParam85):
-                        enumParam = enumParam85;
-                    case Talisman(enumParam86):
-                        enumParam = enumParam86;
-                    case BagItem(enumParam87):
-                        enumParam = enumParam87;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam88):
-                        enumParam = enumParam88;
-                    case PreciousLoot(enumParam89):
-                        enumParam = enumParam89;
-                    case Meta(enumParam90):
-                        enumParam = enumParam90;
-                    case Perk(enumParam91):
-                        enumParam = enumParam91;
-                    case Skin(enumParam92):
-                        enumParam = enumParam92;
-                    case Head(enumParam93):
-                        enumParam = enumParam93;
-                    case Aspect(enumParam94):
-                        enumParam = enumParam94;
-                    case BossRushStatueUnlock(enumParam95):
-                        enumParam = enumParam95;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            flag2 = item._itemData.commonProps.ammo != null;
+            flag2 = item.getItemData().commonProps.ammo != null;
         } else {
             flag2 = false;
         }

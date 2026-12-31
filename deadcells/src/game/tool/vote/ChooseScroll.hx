@@ -231,35 +231,7 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
         var c: Int;
         var e: en.inter.ItemDrop;
         if (str4 == null) {
-            var iKind4: tool.InventItemKind = i.kind;
-            switch (iKind4) {
-                case Weapon(v):
-                    str3 = v;
-                case Active(v):
-                    str3 = v;
-                case Talisman(v):
-                    str3 = v;
-                case BagItem(v):
-                    str3 = v;
-                case __D_Passive:
-                    str3 = null;
-                case Consumable(v):
-                    str3 = v;
-                case PreciousLoot(v):
-                    str3 = v;
-                case Meta(v):
-                    str3 = v;
-                case Perk(v):
-                    str3 = v;
-                case Skin(v):
-                    str3 = v;
-                case Head(v):
-                    str3 = v;
-                case Aspect(v):
-                    str3 = v;
-                case BossRushStatueUnlock(v):
-                    str3 = v;
-            }
+            str3 = i.getKindId();
             if (str3 == null) {
                 c = 16757504;
             } else {
@@ -279,35 +251,7 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
                 case "BrutalityUp", "SurvivalUp", "TacticUp":
                     pr.Game.ME.hero.applyItemPickEffect(pr.Game.ME.hero, i);
                 default:
-                    var iKind5: tool.InventItemKind = i.kind;
-                    switch (iKind5) {
-                        case Weapon(v):
-                            str3 = v;
-                        case Active(v):
-                            str3 = v;
-                        case Talisman(v):
-                            str3 = v;
-                        case BagItem(v):
-                            str3 = v;
-                        case __D_Passive:
-                            str3 = null;
-                        case Consumable(v):
-                            str3 = v;
-                        case PreciousLoot(v):
-                            str3 = v;
-                        case Meta(v):
-                            str3 = v;
-                        case Perk(v):
-                            str3 = v;
-                        case Skin(v):
-                            str3 = v;
-                        case Head(v):
-                            str3 = v;
-                        case Aspect(v):
-                            str3 = v;
-                        case BossRushStatueUnlock(v):
-                            str3 = v;
-                    }
+                    str3 = i.getKindId();
                     if (str3 == null) {
                         c = 16757504;
                     } else {

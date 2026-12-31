@@ -29,45 +29,11 @@ class LightningRod extends Power {
         var runningPowers: Array<pow.LightningRod> = cast owner._level.getRunningPowers(pow.LightningRod, owner, item, ([] : Array<Power>));
         var runningPowersLength: Int = runningPowers.length;
         var itemData: Rows.ItemRow2;
-        var enumParam: String;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind2: tool.InventItemKind = item3.kind;
-                switch (kind2) {
-                    case Weapon(enumParam596):
-                        enumParam = enumParam596;
-                    case Active(enumParam597):
-                        enumParam = enumParam597;
-                    case Talisman(enumParam598):
-                        enumParam = enumParam598;
-                    case BagItem(enumParam599):
-                        enumParam = enumParam599;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam600):
-                        enumParam = enumParam600;
-                    case PreciousLoot(enumParam601):
-                        enumParam = enumParam601;
-                    case Meta(enumParam602):
-                        enumParam = enumParam602;
-                    case Perk(enumParam603):
-                        enumParam = enumParam603;
-                    case Skin(enumParam604):
-                        enumParam = enumParam604;
-                    case Head(enumParam605):
-                        enumParam = enumParam605;
-                    case Aspect(enumParam606):
-                        enumParam = enumParam606;
-                    case BossRushStatueUnlock(enumParam607):
-                        enumParam = enumParam607;
-                }
-                item3._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item3._itemData);
+            itemData = (cast item3.getItemData());
         }
         if (cast(itemData.props.count, Int) < runningPowersLength) {
             if (!this.destroyed) {
@@ -98,40 +64,7 @@ class LightningRod extends Power {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            if (item4._itemData == null) {
-                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind3: tool.InventItemKind = item4.kind;
-                switch (kind3) {
-                    case Weapon(enumParam608):
-                        enumParam = enumParam608;
-                    case Active(enumParam609):
-                        enumParam = enumParam609;
-                    case Talisman(enumParam610):
-                        enumParam = enumParam610;
-                    case BagItem(enumParam611):
-                        enumParam = enumParam611;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam612):
-                        enumParam = enumParam612;
-                    case PreciousLoot(enumParam613):
-                        enumParam = enumParam613;
-                    case Meta(enumParam614):
-                        enumParam = enumParam614;
-                    case Perk(enumParam615):
-                        enumParam = enumParam615;
-                    case Skin(enumParam616):
-                        enumParam = enumParam616;
-                    case Head(enumParam617):
-                        enumParam = enumParam617;
-                    case Aspect(enumParam618):
-                        enumParam = enumParam618;
-                    case BossRushStatueUnlock(enumParam619):
-                        enumParam = enumParam619;
-                }
-                item4._itemData = dataItem2.byId.get(enumParam);
-            }
-            itemData2 = (cast item4._itemData);
+            itemData2 = (cast item4.getItemData());
         }
         super.setDurationS(super.getModifiedDuration(cast(itemData2.props.duration, Float)));
         var runningPowersLength2: Int = runningPowers.length;
@@ -140,40 +73,7 @@ class LightningRod extends Power {
             itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            if (item5._itemData == null) {
-                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind4: tool.InventItemKind = item5.kind;
-                switch (kind4) {
-                    case Weapon(enumParam620):
-                        enumParam = enumParam620;
-                    case Active(enumParam621):
-                        enumParam = enumParam621;
-                    case Talisman(enumParam622):
-                        enumParam = enumParam622;
-                    case BagItem(enumParam623):
-                        enumParam = enumParam623;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam624):
-                        enumParam = enumParam624;
-                    case PreciousLoot(enumParam625):
-                        enumParam = enumParam625;
-                    case Meta(enumParam626):
-                        enumParam = enumParam626;
-                    case Perk(enumParam627):
-                        enumParam = enumParam627;
-                    case Skin(enumParam628):
-                        enumParam = enumParam628;
-                    case Head(enumParam629):
-                        enumParam = enumParam629;
-                    case Aspect(enumParam630):
-                        enumParam = enumParam630;
-                    case BossRushStatueUnlock(enumParam631):
-                        enumParam = enumParam631;
-                }
-                item5._itemData = dataItem3.byId.get(enumParam);
-            }
-            itemData3 = (cast item5._itemData);
+            itemData3 = (cast item5.getItemData());
         }
         var isLastRod: Bool = runningPowersLength2 >= cast(itemData3.props.count, Int) && !this.first;
         var rod2: en.Rod = new en.Rod(owner._level, owner.cx, owner.cy, this, isLastRod);
@@ -309,43 +209,7 @@ class LightningRod extends Power {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind: tool.InventItemKind;
-                kind = item.kind;
-                var enumParam: String;
-                switch (kind) {
-                    case Weapon(enumParam95):
-                        enumParam = enumParam95;
-                    case Active(enumParam96):
-                        enumParam = enumParam96;
-                    case Talisman(enumParam97):
-                        enumParam = enumParam97;
-                    case BagItem(enumParam98):
-                        enumParam = enumParam98;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam99):
-                        enumParam = enumParam99;
-                    case PreciousLoot(enumParam100):
-                        enumParam = enumParam100;
-                    case Meta(enumParam101):
-                        enumParam = enumParam101;
-                    case Perk(enumParam102):
-                        enumParam = enumParam102;
-                    case Skin(enumParam103):
-                        enumParam = enumParam103;
-                    case Head(enumParam104):
-                        enumParam = enumParam104;
-                    case Aspect(enumParam105):
-                        enumParam = enumParam105;
-                    case BossRushStatueUnlock(enumParam106):
-                        enumParam = enumParam106;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item._itemData);
+            itemData = (cast item.getItemData());
         }
         var thicknessBolt: Float = eRadius + cast(itemData.props.width, Float) * 24.0;
         for (pt in points) {
@@ -376,43 +240,7 @@ class LightningRod extends Power {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                var kind: tool.InventItemKind;
-                var enumParam: String;
-                dataItem = Data.item;
-                kind = item.kind;
-                switch (kind) {
-                    case Weapon(enumParam119):
-                        enumParam = enumParam119;
-                    case Active(enumParam120):
-                        enumParam = enumParam120;
-                    case Talisman(enumParam121):
-                        enumParam = enumParam121;
-                    case BagItem(enumParam122):
-                        enumParam = enumParam122;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam123):
-                        enumParam = enumParam123;
-                    case PreciousLoot(enumParam124):
-                        enumParam = enumParam124;
-                    case Meta(enumParam125):
-                        enumParam = enumParam125;
-                    case Perk(enumParam126):
-                        enumParam = enumParam126;
-                    case Skin(enumParam127):
-                        enumParam = enumParam127;
-                    case Head(enumParam128):
-                        enumParam = enumParam128;
-                    case Aspect(enumParam129):
-                        enumParam = enumParam129;
-                    case BossRushStatueUnlock(enumParam130):
-                        enumParam = enumParam130;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item._itemData);
+            itemData = (cast item.getItemData());
         }
         var padding: Float = 24.0 * cast(itemData.props.range, Float) * 0.5;
         minX -= padding;
@@ -442,41 +270,7 @@ class LightningRod extends Power {
                 itemData = null;
             } else {
                 var item3: tool.InventItem = this.item;
-                if (item3._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                    var kind2: tool.InventItemKind = item3.kind;
-                    var enumParam: String;
-                    switch (kind2) {
-                        case Weapon(enumParam2158):
-                            enumParam = enumParam2158;
-                        case Active(enumParam2159):
-                            enumParam = enumParam2159;
-                        case Talisman(enumParam2160):
-                            enumParam = enumParam2160;
-                        case BagItem(enumParam2161):
-                            enumParam = enumParam2161;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam2162):
-                            enumParam = enumParam2162;
-                        case PreciousLoot(enumParam2163):
-                            enumParam = enumParam2163;
-                        case Meta(enumParam2164):
-                            enumParam = enumParam2164;
-                        case Perk(enumParam2165):
-                            enumParam = enumParam2165;
-                        case Skin(enumParam2166):
-                            enumParam = enumParam2166;
-                        case Head(enumParam2167):
-                            enumParam = enumParam2167;
-                        case Aspect(enumParam2168):
-                            enumParam = enumParam2168;
-                        case BossRushStatueUnlock(enumParam2169):
-                            enumParam = enumParam2169;
-                    }
-                    item3._itemData = dataItem.byId.get(enumParam);
-                }
-                itemData = (cast item3._itemData);
+                itemData = (cast item3.getItemData());
             }
             prevPoint2 = new tool.FPoint(value, value2 - cast(itemData.props.height, Float) * 24.0);
             prevPoint = prevPoint2;
@@ -494,41 +288,7 @@ class LightningRod extends Power {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            if (item4._itemData == null) {
-                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind3: tool.InventItemKind = item4.kind;
-                var enumParam: String;
-                switch (kind3) {
-                    case Weapon(enumParam2170):
-                        enumParam = enumParam2170;
-                    case Active(enumParam2171):
-                        enumParam = enumParam2171;
-                    case Talisman(enumParam2172):
-                        enumParam = enumParam2172;
-                    case BagItem(enumParam2173):
-                        enumParam = enumParam2173;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam2174):
-                        enumParam = enumParam2174;
-                    case PreciousLoot(enumParam2175):
-                        enumParam = enumParam2175;
-                    case Meta(enumParam2176):
-                        enumParam = enumParam2176;
-                    case Perk(enumParam2177):
-                        enumParam = enumParam2177;
-                    case Skin(enumParam2178):
-                        enumParam = enumParam2178;
-                    case Head(enumParam2179):
-                        enumParam = enumParam2179;
-                    case Aspect(enumParam2180):
-                        enumParam = enumParam2180;
-                    case BossRushStatueUnlock(enumParam2181):
-                        enumParam = enumParam2181;
-                }
-                item4._itemData = dataItem2.byId.get(enumParam);
-            }
-            itemData2 = (cast item4._itemData);
+            itemData2 = (cast item4.getItemData());
         }
         var range: Null<Float> = itemData2.props.range;
         th.filterUntargetables();
@@ -553,7 +313,6 @@ class LightningRod extends Power {
             var flag: Bool;
             if (!(cast(range, Float) < value3)) {
                 var rod3: en.Rod = this.rod;
-                var flag2: Bool;
                 var tr0_var361_2: Bool;
                 var tr0_var9: level.LevelMap;
                 var tr0_var129: level.LevelMap;
@@ -1190,41 +949,7 @@ class LightningRod extends Power {
                 itemData3 = null;
             } else {
                 var item6: tool.InventItem = this.item;
-                if (item6._itemData == null) {
-                    var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                    var kind4: tool.InventItemKind = item6.kind;
-                    var enumParam: String;
-                    switch (kind4) {
-                        case Weapon(enumParam2182):
-                            enumParam = enumParam2182;
-                        case Active(enumParam2183):
-                            enumParam = enumParam2183;
-                        case Talisman(enumParam2184):
-                            enumParam = enumParam2184;
-                        case BagItem(enumParam2185):
-                            enumParam = enumParam2185;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam2186):
-                            enumParam = enumParam2186;
-                        case PreciousLoot(enumParam2187):
-                            enumParam = enumParam2187;
-                        case Meta(enumParam2188):
-                            enumParam = enumParam2188;
-                        case Perk(enumParam2189):
-                            enumParam = enumParam2189;
-                        case Skin(enumParam2190):
-                            enumParam = enumParam2190;
-                        case Head(enumParam2191):
-                            enumParam = enumParam2191;
-                        case Aspect(enumParam2192):
-                            enumParam = enumParam2192;
-                        case BossRushStatueUnlock(enumParam2193):
-                            enumParam = enumParam2193;
-                    }
-                    item6._itemData = dataItem3.byId.get(enumParam);
-                }
-                itemData3 = (cast item6._itemData);
+                itemData3 = (cast item6.getItemData());
             }
             var propsPower: Dynamic = itemData3.props.power;
             var propsPower3: Float;
@@ -1293,41 +1018,7 @@ class LightningRod extends Power {
                     itemData4 = null;
                 } else {
                     var item8: tool.InventItem = this.item;
-                    if (item8._itemData == null) {
-                        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var kind5: tool.InventItemKind = item8.kind;
-                        var enumParam: String;
-                        switch (kind5) {
-                            case Weapon(enumParam2194):
-                                enumParam = enumParam2194;
-                            case Active(enumParam2195):
-                                enumParam = enumParam2195;
-                            case Talisman(enumParam2196):
-                                enumParam = enumParam2196;
-                            case BagItem(enumParam2197):
-                                enumParam = enumParam2197;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam2198):
-                                enumParam = enumParam2198;
-                            case PreciousLoot(enumParam2199):
-                                enumParam = enumParam2199;
-                            case Meta(enumParam2200):
-                                enumParam = enumParam2200;
-                            case Perk(enumParam2201):
-                                enumParam = enumParam2201;
-                            case Skin(enumParam2202):
-                                enumParam = enumParam2202;
-                            case Head(enumParam2203):
-                                enumParam = enumParam2203;
-                            case Aspect(enumParam2204):
-                                enumParam = enumParam2204;
-                            case BossRushStatueUnlock(enumParam2205):
-                                enumParam = enumParam2205;
-                        }
-                        item8._itemData = dataItem4.byId.get(enumParam);
-                    }
-                    itemData4 = (cast item8._itemData);
+                    itemData4 = (cast item8.getItemData());
                 }
                 var dotDmg = owner5.getDoTValue(item7, itemData4.props.dps, e, null);
                 e.setAffectS(91, (cast 3 : Float), dotDmg, null);
@@ -2015,41 +1706,7 @@ class LightningRod extends Power {
                         itemData5 = null;
                     } else {
                         var item10: tool.InventItem = this.item;
-                        if (item10._itemData == null) {
-                            var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            var kind6: tool.InventItemKind = item10.kind;
-                            var enumParam: String;
-                            switch (kind6) {
-                                case Weapon(enumParam2206):
-                                    enumParam = enumParam2206;
-                                case Active(enumParam2207):
-                                    enumParam = enumParam2207;
-                                case Talisman(enumParam2208):
-                                    enumParam = enumParam2208;
-                                case BagItem(enumParam2209):
-                                    enumParam = enumParam2209;
-                                case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(enumParam2210):
-                                    enumParam = enumParam2210;
-                                case PreciousLoot(enumParam2211):
-                                    enumParam = enumParam2211;
-                                case Meta(enumParam2212):
-                                    enumParam = enumParam2212;
-                                case Perk(enumParam2213):
-                                    enumParam = enumParam2213;
-                                case Skin(enumParam2214):
-                                    enumParam = enumParam2214;
-                                case Head(enumParam2215):
-                                    enumParam = enumParam2215;
-                                case Aspect(enumParam2216):
-                                    enumParam = enumParam2216;
-                                case BossRushStatueUnlock(enumParam2217):
-                                    enumParam = enumParam2217;
-                            }
-                            item10._itemData = dataItem5.byId.get(enumParam);
-                        }
-                        itemData5 = (cast item10._itemData);
+                        itemData5 = (cast item10.getItemData());
                     }
                     var propsPower2: Dynamic = itemData5.props.power;
                     var propsPower9: Float;
@@ -2116,41 +1773,7 @@ class LightningRod extends Power {
             itemData6 = null;
         } else {
             var item11: tool.InventItem = this.item;
-            if (item11._itemData == null) {
-                var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind7: tool.InventItemKind = item11.kind;
-                var enumParam: String;
-                switch (kind7) {
-                    case Weapon(enumParam2218):
-                        enumParam = enumParam2218;
-                    case Active(enumParam2219):
-                        enumParam = enumParam2219;
-                    case Talisman(enumParam2220):
-                        enumParam = enumParam2220;
-                    case BagItem(enumParam2221):
-                        enumParam = enumParam2221;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam2222):
-                        enumParam = enumParam2222;
-                    case PreciousLoot(enumParam2223):
-                        enumParam = enumParam2223;
-                    case Meta(enumParam2224):
-                        enumParam = enumParam2224;
-                    case Perk(enumParam2225):
-                        enumParam = enumParam2225;
-                    case Skin(enumParam2226):
-                        enumParam = enumParam2226;
-                    case Head(enumParam2227):
-                        enumParam = enumParam2227;
-                    case Aspect(enumParam2228):
-                        enumParam = enumParam2228;
-                    case BossRushStatueUnlock(enumParam2229):
-                        enumParam = enumParam2229;
-                }
-                item11._itemData = dataItem6.byId.get(enumParam);
-            }
-            itemData6 = (cast item11._itemData);
+            itemData6 = (cast item11.getItemData());
         }
         var dotDmg = Const.scaleHeroValueToTier(itemData6.props.dps, relevantTier) * (1.0 + this.item.getDamageBonus());
         var level2: pr.Level = this.owner._level;
@@ -2165,41 +1788,7 @@ class LightningRod extends Power {
             itemData7 = null;
         } else {
             var item12: tool.InventItem = this.item;
-            if (item12._itemData == null) {
-                var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind8: tool.InventItemKind = item12.kind;
-                var enumParam: String;
-                switch (kind8) {
-                    case Weapon(enumParam2230):
-                        enumParam = enumParam2230;
-                    case Active(enumParam2231):
-                        enumParam = enumParam2231;
-                    case Talisman(enumParam2232):
-                        enumParam = enumParam2232;
-                    case BagItem(enumParam2233):
-                        enumParam = enumParam2233;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam2234):
-                        enumParam = enumParam2234;
-                    case PreciousLoot(enumParam2235):
-                        enumParam = enumParam2235;
-                    case Meta(enumParam2236):
-                        enumParam = enumParam2236;
-                    case Perk(enumParam2237):
-                        enumParam = enumParam2237;
-                    case Skin(enumParam2238):
-                        enumParam = enumParam2238;
-                    case Head(enumParam2239):
-                        enumParam = enumParam2239;
-                    case Aspect(enumParam2240):
-                        enumParam = enumParam2240;
-                    case BossRushStatueUnlock(enumParam2241):
-                        enumParam = enumParam2241;
-                }
-                item12._itemData = dataItem7.byId.get(enumParam);
-            }
-            itemData7 = (cast item12._itemData);
+            itemData7 = (cast item12.getItemData());
         }
         level2.addTickLineAreaAffectS(prevPointX, prevPointY, value11, value12, 93, cast(itemData7.props.duration2, Float), dotDmg);
         var rod3: en.Rod = this.rod;
@@ -2248,9 +1837,6 @@ class LightningRod extends Power {
     public function triggerNextRod(): Void {
         var itemData;
         var item: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind: tool.InventItemKind;
-        var enumParam: String;
         if (this.nextPow != null) {
             var nextPow: pow.LightningRod = this.nextPow;
             var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(241172480);
@@ -2265,40 +1851,7 @@ class LightningRod extends Power {
                 itemData = null;
             } else {
                 item = this.item;
-                if (item._itemData == null) {
-                    dataItem = Data.item;
-                    kind = item.kind;
-                    switch (kind) {
-                        case Weapon(enumParam44):
-                            enumParam = enumParam44;
-                        case Active(enumParam45):
-                            enumParam = enumParam45;
-                        case Talisman(enumParam46):
-                            enumParam = enumParam46;
-                        case BagItem(enumParam47):
-                            enumParam = enumParam47;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam48):
-                            enumParam = enumParam48;
-                        case PreciousLoot(enumParam49):
-                            enumParam = enumParam49;
-                        case Meta(enumParam50):
-                            enumParam = enumParam50;
-                        case Perk(enumParam51):
-                            enumParam = enumParam51;
-                        case Skin(enumParam52):
-                            enumParam = enumParam52;
-                        case Head(enumParam53):
-                            enumParam = enumParam53;
-                        case Aspect(enumParam54):
-                            enumParam = enumParam54;
-                        case BossRushStatueUnlock(enumParam55):
-                            enumParam = enumParam55;
-                    }
-                    item._itemData = dataItem.byId.get(enumParam);
-                }
-                itemData = item._itemData;
+                itemData = item.getItemData();
             }
             nextPow.setDurationS(value + cast(itemData.props.tick, Float));
             this.nextPow.triggerNextRod();

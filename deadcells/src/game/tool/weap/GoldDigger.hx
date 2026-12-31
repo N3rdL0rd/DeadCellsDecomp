@@ -105,41 +105,7 @@ class GoldDigger extends tool.Cooldown.Weapon {
             this.owner._level.fx.groundStones((owner6.cx + owner6.xr) * 24.0 + this.owner.dir * 24 * 3, (owner7.cy + owner7.yr) * 24.0, null, null);
         }
         var item4: tool.InventItem = this.item;
-        if (item4._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item4.kind;
-            var enumParam: String;
-            switch (kind) {
-                case Weapon(enumParam261):
-                    enumParam = enumParam261;
-                case Active(enumParam262):
-                    enumParam = enumParam262;
-                case Talisman(enumParam263):
-                    enumParam = enumParam263;
-                case BagItem(enumParam264):
-                    enumParam = enumParam264;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam265):
-                    enumParam = enumParam265;
-                case PreciousLoot(enumParam266):
-                    enumParam = enumParam266;
-                case Meta(enumParam267):
-                    enumParam = enumParam267;
-                case Perk(enumParam268):
-                    enumParam = enumParam268;
-                case Skin(enumParam269):
-                    enumParam = enumParam269;
-                case Head(enumParam270):
-                    enumParam = enumParam270;
-                case Aspect(enumParam271):
-                    enumParam = enumParam271;
-                case BossRushStatueUnlock(enumParam272):
-                    enumParam = enumParam272;
-            }
-            item4._itemData = dataItem.byId.get(enumParam);
-        }
-        var inf: Rows.ItemRow2 = item4._itemData;
+        var inf: Rows.ItemRow2 = item4.getItemData();
         var anyHit: Bool = false;
         var owner8: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;
@@ -344,73 +310,10 @@ class GoldDigger extends tool.Cooldown.Weapon {
         this.owner.inventory.replace(this.item, newItem);
         this.item = newItem;
         var item: tool.InventItem = this.item;
-        var enumParam: String;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            switch (kind) {
-                case Weapon(enumParam55):
-                    enumParam = enumParam55;
-                case Active(enumParam56):
-                    enumParam = enumParam56;
-                case Talisman(enumParam57):
-                    enumParam = enumParam57;
-                case BagItem(enumParam58):
-                    enumParam = enumParam58;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam59):
-                    enumParam = enumParam59;
-                case PreciousLoot(enumParam60):
-                    enumParam = enumParam60;
-                case Meta(enumParam61):
-                    enumParam = enumParam61;
-                case Perk(enumParam62):
-                    enumParam = enumParam62;
-                case Skin(enumParam63):
-                    enumParam = enumParam63;
-                case Head(enumParam64):
-                    enumParam = enumParam64;
-                case Aspect(enumParam65):
-                    enumParam = enumParam65;
-                case BossRushStatueUnlock(enumParam66):
-                    enumParam = enumParam66;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        this.itemInf = item._itemData;
+        this.itemInf = item.getItemData();
         if (super.get_hudSkill() != null) {
             var hudSkill: Skill = super.get_hudSkill();
-            var itemKind: tool.InventItemKind = this.item.kind;
-            switch (itemKind) {
-                case Weapon(enumParam67):
-                    enumParam = enumParam67;
-                case Active(enumParam68):
-                    enumParam = enumParam68;
-                case Talisman(enumParam69):
-                    enumParam = enumParam69;
-                case BagItem(enumParam70):
-                    enumParam = enumParam70;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam71):
-                    enumParam = enumParam71;
-                case PreciousLoot(enumParam72):
-                    enumParam = enumParam72;
-                case Meta(enumParam73):
-                    enumParam = enumParam73;
-                case Perk(enumParam74):
-                    enumParam = enumParam74;
-                case Skin(enumParam75):
-                    enumParam = enumParam75;
-                case Head(enumParam76):
-                    enumParam = enumParam76;
-                case Aspect(enumParam77):
-                    enumParam = enumParam77;
-                case BossRushStatueUnlock(enumParam78):
-                    enumParam = enumParam78;
-            }
-            hudSkill.setIcon(Assets.getItem(enumParam));
+            hudSkill.setIcon(Assets.getItem(this.item.getKindId()));
         }
     }
 

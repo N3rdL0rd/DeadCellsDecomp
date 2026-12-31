@@ -1686,66 +1686,10 @@ class BaseShield extends tool.Cooldown.Weapon {
         this.triggerParryFeedbacks();
         this.applyStunAndBumpFromParry(a);
         var enumParam: String;
-        switch (this.item.kind) {
-            case Weapon(enumParam197):
-                enumParam = enumParam197;
-            case Active(enumParam198):
-                enumParam = enumParam198;
-            case Talisman(enumParam199):
-                enumParam = enumParam199;
-            case BagItem(enumParam200):
-                enumParam = enumParam200;
-            case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam201):
-                enumParam = enumParam201;
-            case PreciousLoot(enumParam202):
-                enumParam = enumParam202;
-            case Meta(enumParam203):
-                enumParam = enumParam203;
-            case Perk(enumParam204):
-                enumParam = enumParam204;
-            case Skin(enumParam205):
-                enumParam = enumParam205;
-            case Head(enumParam206):
-                enumParam = enumParam206;
-            case Aspect(enumParam207):
-                enumParam = enumParam207;
-            case BossRushStatueUnlock(enumParam208):
-                enumParam = enumParam208;
-        }
-        var enumParam2: String;
+        enumParam = this.item.getKindId();
         var flag: Bool;
         if (enumParam != "HoldShield") {
-            switch (this.item.kind) {
-                case Weapon(enumParam209):
-                    enumParam2 = enumParam209;
-                case Active(enumParam210):
-                    enumParam2 = enumParam210;
-                case Talisman(enumParam211):
-                    enumParam2 = enumParam211;
-                case BagItem(enumParam212):
-                    enumParam2 = enumParam212;
-                case __D_Passive:
-                    enumParam2 = null;
-                case Consumable(enumParam213):
-                    enumParam2 = enumParam213;
-                case PreciousLoot(enumParam214):
-                    enumParam2 = enumParam214;
-                case Meta(enumParam215):
-                    enumParam2 = enumParam215;
-                case Perk(enumParam216):
-                    enumParam2 = enumParam216;
-                case Skin(enumParam217):
-                    enumParam2 = enumParam217;
-                case Head(enumParam218):
-                    enumParam2 = enumParam218;
-                case Aspect(enumParam219):
-                    enumParam2 = enumParam219;
-                case BossRushStatueUnlock(enumParam220):
-                    enumParam2 = enumParam220;
-            }
-            flag = enumParam2 != "AlucardShield";
+            flag = this.item.getKindId() != "AlucardShield";
         } else {
             flag = false;
         }

@@ -37,49 +37,13 @@ class MarkBow extends tool.weap.BaseBow {
         b.removeAllLights(true);
         b.createLight(glowColor, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         b.onBulletHit = function(e: Entity, a: tool.atk.AttackData) {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind: tool.InventItemKind;
-        var enumParam: String;
         var propsPower2: Float;
         var typeof: Type.ValueType;
         var propsPower3: String;
         var propsPower4: Array<Float>;
         if (a.isSuccess()) {
             var arg0Item: tool.InventItem = this.item;
-            if (arg0Item._itemData == null) {
-                dataItem = Data.item;
-                kind = arg0Item.kind;
-                switch (kind) {
-                    case Weapon(enumParam88):
-                        enumParam = enumParam88;
-                    case Active(enumParam89):
-                        enumParam = enumParam89;
-                    case Talisman(enumParam90):
-                        enumParam = enumParam90;
-                    case BagItem(enumParam91):
-                        enumParam = enumParam91;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam92):
-                        enumParam = enumParam92;
-                    case PreciousLoot(enumParam93):
-                        enumParam = enumParam93;
-                    case Meta(enumParam94):
-                        enumParam = enumParam94;
-                    case Perk(enumParam95):
-                        enumParam = enumParam95;
-                    case Skin(enumParam96):
-                        enumParam = enumParam96;
-                    case Head(enumParam97):
-                        enumParam = enumParam97;
-                    case Aspect(enumParam98):
-                        enumParam = enumParam98;
-                    case BossRushStatueUnlock(enumParam99):
-                        enumParam = enumParam99;
-                }
-                arg0Item._itemData = dataItem.byId.get(enumParam);
-            }
-            var inf: Rows.ItemRow2 = arg0Item._itemData;
+            var inf: Rows.ItemRow2 = arg0Item.getItemData();
             var propsPower: Dynamic = inf.props.power;
             if (propsPower == null) {
                 propsPower2 = 0.0;

@@ -1457,7 +1457,6 @@ class Game extends Process implements hxbit.Serializable {
         var itemData: Rows.ItemRow2;
         var refreshWeapon: ((Int, tool.InventItem, tool.InventItem) -> Void);
         var itemData2: Rows.ItemRow2;
-        var fn: ((Float) -> Void);
         tool.log.LogUtils.logInformation("Loading level " + id, cast { fileName: "src/pr/Game.hx", lineNumber: 805, className: "pr.Game", methodName: "loadMainLevel" });
         var levelRow: Dynamic = Data.level.byId.get(id);
         var levelInfos: Rows.LevelRow2 = levelRow;
@@ -2039,40 +2038,7 @@ class Game extends Process implements hxbit.Serializable {
                         self.hero.dropAndUpdateItem(ii);
                         self.hero.inventory.add(newIi);
                         newIi.posID = posId;
-                        if (newIi._itemData == null) {
-                            dataItem = Data.item;
-                            newIiKind = newIi.kind;
-                            switch (newIiKind) {
-                                case Weapon(enumParam62):
-                                    enumParam = enumParam62;
-                                case Active(enumParam63):
-                                    enumParam = enumParam63;
-                                case Talisman(enumParam64):
-                                    enumParam = enumParam64;
-                                case BagItem(enumParam65):
-                                    enumParam = enumParam65;
-                                case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(enumParam66):
-                                    enumParam = enumParam66;
-                                case PreciousLoot(enumParam67):
-                                    enumParam = enumParam67;
-                                case Meta(enumParam68):
-                                    enumParam = enumParam68;
-                                case Perk(enumParam69):
-                                    enumParam = enumParam69;
-                                case Skin(enumParam70):
-                                    enumParam = enumParam70;
-                                case Head(enumParam71):
-                                    enumParam = enumParam71;
-                                case Aspect(enumParam72):
-                                    enumParam = enumParam72;
-                                case BossRushStatueUnlock(enumParam73):
-                                    enumParam = enumParam73;
-                            }
-                            newIi._itemData = dataItem.byId.get(enumParam);
-                        }
-                        inlineL113 = (cast newIi._itemData);
+                        inlineL113 = (cast newIi.getItemData());
                         if ((inlineL113.group == 4 || inlineL113.group == 5 || inlineL113.group == 6) && (newIi.hasTag("DualWeaponBase") || newIi.hasTag("DualWeaponOffhand"))) {
                             var otherPosId: Int = (posId == 0 ? 1 : 0);
                             var otherIi: tool.InventItem = self.hero.inventory.getEquippedWeaponOn(otherPosId);
@@ -2091,35 +2057,7 @@ class Game extends Process implements hxbit.Serializable {
                 if (newIi != null) {
                     if (newIi._itemData == null) {
                         dataItem = Data.item;
-                        newIiKind = newIi.kind;
-                        switch (newIiKind) {
-                            case Weapon(enumParam1287):
-                                enumParam2 = enumParam1287;
-                            case Active(enumParam1288):
-                                enumParam2 = enumParam1288;
-                            case Talisman(enumParam1289):
-                                enumParam2 = enumParam1289;
-                            case BagItem(enumParam1290):
-                                enumParam2 = enumParam1290;
-                            case __D_Passive:
-                                enumParam2 = null;
-                            case Consumable(enumParam1291):
-                                enumParam2 = enumParam1291;
-                            case PreciousLoot(enumParam1292):
-                                enumParam2 = enumParam1292;
-                            case Meta(enumParam1293):
-                                enumParam2 = enumParam1293;
-                            case Perk(enumParam1294):
-                                enumParam2 = enumParam1294;
-                            case Skin(enumParam1295):
-                                enumParam2 = enumParam1295;
-                            case Head(enumParam1296):
-                                enumParam2 = enumParam1296;
-                            case Aspect(enumParam1297):
-                                enumParam2 = enumParam1297;
-                            case BossRushStatueUnlock(enumParam1298):
-                                enumParam2 = enumParam1298;
-                        }
+                        enumParam2 = newIi.getKindId();
                         byId = dataItem.byId;
                         newIi._itemData = byId.get(enumParam2);
                     }
@@ -2174,40 +2112,7 @@ class Game extends Process implements hxbit.Serializable {
                 if (this.data.cgData.forcedLeftWeapon != null) {
                     var leftItem: tool.InventItem = lg2.customStartEquipment(this.data.cgData.forcedLeftWeapon.id, this.data.cgData.forcedLeftWeapon.forgeLevel, null);
                     refreshWeapon(0, this.hero.inventory.getEquippedWeaponOn(0), leftItem);
-                    if (leftItem._itemData == null) {
-                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var leftItemKind: tool.InventItemKind = leftItem.kind;
-                        switch (leftItemKind) {
-                            case Weapon(enumParam1299):
-                                enumParam3 = enumParam1299;
-                            case Active(enumParam1300):
-                                enumParam3 = enumParam1300;
-                            case Talisman(enumParam1301):
-                                enumParam3 = enumParam1301;
-                            case BagItem(enumParam1302):
-                                enumParam3 = enumParam1302;
-                            case __D_Passive:
-                                enumParam3 = null;
-                            case Consumable(enumParam1303):
-                                enumParam3 = enumParam1303;
-                            case PreciousLoot(enumParam1304):
-                                enumParam3 = enumParam1304;
-                            case Meta(enumParam1305):
-                                enumParam3 = enumParam1305;
-                            case Perk(enumParam1306):
-                                enumParam3 = enumParam1306;
-                            case Skin(enumParam1307):
-                                enumParam3 = enumParam1307;
-                            case Head(enumParam1308):
-                                enumParam3 = enumParam1308;
-                            case Aspect(enumParam1309):
-                                enumParam3 = enumParam1309;
-                            case BossRushStatueUnlock(enumParam1310):
-                                enumParam3 = enumParam1310;
-                        }
-                        leftItem._itemData = dataItem2.byId.get(enumParam3);
-                    }
-                    itemData2 = (cast leftItem._itemData);
+                    itemData2 = (cast leftItem.getItemData());
                     if ((itemData2.group == 4 || itemData2.group == 5 || itemData2.group == 6) && (leftItem.hasTag("DualWeaponBase") || leftItem.hasTag("DualWeaponOffhand")) && leftItem.get_pairedItem() != null) {
                         refreshWeapon(1, this.hero.inventory.getEquippedWeaponOn(1), leftItem.get_pairedItem());
                         dualWeaponChosen = true;

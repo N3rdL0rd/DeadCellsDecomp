@@ -86,118 +86,18 @@ class ItemAltar extends en.Interactive {
             }
             this.icon = Icon.createItemIcon(str, null);
             this.icon.setCenterRatio(0.5, 0.5);
-            var enumParam: String;
             var item4: tool.InventItem = this.item;
-            if (item4._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind2: tool.InventItemKind = item4.kind;
-                switch (kind2) {
-                    case Weapon(enumParam236):
-                        enumParam = enumParam236;
-                    case Active(enumParam237):
-                        enumParam = enumParam237;
-                    case Talisman(enumParam238):
-                        enumParam = enumParam238;
-                    case BagItem(enumParam239):
-                        enumParam = enumParam239;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam240):
-                        enumParam = enumParam240;
-                    case PreciousLoot(enumParam241):
-                        enumParam = enumParam241;
-                    case Meta(enumParam242):
-                        enumParam = enumParam242;
-                    case Perk(enumParam243):
-                        enumParam = enumParam243;
-                    case Skin(enumParam244):
-                        enumParam = enumParam244;
-                    case Head(enumParam245):
-                        enumParam = enumParam245;
-                    case Aspect(enumParam246):
-                        enumParam = enumParam246;
-                    case BossRushStatueUnlock(enumParam247):
-                        enumParam = enumParam247;
-                }
-                item4._itemData = dataItem.byId.get(enumParam);
-            }
-            var itemData2: Rows.ItemRow2 = (cast item4._itemData);
+            var itemData2: Rows.ItemRow2 = (cast item4.getItemData());
             if (itemData2.group != 4 && itemData2.group != 5 && itemData2.group != 6) {
                 var item3: tool.InventItem = this.item;
-                if (item3._itemData == null) {
-                    var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                    var kind3: tool.InventItemKind = item3.kind;
-                    switch (kind3) {
-                        case Weapon(enumParam248):
-                            enumParam = enumParam248;
-                        case Active(enumParam249):
-                            enumParam = enumParam249;
-                        case Talisman(enumParam250):
-                            enumParam = enumParam250;
-                        case BagItem(enumParam251):
-                            enumParam = enumParam251;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam252):
-                            enumParam = enumParam252;
-                        case PreciousLoot(enumParam253):
-                            enumParam = enumParam253;
-                        case Meta(enumParam254):
-                            enumParam = enumParam254;
-                        case Perk(enumParam255):
-                            enumParam = enumParam255;
-                        case Skin(enumParam256):
-                            enumParam = enumParam256;
-                        case Head(enumParam257):
-                            enumParam = enumParam257;
-                        case Aspect(enumParam258):
-                            enumParam = enumParam258;
-                        case BossRushStatueUnlock(enumParam259):
-                            enumParam = enumParam259;
-                    }
-                    item3._itemData = dataItem2.byId.get(enumParam);
-                }
-                itemData = (cast item3._itemData);
+                itemData = (cast item3.getItemData());
                 flag = itemData.group == 0 || itemData.group == 1 || itemData.group == 2 || itemData.group == 3;
             } else {
                 flag = true;
             }
             if (!flag) {
                 var item5: tool.InventItem = this.item;
-                if (item5._itemData == null) {
-                    var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                    var kind4: tool.InventItemKind = item5.kind;
-                    switch (kind4) {
-                        case Weapon(enumParam260):
-                            enumParam = enumParam260;
-                        case Active(enumParam261):
-                            enumParam = enumParam261;
-                        case Talisman(enumParam262):
-                            enumParam = enumParam262;
-                        case BagItem(enumParam263):
-                            enumParam = enumParam263;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam264):
-                            enumParam = enumParam264;
-                        case PreciousLoot(enumParam265):
-                            enumParam = enumParam265;
-                        case Meta(enumParam266):
-                            enumParam = enumParam266;
-                        case Perk(enumParam267):
-                            enumParam = enumParam267;
-                        case Skin(enumParam268):
-                            enumParam = enumParam268;
-                        case Head(enumParam269):
-                            enumParam = enumParam269;
-                        case Aspect(enumParam270):
-                            enumParam = enumParam270;
-                        case BossRushStatueUnlock(enumParam271):
-                            enumParam = enumParam271;
-                    }
-                    item5._itemData = dataItem3.byId.get(enumParam);
-                }
-                flag2 = item5._itemData.group == 7;
+                flag2 = item5.getItemData().group == 7;
             } else {
                 flag2 = true;
             }
@@ -282,35 +182,7 @@ class ItemAltar extends en.Interactive {
                     enumParam = var39;
                     item = Assets.getItem(var39);
             }
-            switch (this.item.kind) {
-                case Weapon(enumParam61):
-                    enumParam = enumParam61;
-                case Active(enumParam62):
-                    enumParam = enumParam62;
-                case Talisman(enumParam63):
-                    enumParam = enumParam63;
-                case BagItem(enumParam64):
-                    enumParam = enumParam64;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam65):
-                    enumParam = enumParam65;
-                case PreciousLoot(enumParam66):
-                    enumParam = enumParam66;
-                case Meta(enumParam67):
-                    enumParam = enumParam67;
-                case Perk(enumParam68):
-                    enumParam = enumParam68;
-                case Skin(enumParam69):
-                    enumParam = enumParam69;
-                case Head(enumParam70):
-                    enumParam = enumParam70;
-                case Aspect(enumParam71):
-                    enumParam = enumParam71;
-                case BossRushStatueUnlock(enumParam72):
-                    enumParam = enumParam72;
-            }
-            minimap.track(this, null, null, null, null, item, null, enumParam);
+            minimap.track(this, null, null, null, null, item, null, this.item.getKindId());
         } else {
             HUD.ME.minimap.stopTracking(this);
         }

@@ -544,10 +544,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function onDamage(a: tool.atk.AttackData): Void {
         var taunt: String;
-        var sourceItemKind: tool.InventItemKind;
         var enumParam: String;
         var enumParam2: String;
-        var sourceItemKind2: tool.InventItemKind;
         var flag: Bool;
         super.onDamage(a);
         if (this.cd.fastCheck.exists(1031798784)) {
@@ -566,67 +564,10 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         } else {
             if (a.sourceItem != null) {
-                sourceItemKind = a.sourceItem.kind;
-                switch (sourceItemKind) {
-                    case Weapon(enumParam152):
-                        enumParam = enumParam152;
-                    case Active(enumParam153):
-                        enumParam = enumParam153;
-                    case Talisman(enumParam154):
-                        enumParam = enumParam154;
-                    case BagItem(enumParam155):
-                        enumParam = enumParam155;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam156):
-                        enumParam = enumParam156;
-                    case PreciousLoot(enumParam157):
-                        enumParam = enumParam157;
-                    case Meta(enumParam158):
-                        enumParam = enumParam158;
-                    case Perk(enumParam159):
-                        enumParam = enumParam159;
-                    case Skin(enumParam160):
-                        enumParam = enumParam160;
-                    case Head(enumParam161):
-                        enumParam = enumParam161;
-                    case Aspect(enumParam162):
-                        enumParam = enumParam162;
-                    case BossRushStatueUnlock(enumParam163):
-                        enumParam = enumParam163;
-                }
+                enumParam = a.sourceItem.getKindId();
                 enumParam2 = "SpawnCat";
                 if (enumParam != "SpawnCat") {
-                    sourceItemKind2 = a.sourceItem.kind;
-                    switch (sourceItemKind2) {
-                        case Weapon(enumParam164):
-                            enumParam2 = enumParam164;
-                        case Active(enumParam165):
-                            enumParam2 = enumParam165;
-                        case Talisman(enumParam166):
-                            enumParam2 = enumParam166;
-                        case BagItem(enumParam167):
-                            enumParam2 = enumParam167;
-                        case __D_Passive:
-                            enumParam2 = null;
-                        case Consumable(enumParam168):
-                            enumParam2 = enumParam168;
-                        case PreciousLoot(enumParam169):
-                            enumParam2 = enumParam169;
-                        case Meta(enumParam170):
-                            enumParam2 = enumParam170;
-                        case Perk(enumParam171):
-                            enumParam2 = enumParam171;
-                        case Skin(enumParam172):
-                            enumParam2 = enumParam172;
-                        case Head(enumParam173):
-                            enumParam2 = enumParam173;
-                        case Aspect(enumParam174):
-                            enumParam2 = enumParam174;
-                        case BossRushStatueUnlock(enumParam175):
-                            enumParam2 = enumParam175;
-                    }
-                    flag = enumParam2 == "CatAttack";
+                    flag = a.sourceItem.getKindId() == "CatAttack";
                 } else {
                     flag = true;
                 }

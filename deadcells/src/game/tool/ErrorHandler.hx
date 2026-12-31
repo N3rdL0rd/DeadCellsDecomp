@@ -69,13 +69,8 @@ class ErrorHandler {
         var weaponItems: Array<String>;
         var inventoryNbWeapons: Int;
         var item: tool.InventItem = cast null;
-        var itemKind: tool.InventItemKind = cast null;
-        var enumIndex: Int;
-        var push: String;
         var activeItems: Array<String>;
         var inventoryNbActives: Int;
-        var itemKind2: tool.InventItemKind = cast null;
-        var enumIndex2: Int;
         var healBB: tool.mainSkills.blackboards.HealBlackBoard = cast null;
         var hDestroyed: Bool;
         var hSurvivalTier: Int;
@@ -105,24 +100,7 @@ class ErrorHandler {
                 for (i in 0...inventoryNbWeapons) {
                     item = h.inventory.getEquippedWeaponOn(i);
                     if (item != null) {
-                        itemKind = item.kind;
-                        enumIndex = Type.enumIndex(itemKind);
-                        push = switch (itemKind) {
-                            case Weapon(arg0): arg0;
-                            case Active(arg0): arg0;
-                            case Talisman(arg0): arg0;
-                            case BagItem(arg0): arg0;
-                            case __D_Passive: null;
-                            case Consumable(arg0): arg0;
-                            case PreciousLoot(arg0): arg0;
-                            case Meta(arg0): arg0;
-                            case Perk(arg0): arg0;
-                            case Skin(arg0): arg0;
-                            case Head(arg0): arg0;
-                            case Aspect(arg0): arg0;
-                            case BossRushStatueUnlock(arg0): arg0;
-                        }
-                        weaponItems.push(push);
+                        weaponItems.push(item.getKindId());
                         continue;
                     }
                     weaponItems.push(null);
@@ -133,24 +111,7 @@ class ErrorHandler {
                 for (i in 0...inventoryNbActives) {
                     item = h.inventory.getActiveOn(i);
                     if (item != null) {
-                        itemKind2 = item.kind;
-                        enumIndex2 = Type.enumIndex(itemKind2);
-                        push = switch (itemKind2) {
-                            case Weapon(arg0): arg0;
-                            case Active(arg0): arg0;
-                            case Talisman(arg0): arg0;
-                            case BagItem(arg0): arg0;
-                            case __D_Passive: null;
-                            case Consumable(arg0): arg0;
-                            case PreciousLoot(arg0): arg0;
-                            case Meta(arg0): arg0;
-                            case Perk(arg0): arg0;
-                            case Skin(arg0): arg0;
-                            case Head(arg0): arg0;
-                            case Aspect(arg0): arg0;
-                            case BossRushStatueUnlock(arg0): arg0;
-                        }
-                        activeItems.push(push);
+                        activeItems.push(item.getKindId());
                         continue;
                     }
                     activeItems.push(null);

@@ -17,42 +17,7 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
                 i = 0;
                 var item: tool.InventItem;
                 item = this.item;
-                if (item._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem = Data.item;
-                    var kind: tool.InventItemKind;
-                    kind = item.kind;
-                    var enumParam: String;
-                    switch (kind) {
-                        case Weapon(enumParam51):
-                            enumParam = enumParam51;
-                        case Active(enumParam52):
-                            enumParam = enumParam52;
-                        case Talisman(enumParam53):
-                            enumParam = enumParam53;
-                        case BagItem(enumParam54):
-                            enumParam = enumParam54;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam55):
-                            enumParam = enumParam55;
-                        case PreciousLoot(enumParam56):
-                            enumParam = enumParam56;
-                        case Meta(enumParam57):
-                            enumParam = enumParam57;
-                        case Perk(enumParam58):
-                            enumParam = enumParam58;
-                        case Skin(enumParam59):
-                            enumParam = enumParam59;
-                        case Head(enumParam60):
-                            enumParam = enumParam60;
-                        case Aspect(enumParam61):
-                            enumParam = enumParam61;
-                        case BossRushStatueUnlock(enumParam62):
-                            enumParam = enumParam62;
-                    }
-                    item._itemData = dataItem.byId.get(enumParam);
-                }
+                item.getItemData();
                 var n: Int;
                 n = (cast(item._itemData.commonProps.ammo, Int) : Int) - 1;
                 while (i < n) {
@@ -71,79 +36,14 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
         var item: tool.InventItem = this.item;
         var n: Int = item.ammo + 1;
         var flag: Bool;
-        var enumParam: String;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             flag = false;
         } else {
-            var kind2: tool.InventItemKind = item.kind;
-            switch (kind2) {
-                case Weapon(enumParam85):
-                    enumParam = enumParam85;
-                case Active(enumParam86):
-                    enumParam = enumParam86;
-                case Talisman(enumParam87):
-                    enumParam = enumParam87;
-                case BagItem(enumParam88):
-                    enumParam = enumParam88;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam89):
-                    enumParam = enumParam89;
-                case PreciousLoot(enumParam90):
-                    enumParam = enumParam90;
-                case Meta(enumParam91):
-                    enumParam = enumParam91;
-                case Perk(enumParam92):
-                    enumParam = enumParam92;
-                case Skin(enumParam93):
-                    enumParam = enumParam93;
-                case Head(enumParam94):
-                    enumParam = enumParam94;
-                case Aspect(enumParam95):
-                    enumParam = enumParam95;
-                case BossRushStatueUnlock(enumParam96):
-                    enumParam = enumParam96;
-            }
-            flag = enumParam != null;
+            flag = item.getKindId() != null;
         }
         var flag2: Bool;
         if (flag) {
-            if (item._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind3: tool.InventItemKind;
-                kind3 = item.kind;
-                switch (kind3) {
-                    case Weapon(enumParam97):
-                        enumParam = enumParam97;
-                    case Active(enumParam98):
-                        enumParam = enumParam98;
-                    case Talisman(enumParam99):
-                        enumParam = enumParam99;
-                    case BagItem(enumParam100):
-                        enumParam = enumParam100;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam101):
-                        enumParam = enumParam101;
-                    case PreciousLoot(enumParam102):
-                        enumParam = enumParam102;
-                    case Meta(enumParam103):
-                        enumParam = enumParam103;
-                    case Perk(enumParam104):
-                        enumParam = enumParam104;
-                    case Skin(enumParam105):
-                        enumParam = enumParam105;
-                    case Head(enumParam106):
-                        enumParam = enumParam106;
-                    case Aspect(enumParam107):
-                        enumParam = enumParam107;
-                    case BossRushStatueUnlock(enumParam108):
-                        enumParam = enumParam108;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            flag2 = item._itemData.commonProps.ammo != null;
+            flag2 = item.getItemData().commonProps.ammo != null;
         } else {
             flag2 = false;
         }

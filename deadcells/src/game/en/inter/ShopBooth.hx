@@ -38,39 +38,9 @@ class ShopBooth extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var enumParam: String;
         super.initGfx();
         super.initSprite(Assets.gameElements, "empty", 0.5, cast 1, Const.DP_ROOM_FRONT, null, null, null);
-        var itemKind: tool.InventItemKind = this.item.kind;
-        switch (itemKind) {
-            case Weapon(enumParam56):
-                enumParam = enumParam56;
-            case Active(enumParam57):
-                enumParam = enumParam57;
-            case Talisman(enumParam58):
-                enumParam = enumParam58;
-            case BagItem(enumParam59):
-                enumParam = enumParam59;
-            case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam60):
-                enumParam = enumParam60;
-            case PreciousLoot(enumParam61):
-                enumParam = enumParam61;
-            case Meta(enumParam62):
-                enumParam = enumParam62;
-            case Perk(enumParam63):
-                enumParam = enumParam63;
-            case Skin(enumParam64):
-                enumParam = enumParam64;
-            case Head(enumParam65):
-                enumParam = enumParam65;
-            case Aspect(enumParam66):
-                enumParam = enumParam66;
-            case BossRushStatueUnlock(enumParam67):
-                enumParam = enumParam67;
-        }
-        this.icon = Icon.createItemIcon(enumParam, null);
+        this.icon = Icon.createItemIcon(this.item.getKindId(), null);
         this.icon.setCenterRatio(0.5, 0.5);
         this._level.scroller.addChildAt(this.icon, Const.DP_ROOM_FRONT);
         super.setPermanentLightTip(Lang.t.untranslated(this.price + "{iconCoin@img}"), null, null);

@@ -206,7 +206,6 @@ class Credits extends GameCinematic {
     public var kind: EndRunKind;
 
     public function new(kind: EndRunKind) {
-        var cdInst: CdInst;
         this.LAST_NAMES = ["Johnson", "Miller", "Ottinger", "Reeves", "Crow", "Fay", "Ray", "Hills", "Johan%", "Wester%", "Hassel%", "Steven%", "Burn%"];
         super();
         this.kind = kind;
@@ -243,7 +242,6 @@ class Credits extends GameCinematic {
         for (l in pr.Game.ME.endGameLoots) {
             var v: Int;
             var ii: tool.InventItem;
-            var hero2: en.Hero;
             switch ((l : LootType)) {
                 case MoneyGold(v2):
                     v = v2;
@@ -271,101 +269,14 @@ class Credits extends GameCinematic {
                     } else {
                         var unlocked: Bool;
                         if (i.hasAffix("BlueprintOnPick")) {
-                            var itemId: String;
-                            switch (i.kind) {
-                                case Weapon(enumParam360):
-                                    itemId = enumParam360;
-                                case Active(enumParam361):
-                                    itemId = enumParam361;
-                                case Talisman(enumParam362):
-                                    itemId = enumParam362;
-                                case BagItem(enumParam363):
-                                    itemId = enumParam363;
-                                case __D_Passive:
-                                    itemId = null;
-                                case Consumable(enumParam364):
-                                    itemId = enumParam364;
-                                case PreciousLoot(enumParam365):
-                                    itemId = enumParam365;
-                                case Meta(enumParam366):
-                                    itemId = enumParam366;
-                                case Perk(enumParam367):
-                                    itemId = enumParam367;
-                                case Skin(enumParam368):
-                                    itemId = enumParam368;
-                                case Head(enumParam369):
-                                    itemId = enumParam369;
-                                case Aspect(enumParam370):
-                                    itemId = enumParam370;
-                                case BossRushStatueUnlock(enumParam371):
-                                    itemId = enumParam371;
-                            }
-                            unlocked = pr.Game.ME.user.itemMeta.unlockItem(itemId);
+                            unlocked = pr.Game.ME.user.itemMeta.unlockItem(i.getKindId());
                         } else {
                             unlocked = false;
                         }
                         if (unlocked) {
                         this.delayer.addS(null, function() {
-        var enumParam: String;
-        var enumParam2: String;
-        switch (i.kind) {
-            case Weapon(enumParam41):
-                enumParam = enumParam41;
-            case Active(enumParam42):
-                enumParam = enumParam42;
-            case Talisman(enumParam43):
-                enumParam = enumParam43;
-            case BagItem(enumParam44):
-                enumParam = enumParam44;
-            case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam45):
-                enumParam = enumParam45;
-            case PreciousLoot(enumParam46):
-                enumParam = enumParam46;
-            case Meta(enumParam47):
-                enumParam = enumParam47;
-            case Perk(enumParam48):
-                enumParam = enumParam48;
-            case Skin(enumParam49):
-                enumParam = enumParam49;
-            case Head(enumParam50):
-                enumParam = enumParam50;
-            case Aspect(enumParam51):
-                enumParam = enumParam51;
-            case BossRushStatueUnlock(enumParam52):
-                enumParam = enumParam52;
-        }
-        var r: String = Cdb.getBlueprintRarity(enumParam);
-        switch (i.kind) {
-            case Weapon(enumParam53):
-                enumParam2 = enumParam53;
-            case Active(enumParam54):
-                enumParam2 = enumParam54;
-            case Talisman(enumParam55):
-                enumParam2 = enumParam55;
-            case BagItem(enumParam56):
-                enumParam2 = enumParam56;
-            case __D_Passive:
-                enumParam2 = null;
-            case Consumable(enumParam57):
-                enumParam2 = enumParam57;
-            case PreciousLoot(enumParam58):
-                enumParam2 = enumParam58;
-            case Meta(enumParam59):
-                enumParam2 = enumParam59;
-            case Perk(enumParam60):
-                enumParam2 = enumParam60;
-            case Skin(enumParam61):
-                enumParam2 = enumParam61;
-            case Head(enumParam62):
-                enumParam2 = enumParam62;
-            case Aspect(enumParam63):
-                enumParam2 = enumParam63;
-            case BossRushStatueUnlock(enumParam64):
-                enumParam2 = enumParam64;
-        }
-        pr.Game.ME.log.blueprint(enumParam2, r, true, false);
+        var r: String = Cdb.getBlueprintRarity(i.getKindId());
+        pr.Game.ME.log.blueprint(i.getKindId(), r, true, false);
     }, t);
                         t += 2;
                         }

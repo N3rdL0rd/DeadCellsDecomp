@@ -14,41 +14,7 @@ class ComboMult extends Power {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind: tool.InventItemKind = item.kind;
-                var enumParam: String;
-                switch (kind) {
-                    case Weapon(enumParam143):
-                        enumParam = enumParam143;
-                    case Active(enumParam144):
-                        enumParam = enumParam144;
-                    case Talisman(enumParam145):
-                        enumParam = enumParam145;
-                    case BagItem(enumParam146):
-                        enumParam = enumParam146;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam147):
-                        enumParam = enumParam147;
-                    case PreciousLoot(enumParam148):
-                        enumParam = enumParam148;
-                    case Meta(enumParam149):
-                        enumParam = enumParam149;
-                    case Perk(enumParam150):
-                        enumParam = enumParam150;
-                    case Skin(enumParam151):
-                        enumParam = enumParam151;
-                    case Head(enumParam152):
-                        enumParam = enumParam152;
-                    case Aspect(enumParam153):
-                        enumParam = enumParam153;
-                    case BossRushStatueUnlock(enumParam154):
-                        enumParam = enumParam154;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item._itemData);
+            itemData = (cast item.getItemData());
         }
         h.setAffectS(103, cast(itemData.props.duration, Float), cast 0, null);
         this.owner._level.fx.pickUpUpgrade(h, this.col, null);

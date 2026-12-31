@@ -80,42 +80,7 @@ class AlchemicGun extends tool.weap.BaseBow {
         this.owner._level.fx.slimeExplosion((b.lastStablePt.cx + 0.5) * 24.0, (b.lastStablePt.cy + 0.5) * 24.0, 24.0, -b.dir, 5353062, 9520745);
         this.owner._level.viewport.shakeS(0.6, 0.2, 0.5);
         Bresenham.iterateDisc(b.cx, b.cy, Std.int(cast(super.get_curSkillInf().props.range, Float)), (x2, y) -> {
-        var flag: Bool;
-        var levelMap: LevelMap;
-        var levelMap2: LevelMap;
-        var flag2: Bool;
-        var levelMap3: LevelMap;
-        var n: Int;
-        var flag3: Bool;
-        var levelMap4: LevelMap;
-        var flag4: Bool;
-        var levelMap5: LevelMap;
-        var levelMap6: LevelMap;
-        var flag5: Bool;
-        var levelMap7: LevelMap;
-        var n2: Int;
-        var flag6: Bool;
-        var flag7: Bool;
         var clear2: Bool;
-        var levelMap8: LevelMap;
-        var flag8: Bool;
-        var levelMap9: LevelMap;
-        var flag9: Bool;
-        var levelMap10: LevelMap;
-        var flag10: Bool;
-        var levelMap11: LevelMap;
-        var n3: Int;
-        var flag11: Bool;
-        var levelMap12: LevelMap;
-        var flag12: Bool;
-        var levelMap13: LevelMap;
-        var flag13: Bool;
-        var levelMap14: LevelMap;
-        var flag14: Bool;
-        var levelMap15: LevelMap;
-        var n4: Int;
-        var flag15: Bool;
-        var enumParam: String;
         var sightOneWay: Bool = false;
         var sightSpot: Null<Int> = null;
         var entity: Entity = b;
@@ -348,75 +313,9 @@ class AlchemicGun extends tool.weap.BaseBow {
             var level2: pr.Level = b._level;
             var propsAoeDuration: Null<Float> = this.get_curSkillInf().props.aoeDuration;
             var item2: tool.InventItem = this.item;
-            if (item2._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind2: tool.InventItemKind = item2.kind;
-                switch (kind2) {
-                    case Weapon(enumParam628):
-                        enumParam = enumParam628;
-                    case Active(enumParam629):
-                        enumParam = enumParam629;
-                    case Talisman(enumParam630):
-                        enumParam = enumParam630;
-                    case BagItem(enumParam631):
-                        enumParam = enumParam631;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam632):
-                        enumParam = enumParam632;
-                    case PreciousLoot(enumParam633):
-                        enumParam = enumParam633;
-                    case Meta(enumParam634):
-                        enumParam = enumParam634;
-                    case Perk(enumParam635):
-                        enumParam = enumParam635;
-                    case Skin(enumParam636):
-                        enumParam = enumParam636;
-                    case Head(enumParam637):
-                        enumParam = enumParam637;
-                    case Aspect(enumParam638):
-                        enumParam = enumParam638;
-                    case BossRushStatueUnlock(enumParam639):
-                        enumParam = enumParam639;
-                }
-                item2._itemData = dataItem.byId.get(enumParam);
-            }
-            var propsDuration: Null<Float> = item2._itemData.props.duration;
+            var propsDuration: Null<Float> = item2.getItemData().props.duration;
             var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
-                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind3: tool.InventItemKind = item3.kind;
-                switch (kind3) {
-                    case Weapon(enumParam640):
-                        enumParam = enumParam640;
-                    case Active(enumParam641):
-                        enumParam = enumParam641;
-                    case Talisman(enumParam642):
-                        enumParam = enumParam642;
-                    case BagItem(enumParam643):
-                        enumParam = enumParam643;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam644):
-                        enumParam = enumParam644;
-                    case PreciousLoot(enumParam645):
-                        enumParam = enumParam645;
-                    case Meta(enumParam646):
-                        enumParam = enumParam646;
-                    case Perk(enumParam647):
-                        enumParam = enumParam647;
-                    case Skin(enumParam648):
-                        enumParam = enumParam648;
-                    case Head(enumParam649):
-                        enumParam = enumParam649;
-                    case Aspect(enumParam650):
-                        enumParam = enumParam650;
-                    case BossRushStatueUnlock(enumParam651):
-                        enumParam = enumParam651;
-                }
-                item3._itemData = dataItem2.byId.get(enumParam);
-            }
-            level2.addAreaAffectS(x2, y, cast(propsAoeDuration, Float), 90, cast(propsDuration, Float), Const.scaleHeroValueToTier(item3._itemData.props.dps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);
+            level2.addAreaAffectS(x2, y, cast(propsAoeDuration, Float), 90, cast(propsDuration, Float), Const.scaleHeroValueToTier(item3.getItemData().props.dps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);
         }
         return;
     });

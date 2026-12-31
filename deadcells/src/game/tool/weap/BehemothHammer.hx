@@ -189,41 +189,7 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             this.owner._level.fx.groundStones((owner4.cx + owner4.xr) * 24.0 + this.owner.dir * 24 * 3.5, (owner5.cy + owner5.yr) * 24.0, null, null);
         }
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            var enumParam: String;
-            switch (kind) {
-                case Weapon(enumParam399):
-                    enumParam = enumParam399;
-                case Active(enumParam400):
-                    enumParam = enumParam400;
-                case Talisman(enumParam401):
-                    enumParam = enumParam401;
-                case BagItem(enumParam402):
-                    enumParam = enumParam402;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam403):
-                    enumParam = enumParam403;
-                case PreciousLoot(enumParam404):
-                    enumParam = enumParam404;
-                case Meta(enumParam405):
-                    enumParam = enumParam405;
-                case Perk(enumParam406):
-                    enumParam = enumParam406;
-                case Skin(enumParam407):
-                    enumParam = enumParam407;
-                case Head(enumParam408):
-                    enumParam = enumParam408;
-                case Aspect(enumParam409):
-                    enumParam = enumParam409;
-                case BossRushStatueUnlock(enumParam410):
-                    enumParam = enumParam410;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var inf: Rows.ItemRow2 = item._itemData;
+        var inf: Rows.ItemRow2 = item.getItemData();
         var anyHit: Bool = false;
         var owner6: en.Hero = this.owner;
         var e: tool.Team.TeamIterator;
@@ -363,7 +329,6 @@ class BehemothHammer extends tool.Cooldown.Weapon {
                 var value12: Float = d;
                 var curSkillInf: Rows.StrikeRow;
                 curSkillInf = super.get_curSkillInf();
-                var props: Rows.StrikeRowProps;
                 if (cast(curSkillInf.props.range, Float) < value12) {
                     var rpDelayer = this.owner.delayer;
                     var x = (cx + 0.5) * 24.0;

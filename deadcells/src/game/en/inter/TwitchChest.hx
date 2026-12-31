@@ -225,7 +225,6 @@ class TwitchChest extends en.Interactive {
     }
 
     public function open(): Void {
-        var enumParam: String;
         var e: en.loot.GenericCell;
         var e2: en.inter.ItemDrop;
         var item: h2d.Tile;
@@ -235,35 +234,7 @@ class TwitchChest extends en.Interactive {
         this.isOpen = true;
         this.hitNearbyMobs(200.0);
         for (i in this.items) {
-            switch (i.kind) {
-                case Weapon(enumParam259):
-                    enumParam = enumParam259;
-                case Active(enumParam260):
-                    enumParam = enumParam260;
-                case Talisman(enumParam261):
-                    enumParam = enumParam261;
-                case BagItem(enumParam262):
-                    enumParam = enumParam262;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam263):
-                    enumParam = enumParam263;
-                case PreciousLoot(enumParam264):
-                    enumParam = enumParam264;
-                case Meta(enumParam265):
-                    enumParam = enumParam265;
-                case Perk(enumParam266):
-                    enumParam = enumParam266;
-                case Skin(enumParam267):
-                    enumParam = enumParam267;
-                case Head(enumParam268):
-                    enumParam = enumParam268;
-                case Aspect(enumParam269):
-                    enumParam = enumParam269;
-                case BossRushStatueUnlock(enumParam270):
-                    enumParam = enumParam270;
-            }
-            if (enumParam == "Cell") {
+            if (i.getKindId() == "Cell") {
                 e = new en.loot.GenericCell(this._level, this.cx, this.cy - 1, true, 0.75 + Math.random() * 0.25, null);
                 e.init();
                 e.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);

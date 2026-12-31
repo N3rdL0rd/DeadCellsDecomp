@@ -880,7 +880,6 @@ class Chicken extends en.Pet {
     }
 
     public function startFlight(): Void {
-        var enumParam: String;
         var itemData: Rows.ItemRow2;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(838860800, 99999.0 * this.cd.baseFps, false);
@@ -888,42 +887,7 @@ class Chicken extends en.Pet {
         this.collisionMode = CollisionMode.None;
         if (this._baseInfCache == null) {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind: tool.InventItemKind;
-                kind = item.kind;
-                switch (kind) {
-                    case Weapon(enumParam70):
-                        enumParam = enumParam70;
-                    case Active(enumParam71):
-                        enumParam = enumParam71;
-                    case Talisman(enumParam72):
-                        enumParam = enumParam72;
-                    case BagItem(enumParam73):
-                        enumParam = enumParam73;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam74):
-                        enumParam = enumParam74;
-                    case PreciousLoot(enumParam75):
-                        enumParam = enumParam75;
-                    case Meta(enumParam76):
-                        enumParam = enumParam76;
-                    case Perk(enumParam77):
-                        enumParam = enumParam77;
-                    case Skin(enumParam78):
-                        enumParam = enumParam78;
-                    case Head(enumParam79):
-                        enumParam = enumParam79;
-                    case Aspect(enumParam80):
-                        enumParam = enumParam80;
-                    case BossRushStatueUnlock(enumParam81):
-                        enumParam = enumParam81;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item._itemData);
+            itemData = (cast item.getItemData());
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
@@ -1012,10 +976,7 @@ class Chicken extends en.Pet {
     }
 
     public override function onBuff(buffItem: tool.InventItem): Void {
-        var enumParam: String;
         var itemData: Rows.ItemRow2;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         var itemData2: Rows.ItemRow2;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(134217728, 99999.0 * this.cd.baseFps, false);
@@ -1023,42 +984,7 @@ class Chicken extends en.Pet {
         var item3: tool.InventItem = this.item;
         if (this._baseInfCache == null) {
             var item4: tool.InventItem = this.item;
-            if (item4._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item4.kind;
-                switch (kind2) {
-                    case Weapon(enumParam172):
-                        enumParam = enumParam172;
-                    case Active(enumParam173):
-                        enumParam = enumParam173;
-                    case Talisman(enumParam174):
-                        enumParam = enumParam174;
-                    case BagItem(enumParam175):
-                        enumParam = enumParam175;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam176):
-                        enumParam = enumParam176;
-                    case PreciousLoot(enumParam177):
-                        enumParam = enumParam177;
-                    case Meta(enumParam178):
-                        enumParam = enumParam178;
-                    case Perk(enumParam179):
-                        enumParam = enumParam179;
-                    case Skin(enumParam180):
-                        enumParam = enumParam180;
-                    case Head(enumParam181):
-                        enumParam = enumParam181;
-                    case Aspect(enumParam182):
-                        enumParam = enumParam182;
-                    case BossRushStatueUnlock(enumParam183):
-                        enumParam = enumParam183;
-                }
-                item4._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item4._itemData);
+            itemData = (cast item4.getItemData());
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
@@ -1084,40 +1010,7 @@ class Chicken extends en.Pet {
         var ty2: Float = this.ty;
         if (this._baseInfCache == null) {
             var item5: tool.InventItem = this.item;
-            if (item5._itemData == null) {
-                dataItem2 = Data.item;
-                kind3 = item5.kind;
-                switch (kind3) {
-                    case Weapon(enumParam184):
-                        enumParam = enumParam184;
-                    case Active(enumParam185):
-                        enumParam = enumParam185;
-                    case Talisman(enumParam186):
-                        enumParam = enumParam186;
-                    case BagItem(enumParam187):
-                        enumParam = enumParam187;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam188):
-                        enumParam = enumParam188;
-                    case PreciousLoot(enumParam189):
-                        enumParam = enumParam189;
-                    case Meta(enumParam190):
-                        enumParam = enumParam190;
-                    case Perk(enumParam191):
-                        enumParam = enumParam191;
-                    case Skin(enumParam192):
-                        enumParam = enumParam192;
-                    case Head(enumParam193):
-                        enumParam = enumParam193;
-                    case Aspect(enumParam194):
-                        enumParam = enumParam194;
-                    case BossRushStatueUnlock(enumParam195):
-                        enumParam = enumParam195;
-                }
-                item5._itemData = dataItem2.byId.get(enumParam);
-            }
-            itemData2 = (cast item5._itemData);
+            itemData2 = (cast item5.getItemData());
             this._baseInfCache = itemData2;
         } else {
             itemData2 = this._baseInfCache;
@@ -1141,10 +1034,6 @@ class Chicken extends en.Pet {
         var itemData: Rows.ItemRow2;
         var flag: Bool;
         var ray0Var397_2: Bool;
-        var n: Int;
-        var n2: Int;
-        var n3: Int;
-        var n4: Int;
         var flag2: Bool;
         super.initTarget();
         var parent2: Entity = this.parent;
@@ -1217,36 +1106,7 @@ class Chicken extends en.Pet {
                     if (item._itemData == null) {
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                         dataItem = Data.item;
-                        var kind: tool.InventItemKind;
-                        kind = item.kind;
-                        switch (kind) {
-                            case Weapon(enumParam729):
-                                enumParam = enumParam729;
-                            case Active(enumParam730):
-                                enumParam = enumParam730;
-                            case Talisman(enumParam731):
-                                enumParam = enumParam731;
-                            case BagItem(enumParam732):
-                                enumParam = enumParam732;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam733):
-                                enumParam = enumParam733;
-                            case PreciousLoot(enumParam734):
-                                enumParam = enumParam734;
-                            case Meta(enumParam735):
-                                enumParam = enumParam735;
-                            case Perk(enumParam736):
-                                enumParam = enumParam736;
-                            case Skin(enumParam737):
-                                enumParam = enumParam737;
-                            case Head(enumParam738):
-                                enumParam = enumParam738;
-                            case Aspect(enumParam739):
-                                enumParam = enumParam739;
-                            case BossRushStatueUnlock(enumParam740):
-                                enumParam = enumParam740;
-                        }
+                        enumParam = item.getKindId();
                         byId = dataItem.byId;
                         item._itemData = dataItem.byId.get(enumParam);
                     }

@@ -262,19 +262,12 @@ class VaniaTorch extends Entity {
     public override function onDamage(a: tool.atk.AttackData): Void {
         var item: tool.InventItem;
         var drop: en.inter.ItemDrop;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var itemKind: tool.InventItemKind;
-        var enumParam: String;
         var legendAffixes: Array<{ var affix: String; }>;
         var n: Int;
         var n2: Int;
         var affix: { var affix: String; };
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var itemKind2: tool.InventItemKind;
         var n3: Int;
         var n4: Int;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var itemKind3: tool.InventItemKind;
         var n5: Int;
         var n6: Int;
         super.kill();
@@ -310,40 +303,7 @@ class VaniaTorch extends Entity {
                     item = tool.InventItem.fromItem("BouncingStone", 1);
                     item.addAffix("Colorless");
                     item.addAffix("Legendary");
-                    if (item._itemData == null) {
-                        dataItem = Data.item;
-                        itemKind = item.kind;
-                        switch (itemKind) {
-                            case Weapon(enumParam240):
-                                enumParam = enumParam240;
-                            case Active(enumParam241):
-                                enumParam = enumParam241;
-                            case Talisman(enumParam242):
-                                enumParam = enumParam242;
-                            case BagItem(enumParam243):
-                                enumParam = enumParam243;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam244):
-                                enumParam = enumParam244;
-                            case PreciousLoot(enumParam245):
-                                enumParam = enumParam245;
-                            case Meta(enumParam246):
-                                enumParam = enumParam246;
-                            case Perk(enumParam247):
-                                enumParam = enumParam247;
-                            case Skin(enumParam248):
-                                enumParam = enumParam248;
-                            case Head(enumParam249):
-                                enumParam = enumParam249;
-                            case Aspect(enumParam250):
-                                enumParam = enumParam250;
-                            case BossRushStatueUnlock(enumParam251):
-                                enumParam = enumParam251;
-                        }
-                        item._itemData = dataItem.byId.get(enumParam);
-                    }
-                    legendAffixes = cast item._itemData.legendAffixes;
+                    legendAffixes = cast item.getItemData().legendAffixes;
                     if (legendAffixes != null) {
                         n = 0;
                         while (true) {
@@ -363,40 +323,7 @@ class VaniaTorch extends Entity {
                     item = tool.InventItem.fromItem("RichterCross", 1);
                     item.addAffix("Colorless");
                     item.addAffix("Legendary");
-                    if (item._itemData == null) {
-                        dataItem2 = Data.item;
-                        itemKind2 = item.kind;
-                        switch (itemKind2) {
-                            case Weapon(enumParam252):
-                                enumParam = enumParam252;
-                            case Active(enumParam253):
-                                enumParam = enumParam253;
-                            case Talisman(enumParam254):
-                                enumParam = enumParam254;
-                            case BagItem(enumParam255):
-                                enumParam = enumParam255;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam256):
-                                enumParam = enumParam256;
-                            case PreciousLoot(enumParam257):
-                                enumParam = enumParam257;
-                            case Meta(enumParam258):
-                                enumParam = enumParam258;
-                            case Perk(enumParam259):
-                                enumParam = enumParam259;
-                            case Skin(enumParam260):
-                                enumParam = enumParam260;
-                            case Head(enumParam261):
-                                enumParam = enumParam261;
-                            case Aspect(enumParam262):
-                                enumParam = enumParam262;
-                            case BossRushStatueUnlock(enumParam263):
-                                enumParam = enumParam263;
-                        }
-                        item._itemData = dataItem2.byId.get(enumParam);
-                    }
-                    legendAffixes = cast item._itemData.legendAffixes;
+                    legendAffixes = cast item.getItemData().legendAffixes;
                     if (legendAffixes != null) {
                         n3 = 0;
                         while (true) {
@@ -416,40 +343,7 @@ class VaniaTorch extends Entity {
                     item = tool.InventItem.fromItem("HolyWater", 1);
                     item.addAffix("Colorless");
                     item.addAffix("Legendary");
-                    if (item._itemData == null) {
-                        dataItem3 = Data.item;
-                        itemKind3 = item.kind;
-                        switch (itemKind3) {
-                            case Weapon(enumParam264):
-                                enumParam = enumParam264;
-                            case Active(enumParam265):
-                                enumParam = enumParam265;
-                            case Talisman(enumParam266):
-                                enumParam = enumParam266;
-                            case BagItem(enumParam267):
-                                enumParam = enumParam267;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam268):
-                                enumParam = enumParam268;
-                            case PreciousLoot(enumParam269):
-                                enumParam = enumParam269;
-                            case Meta(enumParam270):
-                                enumParam = enumParam270;
-                            case Perk(enumParam271):
-                                enumParam = enumParam271;
-                            case Skin(enumParam272):
-                                enumParam = enumParam272;
-                            case Head(enumParam273):
-                                enumParam = enumParam273;
-                            case Aspect(enumParam274):
-                                enumParam = enumParam274;
-                            case BossRushStatueUnlock(enumParam275):
-                                enumParam = enumParam275;
-                        }
-                        item._itemData = dataItem3.byId.get(enumParam);
-                    }
-                    legendAffixes = cast item._itemData.legendAffixes;
+                    legendAffixes = cast item.getItemData().legendAffixes;
                     if (legendAffixes != null) {
                         n5 = 0;
                         while (true) {

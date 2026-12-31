@@ -66,43 +66,7 @@ class BumpBoots extends tool.Cooldown.Weapon {
             e.setAffectS(17, 3.0);
             e.setAffectS(65, 5.0);
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind: tool.InventItemKind;
-                kind = item.kind;
-                var enumParam: String;
-                switch (kind) {
-                    case Weapon(enumParam133):
-                        enumParam = enumParam133;
-                    case Active(enumParam134):
-                        enumParam = enumParam134;
-                    case Talisman(enumParam135):
-                        enumParam = enumParam135;
-                    case BagItem(enumParam136):
-                        enumParam = enumParam136;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam137):
-                        enumParam = enumParam137;
-                    case PreciousLoot(enumParam138):
-                        enumParam = enumParam138;
-                    case Meta(enumParam139):
-                        enumParam = enumParam139;
-                    case Perk(enumParam140):
-                        enumParam = enumParam140;
-                    case Skin(enumParam141):
-                        enumParam = enumParam141;
-                    case Head(enumParam142):
-                        enumParam = enumParam142;
-                    case Aspect(enumParam143):
-                        enumParam = enumParam143;
-                    case BossRushStatueUnlock(enumParam144):
-                        enumParam = enumParam144;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            var scaleHeroValueToTier: Float = Const.scaleHeroValueToTier(item._itemData.props.power2, this.owner.getRelevantTierFor(this.item));
+            var scaleHeroValueToTier: Float = Const.scaleHeroValueToTier(item.getItemData().props.power2, this.owner.getRelevantTierFor(this.item));
             scaleHeroValueToTier *= 1.0 + this.item.getDamageBonus();
             e.setAffectS(104, 0.66, scaleHeroValueToTier, null);
         }

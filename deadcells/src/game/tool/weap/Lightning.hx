@@ -88,41 +88,7 @@ class Lightning extends tool.Cooldown.Weapon {
         var c:Null<Int> = ratio < cast(super.get_curSkillInf().props.threshold, Float) ? super.get_curSkillInf().glowColor : ((cast(super.get_curSkillInf().props.scale,Float) >= ratio ? 16762368 : (!(this.ticks >= cast(super.get_curSkillInf().props.limit, Float)) ? 16728064 : 16711680)):Int);
         var range: Int = Std.int(cast 11);
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            var enumParam: String;
-            switch (kind) {
-                case Weapon(enumParam931):
-                    enumParam = enumParam931;
-                case Active(enumParam932):
-                    enumParam = enumParam932;
-                case Talisman(enumParam933):
-                    enumParam = enumParam933;
-                case BagItem(enumParam934):
-                    enumParam = enumParam934;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam935):
-                    enumParam = enumParam935;
-                case PreciousLoot(enumParam936):
-                    enumParam = enumParam936;
-                case Meta(enumParam937):
-                    enumParam = enumParam937;
-                case Perk(enumParam938):
-                    enumParam = enumParam938;
-                case Skin(enumParam939):
-                    enumParam = enumParam939;
-                case Head(enumParam940):
-                    enumParam = enumParam940;
-                case Aspect(enumParam941):
-                    enumParam = enumParam941;
-                case BossRushStatueUnlock(enumParam942):
-                    enumParam = enumParam942;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var inf: Rows.ItemRow2 = item._itemData;
+        var inf: Rows.ItemRow2 = item.getItemData();
         var owner12: en.Hero = this.owner;
         var th: tool.TargetHelper = owner12._team.get_targetHelper().init(owner12);
         th.filterByArea(this.areas != null ? this.areas[super.get_cycle()] : null);

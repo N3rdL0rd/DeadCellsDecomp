@@ -25,48 +25,12 @@ class Turret extends en.Active {
 
     public override function initStats(): Void {
         var itemData: Rows.ItemRow2;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind: tool.InventItemKind;
-        var enumParam: String;
         super.initStats();
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                dataItem = Data.item;
-                kind = item.kind;
-                switch (kind) {
-                    case Weapon(enumParam35):
-                        enumParam = enumParam35;
-                    case Active(enumParam36):
-                        enumParam = enumParam36;
-                    case Talisman(enumParam37):
-                        enumParam = enumParam37;
-                    case BagItem(enumParam38):
-                        enumParam = enumParam38;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam39):
-                        enumParam = enumParam39;
-                    case PreciousLoot(enumParam40):
-                        enumParam = enumParam40;
-                    case Meta(enumParam41):
-                        enumParam = enumParam41;
-                    case Perk(enumParam42):
-                        enumParam = enumParam42;
-                    case Skin(enumParam43):
-                        enumParam = enumParam43;
-                    case Head(enumParam44):
-                        enumParam = enumParam44;
-                    case Aspect(enumParam45):
-                        enumParam = enumParam45;
-                    case BossRushStatueUnlock(enumParam46):
-                        enumParam = enumParam46;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item._itemData);
+            itemData = (cast item.getItemData());
         }
         this.shootCdS = cast(itemData.props.effectCD, Float) + Math.random() * 0.03;
     }

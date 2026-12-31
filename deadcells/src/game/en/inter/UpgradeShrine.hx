@@ -46,35 +46,7 @@ class UpgradeShrine extends en.Interactive {
         super.disableAllPhysics();
         this.rspd = (0.04 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
         this.activationPriority = 1.0;
-        var itemKind: tool.InventItemKind = this.item.kind;
-        switch (itemKind) {
-            case Weapon(enumParam48):
-                enumParam = enumParam48;
-            case Active(enumParam49):
-                enumParam = enumParam49;
-            case Talisman(enumParam50):
-                enumParam = enumParam50;
-            case BagItem(enumParam51):
-                enumParam = enumParam51;
-            case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam52):
-                enumParam = enumParam52;
-            case PreciousLoot(enumParam53):
-                enumParam = enumParam53;
-            case Meta(enumParam54):
-                enumParam = enumParam54;
-            case Perk(enumParam55):
-                enumParam = enumParam55;
-            case Skin(enumParam56):
-                enumParam = enumParam56;
-            case Head(enumParam57):
-                enumParam = enumParam57;
-            case Aspect(enumParam58):
-                enumParam = enumParam58;
-            case BossRushStatueUnlock(enumParam59):
-                enumParam = enumParam59;
-        }
+        enumParam = this.item.getKindId();
         if (enumParam == null) {
             brokenId = "steleLowBroken";
         } else {
@@ -332,35 +304,7 @@ class UpgradeShrine extends en.Interactive {
         if (this.item == null) {
             return 2386126;
         }
-        var itemKind: tool.InventItemKind = this.item.kind;
-        switch (itemKind) {
-            case Weapon(enumParam32):
-                enumParam = enumParam32;
-            case Active(enumParam33):
-                enumParam = enumParam33;
-            case Talisman(enumParam34):
-                enumParam = enumParam34;
-            case BagItem(enumParam35):
-                enumParam = enumParam35;
-            case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam36):
-                enumParam = enumParam36;
-            case PreciousLoot(enumParam37):
-                enumParam = enumParam37;
-            case Meta(enumParam38):
-                enumParam = enumParam38;
-            case Perk(enumParam39):
-                enumParam = enumParam39;
-            case Skin(enumParam40):
-                enumParam = enumParam40;
-            case Head(enumParam41):
-                enumParam = enumParam41;
-            case Aspect(enumParam42):
-                enumParam = enumParam42;
-            case BossRushStatueUnlock(enumParam43):
-                enumParam = enumParam43;
-        }
+        enumParam = this.item.getKindId();
         if (enumParam == null) {
             return 2386126;
         }
@@ -1139,145 +1083,27 @@ class UpgradeShrine extends en.Interactive {
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         var enumParam: String;
-        var itemKind2: tool.InventItemKind;
         var flag: Bool;
-        var itemKind3: tool.InventItemKind;
         var flag2: Bool;
-        var itemKind4: tool.InventItemKind;
         var flag3: Bool;
         super.onActivate(by, lp);
         if (this._level.game.isScoring()) {
             new TierItemFoundScoring(by, this, this.item, this.icon.x, this.icon.y, null);
         } else {
-            var itemKind: tool.InventItemKind = this.item.kind;
-            switch (itemKind) {
-                case Weapon(enumParam101):
-                    enumParam = enumParam101;
-                case Active(enumParam102):
-                    enumParam = enumParam102;
-                case Talisman(enumParam103):
-                    enumParam = enumParam103;
-                case BagItem(enumParam104):
-                    enumParam = enumParam104;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam105):
-                    enumParam = enumParam105;
-                case PreciousLoot(enumParam106):
-                    enumParam = enumParam106;
-                case Meta(enumParam107):
-                    enumParam = enumParam107;
-                case Perk(enumParam108):
-                    enumParam = enumParam108;
-                case Skin(enumParam109):
-                    enumParam = enumParam109;
-                case Head(enumParam110):
-                    enumParam = enumParam110;
-                case Aspect(enumParam111):
-                    enumParam = enumParam111;
-                case BossRushStatueUnlock(enumParam112):
-                    enumParam = enumParam112;
-            }
+            enumParam = this.item.getKindId();
             var enumParam2: String = "TwitchAnyUp";
             if (enumParam != "TwitchAnyUp") {
-                itemKind2 = this.item.kind;
-                switch (itemKind2) {
-                    case Weapon(enumParam113):
-                        enumParam2 = enumParam113;
-                    case Active(enumParam114):
-                        enumParam2 = enumParam114;
-                    case Talisman(enumParam115):
-                        enumParam2 = enumParam115;
-                    case BagItem(enumParam116):
-                        enumParam2 = enumParam116;
-                    case __D_Passive:
-                        enumParam2 = null;
-                    case Consumable(enumParam117):
-                        enumParam2 = enumParam117;
-                    case PreciousLoot(enumParam118):
-                        enumParam2 = enumParam118;
-                    case Meta(enumParam119):
-                        enumParam2 = enumParam119;
-                    case Perk(enumParam120):
-                        enumParam2 = enumParam120;
-                    case Skin(enumParam121):
-                        enumParam2 = enumParam121;
-                    case Head(enumParam122):
-                        enumParam2 = enumParam122;
-                    case Aspect(enumParam123):
-                        enumParam2 = enumParam123;
-                    case BossRushStatueUnlock(enumParam124):
-                        enumParam2 = enumParam124;
-                }
-                flag = enumParam2 == "TwitchBTUp";
+                flag = this.item.getKindId() == "TwitchBTUp";
             } else {
                 flag = true;
             }
             if (!flag) {
-                itemKind3 = this.item.kind;
-                switch (itemKind3) {
-                    case Weapon(enumParam125):
-                        enumParam2 = enumParam125;
-                    case Active(enumParam126):
-                        enumParam2 = enumParam126;
-                    case Talisman(enumParam127):
-                        enumParam2 = enumParam127;
-                    case BagItem(enumParam128):
-                        enumParam2 = enumParam128;
-                    case __D_Passive:
-                        enumParam2 = null;
-                    case Consumable(enumParam129):
-                        enumParam2 = enumParam129;
-                    case PreciousLoot(enumParam130):
-                        enumParam2 = enumParam130;
-                    case Meta(enumParam131):
-                        enumParam2 = enumParam131;
-                    case Perk(enumParam132):
-                        enumParam2 = enumParam132;
-                    case Skin(enumParam133):
-                        enumParam2 = enumParam133;
-                    case Head(enumParam134):
-                        enumParam2 = enumParam134;
-                    case Aspect(enumParam135):
-                        enumParam2 = enumParam135;
-                    case BossRushStatueUnlock(enumParam136):
-                        enumParam2 = enumParam136;
-                }
-                flag2 = enumParam2 == "TwitchBSUp";
+                flag2 = this.item.getKindId() == "TwitchBSUp";
             } else {
                 flag2 = true;
             }
             if (!flag2) {
-                itemKind4 = this.item.kind;
-                switch (itemKind4) {
-                    case Weapon(enumParam137):
-                        enumParam2 = enumParam137;
-                    case Active(enumParam138):
-                        enumParam2 = enumParam138;
-                    case Talisman(enumParam139):
-                        enumParam2 = enumParam139;
-                    case BagItem(enumParam140):
-                        enumParam2 = enumParam140;
-                    case __D_Passive:
-                        enumParam2 = null;
-                    case Consumable(enumParam141):
-                        enumParam2 = enumParam141;
-                    case PreciousLoot(enumParam142):
-                        enumParam2 = enumParam142;
-                    case Meta(enumParam143):
-                        enumParam2 = enumParam143;
-                    case Perk(enumParam144):
-                        enumParam2 = enumParam144;
-                    case Skin(enumParam145):
-                        enumParam2 = enumParam145;
-                    case Head(enumParam146):
-                        enumParam2 = enumParam146;
-                    case Aspect(enumParam147):
-                        enumParam2 = enumParam147;
-                    case BossRushStatueUnlock(enumParam148):
-                        enumParam2 = enumParam148;
-                }
-                flag3 = enumParam2 == "TwitchTSUp";
+                flag3 = this.item.getKindId() == "TwitchTSUp";
             } else {
                 flag3 = true;
             }

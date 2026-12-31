@@ -133,7 +133,6 @@ class CrossEntity extends Entity {
     public var fakeCrosses: Array<en.CrossEntity.CrossFake>;
 
     public function new(from: Entity, w: tool.weap.Cross, item: tool.InventItem, shootX: Float, shootY: Float, shootDir: Int) {
-        var enumParam: String;
         var fromHeroWeapon: tool.atk.AttackData;
         super(from._level, from.cx, from.cy);
         this.parent = from;
@@ -141,40 +140,7 @@ class CrossEntity extends Entity {
         this.item = item;
         this.radius = 18.0;
         this.hei = 36.0;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var itemKind: tool.InventItemKind = item.kind;
-            switch (itemKind) {
-                case Weapon(enumParam122):
-                    enumParam = enumParam122;
-                case Active(enumParam123):
-                    enumParam = enumParam123;
-                case Talisman(enumParam124):
-                    enumParam = enumParam124;
-                case BagItem(enumParam125):
-                    enumParam = enumParam125;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam126):
-                    enumParam = enumParam126;
-                case PreciousLoot(enumParam127):
-                    enumParam = enumParam127;
-                case Meta(enumParam128):
-                    enumParam = enumParam128;
-                case Perk(enumParam129):
-                    enumParam = enumParam129;
-                case Skin(enumParam130):
-                    enumParam = enumParam130;
-                case Head(enumParam131):
-                    enumParam = enumParam131;
-                case Aspect(enumParam132):
-                    enumParam = enumParam132;
-                case BossRushStatueUnlock(enumParam133):
-                    enumParam = enumParam133;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        this.infos = (cast item._itemData);
+        this.infos = (cast item.getItemData());
         super.setPosPixel(shootX, shootY);
         this.initDir = shootDir;
         var dir: Int = (shootDir >= 0 ? 1 : -1);
@@ -455,9 +421,6 @@ class CrossEntity extends Entity {
     }
 
     public function retrieve(): Void {
-        var enumParam: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         var flag: Bool;
         var maxAmmo: Int;
         var maxAmmo2: Int;
@@ -476,73 +439,10 @@ class CrossEntity extends Entity {
             if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
                 flag3 = false;
             } else {
-                var kind2: tool.InventItemKind;
-                kind2 = item.kind;
-                switch (kind2) {
-                    case Weapon(enumParam150):
-                        enumParam = enumParam150;
-                    case Active(enumParam151):
-                        enumParam = enumParam151;
-                    case Talisman(enumParam152):
-                        enumParam = enumParam152;
-                    case BagItem(enumParam153):
-                        enumParam = enumParam153;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam154):
-                        enumParam = enumParam154;
-                    case PreciousLoot(enumParam155):
-                        enumParam = enumParam155;
-                    case Meta(enumParam156):
-                        enumParam = enumParam156;
-                    case Perk(enumParam157):
-                        enumParam = enumParam157;
-                    case Skin(enumParam158):
-                        enumParam = enumParam158;
-                    case Head(enumParam159):
-                        enumParam = enumParam159;
-                    case Aspect(enumParam160):
-                        enumParam = enumParam160;
-                    case BossRushStatueUnlock(enumParam161):
-                        enumParam = enumParam161;
-                }
-                flag3 = enumParam != null;
+                flag3 = item.getKindId() != null;
             }
             if (flag3) {
-                if (item._itemData == null) {
-                    dataItem = Data.item;
-                    kind3 = item.kind;
-                    switch (kind3) {
-                        case Weapon(enumParam162):
-                            enumParam = enumParam162;
-                        case Active(enumParam163):
-                            enumParam = enumParam163;
-                        case Talisman(enumParam164):
-                            enumParam = enumParam164;
-                        case BagItem(enumParam165):
-                            enumParam = enumParam165;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam166):
-                            enumParam = enumParam166;
-                        case PreciousLoot(enumParam167):
-                            enumParam = enumParam167;
-                        case Meta(enumParam168):
-                            enumParam = enumParam168;
-                        case Perk(enumParam169):
-                            enumParam = enumParam169;
-                        case Skin(enumParam170):
-                            enumParam = enumParam170;
-                        case Head(enumParam171):
-                            enumParam = enumParam171;
-                        case Aspect(enumParam172):
-                            enumParam = enumParam172;
-                        case BossRushStatueUnlock(enumParam173):
-                            enumParam = enumParam173;
-                    }
-                    item._itemData = dataItem.byId.get(enumParam);
-                }
-                flag = item._itemData.commonProps.ammo != null;
+                flag = item.getItemData().commonProps.ammo != null;
             } else {
                 flag = false;
             }

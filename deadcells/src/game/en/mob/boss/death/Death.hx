@@ -1790,42 +1790,10 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     ultiChains.splice(0, ultiChains.length);
     var flag: Bool;
     if (a != null && a.sourceItem != null) {
-        var enumParam: String;
-        switch (a.sourceItem.kind) {
-            case Weapon(enumParam273): enumParam = enumParam273;
-            case Active(enumParam274): enumParam = enumParam274;
-            case Talisman(enumParam275): enumParam = enumParam275;
-            case BagItem(enumParam276): enumParam = enumParam276;
-            case __D_Passive: enumParam = null;
-            case Consumable(enumParam277): enumParam = enumParam277;
-            case PreciousLoot(enumParam278): enumParam = enumParam278;
-            case Meta(enumParam279): enumParam = enumParam279;
-            case Perk(enumParam280): enumParam = enumParam280;
-            case Skin(enumParam281): enumParam = enumParam281;
-            case Head(enumParam282): enumParam = enumParam282;
-            case Aspect(enumParam283): enumParam = enumParam283;
-            case BossRushStatueUnlock(enumParam284): enumParam = enumParam284;
-        }
-        if (enumParam == "SpawnCat") {
+        if (a.sourceItem.getKindId() == "SpawnCat") {
             flag = true;
         } else {
-            var enumParam2: String;
-            switch (a.sourceItem.kind) {
-                case Weapon(enumParam285): enumParam2 = enumParam285;
-                case Active(enumParam286): enumParam2 = enumParam286;
-                case Talisman(enumParam287): enumParam2 = enumParam287;
-                case BagItem(enumParam288): enumParam2 = enumParam288;
-                case __D_Passive: enumParam2 = null;
-                case Consumable(enumParam289): enumParam2 = enumParam289;
-                case PreciousLoot(enumParam290): enumParam2 = enumParam290;
-                case Meta(enumParam291): enumParam2 = enumParam291;
-                case Perk(enumParam292): enumParam2 = enumParam292;
-                case Skin(enumParam293): enumParam2 = enumParam293;
-                case Head(enumParam294): enumParam2 = enumParam294;
-                case Aspect(enumParam295): enumParam2 = enumParam295;
-                case BossRushStatueUnlock(enumParam296): enumParam2 = enumParam296;
-            }
-            flag = enumParam2 == "CatAttack";
+            flag = a.sourceItem.getKindId() == "CatAttack";
         }
     } else {
         flag = false;

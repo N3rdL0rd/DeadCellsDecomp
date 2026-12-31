@@ -306,7 +306,6 @@ class AspectSelect extends Process {
     }
 
     public function addaspect(ii: tool.InventItem): Void {
-        var enumParam: String;
         var langT: GetText;
         var iiKind2: tool.InventItemKind;
         var onlyName: String;
@@ -651,36 +650,7 @@ class AspectSelect extends Process {
         return;
     };
         if (ii != null) {
-            var iiKind: tool.InventItemKind = ii.kind;
-            switch (iiKind) {
-                case Weapon(enumParam1718):
-                    enumParam = enumParam1718;
-                case Active(enumParam1719):
-                    enumParam = enumParam1719;
-                case Talisman(enumParam1720):
-                    enumParam = enumParam1720;
-                case BagItem(enumParam1721):
-                    enumParam = enumParam1721;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam1722):
-                    enumParam = enumParam1722;
-                case PreciousLoot(enumParam1723):
-                    enumParam = enumParam1723;
-                case Meta(enumParam1724):
-                    enumParam = enumParam1724;
-                case Perk(enumParam1725):
-                    enumParam = enumParam1725;
-                case Skin(enumParam1726):
-                    enumParam = enumParam1726;
-                case Head(enumParam1727):
-                    enumParam = enumParam1727;
-                case Aspect(enumParam1728):
-                    enumParam = enumParam1728;
-                case BossRushStatueUnlock(enumParam1729):
-                    enumParam = enumParam1729;
-            }
-            var icon: Icon = Icon.createItemIcon(enumParam, fbAspect);
+            var icon: Icon = Icon.createItemIcon(ii.getKindId(), fbAspect);
             var tName: Text = new Text(fbAspect, true, null);
             var untranslated: String;
             var rtTier:String = null;
@@ -2565,20 +2535,13 @@ class AspectSelect extends Process {
             fbAspect.addChild(subIcon);
             fbAspect.getProperties(subIcon).set_isAbsolute(true);
             fbAspect.onBeforeReflow = () -> {
-        var enumParam2: String;
         var pivot2: SpritePivot;
-        var libDefaultCenterY: Float;
-        var pivot3: SpritePivot;
         var lib3: SpriteLib;
         var groupName2: String;
-        var libGroup: LibGroup;
         var lib2: SpriteLib;
         var groupName3: String;
         var str2: LibGroup;
         var sprite: HSprite;
-        var frameData3: FrameData;
-        var lastPage: Int;
-        var frameData: FrameData;
         var pixelScale: Float = this.get_pixelScale();
         subIcon.scaleX = pixelScale;
         subIcon.scaleY = pixelScale;
@@ -2597,36 +2560,7 @@ class AspectSelect extends Process {
         tDesc.maxWidthWanted = maxWidthWanted;
         tDesc.onResize();
         tDesc.onResize();
-        var kind: tool.InventItemKind = ii.kind;
-        switch (kind) {
-            case Weapon(enumParam223):
-                enumParam2 = enumParam223;
-            case Active(enumParam224):
-                enumParam2 = enumParam224;
-            case Talisman(enumParam225):
-                enumParam2 = enumParam225;
-            case BagItem(enumParam226):
-                enumParam2 = enumParam226;
-            case __D_Passive:
-                enumParam2 = null;
-            case Consumable(enumParam227):
-                enumParam2 = enumParam227;
-            case PreciousLoot(enumParam228):
-                enumParam2 = enumParam228;
-            case Meta(enumParam229):
-                enumParam2 = enumParam229;
-            case Perk(enumParam230):
-                enumParam2 = enumParam230;
-            case Skin(enumParam231):
-                enumParam2 = enumParam231;
-            case Head(enumParam232):
-                enumParam2 = enumParam232;
-            case Aspect(enumParam233):
-                enumParam2 = enumParam233;
-            case BossRushStatueUnlock(enumParam234):
-                enumParam2 = enumParam234;
-        }
-        if (this.isEquipped(enumParam2)) {
+        if (this.isEquipped(ii.getKindId())) {
                         {
                                 var rtSheet:SpriteLib = null;
                                 var rtFrame = 0;
@@ -2865,8 +2799,6 @@ class AspectSelect extends Process {
     }
 
     public function resetAspects(): Void {
-        var enumParam: String;
-        var kind3: tool.InventItemKind;
         for (i in this.hero.inventory.items.copy()) {
             if (i.isGroup(15)) {
                 this.hero.inventory.remove(i);
@@ -2878,72 +2810,8 @@ class AspectSelect extends Process {
         var me: HUD = HUD.ME;
         me.aspectStock.removeChildren();
         for (item in me.game.hero.inventory.items) {
-            if (item._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item.kind;
-                switch (kind2) {
-                    case Weapon(enumParam86):
-                        enumParam = enumParam86;
-                    case Active(enumParam87):
-                        enumParam = enumParam87;
-                    case Talisman(enumParam88):
-                        enumParam = enumParam88;
-                    case BagItem(enumParam89):
-                        enumParam = enumParam89;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam90):
-                        enumParam = enumParam90;
-                    case PreciousLoot(enumParam91):
-                        enumParam = enumParam91;
-                    case Meta(enumParam92):
-                        enumParam = enumParam92;
-                    case Perk(enumParam93):
-                        enumParam = enumParam93;
-                    case Skin(enumParam94):
-                        enumParam = enumParam94;
-                    case Head(enumParam95):
-                        enumParam = enumParam95;
-                    case Aspect(enumParam96):
-                        enumParam = enumParam96;
-                    case BossRushStatueUnlock(enumParam97):
-                        enumParam = enumParam97;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            if (item._itemData.group == 15) {
-                kind3 = item.kind;
-                switch (kind3) {
-                    case Weapon(enumParam98):
-                        enumParam = enumParam98;
-                    case Active(enumParam99):
-                        enumParam = enumParam99;
-                    case Talisman(enumParam100):
-                        enumParam = enumParam100;
-                    case BagItem(enumParam101):
-                        enumParam = enumParam101;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam102):
-                        enumParam = enumParam102;
-                    case PreciousLoot(enumParam103):
-                        enumParam = enumParam103;
-                    case Meta(enumParam104):
-                        enumParam = enumParam104;
-                    case Perk(enumParam105):
-                        enumParam = enumParam105;
-                    case Skin(enumParam106):
-                        enumParam = enumParam106;
-                    case Head(enumParam107):
-                        enumParam = enumParam107;
-                    case Aspect(enumParam108):
-                        enumParam = enumParam108;
-                    case BossRushStatueUnlock(enumParam109):
-                        enumParam = enumParam109;
-                }
-                Icon.createItemIcon(enumParam, me.aspectStock);
+            if (item.getItemData().group == 15) {
+                Icon.createItemIcon(item.getKindId(), me.aspectStock);
             }
         }
         me.updateLifeSize(null);

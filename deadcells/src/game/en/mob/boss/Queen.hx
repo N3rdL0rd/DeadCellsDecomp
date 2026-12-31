@@ -7935,41 +7935,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             for (loot in this.loots) {
                 switch ((loot : LootType)) {
                     case InvItem(item):
-                        if (item._itemData == null) {
-                            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            var itemKind: tool.InventItemKind = item.kind;
-                            var enumParam2: String;
-                            switch (itemKind) {
-                                case Weapon(enumParam252):
-                                    enumParam2 = enumParam252;
-                                case Active(enumParam253):
-                                    enumParam2 = enumParam253;
-                                case Talisman(enumParam254):
-                                    enumParam2 = enumParam254;
-                                case BagItem(enumParam255):
-                                    enumParam2 = enumParam255;
-                                case __D_Passive:
-                                    enumParam2 = null;
-                                case Consumable(enumParam256):
-                                    enumParam2 = enumParam256;
-                                case PreciousLoot(enumParam257):
-                                    enumParam2 = enumParam257;
-                                case Meta(enumParam258):
-                                    enumParam2 = enumParam258;
-                                case Perk(enumParam259):
-                                    enumParam2 = enumParam259;
-                                case Skin(enumParam260):
-                                    enumParam2 = enumParam260;
-                                case Head(enumParam261):
-                                    enumParam2 = enumParam261;
-                                case Aspect(enumParam262):
-                                    enumParam2 = enumParam262;
-                                case BossRushStatueUnlock(enumParam263):
-                                    enumParam2 = enumParam263;
-                            }
-                            item._itemData = dataItem.byId.get(enumParam2);
-                        }
-                        itemData = (cast item._itemData);
+                        itemData = (cast item.getItemData());
                         if (itemData.group == 9) {
                             if (itemData.id == "BossRune1" || itemData.id == "BossRune2" || itemData.id == "BossRune3" || itemData.id == "BossRune4" || itemData.id == "BossRune5") {
                                 bossCell = item;

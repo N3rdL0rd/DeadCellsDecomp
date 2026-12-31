@@ -73,41 +73,7 @@ class KingsSpear extends tool.Cooldown.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            var enumParam: String;
-            switch (kind) {
-                case Weapon(enumParam122):
-                    enumParam = enumParam122;
-                case Active(enumParam123):
-                    enumParam = enumParam123;
-                case Talisman(enumParam124):
-                    enumParam = enumParam124;
-                case BagItem(enumParam125):
-                    enumParam = enumParam125;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam126):
-                    enumParam = enumParam126;
-                case PreciousLoot(enumParam127):
-                    enumParam = enumParam127;
-                case Meta(enumParam128):
-                    enumParam = enumParam128;
-                case Perk(enumParam129):
-                    enumParam = enumParam129;
-                case Skin(enumParam130):
-                    enumParam = enumParam130;
-                case Head(enumParam131):
-                    enumParam = enumParam131;
-                case Aspect(enumParam132):
-                    enumParam = enumParam132;
-                case BossRushStatueUnlock(enumParam133):
-                    enumParam = enumParam133;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var inf: Rows.ItemRow2 = item._itemData;
+        var inf: Rows.ItemRow2 = item.getItemData();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.setTag(2, this.owner.cd.fastCheck.exists(1543503872));
         tool.atk.AttackUtils.hit(atk, e);

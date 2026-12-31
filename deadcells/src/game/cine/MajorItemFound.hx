@@ -14,39 +14,9 @@ class MajorItemFound extends GameCinematic {
     public var iconYr: Float;
 
     public function new(hero: en.Hero, e: Entity, item: tool.InventItem, iconX: Float, iconY: Float, onComplete: ((Bool) -> Void)) {
-        var enumParam: String;
         this.iconYr = 1.0;
         super();
-        var itemKind: tool.InventItemKind = item.kind;
-        switch (itemKind) {
-            case Weapon(enumParam223):
-                enumParam = enumParam223;
-            case Active(enumParam224):
-                enumParam = enumParam224;
-            case Talisman(enumParam225):
-                enumParam = enumParam225;
-            case BagItem(enumParam226):
-                enumParam = enumParam226;
-            case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam227):
-                enumParam = enumParam227;
-            case PreciousLoot(enumParam228):
-                enumParam = enumParam228;
-            case Meta(enumParam229):
-                enumParam = enumParam229;
-            case Perk(enumParam230):
-                enumParam = enumParam230;
-            case Skin(enumParam231):
-                enumParam = enumParam231;
-            case Head(enumParam232):
-                enumParam = enumParam232;
-            case Aspect(enumParam233):
-                enumParam = enumParam233;
-            case BossRushStatueUnlock(enumParam234):
-                enumParam = enumParam234;
-        }
-        this.icon = Icon.createItemIcon(enumParam, null);
+        this.icon = Icon.createItemIcon(item.getKindId(), null);
         var ih: Int = this.icon.tile.height;
         this.icon.setCenterRatio(0.5, 0.5);
         pr.Game.ME.curLevel.scroller.addChildAt(this.icon, Const.DP_FOREGROUND);

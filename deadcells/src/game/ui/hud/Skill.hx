@@ -981,37 +981,6 @@ class Skill extends h2d.Layers {
     }
 
     public function useItem(i: tool.InventItem): Void {
-        var item: Rows.ItemRow2;
-        var item2: Rows.ItemRow2;
-        var item3: Rows.ItemRow2;
-        var item4: Rows.ItemRow2;
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var libGroup: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
-        var item5: Rows.ItemRow2;
-        var item6: Rows.ItemRow2;
-        var item7: Rows.ItemRow2;
-        var item8: Rows.ItemRow2;
-        var pivot3: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName4: String;
-        var libGroup3: LibGroup;
-        var lib5: SpriteLib;
-        var libGroup4: LibGroup;
-        var frameData2: FrameData;
-        var item9: Rows.ItemRow2;
-        var item10: Rows.ItemRow2;
-        var item11: Rows.ItemRow2;
-        var item12: Rows.ItemRow2;
-        var item13: Rows.ItemRow2;
-        var item14: Rows.ItemRow2;
-        var item15: Rows.ItemRow2;
-        var item16: Rows.ItemRow2;
         if (i == null) {
             if (this.poweredFeedback) {
                 this.stopPoweredFeedback();
@@ -1030,35 +999,7 @@ class Skill extends h2d.Layers {
                     if (ii3._itemData == null) {
                         var rpKey:String;
                         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var kind2: tool.InventItemKind = ii3.kind;
-                        switch (kind2) {
-                            case Weapon(var73):
-                                rpKey = var73;
-                            case Active(var74):
-                                rpKey = var74;
-                            case Talisman(var75):
-                                rpKey = var75;
-                            case BagItem(var76):
-                                rpKey = var76;
-                            case __D_Passive:
-                                rpKey = null;
-                            case Consumable(var78):
-                                rpKey = var78;
-                            case PreciousLoot(var79):
-                                rpKey = var79;
-                            case Meta(var80):
-                                rpKey = var80;
-                            case Perk(var81):
-                                rpKey = var81;
-                            case Skin(var82):
-                                rpKey = var82;
-                            case Head(var83):
-                                rpKey = var83;
-                            case Aspect(var84):
-                                rpKey = var84;
-                            case BossRushStatueUnlock(var85):
-                                rpKey = var85;
-                        }
+                        rpKey = ii3.getKindId();
                         var byId2: haxe.ds.StringMap<Dynamic> = dataItem.byId;
                         ii3._itemData = byId2.get(rpKey);
                     }
@@ -1066,35 +1007,7 @@ class Skill extends h2d.Layers {
                         if (ii3._itemData == null) {
                             var rpKey:String;
                             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            var kind4: tool.InventItemKind = ii3.kind;
-                            switch (kind4) {
-                                case Weapon(var95):
-                                    rpKey = var95;
-                                case Active(var96):
-                                    rpKey = var96;
-                                case Talisman(var97):
-                                    rpKey = var97;
-                                case BagItem(var98):
-                                    rpKey = var98;
-                                case __D_Passive:
-                                    rpKey = null;
-                                case Consumable(var100):
-                                    rpKey = var100;
-                                case PreciousLoot(var101):
-                                    rpKey = var101;
-                                case Meta(var102):
-                                    rpKey = var102;
-                                case Perk(var103):
-                                    rpKey = var103;
-                                case Skin(var104):
-                                    rpKey = var104;
-                                case Head(var105):
-                                    rpKey = var105;
-                                case Aspect(var106):
-                                    rpKey = var106;
-                                case BossRushStatueUnlock(var107):
-                                    rpKey = var107;
-                            }
+                            rpKey = ii3.getKindId();
                             var byId3: haxe.ds.StringMap<Dynamic> = dataItem2.byId;
                             ii3._itemData = byId3.get(rpKey);
                         }
@@ -1112,35 +1025,7 @@ class Skill extends h2d.Layers {
                         if (ii2._itemData == null) {
                             var rpKey:String;
                             var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            var kind5: tool.InventItemKind = ii2.kind;
-                            switch (kind5) {
-                                case Weapon(enumParam865):
-                                    rpKey = enumParam865;
-                                case Active(enumParam866):
-                                    rpKey = enumParam866;
-                                case Talisman(enumParam867):
-                                    rpKey = enumParam867;
-                                case BagItem(enumParam868):
-                                    rpKey = enumParam868;
-                                case __D_Passive:
-                                    rpKey = null;
-                                case Consumable(enumParam869):
-                                    rpKey = enumParam869;
-                                case PreciousLoot(enumParam870):
-                                    rpKey = enumParam870;
-                                case Meta(enumParam871):
-                                    rpKey = enumParam871;
-                                case Perk(enumParam872):
-                                    rpKey = enumParam872;
-                                case Skin(enumParam873):
-                                    rpKey = enumParam873;
-                                case Head(enumParam874):
-                                    rpKey = enumParam874;
-                                case Aspect(enumParam875):
-                                    rpKey = enumParam875;
-                                case BossRushStatueUnlock(enumParam876):
-                                    rpKey = enumParam876;
-                            }
+                            rpKey = ii2.getKindId();
                             var byId4: haxe.ds.StringMap<Dynamic> = dataItem3.byId;
                             ii2._itemData = byId4.get(rpKey);
                         }
@@ -1148,35 +1033,7 @@ class Skill extends h2d.Layers {
                             if (ii2._itemData == null) {
                                 var rpKey:String;
                                 var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                var kind6: tool.InventItemKind = ii2.kind;
-                                switch (kind6) {
-                                    case Weapon(enumParam877):
-                                        rpKey = enumParam877;
-                                    case Active(enumParam878):
-                                        rpKey = enumParam878;
-                                    case Talisman(enumParam879):
-                                        rpKey = enumParam879;
-                                    case BagItem(enumParam880):
-                                        rpKey = enumParam880;
-                                    case __D_Passive:
-                                        rpKey = null;
-                                    case Consumable(enumParam881):
-                                        rpKey = enumParam881;
-                                    case PreciousLoot(enumParam882):
-                                        rpKey = enumParam882;
-                                    case Meta(enumParam883):
-                                        rpKey = enumParam883;
-                                    case Perk(enumParam884):
-                                        rpKey = enumParam884;
-                                    case Skin(enumParam885):
-                                        rpKey = enumParam885;
-                                    case Head(enumParam886):
-                                        rpKey = enumParam886;
-                                    case Aspect(enumParam887):
-                                        rpKey = enumParam887;
-                                    case BossRushStatueUnlock(enumParam888):
-                                        rpKey = enumParam888;
-                                }
+                                rpKey = ii2.getKindId();
                                 var byId5: haxe.ds.StringMap<Dynamic> = dataItem4.byId;
                                 ii2._itemData = byId5.get(rpKey);
                             }
@@ -1243,65 +1100,9 @@ class Skill extends h2d.Layers {
         var flag3:Bool;
         if (this.ii != null && this.icon != null) {
                 var str:String; var enumParam:String;
-            var iKind: tool.InventItemKind = i.kind;
-            switch (iKind) {
-                case Weapon(var280):
-                    str = var280;
-                case Active(var281):
-                    str = var281;
-                case Talisman(var282):
-                    str = var282;
-                case BagItem(var283):
-                    str = var283;
-                case __D_Passive:
-                    str = null;
-                case Consumable(var285):
-                    str = var285;
-                case PreciousLoot(var286):
-                    str = var286;
-                case Meta(var287):
-                    str = var287;
-                case Perk(var288):
-                    str = var288;
-                case Skin(var289):
-                    str = var289;
-                case Head(var290):
-                    str = var290;
-                case Aspect(var291):
-                    str = var291;
-                case BossRushStatueUnlock(var292):
-                    str = var292;
-            }
+            str = i.getKindId();
                 var enumParam:String;
-            var iiKind: tool.InventItemKind = this.ii.kind;
-            switch (iiKind) {
-                case Weapon(enumParam889):
-                    enumParam = enumParam889;
-                case Active(enumParam890):
-                    enumParam = enumParam890;
-                case Talisman(enumParam891):
-                    enumParam = enumParam891;
-                case BagItem(enumParam892):
-                    enumParam = enumParam892;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam893):
-                    enumParam = enumParam893;
-                case PreciousLoot(enumParam894):
-                    enumParam = enumParam894;
-                case Meta(enumParam895):
-                    enumParam = enumParam895;
-                case Perk(enumParam896):
-                    enumParam = enumParam896;
-                case Skin(enumParam897):
-                    enumParam = enumParam897;
-                case Head(enumParam898):
-                    enumParam = enumParam898;
-                case Aspect(enumParam899):
-                    enumParam = enumParam899;
-                case BossRushStatueUnlock(enumParam900):
-                    enumParam = enumParam900;
-            }
+            enumParam = this.ii.getKindId();
             flag3 = str != enumParam;
         } else {
             flag3 = true;
@@ -1323,35 +1124,7 @@ class Skill extends h2d.Layers {
                     if (ii4._itemData == null) {
                         var rpKey:String;
                         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var kind7: tool.InventItemKind = ii4.kind;
-                        switch (kind7) {
-                            case Weapon(var336):
-                                rpKey = var336;
-                            case Active(var337):
-                                rpKey = var337;
-                            case Talisman(var338):
-                                rpKey = var338;
-                            case BagItem(var339):
-                                rpKey = var339;
-                            case __D_Passive:
-                                rpKey = null;
-                            case Consumable(var341):
-                                rpKey = var341;
-                            case PreciousLoot(var342):
-                                rpKey = var342;
-                            case Meta(var343):
-                                rpKey = var343;
-                            case Perk(var344):
-                                rpKey = var344;
-                            case Skin(var345):
-                                rpKey = var345;
-                            case Head(var346):
-                                rpKey = var346;
-                            case Aspect(var347):
-                                rpKey = var347;
-                            case BossRushStatueUnlock(var348):
-                                rpKey = var348;
-                        }
+                        rpKey = ii4.getKindId();
                         var byId6: haxe.ds.StringMap<Dynamic> = dataItem5.byId;
                         ii4._itemData = byId6.get(rpKey);
                     }
@@ -1360,35 +1133,7 @@ class Skill extends h2d.Layers {
                         if (ii4._itemData == null) {
                             var rpKey:String;
                             var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            var kind8: tool.InventItemKind = ii4.kind;
-                            switch (kind8) {
-                                case Weapon(var359):
-                                    rpKey = var359;
-                                case Active(var360):
-                                    rpKey = var360;
-                                case Talisman(var361):
-                                    rpKey = var361;
-                                case BagItem(var362):
-                                    rpKey = var362;
-                                case __D_Passive:
-                                    rpKey = null;
-                                case Consumable(var364):
-                                    rpKey = var364;
-                                case PreciousLoot(var365):
-                                    rpKey = var365;
-                                case Meta(var366):
-                                    rpKey = var366;
-                                case Perk(var367):
-                                    rpKey = var367;
-                                case Skin(var368):
-                                    rpKey = var368;
-                                case Head(var369):
-                                    rpKey = var369;
-                                case Aspect(var370):
-                                    rpKey = var370;
-                                case BossRushStatueUnlock(var371):
-                                    rpKey = var371;
-                            }
+                            rpKey = ii4.getKindId();
                             var byId7: haxe.ds.StringMap<Dynamic> = dataItem6.byId;
                             ii4._itemData = byId7.get(rpKey);
                         }
@@ -1406,35 +1151,7 @@ class Skill extends h2d.Layers {
                         if (ii5._itemData == null) {
                             var rpKey:String;
                             var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            var kind9: tool.InventItemKind = ii5.kind;
-                            switch (kind9) {
-                                case Weapon(enumParam901):
-                                    rpKey = enumParam901;
-                                case Active(enumParam902):
-                                    rpKey = enumParam902;
-                                case Talisman(enumParam903):
-                                    rpKey = enumParam903;
-                                case BagItem(enumParam904):
-                                    rpKey = enumParam904;
-                                case __D_Passive:
-                                    rpKey = null;
-                                case Consumable(enumParam905):
-                                    rpKey = enumParam905;
-                                case PreciousLoot(enumParam906):
-                                    rpKey = enumParam906;
-                                case Meta(enumParam907):
-                                    rpKey = enumParam907;
-                                case Perk(enumParam908):
-                                    rpKey = enumParam908;
-                                case Skin(enumParam909):
-                                    rpKey = enumParam909;
-                                case Head(enumParam910):
-                                    rpKey = enumParam910;
-                                case Aspect(enumParam911):
-                                    rpKey = enumParam911;
-                                case BossRushStatueUnlock(enumParam912):
-                                    rpKey = enumParam912;
-                            }
+                            rpKey = ii5.getKindId();
                             var byId8: haxe.ds.StringMap<Dynamic> = dataItem7.byId;
                             ii5._itemData = byId8.get(rpKey);
                         }
@@ -1442,35 +1159,7 @@ class Skill extends h2d.Layers {
                             if (ii5._itemData == null) {
                                 var rpKey:String;
                                 var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                var kind10: tool.InventItemKind = ii5.kind;
-                                switch (kind10) {
-                                    case Weapon(enumParam913):
-                                        rpKey = enumParam913;
-                                    case Active(enumParam914):
-                                        rpKey = enumParam914;
-                                    case Talisman(enumParam915):
-                                        rpKey = enumParam915;
-                                    case BagItem(enumParam916):
-                                        rpKey = enumParam916;
-                                    case __D_Passive:
-                                        rpKey = null;
-                                    case Consumable(enumParam917):
-                                        rpKey = enumParam917;
-                                    case PreciousLoot(enumParam918):
-                                        rpKey = enumParam918;
-                                    case Meta(enumParam919):
-                                        rpKey = enumParam919;
-                                    case Perk(enumParam920):
-                                        rpKey = enumParam920;
-                                    case Skin(enumParam921):
-                                        rpKey = enumParam921;
-                                    case Head(enumParam922):
-                                        rpKey = enumParam922;
-                                    case Aspect(enumParam923):
-                                        rpKey = enumParam923;
-                                    case BossRushStatueUnlock(enumParam924):
-                                        rpKey = enumParam924;
-                                }
+                                rpKey = ii5.getKindId();
                                 var byId9: haxe.ds.StringMap<Dynamic> = dataItem8.byId;
                                 ii5._itemData = byId9.get(rpKey);
                             }
@@ -1545,35 +1234,7 @@ class Skill extends h2d.Layers {
                     if (ii6._itemData == null) {
                         var rpKey:String;
                         var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var kind11: tool.InventItemKind = ii6.kind;
-                        switch (kind11) {
-                            case Weapon(var582):
-                                rpKey = var582;
-                            case Active(var583):
-                                rpKey = var583;
-                            case Talisman(var584):
-                                rpKey = var584;
-                            case BagItem(var585):
-                                rpKey = var585;
-                            case __D_Passive:
-                                rpKey = null;
-                            case Consumable(var587):
-                                rpKey = var587;
-                            case PreciousLoot(var588):
-                                rpKey = var588;
-                            case Meta(var589):
-                                rpKey = var589;
-                            case Perk(var590):
-                                rpKey = var590;
-                            case Skin(var591):
-                                rpKey = var591;
-                            case Head(var592):
-                                rpKey = var592;
-                            case Aspect(var593):
-                                rpKey = var593;
-                            case BossRushStatueUnlock(var594):
-                                rpKey = var594;
-                        }
+                        rpKey = ii6.getKindId();
                         var byId10: haxe.ds.StringMap<Dynamic> = dataItem9.byId;
                         ii6._itemData = byId10.get(rpKey);
                     }
@@ -1582,35 +1243,7 @@ class Skill extends h2d.Layers {
                         if (ii6._itemData == null) {
                             var rpKey:String;
                             var dataItem10: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            var kind12: tool.InventItemKind = ii6.kind;
-                            switch (kind12) {
-                                case Weapon(var604):
-                                    rpKey = var604;
-                                case Active(var605):
-                                    rpKey = var605;
-                                case Talisman(var606):
-                                    rpKey = var606;
-                                case BagItem(var607):
-                                    rpKey = var607;
-                                case __D_Passive:
-                                    rpKey = null;
-                                case Consumable(var609):
-                                    rpKey = var609;
-                                case PreciousLoot(var610):
-                                    rpKey = var610;
-                                case Meta(var611):
-                                    rpKey = var611;
-                                case Perk(var612):
-                                    rpKey = var612;
-                                case Skin(var613):
-                                    rpKey = var613;
-                                case Head(var614):
-                                    rpKey = var614;
-                                case Aspect(var615):
-                                    rpKey = var615;
-                                case BossRushStatueUnlock(var616):
-                                    rpKey = var616;
-                            }
+                            rpKey = ii6.getKindId();
                             var byId11: haxe.ds.StringMap<Dynamic> = dataItem10.byId;
                             ii6._itemData = byId11.get(rpKey);
                         }
@@ -1628,35 +1261,7 @@ class Skill extends h2d.Layers {
                         if (ii7._itemData == null) {
                             var rpKey:String;
                             var dataItem11: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            var kind13: tool.InventItemKind = ii7.kind;
-                            switch (kind13) {
-                                case Weapon(enumParam925):
-                                    rpKey = enumParam925;
-                                case Active(enumParam926):
-                                    rpKey = enumParam926;
-                                case Talisman(enumParam927):
-                                    rpKey = enumParam927;
-                                case BagItem(enumParam928):
-                                    rpKey = enumParam928;
-                                case __D_Passive:
-                                    rpKey = null;
-                                case Consumable(enumParam929):
-                                    rpKey = enumParam929;
-                                case PreciousLoot(enumParam930):
-                                    rpKey = enumParam930;
-                                case Meta(enumParam931):
-                                    rpKey = enumParam931;
-                                case Perk(enumParam932):
-                                    rpKey = enumParam932;
-                                case Skin(enumParam933):
-                                    rpKey = enumParam933;
-                                case Head(enumParam934):
-                                    rpKey = enumParam934;
-                                case Aspect(enumParam935):
-                                    rpKey = enumParam935;
-                                case BossRushStatueUnlock(enumParam936):
-                                    rpKey = enumParam936;
-                            }
+                            rpKey = ii7.getKindId();
                             var byId12: haxe.ds.StringMap<Dynamic> = dataItem11.byId;
                             ii7._itemData = byId12.get(rpKey);
                         }
@@ -1664,35 +1269,7 @@ class Skill extends h2d.Layers {
                             if (ii7._itemData == null) {
                                 var rpKey:String;
                                 var dataItem12: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                var kind14: tool.InventItemKind = ii7.kind;
-                                switch (kind14) {
-                                    case Weapon(enumParam937):
-                                        rpKey = enumParam937;
-                                    case Active(enumParam938):
-                                        rpKey = enumParam938;
-                                    case Talisman(enumParam939):
-                                        rpKey = enumParam939;
-                                    case BagItem(enumParam940):
-                                        rpKey = enumParam940;
-                                    case __D_Passive:
-                                        rpKey = null;
-                                    case Consumable(enumParam941):
-                                        rpKey = enumParam941;
-                                    case PreciousLoot(enumParam942):
-                                        rpKey = enumParam942;
-                                    case Meta(enumParam943):
-                                        rpKey = enumParam943;
-                                    case Perk(enumParam944):
-                                        rpKey = enumParam944;
-                                    case Skin(enumParam945):
-                                        rpKey = enumParam945;
-                                    case Head(enumParam946):
-                                        rpKey = enumParam946;
-                                    case Aspect(enumParam947):
-                                        rpKey = enumParam947;
-                                    case BossRushStatueUnlock(enumParam948):
-                                        rpKey = enumParam948;
-                                }
+                                rpKey = ii7.getKindId();
                                 var byId13: haxe.ds.StringMap<Dynamic> = dataItem12.byId;
                                 ii7._itemData = byId13.get(rpKey);
                             }
@@ -1713,37 +1290,7 @@ class Skill extends h2d.Layers {
             if (i == null) {
                 this.setIcon(null);
             } else {
-                var enumParam2: String;
-                var iKind2: tool.InventItemKind = i.kind;
-                switch (iKind2) {
-                    case Weapon(enumParam949):
-                        enumParam2 = enumParam949;
-                    case Active(enumParam950):
-                        enumParam2 = enumParam950;
-                    case Talisman(enumParam951):
-                        enumParam2 = enumParam951;
-                    case BagItem(enumParam952):
-                        enumParam2 = enumParam952;
-                    case __D_Passive:
-                        enumParam2 = null;
-                    case Consumable(enumParam953):
-                        enumParam2 = enumParam953;
-                    case PreciousLoot(enumParam954):
-                        enumParam2 = enumParam954;
-                    case Meta(enumParam955):
-                        enumParam2 = enumParam955;
-                    case Perk(enumParam956):
-                        enumParam2 = enumParam956;
-                    case Skin(enumParam957):
-                        enumParam2 = enumParam957;
-                    case Head(enumParam958):
-                        enumParam2 = enumParam958;
-                    case Aspect(enumParam959):
-                        enumParam2 = enumParam959;
-                    case BossRushStatueUnlock(enumParam960):
-                        enumParam2 = enumParam960;
-                }
-                this.setItemIcon(enumParam2);
+                this.setItemIcon(i.getKindId());
             }
             this.setUpgradeLevel(i.getUpgradeLevel());
             if (this.showTierIcon && Main.ME.options.tierIcons) {
@@ -1753,66 +1300,9 @@ class Skill extends h2d.Layers {
             }
         } else {
                 var str:String; var enumParam:String;
-            var iKind3: tool.InventItemKind = i.kind;
-            switch (iKind3) {
-                case Weapon(var700):
-                    str = var700;
-                case Active(var701):
-                    str = var701;
-                case Talisman(var702):
-                    str = var702;
-                case BagItem(var703):
-                    str = var703;
-                case __D_Passive:
-                    str = null;
-                case Consumable(var705):
-                    str = var705;
-                case PreciousLoot(var706):
-                    str = var706;
-                case Meta(var707):
-                    str = var707;
-                case Perk(var708):
-                    str = var708;
-                case Skin(var709):
-                    str = var709;
-                case Head(var710):
-                    str = var710;
-                case Aspect(var711):
-                    str = var711;
-                case BossRushStatueUnlock(var712):
-                    str = var712;
-            }
+            str = i.getKindId();
                 var enumParam:String;
-            var iiKind2: tool.InventItemKind = this.ii.kind;
-            switch (iiKind2) {
-                case Weapon(enumParam961):
-                    enumParam = enumParam961;
-                case Active(enumParam962):
-                    enumParam = enumParam962;
-                case Talisman(enumParam963):
-                    enumParam = enumParam963;
-                case BagItem(enumParam964):
-                    enumParam = enumParam964;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam965):
-                    enumParam = enumParam965;
-                case PreciousLoot(enumParam966):
-                    enumParam = enumParam966;
-                case Meta(enumParam967):
-                    enumParam = enumParam967;
-                case Perk(enumParam968):
-                    enumParam = enumParam968;
-                case Skin(enumParam969):
-                    enumParam = enumParam969;
-                case Head(enumParam970):
-                    enumParam = enumParam970;
-                case Aspect(enumParam971):
-                    enumParam = enumParam971;
-                case BossRushStatueUnlock(enumParam972):
-                    enumParam = enumParam972;
-            }
-            if (str == enumParam) {
+            if (str == this.ii.getKindId()) {
                 this.setBgColors(i, false);
                 this.setUpgradeLevel(i.getUpgradeLevel());
                 this.ii = i;
@@ -1828,35 +1318,7 @@ class Skill extends h2d.Layers {
                         if (ii8._itemData == null) {
                         var rpKey:String;
                             var dataItem13: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            var kind3: tool.InventItemKind = ii8.kind;
-                            switch (kind3) {
-                                case Weapon(var757):
-                                    rpKey = var757;
-                                case Active(var758):
-                                    rpKey = var758;
-                                case Talisman(var759):
-                                    rpKey = var759;
-                                case BagItem(var760):
-                                    rpKey = var760;
-                                case __D_Passive:
-                                    rpKey = null;
-                                case Consumable(var762):
-                                    rpKey = var762;
-                                case PreciousLoot(var763):
-                                    rpKey = var763;
-                                case Meta(var764):
-                                    rpKey = var764;
-                                case Perk(var765):
-                                    rpKey = var765;
-                                case Skin(var766):
-                                    rpKey = var766;
-                                case Head(var767):
-                                    rpKey = var767;
-                                case Aspect(var768):
-                                    rpKey = var768;
-                                case BossRushStatueUnlock(var769):
-                                    rpKey = var769;
-                            }
+                            rpKey = ii8.getKindId();
                             var byId14: haxe.ds.StringMap<Dynamic> = dataItem13.byId;
                             ii8._itemData = byId14.get(rpKey);
                         }
@@ -1865,35 +1327,7 @@ class Skill extends h2d.Layers {
                             if (ii8._itemData == null) {
                         var rpKey:String;
                                 var dataItem14: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                var kind15: tool.InventItemKind = ii8.kind;
-                                switch (kind15) {
-                                    case Weapon(var780):
-                                        rpKey = var780;
-                                    case Active(var781):
-                                        rpKey = var781;
-                                    case Talisman(var782):
-                                        rpKey = var782;
-                                    case BagItem(var783):
-                                        rpKey = var783;
-                                    case __D_Passive:
-                                        rpKey = null;
-                                    case Consumable(var785):
-                                        rpKey = var785;
-                                    case PreciousLoot(var786):
-                                        rpKey = var786;
-                                    case Meta(var787):
-                                        rpKey = var787;
-                                    case Perk(var788):
-                                        rpKey = var788;
-                                    case Skin(var789):
-                                        rpKey = var789;
-                                    case Head(var790):
-                                        rpKey = var790;
-                                    case Aspect(var791):
-                                        rpKey = var791;
-                                    case BossRushStatueUnlock(var792):
-                                        rpKey = var792;
-                                }
+                                rpKey = ii8.getKindId();
                                 var byId15: haxe.ds.StringMap<Dynamic> = dataItem14.byId;
                                 ii8._itemData = byId15.get(rpKey);
                             }
@@ -1911,35 +1345,7 @@ class Skill extends h2d.Layers {
                             if (ii9._itemData == null) {
                         var rpKey:String;
                                 var dataItem15: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                var kind16: tool.InventItemKind = ii9.kind;
-                                switch (kind16) {
-                                    case Weapon(enumParam973):
-                                        rpKey = enumParam973;
-                                    case Active(enumParam974):
-                                        rpKey = enumParam974;
-                                    case Talisman(enumParam975):
-                                        rpKey = enumParam975;
-                                    case BagItem(enumParam976):
-                                        rpKey = enumParam976;
-                                    case __D_Passive:
-                                        rpKey = null;
-                                    case Consumable(enumParam977):
-                                        rpKey = enumParam977;
-                                    case PreciousLoot(enumParam978):
-                                        rpKey = enumParam978;
-                                    case Meta(enumParam979):
-                                        rpKey = enumParam979;
-                                    case Perk(enumParam980):
-                                        rpKey = enumParam980;
-                                    case Skin(enumParam981):
-                                        rpKey = enumParam981;
-                                    case Head(enumParam982):
-                                        rpKey = enumParam982;
-                                    case Aspect(enumParam983):
-                                        rpKey = enumParam983;
-                                    case BossRushStatueUnlock(enumParam984):
-                                        rpKey = enumParam984;
-                                }
+                                rpKey = ii9.getKindId();
                                 var byId16: haxe.ds.StringMap<Dynamic> = dataItem15.byId;
                                 ii9._itemData = byId16.get(rpKey);
                             }
@@ -1947,35 +1353,7 @@ class Skill extends h2d.Layers {
                                 if (ii9._itemData == null) {
                         var rpKey:String;
                                     var dataItem16: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                    var kind17: tool.InventItemKind = ii9.kind;
-                                    switch (kind17) {
-                                        case Weapon(enumParam985):
-                                            rpKey = enumParam985;
-                                        case Active(enumParam986):
-                                            rpKey = enumParam986;
-                                        case Talisman(enumParam987):
-                                            rpKey = enumParam987;
-                                        case BagItem(enumParam988):
-                                            rpKey = enumParam988;
-                                        case __D_Passive:
-                                            rpKey = null;
-                                        case Consumable(enumParam989):
-                                            rpKey = enumParam989;
-                                        case PreciousLoot(enumParam990):
-                                            rpKey = enumParam990;
-                                        case Meta(enumParam991):
-                                            rpKey = enumParam991;
-                                        case Perk(enumParam992):
-                                            rpKey = enumParam992;
-                                        case Skin(enumParam993):
-                                            rpKey = enumParam993;
-                                        case Head(enumParam994):
-                                            rpKey = enumParam994;
-                                        case Aspect(enumParam995):
-                                            rpKey = enumParam995;
-                                        case BossRushStatueUnlock(enumParam996):
-                                            rpKey = enumParam996;
-                                    }
+                                    rpKey = ii9.getKindId();
                                     var byId17: haxe.ds.StringMap<Dynamic> = dataItem16.byId;
                                     ii9._itemData = byId17.get(rpKey);
                                 }

@@ -23,44 +23,10 @@ class HolyRain extends Entity {
     public var sbRain: HSpriteBatch;
 
     public function new(parent: Entity, item: tool.InventItem, lvl: pr.Level) {
-        var enumParam: String;
         super(lvl, parent.cx, parent.cy);
         this.item = item;
         this.parent = parent;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var itemKind: tool.InventItemKind = item.kind;
-            switch (itemKind) {
-                case Weapon(enumParam107):
-                    enumParam = enumParam107;
-                case Active(enumParam108):
-                    enumParam = enumParam108;
-                case Talisman(enumParam109):
-                    enumParam = enumParam109;
-                case BagItem(enumParam110):
-                    enumParam = enumParam110;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam111):
-                    enumParam = enumParam111;
-                case PreciousLoot(enumParam112):
-                    enumParam = enumParam112;
-                case Meta(enumParam113):
-                    enumParam = enumParam113;
-                case Perk(enumParam114):
-                    enumParam = enumParam114;
-                case Skin(enumParam115):
-                    enumParam = enumParam115;
-                case Head(enumParam116):
-                    enumParam = enumParam116;
-                case Aspect(enumParam117):
-                    enumParam = enumParam117;
-                case BossRushStatueUnlock(enumParam118):
-                    enumParam = enumParam118;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var itemInf: Rows.ItemRow2 = (cast item._itemData);
+        var itemInf: Rows.ItemRow2 = (cast item.getItemData());
         super.set_team(parent._team);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(52428800, cast(itemInf.props.duration, Float) * this.cd.baseFps, false);
@@ -85,45 +51,10 @@ class HolyRain extends Entity {
     }
 
     public override function init(): Void {
-        var enumParam: String;
 
-        var fn: ((Float) -> Void);
         super.init();
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            switch (kind) {
-                case Weapon(enumParam156):
-                    enumParam = enumParam156;
-                case Active(enumParam157):
-                    enumParam = enumParam157;
-                case Talisman(enumParam158):
-                    enumParam = enumParam158;
-                case BagItem(enumParam159):
-                    enumParam = enumParam159;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam160):
-                    enumParam = enumParam160;
-                case PreciousLoot(enumParam161):
-                    enumParam = enumParam161;
-                case Meta(enumParam162):
-                    enumParam = enumParam162;
-                case Perk(enumParam163):
-                    enumParam = enumParam163;
-                case Skin(enumParam164):
-                    enumParam = enumParam164;
-                case Head(enumParam165):
-                    enumParam = enumParam165;
-                case Aspect(enumParam166):
-                    enumParam = enumParam166;
-                case BossRushStatueUnlock(enumParam167):
-                    enumParam = enumParam167;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var itemInf: Rows.ItemRow2 = (cast item._itemData);
+        var itemInf: Rows.ItemRow2 = (cast item.getItemData());
         this.tickRate = cast(itemInf.props.tick, Float) * cast((cast Data.affix.byId.get("ItemCrash") : Rows.AffixRow).props.multiplier, Float);
         super.createLight(1129841, 2.0, cast(itemInf.props.height, Float) * 1.5, 0.75);
         if (this._level.map.infos.props.biomeType == 1) {
@@ -148,43 +79,9 @@ class HolyRain extends Entity {
     }
 
     public override function initGfx(): Void {
-        var enumParam: String;
         super.initGfx();
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            switch (kind) {
-                case Weapon(enumParam27):
-                    enumParam = enumParam27;
-                case Active(enumParam28):
-                    enumParam = enumParam28;
-                case Talisman(enumParam29):
-                    enumParam = enumParam29;
-                case BagItem(enumParam30):
-                    enumParam = enumParam30;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam31):
-                    enumParam = enumParam31;
-                case PreciousLoot(enumParam32):
-                    enumParam = enumParam32;
-                case Meta(enumParam33):
-                    enumParam = enumParam33;
-                case Perk(enumParam34):
-                    enumParam = enumParam34;
-                case Skin(enumParam35):
-                    enumParam = enumParam35;
-                case Head(enumParam36):
-                    enumParam = enumParam36;
-                case Aspect(enumParam37):
-                    enumParam = enumParam37;
-                case BossRushStatueUnlock(enumParam38):
-                    enumParam = enumParam38;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var itemInf: Rows.ItemRow2 = (cast item._itemData);
+        var itemInf: Rows.ItemRow2 = (cast item.getItemData());
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -203,7 +100,6 @@ class HolyRain extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var enumParam: String;
         var eCd: tool.Cooldown;
         var value: Float;
         var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
@@ -214,40 +110,7 @@ class HolyRain extends Entity {
             return;
         }
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            switch (kind) {
-                case Weapon(enumParam119):
-                    enumParam = enumParam119;
-                case Active(enumParam120):
-                    enumParam = enumParam120;
-                case Talisman(enumParam121):
-                    enumParam = enumParam121;
-                case BagItem(enumParam122):
-                    enumParam = enumParam122;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam123):
-                    enumParam = enumParam123;
-                case PreciousLoot(enumParam124):
-                    enumParam = enumParam124;
-                case Meta(enumParam125):
-                    enumParam = enumParam125;
-                case Perk(enumParam126):
-                    enumParam = enumParam126;
-                case Skin(enumParam127):
-                    enumParam = enumParam127;
-                case Head(enumParam128):
-                    enumParam = enumParam128;
-                case Aspect(enumParam129):
-                    enumParam = enumParam129;
-                case BossRushStatueUnlock(enumParam130):
-                    enumParam = enumParam130;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var itemInf: Rows.ItemRow2 = (cast item._itemData);
+        var itemInf: Rows.ItemRow2 = (cast item.getItemData());
         this._level.fx.holyRain(this.sbRain, 742292);
         var area: tool.Area = new tool.Area(720.0, cast 480);
         area.setRelativePos(this, 0.0, 0.0);

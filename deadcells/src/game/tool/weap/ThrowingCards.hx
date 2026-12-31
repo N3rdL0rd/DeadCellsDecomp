@@ -92,43 +92,7 @@ class ThrowingCards extends tool.Cooldown.Weapon {
                     n2++;
                     var item: tool.InventItem;
                     item = this.item;
-                    if (item._itemData == null) {
-                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem = Data.item;
-                        var kind: tool.InventItemKind;
-                        kind = item.kind;
-                        var enumParam: String;
-                        switch (kind) {
-                            case Weapon(enumParam296):
-                                enumParam = enumParam296;
-                            case Active(enumParam297):
-                                enumParam = enumParam297;
-                            case Talisman(enumParam298):
-                                enumParam = enumParam298;
-                            case BagItem(enumParam299):
-                                enumParam = enumParam299;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam300):
-                                enumParam = enumParam300;
-                            case PreciousLoot(enumParam301):
-                                enumParam = enumParam301;
-                            case Meta(enumParam302):
-                                enumParam = enumParam302;
-                            case Perk(enumParam303):
-                                enumParam = enumParam303;
-                            case Skin(enumParam304):
-                                enumParam = enumParam304;
-                            case Head(enumParam305):
-                                enumParam = enumParam305;
-                            case Aspect(enumParam306):
-                                enumParam = enumParam306;
-                            case BossRushStatueUnlock(enumParam307):
-                                enumParam = enumParam307;
-                        }
-                        item._itemData = dataItem.byId.get(enumParam);
-                    }
-                    var inf = item._itemData;
+                    var inf = item.getItemData();
                     var atk: tool.atk.AttackData;
                     atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                     var owner3: en.Hero;
@@ -196,41 +160,7 @@ class ThrowingCards extends tool.Cooldown.Weapon {
 
     public function createCardBullet(ang: Float): en.bu.Card {
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            var enumParam: String;
-            switch (kind) {
-                case Weapon(enumParam61):
-                    enumParam = enumParam61;
-                case Active(enumParam62):
-                    enumParam = enumParam62;
-                case Talisman(enumParam63):
-                    enumParam = enumParam63;
-                case BagItem(enumParam64):
-                    enumParam = enumParam64;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam65):
-                    enumParam = enumParam65;
-                case PreciousLoot(enumParam66):
-                    enumParam = enumParam66;
-                case Meta(enumParam67):
-                    enumParam = enumParam67;
-                case Perk(enumParam68):
-                    enumParam = enumParam68;
-                case Skin(enumParam69):
-                    enumParam = enumParam69;
-                case Head(enumParam70):
-                    enumParam = enumParam70;
-                case Aspect(enumParam71):
-                    enumParam = enumParam71;
-                case BossRushStatueUnlock(enumParam72):
-                    enumParam = enumParam72;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var inf: Rows.ItemRow2 = item._itemData;
+        var inf: Rows.ItemRow2 = item.getItemData();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var b: en.bu.Card = new en.bu.Card(this.owner, atk, ang, 1.2 + Math.random() * 0.10000000000000009, false);
         b.init();

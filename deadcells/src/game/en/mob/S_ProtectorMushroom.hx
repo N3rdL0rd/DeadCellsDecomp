@@ -1350,7 +1350,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
 
     public function triggerSacrifice(): Void {
         var enumParam: String;
-        var itemToRemoveKind2: tool.InventItemKind;
         var flag: Bool;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38784) : Array<en.inter.npc.TickPriest>)) {
             e.reactToSacrifice();
@@ -1358,67 +1357,10 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var hero: en.Hero = (cast this.parent : en.Hero);
         var itemToRemove: tool.InventItem = hero.inventory.getByPermanentId(this.item.permanentId);
         if (itemToRemove != null) {
-            var itemToRemoveKind: tool.InventItemKind = itemToRemove.kind;
-            switch (itemToRemoveKind) {
-                case Weapon(enumParam58):
-                    enumParam = enumParam58;
-                case Active(enumParam59):
-                    enumParam = enumParam59;
-                case Talisman(enumParam60):
-                    enumParam = enumParam60;
-                case BagItem(enumParam61):
-                    enumParam = enumParam61;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam62):
-                    enumParam = enumParam62;
-                case PreciousLoot(enumParam63):
-                    enumParam = enumParam63;
-                case Meta(enumParam64):
-                    enumParam = enumParam64;
-                case Perk(enumParam65):
-                    enumParam = enumParam65;
-                case Skin(enumParam66):
-                    enumParam = enumParam66;
-                case Head(enumParam67):
-                    enumParam = enumParam67;
-                case Aspect(enumParam68):
-                    enumParam = enumParam68;
-                case BossRushStatueUnlock(enumParam69):
-                    enumParam = enumParam69;
-            }
+            enumParam = itemToRemove.getKindId();
             var enumParam2: String = "SpawnFriendlyHardy";
             if (enumParam != "SpawnFriendlyHardy") {
-                itemToRemoveKind2 = itemToRemove.kind;
-                switch (itemToRemoveKind2) {
-                    case Weapon(enumParam70):
-                        enumParam2 = enumParam70;
-                    case Active(enumParam71):
-                        enumParam2 = enumParam71;
-                    case Talisman(enumParam72):
-                        enumParam2 = enumParam72;
-                    case BagItem(enumParam73):
-                        enumParam2 = enumParam73;
-                    case __D_Passive:
-                        enumParam2 = null;
-                    case Consumable(enumParam74):
-                        enumParam2 = enumParam74;
-                    case PreciousLoot(enumParam75):
-                        enumParam2 = enumParam75;
-                    case Meta(enumParam76):
-                        enumParam2 = enumParam76;
-                    case Perk(enumParam77):
-                        enumParam2 = enumParam77;
-                    case Skin(enumParam78):
-                        enumParam2 = enumParam78;
-                    case Head(enumParam79):
-                        enumParam2 = enumParam79;
-                    case Aspect(enumParam80):
-                        enumParam2 = enumParam80;
-                    case BossRushStatueUnlock(enumParam81):
-                        enumParam2 = enumParam81;
-                }
-                flag = enumParam2 == "ExplodeFriendlyHardy";
+                flag = itemToRemove.getKindId() == "ExplodeFriendlyHardy";
             } else {
                 flag = true;
             }

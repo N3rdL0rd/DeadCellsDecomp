@@ -24,55 +24,32 @@ class Decoy extends en.Mob {
     public function new(owner: Entity, g: en.Grenade, i: tool.InventItem) {
         var probeFlag: Bool = false;
         var omitted: Null<Int> = null;
-        var enumParam: String;
         var e: tool.Team.TeamIterator;
         var flag: Bool;
         var levelMap: LevelMap;
         var flag2: Bool;
         var levelMap2: LevelMap;
-        var flag3: Bool;
         var levelMap3: LevelMap;
         var flag4: Bool;
         var levelMap4: LevelMap;
         var flag5: Bool;
-        var n: Int;
         var levelMap5: LevelMap;
-        var flag6: Bool;
         var levelMap6: LevelMap;
         var flag7: Bool;
         var levelMap7: LevelMap;
-        var wid9: Int;
         var flag8: Bool;
-        var fastSpots3: Array<SpotFlags>;
-        var n2: Int;
         var flag9: Bool;
-        var n3: Int;
         var levelMap8: LevelMap;
-        var wid4: Int;
-        var flag10: Bool;
-        var wid10: Int;
         var levelMap9: LevelMap;
         var flag11: Bool;
         var levelMap10: LevelMap;
-        var wid11: Int;
         var flag12: Bool;
-        var fastSpots4: Array<SpotFlags>;
-        var n4: Int;
-        var n5: Int;
         var levelMap11: LevelMap;
-        var wid12: Int;
-        var flag13: Bool;
-        var wid13: Int;
         var levelMap12: LevelMap;
         var flag14: Bool;
         var levelMap13: LevelMap;
-        var wid14: Int;
         var flag15: Bool;
-        var fastSpots5: Array<SpotFlags>;
-        var n8: Int;
         var isPositionEmptyWithoutOneWay: ((Int, Int) -> Bool);
-        var n9: Int;
-        var n10: Int;
         var dir: Int;
         var tier: Int = owner.getRelevantTierFor(i);
         super(owner._level, g.cx, g.cy, "Decoy", tier, tier);
@@ -96,40 +73,7 @@ class Decoy extends en.Mob {
         var cd3: tool.Cooldown = this.cd;
         var cd4: tool.Cooldown = this.cd;
         var item2: tool.InventItem = this.item;
-        if (item2._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item2.kind;
-            switch (kind2) {
-                case Weapon(enumParam884):
-                    enumParam = enumParam884;
-                case Active(enumParam885):
-                    enumParam = enumParam885;
-                case Talisman(enumParam886):
-                    enumParam = enumParam886;
-                case BagItem(enumParam887):
-                    enumParam = enumParam887;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam888):
-                    enumParam = enumParam888;
-                case PreciousLoot(enumParam889):
-                    enumParam = enumParam889;
-                case Meta(enumParam890):
-                    enumParam = enumParam890;
-                case Perk(enumParam891):
-                    enumParam = enumParam891;
-                case Skin(enumParam892):
-                    enumParam = enumParam892;
-                case Head(enumParam893):
-                    enumParam = enumParam893;
-                case Aspect(enumParam894):
-                    enumParam = enumParam894;
-                case BossRushStatueUnlock(enumParam895):
-                    enumParam = enumParam895;
-            }
-            item2._itemData = dataItem.byId.get(enumParam);
-        }
-        cd3._setF(132120576, cast(item2._itemData.props.duration, Float) * cd4.baseFps, false);
+        cd3._setF(132120576, cast(item2.getItemData().props.duration, Float) * cd4.baseFps, false);
         this.isAlwaysUpdated = true;
         var value2: Null<Float> = 0.2;
         var value: Null<Float> = 0.3;
@@ -142,40 +86,7 @@ class Decoy extends en.Mob {
         this._level.fx.customMask(10204360, cast(value2, Float), 0.04, cast(value, Float), cast(value, Float) * 1.5, null);
         this._level.fx.smokeBomb((owner.cx + owner.xr) * 24.0, (owner.cy + owner.yr) * 24.0 - owner.hei * 0.5, 72.0, 10204360, null, null);
         var item3: tool.InventItem = this.item;
-        if (item3._itemData == null) {
-            var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind3: tool.InventItemKind = item3.kind;
-            switch (kind3) {
-                case Weapon(enumParam896):
-                    enumParam = enumParam896;
-                case Active(enumParam897):
-                    enumParam = enumParam897;
-                case Talisman(enumParam898):
-                    enumParam = enumParam898;
-                case BagItem(enumParam899):
-                    enumParam = enumParam899;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam900):
-                    enumParam = enumParam900;
-                case PreciousLoot(enumParam901):
-                    enumParam = enumParam901;
-                case Meta(enumParam902):
-                    enumParam = enumParam902;
-                case Perk(enumParam903):
-                    enumParam = enumParam903;
-                case Skin(enumParam904):
-                    enumParam = enumParam904;
-                case Head(enumParam905):
-                    enumParam = enumParam905;
-                case Aspect(enumParam906):
-                    enumParam = enumParam906;
-                case BossRushStatueUnlock(enumParam907):
-                    enumParam = enumParam907;
-            }
-            item3._itemData = dataItem2.byId.get(enumParam);
-        }
-        owner.setAffectS(48, cast(item3._itemData.props.duration, Float));
+        owner.setAffectS(48, cast(item3.getItemData().props.duration, Float));
         this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_dummy_pop.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 7928) : Array<en.mob.Decoy>)) {
             if (e != this) {

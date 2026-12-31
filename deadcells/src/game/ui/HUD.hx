@@ -629,78 +629,9 @@ class HUD extends Process {
     }
 
     public function showCanBeEquippedHighlightFor(item: tool.InventItem): Void {
-        var enumParam: String;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var itemKind2: tool.InventItemKind;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var itemKind: tool.InventItemKind = item.kind;
-            switch (itemKind) {
-                case Weapon(enumParam91):
-                    enumParam = enumParam91;
-                case Active(enumParam92):
-                    enumParam = enumParam92;
-                case Talisman(enumParam93):
-                    enumParam = enumParam93;
-                case BagItem(enumParam94):
-                    enumParam = enumParam94;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam95):
-                    enumParam = enumParam95;
-                case PreciousLoot(enumParam96):
-                    enumParam = enumParam96;
-                case Meta(enumParam97):
-                    enumParam = enumParam97;
-                case Perk(enumParam98):
-                    enumParam = enumParam98;
-                case Skin(enumParam99):
-                    enumParam = enumParam99;
-                case Head(enumParam100):
-                    enumParam = enumParam100;
-                case Aspect(enumParam101):
-                    enumParam = enumParam101;
-                case BossRushStatueUnlock(enumParam102):
-                    enumParam = enumParam102;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var itemData: Rows.ItemRow2 = (cast item._itemData);
+        var itemData: Rows.ItemRow2 = (cast item.getItemData());
         if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
-            if (item._itemData == null) {
-                dataItem2 = Data.item;
-                itemKind2 = item.kind;
-                switch (itemKind2) {
-                    case Weapon(enumParam103):
-                        enumParam = enumParam103;
-                    case Active(enumParam104):
-                        enumParam = enumParam104;
-                    case Talisman(enumParam105):
-                        enumParam = enumParam105;
-                    case BagItem(enumParam106):
-                        enumParam = enumParam106;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam107):
-                        enumParam = enumParam107;
-                    case PreciousLoot(enumParam108):
-                        enumParam = enumParam108;
-                    case Meta(enumParam109):
-                        enumParam = enumParam109;
-                    case Perk(enumParam110):
-                        enumParam = enumParam110;
-                    case Skin(enumParam111):
-                        enumParam = enumParam111;
-                    case Head(enumParam112):
-                        enumParam = enumParam112;
-                    case Aspect(enumParam113):
-                        enumParam = enumParam113;
-                    case BossRushStatueUnlock(enumParam114):
-                        enumParam = enumParam114;
-                }
-                item._itemData = dataItem2.byId.get(enumParam);
-            }
-            var itemData2: Rows.ItemRow2 = (cast item._itemData);
+            var itemData2: Rows.ItemRow2 = (cast item.getItemData());
             if (itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3) {
                 for (skill in this.skillPowers) {
                     skill.showCanBeEquippedHighlight();
@@ -1679,7 +1610,6 @@ class HUD extends Process {
             var kind3: tool.InventItemKind;
             var get3: Rows.ItemRow2;
             var flag: Bool;
-            var inventItem: tool.InventItem;
             if (item._itemData == null) {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                 var kind2: tool.InventItemKind = item.kind;
@@ -1764,31 +1694,18 @@ class HUD extends Process {
             }
         };
         _tween.onEnd = function():Void {
-            var enumParam2: String;
             var flag2: Bool;
-            var kind5: tool.InventItemKind;
             var inventoryItem: tool.InventItem;
-            var kind6: tool.InventItemKind;
             var flag3: Bool;
-            var kind7: tool.InventItemKind;
             var inventoryItem2: tool.InventItem;
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind8: tool.InventItemKind;
             var enumParam3: String;
             var enumParam4: String;
             var kind9: tool.InventItemKind;
-            var game: pr.Game;
-            var gameHero: en.Hero;
-            var kind4: tool.InventItemKind;
             var hasPerkCooldownFor: Bool;
-            var value2: Float;
-            var perkStock3: h2d.Flow;
-            var perkStock2: h2d.Flow;
-            var n: Null<Int>;
             var inventoryItem3: tool.InventItem;
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-            var kind10: tool.InventItemKind;
-            var kind11: tool.InventItemKind;
             if (targetSkill != null) {
                 targetSkill.highlight();
                 var mainTier: String = this.game.hero.inventory.getMainTier(false);
@@ -1823,70 +1740,12 @@ class HUD extends Process {
                                     inventoryItem = inventoryItems2[n2];
                                     n2++;
                                     if (!inventoryItem.hasTag("Key")) {
-                                        kind6 = inventoryItem.kind;
-                                        switch (kind6) {
-                                            case Weapon(enumParam386):
-                                                enumParam2 = enumParam386;
-                                            case Active(enumParam387):
-                                                enumParam2 = enumParam387;
-                                            case Talisman(enumParam388):
-                                                enumParam2 = enumParam388;
-                                            case BagItem(enumParam389):
-                                                enumParam2 = enumParam389;
-                                            case __D_Passive:
-                                                enumParam2 = null;
-                                            case Consumable(enumParam390):
-                                                enumParam2 = enumParam390;
-                                            case PreciousLoot(enumParam391):
-                                                enumParam2 = enumParam391;
-                                            case Meta(enumParam392):
-                                                enumParam2 = enumParam392;
-                                            case Perk(enumParam393):
-                                                enumParam2 = enumParam393;
-                                            case Skin(enumParam394):
-                                                enumParam2 = enumParam394;
-                                            case Head(enumParam395):
-                                                enumParam2 = enumParam395;
-                                            case Aspect(enumParam396):
-                                                enumParam2 = enumParam396;
-                                            case BossRushStatueUnlock(enumParam397):
-                                                enumParam2 = enumParam397;
-                                        }
-                                        flag3 = enumParam2 == "QuarterUp";
+                                        flag3 = inventoryItem.getKindId() == "QuarterUp";
                                     } else {
                                         flag3 = true;
                                     }
                                     if (flag3) {
-                                        kind7 = inventoryItem.kind;
-                                        switch (kind7) {
-                                            case Weapon(enumParam398):
-                                                enumParam2 = enumParam398;
-                                            case Active(enumParam399):
-                                                enumParam2 = enumParam399;
-                                            case Talisman(enumParam400):
-                                                enumParam2 = enumParam400;
-                                            case BagItem(enumParam401):
-                                                enumParam2 = enumParam401;
-                                            case __D_Passive:
-                                                enumParam2 = null;
-                                            case Consumable(enumParam402):
-                                                enumParam2 = enumParam402;
-                                            case PreciousLoot(enumParam403):
-                                                enumParam2 = enumParam403;
-                                            case Meta(enumParam404):
-                                                enumParam2 = enumParam404;
-                                            case Perk(enumParam405):
-                                                enumParam2 = enumParam405;
-                                            case Skin(enumParam406):
-                                                enumParam2 = enumParam406;
-                                            case Head(enumParam407):
-                                                enumParam2 = enumParam407;
-                                            case Aspect(enumParam408):
-                                                enumParam2 = enumParam408;
-                                            case BossRushStatueUnlock(enumParam409):
-                                                enumParam2 = enumParam409;
-                                        }
-                                        Icon.createItemIcon(enumParam2, this.keyStock);
+                                        Icon.createItemIcon(inventoryItem.getKindId(), this.keyStock);
                                     }
                                 }
                             case "SurvivalUp":
@@ -1909,70 +1768,12 @@ class HUD extends Process {
                                         n3++;
                                         if (!inventoryItem4.hasTag("Key")) {
                                             var kind3: tool.InventItemKind;
-                                            kind3 = inventoryItem4.kind;
-                                            switch (kind3) {
-                                                case Weapon(enumParam362):
-                                                    enumParam2 = enumParam362;
-                                                case Active(enumParam363):
-                                                    enumParam2 = enumParam363;
-                                                case Talisman(enumParam364):
-                                                    enumParam2 = enumParam364;
-                                                case BagItem(enumParam365):
-                                                    enumParam2 = enumParam365;
-                                                case __D_Passive:
-                                                    enumParam2 = null;
-                                                case Consumable(enumParam366):
-                                                    enumParam2 = enumParam366;
-                                                case PreciousLoot(enumParam367):
-                                                    enumParam2 = enumParam367;
-                                                case Meta(enumParam368):
-                                                    enumParam2 = enumParam368;
-                                                case Perk(enumParam369):
-                                                    enumParam2 = enumParam369;
-                                                case Skin(enumParam370):
-                                                    enumParam2 = enumParam370;
-                                                case Head(enumParam371):
-                                                    enumParam2 = enumParam371;
-                                                case Aspect(enumParam372):
-                                                    enumParam2 = enumParam372;
-                                                case BossRushStatueUnlock(enumParam373):
-                                                    enumParam2 = enumParam373;
-                                            }
-                                            flag2 = enumParam2 == "QuarterUp";
+                                            flag2 = inventoryItem4.getKindId() == "QuarterUp";
                                         } else {
                                             flag2 = true;
                                         }
                                         if (flag2) {
-                                            kind5 = inventoryItem4.kind;
-                                            switch (kind5) {
-                                                case Weapon(enumParam374):
-                                                    enumParam2 = enumParam374;
-                                                case Active(enumParam375):
-                                                    enumParam2 = enumParam375;
-                                                case Talisman(enumParam376):
-                                                    enumParam2 = enumParam376;
-                                                case BagItem(enumParam377):
-                                                    enumParam2 = enumParam377;
-                                                case __D_Passive:
-                                                    enumParam2 = null;
-                                                case Consumable(enumParam378):
-                                                    enumParam2 = enumParam378;
-                                                case PreciousLoot(enumParam379):
-                                                    enumParam2 = enumParam379;
-                                                case Meta(enumParam380):
-                                                    enumParam2 = enumParam380;
-                                                case Perk(enumParam381):
-                                                    enumParam2 = enumParam381;
-                                                case Skin(enumParam382):
-                                                    enumParam2 = enumParam382;
-                                                case Head(enumParam383):
-                                                    enumParam2 = enumParam383;
-                                                case Aspect(enumParam384):
-                                                    enumParam2 = enumParam384;
-                                                case BossRushStatueUnlock(enumParam385):
-                                                    enumParam2 = enumParam385;
-                                            }
-                                            Icon.createItemIcon(enumParam2, this.keyStock);
+                                            Icon.createItemIcon(inventoryItem4.getKindId(), this.keyStock);
                                         }
                                     }
                                 }
@@ -2076,36 +1877,7 @@ class HUD extends Process {
                                 }
                                 var createItemIcon = Icon.createItemIcon(enumParam4, this.perkStock);
                                 if (this.game != null && this.game.hero != null && !this.game.hero.destroyed) {
-                                    kind4 = inventoryItem2.kind;
-                                    switch (kind4) {
-                                        case Weapon(enumParam410):
-                                            enumParam3 = enumParam410;
-                                        case Active(enumParam411):
-                                            enumParam3 = enumParam411;
-                                        case Talisman(enumParam412):
-                                            enumParam3 = enumParam412;
-                                        case BagItem(enumParam413):
-                                            enumParam3 = enumParam413;
-                                        case __D_Passive:
-                                            enumParam3 = null;
-                                        case Consumable(enumParam414):
-                                            enumParam3 = enumParam414;
-                                        case PreciousLoot(enumParam415):
-                                            enumParam3 = enumParam415;
-                                        case Meta(enumParam416):
-                                            enumParam3 = enumParam416;
-                                        case Perk(enumParam417):
-                                            enumParam3 = enumParam417;
-                                        case Skin(enumParam418):
-                                            enumParam3 = enumParam418;
-                                        case Head(enumParam419):
-                                            enumParam3 = enumParam419;
-                                        case Aspect(enumParam420):
-                                            enumParam3 = enumParam420;
-                                        case BossRushStatueUnlock(enumParam421):
-                                            enumParam3 = enumParam421;
-                                    }
-                                    hasPerkCooldownFor = this.game.hero.hasPerkCooldownFor(null, enumParam3);
+                                    hasPerkCooldownFor = this.game.hero.hasPerkCooldownFor(null, inventoryItem2.getKindId());
                                 } else {
                                     hasPerkCooldownFor = false;
                                 }
@@ -2125,70 +1897,8 @@ class HUD extends Process {
                             }
                             inventoryItem3 = inventoryItems4[n5];
                             n5++;
-                            if (inventoryItem3._itemData == null) {
-                                dataItem2 = Data.item;
-                                kind10 = inventoryItem3.kind;
-                                switch (kind10) {
-                                    case Weapon(enumParam422):
-                                        enumParam4 = enumParam422;
-                                    case Active(enumParam423):
-                                        enumParam4 = enumParam423;
-                                    case Talisman(enumParam424):
-                                        enumParam4 = enumParam424;
-                                    case BagItem(enumParam425):
-                                        enumParam4 = enumParam425;
-                                    case __D_Passive:
-                                        enumParam4 = null;
-                                    case Consumable(enumParam426):
-                                        enumParam4 = enumParam426;
-                                    case PreciousLoot(enumParam427):
-                                        enumParam4 = enumParam427;
-                                    case Meta(enumParam428):
-                                        enumParam4 = enumParam428;
-                                    case Perk(enumParam429):
-                                        enumParam4 = enumParam429;
-                                    case Skin(enumParam430):
-                                        enumParam4 = enumParam430;
-                                    case Head(enumParam431):
-                                        enumParam4 = enumParam431;
-                                    case Aspect(enumParam432):
-                                        enumParam4 = enumParam432;
-                                    case BossRushStatueUnlock(enumParam433):
-                                        enumParam4 = enumParam433;
-                                }
-                                inventoryItem3._itemData = dataItem2.byId.get(enumParam4);
-                            }
-                            if (inventoryItem3._itemData.group == 15) {
-                                kind11 = inventoryItem3.kind;
-                                switch (kind11) {
-                                    case Weapon(enumParam434):
-                                        enumParam4 = enumParam434;
-                                    case Active(enumParam435):
-                                        enumParam4 = enumParam435;
-                                    case Talisman(enumParam436):
-                                        enumParam4 = enumParam436;
-                                    case BagItem(enumParam437):
-                                        enumParam4 = enumParam437;
-                                    case __D_Passive:
-                                        enumParam4 = null;
-                                    case Consumable(enumParam438):
-                                        enumParam4 = enumParam438;
-                                    case PreciousLoot(enumParam439):
-                                        enumParam4 = enumParam439;
-                                    case Meta(enumParam440):
-                                        enumParam4 = enumParam440;
-                                    case Perk(enumParam441):
-                                        enumParam4 = enumParam441;
-                                    case Skin(enumParam442):
-                                        enumParam4 = enumParam442;
-                                    case Head(enumParam443):
-                                        enumParam4 = enumParam443;
-                                    case Aspect(enumParam444):
-                                        enumParam4 = enumParam444;
-                                    case BossRushStatueUnlock(enumParam445):
-                                        enumParam4 = enumParam445;
-                                }
-                                Icon.createItemIcon(enumParam4, this.aspectStock);
+                            if (inventoryItem3.getItemData().group == 15) {
+                                Icon.createItemIcon(inventoryItem3.getKindId(), this.aspectStock);
                             }
                         }
                         this.updateLifeSize(null);

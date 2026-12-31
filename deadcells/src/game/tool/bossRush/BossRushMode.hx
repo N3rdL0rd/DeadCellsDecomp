@@ -539,43 +539,7 @@ class BossRushMode {
             this.game.hero.reduceAllActiveCooldowns(99999.0);
             var inventItems: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
             for (item2 in this.game.hero.inventory.items) {
-                if (item2._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem = Data.item;
-                    var kind: tool.InventItemKind;
-                    kind = item2.kind;
-                    var enumParam: String;
-                    switch (kind) {
-                        case Weapon(enumParam78):
-                            enumParam = enumParam78;
-                        case Active(enumParam79):
-                            enumParam = enumParam79;
-                        case Talisman(enumParam80):
-                            enumParam = enumParam80;
-                        case BagItem(enumParam81):
-                            enumParam = enumParam81;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam82):
-                            enumParam = enumParam82;
-                        case PreciousLoot(enumParam83):
-                            enumParam = enumParam83;
-                        case Meta(enumParam84):
-                            enumParam = enumParam84;
-                        case Perk(enumParam85):
-                            enumParam = enumParam85;
-                        case Skin(enumParam86):
-                            enumParam = enumParam86;
-                        case Head(enumParam87):
-                            enumParam = enumParam87;
-                        case Aspect(enumParam88):
-                            enumParam = enumParam88;
-                        case BossRushStatueUnlock(enumParam89):
-                            enumParam = enumParam89;
-                    }
-                    item2._itemData = dataItem.byId.get(enumParam);
-                }
-                if (item2._itemData.group == 12) {
+                if (item2.getItemData().group == 12) {
                     inventItems.push(item2);
                 }
             }

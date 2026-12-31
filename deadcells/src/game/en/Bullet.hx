@@ -97,13 +97,7 @@ class Bullet extends Entity {
 
     public function hasAmmoToRetrieve(): Bool {
         var flag: Bool;
-        var kind2: tool.InventItemKind;
-        var enumParam: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         var flag2: Bool;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind4: tool.InventItemKind;
         var flag3: Bool;
         var flag4: Bool;
         if (!this.ammoDropped && this.itemAmmoRef != null) {
@@ -111,110 +105,15 @@ class Bullet extends Entity {
             if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
                 flag = false;
             } else {
-                kind2 = itemAmmoRef.kind;
-                switch (kind2) {
-                    case Weapon(enumParam94):
-                        enumParam = enumParam94;
-                    case Active(enumParam95):
-                        enumParam = enumParam95;
-                    case Talisman(enumParam96):
-                        enumParam = enumParam96;
-                    case BagItem(enumParam97):
-                        enumParam = enumParam97;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam98):
-                        enumParam = enumParam98;
-                    case PreciousLoot(enumParam99):
-                        enumParam = enumParam99;
-                    case Meta(enumParam100):
-                        enumParam = enumParam100;
-                    case Perk(enumParam101):
-                        enumParam = enumParam101;
-                    case Skin(enumParam102):
-                        enumParam = enumParam102;
-                    case Head(enumParam103):
-                        enumParam = enumParam103;
-                    case Aspect(enumParam104):
-                        enumParam = enumParam104;
-                    case BossRushStatueUnlock(enumParam105):
-                        enumParam = enumParam105;
-                }
-                flag = enumParam != null;
+                flag = itemAmmoRef.getKindId() != null;
             }
             if (flag) {
-                if (itemAmmoRef._itemData == null) {
-                    dataItem = Data.item;
-                    kind3 = itemAmmoRef.kind;
-                    switch (kind3) {
-                        case Weapon(enumParam106):
-                            enumParam = enumParam106;
-                        case Active(enumParam107):
-                            enumParam = enumParam107;
-                        case Talisman(enumParam108):
-                            enumParam = enumParam108;
-                        case BagItem(enumParam109):
-                            enumParam = enumParam109;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam110):
-                            enumParam = enumParam110;
-                        case PreciousLoot(enumParam111):
-                            enumParam = enumParam111;
-                        case Meta(enumParam112):
-                            enumParam = enumParam112;
-                        case Perk(enumParam113):
-                            enumParam = enumParam113;
-                        case Skin(enumParam114):
-                            enumParam = enumParam114;
-                        case Head(enumParam115):
-                            enumParam = enumParam115;
-                        case Aspect(enumParam116):
-                            enumParam = enumParam116;
-                        case BossRushStatueUnlock(enumParam117):
-                            enumParam = enumParam117;
-                    }
-                    itemAmmoRef._itemData = dataItem.byId.get(enumParam);
-                }
-                flag2 = itemAmmoRef._itemData.commonProps.ammo != null;
+                flag2 = itemAmmoRef.getItemData().commonProps.ammo != null;
             } else {
                 flag2 = false;
             }
             if (flag2) {
-                if (itemAmmoRef._itemData == null) {
-                    dataItem2 = Data.item;
-                    kind4 = itemAmmoRef.kind;
-                    switch (kind4) {
-                        case Weapon(enumParam118):
-                            enumParam = enumParam118;
-                        case Active(enumParam119):
-                            enumParam = enumParam119;
-                        case Talisman(enumParam120):
-                            enumParam = enumParam120;
-                        case BagItem(enumParam121):
-                            enumParam = enumParam121;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam122):
-                            enumParam = enumParam122;
-                        case PreciousLoot(enumParam123):
-                            enumParam = enumParam123;
-                        case Meta(enumParam124):
-                            enumParam = enumParam124;
-                        case Perk(enumParam125):
-                            enumParam = enumParam125;
-                        case Skin(enumParam126):
-                            enumParam = enumParam126;
-                        case Head(enumParam127):
-                            enumParam = enumParam127;
-                        case Aspect(enumParam128):
-                            enumParam = enumParam128;
-                        case BossRushStatueUnlock(enumParam129):
-                            enumParam = enumParam129;
-                    }
-                    itemAmmoRef._itemData = dataItem2.byId.get(enumParam);
-                }
-                flag3 = cast(itemAmmoRef._itemData.commonProps.ammoRecoveryStart, Float) > 0.0;
+                flag3 = cast(itemAmmoRef.getItemData().commonProps.ammoRecoveryStart, Float) > 0.0;
             } else {
                 flag3 = false;
             }
@@ -378,82 +277,14 @@ class Bullet extends Entity {
             }
             var flag3: Bool;
             if (flag2) {
-                if (wItem._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                    var kind3: tool.InventItemKind = wItem.kind;
-                    var enumParam: String;
-                    switch (kind3) {
-                        case Weapon(enumParam144):
-                            enumParam = enumParam144;
-                        case Active(enumParam145):
-                            enumParam = enumParam145;
-                        case Talisman(enumParam146):
-                            enumParam = enumParam146;
-                        case BagItem(enumParam147):
-                            enumParam = enumParam147;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam148):
-                            enumParam = enumParam148;
-                        case PreciousLoot(enumParam149):
-                            enumParam = enumParam149;
-                        case Meta(enumParam150):
-                            enumParam = enumParam150;
-                        case Perk(enumParam151):
-                            enumParam = enumParam151;
-                        case Skin(enumParam152):
-                            enumParam = enumParam152;
-                        case Head(enumParam153):
-                            enumParam = enumParam153;
-                        case Aspect(enumParam154):
-                            enumParam = enumParam154;
-                        case BossRushStatueUnlock(enumParam155):
-                            enumParam = enumParam155;
-                    }
-                    wItem._itemData = dataItem.byId.get(enumParam);
-                }
-                flag3 = wItem._itemData.commonProps.ammo != null;
+                flag3 = wItem.getItemData().commonProps.ammo != null;
             } else {
                 flag3 = false;
             }
             if (!flag3 && !w.item.hasTag("ForceAmmoDrop")) {
                 if (this._level.game.data.cgData != null && this._level.game.data.cgData.unlimitedAmmo) {
                     var wItem2: tool.InventItem = w.item;
-                    if (wItem2._itemData == null) {
-                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var kind4: tool.InventItemKind = wItem2.kind;
-                        var enumParam: String;
-                        switch (kind4) {
-                            case Weapon(enumParam156):
-                                enumParam = enumParam156;
-                            case Active(enumParam157):
-                                enumParam = enumParam157;
-                            case Talisman(enumParam158):
-                                enumParam = enumParam158;
-                            case BagItem(enumParam159):
-                                enumParam = enumParam159;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam160):
-                                enumParam = enumParam160;
-                            case PreciousLoot(enumParam161):
-                                enumParam = enumParam161;
-                            case Meta(enumParam162):
-                                enumParam = enumParam162;
-                            case Perk(enumParam163):
-                                enumParam = enumParam163;
-                            case Skin(enumParam164):
-                                enumParam = enumParam164;
-                            case Head(enumParam165):
-                                enumParam = enumParam165;
-                            case Aspect(enumParam166):
-                                enumParam = enumParam166;
-                            case BossRushStatueUnlock(enumParam167):
-                                enumParam = enumParam167;
-                        }
-                        wItem2._itemData = dataItem2.byId.get(enumParam);
-                    }
-                    flag = cast(wItem2._itemData.commonProps.ammo, Int) > 0;
+                    flag = cast(wItem2.getItemData().commonProps.ammo, Int) > 0;
                 } else {
                     flag = false;
                 }

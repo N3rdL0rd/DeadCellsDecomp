@@ -144,41 +144,7 @@ class Shark extends tool.Cooldown.Weapon {
     public function throwShark(): Void {
         var ang: Float = this.getTargetAng((cast 11) * 0.4, 0.2, null);
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            var enumParam: String;
-            switch (kind) {
-                case Weapon(enumParam81):
-                    enumParam = enumParam81;
-                case Active(enumParam82):
-                    enumParam = enumParam82;
-                case Talisman(enumParam83):
-                    enumParam = enumParam83;
-                case BagItem(enumParam84):
-                    enumParam = enumParam84;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam85):
-                    enumParam = enumParam85;
-                case PreciousLoot(enumParam86):
-                    enumParam = enumParam86;
-                case Meta(enumParam87):
-                    enumParam = enumParam87;
-                case Perk(enumParam88):
-                    enumParam = enumParam88;
-                case Skin(enumParam89):
-                    enumParam = enumParam89;
-                case Head(enumParam90):
-                    enumParam = enumParam90;
-                case Aspect(enumParam91):
-                    enumParam = enumParam91;
-                case BossRushStatueUnlock(enumParam92):
-                    enumParam = enumParam92;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var inf: Rows.ItemRow2 = item._itemData;
+        var inf: Rows.ItemRow2 = item.getItemData();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var n: Int = 1;
         if (this.item.hasAffix("TripleBullets")) {

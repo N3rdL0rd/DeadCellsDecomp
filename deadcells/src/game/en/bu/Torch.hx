@@ -107,7 +107,6 @@ class Torch extends en.Bullet {
     }
 
     public override function onReachSomething(): Void {
-        var enumParam: String;
         super.onReachSomething();
         if (this.fireActive) {
             var map: LevelMap = this._level.map;
@@ -131,40 +130,7 @@ class Torch extends en.Bullet {
                 audioRecv.playEventAt((cast loader.loadCache("sfx/weapon/weapon_throwtorch_hit.wav", hxd.res.Sound) : hxd.res.Sound), (this.lastStablePt.cx + 0.5) * 24.0, (this.lastStablePt.cy + 0.5) * 24.0, null, null, null);
             }
             var weaponItem: tool.InventItem = this.weaponItem;
-            if (weaponItem._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind: tool.InventItemKind = weaponItem.kind;
-                switch (kind) {
-                    case Weapon(enumParam104):
-                        enumParam = enumParam104;
-                    case Active(enumParam105):
-                        enumParam = enumParam105;
-                    case Talisman(enumParam106):
-                        enumParam = enumParam106;
-                    case BagItem(enumParam107):
-                        enumParam = enumParam107;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam108):
-                        enumParam = enumParam108;
-                    case PreciousLoot(enumParam109):
-                        enumParam = enumParam109;
-                    case Meta(enumParam110):
-                        enumParam = enumParam110;
-                    case Perk(enumParam111):
-                        enumParam = enumParam111;
-                    case Skin(enumParam112):
-                        enumParam = enumParam112;
-                    case Head(enumParam113):
-                        enumParam = enumParam113;
-                    case Aspect(enumParam114):
-                        enumParam = enumParam114;
-                    case BossRushStatueUnlock(enumParam115):
-                        enumParam = enumParam115;
-                }
-                weaponItem._itemData = dataItem.byId.get(enumParam);
-            }
-            var inf: Rows.ItemRow2 = (cast weaponItem._itemData);
+            var inf: Rows.ItemRow2 = (cast weaponItem.getItemData());
             Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.distance, Float)), (x2, y) -> {
         var weaponItem: Bool;
         var n3: Int;

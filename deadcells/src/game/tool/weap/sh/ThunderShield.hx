@@ -18,41 +18,7 @@ class ThunderShield extends tool.weap.BaseShield {
         this.parryAnimId = "blockEndLightningShield";
         this.isHoldingAndLightning = false;
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            var enumParam: String;
-            switch (kind) {
-                case Weapon(enumParam49):
-                    enumParam = enumParam49;
-                case Active(enumParam50):
-                    enumParam = enumParam50;
-                case Talisman(enumParam51):
-                    enumParam = enumParam51;
-                case BagItem(enumParam52):
-                    enumParam = enumParam52;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam53):
-                    enumParam = enumParam53;
-                case PreciousLoot(enumParam54):
-                    enumParam = enumParam54;
-                case Meta(enumParam55):
-                    enumParam = enumParam55;
-                case Perk(enumParam56):
-                    enumParam = enumParam56;
-                case Skin(enumParam57):
-                    enumParam = enumParam57;
-                case Head(enumParam58):
-                    enumParam = enumParam58;
-                case Aspect(enumParam59):
-                    enumParam = enumParam59;
-                case BossRushStatueUnlock(enumParam60):
-                    enumParam = enumParam60;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var inf: Rows.ItemRow2 = item._itemData;
+        var inf: Rows.ItemRow2 = item.getItemData();
         this.hitArea = new tool.Area(cast(inf.props.width, Float) * 24.0, cast 48);
         this.hitArea.setRelativePos(this.owner, this.hitArea.widPx * 0.5, 0.0);
     }
@@ -695,41 +661,7 @@ class ThunderShield extends tool.weap.BaseShield {
             pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_electricshield_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.75, null, null).holdWhile(() -> this.isHoldingAndLightning, true, 0.15, null);
         }
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            var enumParam: String;
-            switch (kind) {
-                case Weapon(enumParam2069):
-                    enumParam = enumParam2069;
-                case Active(enumParam2070):
-                    enumParam = enumParam2070;
-                case Talisman(enumParam2071):
-                    enumParam = enumParam2071;
-                case BagItem(enumParam2072):
-                    enumParam = enumParam2072;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam2073):
-                    enumParam = enumParam2073;
-                case PreciousLoot(enumParam2074):
-                    enumParam = enumParam2074;
-                case Meta(enumParam2075):
-                    enumParam = enumParam2075;
-                case Perk(enumParam2076):
-                    enumParam = enumParam2076;
-                case Skin(enumParam2077):
-                    enumParam = enumParam2077;
-                case Head(enumParam2078):
-                    enumParam = enumParam2078;
-                case Aspect(enumParam2079):
-                    enumParam = enumParam2079;
-                case BossRushStatueUnlock(enumParam2080):
-                    enumParam = enumParam2080;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var inf: Rows.ItemRow2 = item._itemData;
+        var inf: Rows.ItemRow2 = item.getItemData();
         if (!this.owner.cd._hasSetF(1476395008, cast(inf.props.tick, Float) * this.owner.cd.baseFps, false)) {
             var lastHit: Entity = null;
             var owner4: en.Hero = this.owner;

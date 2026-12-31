@@ -66,35 +66,7 @@ class TierItemFound extends GameCinematic {
         var icon: Icon = this.icon;
         icon.x = iconX;
         icon.y = iconY - ih * 0.5;
-        var itemKind2: tool.InventItemKind = item.kind;
-        switch (itemKind2) {
-            case Weapon(enumParam399):
-                enumParam = enumParam399;
-            case Active(enumParam400):
-                enumParam = enumParam400;
-            case Talisman(enumParam401):
-                enumParam = enumParam401;
-            case BagItem(enumParam402):
-                enumParam = enumParam402;
-            case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam403):
-                enumParam = enumParam403;
-            case PreciousLoot(enumParam404):
-                enumParam = enumParam404;
-            case Meta(enumParam405):
-                enumParam = enumParam405;
-            case Perk(enumParam406):
-                enumParam = enumParam406;
-            case Skin(enumParam407):
-                enumParam = enumParam407;
-            case Head(enumParam408):
-                enumParam = enumParam408;
-            case Aspect(enumParam409):
-                enumParam = enumParam409;
-            case BossRushStatueUnlock(enumParam410):
-                enumParam = enumParam410;
-        }
+        enumParam = item.getKindId();
         var c: Int;
         if (enumParam == null) {
             c = 4477883;
@@ -380,7 +352,6 @@ class TierItemFound extends GameCinematic {
     }, null, (hero.cy + hero.yr) * 24.0 - hero.hei - 16.0 - ih * 0.5, TType.TEaseIn, 200.0);
         }, 0, null);
             this.cm.__add(function() {
-        var fn: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.icon.rotation; }, function(_setV: Dynamic) {
         var arg0Icon: Icon = this.icon;

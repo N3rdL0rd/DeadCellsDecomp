@@ -23,47 +23,13 @@ class AnathemaProjectile extends Entity {
     public var canTouch: Bool;
 
     public function new(from: en.Hero, w: tool.Cooldown.Weapon, angle: Float) {
-        var enumParam: String;
         super(from._level, from.cx, from.cy);
         this.parent = from;
         this.weapon = w;
         super.set_team(from._team);
         this.onScreenPadding = 400;
         var weaponItem: tool.InventItem = this.weapon.item;
-        if (weaponItem._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = weaponItem.kind;
-            switch (kind) {
-                case Weapon(enumParam111):
-                    enumParam = enumParam111;
-                case Active(enumParam112):
-                    enumParam = enumParam112;
-                case Talisman(enumParam113):
-                    enumParam = enumParam113;
-                case BagItem(enumParam114):
-                    enumParam = enumParam114;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam115):
-                    enumParam = enumParam115;
-                case PreciousLoot(enumParam116):
-                    enumParam = enumParam116;
-                case Meta(enumParam117):
-                    enumParam = enumParam117;
-                case Perk(enumParam118):
-                    enumParam = enumParam118;
-                case Skin(enumParam119):
-                    enumParam = enumParam119;
-                case Head(enumParam120):
-                    enumParam = enumParam120;
-                case Aspect(enumParam121):
-                    enumParam = enumParam121;
-                case BossRushStatueUnlock(enumParam122):
-                    enumParam = enumParam122;
-            }
-            weaponItem._itemData = dataItem.byId.get(enumParam);
-        }
-        this.infos = (cast weaponItem._itemData);
+        this.infos = (cast weaponItem.getItemData());
         this.radius = 0.5 * cast(this.infos.props.range, Float) * 24.0;
         this.hei = cast(this.infos.props.range, Float) * 24.0;
         super.setPosPixel(w.get_shootX(), w.get_shootY());

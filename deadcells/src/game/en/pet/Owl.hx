@@ -21,7 +21,6 @@ class Owl extends en.Pet {
     public var onFront: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, p: Entity, i: tool.InventItem) {
-        var enumParam: String;
         var itemData: Rows.ItemRow2;
         super(lvl, x, y, p, i);
         super.disableAllPhysics();
@@ -29,42 +28,7 @@ class Owl extends en.Pet {
         this.ty = (this.cy + this.yr) * 24.0;
         if (this._baseInfCache == null) {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind: tool.InventItemKind;
-                kind = item.kind;
-                switch (kind) {
-                    case Weapon(enumParam79):
-                        enumParam = enumParam79;
-                    case Active(enumParam80):
-                        enumParam = enumParam80;
-                    case Talisman(enumParam81):
-                        enumParam = enumParam81;
-                    case BagItem(enumParam82):
-                        enumParam = enumParam82;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam83):
-                        enumParam = enumParam83;
-                    case PreciousLoot(enumParam84):
-                        enumParam = enumParam84;
-                    case Meta(enumParam85):
-                        enumParam = enumParam85;
-                    case Perk(enumParam86):
-                        enumParam = enumParam86;
-                    case Skin(enumParam87):
-                        enumParam = enumParam87;
-                    case Head(enumParam88):
-                        enumParam = enumParam88;
-                    case Aspect(enumParam89):
-                        enumParam = enumParam89;
-                    case BossRushStatueUnlock(enumParam90):
-                        enumParam = enumParam90;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item._itemData);
+            itemData = (cast item.getItemData());
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
@@ -965,55 +929,34 @@ class Owl extends en.Pet {
     public override function onBuff(buffItem: tool.InventItem): Void {
         var buffedInfCache: Rows.ItemRow2;
         var item3: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var enumParam: String;
         var itemData: Rows.ItemRow2;
         var item5: tool.InventItem;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         var itemData2: Rows.ItemRow2;
         var item6: tool.InventItem;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind4: tool.InventItemKind;
         var itemData3: Rows.ItemRow2;
         var commonProps3: Rows.ItemRowCommonProps;
         var item7: Rows.ItemRow2;
         var buffedInfCache2: Rows.ItemRow2;
         var item8: tool.InventItem;
-        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind5: tool.InventItemKind;
         var itemData4: Rows.ItemRow2;
         var item10: tool.InventItem;
-        var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind6: tool.InventItemKind;
         var itemData5: Rows.ItemRow2;
         var item11: tool.InventItem;
-        var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind7: tool.InventItemKind;
         var itemData6: Rows.ItemRow2;
         var commonProps5: Rows.ItemRowCommonProps;
         var item12: Rows.ItemRow2;
         var buffedInfCache3: Rows.ItemRow2;
         var item13: tool.InventItem;
-        var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind8: tool.InventItemKind;
         var itemData7: Rows.ItemRow2;
         var commonProps6: Rows.ItemRowCommonProps;
         var item14: Rows.ItemRow2;
         var item15: tool.InventItem;
-        var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind9: tool.InventItemKind;
         var itemData8: Rows.ItemRow2;
         var item16: tool.InventItem;
-        var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind10: tool.InventItemKind;
         var itemData9: Rows.ItemRow2;
         var commonProps7: Rows.ItemRowCommonProps;
         var item17: Rows.ItemRow2;
         var item18: tool.InventItem;
-        var dataItem10: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind11: tool.InventItemKind;
         var itemData10: Rows.ItemRow2;
         super.onBuff(buffItem);
         this._level.fx.smallIceExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16754176);
@@ -1032,40 +975,7 @@ class Owl extends en.Pet {
         } else {
             if (this._baseInfCache == null) {
                 item3 = this.item;
-                if (item3._itemData == null) {
-                    dataItem = Data.item;
-                    kind2 = item3.kind;
-                    switch (kind2) {
-                        case Weapon(enumParam352):
-                            enumParam = enumParam352;
-                        case Active(enumParam353):
-                            enumParam = enumParam353;
-                        case Talisman(enumParam354):
-                            enumParam = enumParam354;
-                        case BagItem(enumParam355):
-                            enumParam = enumParam355;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam356):
-                            enumParam = enumParam356;
-                        case PreciousLoot(enumParam357):
-                            enumParam = enumParam357;
-                        case Meta(enumParam358):
-                            enumParam = enumParam358;
-                        case Perk(enumParam359):
-                            enumParam = enumParam359;
-                        case Skin(enumParam360):
-                            enumParam = enumParam360;
-                        case Head(enumParam361):
-                            enumParam = enumParam361;
-                        case Aspect(enumParam362):
-                            enumParam = enumParam362;
-                        case BossRushStatueUnlock(enumParam363):
-                            enumParam = enumParam363;
-                    }
-                    item3._itemData = dataItem.byId.get(enumParam);
-                }
-                itemData = (cast item3._itemData);
+                itemData = (cast item3.getItemData());
                 this._baseInfCache = itemData;
             } else {
                 itemData = this._baseInfCache;
@@ -1075,40 +985,7 @@ class Owl extends en.Pet {
             if (item4 == null) {
                 if (this._baseInfCache == null) {
                     item5 = this.item;
-                    if (item5._itemData == null) {
-                        dataItem2 = Data.item;
-                        kind3 = item5.kind;
-                        switch (kind3) {
-                            case Weapon(enumParam364):
-                                enumParam = enumParam364;
-                            case Active(enumParam365):
-                                enumParam = enumParam365;
-                            case Talisman(enumParam366):
-                                enumParam = enumParam366;
-                            case BagItem(enumParam367):
-                                enumParam = enumParam367;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam368):
-                                enumParam = enumParam368;
-                            case PreciousLoot(enumParam369):
-                                enumParam = enumParam369;
-                            case Meta(enumParam370):
-                                enumParam = enumParam370;
-                            case Perk(enumParam371):
-                                enumParam = enumParam371;
-                            case Skin(enumParam372):
-                                enumParam = enumParam372;
-                            case Head(enumParam373):
-                                enumParam = enumParam373;
-                            case Aspect(enumParam374):
-                                enumParam = enumParam374;
-                            case BossRushStatueUnlock(enumParam375):
-                                enumParam = enumParam375;
-                        }
-                        item5._itemData = dataItem2.byId.get(enumParam);
-                    }
-                    itemData2 = (cast item5._itemData);
+                    itemData2 = (cast item5.getItemData());
                     this._baseInfCache = itemData2;
                     buffedInfCache = itemData2;
                 } else {
@@ -1117,40 +994,7 @@ class Owl extends en.Pet {
             } else {
                 if (this._baseInfCache == null) {
                     item6 = this.item;
-                    if (item6._itemData == null) {
-                        dataItem3 = Data.item;
-                        kind4 = item6.kind;
-                        switch (kind4) {
-                            case Weapon(enumParam376):
-                                enumParam = enumParam376;
-                            case Active(enumParam377):
-                                enumParam = enumParam377;
-                            case Talisman(enumParam378):
-                                enumParam = enumParam378;
-                            case BagItem(enumParam379):
-                                enumParam = enumParam379;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam380):
-                                enumParam = enumParam380;
-                            case PreciousLoot(enumParam381):
-                                enumParam = enumParam381;
-                            case Meta(enumParam382):
-                                enumParam = enumParam382;
-                            case Perk(enumParam383):
-                                enumParam = enumParam383;
-                            case Skin(enumParam384):
-                                enumParam = enumParam384;
-                            case Head(enumParam385):
-                                enumParam = enumParam385;
-                            case Aspect(enumParam386):
-                                enumParam = enumParam386;
-                            case BossRushStatueUnlock(enumParam387):
-                                enumParam = enumParam387;
-                        }
-                        item6._itemData = dataItem3.byId.get(enumParam);
-                    }
-                    itemData3 = (cast item6._itemData);
+                    itemData3 = (cast item6.getItemData());
                     this._baseInfCache = itemData3;
                 } else {
                     itemData3 = this._baseInfCache;
@@ -1167,40 +1011,7 @@ class Owl extends en.Pet {
         } else {
             if (this._baseInfCache == null) {
                 item8 = this.item;
-                if (item8._itemData == null) {
-                    dataItem4 = Data.item;
-                    kind5 = item8.kind;
-                    switch (kind5) {
-                        case Weapon(enumParam388):
-                            enumParam = enumParam388;
-                        case Active(enumParam389):
-                            enumParam = enumParam389;
-                        case Talisman(enumParam390):
-                            enumParam = enumParam390;
-                        case BagItem(enumParam391):
-                            enumParam = enumParam391;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam392):
-                            enumParam = enumParam392;
-                        case PreciousLoot(enumParam393):
-                            enumParam = enumParam393;
-                        case Meta(enumParam394):
-                            enumParam = enumParam394;
-                        case Perk(enumParam395):
-                            enumParam = enumParam395;
-                        case Skin(enumParam396):
-                            enumParam = enumParam396;
-                        case Head(enumParam397):
-                            enumParam = enumParam397;
-                        case Aspect(enumParam398):
-                            enumParam = enumParam398;
-                        case BossRushStatueUnlock(enumParam399):
-                            enumParam = enumParam399;
-                    }
-                    item8._itemData = dataItem4.byId.get(enumParam);
-                }
-                itemData4 = (cast item8._itemData);
+                itemData4 = (cast item8.getItemData());
                 this._baseInfCache = itemData4;
             } else {
                 itemData4 = this._baseInfCache;
@@ -1210,40 +1021,7 @@ class Owl extends en.Pet {
             if (item9 == null) {
                 if (this._baseInfCache == null) {
                     item10 = this.item;
-                    if (item10._itemData == null) {
-                        dataItem5 = Data.item;
-                        kind6 = item10.kind;
-                        switch (kind6) {
-                            case Weapon(enumParam400):
-                                enumParam = enumParam400;
-                            case Active(enumParam401):
-                                enumParam = enumParam401;
-                            case Talisman(enumParam402):
-                                enumParam = enumParam402;
-                            case BagItem(enumParam403):
-                                enumParam = enumParam403;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam404):
-                                enumParam = enumParam404;
-                            case PreciousLoot(enumParam405):
-                                enumParam = enumParam405;
-                            case Meta(enumParam406):
-                                enumParam = enumParam406;
-                            case Perk(enumParam407):
-                                enumParam = enumParam407;
-                            case Skin(enumParam408):
-                                enumParam = enumParam408;
-                            case Head(enumParam409):
-                                enumParam = enumParam409;
-                            case Aspect(enumParam410):
-                                enumParam = enumParam410;
-                            case BossRushStatueUnlock(enumParam411):
-                                enumParam = enumParam411;
-                        }
-                        item10._itemData = dataItem5.byId.get(enumParam);
-                    }
-                    itemData5 = (cast item10._itemData);
+                    itemData5 = (cast item10.getItemData());
                     this._baseInfCache = itemData5;
                     buffedInfCache2 = itemData5;
                 } else {
@@ -1252,40 +1030,7 @@ class Owl extends en.Pet {
             } else {
                 if (this._baseInfCache == null) {
                     item11 = this.item;
-                    if (item11._itemData == null) {
-                        dataItem6 = Data.item;
-                        kind7 = item11.kind;
-                        switch (kind7) {
-                            case Weapon(enumParam412):
-                                enumParam = enumParam412;
-                            case Active(enumParam413):
-                                enumParam = enumParam413;
-                            case Talisman(enumParam414):
-                                enumParam = enumParam414;
-                            case BagItem(enumParam415):
-                                enumParam = enumParam415;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam416):
-                                enumParam = enumParam416;
-                            case PreciousLoot(enumParam417):
-                                enumParam = enumParam417;
-                            case Meta(enumParam418):
-                                enumParam = enumParam418;
-                            case Perk(enumParam419):
-                                enumParam = enumParam419;
-                            case Skin(enumParam420):
-                                enumParam = enumParam420;
-                            case Head(enumParam421):
-                                enumParam = enumParam421;
-                            case Aspect(enumParam422):
-                                enumParam = enumParam422;
-                            case BossRushStatueUnlock(enumParam423):
-                                enumParam = enumParam423;
-                        }
-                        item11._itemData = dataItem6.byId.get(enumParam);
-                    }
-                    itemData6 = (cast item11._itemData);
+                    itemData6 = (cast item11.getItemData());
                     this._baseInfCache = itemData6;
                 } else {
                     itemData6 = this._baseInfCache;
@@ -1303,40 +1048,7 @@ class Owl extends en.Pet {
             } else {
                 if (this._baseInfCache == null) {
                     item13 = this.item;
-                    if (item13._itemData == null) {
-                        dataItem7 = Data.item;
-                        kind8 = item13.kind;
-                        switch (kind8) {
-                            case Weapon(enumParam424):
-                                enumParam = enumParam424;
-                            case Active(enumParam425):
-                                enumParam = enumParam425;
-                            case Talisman(enumParam426):
-                                enumParam = enumParam426;
-                            case BagItem(enumParam427):
-                                enumParam = enumParam427;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam428):
-                                enumParam = enumParam428;
-                            case PreciousLoot(enumParam429):
-                                enumParam = enumParam429;
-                            case Meta(enumParam430):
-                                enumParam = enumParam430;
-                            case Perk(enumParam431):
-                                enumParam = enumParam431;
-                            case Skin(enumParam432):
-                                enumParam = enumParam432;
-                            case Head(enumParam433):
-                                enumParam = enumParam433;
-                            case Aspect(enumParam434):
-                                enumParam = enumParam434;
-                            case BossRushStatueUnlock(enumParam435):
-                                enumParam = enumParam435;
-                        }
-                        item13._itemData = dataItem7.byId.get(enumParam);
-                    }
-                    itemData7 = (cast item13._itemData);
+                    itemData7 = (cast item13.getItemData());
                     this._baseInfCache = itemData7;
                 } else {
                     itemData7 = this._baseInfCache;
@@ -1346,40 +1058,7 @@ class Owl extends en.Pet {
                 if (item14 == null) {
                     if (this._baseInfCache == null) {
                         item15 = this.item;
-                        if (item15._itemData == null) {
-                            dataItem8 = Data.item;
-                            kind9 = item15.kind;
-                            switch (kind9) {
-                                case Weapon(enumParam436):
-                                    enumParam = enumParam436;
-                                case Active(enumParam437):
-                                    enumParam = enumParam437;
-                                case Talisman(enumParam438):
-                                    enumParam = enumParam438;
-                                case BagItem(enumParam439):
-                                    enumParam = enumParam439;
-                                case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(enumParam440):
-                                    enumParam = enumParam440;
-                                case PreciousLoot(enumParam441):
-                                    enumParam = enumParam441;
-                                case Meta(enumParam442):
-                                    enumParam = enumParam442;
-                                case Perk(enumParam443):
-                                    enumParam = enumParam443;
-                                case Skin(enumParam444):
-                                    enumParam = enumParam444;
-                                case Head(enumParam445):
-                                    enumParam = enumParam445;
-                                case Aspect(enumParam446):
-                                    enumParam = enumParam446;
-                                case BossRushStatueUnlock(enumParam447):
-                                    enumParam = enumParam447;
-                            }
-                            item15._itemData = dataItem8.byId.get(enumParam);
-                        }
-                        itemData8 = (cast item15._itemData);
+                        itemData8 = (cast item15.getItemData());
                         this._baseInfCache = itemData8;
                         buffedInfCache3 = itemData8;
                     } else {
@@ -1388,40 +1067,7 @@ class Owl extends en.Pet {
                 } else {
                     if (this._baseInfCache == null) {
                         item16 = this.item;
-                        if (item16._itemData == null) {
-                            dataItem9 = Data.item;
-                            kind10 = item16.kind;
-                            switch (kind10) {
-                                case Weapon(enumParam448):
-                                    enumParam = enumParam448;
-                                case Active(enumParam449):
-                                    enumParam = enumParam449;
-                                case Talisman(enumParam450):
-                                    enumParam = enumParam450;
-                                case BagItem(enumParam451):
-                                    enumParam = enumParam451;
-                                case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(enumParam452):
-                                    enumParam = enumParam452;
-                                case PreciousLoot(enumParam453):
-                                    enumParam = enumParam453;
-                                case Meta(enumParam454):
-                                    enumParam = enumParam454;
-                                case Perk(enumParam455):
-                                    enumParam = enumParam455;
-                                case Skin(enumParam456):
-                                    enumParam = enumParam456;
-                                case Head(enumParam457):
-                                    enumParam = enumParam457;
-                                case Aspect(enumParam458):
-                                    enumParam = enumParam458;
-                                case BossRushStatueUnlock(enumParam459):
-                                    enumParam = enumParam459;
-                            }
-                            item16._itemData = dataItem9.byId.get(enumParam);
-                        }
-                        itemData9 = (cast item16._itemData);
+                        itemData9 = (cast item16.getItemData());
                         this._baseInfCache = itemData9;
                     } else {
                         itemData9 = this._baseInfCache;
@@ -1435,40 +1081,7 @@ class Owl extends en.Pet {
         } else {
             if (this._baseInfCache == null) {
                 item18 = this.item;
-                if (item18._itemData == null) {
-                    dataItem10 = Data.item;
-                    kind11 = item18.kind;
-                    switch (kind11) {
-                        case Weapon(enumParam460):
-                            enumParam = enumParam460;
-                        case Active(enumParam461):
-                            enumParam = enumParam461;
-                        case Talisman(enumParam462):
-                            enumParam = enumParam462;
-                        case BagItem(enumParam463):
-                            enumParam = enumParam463;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam464):
-                            enumParam = enumParam464;
-                        case PreciousLoot(enumParam465):
-                            enumParam = enumParam465;
-                        case Meta(enumParam466):
-                            enumParam = enumParam466;
-                        case Perk(enumParam467):
-                            enumParam = enumParam467;
-                        case Skin(enumParam468):
-                            enumParam = enumParam468;
-                        case Head(enumParam469):
-                            enumParam = enumParam469;
-                        case Aspect(enumParam470):
-                            enumParam = enumParam470;
-                        case BossRushStatueUnlock(enumParam471):
-                            enumParam = enumParam471;
-                    }
-                    item18._itemData = dataItem10.byId.get(enumParam);
-                }
-                itemData10 = (cast item18._itemData);
+                itemData10 = (cast item18.getItemData());
                 this._baseInfCache = itemData10;
                 buffedInfCache3 = itemData10;
             } else {
@@ -1483,72 +1096,26 @@ class Owl extends en.Pet {
     }
 
     public override function onDebuff(buffItem: tool.InventItem): Void {
-        var enumParam: String;
         var itemData: Rows.ItemRow2;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         var itemData2: Rows.ItemRow2;
         var buffedInfCache: Rows.ItemRow2;
         var item5: tool.InventItem;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind4: tool.InventItemKind;
         var itemData3: Rows.ItemRow2;
         var commonProps2: Rows.ItemRowCommonProps;
         var item6: Rows.ItemRow2;
         var item7: tool.InventItem;
-        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind5: tool.InventItemKind;
         var itemData4: Rows.ItemRow2;
         var item8: tool.InventItem;
-        var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind6: tool.InventItemKind;
         var itemData5: Rows.ItemRow2;
         var commonProps3: Rows.ItemRowCommonProps;
         var item9: Rows.ItemRow2;
         var item10: tool.InventItem;
-        var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind7: tool.InventItemKind;
         var itemData6: Rows.ItemRow2;
         super.onDebuff(buffItem);
         var shoot: OldSkill = this.shoot;
         if (this._baseInfCache == null) {
             var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
-                switch (kind2) {
-                    case Weapon(enumParam193):
-                        enumParam = enumParam193;
-                    case Active(enumParam194):
-                        enumParam = enumParam194;
-                    case Talisman(enumParam195):
-                        enumParam = enumParam195;
-                    case BagItem(enumParam196):
-                        enumParam = enumParam196;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam197):
-                        enumParam = enumParam197;
-                    case PreciousLoot(enumParam198):
-                        enumParam = enumParam198;
-                    case Meta(enumParam199):
-                        enumParam = enumParam199;
-                    case Perk(enumParam200):
-                        enumParam = enumParam200;
-                    case Skin(enumParam201):
-                        enumParam = enumParam201;
-                    case Head(enumParam202):
-                        enumParam = enumParam202;
-                    case Aspect(enumParam203):
-                        enumParam = enumParam203;
-                    case BossRushStatueUnlock(enumParam204):
-                        enumParam = enumParam204;
-                }
-                item3._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item3._itemData);
+            itemData = (cast item3.getItemData());
             this._baseInfCache = itemData;
         } else {
             itemData = this._baseInfCache;
@@ -1556,40 +1123,7 @@ class Owl extends en.Pet {
         var propsEffectCharge: Null<Float> = itemData.props.effectCharge;
         if (this._baseInfCache == null) {
             var item4: tool.InventItem = this.item;
-            if (item4._itemData == null) {
-                dataItem2 = Data.item;
-                kind3 = item4.kind;
-                switch (kind3) {
-                    case Weapon(enumParam205):
-                        enumParam = enumParam205;
-                    case Active(enumParam206):
-                        enumParam = enumParam206;
-                    case Talisman(enumParam207):
-                        enumParam = enumParam207;
-                    case BagItem(enumParam208):
-                        enumParam = enumParam208;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam209):
-                        enumParam = enumParam209;
-                    case PreciousLoot(enumParam210):
-                        enumParam = enumParam210;
-                    case Meta(enumParam211):
-                        enumParam = enumParam211;
-                    case Perk(enumParam212):
-                        enumParam = enumParam212;
-                    case Skin(enumParam213):
-                        enumParam = enumParam213;
-                    case Head(enumParam214):
-                        enumParam = enumParam214;
-                    case Aspect(enumParam215):
-                        enumParam = enumParam215;
-                    case BossRushStatueUnlock(enumParam216):
-                        enumParam = enumParam216;
-                }
-                item4._itemData = dataItem2.byId.get(enumParam);
-            }
-            itemData2 = (cast item4._itemData);
+            itemData2 = (cast item4.getItemData());
             this._baseInfCache = itemData2;
         } else {
             itemData2 = this._baseInfCache;
@@ -1602,40 +1136,7 @@ class Owl extends en.Pet {
             } else {
                 if (this._baseInfCache == null) {
                     item5 = this.item;
-                    if (item5._itemData == null) {
-                        dataItem3 = Data.item;
-                        kind4 = item5.kind;
-                        switch (kind4) {
-                            case Weapon(enumParam217):
-                                enumParam = enumParam217;
-                            case Active(enumParam218):
-                                enumParam = enumParam218;
-                            case Talisman(enumParam219):
-                                enumParam = enumParam219;
-                            case BagItem(enumParam220):
-                                enumParam = enumParam220;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam221):
-                                enumParam = enumParam221;
-                            case PreciousLoot(enumParam222):
-                                enumParam = enumParam222;
-                            case Meta(enumParam223):
-                                enumParam = enumParam223;
-                            case Perk(enumParam224):
-                                enumParam = enumParam224;
-                            case Skin(enumParam225):
-                                enumParam = enumParam225;
-                            case Head(enumParam226):
-                                enumParam = enumParam226;
-                            case Aspect(enumParam227):
-                                enumParam = enumParam227;
-                            case BossRushStatueUnlock(enumParam228):
-                                enumParam = enumParam228;
-                        }
-                        item5._itemData = dataItem3.byId.get(enumParam);
-                    }
-                    itemData3 = (cast item5._itemData);
+                    itemData3 = (cast item5.getItemData());
                     this._baseInfCache = itemData3;
                 } else {
                     itemData3 = this._baseInfCache;
@@ -1645,40 +1146,7 @@ class Owl extends en.Pet {
                 if (item6 == null) {
                     if (this._baseInfCache == null) {
                         item7 = this.item;
-                        if (item7._itemData == null) {
-                            dataItem4 = Data.item;
-                            kind5 = item7.kind;
-                            switch (kind5) {
-                                case Weapon(enumParam229):
-                                    enumParam = enumParam229;
-                                case Active(enumParam230):
-                                    enumParam = enumParam230;
-                                case Talisman(enumParam231):
-                                    enumParam = enumParam231;
-                                case BagItem(enumParam232):
-                                    enumParam = enumParam232;
-                                case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(enumParam233):
-                                    enumParam = enumParam233;
-                                case PreciousLoot(enumParam234):
-                                    enumParam = enumParam234;
-                                case Meta(enumParam235):
-                                    enumParam = enumParam235;
-                                case Perk(enumParam236):
-                                    enumParam = enumParam236;
-                                case Skin(enumParam237):
-                                    enumParam = enumParam237;
-                                case Head(enumParam238):
-                                    enumParam = enumParam238;
-                                case Aspect(enumParam239):
-                                    enumParam = enumParam239;
-                                case BossRushStatueUnlock(enumParam240):
-                                    enumParam = enumParam240;
-                            }
-                            item7._itemData = dataItem4.byId.get(enumParam);
-                        }
-                        itemData4 = (cast item7._itemData);
+                        itemData4 = (cast item7.getItemData());
                         this._baseInfCache = itemData4;
                         buffedInfCache = itemData4;
                     } else {
@@ -1687,40 +1155,7 @@ class Owl extends en.Pet {
                 } else {
                     if (this._baseInfCache == null) {
                         item8 = this.item;
-                        if (item8._itemData == null) {
-                            dataItem5 = Data.item;
-                            kind6 = item8.kind;
-                            switch (kind6) {
-                                case Weapon(enumParam241):
-                                    enumParam = enumParam241;
-                                case Active(enumParam242):
-                                    enumParam = enumParam242;
-                                case Talisman(enumParam243):
-                                    enumParam = enumParam243;
-                                case BagItem(enumParam244):
-                                    enumParam = enumParam244;
-                                case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(enumParam245):
-                                    enumParam = enumParam245;
-                                case PreciousLoot(enumParam246):
-                                    enumParam = enumParam246;
-                                case Meta(enumParam247):
-                                    enumParam = enumParam247;
-                                case Perk(enumParam248):
-                                    enumParam = enumParam248;
-                                case Skin(enumParam249):
-                                    enumParam = enumParam249;
-                                case Head(enumParam250):
-                                    enumParam = enumParam250;
-                                case Aspect(enumParam251):
-                                    enumParam = enumParam251;
-                                case BossRushStatueUnlock(enumParam252):
-                                    enumParam = enumParam252;
-                            }
-                            item8._itemData = dataItem5.byId.get(enumParam);
-                        }
-                        itemData5 = (cast item8._itemData);
+                        itemData5 = (cast item8.getItemData());
                         this._baseInfCache = itemData5;
                     } else {
                         itemData5 = this._baseInfCache;
@@ -1734,40 +1169,7 @@ class Owl extends en.Pet {
         } else {
             if (this._baseInfCache == null) {
                 item10 = this.item;
-                if (item10._itemData == null) {
-                    dataItem6 = Data.item;
-                    kind7 = item10.kind;
-                    switch (kind7) {
-                        case Weapon(enumParam253):
-                            enumParam = enumParam253;
-                        case Active(enumParam254):
-                            enumParam = enumParam254;
-                        case Talisman(enumParam255):
-                            enumParam = enumParam255;
-                        case BagItem(enumParam256):
-                            enumParam = enumParam256;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam257):
-                            enumParam = enumParam257;
-                        case PreciousLoot(enumParam258):
-                            enumParam = enumParam258;
-                        case Meta(enumParam259):
-                            enumParam = enumParam259;
-                        case Perk(enumParam260):
-                            enumParam = enumParam260;
-                        case Skin(enumParam261):
-                            enumParam = enumParam261;
-                        case Head(enumParam262):
-                            enumParam = enumParam262;
-                        case Aspect(enumParam263):
-                            enumParam = enumParam263;
-                        case BossRushStatueUnlock(enumParam264):
-                            enumParam = enumParam264;
-                    }
-                    item10._itemData = dataItem6.byId.get(enumParam);
-                }
-                itemData6 = (cast item10._itemData);
+                itemData6 = (cast item10.getItemData());
                 this._baseInfCache = itemData6;
                 buffedInfCache = itemData6;
             } else {
@@ -1956,7 +1358,6 @@ class Owl extends en.Pet {
     public override function initTarget(): Void {
         var probeFlag: Bool = false;
         var omitted: Null<Int> = null;
-        var enumParam: String;
         var itemData: Rows.ItemRow2;
         var props: Rows.ItemRowProps;
         var flag: Bool;
@@ -1964,23 +1365,17 @@ class Owl extends en.Pet {
         var levelMap: LevelMap;
         var flag3: Bool;
         var levelMap2: LevelMap;
-        var flag4: Bool;
         var levelMap3: LevelMap;
         var flag5: Bool;
         var levelMap4: LevelMap;
         var flag6: Bool;
-        var n: Int;
         var levelMap5: LevelMap;
-        var flag7: Bool;
         var levelMap6: LevelMap;
         var flag8: Bool;
         var levelMap7: LevelMap;
-        var wid9: Int;
         var n2: Int;
         var flag9: Bool;
-        var fastSpots3: Array<SpotFlags>;
         var fastSpot: SpotFlags;
-        var n3: Int;
         var flag10: Bool;
         var n4: Int;
         var n5: Int;
@@ -1996,37 +1391,23 @@ class Owl extends en.Pet {
         var n14: Int;
         var n15: Int;
         var flag12: Bool;
-        var n16: Int;
         var levelMap8: LevelMap;
-        var wid4: Int;
-        var flag13: Bool;
-        var wid10: Int;
         var levelMap9: LevelMap;
         var flag14: Bool;
         var levelMap10: LevelMap;
         var omitted2: Int;
-        var wid11: Int;
         var n18: Int;
         var flag15: Bool;
-        var fastSpots4: Array<SpotFlags>;
         var fastSpot2: SpotFlags;
-        var n19: Int;
         var n20: Int;
-        var n21: Int;
         var levelMap11: LevelMap;
-        var wid12: Int;
-        var flag16: Bool;
-        var wid13: Int;
         var levelMap12: LevelMap;
         var flag17: Bool;
         var levelMap13: LevelMap;
         var omitted3: Int;
-        var wid14: Int;
         var n22: Int;
         var flag18: Bool;
-        var fastSpots5: Array<SpotFlags>;
         var fastSpot3: SpotFlags;
-        var n23: Int;
         var n24: Int;
         var n25: Int;
         var n26: Int;
@@ -2047,9 +1428,7 @@ class Owl extends en.Pet {
         var n39: Int;
         var n40: Int;
         var flag20: Bool;
-        var n41: Int;
         var n42: Int;
-        var n43: Int;
         var n44: Int;
         var e1Cd4: tool.Cooldown;
         var e1Cd2: tool.Cooldown;
@@ -2100,40 +1479,7 @@ class Owl extends en.Pet {
                         if (this._baseInfCache == null) {
                             var item: tool.InventItem;
                             item = this.item;
-                            if (item._itemData == null) {
-                                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                                dataItem = Data.item;
-                                switch (item.kind) {
-                                    case Weapon(enumParam821):
-                                        enumParam = enumParam821;
-                                    case Active(enumParam822):
-                                        enumParam = enumParam822;
-                                    case Talisman(enumParam823):
-                                        enumParam = enumParam823;
-                                    case BagItem(enumParam824):
-                                        enumParam = enumParam824;
-                                    case __D_Passive:
-                                        enumParam = null;
-                                    case Consumable(enumParam825):
-                                        enumParam = enumParam825;
-                                    case PreciousLoot(enumParam826):
-                                        enumParam = enumParam826;
-                                    case Meta(enumParam827):
-                                        enumParam = enumParam827;
-                                    case Perk(enumParam828):
-                                        enumParam = enumParam828;
-                                    case Skin(enumParam829):
-                                        enumParam = enumParam829;
-                                    case Head(enumParam830):
-                                        enumParam = enumParam830;
-                                    case Aspect(enumParam831):
-                                        enumParam = enumParam831;
-                                    case BossRushStatueUnlock(enumParam832):
-                                        enumParam = enumParam832;
-                                }
-                                item._itemData = dataItem.byId.get(enumParam);
-                            }
-                            itemData = (cast item._itemData);
+                            itemData = (cast item.getItemData());
                             this._baseInfCache = itemData;
                         } else {
                             itemData = this._baseInfCache;
@@ -2558,116 +1904,6 @@ class Owl extends en.Pet {
 
     public override function fixedUpdate(): Void {
         var itemData: Rows.ItemRow2;
-        var flag: Bool;
-        var levelMap: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var n: Int;
-        var n2: Int;
-        var n3: Int;
-        var n4: Int;
-        var n5: Int;
-        var n6: Int;
-        var n7: Int;
-        var n8: Int;
-        var levelMap2: LevelMap;
-        var levelMap3: LevelMap;
-        var flag2: Bool;
-        var levelMap4: LevelMap;
-        var n9: Int;
-        var n10: Int;
-        var flag3: Bool;
-        var spotFlags: SpotFlags;
-        var n11: Int;
-        var levelMap5: LevelMap;
-        var levelMap6: LevelMap;
-        var flag4: Bool;
-        var levelMap7: LevelMap;
-        var n12: Int;
-        var n13: Int;
-        var flag5: Bool;
-        var spotFlags2: SpotFlags;
-        var n14: Int;
-        var flag6: Bool;
-        var n15: Int;
-        var n16: Int;
-        var n17: Int;
-        var n18: Int;
-        var flag7: Bool;
-        var n19: Int;
-        var n20: Int;
-        var n21: Int;
-        var n22: Int;
-        var n23: Int;
-        var n24: Int;
-        var n25: Int;
-        var n26: Int;
-        var flag8: Bool;
-        var n27: Int;
-        var levelMap8: LevelMap;
-        var wid2: Int;
-        var flag9: Bool;
-        var wid3: Int;
-        var levelMap9: LevelMap;
-        var list: Array<Int>;
-        var n28: Int;
-        var n29: Int;
-        var n30: Int;
-        var flag10: Bool;
-        var levelMap10: LevelMap;
-        var n31: Int;
-        var wid4: Int;
-        var n32: Int;
-        var flag11: Bool;
-        var fastSpots2: Array<SpotFlags>;
-        var spotFlags3: SpotFlags;
-        var n33: Int;
-        var n34: Int;
-        var n35: Int;
-        var levelMap11: LevelMap;
-        var wid5: Int;
-        var flag12: Bool;
-        var wid6: Int;
-        var levelMap12: LevelMap;
-        var list2: Array<Int>;
-        var n36: Int;
-        var n37: Int;
-        var n38: Int;
-        var flag13: Bool;
-        var levelMap13: LevelMap;
-        var n39: Int;
-        var wid7: Int;
-        var n40: Int;
-        var flag14: Bool;
-        var fastSpots3: Array<SpotFlags>;
-        var spotFlags4: SpotFlags;
-        var n41: Int;
-        var n42: Int;
-        var n43: Int;
-        var n44: Int;
-        var n45: Int;
-        var n46: Int;
-        var fn: ((Int, Int) -> Bool);
-        var n47: Int;
-        var n48: Int;
-        var n49: Int;
-        var n50: Int;
-        var flag15: Bool;
-        var n51: Int;
-        var n52: Int;
-        var n53: Int;
-        var n54: Int;
-        var n55: Int;
-        var n56: Int;
-        var n57: Int;
-        var n58: Int;
-        var flag16: Bool;
-        var n59: Int;
-        var flag17: Bool;
-        var n60: Int;
-        var n61: Int;
-        var flag18: Bool;
-        var n62: Int;
         var itemData2: Rows.ItemRow2;
         var buffedInfCache: Rows.ItemRow2;
         var itemData3: Rows.ItemRow2;
@@ -2689,118 +1925,7 @@ class Owl extends en.Pet {
         var item16: Rows.ItemRow2;
         var itemData11: Rows.ItemRow2;
         var itemData12: Rows.ItemRow2;
-        var flag19: Bool;
-        var levelMap14: LevelMap;
-        var cx3: Int;
-        var cy3: Int;
-        var n63: Int;
-        var n64: Int;
-        var n65: Int;
-        var n66: Int;
-        var n67: Int;
-        var n68: Int;
-        var n69: Int;
-        var n70: Int;
-        var levelMap15: LevelMap;
-        var levelMap16: LevelMap;
-        var flag20: Bool;
-        var levelMap17: LevelMap;
-        var n71: Int;
-        var n72: Int;
-        var flag21: Bool;
-        var spotFlags5: SpotFlags;
-        var n73: Int;
-        var levelMap18: LevelMap;
-        var levelMap19: LevelMap;
-        var flag22: Bool;
-        var levelMap20: LevelMap;
-        var n74: Int;
-        var n75: Int;
-        var flag23: Bool;
-        var spotFlags6: SpotFlags;
-        var n76: Int;
-        var flag24: Bool;
-        var n77: Int;
-        var n78: Int;
-        var n79: Int;
-        var n80: Int;
-        var flag25: Bool;
-        var n81: Int;
-        var n82: Int;
-        var n83: Int;
-        var n84: Int;
-        var n85: Int;
-        var n86: Int;
-        var n87: Int;
-        var n88: Int;
-        var flag26: Bool;
-        var n89: Int;
-        var levelMap21: LevelMap;
-        var wid8: Int;
-        var flag27: Bool;
-        var wid9: Int;
-        var levelMap22: LevelMap;
-        var list3: Array<Int>;
-        var n90: Int;
-        var n91: Int;
-        var n92: Int;
-        var flag28: Bool;
-        var levelMap23: LevelMap;
-        var n93: Int;
-        var wid10: Int;
-        var n94: Int;
-        var flag29: Bool;
-        var fastSpots4: Array<SpotFlags>;
-        var spotFlags7: SpotFlags;
-        var n95: Int;
-        var n96: Int;
-        var n97: Int;
-        var levelMap24: LevelMap;
-        var wid11: Int;
-        var flag30: Bool;
-        var wid12: Int;
-        var levelMap25: LevelMap;
-        var list4: Array<Int>;
-        var n98: Int;
-        var n99: Int;
-        var n100: Int;
-        var flag31: Bool;
-        var levelMap26: LevelMap;
-        var n101: Int;
-        var wid13: Int;
-        var n102: Int;
-        var flag32: Bool;
-        var fastSpots5: Array<SpotFlags>;
-        var spotFlags8: SpotFlags;
-        var n103: Int;
-        var n104: Int;
-        var n105: Int;
-        var n106: Int;
-        var n107: Int;
-        var n108: Int;
-        var fn2: ((Int, Int) -> Bool);
-        var n109: Int;
-        var n110: Int;
-        var n111: Int;
-        var n112: Int;
-        var flag33: Bool;
-        var n113: Int;
-        var n114: Int;
-        var n115: Int;
-        var n116: Int;
-        var n117: Int;
-        var n118: Int;
-        var n119: Int;
-        var n120: Int;
-        var flag34: Bool;
-        var n121: Int;
-        var flag35: Bool;
-        var n122: Int;
-        var n123: Int;
-        var flag36: Bool;
-        var n124: Int;
         super.fixedUpdate();
-        var enumParam: String;
         var flag37: Bool;
         if (this.target != null) {
             var flag38: Bool;
@@ -2824,40 +1949,7 @@ class Owl extends en.Pet {
                 }
                 if (this._baseInfCache == null) {
                     var item3: tool.InventItem = this.item;
-                    if (item3._itemData == null) {
-                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var kind2: tool.InventItemKind = item3.kind;
-                        switch (kind2) {
-                            case Weapon(enumParam1985):
-                                enumParam = enumParam1985;
-                            case Active(enumParam1986):
-                                enumParam = enumParam1986;
-                            case Talisman(enumParam1987):
-                                enumParam = enumParam1987;
-                            case BagItem(enumParam1988):
-                                enumParam = enumParam1988;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam1989):
-                                enumParam = enumParam1989;
-                            case PreciousLoot(enumParam1990):
-                                enumParam = enumParam1990;
-                            case Meta(enumParam1991):
-                                enumParam = enumParam1991;
-                            case Perk(enumParam1992):
-                                enumParam = enumParam1992;
-                            case Skin(enumParam1993):
-                                enumParam = enumParam1993;
-                            case Head(enumParam1994):
-                                enumParam = enumParam1994;
-                            case Aspect(enumParam1995):
-                                enumParam = enumParam1995;
-                            case BossRushStatueUnlock(enumParam1996):
-                                enumParam = enumParam1996;
-                        }
-                        item3._itemData = dataItem.byId.get(enumParam);
-                    }
-                    itemData = (cast item3._itemData);
+                    itemData = (cast item3.getItemData());
                     this._baseInfCache = itemData;
                 } else {
                     itemData = this._baseInfCache;
@@ -3286,40 +2378,7 @@ class Owl extends en.Pet {
                 var value5: Float = (parent6.cy + parent6.yr) * 24.0;
                 if (this._baseInfCache == null) {
                     var item4: tool.InventItem = this.item;
-                    if (item4._itemData == null) {
-                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var kind3: tool.InventItemKind = item4.kind;
-                        switch (kind3) {
-                            case Weapon(enumParam1997):
-                                enumParam = enumParam1997;
-                            case Active(enumParam1998):
-                                enumParam = enumParam1998;
-                            case Talisman(enumParam1999):
-                                enumParam = enumParam1999;
-                            case BagItem(enumParam2000):
-                                enumParam = enumParam2000;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam2001):
-                                enumParam = enumParam2001;
-                            case PreciousLoot(enumParam2002):
-                                enumParam = enumParam2002;
-                            case Meta(enumParam2003):
-                                enumParam = enumParam2003;
-                            case Perk(enumParam2004):
-                                enumParam = enumParam2004;
-                            case Skin(enumParam2005):
-                                enumParam = enumParam2005;
-                            case Head(enumParam2006):
-                                enumParam = enumParam2006;
-                            case Aspect(enumParam2007):
-                                enumParam = enumParam2007;
-                            case BossRushStatueUnlock(enumParam2008):
-                                enumParam = enumParam2008;
-                        }
-                        item4._itemData = dataItem2.byId.get(enumParam);
-                    }
-                    itemData2 = (cast item4._itemData);
+                    itemData2 = (cast item4.getItemData());
                     this._baseInfCache = itemData2;
                 } else {
                     itemData2 = this._baseInfCache;
@@ -3345,40 +2404,7 @@ class Owl extends en.Pet {
                     } else {
                         if (this._baseInfCache == null) {
                             var item5: tool.InventItem = this.item;
-                            if (item5._itemData == null) {
-                                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                var kind4: tool.InventItemKind = item5.kind;
-                                switch (kind4) {
-                                    case Weapon(enumParam2009):
-                                        enumParam = enumParam2009;
-                                    case Active(enumParam2010):
-                                        enumParam = enumParam2010;
-                                    case Talisman(enumParam2011):
-                                        enumParam = enumParam2011;
-                                    case BagItem(enumParam2012):
-                                        enumParam = enumParam2012;
-                                    case __D_Passive:
-                                        enumParam = null;
-                                    case Consumable(enumParam2013):
-                                        enumParam = enumParam2013;
-                                    case PreciousLoot(enumParam2014):
-                                        enumParam = enumParam2014;
-                                    case Meta(enumParam2015):
-                                        enumParam = enumParam2015;
-                                    case Perk(enumParam2016):
-                                        enumParam = enumParam2016;
-                                    case Skin(enumParam2017):
-                                        enumParam = enumParam2017;
-                                    case Head(enumParam2018):
-                                        enumParam = enumParam2018;
-                                    case Aspect(enumParam2019):
-                                        enumParam = enumParam2019;
-                                    case BossRushStatueUnlock(enumParam2020):
-                                        enumParam = enumParam2020;
-                                }
-                                item5._itemData = dataItem3.byId.get(enumParam);
-                            }
-                            itemData3 = (cast item5._itemData);
+                            itemData3 = (cast item5.getItemData());
                             this._baseInfCache = itemData3;
                         } else {
                             itemData3 = this._baseInfCache;
@@ -3388,40 +2414,7 @@ class Owl extends en.Pet {
                         if (item6 == null) {
                             if (this._baseInfCache == null) {
                                 var item7: tool.InventItem = this.item;
-                                if (item7._itemData == null) {
-                                    var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                    var kind5: tool.InventItemKind = item7.kind;
-                                    switch (kind5) {
-                                        case Weapon(enumParam2021):
-                                            enumParam = enumParam2021;
-                                        case Active(enumParam2022):
-                                            enumParam = enumParam2022;
-                                        case Talisman(enumParam2023):
-                                            enumParam = enumParam2023;
-                                        case BagItem(enumParam2024):
-                                            enumParam = enumParam2024;
-                                        case __D_Passive:
-                                            enumParam = null;
-                                        case Consumable(enumParam2025):
-                                            enumParam = enumParam2025;
-                                        case PreciousLoot(enumParam2026):
-                                            enumParam = enumParam2026;
-                                        case Meta(enumParam2027):
-                                            enumParam = enumParam2027;
-                                        case Perk(enumParam2028):
-                                            enumParam = enumParam2028;
-                                        case Skin(enumParam2029):
-                                            enumParam = enumParam2029;
-                                        case Head(enumParam2030):
-                                            enumParam = enumParam2030;
-                                        case Aspect(enumParam2031):
-                                            enumParam = enumParam2031;
-                                        case BossRushStatueUnlock(enumParam2032):
-                                            enumParam = enumParam2032;
-                                    }
-                                    item7._itemData = dataItem4.byId.get(enumParam);
-                                }
-                                itemData4 = (cast item7._itemData);
+                                itemData4 = (cast item7.getItemData());
                                 this._baseInfCache = itemData4;
                                 buffedInfCache = itemData4;
                             } else {
@@ -3430,40 +2423,7 @@ class Owl extends en.Pet {
                         } else {
                             if (this._baseInfCache == null) {
                                 var item8: tool.InventItem = this.item;
-                                if (item8._itemData == null) {
-                                    var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                    var kind6: tool.InventItemKind = item8.kind;
-                                    switch (kind6) {
-                                        case Weapon(enumParam2033):
-                                            enumParam = enumParam2033;
-                                        case Active(enumParam2034):
-                                            enumParam = enumParam2034;
-                                        case Talisman(enumParam2035):
-                                            enumParam = enumParam2035;
-                                        case BagItem(enumParam2036):
-                                            enumParam = enumParam2036;
-                                        case __D_Passive:
-                                            enumParam = null;
-                                        case Consumable(enumParam2037):
-                                            enumParam = enumParam2037;
-                                        case PreciousLoot(enumParam2038):
-                                            enumParam = enumParam2038;
-                                        case Meta(enumParam2039):
-                                            enumParam = enumParam2039;
-                                        case Perk(enumParam2040):
-                                            enumParam = enumParam2040;
-                                        case Skin(enumParam2041):
-                                            enumParam = enumParam2041;
-                                        case Head(enumParam2042):
-                                            enumParam = enumParam2042;
-                                        case Aspect(enumParam2043):
-                                            enumParam = enumParam2043;
-                                        case BossRushStatueUnlock(enumParam2044):
-                                            enumParam = enumParam2044;
-                                    }
-                                    item8._itemData = dataItem5.byId.get(enumParam);
-                                }
-                                itemData5 = (cast item8._itemData);
+                                itemData5 = (cast item8.getItemData());
                                 this._baseInfCache = itemData5;
                             } else {
                                 itemData5 = this._baseInfCache;
@@ -3477,40 +2437,7 @@ class Owl extends en.Pet {
                 } else {
                     if (this._baseInfCache == null) {
                         var item10: tool.InventItem = this.item;
-                        if (item10._itemData == null) {
-                            var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            var kind7: tool.InventItemKind = item10.kind;
-                            switch (kind7) {
-                                case Weapon(enumParam2045):
-                                    enumParam = enumParam2045;
-                                case Active(enumParam2046):
-                                    enumParam = enumParam2046;
-                                case Talisman(enumParam2047):
-                                    enumParam = enumParam2047;
-                                case BagItem(enumParam2048):
-                                    enumParam = enumParam2048;
-                                case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(enumParam2049):
-                                    enumParam = enumParam2049;
-                                case PreciousLoot(enumParam2050):
-                                    enumParam = enumParam2050;
-                                case Meta(enumParam2051):
-                                    enumParam = enumParam2051;
-                                case Perk(enumParam2052):
-                                    enumParam = enumParam2052;
-                                case Skin(enumParam2053):
-                                    enumParam = enumParam2053;
-                                case Head(enumParam2054):
-                                    enumParam = enumParam2054;
-                                case Aspect(enumParam2055):
-                                    enumParam = enumParam2055;
-                                case BossRushStatueUnlock(enumParam2056):
-                                    enumParam = enumParam2056;
-                            }
-                            item10._itemData = dataItem6.byId.get(enumParam);
-                        }
-                        itemData6 = (cast item10._itemData);
+                        itemData6 = (cast item10.getItemData());
                         this._baseInfCache = itemData6;
                         buffedInfCache = itemData6;
                     } else {
@@ -3520,40 +2447,7 @@ class Owl extends en.Pet {
                 var value11: Float = value10 * cast(buffedInfCache.props.speed, Float);
                 if (this._baseInfCache == null) {
                     var item11: tool.InventItem = this.item;
-                    if (item11._itemData == null) {
-                        var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var kind8: tool.InventItemKind = item11.kind;
-                        switch (kind8) {
-                            case Weapon(enumParam2057):
-                                enumParam = enumParam2057;
-                            case Active(enumParam2058):
-                                enumParam = enumParam2058;
-                            case Talisman(enumParam2059):
-                                enumParam = enumParam2059;
-                            case BagItem(enumParam2060):
-                                enumParam = enumParam2060;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam2061):
-                                enumParam = enumParam2061;
-                            case PreciousLoot(enumParam2062):
-                                enumParam = enumParam2062;
-                            case Meta(enumParam2063):
-                                enumParam = enumParam2063;
-                            case Perk(enumParam2064):
-                                enumParam = enumParam2064;
-                            case Skin(enumParam2065):
-                                enumParam = enumParam2065;
-                            case Head(enumParam2066):
-                                enumParam = enumParam2066;
-                            case Aspect(enumParam2067):
-                                enumParam = enumParam2067;
-                            case BossRushStatueUnlock(enumParam2068):
-                                enumParam = enumParam2068;
-                        }
-                        item11._itemData = dataItem7.byId.get(enumParam);
-                    }
-                    itemData7 = (cast item11._itemData);
+                    itemData7 = (cast item11.getItemData());
                     this._baseInfCache = itemData7;
                 } else {
                     itemData7 = this._baseInfCache;
@@ -3568,40 +2462,7 @@ class Owl extends en.Pet {
                     } else {
                         if (this._baseInfCache == null) {
                             var item12: tool.InventItem = this.item;
-                            if (item12._itemData == null) {
-                                var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                var kind9: tool.InventItemKind = item12.kind;
-                                switch (kind9) {
-                                    case Weapon(enumParam2069):
-                                        enumParam = enumParam2069;
-                                    case Active(enumParam2070):
-                                        enumParam = enumParam2070;
-                                    case Talisman(enumParam2071):
-                                        enumParam = enumParam2071;
-                                    case BagItem(enumParam2072):
-                                        enumParam = enumParam2072;
-                                    case __D_Passive:
-                                        enumParam = null;
-                                    case Consumable(enumParam2073):
-                                        enumParam = enumParam2073;
-                                    case PreciousLoot(enumParam2074):
-                                        enumParam = enumParam2074;
-                                    case Meta(enumParam2075):
-                                        enumParam = enumParam2075;
-                                    case Perk(enumParam2076):
-                                        enumParam = enumParam2076;
-                                    case Skin(enumParam2077):
-                                        enumParam = enumParam2077;
-                                    case Head(enumParam2078):
-                                        enumParam = enumParam2078;
-                                    case Aspect(enumParam2079):
-                                        enumParam = enumParam2079;
-                                    case BossRushStatueUnlock(enumParam2080):
-                                        enumParam = enumParam2080;
-                                }
-                                item12._itemData = dataItem8.byId.get(enumParam);
-                            }
-                            itemData8 = (cast item12._itemData);
+                            itemData8 = (cast item12.getItemData());
                             this._baseInfCache = itemData8;
                         } else {
                             itemData8 = this._baseInfCache;
@@ -3611,40 +2472,7 @@ class Owl extends en.Pet {
                         if (item13 == null) {
                             if (this._baseInfCache == null) {
                                 var item14: tool.InventItem = this.item;
-                                if (item14._itemData == null) {
-                                    var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                    var kind10: tool.InventItemKind = item14.kind;
-                                    switch (kind10) {
-                                        case Weapon(enumParam2081):
-                                            enumParam = enumParam2081;
-                                        case Active(enumParam2082):
-                                            enumParam = enumParam2082;
-                                        case Talisman(enumParam2083):
-                                            enumParam = enumParam2083;
-                                        case BagItem(enumParam2084):
-                                            enumParam = enumParam2084;
-                                        case __D_Passive:
-                                            enumParam = null;
-                                        case Consumable(enumParam2085):
-                                            enumParam = enumParam2085;
-                                        case PreciousLoot(enumParam2086):
-                                            enumParam = enumParam2086;
-                                        case Meta(enumParam2087):
-                                            enumParam = enumParam2087;
-                                        case Perk(enumParam2088):
-                                            enumParam = enumParam2088;
-                                        case Skin(enumParam2089):
-                                            enumParam = enumParam2089;
-                                        case Head(enumParam2090):
-                                            enumParam = enumParam2090;
-                                        case Aspect(enumParam2091):
-                                            enumParam = enumParam2091;
-                                        case BossRushStatueUnlock(enumParam2092):
-                                            enumParam = enumParam2092;
-                                    }
-                                    item14._itemData = dataItem9.byId.get(enumParam);
-                                }
-                                itemData9 = (cast item14._itemData);
+                                itemData9 = (cast item14.getItemData());
                                 this._baseInfCache = itemData9;
                                 buffedInfCache2 = itemData9;
                             } else {
@@ -3653,40 +2481,7 @@ class Owl extends en.Pet {
                         } else {
                             if (this._baseInfCache == null) {
                                 var item15: tool.InventItem = this.item;
-                                if (item15._itemData == null) {
-                                    var dataItem10: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                                    var kind11: tool.InventItemKind = item15.kind;
-                                    switch (kind11) {
-                                        case Weapon(enumParam2093):
-                                            enumParam = enumParam2093;
-                                        case Active(enumParam2094):
-                                            enumParam = enumParam2094;
-                                        case Talisman(enumParam2095):
-                                            enumParam = enumParam2095;
-                                        case BagItem(enumParam2096):
-                                            enumParam = enumParam2096;
-                                        case __D_Passive:
-                                            enumParam = null;
-                                        case Consumable(enumParam2097):
-                                            enumParam = enumParam2097;
-                                        case PreciousLoot(enumParam2098):
-                                            enumParam = enumParam2098;
-                                        case Meta(enumParam2099):
-                                            enumParam = enumParam2099;
-                                        case Perk(enumParam2100):
-                                            enumParam = enumParam2100;
-                                        case Skin(enumParam2101):
-                                            enumParam = enumParam2101;
-                                        case Head(enumParam2102):
-                                            enumParam = enumParam2102;
-                                        case Aspect(enumParam2103):
-                                            enumParam = enumParam2103;
-                                        case BossRushStatueUnlock(enumParam2104):
-                                            enumParam = enumParam2104;
-                                    }
-                                    item15._itemData = dataItem10.byId.get(enumParam);
-                                }
-                                itemData10 = (cast item15._itemData);
+                                itemData10 = (cast item15.getItemData());
                                 this._baseInfCache = itemData10;
                             } else {
                                 itemData10 = this._baseInfCache;
@@ -3700,40 +2495,7 @@ class Owl extends en.Pet {
                 } else {
                     if (this._baseInfCache == null) {
                         var item17: tool.InventItem = this.item;
-                        if (item17._itemData == null) {
-                            var dataItem11: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                            var kind12: tool.InventItemKind = item17.kind;
-                            switch (kind12) {
-                                case Weapon(enumParam2105):
-                                    enumParam = enumParam2105;
-                                case Active(enumParam2106):
-                                    enumParam = enumParam2106;
-                                case Talisman(enumParam2107):
-                                    enumParam = enumParam2107;
-                                case BagItem(enumParam2108):
-                                    enumParam = enumParam2108;
-                                case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(enumParam2109):
-                                    enumParam = enumParam2109;
-                                case PreciousLoot(enumParam2110):
-                                    enumParam = enumParam2110;
-                                case Meta(enumParam2111):
-                                    enumParam = enumParam2111;
-                                case Perk(enumParam2112):
-                                    enumParam = enumParam2112;
-                                case Skin(enumParam2113):
-                                    enumParam = enumParam2113;
-                                case Head(enumParam2114):
-                                    enumParam = enumParam2114;
-                                case Aspect(enumParam2115):
-                                    enumParam = enumParam2115;
-                                case BossRushStatueUnlock(enumParam2116):
-                                    enumParam = enumParam2116;
-                            }
-                            item17._itemData = dataItem11.byId.get(enumParam);
-                        }
-                        itemData11 = (cast item17._itemData);
+                        itemData11 = (cast item17.getItemData());
                         this._baseInfCache = itemData11;
                         buffedInfCache2 = itemData11;
                     } else {
@@ -3743,40 +2505,7 @@ class Owl extends en.Pet {
                 var value14: Float = value13 * cast(buffedInfCache2.props.speed, Float);
                 if (this._baseInfCache == null) {
                     var item18: tool.InventItem = this.item;
-                    if (item18._itemData == null) {
-                        var dataItem12: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var kind13: tool.InventItemKind = item18.kind;
-                        switch (kind13) {
-                            case Weapon(enumParam2117):
-                                enumParam = enumParam2117;
-                            case Active(enumParam2118):
-                                enumParam = enumParam2118;
-                            case Talisman(enumParam2119):
-                                enumParam = enumParam2119;
-                            case BagItem(enumParam2120):
-                                enumParam = enumParam2120;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam2121):
-                                enumParam = enumParam2121;
-                            case PreciousLoot(enumParam2122):
-                                enumParam = enumParam2122;
-                            case Meta(enumParam2123):
-                                enumParam = enumParam2123;
-                            case Perk(enumParam2124):
-                                enumParam = enumParam2124;
-                            case Skin(enumParam2125):
-                                enumParam = enumParam2125;
-                            case Head(enumParam2126):
-                                enumParam = enumParam2126;
-                            case Aspect(enumParam2127):
-                                enumParam = enumParam2127;
-                            case BossRushStatueUnlock(enumParam2128):
-                                enumParam = enumParam2128;
-                        }
-                        item18._itemData = dataItem12.byId.get(enumParam);
-                    }
-                    itemData12 = (cast item18._itemData);
+                    itemData12 = (cast item18.getItemData());
                     this._baseInfCache = itemData12;
                 } else {
                     itemData12 = this._baseInfCache;

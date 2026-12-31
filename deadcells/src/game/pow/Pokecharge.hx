@@ -17,7 +17,6 @@ class Pokecharge extends Power {
         var self: pow.Pokecharge = this;
         var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>) : Array<en.Mob>));
         dh.remove(function(element1) return element1.affects[60].length <= 0);
-        var enumParam: String;
         for (i2 in 0...dh.elementsCount) {
             var flag: Bool;
             if (!dh.all[i2].out) {
@@ -356,42 +355,7 @@ class Pokecharge extends Power {
                     } else {
                         var item7: tool.InventItem;
                         item7 = self.item;
-                        if (item7._itemData == null) {
-                            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                            dataItem = Data.item;
-                            var kind2: tool.InventItemKind;
-                            kind2 = item7.kind;
-                            switch (kind2) {
-                                case Weapon(enumParam1069):
-                                    enumParam = enumParam1069;
-                                case Active(enumParam1070):
-                                    enumParam = enumParam1070;
-                                case Talisman(enumParam1071):
-                                    enumParam = enumParam1071;
-                                case BagItem(enumParam1072):
-                                    enumParam = enumParam1072;
-                                case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(enumParam1073):
-                                    enumParam = enumParam1073;
-                                case PreciousLoot(enumParam1074):
-                                    enumParam = enumParam1074;
-                                case Meta(enumParam1075):
-                                    enumParam = enumParam1075;
-                                case Perk(enumParam1076):
-                                    enumParam = enumParam1076;
-                                case Skin(enumParam1077):
-                                    enumParam = enumParam1077;
-                                case Head(enumParam1078):
-                                    enumParam = enumParam1078;
-                                case Aspect(enumParam1079):
-                                    enumParam = enumParam1079;
-                                case BossRushStatueUnlock(enumParam1080):
-                                    enumParam = enumParam1080;
-                            }
-                            item7._itemData = dataItem.byId.get(enumParam);
-                        }
-                        itemData = (cast item7._itemData);
+                        itemData = (cast item7.getItemData());
                     }
                     flag19 = value3 <= cast(itemData.props.distance, Float) * 1.5;
                 } else {
@@ -453,42 +417,7 @@ class Pokecharge extends Power {
             } else {
                 var item10: tool.InventItem;
                 item10 = this.item;
-                if (item10._itemData == null) {
-                    var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem2 = Data.item;
-                    var kind3: tool.InventItemKind;
-                    kind3 = item10.kind;
-                    switch (kind3) {
-                        case Weapon(enumParam1081):
-                            enumParam = enumParam1081;
-                        case Active(enumParam1082):
-                            enumParam = enumParam1082;
-                        case Talisman(enumParam1083):
-                            enumParam = enumParam1083;
-                        case BagItem(enumParam1084):
-                            enumParam = enumParam1084;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam1085):
-                            enumParam = enumParam1085;
-                        case PreciousLoot(enumParam1086):
-                            enumParam = enumParam1086;
-                        case Meta(enumParam1087):
-                            enumParam = enumParam1087;
-                        case Perk(enumParam1088):
-                            enumParam = enumParam1088;
-                        case Skin(enumParam1089):
-                            enumParam = enumParam1089;
-                        case Head(enumParam1090):
-                            enumParam = enumParam1090;
-                        case Aspect(enumParam1091):
-                            enumParam = enumParam1091;
-                        case BossRushStatueUnlock(enumParam1092):
-                            enumParam = enumParam1092;
-                    }
-                    item10._itemData = dataItem2.byId.get(enumParam);
-                }
-                itemData2 = (cast item10._itemData);
+                itemData2 = (cast item10.getItemData());
             }
             var ct: Null<Float> = itemData2.props.castTime;
             var play: AnimManager = owner.spr.get_anim().play("idleCastA", null, null);
@@ -506,42 +435,7 @@ class Pokecharge extends Power {
             } else {
                 var item11: tool.InventItem;
                 item11 = this.item;
-                if (item11._itemData == null) {
-                    var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem3 = Data.item;
-                    var kind4: tool.InventItemKind;
-                    kind4 = item11.kind;
-                    switch (kind4) {
-                        case Weapon(enumParam1093):
-                            enumParam = enumParam1093;
-                        case Active(enumParam1094):
-                            enumParam = enumParam1094;
-                        case Talisman(enumParam1095):
-                            enumParam = enumParam1095;
-                        case BagItem(enumParam1096):
-                            enumParam = enumParam1096;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam1097):
-                            enumParam = enumParam1097;
-                        case PreciousLoot(enumParam1098):
-                            enumParam = enumParam1098;
-                        case Meta(enumParam1099):
-                            enumParam = enumParam1099;
-                        case Perk(enumParam1100):
-                            enumParam = enumParam1100;
-                        case Skin(enumParam1101):
-                            enumParam = enumParam1101;
-                        case Head(enumParam1102):
-                            enumParam = enumParam1102;
-                        case Aspect(enumParam1103):
-                            enumParam = enumParam1103;
-                        case BossRushStatueUnlock(enumParam1104):
-                            enumParam = enumParam1104;
-                    }
-                    item11._itemData = dataItem3.byId.get(enumParam);
-                }
-                itemData3 = (cast item11._itemData);
+                itemData3 = (cast item11.getItemData());
             }
             super.setDurationS(cast(ct, Float) + cast(itemData3.props.duration, Float));
             if (this.isTooFar()) {
@@ -556,42 +450,7 @@ class Pokecharge extends Power {
                 } else {
                     var item12: tool.InventItem;
                     item12 = this.item;
-                    if (item12._itemData == null) {
-                        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem4 = Data.item;
-                        var kind5: tool.InventItemKind;
-                        kind5 = item12.kind;
-                        switch (kind5) {
-                            case Weapon(enumParam1105):
-                                enumParam = enumParam1105;
-                            case Active(enumParam1106):
-                                enumParam = enumParam1106;
-                            case Talisman(enumParam1107):
-                                enumParam = enumParam1107;
-                            case BagItem(enumParam1108):
-                                enumParam = enumParam1108;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam1109):
-                                enumParam = enumParam1109;
-                            case PreciousLoot(enumParam1110):
-                                enumParam = enumParam1110;
-                            case Meta(enumParam1111):
-                                enumParam = enumParam1111;
-                            case Perk(enumParam1112):
-                                enumParam = enumParam1112;
-                            case Skin(enumParam1113):
-                                enumParam = enumParam1113;
-                            case Head(enumParam1114):
-                                enumParam = enumParam1114;
-                            case Aspect(enumParam1115):
-                                enumParam = enumParam1115;
-                            case BossRushStatueUnlock(enumParam1116):
-                                enumParam = enumParam1116;
-                        }
-                        item12._itemData = dataItem4.byId.get(enumParam);
-                    }
-                    itemData4 = (cast item12._itemData);
+                    itemData4 = (cast item12.getItemData());
                 }
                 if (cast(itemData4.props.prct, Float) < lifeRatio) {
                     super.setDurationS(cast(ct, Float) + 0.15);
@@ -676,43 +535,7 @@ class Pokecharge extends Power {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind: tool.InventItemKind;
-                kind = item.kind;
-                var enumParam: String;
-                switch (kind) {
-                    case Weapon(enumParam65):
-                        enumParam = enumParam65;
-                    case Active(enumParam66):
-                        enumParam = enumParam66;
-                    case Talisman(enumParam67):
-                        enumParam = enumParam67;
-                    case BagItem(enumParam68):
-                        enumParam = enumParam68;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam69):
-                        enumParam = enumParam69;
-                    case PreciousLoot(enumParam70):
-                        enumParam = enumParam70;
-                    case Meta(enumParam71):
-                        enumParam = enumParam71;
-                    case Perk(enumParam72):
-                        enumParam = enumParam72;
-                    case Skin(enumParam73):
-                        enumParam = enumParam73;
-                    case Head(enumParam74):
-                        enumParam = enumParam74;
-                    case Aspect(enumParam75):
-                        enumParam = enumParam75;
-                    case BossRushStatueUnlock(enumParam76):
-                        enumParam = enumParam76;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item._itemData);
+            itemData = (cast item.getItemData());
         }
         return value > cast(itemData.props.distance, Float);
     }
@@ -775,7 +598,6 @@ class Pokecharge extends Power {
             if (cd2.fastCheck.exists(423624704)) {
                 flag4 = true;
             } else {
-                var value2: Float;
                 cd2._setF(423624704, value, false);
                 flag4 = false;
             }
@@ -798,43 +620,7 @@ class Pokecharge extends Power {
                 } else {
                     var item: tool.InventItem;
                     item = this.item;
-                    if (item._itemData == null) {
-                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem = Data.item;
-                        var kind: tool.InventItemKind;
-                        kind = item.kind;
-                        var enumParam: String;
-                        switch (kind) {
-                            case Weapon(enumParam280):
-                                enumParam = enumParam280;
-                            case Active(enumParam281):
-                                enumParam = enumParam281;
-                            case Talisman(enumParam282):
-                                enumParam = enumParam282;
-                            case BagItem(enumParam283):
-                                enumParam = enumParam283;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam284):
-                                enumParam = enumParam284;
-                            case PreciousLoot(enumParam285):
-                                enumParam = enumParam285;
-                            case Meta(enumParam286):
-                                enumParam = enumParam286;
-                            case Perk(enumParam287):
-                                enumParam = enumParam287;
-                            case Skin(enumParam288):
-                                enumParam = enumParam288;
-                            case Head(enumParam289):
-                                enumParam = enumParam289;
-                            case Aspect(enumParam290):
-                                enumParam = enumParam290;
-                            case BossRushStatueUnlock(enumParam291):
-                                enumParam = enumParam291;
-                        }
-                        item._itemData = dataItem.byId.get(enumParam);
-                    }
-                    itemData = (cast item._itemData);
+                    itemData = (cast item.getItemData());
                 }
                 d = (cast(itemData.props.distance, Float) - 1.5) * 24.0;
             } else {

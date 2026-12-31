@@ -23,43 +23,9 @@ class Boomerang extends Entity {
     public var backHits: Int = 0;
 
     public function new(from: Entity, i: tool.InventItem, ang: Float) {
-        var enumParam: String;
         super(from._level, 0, 0);
         this.item = i;
-        if (i._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var iKind: tool.InventItemKind = i.kind;
-            switch (iKind) {
-                case Weapon(enumParam162):
-                    enumParam = enumParam162;
-                case Active(enumParam163):
-                    enumParam = enumParam163;
-                case Talisman(enumParam164):
-                    enumParam = enumParam164;
-                case BagItem(enumParam165):
-                    enumParam = enumParam165;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam166):
-                    enumParam = enumParam166;
-                case PreciousLoot(enumParam167):
-                    enumParam = enumParam167;
-                case Meta(enumParam168):
-                    enumParam = enumParam168;
-                case Perk(enumParam169):
-                    enumParam = enumParam169;
-                case Skin(enumParam170):
-                    enumParam = enumParam170;
-                case Head(enumParam171):
-                    enumParam = enumParam171;
-                case Aspect(enumParam172):
-                    enumParam = enumParam172;
-                case BossRushStatueUnlock(enumParam173):
-                    enumParam = enumParam173;
-            }
-            i._itemData = dataItem.byId.get(enumParam);
-        }
-        this.inf = (cast i._itemData);
+        this.inf = (cast i.getItemData());
         this.parent = from;
         var n: Int = Std.int((from.brutalityTier + from.survivalTier + from.tacticTier) / 3.0);
         super.setBrutalityTier(n);
@@ -186,10 +152,6 @@ class Boomerang extends Entity {
         var flag: Bool;
         var flag2: Bool;
         var flag3: Bool;
-        var kind2: tool.InventItemKind;
-        var enumParam: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         var flag4: Bool;
         var maxAmmo: Int;
         var maxAmmo2: Int;
@@ -214,72 +176,10 @@ class Boomerang extends Entity {
             if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
                 flag3 = false;
             } else {
-                kind2 = item.kind;
-                switch (kind2) {
-                    case Weapon(enumParam129):
-                        enumParam = enumParam129;
-                    case Active(enumParam130):
-                        enumParam = enumParam130;
-                    case Talisman(enumParam131):
-                        enumParam = enumParam131;
-                    case BagItem(enumParam132):
-                        enumParam = enumParam132;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam133):
-                        enumParam = enumParam133;
-                    case PreciousLoot(enumParam134):
-                        enumParam = enumParam134;
-                    case Meta(enumParam135):
-                        enumParam = enumParam135;
-                    case Perk(enumParam136):
-                        enumParam = enumParam136;
-                    case Skin(enumParam137):
-                        enumParam = enumParam137;
-                    case Head(enumParam138):
-                        enumParam = enumParam138;
-                    case Aspect(enumParam139):
-                        enumParam = enumParam139;
-                    case BossRushStatueUnlock(enumParam140):
-                        enumParam = enumParam140;
-                }
-                flag3 = enumParam != null;
+                flag3 = item.getKindId() != null;
             }
             if (flag3) {
-                if (item._itemData == null) {
-                    dataItem = Data.item;
-                    kind3 = item.kind;
-                    switch (kind3) {
-                        case Weapon(enumParam141):
-                            enumParam = enumParam141;
-                        case Active(enumParam142):
-                            enumParam = enumParam142;
-                        case Talisman(enumParam143):
-                            enumParam = enumParam143;
-                        case BagItem(enumParam144):
-                            enumParam = enumParam144;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam145):
-                            enumParam = enumParam145;
-                        case PreciousLoot(enumParam146):
-                            enumParam = enumParam146;
-                        case Meta(enumParam147):
-                            enumParam = enumParam147;
-                        case Perk(enumParam148):
-                            enumParam = enumParam148;
-                        case Skin(enumParam149):
-                            enumParam = enumParam149;
-                        case Head(enumParam150):
-                            enumParam = enumParam150;
-                        case Aspect(enumParam151):
-                            enumParam = enumParam151;
-                        case BossRushStatueUnlock(enumParam152):
-                            enumParam = enumParam152;
-                    }
-                    item._itemData = dataItem.byId.get(enumParam);
-                }
-                flag4 = item._itemData.commonProps.ammo != null;
+                flag4 = item.getItemData().commonProps.ammo != null;
             } else {
                 flag4 = false;
             }

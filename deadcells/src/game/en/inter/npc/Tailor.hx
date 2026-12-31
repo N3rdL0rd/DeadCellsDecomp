@@ -283,36 +283,7 @@ class Tailor extends en.inter.Npc {
             var lootGen: level.LootGen = new level.LootGen(this._level.game.user, [this._level.map], this._level.map.seed, this._level.game.data.tierDistribution, this._level.game.hero, false, true);
             lootGen.finalizeItem(i, null, (null : level.Room), null);
             var game: pr.Game = this._level.game;
-            var iKind2: tool.InventItemKind = i.kind;
-            switch (iKind2) {
-                case Weapon(enumParam160):
-                    enumParam = enumParam160;
-                case Active(enumParam161):
-                    enumParam = enumParam161;
-                case Talisman(enumParam162):
-                    enumParam = enumParam162;
-                case BagItem(enumParam163):
-                    enumParam = enumParam163;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam164):
-                    enumParam = enumParam164;
-                case PreciousLoot(enumParam165):
-                    enumParam = enumParam165;
-                case Meta(enumParam166):
-                    enumParam = enumParam166;
-                case Perk(enumParam167):
-                    enumParam = enumParam167;
-                case Skin(enumParam168):
-                    enumParam = enumParam168;
-                case Head(enumParam169):
-                    enumParam = enumParam169;
-                case Aspect(enumParam170):
-                    enumParam = enumParam170;
-                case BossRushStatueUnlock(enumParam171):
-                    enumParam = enumParam171;
-            }
-            var e: en.inter.ItemDrop = tool.utils.ItemUtils.dropAndUnlockItem(game, enumParam, this.cx, this.cy - 1);
+            var e: en.inter.ItemDrop = tool.utils.ItemUtils.dropAndUnlockItem(game, i.getKindId(), this.cx, this.cy - 1);
             e.onDropAsLoot();
             e.dx = 0.8 * this.dir;
         }

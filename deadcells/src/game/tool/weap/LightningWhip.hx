@@ -47,41 +47,7 @@ class LightningWhip extends tool.Cooldown.Weapon {
         var range: Null<Float> = super.get_curSkillInf().props.range;
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var enumParam: String;
-            switch (item.kind) {
-                case Weapon(enumParam759):
-                    enumParam = enumParam759;
-                case Active(enumParam760):
-                    enumParam = enumParam760;
-                case Talisman(enumParam761):
-                    enumParam = enumParam761;
-                case BagItem(enumParam762):
-                    enumParam = enumParam762;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam763):
-                    enumParam = enumParam763;
-                case PreciousLoot(enumParam764):
-                    enumParam = enumParam764;
-                case Meta(enumParam765):
-                    enumParam = enumParam765;
-                case Perk(enumParam766):
-                    enumParam = enumParam766;
-                case Skin(enumParam767):
-                    enumParam = enumParam767;
-                case Head(enumParam768):
-                    enumParam = enumParam768;
-                case Aspect(enumParam769):
-                    enumParam = enumParam769;
-                case BossRushStatueUnlock(enumParam770):
-                    enumParam = enumParam770;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var inf: Rows.ItemRow2 = item._itemData;
-        var anyHit: Bool = false;
+        var inf: Rows.ItemRow2 = item.getItemData();
         var targets: Array<Entity> = ([] : Array<Entity>);
         var e: Entity = this.getNextTarget(targets, cast(range, Float));
         if (e == null) {

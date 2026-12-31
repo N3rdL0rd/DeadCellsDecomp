@@ -14,11 +14,7 @@ class ExtraHeal extends Power {
 
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
-        var cdInst: tool.Cooldown.ToolCdInst;
         var itemData: Rows.ItemRow2;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind: tool.InventItemKind;
-        var enumParam: String;
         var spd: Float = 3.0;
         var play: AnimManager = this.owner.spr.get_anim().play("headPopStart", null, null);
         if (!play.destroyed && play.stack.length > 0) {
@@ -33,40 +29,7 @@ class ExtraHeal extends Power {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                dataItem = Data.item;
-                kind = item.kind;
-                switch (kind) {
-                    case Weapon(enumParam119):
-                        enumParam = enumParam119;
-                    case Active(enumParam120):
-                        enumParam = enumParam120;
-                    case Talisman(enumParam121):
-                        enumParam = enumParam121;
-                    case BagItem(enumParam122):
-                        enumParam = enumParam122;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam123):
-                        enumParam = enumParam123;
-                    case PreciousLoot(enumParam124):
-                        enumParam = enumParam124;
-                    case Meta(enumParam125):
-                        enumParam = enumParam125;
-                    case Perk(enumParam126):
-                        enumParam = enumParam126;
-                    case Skin(enumParam127):
-                        enumParam = enumParam127;
-                    case Head(enumParam128):
-                        enumParam = enumParam128;
-                    case Aspect(enumParam129):
-                        enumParam = enumParam129;
-                    case BossRushStatueUnlock(enumParam130):
-                        enumParam = enumParam130;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item._itemData);
+            itemData = (cast item.getItemData());
         }
         super.setDurationS(d + super.getModifiedDuration(cast(itemData.props.duration, Float)));
         var oldSkill: OldSkill = (cast this.owner : en.Hero).activeSkillsManager.getOldSkill(i);

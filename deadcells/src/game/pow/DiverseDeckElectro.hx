@@ -19,47 +19,11 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
     public override function init(): Void {
         (cast this.owner : en.Hero).heroSignals.skillActivatedSignal.add(this.onSkillActivated, null, null, null);
         var itemData;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind: tool.InventItemKind;
-        var enumParam: String;
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                dataItem = Data.item;
-                kind = item.kind;
-                switch (kind) {
-                    case Weapon(enumParam53):
-                        enumParam = enumParam53;
-                    case Active(enumParam54):
-                        enumParam = enumParam54;
-                    case Talisman(enumParam55):
-                        enumParam = enumParam55;
-                    case BagItem(enumParam56):
-                        enumParam = enumParam56;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam57):
-                        enumParam = enumParam57;
-                    case PreciousLoot(enumParam58):
-                        enumParam = enumParam58;
-                    case Meta(enumParam59):
-                        enumParam = enumParam59;
-                    case Perk(enumParam60):
-                        enumParam = enumParam60;
-                    case Skin(enumParam61):
-                        enumParam = enumParam61;
-                    case Head(enumParam62):
-                        enumParam = enumParam62;
-                    case Aspect(enumParam63):
-                        enumParam = enumParam63;
-                    case BossRushStatueUnlock(enumParam64):
-                        enumParam = enumParam64;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = item._itemData;
+            itemData = item.getItemData();
         }
         this.endLightningCount = Std.int(cast(itemData.props.count, Int));
         this.legMaxOrbs = Std.int(cast((cast Data.affix.byId.get("Upgraded_Elec") : Rows.AffixRow).props.count, Int));
@@ -74,9 +38,6 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
     public function initBalls(): Void {
         var itemData;
         var item: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind: tool.InventItemKind;
-        var enumParam: String;
         var diverseDeckLightningBall: en.DiverseDeckLightningBall;
         if (this.ddLightningBalls.length < this.endLightningCount) {
             var audioTmp = this.owner._level.lAudio;
@@ -101,40 +62,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
                 itemData = null;
             } else {
                 item = this.item;
-                if (item._itemData == null) {
-                    dataItem = Data.item;
-                    kind = item.kind;
-                    switch (kind) {
-                        case Weapon(enumParam77):
-                            enumParam = enumParam77;
-                        case Active(enumParam78):
-                            enumParam = enumParam78;
-                        case Talisman(enumParam79):
-                            enumParam = enumParam79;
-                        case BagItem(enumParam80):
-                            enumParam = enumParam80;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam81):
-                            enumParam = enumParam81;
-                        case PreciousLoot(enumParam82):
-                            enumParam = enumParam82;
-                        case Meta(enumParam83):
-                            enumParam = enumParam83;
-                        case Perk(enumParam84):
-                            enumParam = enumParam84;
-                        case Skin(enumParam85):
-                            enumParam = enumParam85;
-                        case Head(enumParam86):
-                            enumParam = enumParam86;
-                        case Aspect(enumParam87):
-                            enumParam = enumParam87;
-                        case BossRushStatueUnlock(enumParam88):
-                            enumParam = enumParam88;
-                    }
-                    item._itemData = dataItem.byId.get(enumParam);
-                }
-                itemData = item._itemData;
+                itemData = item.getItemData();
             }
             diverseDeckLightningBall = new en.DiverseDeckLightningBall(level2, ownerCx, ownerCy, cast(itemData.props.ang, Float) / this.endLightningCount * (i + 1), this);
             diverseDeckLightningBall.init();
@@ -150,50 +78,13 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
 
     public override function doActive(): Void {
         var itemData;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind: tool.InventItemKind;
-        var enumParam: String;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         if (this.item == null) {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                dataItem = Data.item;
-                kind = item.kind;
-                switch (kind) {
-                    case Weapon(enumParam59):
-                        enumParam = enumParam59;
-                    case Active(enumParam60):
-                        enumParam = enumParam60;
-                    case Talisman(enumParam61):
-                        enumParam = enumParam61;
-                    case BagItem(enumParam62):
-                        enumParam = enumParam62;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam63):
-                        enumParam = enumParam63;
-                    case PreciousLoot(enumParam64):
-                        enumParam = enumParam64;
-                    case Meta(enumParam65):
-                        enumParam = enumParam65;
-                    case Perk(enumParam66):
-                        enumParam = enumParam66;
-                    case Skin(enumParam67):
-                        enumParam = enumParam67;
-                    case Head(enumParam68):
-                        enumParam = enumParam68;
-                    case Aspect(enumParam69):
-                        enumParam = enumParam69;
-                    case BossRushStatueUnlock(enumParam70):
-                        enumParam = enumParam70;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = item._itemData;
+            itemData = item.getItemData();
         }
         cd2._setF(480247808, cast(itemData.props.tick, Float) * cd3.baseFps, false);
         super.doActive();
@@ -201,9 +92,6 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
 
     public override function kill(onActive: Bool): Void {
         var itemData;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind: tool.InventItemKind;
-        var enumParam: String;
         if (this.item.posID != -1) {
             this.posId = this.item.posID;
         }
@@ -211,40 +99,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                dataItem = Data.item;
-                kind = item.kind;
-                switch (kind) {
-                    case Weapon(enumParam54):
-                        enumParam = enumParam54;
-                    case Active(enumParam55):
-                        enumParam = enumParam55;
-                    case Talisman(enumParam56):
-                        enumParam = enumParam56;
-                    case BagItem(enumParam57):
-                        enumParam = enumParam57;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam58):
-                        enumParam = enumParam58;
-                    case PreciousLoot(enumParam59):
-                        enumParam = enumParam59;
-                    case Meta(enumParam60):
-                        enumParam = enumParam60;
-                    case Perk(enumParam61):
-                        enumParam = enumParam61;
-                    case Skin(enumParam62):
-                        enumParam = enumParam62;
-                    case Head(enumParam63):
-                        enumParam = enumParam63;
-                    case Aspect(enumParam64):
-                        enumParam = enumParam64;
-                    case BossRushStatueUnlock(enumParam65):
-                        enumParam = enumParam65;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = item._itemData;
+            itemData = item.getItemData();
         }
         super.setDurationS(cast(itemData.props.tick, Float) * (this.endLightningCount + 1));
         (cast this.owner : en.Hero).heroSignals.skillActivatedSignal.remove(this.onSkillActivated);
@@ -258,11 +113,6 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
         var cd3: tool.Cooldown;
         var itemData;
         var item: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind: tool.InventItemKind;
-        var value: Float;
-        var get2: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
         var enumParam: String = "lightning";
         if (k == "lightning") {
             this.endLightningCount--;
@@ -273,40 +123,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
                     itemData = null;
                 } else {
                     item = this.item;
-                    if (item._itemData == null) {
-                        dataItem = Data.item;
-                        kind = item.kind;
-                        switch (kind) {
-                            case Weapon(enumParam65):
-                                enumParam = enumParam65;
-                            case Active(enumParam66):
-                                enumParam = enumParam66;
-                            case Talisman(enumParam67):
-                                enumParam = enumParam67;
-                            case BagItem(enumParam68):
-                                enumParam = enumParam68;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam69):
-                                enumParam = enumParam69;
-                            case PreciousLoot(enumParam70):
-                                enumParam = enumParam70;
-                            case Meta(enumParam71):
-                                enumParam = enumParam71;
-                            case Perk(enumParam72):
-                                enumParam = enumParam72;
-                            case Skin(enumParam73):
-                                enumParam = enumParam73;
-                            case Head(enumParam74):
-                                enumParam = enumParam74;
-                            case Aspect(enumParam75):
-                                enumParam = enumParam75;
-                            case BossRushStatueUnlock(enumParam76):
-                                enumParam = enumParam76;
-                        }
-                        item._itemData = dataItem.byId.get(enumParam);
-                    }
-                    itemData = item._itemData;
+                    itemData = item.getItemData();
                 }
                 cd2._setF(480247808, cast(itemData.props.tick, Float) * cd3.baseFps, false);
             }
@@ -317,9 +134,6 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
     public function lightning(): Void {
         var itemData;
         var item4: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind: tool.InventItemKind;
-        var enumParam: String;
         var cd2: tool.Cooldown;
         var e: en.Mob = super.getBestClosestTarget();
         if (e != null) {
@@ -329,40 +143,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
                 itemData = null;
             } else {
                 item4 = this.item;
-                if (item4._itemData == null) {
-                    dataItem = Data.item;
-                    kind = item4.kind;
-                    switch (kind) {
-                        case Weapon(enumParam93):
-                            enumParam = enumParam93;
-                        case Active(enumParam94):
-                            enumParam = enumParam94;
-                        case Talisman(enumParam95):
-                            enumParam = enumParam95;
-                        case BagItem(enumParam96):
-                            enumParam = enumParam96;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam97):
-                            enumParam = enumParam97;
-                        case PreciousLoot(enumParam98):
-                            enumParam = enumParam98;
-                        case Meta(enumParam99):
-                            enumParam = enumParam99;
-                        case Perk(enumParam100):
-                            enumParam = enumParam100;
-                        case Skin(enumParam101):
-                            enumParam = enumParam101;
-                        case Head(enumParam102):
-                            enumParam = enumParam102;
-                        case Aspect(enumParam103):
-                            enumParam = enumParam103;
-                        case BossRushStatueUnlock(enumParam104):
-                            enumParam = enumParam104;
-                    }
-                    item4._itemData = dataItem.byId.get(enumParam);
-                }
-                itemData = item4._itemData;
+                itemData = item4.getItemData();
             }
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner, item3, itemData.props.power2);
             atk.dmgType = DamageType.Electricity;
@@ -425,43 +206,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
                     itemData = null;
                 } else {
                     var item: tool.InventItem = this.item;
-                    if (item._itemData == null) {
-                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem = Data.item;
-                        var kind: tool.InventItemKind;
-                        kind = item.kind;
-                        var enumParam: String;
-                        switch (kind) {
-                            case Weapon(enumParam53):
-                                enumParam = enumParam53;
-                            case Active(enumParam54):
-                                enumParam = enumParam54;
-                            case Talisman(enumParam55):
-                                enumParam = enumParam55;
-                            case BagItem(enumParam56):
-                                enumParam = enumParam56;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam57):
-                                enumParam = enumParam57;
-                            case PreciousLoot(enumParam58):
-                                enumParam = enumParam58;
-                            case Meta(enumParam59):
-                                enumParam = enumParam59;
-                            case Perk(enumParam60):
-                                enumParam = enumParam60;
-                            case Skin(enumParam61):
-                                enumParam = enumParam61;
-                            case Head(enumParam62):
-                                enumParam = enumParam62;
-                            case Aspect(enumParam63):
-                                enumParam = enumParam63;
-                            case BossRushStatueUnlock(enumParam64):
-                                enumParam = enumParam64;
-                        }
-                        item._itemData = dataItem.byId.get(enumParam);
-                    }
-                    itemData = item._itemData;
+                    itemData = item.getItemData();
                 }
                 legMaxOrbs = Std.int(cast(itemData.props.limit, Float));
             }

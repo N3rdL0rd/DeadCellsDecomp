@@ -1225,29 +1225,14 @@ class LogManager extends Process {
     }
 
     public function head(headKind: String): Void {
-        var enumParam: String;
         var e2: h2d.Flow;
         var y: Float;
         var value: Float;
         var tw2: Tweenie;
-        var fn: (Void -> Dynamic);
-        var fn2: (Void -> Float);
-        var fn3: ((Dynamic) -> Void);
-        var fn4: ((Float) -> Void);
         var tw3: Tweenie;
         var customStageWidth: Int;
         var value2: Float;
-        var fn5: (Void -> Dynamic);
-        var fn6: (Void -> Float);
-        var fn7: ((Dynamic) -> Void);
-        var fn8: ((Float) -> Void);
         var tw4: Tweenie;
-        var fn9: (Void -> Dynamic);
-        var fn10: (Void -> Float);
-        var fn11: ((Dynamic) -> Void);
-        var fn12: ((Float) -> Void);
-        var fn13: (Void -> Float);
-        var fn14: ((Float) -> Void);
         var fb: h2d.Flow = new h2d.Flow(this.root);
         fb.set_isVertical(true);
         fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
@@ -1282,40 +1267,7 @@ class LogManager extends Process {
         title.set_text(Lang.t.get("U35_HEAD_UNLOCKLOG_TITLE",null));
         title.set_textColor(55807);
         var item: tool.InventItem = tool.InventItem.fromItem(headKind, null);
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var itemKind: tool.InventItemKind = item.kind;
-            switch (itemKind) {
-                case Weapon(enumParam221):
-                    enumParam = enumParam221;
-                case Active(enumParam222):
-                    enumParam = enumParam222;
-                case Talisman(enumParam223):
-                    enumParam = enumParam223;
-                case BagItem(enumParam224):
-                    enumParam = enumParam224;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam225):
-                    enumParam = enumParam225;
-                case PreciousLoot(enumParam226):
-                    enumParam = enumParam226;
-                case Meta(enumParam227):
-                    enumParam = enumParam227;
-                case Perk(enumParam228):
-                    enumParam = enumParam228;
-                case Skin(enumParam229):
-                    enumParam = enumParam229;
-                case Head(enumParam230):
-                    enumParam = enumParam230;
-                case Aspect(enumParam231):
-                    enumParam = enumParam231;
-                case BossRushStatueUnlock(enumParam232):
-                    enumParam = enumParam232;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var itemInfos: Rows.ItemRow2 = (cast item._itemData);
+        var itemInfos: Rows.ItemRow2 = (cast item.getItemData());
         var itemFlow: h2d.Flow = new h2d.Flow(fb);
         itemFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var bmp: Icon = Icon.createItemIcon(headKind, itemFlow);

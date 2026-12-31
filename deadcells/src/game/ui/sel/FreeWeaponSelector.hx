@@ -224,46 +224,10 @@ class FreeWeaponSelector extends TieredItemSelector {
     }
 
     public override function getInventItem(): tool.InventItem {
-        var enumParam: String;
         var ii: tool.InventItem = tool.InventItem.fromItem(super.itemFromEntry(super.getEntryAt(this.curX, this.curY)), this.level);
         if (this.isLegendary()) {
             ii.addAffix("Legendary");
-            if (ii._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var iiKind: tool.InventItemKind;
-                iiKind = ii.kind;
-                switch (iiKind) {
-                    case Weapon(enumParam58):
-                        enumParam = enumParam58;
-                    case Active(enumParam59):
-                        enumParam = enumParam59;
-                    case Talisman(enumParam60):
-                        enumParam = enumParam60;
-                    case BagItem(enumParam61):
-                        enumParam = enumParam61;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam62):
-                        enumParam = enumParam62;
-                    case PreciousLoot(enumParam63):
-                        enumParam = enumParam63;
-                    case Meta(enumParam64):
-                        enumParam = enumParam64;
-                    case Perk(enumParam65):
-                        enumParam = enumParam65;
-                    case Skin(enumParam66):
-                        enumParam = enumParam66;
-                    case Head(enumParam67):
-                        enumParam = enumParam67;
-                    case Aspect(enumParam68):
-                        enumParam = enumParam68;
-                    case BossRushStatueUnlock(enumParam69):
-                        enumParam = enumParam69;
-                }
-                ii._itemData = dataItem.byId.get(enumParam);
-            }
-            var legendAffixes = ii._itemData.legendAffixes;
+            var legendAffixes = ii.getItemData().legendAffixes;
             var i2: Int = 0;
             while (i2 < legendAffixes.length) {
                 var j: Int = i2;

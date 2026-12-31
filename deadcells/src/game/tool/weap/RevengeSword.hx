@@ -18,41 +18,7 @@ class RevengeSword extends tool.Cooldown.Weapon {
 
     public function onOwnerDamaged(a: tool.atk.AttackData): Void {
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            var enumParam: String;
-            switch (kind) {
-                case Weapon(enumParam59):
-                    enumParam = enumParam59;
-                case Active(enumParam60):
-                    enumParam = enumParam60;
-                case Talisman(enumParam61):
-                    enumParam = enumParam61;
-                case BagItem(enumParam62):
-                    enumParam = enumParam62;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam63):
-                    enumParam = enumParam63;
-                case PreciousLoot(enumParam64):
-                    enumParam = enumParam64;
-                case Meta(enumParam65):
-                    enumParam = enumParam65;
-                case Perk(enumParam66):
-                    enumParam = enumParam66;
-                case Skin(enumParam67):
-                    enumParam = enumParam67;
-                case Head(enumParam68):
-                    enumParam = enumParam68;
-                case Aspect(enumParam69):
-                    enumParam = enumParam69;
-                case BossRushStatueUnlock(enumParam70):
-                    enumParam = enumParam70;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var d: Null<Float> = item._itemData.props.duration;
+        var d: Null<Float> = item.getItemData().props.duration;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1272971264, cast(d, Float) * this.cd.baseFps, false);
         this.setWeaponGlow();

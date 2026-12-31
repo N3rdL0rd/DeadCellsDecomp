@@ -864,43 +864,7 @@ class NunchuckPan extends tool.Cooldown.Weapon {
             } else if (super.isLastCycle()) {
                 var item: tool.InventItem;
                 item = this.item;
-                if (item._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem = Data.item;
-                    var kind: tool.InventItemKind;
-                    kind = item.kind;
-                    var enumParam: String;
-                    switch (kind) {
-                        case Weapon(enumParam85):
-                            enumParam = enumParam85;
-                        case Active(enumParam86):
-                            enumParam = enumParam86;
-                        case Talisman(enumParam87):
-                            enumParam = enumParam87;
-                        case BagItem(enumParam88):
-                            enumParam = enumParam88;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam89):
-                            enumParam = enumParam89;
-                        case PreciousLoot(enumParam90):
-                            enumParam = enumParam90;
-                        case Meta(enumParam91):
-                            enumParam = enumParam91;
-                        case Perk(enumParam92):
-                            enumParam = enumParam92;
-                        case Skin(enumParam93):
-                            enumParam = enumParam93;
-                        case Head(enumParam94):
-                            enumParam = enumParam94;
-                        case Aspect(enumParam95):
-                            enumParam = enumParam95;
-                        case BossRushStatueUnlock(enumParam96):
-                            enumParam = enumParam96;
-                    }
-                    item._itemData = dataItem.byId.get(enumParam);
-                }
-                e.setAffectS(105, 0.66, Const.scaleHeroValueToTier(item._itemData.props.power2, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), null);
+                e.setAffectS(105, 0.66, Const.scaleHeroValueToTier(item.getItemData().props.power2, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), null);
                 e.bump(cast(super.get_curSkillInf().props.bump2, Float) * this.owner.dir, -0.37, null);
             }
         }

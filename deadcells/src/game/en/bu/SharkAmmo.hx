@@ -21,7 +21,6 @@ class SharkAmmo extends en.loot.Ammo {
     public var hasSnapped: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, parent: Entity) {
-        var enumParam: String;
         super(lvl, x, y, i, null);
         this.victim = null;
         this.hero = null;
@@ -29,40 +28,7 @@ class SharkAmmo extends en.loot.Ammo {
             this.hero = (cast parent : en.Hero);
         }
         this.hasSnapped = false;
-        if (i._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var iKind: tool.InventItemKind = i.kind;
-            switch (iKind) {
-                case Weapon(enumParam79):
-                    enumParam = enumParam79;
-                case Active(enumParam80):
-                    enumParam = enumParam80;
-                case Talisman(enumParam81):
-                    enumParam = enumParam81;
-                case BagItem(enumParam82):
-                    enumParam = enumParam82;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam83):
-                    enumParam = enumParam83;
-                case PreciousLoot(enumParam84):
-                    enumParam = enumParam84;
-                case Meta(enumParam85):
-                    enumParam = enumParam85;
-                case Perk(enumParam86):
-                    enumParam = enumParam86;
-                case Skin(enumParam87):
-                    enumParam = enumParam87;
-                case Head(enumParam88):
-                    enumParam = enumParam88;
-                case Aspect(enumParam89):
-                    enumParam = enumParam89;
-                case BossRushStatueUnlock(enumParam90):
-                    enumParam = enumParam90;
-            }
-            i._itemData = dataItem.byId.get(enumParam);
-        }
-        var itemProps: Rows.ItemRowProps = i._itemData.props;
+        var itemProps: Rows.ItemRowProps = i.getItemData().props;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(371195904, cast(itemProps.duration2, Float) * this.cd.baseFps, false);
         this.radius *= cast(itemProps.size, Float);
@@ -109,10 +75,7 @@ class SharkAmmo extends en.loot.Ammo {
     }
 
     public function snapEntity(e: Entity, bDir: Int): Void {
-        var enumParam: String;
         var prct: Null<Float>;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         if (Std.is(e, en.Mob)) {
             super.setPosPixel((e.cx + e.xr) * 24.0 - bDir * e.radius * (Math.random() * 0.2), (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.radius * (0.2 + Math.random() * 0.3) * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5 ? 1 : -1));
         } else {
@@ -139,42 +102,7 @@ class SharkAmmo extends en.loot.Ammo {
         }
         if (this.victim != null) {
             var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
-                switch (kind2) {
-                    case Weapon(enumParam279):
-                        enumParam = enumParam279;
-                    case Active(enumParam280):
-                        enumParam = enumParam280;
-                    case Talisman(enumParam281):
-                        enumParam = enumParam281;
-                    case BagItem(enumParam282):
-                        enumParam = enumParam282;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam283):
-                        enumParam = enumParam283;
-                    case PreciousLoot(enumParam284):
-                        enumParam = enumParam284;
-                    case Meta(enumParam285):
-                        enumParam = enumParam285;
-                    case Perk(enumParam286):
-                        enumParam = enumParam286;
-                    case Skin(enumParam287):
-                        enumParam = enumParam287;
-                    case Head(enumParam288):
-                        enumParam = enumParam288;
-                    case Aspect(enumParam289):
-                        enumParam = enumParam289;
-                    case BossRushStatueUnlock(enumParam290):
-                        enumParam = enumParam290;
-                }
-                item3._itemData = dataItem.byId.get(enumParam);
-            }
-            var inf: Rows.ItemRow2 = (cast item3._itemData);
+            var inf: Rows.ItemRow2 = (cast item3.getItemData());
             var victim2: Entity = this.victim;
             victim2.dx *= 0.5;
             var victim3: Entity = this.victim;
@@ -205,40 +133,7 @@ class SharkAmmo extends en.loot.Ammo {
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
             var item4: tool.InventItem = this.item;
-            if (item4._itemData == null) {
-                dataItem2 = Data.item;
-                kind3 = item4.kind;
-                switch (kind3) {
-                    case Weapon(enumParam291):
-                        enumParam = enumParam291;
-                    case Active(enumParam292):
-                        enumParam = enumParam292;
-                    case Talisman(enumParam293):
-                        enumParam = enumParam293;
-                    case BagItem(enumParam294):
-                        enumParam = enumParam294;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam295):
-                        enumParam = enumParam295;
-                    case PreciousLoot(enumParam296):
-                        enumParam = enumParam296;
-                    case Meta(enumParam297):
-                        enumParam = enumParam297;
-                    case Perk(enumParam298):
-                        enumParam = enumParam298;
-                    case Skin(enumParam299):
-                        enumParam = enumParam299;
-                    case Head(enumParam300):
-                        enumParam = enumParam300;
-                    case Aspect(enumParam301):
-                        enumParam = enumParam301;
-                    case BossRushStatueUnlock(enumParam302):
-                        enumParam = enumParam302;
-                }
-                item4._itemData = dataItem2.byId.get(enumParam);
-            }
-            cd3._setF(958398464, cast(item4._itemData.props.duration, Float) * cd4.baseFps, false);
+            cd3._setF(958398464, cast(item4.getItemData().props.duration, Float) * cd4.baseFps, false);
         }
         this.snapOff = { ox: (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0, oy: (this.cy + this.yr) * 24.0 - (e.cy + e.yr) * 24.0, dir: e.dir };
         super.disableAllPhysics(this.hasEntityTouchChecks);

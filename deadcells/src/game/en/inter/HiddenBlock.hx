@@ -224,7 +224,6 @@ class HiddenBlock extends en.Interactive {
     }
 
     public override function onDie(): Void {
-        var enumParam: String;
         var flag: Bool;
         var item3: h2d.Tile;
         var pivot: SpritePivot;
@@ -258,42 +257,7 @@ class HiddenBlock extends en.Interactive {
         }
         if (this._level.game.hero.inventory.hasEquipedAffix("BetterSecrets")) {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind: tool.InventItemKind;
-                kind = item.kind;
-                switch (kind) {
-                    case Weapon(enumParam429):
-                        enumParam = enumParam429;
-                    case Active(enumParam430):
-                        enumParam = enumParam430;
-                    case Talisman(enumParam431):
-                        enumParam = enumParam431;
-                    case BagItem(enumParam432):
-                        enumParam = enumParam432;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam433):
-                        enumParam = enumParam433;
-                    case PreciousLoot(enumParam434):
-                        enumParam = enumParam434;
-                    case Meta(enumParam435):
-                        enumParam = enumParam435;
-                    case Perk(enumParam436):
-                        enumParam = enumParam436;
-                    case Skin(enumParam437):
-                        enumParam = enumParam437;
-                    case Head(enumParam438):
-                        enumParam = enumParam438;
-                    case Aspect(enumParam439):
-                        enumParam = enumParam439;
-                    case BossRushStatueUnlock(enumParam440):
-                        enumParam = enumParam440;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            flag = item._itemData.group == 11 || this.item.isHealing();
+            flag = item.getItemData().group == 11 || this.item.isHealing();
         } else {
             flag = false;
         }
@@ -431,35 +395,7 @@ class HiddenBlock extends en.Interactive {
 
     public function levelUpLoot(): Void {
         var enumParam: String;
-        var itemKind: tool.InventItemKind = this.item.kind;
-        switch (itemKind) {
-            case Weapon(enumParam58):
-                enumParam = enumParam58;
-            case Active(enumParam59):
-                enumParam = enumParam59;
-            case Talisman(enumParam60):
-                enumParam = enumParam60;
-            case BagItem(enumParam61):
-                enumParam = enumParam61;
-            case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam62):
-                enumParam = enumParam62;
-            case PreciousLoot(enumParam63):
-                enumParam = enumParam63;
-            case Meta(enumParam64):
-                enumParam = enumParam64;
-            case Perk(enumParam65):
-                enumParam = enumParam65;
-            case Skin(enumParam66):
-                enumParam = enumParam66;
-            case Head(enumParam67):
-                enumParam = enumParam67;
-            case Aspect(enumParam68):
-                enumParam = enumParam68;
-            case BossRushStatueUnlock(enumParam69):
-                enumParam = enumParam69;
-        }
+        enumParam = this.item.getKindId();
         if (enumParam != null) {
             switch (enumParam) {
                 case "BigGem":

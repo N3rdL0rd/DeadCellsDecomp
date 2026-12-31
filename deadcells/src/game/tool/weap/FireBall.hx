@@ -36,41 +36,7 @@ class FireBall extends tool.Cooldown.Weapon {
         var ry: Int = 72;
         var ang: Float = super.getBowTargetAng(cast 11, 0.2, null);
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            var enumParam: String;
-            switch (kind) {
-                case Weapon(enumParam144):
-                    enumParam = enumParam144;
-                case Active(enumParam145):
-                    enumParam = enumParam145;
-                case Talisman(enumParam146):
-                    enumParam = enumParam146;
-                case BagItem(enumParam147):
-                    enumParam = enumParam147;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam148):
-                    enumParam = enumParam148;
-                case PreciousLoot(enumParam149):
-                    enumParam = enumParam149;
-                case Meta(enumParam150):
-                    enumParam = enumParam150;
-                case Perk(enumParam151):
-                    enumParam = enumParam151;
-                case Skin(enumParam152):
-                    enumParam = enumParam152;
-                case Head(enumParam153):
-                    enumParam = enumParam153;
-                case Aspect(enumParam154):
-                    enumParam = enumParam154;
-                case BossRushStatueUnlock(enumParam155):
-                    enumParam = enumParam155;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var inf: Rows.ItemRow2 = item._itemData;
+        var inf: Rows.ItemRow2 = item.getItemData();
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         var b: en.bu.FireBall = new en.bu.FireBall(this.owner, atk, ang, 0.8 + Math.random() * 0.09999999999999998);
         b.init();

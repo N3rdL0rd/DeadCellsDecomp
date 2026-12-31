@@ -47,39 +47,7 @@ class Magnet extends en.gr.GrenadeSkill {
         var cx2: Int = this.cx;
         var cy2: Int = this.cy;
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind3: tool.InventItemKind = item.kind;
-            switch (kind3) {
-                case Weapon(enumParam78):
-                    enumParam = enumParam78;
-                case Active(enumParam79):
-                    enumParam = enumParam79;
-                case Talisman(enumParam80):
-                    enumParam = enumParam80;
-                case BagItem(enumParam81):
-                    enumParam = enumParam81;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam82):
-                    enumParam = enumParam82;
-                case PreciousLoot(enumParam83):
-                    enumParam = enumParam83;
-                case Meta(enumParam84):
-                    enumParam = enumParam84;
-                case Perk(enumParam85):
-                    enumParam = enumParam85;
-                case Skin(enumParam86):
-                    enumParam = enumParam86;
-                case Head(enumParam87):
-                    enumParam = enumParam87;
-                case Aspect(enumParam88):
-                    enumParam = enumParam88;
-                case BossRushStatueUnlock(enumParam89):
-                    enumParam = enumParam89;
-            }
-            item._itemData = dataItem2.byId.get(enumParam);
-        }
+        item.getItemData();
         var value: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
         var magnet: en.inter.Magnet = new en.inter.Magnet(level3, cx2, cy2, 24.0 * cast(item._itemData.props.distance, Float), Std.int(value), this.item);
         magnet.init();
@@ -90,39 +58,7 @@ class Magnet extends en.gr.GrenadeSkill {
         var arg0Cx: Int = this.cx;
         var arg0Cy: Int = this.cy;
         var arg0Item: tool.InventItem = this.item;
-        if (arg0Item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = arg0Item.kind;
-            switch (kind2) {
-                case Weapon(enumParam74):
-                    enumParam = enumParam74;
-                case Active(enumParam75):
-                    enumParam = enumParam75;
-                case Talisman(enumParam76):
-                    enumParam = enumParam76;
-                case BagItem(enumParam77):
-                    enumParam = enumParam77;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam78):
-                    enumParam = enumParam78;
-                case PreciousLoot(enumParam79):
-                    enumParam = enumParam79;
-                case Meta(enumParam80):
-                    enumParam = enumParam80;
-                case Perk(enumParam81):
-                    enumParam = enumParam81;
-                case Skin(enumParam82):
-                    enumParam = enumParam82;
-                case Head(enumParam83):
-                    enumParam = enumParam83;
-                case Aspect(enumParam84):
-                    enumParam = enumParam84;
-                case BossRushStatueUnlock(enumParam85):
-                    enumParam = enumParam85;
-            }
-            arg0Item._itemData = dataItem.byId.get(enumParam);
-        }
+        arg0Item.getItemData();
         var value2: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
         var magnet2: en.inter.Magnet = new en.inter.Magnet(level2, arg0Cx, arg0Cy, 24.0 * cast(arg0Item._itemData.props.distance, Float), Std.int(value2), this.item);
         magnet2.init();

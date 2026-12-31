@@ -180,17 +180,10 @@ class Cdb {
     }
 
     public static function getAllItemsInGame(needUnlock: Bool): Array<tool.InventItem> {
-        var enumParam: String;
         var itemData: Rows.ItemRow2;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iiKind2: tool.InventItemKind;
         var itemData2: Rows.ItemRow2;
         var flag: Bool;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iiKind3: tool.InventItemKind;
         var flag2: Bool;
-        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iiKind4: tool.InventItemKind;
         var out: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
         var varArr6_115 = (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>);
         var varI6_115: Int = 0;
@@ -199,156 +192,22 @@ class Cdb {
             var i = varArr6_115[varI6_115++];
             var ii: tool.InventItem;
             ii = tool.InventItem.fromItem(i.id, null);
-            if (ii._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var iiKind: tool.InventItemKind;
-                iiKind = ii.kind;
-                switch (iiKind) {
-                    case Weapon(enumParam135):
-                        enumParam = enumParam135;
-                    case Active(enumParam136):
-                        enumParam = enumParam136;
-                    case Talisman(enumParam137):
-                        enumParam = enumParam137;
-                    case BagItem(enumParam138):
-                        enumParam = enumParam138;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam139):
-                        enumParam = enumParam139;
-                    case PreciousLoot(enumParam140):
-                        enumParam = enumParam140;
-                    case Meta(enumParam141):
-                        enumParam = enumParam141;
-                    case Perk(enumParam142):
-                        enumParam = enumParam142;
-                    case Skin(enumParam143):
-                        enumParam = enumParam143;
-                    case Head(enumParam144):
-                        enumParam = enumParam144;
-                    case Aspect(enumParam145):
-                        enumParam = enumParam145;
-                    case BossRushStatueUnlock(enumParam146):
-                        enumParam = enumParam146;
-                }
-                ii._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast ii._itemData);
+            itemData = (cast ii.getItemData());
             if (itemData.group != 4 && itemData.group != 5 && itemData.group != 6) {
-                if (ii._itemData == null) {
-                    dataItem2 = Data.item;
-                    iiKind2 = ii.kind;
-                    switch (iiKind2) {
-                        case Weapon(enumParam147):
-                            enumParam = enumParam147;
-                        case Active(enumParam148):
-                            enumParam = enumParam148;
-                        case Talisman(enumParam149):
-                            enumParam = enumParam149;
-                        case BagItem(enumParam150):
-                            enumParam = enumParam150;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam151):
-                            enumParam = enumParam151;
-                        case PreciousLoot(enumParam152):
-                            enumParam = enumParam152;
-                        case Meta(enumParam153):
-                            enumParam = enumParam153;
-                        case Perk(enumParam154):
-                            enumParam = enumParam154;
-                        case Skin(enumParam155):
-                            enumParam = enumParam155;
-                        case Head(enumParam156):
-                            enumParam = enumParam156;
-                        case Aspect(enumParam157):
-                            enumParam = enumParam157;
-                        case BossRushStatueUnlock(enumParam158):
-                            enumParam = enumParam158;
-                    }
-                    ii._itemData = dataItem2.byId.get(enumParam);
-                }
-                itemData2 = (cast ii._itemData);
+                itemData2 = (cast ii.getItemData());
                 flag = itemData2.group == 0 || itemData2.group == 1 || itemData2.group == 2 || itemData2.group == 3;
             } else {
                 flag = true;
             }
             if (!flag) {
-                if (ii._itemData == null) {
-                    dataItem3 = Data.item;
-                    iiKind3 = ii.kind;
-                    switch (iiKind3) {
-                        case Weapon(enumParam159):
-                            enumParam = enumParam159;
-                        case Active(enumParam160):
-                            enumParam = enumParam160;
-                        case Talisman(enumParam161):
-                            enumParam = enumParam161;
-                        case BagItem(enumParam162):
-                            enumParam = enumParam162;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam163):
-                            enumParam = enumParam163;
-                        case PreciousLoot(enumParam164):
-                            enumParam = enumParam164;
-                        case Meta(enumParam165):
-                            enumParam = enumParam165;
-                        case Perk(enumParam166):
-                            enumParam = enumParam166;
-                        case Skin(enumParam167):
-                            enumParam = enumParam167;
-                        case Head(enumParam168):
-                            enumParam = enumParam168;
-                        case Aspect(enumParam169):
-                            enumParam = enumParam169;
-                        case BossRushStatueUnlock(enumParam170):
-                            enumParam = enumParam170;
-                    }
-                    ii._itemData = dataItem3.byId.get(enumParam);
-                }
-                flag2 = ii._itemData.group == 12;
+                flag2 = ii.getItemData().group == 12;
             } else {
                 flag2 = true;
             }
             if (flag2 && i.droppable && (!needUnlock || i.cellCost > 0)) {
                 out.push(ii);
             } else {
-                if (ii._itemData == null) {
-                    dataItem4 = Data.item;
-                    iiKind4 = ii.kind;
-                    switch (iiKind4) {
-                        case Weapon(enumParam171):
-                            enumParam = enumParam171;
-                        case Active(enumParam172):
-                            enumParam = enumParam172;
-                        case Talisman(enumParam173):
-                            enumParam = enumParam173;
-                        case BagItem(enumParam174):
-                            enumParam = enumParam174;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam175):
-                            enumParam = enumParam175;
-                        case PreciousLoot(enumParam176):
-                            enumParam = enumParam176;
-                        case Meta(enumParam177):
-                            enumParam = enumParam177;
-                        case Perk(enumParam178):
-                            enumParam = enumParam178;
-                        case Skin(enumParam179):
-                            enumParam = enumParam179;
-                        case Head(enumParam180):
-                            enumParam = enumParam180;
-                        case Aspect(enumParam181):
-                            enumParam = enumParam181;
-                        case BossRushStatueUnlock(enumParam182):
-                            enumParam = enumParam182;
-                    }
-                    ii._itemData = dataItem4.byId.get(enumParam);
-                }
-                if (ii._itemData.group == 9 && i.cellCost > 0) {
+                if (ii.getItemData().group == 9 && i.cellCost > 0) {
                     out.push(ii);
                 }
             }

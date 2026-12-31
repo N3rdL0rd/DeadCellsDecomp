@@ -66,35 +66,7 @@ class TierItemFoundScoring extends GameCinematic {
         var icon: Icon = this.icon;
         icon.x = iconX;
         icon.y = iconY - ih * 0.5;
-        var itemKind2: tool.InventItemKind = item.kind;
-        switch (itemKind2) {
-            case Weapon(enumParam285):
-                enumParam = enumParam285;
-            case Active(enumParam286):
-                enumParam = enumParam286;
-            case Talisman(enumParam287):
-                enumParam = enumParam287;
-            case BagItem(enumParam288):
-                enumParam = enumParam288;
-            case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam289):
-                enumParam = enumParam289;
-            case PreciousLoot(enumParam290):
-                enumParam = enumParam290;
-            case Meta(enumParam291):
-                enumParam = enumParam291;
-            case Perk(enumParam292):
-                enumParam = enumParam292;
-            case Skin(enumParam293):
-                enumParam = enumParam293;
-            case Head(enumParam294):
-                enumParam = enumParam294;
-            case Aspect(enumParam295):
-                enumParam = enumParam295;
-            case BossRushStatueUnlock(enumParam296):
-                enumParam = enumParam296;
-        }
+        enumParam = item.getKindId();
         if (enumParam == null) {
             c = 4477883;
         } else {

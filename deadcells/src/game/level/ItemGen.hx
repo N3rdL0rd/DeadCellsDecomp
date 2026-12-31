@@ -41,7 +41,6 @@ class ItemGen {
     }
 
     public function generateStats(i: tool.InventItem, u: User, realUpLevel: Int = 0, legendary: Bool = false, colorless: Bool = false, forceAdvanced: Bool = false, retry: Int = 0, keptAffixes: Array<String>): Bool {
-        var enumParam: String;
         var flag: Bool;
         var ok: Bool = true;
         i.affixes = ([] : Array<String>);
@@ -63,39 +62,7 @@ class ItemGen {
             i.addAffix("Legendary");
         }
         if (legendary) {
-            if (i._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var iKind: tool.InventItemKind = i.kind;
-                switch (iKind) {
-                    case Weapon(enumParam115):
-                        enumParam = enumParam115;
-                    case Active(enumParam116):
-                        enumParam = enumParam116;
-                    case Talisman(enumParam117):
-                        enumParam = enumParam117;
-                    case BagItem(enumParam118):
-                        enumParam = enumParam118;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam119):
-                        enumParam = enumParam119;
-                    case PreciousLoot(enumParam120):
-                        enumParam = enumParam120;
-                    case Meta(enumParam121):
-                        enumParam = enumParam121;
-                    case Perk(enumParam122):
-                        enumParam = enumParam122;
-                    case Skin(enumParam123):
-                        enumParam = enumParam123;
-                    case Head(enumParam124):
-                        enumParam = enumParam124;
-                    case Aspect(enumParam125):
-                        enumParam = enumParam125;
-                    case BossRushStatueUnlock(enumParam126):
-                        enumParam = enumParam126;
-                }
-                i._itemData = dataItem.byId.get(enumParam);
-            }
+            i.getItemData();
             var legendAffixes: Array<{ var affix: String; }> = cast i._itemData.legendAffixes;
             if (legendAffixes != null) {
                 for (affix in legendAffixes) {

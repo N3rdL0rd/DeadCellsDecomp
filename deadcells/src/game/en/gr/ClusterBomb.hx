@@ -27,9 +27,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
         var enumParam: String;
         var prct: Null<Float>;
         var propsPower3: Float;
-        var value: Float;
         var propsPower4: Float;
-        var value2: Float;
         var value3: Float;
         var value4: Float;
         var byId: haxe.ds.StringMap<Dynamic>;
@@ -46,39 +44,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
         while (e.hasNext()) {
             var e: Entity = e.next();
             var item4: tool.InventItem = this.item;
-            if (item4._itemData == null) {
-                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var itemKey: String = switch (item4.kind) {
-                    case Weapon(enumParam820):
-                        enumParam820;
-                    case Active(enumParam821):
-                        enumParam821;
-                    case Talisman(enumParam822):
-                        enumParam822;
-                    case BagItem(enumParam823):
-                        enumParam823;
-                    case __D_Passive:
-                        null;
-                    case Consumable(enumParam824):
-                        enumParam824;
-                    case PreciousLoot(enumParam825):
-                        enumParam825;
-                    case Meta(enumParam826):
-                        enumParam826;
-                    case Perk(enumParam827):
-                        enumParam827;
-                    case Skin(enumParam828):
-                        enumParam828;
-                    case Head(enumParam829):
-                        enumParam829;
-                    case Aspect(enumParam830):
-                        enumParam830;
-                    case BossRushStatueUnlock(enumParam831):
-                        enumParam831;
-                };
-                item4._itemData = dataItem2.byId.get(itemKey);
-            }
-            var commonProps: Rows.ItemRowCommonProps = item4._itemData.commonProps;
+            var commonProps: Rows.ItemRowCommonProps = item4.getItemData().commonProps;
             var explosionRange: Float = cast(commonProps.explosionRange, Float);
             if (this.item.hasAffix("BiggerExplosion")) {
                 prct = (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct;
@@ -87,39 +53,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             }
             var ratio: Float = super.getIntensityFromDist(e, explosionRange * cast(prct, Float));
             var item12: tool.InventItem = this.item;
-            if (item12._itemData == null) {
-                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var itemKey: String = switch (item12.kind) {
-                    case Weapon(enumParam832):
-                        enumParam832;
-                    case Active(enumParam833):
-                        enumParam833;
-                    case Talisman(enumParam834):
-                        enumParam834;
-                    case BagItem(enumParam835):
-                        enumParam835;
-                    case __D_Passive:
-                        null;
-                    case Consumable(enumParam836):
-                        enumParam836;
-                    case PreciousLoot(enumParam837):
-                        enumParam837;
-                    case Meta(enumParam838):
-                        enumParam838;
-                    case Perk(enumParam839):
-                        enumParam839;
-                    case Skin(enumParam840):
-                        enumParam840;
-                    case Head(enumParam841):
-                        enumParam841;
-                    case Aspect(enumParam842):
-                        enumParam842;
-                    case BossRushStatueUnlock(enumParam843):
-                        enumParam843;
-                };
-                item12._itemData = dataItem3.byId.get(itemKey);
-            }
-            var propsPower: Dynamic = item12._itemData.props.power;
+            var propsPower: Dynamic = item12.getItemData().props.power;
             var rng: libs.Rand = null;
         var avg: Bool = false;
         if (propsPower == null) {
@@ -163,111 +97,15 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroGrenade(this, propsPower3 * ratio);
             tool.atk.AttackUtils.hit(atk, e);
             var item6: tool.InventItem = this.item;
-            if (item6._itemData == null) {
-                var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var itemKey: String = switch (item6.kind) {
-                    case Weapon(enumParam844):
-                        enumParam844;
-                    case Active(enumParam845):
-                        enumParam845;
-                    case Talisman(enumParam846):
-                        enumParam846;
-                    case BagItem(enumParam847):
-                        enumParam847;
-                    case __D_Passive:
-                        null;
-                    case Consumable(enumParam848):
-                        enumParam848;
-                    case PreciousLoot(enumParam849):
-                        enumParam849;
-                    case Meta(enumParam850):
-                        enumParam850;
-                    case Perk(enumParam851):
-                        enumParam851;
-                    case Skin(enumParam852):
-                        enumParam852;
-                    case Head(enumParam853):
-                        enumParam853;
-                    case Aspect(enumParam854):
-                        enumParam854;
-                    case BossRushStatueUnlock(enumParam855):
-                        enumParam855;
-                };
-                item6._itemData = dataItem4.byId.get(itemKey);
-            }
-            atk.breachBonus = cast(item6._itemData.props.bonus, Float);
+            atk.breachBonus = cast(item6.getItemData().props.bonus, Float);
             if (atk.isSuccess()) {
                 e.bump(0.1 * (e == null ? this.dir : (((e.cx : Float) + e.xr) * 24.0 < ((this.cx : Float) + this.xr : Float) * 24.0 ? -1 : 1)) * ratio, ratio * -0.05, null);
             }
         }
         var item13: tool.InventItem = this.item;
-        if (item13._itemData == null) {
-            var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var itemKey: String = switch (item13.kind) {
-                case Weapon(enumParam856):
-                    enumParam856;
-                case Active(enumParam857):
-                    enumParam857;
-                case Talisman(enumParam858):
-                    enumParam858;
-                case BagItem(enumParam859):
-                    enumParam859;
-                case __D_Passive:
-                    null;
-                case Consumable(enumParam860):
-                    enumParam860;
-                case PreciousLoot(enumParam861):
-                    enumParam861;
-                case Meta(enumParam862):
-                    enumParam862;
-                case Perk(enumParam863):
-                    enumParam863;
-                case Skin(enumParam864):
-                    enumParam864;
-                case Head(enumParam865):
-                    enumParam865;
-                case Aspect(enumParam866):
-                    enumParam866;
-                case BossRushStatueUnlock(enumParam867):
-                    enumParam867;
-            };
-            item13._itemData = dataItem5.byId.get(itemKey);
-        }
-        var value5: Float = cast(item13._itemData.commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float);
+        var value5: Float = cast(item13.getItemData().commonProps.explosionRange, Float) * cast(((this.item.hasAffix("BiggerExplosion") ? (cast Data.affix.byId.get("BiggerExplosion") : Rows.AffixRow).props.prct : cast 1) : Null<Float>), Float);
         var item14: tool.InventItem = this.item;
-        if (item14._itemData == null) {
-            var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var itemKey: String = switch (item14.kind) {
-                case Weapon(enumParam868):
-                    enumParam868;
-                case Active(enumParam869):
-                    enumParam869;
-                case Talisman(enumParam870):
-                    enumParam870;
-                case BagItem(enumParam871):
-                    enumParam871;
-                case __D_Passive:
-                    null;
-                case Consumable(enumParam872):
-                    enumParam872;
-                case PreciousLoot(enumParam873):
-                    enumParam873;
-                case Meta(enumParam874):
-                    enumParam874;
-                case Perk(enumParam875):
-                    enumParam875;
-                case Skin(enumParam876):
-                    enumParam876;
-                case Head(enumParam877):
-                    enumParam877;
-                case Aspect(enumParam878):
-                    enumParam878;
-                case BossRushStatueUnlock(enumParam879):
-                    enumParam879;
-            };
-            item14._itemData = dataItem6.byId.get(itemKey);
-        }
-        var propsPower2: Dynamic = item14._itemData.props.power;
+        var propsPower2: Dynamic = item14.getItemData().props.power;
         var rng: libs.Rand = null;
         var avg: Bool = false;
         if (propsPower2 == null) {
@@ -349,176 +187,18 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             }
         }
         var item15: tool.InventItem = this.item;
-        if (item15._itemData == null) {
-            var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var itemKey: String = switch (item15.kind) {
-                case Weapon(enumParam880):
-                    enumParam880;
-                case Active(enumParam881):
-                    enumParam881;
-                case Talisman(enumParam882):
-                    enumParam882;
-                case BagItem(enumParam883):
-                    enumParam883;
-                case __D_Passive:
-                    null;
-                case Consumable(enumParam884):
-                    enumParam884;
-                case PreciousLoot(enumParam885):
-                    enumParam885;
-                case Meta(enumParam886):
-                    enumParam886;
-                case Perk(enumParam887):
-                    enumParam887;
-                case Skin(enumParam888):
-                    enumParam888;
-                case Head(enumParam889):
-                    enumParam889;
-                case Aspect(enumParam890):
-                    enumParam890;
-                case BossRushStatueUnlock(enumParam891):
-                    enumParam891;
-            };
-            item15._itemData = dataItem7.byId.get(itemKey);
-        }
-        var throwPow: Null<Float> = item15._itemData.props.bump;
+        var throwPow: Null<Float> = item15.getItemData().props.bump;
         var item16: tool.InventItem = this.item;
-        if (item16._itemData == null) {
-            var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var itemKey: String = switch (item16.kind) {
-                case Weapon(enumParam892):
-                    enumParam892;
-                case Active(enumParam893):
-                    enumParam893;
-                case Talisman(enumParam894):
-                    enumParam894;
-                case BagItem(enumParam895):
-                    enumParam895;
-                case __D_Passive:
-                    null;
-                case Consumable(enumParam896):
-                    enumParam896;
-                case PreciousLoot(enumParam897):
-                    enumParam897;
-                case Meta(enumParam898):
-                    enumParam898;
-                case Perk(enumParam899):
-                    enumParam899;
-                case Skin(enumParam900):
-                    enumParam900;
-                case Head(enumParam901):
-                    enumParam901;
-                case Aspect(enumParam902):
-                    enumParam902;
-                case BossRushStatueUnlock(enumParam903):
-                    enumParam903;
-            };
-            item16._itemData = dataItem8.byId.get(itemKey);
-        }
+        item16.getItemData();
         for (i in 0...item16._itemData.props.count) {
             var downcast: en.Hero = Std.downcast(this.parent, en.Hero);
             var item17: tool.InventItem = this.item;
             var item7: tool.InventItem = this.item;
-            if (item7._itemData == null) {
-                var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var itemKey: String = switch (item7.kind) {
-                    case Weapon(enumParam904):
-                        enumParam904;
-                    case Active(enumParam905):
-                        enumParam905;
-                    case Talisman(enumParam906):
-                        enumParam906;
-                    case BagItem(enumParam907):
-                        enumParam907;
-                    case __D_Passive:
-                        null;
-                    case Consumable(enumParam908):
-                        enumParam908;
-                    case PreciousLoot(enumParam909):
-                        enumParam909;
-                    case Meta(enumParam910):
-                        enumParam910;
-                    case Perk(enumParam911):
-                        enumParam911;
-                    case Skin(enumParam912):
-                        enumParam912;
-                    case Head(enumParam913):
-                        enumParam913;
-                    case Aspect(enumParam914):
-                        enumParam914;
-                    case BossRushStatueUnlock(enumParam915):
-                        enumParam915;
-                };
-                item7._itemData = dataItem9.byId.get(itemKey);
-            }
-            var propsCastTime: Null<Float> = item7._itemData.props.castTime;
+            var propsCastTime: Null<Float> = item7.getItemData().props.castTime;
             var item8: tool.InventItem = this.item;
-            if (item8._itemData == null) {
-                var dataItem10: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var itemKey: String = switch (item8.kind) {
-                    case Weapon(enumParam916):
-                        enumParam916;
-                    case Active(enumParam917):
-                        enumParam917;
-                    case Talisman(enumParam918):
-                        enumParam918;
-                    case BagItem(enumParam919):
-                        enumParam919;
-                    case __D_Passive:
-                        null;
-                    case Consumable(enumParam920):
-                        enumParam920;
-                    case PreciousLoot(enumParam921):
-                        enumParam921;
-                    case Meta(enumParam922):
-                        enumParam922;
-                    case Perk(enumParam923):
-                        enumParam923;
-                    case Skin(enumParam924):
-                        enumParam924;
-                    case Head(enumParam925):
-                        enumParam925;
-                    case Aspect(enumParam926):
-                        enumParam926;
-                    case BossRushStatueUnlock(enumParam927):
-                        enumParam927;
-                };
-                item8._itemData = dataItem10.byId.get(itemKey);
-            }
-            var value9: Float = cast(item8._itemData.props.duration, Float) * i;
+            var value9: Float = cast(item8.getItemData().props.duration, Float) * i;
             var item9: tool.InventItem = this.item;
-            if (item9._itemData == null) {
-                var dataItem11: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var itemKey: String = switch (item9.kind) {
-                    case Weapon(enumParam928):
-                        enumParam928;
-                    case Active(enumParam929):
-                        enumParam929;
-                    case Talisman(enumParam930):
-                        enumParam930;
-                    case BagItem(enumParam931):
-                        enumParam931;
-                    case __D_Passive:
-                        null;
-                    case Consumable(enumParam932):
-                        enumParam932;
-                    case PreciousLoot(enumParam933):
-                        enumParam933;
-                    case Meta(enumParam934):
-                        enumParam934;
-                    case Perk(enumParam935):
-                        enumParam935;
-                    case Skin(enumParam936):
-                        enumParam936;
-                    case Head(enumParam937):
-                        enumParam937;
-                    case Aspect(enumParam938):
-                        enumParam938;
-                    case BossRushStatueUnlock(enumParam939):
-                        enumParam939;
-                };
-                item9._itemData = dataItem11.byId.get(itemKey);
-            }
+            item9.getItemData();
             var propsCastTime2: Float = cast(propsCastTime, Float);
             var e: en.gr.ClusterBombSub = new en.gr.ClusterBombSub(downcast, item17, propsCastTime2 + value9 / ((cast(item9._itemData.props.count, Int) : Int) - 1));
             e.init();
@@ -529,34 +209,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             var item10: tool.InventItem = this.item;
             if (item10._itemData == null) {
                 var dataItem12: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                switch (item10.kind) {
-                    case Weapon(enumParam940):
-                        enumParam = enumParam940;
-                    case Active(enumParam941):
-                        enumParam = enumParam941;
-                    case Talisman(enumParam942):
-                        enumParam = enumParam942;
-                    case BagItem(enumParam943):
-                        enumParam = enumParam943;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam944):
-                        enumParam = enumParam944;
-                    case PreciousLoot(enumParam945):
-                        enumParam = enumParam945;
-                    case Meta(enumParam946):
-                        enumParam = enumParam946;
-                    case Perk(enumParam947):
-                        enumParam = enumParam947;
-                    case Skin(enumParam948):
-                        enumParam = enumParam948;
-                    case Head(enumParam949):
-                        enumParam = enumParam949;
-                    case Aspect(enumParam950):
-                        enumParam = enumParam950;
-                    case BossRushStatueUnlock(enumParam951):
-                        enumParam = enumParam951;
-                }
+                enumParam = item10.getKindId();
                 byId = dataItem12.byId;
                 item10._itemData = dataItem12.byId.get(enumParam);
             }
@@ -569,39 +222,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
         var parent: en.Hero = (cast this.parent : en.Hero);
         var item2: tool.InventItem = this.item;
         var item3: tool.InventItem = this.item;
-        if (item3._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var itemKey: String = switch (item3.kind) {
-                case Weapon(enumParam60):
-                    enumParam60;
-                case Active(enumParam61):
-                    enumParam61;
-                case Talisman(enumParam62):
-                    enumParam62;
-                case BagItem(enumParam63):
-                    enumParam63;
-                case __D_Passive:
-                    null;
-                case Consumable(enumParam64):
-                    enumParam64;
-                case PreciousLoot(enumParam65):
-                    enumParam65;
-                case Meta(enumParam66):
-                    enumParam66;
-                case Perk(enumParam67):
-                    enumParam67;
-                case Skin(enumParam68):
-                    enumParam68;
-                case Head(enumParam69):
-                    enumParam69;
-                case Aspect(enumParam70):
-                    enumParam70;
-                case BossRushStatueUnlock(enumParam71):
-                    enumParam71;
-            };
-            item3._itemData = dataItem.byId.get(itemKey);
-        }
-        var echoGr: en.gr.ClusterBombSub = new en.gr.ClusterBombSub(parent, item2, cast(item3._itemData.props.duration, Float));
+        var echoGr: en.gr.ClusterBombSub = new en.gr.ClusterBombSub(parent, item2, cast(item3.getItemData().props.duration, Float));
         echoGr.init();
         echoGr.setPosPixel((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0);
         echoGr.throwFree(0.0, -(0.4 + Math.random() * 0.29999999999999993));

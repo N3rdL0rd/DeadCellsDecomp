@@ -605,8 +605,6 @@ class BossRushChest extends en.Interactive {
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
-        var cKind: tool.InventItemKind;
-        var enumParam: String;
         var e: en.loot.GenericCell;
         var e2: en.inter.ItemDrop;
         super.onCooldownEnd(k, idx);
@@ -617,36 +615,7 @@ class BossRushChest extends en.Interactive {
                 var hasMultipleItem: Bool = this.hasMultipleInvItem();
                 var c: tool.InventItem = this.contents.shift();
                 if (c != null) {
-                    cKind = c.kind;
-                    switch (cKind) {
-                        case Weapon(enumParam200):
-                            enumParam = enumParam200;
-                        case Active(enumParam201):
-                            enumParam = enumParam201;
-                        case Talisman(enumParam202):
-                            enumParam = enumParam202;
-                        case BagItem(enumParam203):
-                            enumParam = enumParam203;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam204):
-                            enumParam = enumParam204;
-                        case PreciousLoot(enumParam205):
-                            enumParam = enumParam205;
-                        case Meta(enumParam206):
-                            enumParam = enumParam206;
-                        case Perk(enumParam207):
-                            enumParam = enumParam207;
-                        case Skin(enumParam208):
-                            enumParam = enumParam208;
-                        case Head(enumParam209):
-                            enumParam = enumParam209;
-                        case Aspect(enumParam210):
-                            enumParam = enumParam210;
-                        case BossRushStatueUnlock(enumParam211):
-                            enumParam = enumParam211;
-                    }
-                    if (enumParam == "Cell") {
+                    if (c.getKindId() == "Cell") {
                         e = new en.loot.GenericCell(this._level, this.cx, this.cy - 1, true, 0.75 + Math.random() * 0.25, null);
                         e.init();
                         e.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);

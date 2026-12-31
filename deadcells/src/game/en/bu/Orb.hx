@@ -20,78 +20,11 @@ class Orb extends en.Bullet {
     @:s public var tickrate: Float;
 
     public function new(from: Entity, item: tool.InventItem) {
-        var enumParam: String;
         this.item = item;
         var item2: tool.InventItem = this.item;
-        if (item2._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item2.kind;
-            switch (kind2) {
-                case Weapon(enumParam182):
-                    enumParam = enumParam182;
-                case Active(enumParam183):
-                    enumParam = enumParam183;
-                case Talisman(enumParam184):
-                    enumParam = enumParam184;
-                case BagItem(enumParam185):
-                    enumParam = enumParam185;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam186):
-                    enumParam = enumParam186;
-                case PreciousLoot(enumParam187):
-                    enumParam = enumParam187;
-                case Meta(enumParam188):
-                    enumParam = enumParam188;
-                case Perk(enumParam189):
-                    enumParam = enumParam189;
-                case Skin(enumParam190):
-                    enumParam = enumParam190;
-                case Head(enumParam191):
-                    enumParam = enumParam191;
-                case Aspect(enumParam192):
-                    enumParam = enumParam192;
-                case BossRushStatueUnlock(enumParam193):
-                    enumParam = enumParam193;
-            }
-            item2._itemData = dataItem.byId.get(enumParam);
-        }
-        this.speed = cast(item2._itemData.props.speed, Float);
+        this.speed = cast(item2.getItemData().props.speed, Float);
         var item3: tool.InventItem = this.item;
-        if (item3._itemData == null) {
-            var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind3: tool.InventItemKind = item3.kind;
-            switch (kind3) {
-                case Weapon(enumParam194):
-                    enumParam = enumParam194;
-                case Active(enumParam195):
-                    enumParam = enumParam195;
-                case Talisman(enumParam196):
-                    enumParam = enumParam196;
-                case BagItem(enumParam197):
-                    enumParam = enumParam197;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam198):
-                    enumParam = enumParam198;
-                case PreciousLoot(enumParam199):
-                    enumParam = enumParam199;
-                case Meta(enumParam200):
-                    enumParam = enumParam200;
-                case Perk(enumParam201):
-                    enumParam = enumParam201;
-                case Skin(enumParam202):
-                    enumParam = enumParam202;
-                case Head(enumParam203):
-                    enumParam = enumParam203;
-                case Aspect(enumParam204):
-                    enumParam = enumParam204;
-                case BossRushStatueUnlock(enumParam205):
-                    enumParam = enumParam205;
-            }
-            item3._itemData = dataItem2.byId.get(enumParam);
-        }
-        this.tickrate = cast(item3._itemData.props.tick, Float);
+        this.tickrate = cast(item3.getItemData().props.tick, Float);
         if (item.hasAffix("DoubleSpeed")) {
             this.speed *= 2.0;
             this.tickrate *= 0.5;
@@ -106,78 +39,12 @@ class Orb extends en.Bullet {
         this.pierceCount += 99999;
         this.switchToMagicOnPierce = false;
         var item4: tool.InventItem = this.item;
-        if (item4._itemData == null) {
-            var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind4: tool.InventItemKind = item4.kind;
-            switch (kind4) {
-                case Weapon(enumParam206):
-                    enumParam = enumParam206;
-                case Active(enumParam207):
-                    enumParam = enumParam207;
-                case Talisman(enumParam208):
-                    enumParam = enumParam208;
-                case BagItem(enumParam209):
-                    enumParam = enumParam209;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam210):
-                    enumParam = enumParam210;
-                case PreciousLoot(enumParam211):
-                    enumParam = enumParam211;
-                case Meta(enumParam212):
-                    enumParam = enumParam212;
-                case Perk(enumParam213):
-                    enumParam = enumParam213;
-                case Skin(enumParam214):
-                    enumParam = enumParam214;
-                case Head(enumParam215):
-                    enumParam = enumParam215;
-                case Aspect(enumParam216):
-                    enumParam = enumParam216;
-                case BossRushStatueUnlock(enumParam217):
-                    enumParam = enumParam217;
-            }
-            item4._itemData = dataItem3.byId.get(enumParam);
-        }
-        this.radius = cast(item4._itemData.props.size, Float) * 24.0;
+        this.radius = cast(item4.getItemData().props.size, Float) * 24.0;
         this.curDmg = 0.0;
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var item5: tool.InventItem = this.item;
-        if (item5._itemData == null) {
-            var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind5: tool.InventItemKind = item5.kind;
-            switch (kind5) {
-                case Weapon(enumParam218):
-                    enumParam = enumParam218;
-                case Active(enumParam219):
-                    enumParam = enumParam219;
-                case Talisman(enumParam220):
-                    enumParam = enumParam220;
-                case BagItem(enumParam221):
-                    enumParam = enumParam221;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam222):
-                    enumParam = enumParam222;
-                case PreciousLoot(enumParam223):
-                    enumParam = enumParam223;
-                case Meta(enumParam224):
-                    enumParam = enumParam224;
-                case Perk(enumParam225):
-                    enumParam = enumParam225;
-                case Skin(enumParam226):
-                    enumParam = enumParam226;
-                case Head(enumParam227):
-                    enumParam = enumParam227;
-                case Aspect(enumParam228):
-                    enumParam = enumParam228;
-                case BossRushStatueUnlock(enumParam229):
-                    enumParam = enumParam229;
-            }
-            item5._itemData = dataItem4.byId.get(enumParam);
-        }
-        cd2._setF(-1979711488, cast(item5._itemData.props.duration, Float) * cd3.baseFps, false);
+        cd2._setF(-1979711488, cast(item5.getItemData().props.duration, Float) * cd3.baseFps, false);
         var audioRecv1 = this._level.lAudio;
         var loader1: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv1.playEvent((cast loader1.loadCache("sfx/active/active_orb.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
@@ -225,7 +92,6 @@ class Orb extends en.Bullet {
     }
 
     public function explode(): Void {
-        var enumParam: String;
         var r: Int = 3;
         this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 24 * r, this.startColor, this.startColor);
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.startColor, 24 * r * 2, cast 2, null, null);
@@ -264,42 +130,7 @@ class Orb extends en.Bullet {
             }
             if (r >= value2) {
                 var item: tool.InventItem = this.item;
-                if (item._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem = Data.item;
-                    var kind: tool.InventItemKind;
-                    kind = item.kind;
-                    switch (kind) {
-                        case Weapon(enumParam175):
-                            enumParam = enumParam175;
-                        case Active(enumParam176):
-                            enumParam = enumParam176;
-                        case Talisman(enumParam177):
-                            enumParam = enumParam177;
-                        case BagItem(enumParam178):
-                            enumParam = enumParam178;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam179):
-                            enumParam = enumParam179;
-                        case PreciousLoot(enumParam180):
-                            enumParam = enumParam180;
-                        case Meta(enumParam181):
-                            enumParam = enumParam181;
-                        case Perk(enumParam182):
-                            enumParam = enumParam182;
-                        case Skin(enumParam183):
-                            enumParam = enumParam183;
-                        case Head(enumParam184):
-                            enumParam = enumParam184;
-                        case Aspect(enumParam185):
-                            enumParam = enumParam185;
-                        case BossRushStatueUnlock(enumParam186):
-                            enumParam = enumParam186;
-                    }
-                    item._itemData = dataItem.byId.get(enumParam);
-                }
-                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroAndHit(this, item._itemData.props.power, null, e2);
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroAndHit(this, item.getItemData().props.power, null, e2);
                 e2.bump(this.dir * (a.isSuccess() ? 0.3 : 0.1), 0.0, null);
             }
         }

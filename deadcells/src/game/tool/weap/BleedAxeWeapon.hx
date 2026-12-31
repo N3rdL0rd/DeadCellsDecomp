@@ -18,41 +18,7 @@ class BleedAxeWeapon extends tool.Cooldown.Weapon {
         super.consumeAmmo();
         var range: Float = (cast 11) * 0.66;
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            var enumParam: String;
-            switch (kind) {
-                case Weapon(enumParam108):
-                    enumParam = enumParam108;
-                case Active(enumParam109):
-                    enumParam = enumParam109;
-                case Talisman(enumParam110):
-                    enumParam = enumParam110;
-                case BagItem(enumParam111):
-                    enumParam = enumParam111;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam112):
-                    enumParam = enumParam112;
-                case PreciousLoot(enumParam113):
-                    enumParam = enumParam113;
-                case Meta(enumParam114):
-                    enumParam = enumParam114;
-                case Perk(enumParam115):
-                    enumParam = enumParam115;
-                case Skin(enumParam116):
-                    enumParam = enumParam116;
-                case Head(enumParam117):
-                    enumParam = enumParam117;
-                case Aspect(enumParam118):
-                    enumParam = enumParam118;
-                case BossRushStatueUnlock(enumParam119):
-                    enumParam = enumParam119;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var inf: Rows.ItemRow2 = item._itemData;
+        var inf: Rows.ItemRow2 = item.getItemData();
         var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
         var c: Null<Int> = super.get_curSkillInf().glowColor;
         var b: en.Bullet = new BleedAxeBullet(this.owner, tool.atk.AttackUtils.createFromHeroWeapon(this, null), ang, cast(inf.props.speed, Float), cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));

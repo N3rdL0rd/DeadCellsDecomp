@@ -660,43 +660,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             var heroCd4: tool.Cooldown = this.hero.cd;
             var n: Int = 251658240 | (newItem.permanentId & 2097151);
             var heroCd: tool.Cooldown = this.hero.cd;
-            if (newItem._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var newItemKind: tool.InventItemKind;
-                newItemKind = newItem.kind;
-                var enumParam: String;
-                switch (newItemKind) {
-                    case Weapon(enumParam169):
-                        enumParam = enumParam169;
-                    case Active(enumParam170):
-                        enumParam = enumParam170;
-                    case Talisman(enumParam171):
-                        enumParam = enumParam171;
-                    case BagItem(enumParam172):
-                        enumParam = enumParam172;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam173):
-                        enumParam = enumParam173;
-                    case PreciousLoot(enumParam174):
-                        enumParam = enumParam174;
-                    case Meta(enumParam175):
-                        enumParam = enumParam175;
-                    case Perk(enumParam176):
-                        enumParam = enumParam176;
-                    case Skin(enumParam177):
-                        enumParam = enumParam177;
-                    case Head(enumParam178):
-                        enumParam = enumParam178;
-                    case Aspect(enumParam179):
-                        enumParam = enumParam179;
-                    case BossRushStatueUnlock(enumParam180):
-                        enumParam = enumParam180;
-                }
-                newItem._itemData = dataItem.byId.get(enumParam);
-            }
-            heroCd4._setF(n, cast(newItem._itemData.commonProps.autoTransformAfter, Float) * heroCd.baseFps, false);
+            heroCd4._setF(n, cast(newItem.getItemData().commonProps.autoTransformAfter, Float) * heroCd.baseFps, false);
             var s: OldSkill = this.getOldSkill(newItem);
             if (s != null) {
                 var heroCd5: tool.Cooldown;
@@ -837,7 +801,6 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         var heroCd: tool.Cooldown = this.hero.cd;
         heroCd._unsetK(482344960);
         this.hero.triggerOnUseAffixes(i);
-        var enumParam: String;
         if (i.hasAffix("ArrowSalve") && !this.hero.cd.fastCheck.exists(484442112)) {
             var inf: Rows.AffixRow = Data.affix.byId.get("ArrowSalve");
             var heroCd2: tool.Cooldown = this.hero.cd;
@@ -890,7 +853,6 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             }
         }
         var inf: Rows.ItemRow2;
-        var value8: Float;
         if (this.hero.inventory.hasItem("P_DmgSkl")) {
             if (this.hero.affects[121].length <= 0) {
                 inf = Data.item.byId.get("P_DmgSkl");
@@ -1015,36 +977,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 this.hero.setAffectS(122, cast(inf.props.duration, Float), dmg, null);
             }
         }
-        var iKind: tool.InventItemKind = i.kind;
-        switch (iKind) {
-            case Weapon(enumParam571):
-                enumParam = enumParam571;
-            case Active(enumParam572):
-                enumParam = enumParam572;
-            case Talisman(enumParam573):
-                enumParam = enumParam573;
-            case BagItem(enumParam574):
-                enumParam = enumParam574;
-            case __D_Passive:
-                enumParam = null;
-            case Consumable(enumParam575):
-                enumParam = enumParam575;
-            case PreciousLoot(enumParam576):
-                enumParam = enumParam576;
-            case Meta(enumParam577):
-                enumParam = enumParam577;
-            case Perk(enumParam578):
-                enumParam = enumParam578;
-            case Skin(enumParam579):
-                enumParam = enumParam579;
-            case Head(enumParam580):
-                enumParam = enumParam580;
-            case Aspect(enumParam581):
-                enumParam = enumParam581;
-            case BossRushStatueUnlock(enumParam582):
-                enumParam = enumParam582;
-        }
-        this.hero.heroSignals.skillActivatedSignal.dispatch(enumParam, id);
+        this.hero.heroSignals.skillActivatedSignal.dispatch(i.getKindId(), id);
     }
 
     public function useSkillItem(id: Int, i: tool.InventItem): Void {

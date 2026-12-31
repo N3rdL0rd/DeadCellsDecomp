@@ -92,41 +92,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
         }
         if (!flag) {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var enumParam: String;
-                switch (item.kind) {
-                    case Weapon(enumParam1655):
-                        enumParam = enumParam1655;
-                    case Active(enumParam1656):
-                        enumParam = enumParam1656;
-                    case Talisman(enumParam1657):
-                        enumParam = enumParam1657;
-                    case BagItem(enumParam1658):
-                        enumParam = enumParam1658;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam1659):
-                        enumParam = enumParam1659;
-                    case PreciousLoot(enumParam1660):
-                        enumParam = enumParam1660;
-                    case Meta(enumParam1661):
-                        enumParam = enumParam1661;
-                    case Perk(enumParam1662):
-                        enumParam = enumParam1662;
-                    case Skin(enumParam1663):
-                        enumParam = enumParam1663;
-                    case Head(enumParam1664):
-                        enumParam = enumParam1664;
-                    case Aspect(enumParam1665):
-                        enumParam = enumParam1665;
-                    case BossRushStatueUnlock(enumParam1666):
-                        enumParam = enumParam1666;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            var inf: Rows.ItemRow2 = item._itemData;
+            var inf: Rows.ItemRow2 = item.getItemData();
             if (ui.Console.ME.flags.exists("area")) {
                 this.owner._level.fx.debugArea(((this.areas != null ? this.areas[super.get_cycle()] : null)), null);
             }
@@ -1556,41 +1522,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
     public override function hitFromWeapon(e: Entity, _cycle: Int = -1): Void {
         super.hitFromWeapon(e, _cycle);
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            var enumParam: String;
-            switch (kind) {
-                case Weapon(enumParam95):
-                    enumParam = enumParam95;
-                case Active(enumParam96):
-                    enumParam = enumParam96;
-                case Talisman(enumParam97):
-                    enumParam = enumParam97;
-                case BagItem(enumParam98):
-                    enumParam = enumParam98;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam99):
-                    enumParam = enumParam99;
-                case PreciousLoot(enumParam100):
-                    enumParam = enumParam100;
-                case Meta(enumParam101):
-                    enumParam = enumParam101;
-                case Perk(enumParam102):
-                    enumParam = enumParam102;
-                case Skin(enumParam103):
-                    enumParam = enumParam103;
-                case Head(enumParam104):
-                    enumParam = enumParam104;
-                case Aspect(enumParam105):
-                    enumParam = enumParam105;
-                case BossRushStatueUnlock(enumParam106):
-                    enumParam = enumParam106;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var inf: Rows.ItemRow2 = item._itemData;
+        var inf: Rows.ItemRow2 = item.getItemData();
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         a.dmgType = DamageType.Fire;
         a.setTag(2, e.affects[94].length > 0);

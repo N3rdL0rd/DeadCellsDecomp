@@ -183,80 +183,19 @@ class CemeteryGraveCave extends en.Interactive {
     }
 
     public function consumeKey(): Void {
-        var kind2: tool.InventItemKind;
-        var enumParam: String;
         var flag: Bool;
-        var kind3: tool.InventItemKind;
         this._level.game.hero.inventory.removeOne("CavernKey");
         this._level.game.user.story.counters.set("cavernDoorOpened", 1);
         var me: HUD = HUD.ME;
         me.keyStock.removeChildren();
         for (item in me.game.hero.inventory.items) {
             if (!item.hasTag("Key")) {
-                kind2 = item.kind;
-                switch (kind2) {
-                    case Weapon(enumParam70):
-                        enumParam = enumParam70;
-                    case Active(enumParam71):
-                        enumParam = enumParam71;
-                    case Talisman(enumParam72):
-                        enumParam = enumParam72;
-                    case BagItem(enumParam73):
-                        enumParam = enumParam73;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam74):
-                        enumParam = enumParam74;
-                    case PreciousLoot(enumParam75):
-                        enumParam = enumParam75;
-                    case Meta(enumParam76):
-                        enumParam = enumParam76;
-                    case Perk(enumParam77):
-                        enumParam = enumParam77;
-                    case Skin(enumParam78):
-                        enumParam = enumParam78;
-                    case Head(enumParam79):
-                        enumParam = enumParam79;
-                    case Aspect(enumParam80):
-                        enumParam = enumParam80;
-                    case BossRushStatueUnlock(enumParam81):
-                        enumParam = enumParam81;
-                }
-                flag = enumParam == "QuarterUp";
+                flag = item.getKindId() == "QuarterUp";
             } else {
                 flag = true;
             }
             if (flag) {
-                kind3 = item.kind;
-                switch (kind3) {
-                    case Weapon(enumParam82):
-                        enumParam = enumParam82;
-                    case Active(enumParam83):
-                        enumParam = enumParam83;
-                    case Talisman(enumParam84):
-                        enumParam = enumParam84;
-                    case BagItem(enumParam85):
-                        enumParam = enumParam85;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam86):
-                        enumParam = enumParam86;
-                    case PreciousLoot(enumParam87):
-                        enumParam = enumParam87;
-                    case Meta(enumParam88):
-                        enumParam = enumParam88;
-                    case Perk(enumParam89):
-                        enumParam = enumParam89;
-                    case Skin(enumParam90):
-                        enumParam = enumParam90;
-                    case Head(enumParam91):
-                        enumParam = enumParam91;
-                    case Aspect(enumParam92):
-                        enumParam = enumParam92;
-                    case BossRushStatueUnlock(enumParam93):
-                        enumParam = enumParam93;
-                }
-                Icon.createItemIcon(enumParam, me.keyStock);
+                Icon.createItemIcon(item.getKindId(), me.keyStock);
             }
         }
         Main.ME.writeSave();

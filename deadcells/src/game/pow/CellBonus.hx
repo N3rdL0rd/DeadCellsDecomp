@@ -12,50 +12,12 @@ class CellBonus extends Power {
         super(o, i);
         var h: en.Hero = (cast this.owner : en.Hero);
         var itemData: Rows.ItemRow2;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var enumParam: String;
         var itemData2: Rows.ItemRow2;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
-                dataItem = Data.item;
-                kind2 = item3.kind;
-                switch (kind2) {
-                    case Weapon(enumParam163):
-                        enumParam = enumParam163;
-                    case Active(enumParam164):
-                        enumParam = enumParam164;
-                    case Talisman(enumParam165):
-                        enumParam = enumParam165;
-                    case BagItem(enumParam166):
-                        enumParam = enumParam166;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam167):
-                        enumParam = enumParam167;
-                    case PreciousLoot(enumParam168):
-                        enumParam = enumParam168;
-                    case Meta(enumParam169):
-                        enumParam = enumParam169;
-                    case Perk(enumParam170):
-                        enumParam = enumParam170;
-                    case Skin(enumParam171):
-                        enumParam = enumParam171;
-                    case Head(enumParam172):
-                        enumParam = enumParam172;
-                    case Aspect(enumParam173):
-                        enumParam = enumParam173;
-                    case BossRushStatueUnlock(enumParam174):
-                        enumParam = enumParam174;
-                }
-                item3._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item3._itemData);
+            itemData = (cast item3.getItemData());
         }
         h.setAffectS(39, cast(itemData.props.duration, Float));
         this.owner._level.fx.pickUpUpgrade(h, this.col, null);
@@ -76,40 +38,7 @@ class CellBonus extends Power {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            if (item4._itemData == null) {
-                dataItem2 = Data.item;
-                kind3 = item4.kind;
-                switch (kind3) {
-                    case Weapon(enumParam175):
-                        enumParam = enumParam175;
-                    case Active(enumParam176):
-                        enumParam = enumParam176;
-                    case Talisman(enumParam177):
-                        enumParam = enumParam177;
-                    case BagItem(enumParam178):
-                        enumParam = enumParam178;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam179):
-                        enumParam = enumParam179;
-                    case PreciousLoot(enumParam180):
-                        enumParam = enumParam180;
-                    case Meta(enumParam181):
-                        enumParam = enumParam181;
-                    case Perk(enumParam182):
-                        enumParam = enumParam182;
-                    case Skin(enumParam183):
-                        enumParam = enumParam183;
-                    case Head(enumParam184):
-                        enumParam = enumParam184;
-                    case Aspect(enumParam185):
-                        enumParam = enumParam185;
-                    case BossRushStatueUnlock(enumParam186):
-                        enumParam = enumParam186;
-                }
-                item4._itemData = dataItem2.byId.get(enumParam);
-            }
-            itemData2 = (cast item4._itemData);
+            itemData2 = (cast item4.getItemData());
         }
         super.setDurationS(cast(itemData2.props.duration, Float));
     }

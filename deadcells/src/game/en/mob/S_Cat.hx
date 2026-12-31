@@ -30,45 +30,11 @@ class S_Cat extends en.pet.PetMob {
     public var statusMultiplier: Float = 1.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem) {
-        var enumParam: String;
         super(lvl, x, y, "S_Cat", dmgTier, lifeTier, parent, item);
         this.hei = 24.0;
         this.radius = 16.32;
         super.set_team(this._level.teamHero);
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var itemKind: tool.InventItemKind = item.kind;
-            switch (itemKind) {
-                case Weapon(enumParam55):
-                    enumParam = enumParam55;
-                case Active(enumParam56):
-                    enumParam = enumParam56;
-                case Talisman(enumParam57):
-                    enumParam = enumParam57;
-                case BagItem(enumParam58):
-                    enumParam = enumParam58;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam59):
-                    enumParam = enumParam59;
-                case PreciousLoot(enumParam60):
-                    enumParam = enumParam60;
-                case Meta(enumParam61):
-                    enumParam = enumParam61;
-                case Perk(enumParam62):
-                    enumParam = enumParam62;
-                case Skin(enumParam63):
-                    enumParam = enumParam63;
-                case Head(enumParam64):
-                    enumParam = enumParam64;
-                case Aspect(enumParam65):
-                    enumParam = enumParam65;
-                case BossRushStatueUnlock(enumParam66):
-                    enumParam = enumParam66;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        this.maxDistFromParent = cast(item._itemData.props.distance, Float);
+        this.maxDistFromParent = cast(item.getItemData().props.distance, Float);
         super.setAffectS(5, 99999.0);
         super.setAffectS(84, 99999.0);
         this.ignoreDetection = true;
@@ -661,8 +627,6 @@ class S_Cat extends en.pet.PetMob {
     };
         this.randomClawSkillB.dynOnAttackAnim = function(): Void { this.randomClawSkillB.playReleaseSfx(null, null); };
         this.randomClawSkillB.dynOnExecute = function(value: Float): Void {
-            var enumParam: String;
-            var value2: Float;
             var e: tool.Team.TeamIterator;
             var item2: tool.InventItem = this.item;
             var power: Dynamic = randomClawSkillBInf.power;
@@ -727,39 +691,7 @@ class S_Cat extends en.pet.PetMob {
                     attackData.setTag(2, Std.is(e, en.Mob));
                     var attackDataCritMul: Float = attackData.critMul;
                     var item3: tool.InventItem = this.item;
-                    if (item3._itemData == null) {
-                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        switch (item3.kind) {
-                            case Weapon(enumParam204):
-                                enumParam = enumParam204;
-                            case Active(enumParam205):
-                                enumParam = enumParam205;
-                            case Talisman(enumParam206):
-                                enumParam = enumParam206;
-                            case BagItem(enumParam207):
-                                enumParam = enumParam207;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam208):
-                                enumParam = enumParam208;
-                            case PreciousLoot(enumParam209):
-                                enumParam = enumParam209;
-                            case Meta(enumParam210):
-                                enumParam = enumParam210;
-                            case Perk(enumParam211):
-                                enumParam = enumParam211;
-                            case Skin(enumParam212):
-                                enumParam = enumParam212;
-                            case Head(enumParam213):
-                                enumParam = enumParam213;
-                            case Aspect(enumParam214):
-                                enumParam = enumParam214;
-                            case BossRushStatueUnlock(enumParam215):
-                                enumParam = enumParam215;
-                        }
-                        item3._itemData = dataItem.byId.get(enumParam);
-                    }
-                    attackData.critMul = attackDataCritMul * cast(item3._itemData.props.limit, Float);
+                    attackData.critMul = attackDataCritMul * cast(item3.getItemData().props.limit, Float);
                     tool.atk.AttackUtils.hit(attackData, e);
                 }
             }
@@ -776,45 +708,12 @@ class S_Cat extends en.pet.PetMob {
         var catTargetPosY: Array<Float> = ([] : Array<Float>);
         var furyChargeParabola: ((Float) -> Float) = (ratio) -> 4.0 * (1.0 - ratio) * ratio;
         this.furySkill.dynOnChargeStart = () -> {
-        var enumParam2: String;
         var totalDuration: Float = cast(this.furySkillInf.props.duration, Float) + this.furySkillInf.charge;
         this.detach();
         this.lockAiS(totalDuration);
         var itemEquipped: tool.InventItem = (cast this.parent : en.Hero).inventory.getByPermanentId(this.item.permanentId);
         var parent3: en.Hero = (cast this.parent : en.Hero);
-        if (itemEquipped._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            switch (itemEquipped.kind) {
-                case Weapon(enumParam198):
-                    enumParam2 = enumParam198;
-                case Active(enumParam199):
-                    enumParam2 = enumParam199;
-                case Talisman(enumParam200):
-                    enumParam2 = enumParam200;
-                case BagItem(enumParam201):
-                    enumParam2 = enumParam201;
-                case __D_Passive:
-                    enumParam2 = null;
-                case Consumable(enumParam202):
-                    enumParam2 = enumParam202;
-                case PreciousLoot(enumParam203):
-                    enumParam2 = enumParam203;
-                case Meta(enumParam204):
-                    enumParam2 = enumParam204;
-                case Perk(enumParam205):
-                    enumParam2 = enumParam205;
-                case Skin(enumParam206):
-                    enumParam2 = enumParam206;
-                case Head(enumParam207):
-                    enumParam2 = enumParam207;
-                case Aspect(enumParam208):
-                    enumParam2 = enumParam208;
-                case BossRushStatueUnlock(enumParam209):
-                    enumParam2 = enumParam209;
-            }
-            itemEquipped._itemData = dataItem.byId.get(enumParam2);
-        }
-        parent3.startCooldownForItem(itemEquipped, itemEquipped._itemData.props.cooldown);
+        parent3.startCooldownForItem(itemEquipped, itemEquipped.getItemData().props.cooldown);
         this.cd._setF(1205862400, this.furySkillInf.charge * this.cd.baseFps, false);
         this.spr.get_anim().play("AtkSpecialLaunch", null, null);
         this.setAffectS(4, totalDuration, true);

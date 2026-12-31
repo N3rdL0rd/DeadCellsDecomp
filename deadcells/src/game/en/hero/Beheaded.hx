@@ -472,7 +472,6 @@ class Beheaded extends en.Hero {
     }
 
     public override function hasWeaponEquipped(id: String): Bool {
-        var enumParam: String;
         var flag: Bool;
         var notFlyingSwordWeapon: tool.Cooldown.Weapon = this.weaponsManager.findInMain(tool.weap.NotFlyingSword);
         if (notFlyingSwordWeapon != null) {
@@ -481,37 +480,7 @@ class Beheaded extends en.Hero {
                 var item: tool.InventItem;
                 item = notFlyingSword.swordPet.getStoredWeaponItem();
                 if (item != null) {
-                    var itemKind: tool.InventItemKind;
-                    itemKind = item.kind;
-                    switch (itemKind) {
-                        case Weapon(enumParam28):
-                            enumParam = enumParam28;
-                        case Active(enumParam29):
-                            enumParam = enumParam29;
-                        case Talisman(enumParam30):
-                            enumParam = enumParam30;
-                        case BagItem(enumParam31):
-                            enumParam = enumParam31;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam32):
-                            enumParam = enumParam32;
-                        case PreciousLoot(enumParam33):
-                            enumParam = enumParam33;
-                        case Meta(enumParam34):
-                            enumParam = enumParam34;
-                        case Perk(enumParam35):
-                            enumParam = enumParam35;
-                        case Skin(enumParam36):
-                            enumParam = enumParam36;
-                        case Head(enumParam37):
-                            enumParam = enumParam37;
-                        case Aspect(enumParam38):
-                            enumParam = enumParam38;
-                        case BossRushStatueUnlock(enumParam39):
-                            enumParam = enumParam39;
-                    }
-                    flag = enumParam == id;
+                    flag = item.getKindId() == id;
                 } else {
                     flag = false;
                 }

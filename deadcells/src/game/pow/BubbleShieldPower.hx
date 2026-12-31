@@ -95,47 +95,11 @@ class BubbleShieldPower extends Power {
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
         var itemData: Rows.ItemRow2;
-        var enumParam: String;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
-                switch (kind2) {
-                    case Weapon(enumParam332):
-                        enumParam = enumParam332;
-                    case Active(enumParam333):
-                        enumParam = enumParam333;
-                    case Talisman(enumParam334):
-                        enumParam = enumParam334;
-                    case BagItem(enumParam335):
-                        enumParam = enumParam335;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam336):
-                        enumParam = enumParam336;
-                    case PreciousLoot(enumParam337):
-                        enumParam = enumParam337;
-                    case Meta(enumParam338):
-                        enumParam = enumParam338;
-                    case Perk(enumParam339):
-                        enumParam = enumParam339;
-                    case Skin(enumParam340):
-                        enumParam = enumParam340;
-                    case Head(enumParam341):
-                        enumParam = enumParam341;
-                    case Aspect(enumParam342):
-                        enumParam = enumParam342;
-                    case BossRushStatueUnlock(enumParam343):
-                        enumParam = enumParam343;
-                }
-                item3._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item3._itemData);
+            itemData = (cast item3.getItemData());
         }
         var duration: Null<Float> = itemData.props.duration;
         (cast this.owner : en.Hero).cancelMainSkills(null);
@@ -181,42 +145,7 @@ class BubbleShieldPower extends Power {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            if (item4._itemData == null) {
-                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem2 = Data.item;
-                var kind3: tool.InventItemKind;
-                kind3 = item4.kind;
-                switch (kind3) {
-                    case Weapon(enumParam344):
-                        enumParam = enumParam344;
-                    case Active(enumParam345):
-                        enumParam = enumParam345;
-                    case Talisman(enumParam346):
-                        enumParam = enumParam346;
-                    case BagItem(enumParam347):
-                        enumParam = enumParam347;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam348):
-                        enumParam = enumParam348;
-                    case PreciousLoot(enumParam349):
-                        enumParam = enumParam349;
-                    case Meta(enumParam350):
-                        enumParam = enumParam350;
-                    case Perk(enumParam351):
-                        enumParam = enumParam351;
-                    case Skin(enumParam352):
-                        enumParam = enumParam352;
-                    case Head(enumParam353):
-                        enumParam = enumParam353;
-                    case Aspect(enumParam354):
-                        enumParam = enumParam354;
-                    case BossRushStatueUnlock(enumParam355):
-                        enumParam = enumParam355;
-                }
-                item4._itemData = dataItem2.byId.get(enumParam);
-            }
-            itemData2 = (cast item4._itemData);
+            itemData2 = (cast item4.getItemData());
         }
         var color: Null<Int> = itemData2.props.color;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -288,42 +217,7 @@ class BubbleShieldPower extends Power {
             itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            if (item5._itemData == null) {
-                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem3 = Data.item;
-                var kind4: tool.InventItemKind;
-                kind4 = item5.kind;
-                switch (kind4) {
-                    case Weapon(enumParam356):
-                        enumParam = enumParam356;
-                    case Active(enumParam357):
-                        enumParam = enumParam357;
-                    case Talisman(enumParam358):
-                        enumParam = enumParam358;
-                    case BagItem(enumParam359):
-                        enumParam = enumParam359;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam360):
-                        enumParam = enumParam360;
-                    case PreciousLoot(enumParam361):
-                        enumParam = enumParam361;
-                    case Meta(enumParam362):
-                        enumParam = enumParam362;
-                    case Perk(enumParam363):
-                        enumParam = enumParam363;
-                    case Skin(enumParam364):
-                        enumParam = enumParam364;
-                    case Head(enumParam365):
-                        enumParam = enumParam365;
-                    case Aspect(enumParam366):
-                        enumParam = enumParam366;
-                    case BossRushStatueUnlock(enumParam367):
-                        enumParam = enumParam367;
-                }
-                item5._itemData = dataItem3.byId.get(enumParam);
-            }
-            itemData3 = (cast item5._itemData);
+            itemData3 = (cast item5.getItemData());
         }
         this.repelGrenadeArea = new tool.Area(cast(itemData3.props.width, Float) * 24.0, null);
         this.repelGrenadeArea.setRelativePos(this.owner, 0.0, 0.0);
@@ -335,9 +229,6 @@ class BubbleShieldPower extends Power {
 
     public override function setDurationS(duration: Float): Void {
         var itemData;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind: tool.InventItemKind;
-        var enumParam: String;
         super.setDurationS(duration);
         (cast this.owner : en.Hero).setAffectS(13, duration);
         (cast this.owner : en.Hero).setAffectS(80, duration);
@@ -347,40 +238,7 @@ class BubbleShieldPower extends Power {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                dataItem = Data.item;
-                kind = item.kind;
-                switch (kind) {
-                    case Weapon(enumParam53):
-                        enumParam = enumParam53;
-                    case Active(enumParam54):
-                        enumParam = enumParam54;
-                    case Talisman(enumParam55):
-                        enumParam = enumParam55;
-                    case BagItem(enumParam56):
-                        enumParam = enumParam56;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam57):
-                        enumParam = enumParam57;
-                    case PreciousLoot(enumParam58):
-                        enumParam = enumParam58;
-                    case Meta(enumParam59):
-                        enumParam = enumParam59;
-                    case Perk(enumParam60):
-                        enumParam = enumParam60;
-                    case Skin(enumParam61):
-                        enumParam = enumParam61;
-                    case Head(enumParam62):
-                        enumParam = enumParam62;
-                    case Aspect(enumParam63):
-                        enumParam = enumParam63;
-                    case BossRushStatueUnlock(enumParam64):
-                        enumParam = enumParam64;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = item._itemData;
+            itemData = item.getItemData();
         }
         owner.setAffectS(29, duration + cast(itemData.commonProps.deployTimer, Float));
     }
@@ -397,41 +255,7 @@ class BubbleShieldPower extends Power {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind2: tool.InventItemKind = item3.kind;
-                var enumParam: String;
-                switch (kind2) {
-                    case Weapon(enumParam2892):
-                        enumParam = enumParam2892;
-                    case Active(enumParam2893):
-                        enumParam = enumParam2893;
-                    case Talisman(enumParam2894):
-                        enumParam = enumParam2894;
-                    case BagItem(enumParam2895):
-                        enumParam = enumParam2895;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam2896):
-                        enumParam = enumParam2896;
-                    case PreciousLoot(enumParam2897):
-                        enumParam = enumParam2897;
-                    case Meta(enumParam2898):
-                        enumParam = enumParam2898;
-                    case Perk(enumParam2899):
-                        enumParam = enumParam2899;
-                    case Skin(enumParam2900):
-                        enumParam = enumParam2900;
-                    case Head(enumParam2901):
-                        enumParam = enumParam2901;
-                    case Aspect(enumParam2902):
-                        enumParam = enumParam2902;
-                    case BossRushStatueUnlock(enumParam2903):
-                        enumParam = enumParam2903;
-                }
-                item3._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item3._itemData);
+            itemData = (cast item3.getItemData());
         }
         owner4.setAffectS(28, cast(itemData.commonProps.deployTimer, Float));
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
@@ -471,41 +295,7 @@ class BubbleShieldPower extends Power {
             itemData2 = null;
         } else {
             var item4: tool.InventItem = this.item;
-            if (item4._itemData == null) {
-                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind3: tool.InventItemKind = item4.kind;
-                var enumParam: String;
-                switch (kind3) {
-                    case Weapon(enumParam2904):
-                        enumParam = enumParam2904;
-                    case Active(enumParam2905):
-                        enumParam = enumParam2905;
-                    case Talisman(enumParam2906):
-                        enumParam = enumParam2906;
-                    case BagItem(enumParam2907):
-                        enumParam = enumParam2907;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam2908):
-                        enumParam = enumParam2908;
-                    case PreciousLoot(enumParam2909):
-                        enumParam = enumParam2909;
-                    case Meta(enumParam2910):
-                        enumParam = enumParam2910;
-                    case Perk(enumParam2911):
-                        enumParam = enumParam2911;
-                    case Skin(enumParam2912):
-                        enumParam = enumParam2912;
-                    case Head(enumParam2913):
-                        enumParam = enumParam2913;
-                    case Aspect(enumParam2914):
-                        enumParam = enumParam2914;
-                    case BossRushStatueUnlock(enumParam2915):
-                        enumParam = enumParam2915;
-                }
-                item4._itemData = dataItem2.byId.get(enumParam);
-            }
-            itemData2 = (cast item4._itemData);
+            itemData2 = (cast item4.getItemData());
         }
         var rx: Float = cast(itemData2.props.range, Float) * 24.0;
         var ry: Float = this.owner.hei;
@@ -514,41 +304,7 @@ class BubbleShieldPower extends Power {
             itemData3 = null;
         } else {
             var item5: tool.InventItem = this.item;
-            if (item5._itemData == null) {
-                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind4: tool.InventItemKind = item5.kind;
-                var enumParam: String;
-                switch (kind4) {
-                    case Weapon(enumParam2916):
-                        enumParam = enumParam2916;
-                    case Active(enumParam2917):
-                        enumParam = enumParam2917;
-                    case Talisman(enumParam2918):
-                        enumParam = enumParam2918;
-                    case BagItem(enumParam2919):
-                        enumParam = enumParam2919;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam2920):
-                        enumParam = enumParam2920;
-                    case PreciousLoot(enumParam2921):
-                        enumParam = enumParam2921;
-                    case Meta(enumParam2922):
-                        enumParam = enumParam2922;
-                    case Perk(enumParam2923):
-                        enumParam = enumParam2923;
-                    case Skin(enumParam2924):
-                        enumParam = enumParam2924;
-                    case Head(enumParam2925):
-                        enumParam = enumParam2925;
-                    case Aspect(enumParam2926):
-                        enumParam = enumParam2926;
-                    case BossRushStatueUnlock(enumParam2927):
-                        enumParam = enumParam2927;
-                }
-                item5._itemData = dataItem3.byId.get(enumParam);
-            }
-            itemData3 = (cast item5._itemData);
+            itemData3 = (cast item5.getItemData());
         }
         var color: Null<Int> = itemData3.props.color;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -665,41 +421,7 @@ class BubbleShieldPower extends Power {
             itemData4 = null;
         } else {
             var item6: tool.InventItem = this.item;
-            if (item6._itemData == null) {
-                var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                var kind5: tool.InventItemKind = item6.kind;
-                var enumParam: String;
-                switch (kind5) {
-                    case Weapon(enumParam2928):
-                        enumParam = enumParam2928;
-                    case Active(enumParam2929):
-                        enumParam = enumParam2929;
-                    case Talisman(enumParam2930):
-                        enumParam = enumParam2930;
-                    case BagItem(enumParam2931):
-                        enumParam = enumParam2931;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam2932):
-                        enumParam = enumParam2932;
-                    case PreciousLoot(enumParam2933):
-                        enumParam = enumParam2933;
-                    case Meta(enumParam2934):
-                        enumParam = enumParam2934;
-                    case Perk(enumParam2935):
-                        enumParam = enumParam2935;
-                    case Skin(enumParam2936):
-                        enumParam = enumParam2936;
-                    case Head(enumParam2937):
-                        enumParam = enumParam2937;
-                    case Aspect(enumParam2938):
-                        enumParam = enumParam2938;
-                    case BossRushStatueUnlock(enumParam2939):
-                        enumParam = enumParam2939;
-                }
-                item6._itemData = dataItem4.byId.get(enumParam);
-            }
-            itemData4 = (cast item6._itemData);
+            itemData4 = (cast item6.getItemData());
         }
         var a: tool.Area = new tool.Area(cast(itemData4.props.range, Float) * 24.0, null);
         var owner6: Entity = this.owner;
@@ -1636,9 +1358,6 @@ class BubbleShieldPower extends Power {
     public override function fixedUpdate(): Void {
         var itemData;
         var item4: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind: tool.InventItemKind;
-        var enumParam: String;
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.06 * this.cd.baseFps;
@@ -1657,40 +1376,7 @@ class BubbleShieldPower extends Power {
                 itemData = null;
             } else {
                 item4 = this.item;
-                if (item4._itemData == null) {
-                    dataItem = Data.item;
-                    kind = item4.kind;
-                    switch (kind) {
-                        case Weapon(enumParam71):
-                            enumParam = enumParam71;
-                        case Active(enumParam72):
-                            enumParam = enumParam72;
-                        case Talisman(enumParam73):
-                            enumParam = enumParam73;
-                        case BagItem(enumParam74):
-                            enumParam = enumParam74;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam75):
-                            enumParam = enumParam75;
-                        case PreciousLoot(enumParam76):
-                            enumParam = enumParam76;
-                        case Meta(enumParam77):
-                            enumParam = enumParam77;
-                        case Perk(enumParam78):
-                            enumParam = enumParam78;
-                        case Skin(enumParam79):
-                            enumParam = enumParam79;
-                        case Head(enumParam80):
-                            enumParam = enumParam80;
-                        case Aspect(enumParam81):
-                            enumParam = enumParam81;
-                        case BossRushStatueUnlock(enumParam82):
-                            enumParam = enumParam82;
-                    }
-                    item4._itemData = dataItem.byId.get(enumParam);
-                }
-                itemData = item4._itemData;
+                itemData = item4.getItemData();
             }
             owner.tryToKickGrenades(repelGrenadeArea, item3, cast(itemData.commonProps.grenadeKickPow, Float), this.tier, null, () -> (cast this.owner : en.Hero).resetCooldownForItem(this.item));
         }
@@ -1753,41 +1439,7 @@ class BubbleShieldPower extends Power {
                 itemData = null;
             } else {
                 var item: tool.InventItem = this.item;
-                if (item._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                    var kind: tool.InventItemKind = item.kind;
-                    var enumParam: String;
-                    switch (kind) {
-                        case Weapon(enumParam416):
-                            enumParam = enumParam416;
-                        case Active(enumParam417):
-                            enumParam = enumParam417;
-                        case Talisman(enumParam418):
-                            enumParam = enumParam418;
-                        case BagItem(enumParam419):
-                            enumParam = enumParam419;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam420):
-                            enumParam = enumParam420;
-                        case PreciousLoot(enumParam421):
-                            enumParam = enumParam421;
-                        case Meta(enumParam422):
-                            enumParam = enumParam422;
-                        case Perk(enumParam423):
-                            enumParam = enumParam423;
-                        case Skin(enumParam424):
-                            enumParam = enumParam424;
-                        case Head(enumParam425):
-                            enumParam = enumParam425;
-                        case Aspect(enumParam426):
-                            enumParam = enumParam426;
-                        case BossRushStatueUnlock(enumParam427):
-                            enumParam = enumParam427;
-                    }
-                    item._itemData = dataItem.byId.get(enumParam);
-                }
-                itemData = (cast item._itemData);
+                itemData = (cast item.getItemData());
             }
             var propsColor: Null<Int> = itemData.props.color;
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -1855,47 +1507,11 @@ class BubbleShieldPower extends Power {
         }
         var value: Float = frames / this.cd.baseFps;
         var itemData: Rows.ItemRow2;
-        var enumParam: String;
         if (this.item == null) {
             itemData = null;
         } else {
             var item3: tool.InventItem = this.item;
-            if (item3._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
-                switch (kind2) {
-                    case Weapon(enumParam263):
-                        enumParam = enumParam263;
-                    case Active(enumParam264):
-                        enumParam = enumParam264;
-                    case Talisman(enumParam265):
-                        enumParam = enumParam265;
-                    case BagItem(enumParam266):
-                        enumParam = enumParam266;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam267):
-                        enumParam = enumParam267;
-                    case PreciousLoot(enumParam268):
-                        enumParam = enumParam268;
-                    case Meta(enumParam269):
-                        enumParam = enumParam269;
-                    case Perk(enumParam270):
-                        enumParam = enumParam270;
-                    case Skin(enumParam271):
-                        enumParam = enumParam271;
-                    case Head(enumParam272):
-                        enumParam = enumParam272;
-                    case Aspect(enumParam273):
-                        enumParam = enumParam273;
-                    case BossRushStatueUnlock(enumParam274):
-                        enumParam = enumParam274;
-                }
-                item3._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item3._itemData);
+            itemData = (cast item3.getItemData());
         }
         this.setDurationS(value + cast(itemData.props.bonus, Float));
         if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
@@ -1913,42 +1529,7 @@ class BubbleShieldPower extends Power {
                 } else {
                     var item4: tool.InventItem;
                     item4 = this.item;
-                    if (item4._itemData == null) {
-                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem2 = Data.item;
-                        var kind3: tool.InventItemKind;
-                        kind3 = item4.kind;
-                        switch (kind3) {
-                            case Weapon(enumParam275):
-                                enumParam = enumParam275;
-                            case Active(enumParam276):
-                                enumParam = enumParam276;
-                            case Talisman(enumParam277):
-                                enumParam = enumParam277;
-                            case BagItem(enumParam278):
-                                enumParam = enumParam278;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam279):
-                                enumParam = enumParam279;
-                            case PreciousLoot(enumParam280):
-                                enumParam = enumParam280;
-                            case Meta(enumParam281):
-                                enumParam = enumParam281;
-                            case Perk(enumParam282):
-                                enumParam = enumParam282;
-                            case Skin(enumParam283):
-                                enumParam = enumParam283;
-                            case Head(enumParam284):
-                                enumParam = enumParam284;
-                            case Aspect(enumParam285):
-                                enumParam = enumParam285;
-                            case BossRushStatueUnlock(enumParam286):
-                                enumParam = enumParam286;
-                        }
-                        item4._itemData = dataItem2.byId.get(enumParam);
-                    }
-                    itemData2 = (cast item4._itemData);
+                    itemData2 = (cast item4.getItemData());
                 }
                 aSource4.setAffectS(8, cast(itemData2.props.duration2, Float));
             }
@@ -2014,42 +1595,7 @@ class BubbleShieldPower extends Power {
             itemData3 = null;
         } else {
             var item6: tool.InventItem = this.item;
-            if (item6._itemData == null) {
-                var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem3 = Data.item;
-                var kind4: tool.InventItemKind;
-                kind4 = item6.kind;
-                switch (kind4) {
-                    case Weapon(enumParam287):
-                        enumParam = enumParam287;
-                    case Active(enumParam288):
-                        enumParam = enumParam288;
-                    case Talisman(enumParam289):
-                        enumParam = enumParam289;
-                    case BagItem(enumParam290):
-                        enumParam = enumParam290;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam291):
-                        enumParam = enumParam291;
-                    case PreciousLoot(enumParam292):
-                        enumParam = enumParam292;
-                    case Meta(enumParam293):
-                        enumParam = enumParam293;
-                    case Perk(enumParam294):
-                        enumParam = enumParam294;
-                    case Skin(enumParam295):
-                        enumParam = enumParam295;
-                    case Head(enumParam296):
-                        enumParam = enumParam296;
-                    case Aspect(enumParam297):
-                        enumParam = enumParam297;
-                    case BossRushStatueUnlock(enumParam298):
-                        enumParam = enumParam298;
-                }
-                item6._itemData = dataItem3.byId.get(enumParam);
-            }
-            itemData3 = (cast item6._itemData);
+            itemData3 = (cast item6.getItemData());
         }
         if (cast(itemData3.props.lock, Float) <= 0.0) {
             (cast this.owner : en.Hero).resetCooldownForItem(this.item);
@@ -2062,42 +1608,7 @@ class BubbleShieldPower extends Power {
             } else {
                 var item8: tool.InventItem;
                 item8 = this.item;
-                if (item8._itemData == null) {
-                    var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem4 = Data.item;
-                    var kind5: tool.InventItemKind;
-                    kind5 = item8.kind;
-                    switch (kind5) {
-                        case Weapon(enumParam299):
-                            enumParam = enumParam299;
-                        case Active(enumParam300):
-                            enumParam = enumParam300;
-                        case Talisman(enumParam301):
-                            enumParam = enumParam301;
-                        case BagItem(enumParam302):
-                            enumParam = enumParam302;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam303):
-                            enumParam = enumParam303;
-                        case PreciousLoot(enumParam304):
-                            enumParam = enumParam304;
-                        case Meta(enumParam305):
-                            enumParam = enumParam305;
-                        case Perk(enumParam306):
-                            enumParam = enumParam306;
-                        case Skin(enumParam307):
-                            enumParam = enumParam307;
-                        case Head(enumParam308):
-                            enumParam = enumParam308;
-                        case Aspect(enumParam309):
-                            enumParam = enumParam309;
-                        case BossRushStatueUnlock(enumParam310):
-                            enumParam = enumParam310;
-                    }
-                    item8._itemData = dataItem4.byId.get(enumParam);
-                }
-                itemData4 = (cast item8._itemData);
+                itemData4 = (cast item8.getItemData());
             }
             owner6.startCooldownForItem(item7, itemData4.props.lock);
         }
@@ -2107,47 +1618,11 @@ class BubbleShieldPower extends Power {
         var owner: en.Hero = (cast this.owner : en.Hero);
         var item3: tool.InventItem = this.item;
         var itemData;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind: tool.InventItemKind;
-        var enumParam: String;
         if (this.item == null) {
             itemData = null;
         } else {
             var item4: tool.InventItem = this.item;
-            if (item4._itemData == null) {
-                dataItem = Data.item;
-                kind = item4.kind;
-                switch (kind) {
-                    case Weapon(enumParam40):
-                        enumParam = enumParam40;
-                    case Active(enumParam41):
-                        enumParam = enumParam41;
-                    case Talisman(enumParam42):
-                        enumParam = enumParam42;
-                    case BagItem(enumParam43):
-                        enumParam = enumParam43;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam44):
-                        enumParam = enumParam44;
-                    case PreciousLoot(enumParam45):
-                        enumParam = enumParam45;
-                    case Meta(enumParam46):
-                        enumParam = enumParam46;
-                    case Perk(enumParam47):
-                        enumParam = enumParam47;
-                    case Skin(enumParam48):
-                        enumParam = enumParam48;
-                    case Head(enumParam49):
-                        enumParam = enumParam49;
-                    case Aspect(enumParam50):
-                        enumParam = enumParam50;
-                    case BossRushStatueUnlock(enumParam51):
-                        enumParam = enumParam51;
-                }
-                item4._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = item4._itemData;
+            itemData = item4.getItemData();
         }
         var ar: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner, item3, itemData.props.power);
         ar.addTag(13);

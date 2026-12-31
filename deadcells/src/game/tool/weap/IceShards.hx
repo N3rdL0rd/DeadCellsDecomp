@@ -68,212 +68,17 @@ class IceShards extends tool.Cooldown.Weapon {
         }
         return false;
     };
-            var shootY: Float;
             b.onExplode = () -> {
         var e: tool.Team.TeamIterator;
-        var is2: Bool;
-        var flag: Bool;
-        var miniGrenade: MiniGrenade;
-        var levelMap: LevelMap;
-        var e1Cx4: Int;
-        var e1Cy4: Int;
-        var wid3: Int;
-        var miniGrenade2: MiniGrenade;
-        var e1Cx5: Int;
-        var n2: Int;
-        var e1Cy5: Int;
-        var sightCheckCase: Bool;
-        var miniGrenade3: MiniGrenade;
-        var e1Cx6: Int;
-        var n3: Int;
-        var e1Cy6: Int;
-        var flag2: Bool;
-        var miniGrenade4: MiniGrenade;
-        var cx4: Int;
-        var cx5: Float;
-        var miniGrenade5: MiniGrenade;
-        var value6: Float;
-        var value7: Float;
-        var value8: Float;
-        var n4: Int;
-        var miniGrenade6: MiniGrenade;
-        var cy4: Int;
-        var miniGrenade7: MiniGrenade;
-        var yr3: Float;
-        var miniGrenade8: MiniGrenade;
-        var hei: Float;
-        var n5: Int;
-        var e1Cx7: Int;
-        var e1Cx8: Float;
-        var e1Xr2: Float;
-        var n6: Int;
-        var e1Cy7: Int;
-        var e1Cy8: Float;
-        var e1Yr2: Float;
-        var value9: Float;
-        var e1Hei2: Float;
-        var n7: Int;
-        var n8: Int;
-        var n9: Int;
-        var n10: Int;
-        var n11: Int;
-        var levelMap2: LevelMap;
-        var wid4: Int;
-        var flag3: Bool;
-        var wid6: Int;
-        var levelMap3: LevelMap;
-        var list: Array<Int>;
-        var n12: Int;
-        var n13: Int;
-        var n14: Int;
-        var flag4: Bool;
-        var levelMap4: LevelMap;
-        var n15: Int;
-        var wid7: Int;
-        var n16: Int;
         var props3: Bool;
-        var fastSpots2: Array<Dynamic>;
-        var spotFlags: SpotFlags;
-        var n17: Int;
-        var levelMap5: LevelMap;
-        var wid8: Int;
-        var flag5: Bool;
-        var wid9: Int;
-        var levelMap6: LevelMap;
-        var list2: Array<Int>;
-        var n18: Int;
-        var n19: Int;
-        var n20: Int;
-        var flag6: Bool;
-        var levelMap7: LevelMap;
-        var n21: Int;
-        var wid10: Int;
-        var n22: Int;
-        var flag7: Bool;
-        var fastSpots3: Array<Dynamic>;
-        var spotFlags2: SpotFlags;
-        var n23: Int;
-        var flag8: Bool;
-        var n24: Int;
-        var n25: Int;
-        var n26: Int;
-        var n27: Int;
-        var flag9: Bool;
-        var n28: Int;
-        var n29: Int;
-        var n30: Int;
-        var n31: Int;
-        var n32: Int;
-        var n33: Int;
-        var n34: Int;
         var value2: Int;
-        var flag10: Bool;
-        var n35: Int;
-        var levelMap8: LevelMap;
-        var wid5: Int;
-        var flag11: Bool;
-        var wid11: Int;
-        var levelMap9: LevelMap;
-        var list3: Array<Int>;
-        var n36: Int;
-        var n37: Int;
-        var n38: Int;
-        var flag12: Bool;
-        var levelMap10: LevelMap;
-        var n39: Int;
-        var wid12: Int;
-        var n40: Int;
-        var flag13: Bool;
-        var fastSpots4: Array<Dynamic>;
-        var spotFlags3: SpotFlags;
-        var n41: Int;
-        var n42: Int;
-        var n43: Int;
-        var levelMap11: LevelMap;
-        var wid13: Int;
-        var flag14: Bool;
-        var wid14: Int;
-        var levelMap12: LevelMap;
-        var list4: Array<Int>;
-        var n44: Int;
-        var n45: Int;
-        var n46: Int;
-        var flag15: Bool;
-        var levelMap13: LevelMap;
-        var n47: Int;
-        var wid15: Int;
-        var n48: Int;
-        var flag16: Bool;
-        var fastSpots5: Array<Dynamic>;
-        var spotFlags4: SpotFlags;
-        var n49: Int;
-        var n50: Int;
-        var n51: Int;
-        var n52: Int;
-        var n53: Int;
-        var n54: Int;
-        var fn: ((Int, Int) -> Bool);
-        var n55: Int;
-        var n56: Int;
-        var n57: Int;
-        var n58: Int;
-        var flag17: Bool;
-        var n59: Int;
-        var n60: Int;
-        var n61: Int;
-        var n62: Int;
-        var n63: Int;
-        var n64: Int;
-        var n65: Int;
-        var n66: Int;
-        var flag18: Bool;
-        var n67: Int;
-        var flag19: Bool;
-        var n68: Int;
-        var n69: Int;
-        var flag20: Bool;
-        var n70: Int;
         var itemData: Rows.ItemRow2;
-        var item: Rows.ItemRow2;
         if (this.destroyed) {
             return;
         }
         var item3: tool.InventItem = this.item;
         var enumParam: String;
-        if (item3._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind2: tool.InventItemKind = item3.kind;
-            switch (kind2) {
-                case Weapon(enumParam1226):
-                    enumParam = enumParam1226;
-                case Active(enumParam1227):
-                    enumParam = enumParam1227;
-                case Talisman(enumParam1228):
-                    enumParam = enumParam1228;
-                case BagItem(enumParam1229):
-                    enumParam = enumParam1229;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam1230):
-                    enumParam = enumParam1230;
-                case PreciousLoot(enumParam1231):
-                    enumParam = enumParam1231;
-                case Meta(enumParam1232):
-                    enumParam = enumParam1232;
-                case Perk(enumParam1233):
-                    enumParam = enumParam1233;
-                case Skin(enumParam1234):
-                    enumParam = enumParam1234;
-                case Head(enumParam1235):
-                    enumParam = enumParam1235;
-                case Aspect(enumParam1236):
-                    enumParam = enumParam1236;
-                case BossRushStatueUnlock(enumParam1237):
-                    enumParam = enumParam1237;
-            }
-            item3._itemData = dataItem.byId.get(enumParam);
-        }
-        var r: Float = cast(item3._itemData.props.distance, Float) * 24.0;
+        var r: Float = cast(item3.getItemData().props.distance, Float) * 24.0;
         this.playHitSfx(null, null);
         var fx2: Fx = this.owner._level.fx;
         fx2.smallIceGrenade((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, r, 9944774, 0.4);
@@ -712,35 +517,7 @@ class IceShards extends tool.Cooldown.Weapon {
                     var item4: tool.InventItem = this4.item;
                     if (item4._itemData == null) {
                         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var kind3: tool.InventItemKind = item4.kind;
-                        switch (kind3) {
-                            case Weapon(enumParam1238):
-                                enumParam = enumParam1238;
-                            case Active(enumParam1239):
-                                enumParam = enumParam1239;
-                            case Talisman(enumParam1240):
-                                enumParam = enumParam1240;
-                            case BagItem(enumParam1241):
-                                enumParam = enumParam1241;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam1242):
-                                enumParam = enumParam1242;
-                            case PreciousLoot(enumParam1243):
-                                enumParam = enumParam1243;
-                            case Meta(enumParam1244):
-                                enumParam = enumParam1244;
-                            case Perk(enumParam1245):
-                                enumParam = enumParam1245;
-                            case Skin(enumParam1246):
-                                enumParam = enumParam1246;
-                            case Head(enumParam1247):
-                                enumParam = enumParam1247;
-                            case Aspect(enumParam1248):
-                                enumParam = enumParam1248;
-                            case BossRushStatueUnlock(enumParam1249):
-                                enumParam = enumParam1249;
-                        }
+                        enumParam = item4.getKindId();
                         var byId2: haxe.ds.StringMap<Dynamic> = dataItem2.byId;
                         item4._itemData = byId2.get(enumParam);
                     }
@@ -750,35 +527,7 @@ class IceShards extends tool.Cooldown.Weapon {
                     var item5: tool.InventItem = this5.item;
                     if (item5._itemData == null) {
                         var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-                        var kind4: tool.InventItemKind = item5.kind;
-                        switch (kind4) {
-                            case Weapon(enumParam1250):
-                                enumParam = enumParam1250;
-                            case Active(enumParam1251):
-                                enumParam = enumParam1251;
-                            case Talisman(enumParam1252):
-                                enumParam = enumParam1252;
-                            case BagItem(enumParam1253):
-                                enumParam = enumParam1253;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam1254):
-                                enumParam = enumParam1254;
-                            case PreciousLoot(enumParam1255):
-                                enumParam = enumParam1255;
-                            case Meta(enumParam1256):
-                                enumParam = enumParam1256;
-                            case Perk(enumParam1257):
-                                enumParam = enumParam1257;
-                            case Skin(enumParam1258):
-                                enumParam = enumParam1258;
-                            case Head(enumParam1259):
-                                enumParam = enumParam1259;
-                            case Aspect(enumParam1260):
-                                enumParam = enumParam1260;
-                            case BossRushStatueUnlock(enumParam1261):
-                                enumParam = enumParam1261;
-                        }
+                        enumParam = item5.getKindId();
                         var byId3: haxe.ds.StringMap<Dynamic> = dataItem3.byId;
                         item5._itemData = byId3.get(enumParam);
                     }

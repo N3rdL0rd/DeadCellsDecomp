@@ -22,7 +22,6 @@ class GroundSaw extends en.Active {
     @:s public var right: Int;
 
     public function new(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem) {
-        var enumParam: String;
         super(h, cx, cy, i);
         this.hasSound = false;
         this.powerDistMul = 1.5;
@@ -32,42 +31,7 @@ class GroundSaw extends en.Active {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind: tool.InventItemKind;
-                kind = item.kind;
-                switch (kind) {
-                    case Weapon(enumParam51):
-                        enumParam = enumParam51;
-                    case Active(enumParam52):
-                        enumParam = enumParam52;
-                    case Talisman(enumParam53):
-                        enumParam = enumParam53;
-                    case BagItem(enumParam54):
-                        enumParam = enumParam54;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam55):
-                        enumParam = enumParam55;
-                    case PreciousLoot(enumParam56):
-                        enumParam = enumParam56;
-                    case Meta(enumParam57):
-                        enumParam = enumParam57;
-                    case Perk(enumParam58):
-                        enumParam = enumParam58;
-                    case Skin(enumParam59):
-                        enumParam = enumParam59;
-                    case Head(enumParam60):
-                        enumParam = enumParam60;
-                    case Aspect(enumParam61):
-                        enumParam = enumParam61;
-                    case BossRushStatueUnlock(enumParam62):
-                        enumParam = enumParam62;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item._itemData);
+            itemData = (cast item.getItemData());
         }
         super.initLife(cast(itemData.props.life, Int), null);
     }
@@ -141,9 +105,6 @@ class GroundSaw extends en.Active {
 
     public override function init(): Void {
         var itemData: Rows.ItemRow2;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind: tool.InventItemKind;
-        var enumParam: String;
         var levelMap: LevelMap;
         var flag: Bool;
         var levelMap2: LevelMap;
@@ -158,40 +119,7 @@ class GroundSaw extends en.Active {
             itemData = null;
         } else {
             var item: tool.InventItem = this.item;
-            if (item._itemData == null) {
-                dataItem = Data.item;
-                kind = item.kind;
-                switch (kind) {
-                    case Weapon(enumParam230):
-                        enumParam = enumParam230;
-                    case Active(enumParam231):
-                        enumParam = enumParam231;
-                    case Talisman(enumParam232):
-                        enumParam = enumParam232;
-                    case BagItem(enumParam233):
-                        enumParam = enumParam233;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam234):
-                        enumParam = enumParam234;
-                    case PreciousLoot(enumParam235):
-                        enumParam = enumParam235;
-                    case Meta(enumParam236):
-                        enumParam = enumParam236;
-                    case Perk(enumParam237):
-                        enumParam = enumParam237;
-                    case Skin(enumParam238):
-                        enumParam = enumParam238;
-                    case Head(enumParam239):
-                        enumParam = enumParam239;
-                    case Aspect(enumParam240):
-                        enumParam = enumParam240;
-                    case BossRushStatueUnlock(enumParam241):
-                        enumParam = enumParam241;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item._itemData);
+            itemData = (cast item.getItemData());
         }
         var d: Int = Std.int(cast(itemData.props.distance, Float));
         while (true) {

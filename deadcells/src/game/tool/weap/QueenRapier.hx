@@ -296,41 +296,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
         var color: Int = 43775;
         var thickness: Float = 1.0;
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            var enumParam: String;
-            switch (kind) {
-                case Weapon(enumParam450):
-                    enumParam = enumParam450;
-                case Active(enumParam451):
-                    enumParam = enumParam451;
-                case Talisman(enumParam452):
-                    enumParam = enumParam452;
-                case BagItem(enumParam453):
-                    enumParam = enumParam453;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam454):
-                    enumParam = enumParam454;
-                case PreciousLoot(enumParam455):
-                    enumParam = enumParam455;
-                case Meta(enumParam456):
-                    enumParam = enumParam456;
-                case Perk(enumParam457):
-                    enumParam = enumParam457;
-                case Skin(enumParam458):
-                    enumParam = enumParam458;
-                case Head(enumParam459):
-                    enumParam = enumParam459;
-                case Aspect(enumParam460):
-                    enumParam = enumParam460;
-                case BossRushStatueUnlock(enumParam461):
-                    enumParam = enumParam461;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var duration: Null<Float> = item._itemData.props.duration;
+        var duration: Null<Float> = item.getItemData().props.duration;
         var noFade: Bool = true;
         var alpha: Float = 0.3;
         var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;

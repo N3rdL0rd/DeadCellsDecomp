@@ -333,80 +333,14 @@ class HeroWeaponsManager extends tool.HeroManager {
                     var maxAmmo: Int;
                     maxAmmo = weapon.item.getMaxAmmo();
                     var flag: Bool;
-                    var enumParam: String;
                     if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
                         flag = false;
                     } else {
-                        var kind2: tool.InventItemKind;
-                        kind2 = weaponItem.kind;
-                        switch (kind2) {
-                            case Weapon(enumParam78):
-                                enumParam = enumParam78;
-                            case Active(enumParam79):
-                                enumParam = enumParam79;
-                            case Talisman(enumParam80):
-                                enumParam = enumParam80;
-                            case BagItem(enumParam81):
-                                enumParam = enumParam81;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam82):
-                                enumParam = enumParam82;
-                            case PreciousLoot(enumParam83):
-                                enumParam = enumParam83;
-                            case Meta(enumParam84):
-                                enumParam = enumParam84;
-                            case Perk(enumParam85):
-                                enumParam = enumParam85;
-                            case Skin(enumParam86):
-                                enumParam = enumParam86;
-                            case Head(enumParam87):
-                                enumParam = enumParam87;
-                            case Aspect(enumParam88):
-                                enumParam = enumParam88;
-                            case BossRushStatueUnlock(enumParam89):
-                                enumParam = enumParam89;
-                        }
-                        flag = enumParam != null;
+                        flag = weaponItem.getKindId() != null;
                     }
                     var flag2: Bool;
                     if (flag) {
-                        if (weaponItem._itemData == null) {
-                            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                            dataItem = Data.item;
-                            var kind3: tool.InventItemKind;
-                            kind3 = weaponItem.kind;
-                            switch (kind3) {
-                                case Weapon(enumParam90):
-                                    enumParam = enumParam90;
-                                case Active(enumParam91):
-                                    enumParam = enumParam91;
-                                case Talisman(enumParam92):
-                                    enumParam = enumParam92;
-                                case BagItem(enumParam93):
-                                    enumParam = enumParam93;
-                                case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(enumParam94):
-                                    enumParam = enumParam94;
-                                case PreciousLoot(enumParam95):
-                                    enumParam = enumParam95;
-                                case Meta(enumParam96):
-                                    enumParam = enumParam96;
-                                case Perk(enumParam97):
-                                    enumParam = enumParam97;
-                                case Skin(enumParam98):
-                                    enumParam = enumParam98;
-                                case Head(enumParam99):
-                                    enumParam = enumParam99;
-                                case Aspect(enumParam100):
-                                    enumParam = enumParam100;
-                                case BossRushStatueUnlock(enumParam101):
-                                    enumParam = enumParam101;
-                            }
-                            weaponItem._itemData = dataItem.byId.get(enumParam);
-                        }
-                        flag2 = weaponItem._itemData.commonProps.ammo != null;
+                        flag2 = weaponItem.getItemData().commonProps.ammo != null;
                     } else {
                         flag2 = false;
                     }

@@ -113,9 +113,7 @@ class LockedDoorButton extends en.Interactive {
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
         var frames: Float;
-        var kind2: tool.InventItemKind;
         var flag: Bool;
-        var kind3: tool.InventItemKind;
         var i: tool.InventItem;
         if (!this.hasKey()) {
             i = tool.InventItem.fromItem(this.door.keyKind, null);
@@ -387,70 +385,12 @@ class LockedDoorButton extends en.Interactive {
             me.keyStock.removeChildren();
             for (item in me.game.hero.inventory.items) {
                 if (!item.hasTag("Key")) {
-                    kind2 = item.kind;
-                    switch (kind2) {
-                        case Weapon(enumParam449):
-                            rtResult = enumParam449;
-                        case Active(enumParam450):
-                            rtResult = enumParam450;
-                        case Talisman(enumParam451):
-                            rtResult = enumParam451;
-                        case BagItem(enumParam452):
-                            rtResult = enumParam452;
-                        case __D_Passive:
-                            rtResult = null;
-                        case Consumable(enumParam453):
-                            rtResult = enumParam453;
-                        case PreciousLoot(enumParam454):
-                            rtResult = enumParam454;
-                        case Meta(enumParam455):
-                            rtResult = enumParam455;
-                        case Perk(enumParam456):
-                            rtResult = enumParam456;
-                        case Skin(enumParam457):
-                            rtResult = enumParam457;
-                        case Head(enumParam458):
-                            rtResult = enumParam458;
-                        case Aspect(enumParam459):
-                            rtResult = enumParam459;
-                        case BossRushStatueUnlock(enumParam460):
-                            rtResult = enumParam460;
-                    }
-                    flag = rtResult == "QuarterUp";
+                    flag = item.getKindId() == "QuarterUp";
                 } else {
                     flag = true;
                 }
                 if (flag) {
-                    kind3 = item.kind;
-                    switch (kind3) {
-                        case Weapon(enumParam461):
-                            rtResult = enumParam461;
-                        case Active(enumParam462):
-                            rtResult = enumParam462;
-                        case Talisman(enumParam463):
-                            rtResult = enumParam463;
-                        case BagItem(enumParam464):
-                            rtResult = enumParam464;
-                        case __D_Passive:
-                            rtResult = null;
-                        case Consumable(enumParam465):
-                            rtResult = enumParam465;
-                        case PreciousLoot(enumParam466):
-                            rtResult = enumParam466;
-                        case Meta(enumParam467):
-                            rtResult = enumParam467;
-                        case Perk(enumParam468):
-                            rtResult = enumParam468;
-                        case Skin(enumParam469):
-                            rtResult = enumParam469;
-                        case Head(enumParam470):
-                            rtResult = enumParam470;
-                        case Aspect(enumParam471):
-                            rtResult = enumParam471;
-                        case BossRushStatueUnlock(enumParam472):
-                            rtResult = enumParam472;
-                    }
-                    Icon.createItemIcon(rtResult, me.keyStock);
+                    Icon.createItemIcon(item.getKindId(), me.keyStock);
                 }
             }
             HUD.ME.minimap.stopTracking(this.door);

@@ -27,7 +27,6 @@ class EtheralDoor extends en.inter.Door {
     public var opacity: Float = 1.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, xr: Float, ii: tool.InventItem) {
-        var enumParam: String;
         var scaleHeroLifeToTier: Float;
         super(lvl, x, y);
         if (!Math.isNaN(xr)) {
@@ -39,40 +38,7 @@ class EtheralDoor extends en.inter.Door {
         super.set_breakable(true);
         this.item = ii;
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            switch (kind) {
-                case Weapon(enumParam148):
-                    enumParam = enumParam148;
-                case Active(enumParam149):
-                    enumParam = enumParam149;
-                case Talisman(enumParam150):
-                    enumParam = enumParam150;
-                case BagItem(enumParam151):
-                    enumParam = enumParam151;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam152):
-                    enumParam = enumParam152;
-                case PreciousLoot(enumParam153):
-                    enumParam = enumParam153;
-                case Meta(enumParam154):
-                    enumParam = enumParam154;
-                case Perk(enumParam155):
-                    enumParam = enumParam155;
-                case Skin(enumParam156):
-                    enumParam = enumParam156;
-                case Head(enumParam157):
-                    enumParam = enumParam157;
-                case Aspect(enumParam158):
-                    enumParam = enumParam158;
-                case BossRushStatueUnlock(enumParam159):
-                    enumParam = enumParam159;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var infos: Rows.ItemRow2 = (cast item._itemData);
+        var infos: Rows.ItemRow2 = (cast item.getItemData());
         var h: en.Hero = pr.Game.ME.hero;
         if (infos != null && infos.props.life != null) {
             scaleHeroLifeToTier = Const.scaleHeroLifeToTier(cast(infos.props.life, Int), null, h.brutalityTier, h.tacticTier, h.survivalTier);
@@ -368,13 +334,10 @@ class EtheralDoor extends en.inter.Door {
     }
 
     public override function onDie(): Void {
-        var enumParam: String;
         var a: tool.atk.AttackData;
         var hero: en.Hero;
         var item4: tool.InventItem;
         var item2: tool.InventItem;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
 
         this.broken = true;
         super.set_closed(false);
@@ -436,81 +399,13 @@ class EtheralDoor extends en.inter.Door {
                 if (active != null && this.item != null && active.item != null) {
                     var item3: tool.InventItem;
                     item3 = this.item;
-                    if (item3._itemData == null) {
-                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                        dataItem = Data.item;
-                        var kind2: tool.InventItemKind;
-                        kind2 = item3.kind;
-                        switch (kind2) {
-                            case Weapon(enumParam267):
-                                enumParam = enumParam267;
-                            case Active(enumParam268):
-                                enumParam = enumParam268;
-                            case Talisman(enumParam269):
-                                enumParam = enumParam269;
-                            case BagItem(enumParam270):
-                                enumParam = enumParam270;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam271):
-                                enumParam = enumParam271;
-                            case PreciousLoot(enumParam272):
-                                enumParam = enumParam272;
-                            case Meta(enumParam273):
-                                enumParam = enumParam273;
-                            case Perk(enumParam274):
-                                enumParam = enumParam274;
-                            case Skin(enumParam275):
-                                enumParam = enumParam275;
-                            case Head(enumParam276):
-                                enumParam = enumParam276;
-                            case Aspect(enumParam277):
-                                enumParam = enumParam277;
-                            case BossRushStatueUnlock(enumParam278):
-                                enumParam = enumParam278;
-                        }
-                        item3._itemData = dataItem.byId.get(enumParam);
-                    }
-                    a = tool.atk.AttackUtils.createFromHeroActive(active, item3._itemData.props.power);
+                    a = tool.atk.AttackUtils.createFromHeroActive(active, item3.getItemData().props.power);
                 } else {
                     if (this.item != null) {
                         hero = pr.Game.ME.hero;
                         item4 = this.item;
                         item2 = this.item;
-                        if (item2._itemData == null) {
-                            dataItem2 = Data.item;
-                            kind3 = item2.kind;
-                            switch (kind3) {
-                                case Weapon(enumParam279):
-                                    enumParam = enumParam279;
-                                case Active(enumParam280):
-                                    enumParam = enumParam280;
-                                case Talisman(enumParam281):
-                                    enumParam = enumParam281;
-                                case BagItem(enumParam282):
-                                    enumParam = enumParam282;
-                                case __D_Passive:
-                                    enumParam = null;
-                                case Consumable(enumParam283):
-                                    enumParam = enumParam283;
-                                case PreciousLoot(enumParam284):
-                                    enumParam = enumParam284;
-                                case Meta(enumParam285):
-                                    enumParam = enumParam285;
-                                case Perk(enumParam286):
-                                    enumParam = enumParam286;
-                                case Skin(enumParam287):
-                                    enumParam = enumParam287;
-                                case Head(enumParam288):
-                                    enumParam = enumParam288;
-                                case Aspect(enumParam289):
-                                    enumParam = enumParam289;
-                                case BossRushStatueUnlock(enumParam290):
-                                    enumParam = enumParam290;
-                            }
-                            item2._itemData = dataItem2.byId.get(enumParam);
-                        }
-                        a = tool.atk.AttackUtils.createFromHeroItem(hero, item4, item2._itemData.props.power);
+                        a = tool.atk.AttackUtils.createFromHeroItem(hero, item4, item2.getItemData().props.power);
                     } else {
                         a = tool.atk.AttackUtils.createFromHero(pr.Game.ME.hero, 1, null);
                     }

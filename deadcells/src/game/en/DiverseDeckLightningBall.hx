@@ -59,18 +59,11 @@ class DiverseDeckLightningBall extends Entity {
     }
 
     public override function postUpdate(): Void {
-        var enumParam: String;
         var value: Float;
         var itemData: Rows.ItemRow2;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         var value2: Float;
         var itemData2: Rows.ItemRow2;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind4: tool.InventItemKind;
         var itemData3: Rows.ItemRow2;
-        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind5: tool.InventItemKind;
         super.postUpdate();
         this.dx = this.dy = 0.0;
         var rtBatchAngle = this;
@@ -82,42 +75,7 @@ class DiverseDeckLightningBall extends Entity {
             itemData4 = null;
         } else {
             var item3: tool.InventItem = power4.item;
-            if (item3._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind2: tool.InventItemKind;
-                kind2 = item3.kind;
-                switch (kind2) {
-                    case Weapon(enumParam162):
-                        enumParam = enumParam162;
-                    case Active(enumParam163):
-                        enumParam = enumParam163;
-                    case Talisman(enumParam164):
-                        enumParam = enumParam164;
-                    case BagItem(enumParam165):
-                        enumParam = enumParam165;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam166):
-                        enumParam = enumParam166;
-                    case PreciousLoot(enumParam167):
-                        enumParam = enumParam167;
-                    case Meta(enumParam168):
-                        enumParam = enumParam168;
-                    case Perk(enumParam169):
-                        enumParam = enumParam169;
-                    case Skin(enumParam170):
-                        enumParam = enumParam170;
-                    case Head(enumParam171):
-                        enumParam = enumParam171;
-                    case Aspect(enumParam172):
-                        enumParam = enumParam172;
-                    case BossRushStatueUnlock(enumParam173):
-                        enumParam = enumParam173;
-                }
-                item3._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData4 = (cast item3._itemData);
+            itemData4 = (cast item3.getItemData());
         }
         rtBatchAngle.lastAng = lastAng + angStep * cast(itemData4.props.speed, Float) * super.get_tmod();
         var parentHero: en.Hero = this.get_parentHero();
@@ -131,40 +89,7 @@ class DiverseDeckLightningBall extends Entity {
             itemData = null;
         } else {
             var item4: tool.InventItem = power5.item;
-            if (item4._itemData == null) {
-                dataItem2 = Data.item;
-                kind3 = item4.kind;
-                switch (kind3) {
-                    case Weapon(enumParam174):
-                        enumParam = enumParam174;
-                    case Active(enumParam175):
-                        enumParam = enumParam175;
-                    case Talisman(enumParam176):
-                        enumParam = enumParam176;
-                    case BagItem(enumParam177):
-                        enumParam = enumParam177;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam178):
-                        enumParam = enumParam178;
-                    case PreciousLoot(enumParam179):
-                        enumParam = enumParam179;
-                    case Meta(enumParam180):
-                        enumParam = enumParam180;
-                    case Perk(enumParam181):
-                        enumParam = enumParam181;
-                    case Skin(enumParam182):
-                        enumParam = enumParam182;
-                    case Head(enumParam183):
-                        enumParam = enumParam183;
-                    case Aspect(enumParam184):
-                        enumParam = enumParam184;
-                    case BossRushStatueUnlock(enumParam185):
-                        enumParam = enumParam185;
-                }
-                item4._itemData = dataItem2.byId.get(enumParam);
-            }
-            itemData = (cast item4._itemData);
+            itemData = (cast item4.getItemData());
         }
         var newPosX: Float = value + cast(itemData.props.distance, Float) * 24.0 * Math.cos(Math.PI * this.lastAng);
         var parentHero2: en.Hero = this.get_parentHero();
@@ -178,40 +103,7 @@ class DiverseDeckLightningBall extends Entity {
             itemData2 = null;
         } else {
             var item5: tool.InventItem = power6.item;
-            if (item5._itemData == null) {
-                dataItem3 = Data.item;
-                kind4 = item5.kind;
-                switch (kind4) {
-                    case Weapon(enumParam186):
-                        enumParam = enumParam186;
-                    case Active(enumParam187):
-                        enumParam = enumParam187;
-                    case Talisman(enumParam188):
-                        enumParam = enumParam188;
-                    case BagItem(enumParam189):
-                        enumParam = enumParam189;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam190):
-                        enumParam = enumParam190;
-                    case PreciousLoot(enumParam191):
-                        enumParam = enumParam191;
-                    case Meta(enumParam192):
-                        enumParam = enumParam192;
-                    case Perk(enumParam193):
-                        enumParam = enumParam193;
-                    case Skin(enumParam194):
-                        enumParam = enumParam194;
-                    case Head(enumParam195):
-                        enumParam = enumParam195;
-                    case Aspect(enumParam196):
-                        enumParam = enumParam196;
-                    case BossRushStatueUnlock(enumParam197):
-                        enumParam = enumParam197;
-                }
-                item5._itemData = dataItem3.byId.get(enumParam);
-            }
-            itemData2 = (cast item5._itemData);
+            itemData2 = (cast item5.getItemData());
         }
         var value3: Float = value2 - cast(itemData2.props.offsetY, Float) * 24.0;
         var power7: pow.DiverseDeck.DiverseDeckBase = this.power;
@@ -219,40 +111,7 @@ class DiverseDeckLightningBall extends Entity {
             itemData3 = null;
         } else {
             var item6: tool.InventItem = power7.item;
-            if (item6._itemData == null) {
-                dataItem4 = Data.item;
-                kind5 = item6.kind;
-                switch (kind5) {
-                    case Weapon(enumParam198):
-                        enumParam = enumParam198;
-                    case Active(enumParam199):
-                        enumParam = enumParam199;
-                    case Talisman(enumParam200):
-                        enumParam = enumParam200;
-                    case BagItem(enumParam201):
-                        enumParam = enumParam201;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam202):
-                        enumParam = enumParam202;
-                    case PreciousLoot(enumParam203):
-                        enumParam = enumParam203;
-                    case Meta(enumParam204):
-                        enumParam = enumParam204;
-                    case Perk(enumParam205):
-                        enumParam = enumParam205;
-                    case Skin(enumParam206):
-                        enumParam = enumParam206;
-                    case Head(enumParam207):
-                        enumParam = enumParam207;
-                    case Aspect(enumParam208):
-                        enumParam = enumParam208;
-                    case BossRushStatueUnlock(enumParam209):
-                        enumParam = enumParam209;
-                }
-                item6._itemData = dataItem4.byId.get(enumParam);
-            }
-            itemData3 = (cast item6._itemData);
+            itemData3 = (cast item6.getItemData());
         }
         var newPosY: Float = value3 + cast(itemData3.props.distance, Float) * 24.0 * Math.sin(Math.PI * this.lastAng);
         super.setPosPixel(newPosX, newPosY);
@@ -262,18 +121,11 @@ class DiverseDeckLightningBall extends Entity {
         var flag: Bool;
         var itemData: Rows.ItemRow2;
         var item3: tool.InventItem;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind2: tool.InventItemKind;
-        var enumParam: String;
         var itemData2: Rows.ItemRow2;
         var item4: tool.InventItem;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind3: tool.InventItemKind;
         var power5: pow.DiverseDeck.DiverseDeckBase;
         var itemData3: Rows.ItemRow2;
         var item5: tool.InventItem;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind4: tool.InventItemKind;
         var next: Entity;
         var fx2: Fx;
         var eCx: Int;
@@ -318,40 +170,7 @@ class DiverseDeckLightningBall extends Entity {
                 itemData = null;
             } else {
                 item3 = power6.item;
-                if (item3._itemData == null) {
-                    dataItem = Data.item;
-                    kind2 = item3.kind;
-                    switch (kind2) {
-                        case Weapon(enumParam183):
-                            enumParam = enumParam183;
-                        case Active(enumParam184):
-                            enumParam = enumParam184;
-                        case Talisman(enumParam185):
-                            enumParam = enumParam185;
-                        case BagItem(enumParam186):
-                            enumParam = enumParam186;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam187):
-                            enumParam = enumParam187;
-                        case PreciousLoot(enumParam188):
-                            enumParam = enumParam188;
-                        case Meta(enumParam189):
-                            enumParam = enumParam189;
-                        case Perk(enumParam190):
-                            enumParam = enumParam190;
-                        case Skin(enumParam191):
-                            enumParam = enumParam191;
-                        case Head(enumParam192):
-                            enumParam = enumParam192;
-                        case Aspect(enumParam193):
-                            enumParam = enumParam193;
-                        case BossRushStatueUnlock(enumParam194):
-                            enumParam = enumParam194;
-                    }
-                    item3._itemData = dataItem.byId.get(enumParam);
-                }
-                itemData = (cast item3._itemData);
+                itemData = (cast item3.getItemData());
             }
             var dotDmg: Float = parentHero.getDoTValue(powerItem, itemData.props.dps, e, null);
             e.setAffectS(91, cast 3, dotDmg, null);
@@ -361,40 +180,7 @@ class DiverseDeckLightningBall extends Entity {
                 itemData2 = null;
             } else {
                 item4 = power4.item;
-                if (item4._itemData == null) {
-                    dataItem2 = Data.item;
-                    kind3 = item4.kind;
-                    switch (kind3) {
-                        case Weapon(enumParam195):
-                            enumParam = enumParam195;
-                        case Active(enumParam196):
-                            enumParam = enumParam196;
-                        case Talisman(enumParam197):
-                            enumParam = enumParam197;
-                        case BagItem(enumParam198):
-                            enumParam = enumParam198;
-                        case __D_Passive:
-                            enumParam = null;
-                        case Consumable(enumParam199):
-                            enumParam = enumParam199;
-                        case PreciousLoot(enumParam200):
-                            enumParam = enumParam200;
-                        case Meta(enumParam201):
-                            enumParam = enumParam201;
-                        case Perk(enumParam202):
-                            enumParam = enumParam202;
-                        case Skin(enumParam203):
-                            enumParam = enumParam203;
-                        case Head(enumParam204):
-                            enumParam = enumParam204;
-                        case Aspect(enumParam205):
-                            enumParam = enumParam205;
-                        case BossRushStatueUnlock(enumParam206):
-                            enumParam = enumParam206;
-                    }
-                    item4._itemData = dataItem2.byId.get(enumParam);
-                }
-                itemData2 = (cast item4._itemData);
+                itemData2 = (cast item4.getItemData());
             }
             var propsCount: Null<Int> = itemData2.props.count;
             while (i < cast(propsCount, Int)) {
@@ -405,40 +191,7 @@ class DiverseDeckLightningBall extends Entity {
                     itemData3 = null;
                 } else {
                     item5 = power5.item;
-                    if (item5._itemData == null) {
-                        dataItem3 = Data.item;
-                        kind4 = item5.kind;
-                        switch (kind4) {
-                            case Weapon(enumParam207):
-                                enumParam = enumParam207;
-                            case Active(enumParam208):
-                                enumParam = enumParam208;
-                            case Talisman(enumParam209):
-                                enumParam = enumParam209;
-                            case BagItem(enumParam210):
-                                enumParam = enumParam210;
-                            case __D_Passive:
-                                enumParam = null;
-                            case Consumable(enumParam211):
-                                enumParam = enumParam211;
-                            case PreciousLoot(enumParam212):
-                                enumParam = enumParam212;
-                            case Meta(enumParam213):
-                                enumParam = enumParam213;
-                            case Perk(enumParam214):
-                                enumParam = enumParam214;
-                            case Skin(enumParam215):
-                                enumParam = enumParam215;
-                            case Head(enumParam216):
-                                enumParam = enumParam216;
-                            case Aspect(enumParam217):
-                                enumParam = enumParam217;
-                            case BossRushStatueUnlock(enumParam218):
-                                enumParam = enumParam218;
-                        }
-                        item5._itemData = dataItem3.byId.get(enumParam);
-                    }
-                    itemData3 = (cast item5._itemData);
+                    itemData3 = (cast item5.getItemData());
                 }
                 next = this.getNextTarget(targets, cast(itemData3.props.range, Float));
                 if (next == null) {
@@ -474,7 +227,6 @@ class DiverseDeckLightningBall extends Entity {
     }
 
     public function doDamage(e: Entity): Bool {
-        var enumParam: String;
         var parentHero: en.Hero = this.get_parentHero();
         var powerItem: tool.InventItem = this.power.item;
         var power: pow.DiverseDeck.DiverseDeckBase = this.power;
@@ -483,42 +235,7 @@ class DiverseDeckLightningBall extends Entity {
             itemData = null;
         } else {
             var item: tool.InventItem = power.item;
-            if (item._itemData == null) {
-                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                dataItem = Data.item;
-                var kind: tool.InventItemKind;
-                kind = item.kind;
-                switch (kind) {
-                    case Weapon(enumParam41):
-                        enumParam = enumParam41;
-                    case Active(enumParam42):
-                        enumParam = enumParam42;
-                    case Talisman(enumParam43):
-                        enumParam = enumParam43;
-                    case BagItem(enumParam44):
-                        enumParam = enumParam44;
-                    case __D_Passive:
-                        enumParam = null;
-                    case Consumable(enumParam45):
-                        enumParam = enumParam45;
-                    case PreciousLoot(enumParam46):
-                        enumParam = enumParam46;
-                    case Meta(enumParam47):
-                        enumParam = enumParam47;
-                    case Perk(enumParam48):
-                        enumParam = enumParam48;
-                    case Skin(enumParam49):
-                        enumParam = enumParam49;
-                    case Head(enumParam50):
-                        enumParam = enumParam50;
-                    case Aspect(enumParam51):
-                        enumParam = enumParam51;
-                    case BossRushStatueUnlock(enumParam52):
-                        enumParam = enumParam52;
-                }
-                item._itemData = dataItem.byId.get(enumParam);
-            }
-            itemData = (cast item._itemData);
+            itemData = (cast item.getItemData());
         }
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(parentHero, powerItem, itemData.props.power);
         atk.dmgType = DamageType.Electricity;

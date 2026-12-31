@@ -23,41 +23,7 @@ class SnakeSwordBase extends tool.Cooldown.Weapon {
 
     public function getOtherWeapon(): tool.Cooldown.Weapon {
         var item: tool.InventItem = this.item;
-        if (item._itemData == null) {
-            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
-            var kind: tool.InventItemKind = item.kind;
-            var enumParam: String;
-            switch (kind) {
-                case Weapon(enumParam39):
-                    enumParam = enumParam39;
-                case Active(enumParam40):
-                    enumParam = enumParam40;
-                case Talisman(enumParam41):
-                    enumParam = enumParam41;
-                case BagItem(enumParam42):
-                    enumParam = enumParam42;
-                case __D_Passive:
-                    enumParam = null;
-                case Consumable(enumParam43):
-                    enumParam = enumParam43;
-                case PreciousLoot(enumParam44):
-                    enumParam = enumParam44;
-                case Meta(enumParam45):
-                    enumParam = enumParam45;
-                case Perk(enumParam46):
-                    enumParam = enumParam46;
-                case Skin(enumParam47):
-                    enumParam = enumParam47;
-                case Head(enumParam48):
-                    enumParam = enumParam48;
-                case Aspect(enumParam49):
-                    enumParam = enumParam49;
-                case BossRushStatueUnlock(enumParam50):
-                    enumParam = enumParam50;
-            }
-            item._itemData = dataItem.byId.get(enumParam);
-        }
-        var k: String = item._itemData.commonProps.item;
+        var k: String = item.getItemData().commonProps.item;
         for (weapon in this.owner.weaponsManager.mainWeapons) {
             if (weapon.wInfos.item == k) {
                 return weapon;
