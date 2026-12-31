@@ -99,11 +99,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         hero.cancelMainSkills(null);
         hero.cancelVelocities();
         var langT: GetText = Lang.t;
-        var servante12: en.mob.AmazonSurvival = this.servante;
-        if (servante12._infos == null) {
-            servante12._infos = Data.mob.byId.get(servante12.type);
-        }
-        var nameBossTxt: Text = Assets.makeMedievalText(langT.get(servante12._infos.name, null), true, null, null);
+        var nameBossTxt: Text = Assets.makeMedievalText(langT.get(this.servante.infos.name, null), true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
         var moved5189: Float = (Std.int(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1);
         nameBossTxt.x = moved5189;

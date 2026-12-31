@@ -75,10 +75,7 @@ class StartCollectorFightAlt extends GameCinematic {
             }
             var langT: GetText = Lang.t;
             var boss2: en.mob.boss.Collector = this.boss;
-            if (boss2._infos == null) {
-                boss2._infos = Data.mob.byId.get(boss2.type);
-            }
-            var nameBossTxt: Text = Assets.makeMedievalText(langT.get(boss2._infos.name, null), true, null, null);
+            var nameBossTxt: Text = Assets.makeMedievalText(langT.get(boss2.infos.name, null), true, null, null);
             pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
             var x: Float = Std.int(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
             nameBossTxt.x = x;

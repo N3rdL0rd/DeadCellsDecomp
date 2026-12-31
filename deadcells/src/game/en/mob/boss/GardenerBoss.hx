@@ -203,10 +203,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.mushesSide = ([] : Array<en.mob.boss.gardener.Mushroom>);
         this.lootDropDelay = 1.0;
         this.bossLevel = 1;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        this.waterPoisonColorLight = cast(this._infos.flesh2, Int);
+        this.waterPoisonColorLight = cast(this.infos.flesh2, Int);
         this.waterColorLight = 7121892;
         this.initialTimer = 20.0;
         this.defaultZoom = 0.92;
@@ -385,26 +382,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var isMaxBC: Bool = pr.Game.ME.user.br_numActivated() < 5;
             this.phase = (isMaxBC ? 1 : 2);
             this.looped = !isMaxBC;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            this.timeLockBetweenPhase = cast(this._infos.props.lockAiPhase, Float) * (isMaxBC ? 1.0 : 0.5);
+            this.timeLockBetweenPhase = cast(this.infos.props.lockAiPhase, Float) * (isMaxBC ? 1.0 : 0.5);
         } else {
             if (pr.Game.ME.user.br_numActivated() >= 3 && killedByThisMobNb < 2) {
                 this.phase = 1;
                 this.looped = true;
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                this.timeLockBetweenPhase = cast(this._infos.props.lockAiPhase, Float) * 0.75;
+                this.timeLockBetweenPhase = cast(this.infos.props.lockAiPhase, Float) * 0.75;
             } else {
                 if (pr.Game.ME.user.br_numActivated() >= 3 && killedByThisMobNb >= 2) {
                     this.phase = 2;
                     this.looped = true;
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    this.timeLockBetweenPhase = cast(this._infos.props.lockAiPhase, Float) * 0.25;
+                    this.timeLockBetweenPhase = cast(this.infos.props.lockAiPhase, Float) * 0.25;
                     var value3: Float;
                     value3 = this.maxLife * 0.75;
                     this.maxLife = Std.int(value3);
@@ -413,18 +401,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (pr.Game.ME.user.br_numActivated() >= 1 && killedByThisMobNb < 3) {
                         this.phase = 1;
                         this.looped = true;
-                        if (this._infos == null) {
-                            this._infos = Data.mob.byId.get(this.type);
-                        }
-                        this.timeLockBetweenPhase = cast(this._infos.props.lockAiPhase, Float) * 0.8;
+                        this.timeLockBetweenPhase = cast(this.infos.props.lockAiPhase, Float) * 0.8;
                     } else {
                         if (pr.Game.ME.user.br_numActivated() >= 1 && killedByThisMobNb >= 3) {
                             this.phase = 2;
                             this.looped = true;
-                            if (this._infos == null) {
-                                this._infos = Data.mob.byId.get(this.type);
-                            }
-                            this.timeLockBetweenPhase = cast(this._infos.props.lockAiPhase, Float) * 0.5;
+                            this.timeLockBetweenPhase = cast(this.infos.props.lockAiPhase, Float) * 0.5;
                             var value4: Float;
                             value4 = this.maxLife * 0.75;
                             this.maxLife = Std.int(value4);
@@ -432,10 +414,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         } else {
                             this.phase = 1;
                             this.looped = false;
-                            if (this._infos == null) {
-                                this._infos = Data.mob.byId.get(this.type);
-                            }
-                            this.timeLockBetweenPhase = cast(this._infos.props.lockAiPhase, Float);
+                            this.timeLockBetweenPhase = cast(this.infos.props.lockAiPhase, Float);
                         }
                     }
                 }
@@ -2500,10 +2479,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             flag = false;
         }
         if (!flag && !this.isBeaten) {
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            this._level.game.hero.gravity = 0.065 / cast(this._infos.props.reducedGravityFactor, Float);
+            this._level.game.hero.gravity = 0.065 / cast(this.infos.props.reducedGravityFactor, Float);
         } else {
             this._level.game.hero.gravity = 0.065;
         }
@@ -2934,10 +2910,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.aTarget.cx < this.cx) {
                 if (-0.6 * this.currentSpeed < this.dx) {
                     this.dx -= {
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    cast(this._infos.props.speed, Float) * Math.max(1.0, this.currentSpeed / 4.0);
+                    cast(this.infos.props.speed, Float) * Math.max(1.0, this.currentSpeed / 4.0);
                     };
                 }
                 if (this.onDirChange != null && this.dir != -1) {
@@ -2948,10 +2921,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.cx < this.aTarget.cx) {
                 if (this.dx < 0.6 * this.currentSpeed) {
                     this.dx += {
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    cast(this._infos.props.speed, Float) * Math.max(1.0, this.currentSpeed / 4.0);
+                    cast(this.infos.props.speed, Float) * Math.max(1.0, this.currentSpeed / 4.0);
                     };
                 }
                 if (this.onDirChange != null && this.dir != 1) {

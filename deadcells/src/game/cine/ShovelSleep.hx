@@ -42,51 +42,18 @@ class ShovelSleep extends GameCinematic {
             500;
             hero._level.scroller.croppingStep = 10.0;
             hero._level.scroller.croppingWidthFactor = 1.5;
+            hero.spr.get_anim().play("sitSleep", null, null).setSpeed(0.4).stopOnLastFrame();
+            hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
+            pr.Game.ME.hud.hide(null);
+            hero.closeSay();
+            500;
+            hero._level.scroller.croppingRatio = 0.2;
+            this.tw.createMs(hero._level.scroller.croppingRatio, 0.2>1.0, TType.TEaseOut, 3500.0);
+            3500;
+            campFire.fire.remove();
+            campFire.fireSfx.stop();
+            campFire.spr.set(null, "SKR_ash");
         });
-        this.cm.__add(function() {
-        var play: AnimManager = hero.spr.get_anim().play("sitSleep", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.4;
-        }
-        play.stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.hud.hide(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        hero._level.scroller.croppingRatio = 0.2;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(hero._level.scroller.croppingRatio, 0.2>1.0, TType.TEaseOut, 3500.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 3500, null);
-        this.cm.__add(function() {
-        var campFireFire: HSprite = campFire.fire;
-        if (campFireFire != null && campFireFire.parent != null) {
-            campFireFire.parent.removeChild(campFireFire);
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        campFire.fireSfx.stop();
-    }, 0, null);
-        this.cm.__add(function() {
-        var pivot: SpritePivot;
-        var libGroup2: LibGroup;
-        var libGroup: LibGroup;
-        var frameData: FrameData;
-        var campFireSpr: HSprite = campFire.spr;
-                campFireSpr.set(null, "SKR_ash");
-    }, 0, null);
         this.cm.__add(function() {
         var sprPivot: SpritePivot = campFire.spr.pivot;
         sprPivot.centerFactorX = 0.75;

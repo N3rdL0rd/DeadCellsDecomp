@@ -1871,6 +1871,26 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         return this.baseWeight;
     }
 
+    extern public inline function getLevelMap(): LevelMap {
+        return this._level == null ? null : this._level.map;
+    }
+
+    extern public inline function getRoom(): Room {
+        return this._level == null ? null : this.getLevelMap().getRoomAt(this.cx, this.cy);
+    }
+
+    /** Says a remark without a background, in white, which stays up for less time. **/
+    extern public inline function sayAside(str: String): Void {
+        if (this.life > 0 && !this.destroyed) {
+            this.say(str, null, null, null);
+            if (this.lastSay != null) {
+                this.cd.setF("keepSaying", this.cd._secToFrames(this.cd.getS("keepSaying") * 0.7), false);
+                this.lastSay.hideBg();
+                this.lastSay.tf.textColor = 0xFFFFFF;
+            }
+        }
+    }
+
     extern public inline function getFootX(): Float {
         return (this.cx + this.xr) * 24.0;
     }

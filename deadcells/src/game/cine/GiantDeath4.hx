@@ -116,220 +116,69 @@ class GiantDeath4 extends GameCinematic {
             HUD.ME.hideBossBar();
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_die, null, null, null);
             Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
+            pr.Game.ME.curLevel.fx.flashMask(16777215, 0.5, 0.2);
+            this.boss.spr.set(null, "sadBroken", 0, false);
+            this.boss.moveTo(this.boss.get_idleX(), groundY - 144.0, 0.5, null);
+            this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, groundY, 0.25, null);
+            this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, groundY, 0.25, null);
+            this.boss.leftHand.forceClosed = true;
+            this.boss.rightHand.forceClosed = true;
+            this.boss.leftHand.collisionMode = CollisionMode.None;
+            this.boss.rightHand.collisionMode = CollisionMode.None;
+            this.boss.rightHand.collisionMode = CollisionMode.None;
+            this.boss.leftHand.hasGravity = false;
+            this.boss.rightHand.hasGravity = false;
+            this.boss.leftHand.disableBar();
+            this.boss.rightHand.disableBar();
+            this.boss.leftHand.cleanDOT();
+            this.boss.rightHand.cleanDOT();
+            this.boss.eye.cleanDOT();
+            hero.bump((heroTarget - (hero.cx + hero.xr) * 24.0) / 24.0 * 0.2, -0.6, true);
+            this.trackHeroLanding();
+            end("heroLanded");
+            500;
+            pr.Game.ME.curLevel.viewport.goTo(heroTarget + (this.boss.getFootX() - heroTarget) * 0.5, this.boss.get_headY() + (hero.get_headY() - this.boss.get_headY()) * 0.66, null);
+            this.heroWalkUntil(hero, heroTarget, 1, () -> this.cm.signal(null));
+            end;
+            200;
+            this.boss.say(Lang.t.get("Vous m'avez battu loyalement...",null), null, null, null);
+            end;
+            this.boss.closeSay();
+            100;
+            this.boss.spr.set(null, "coughStart", 0, false);
+            this.boss.setHeadOffset(0.0, -4.0, null, null);
+            300;
+            this.boss.spr.set(null, "coughEnd", 0, false);
+            this.boss.setHeadOffset(0.0, 0.0, cast 0, 28.799999999999997);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_kof, null, null, null);
+            300;
+            this.boss.setHeadOffset(0.0, 0.0, cast 0, 28.799999999999997);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_kof, null, null, null);
+            300;
+            this.boss.spr.set(null, "sadBroken", 0, false);
+            this.boss.setHeadOffset(-19.200000000000003, 28.799999999999997, null, null);
+            500;
+            this.boss.say(Lang.t.get("Pas comme à l'époque...",null), null, null, null);
+            end;
+            this.boss.closeSay();
+            100;
+            this.boss.spr.set(null, "coughStart", 0, false);
+            this.boss.setHeadOffset(0.0, -4.0, null, null);
+            300;
+            this.boss.spr.set(null, "coughEnd", 0, false);
+            this.boss.setHeadOffset(0.0, 0.0, cast 0, 28.799999999999997);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_kof, null, null, null);
+            300;
+            this.boss.spr.set(null, "sadBroken", 0, false);
+            hero.spr.get_anim().play("what", null, null);
+            800;
+            this.boss.say(Lang.t.get("Tenez, ceci pourrait vous servir plus qu'à moi finalement...",null), null, null, null);
+            end;
+            this.boss.closeSay();
+            100;
+            this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, groundY + 144.0, 0.5, null);
+            1000;
         });
-        this.cm.__add(function(): Void {
-        var value4: Null<Float> = 0.5;
-        var value2: Null<Float> = 0.2;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value4 == null) {
-            value4 = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value4, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
-        }, 0, null);
-        this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var libGroup: LibGroup;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "sadBroken", 0, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.moveTo(this.boss.get_idleX(), groundY - 144.0, 0.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, groundY, 0.25, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, groundY, 0.25, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.leftHand.forceClosed = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.rightHand.forceClosed = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.leftHand.collisionMode = CollisionMode.None;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.rightHand.collisionMode = CollisionMode.None;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.rightHand.collisionMode = CollisionMode.None;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.leftHand.hasGravity = false;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.rightHand.hasGravity = false;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.leftHand.disableBar();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.rightHand.disableBar();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.leftHand.cleanDOT();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.rightHand.cleanDOT();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.eye.cleanDOT();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.bump((heroTarget - (hero.cx + hero.xr) * 24.0) / 24.0 * 0.2, -0.6, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.trackHeroLanding();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "heroLanded");
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(() -> {
-        var boss2: en.mob.boss.Giant = this.boss;
-        pr.Game.ME.curLevel.viewport.goTo(heroTarget + ((boss2.cx + boss2.xr) * 24.0 - heroTarget) * 0.5, this.boss.get_headY() + (hero.get_headY() - this.boss.get_headY()) * 0.66, null);
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, heroTarget, 1, () -> this.cm.signal(null));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Vous m'avez battu loyalement...",null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var libGroup: LibGroup;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "coughStart", 0, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.setHeadOffset(0.0, -4.0, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var libGroup: LibGroup;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "coughEnd", 0, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.setHeadOffset(0.0, 0.0, cast 0, 28.799999999999997);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_kof, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function(): Void {
-        this.boss.setHeadOffset(0.0, 0.0, cast 0, 28.799999999999997);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_kof, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var libGroup: LibGroup;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "sadBroken", 0, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.setHeadOffset(-19.200000000000003, 28.799999999999997, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Pas comme à l'époque...",null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var libGroup: LibGroup;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "coughStart", 0, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.setHeadOffset(0.0, -4.0, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var libGroup: LibGroup;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "coughEnd", 0, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.setHeadOffset(0.0, 0.0, cast 0, 28.799999999999997);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_kof, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function() {
-        var pivot2: SpritePivot;
-        var libGroup: LibGroup;
-        var libGroup2: LibGroup;
-        var frameData: FrameData;
-        var bossSpr: HSprite = this.boss.spr;
-                bossSpr.set(null, "sadBroken", 0, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("what", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 800, null);
-        this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Tenez, ceci pourrait vous servir plus qu'à moi finalement...",null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, groundY + 144.0, 0.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
         this.cm.__add(() -> {
         var bossCell: en.loot.BossCell = new en.loot.BossCell(pr.Game.ME.curLevel, this.boss.rightHand.cx, Std.int(groundY / 24.0) + 2, "BossRune5");
         bossCell.init();

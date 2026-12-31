@@ -82,50 +82,21 @@ class TakeControlCultist extends GameCinematic {
             end("move");
             hom.cancelVelocities();
             hom.disableAllPhysics();
+            this.tw.createMs(this.blackScreen.alpha, 0>1.0, TType.TEaseIn, 500.0).end(() -> this.cm.signal("fadeToBlack"));
+            level.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_penetration, 1.0, 1.0, null);
+            end("fadeToBlack");
+            doSwap();
+            this.tw.createMs(this.blackScreen.alpha, 1>0.0, TType.TEaseIn, 500.0);
+            hero.spr.get_anim().play("rebirth", null, null).setSpeed(1.2);
+            1500;
+            hero.spr.get_anim().play("lookAtHimself", null, null);
+            2000;
+            pr.Game.ME.user.itemMeta.revealItem("Cultist", true);
+            hero.spr.get_anim().play("yes", null, null);
+            hero.say(Lang.t.get("\"Jolie robe !\"", null), null, null, null);
+            1000;
+            this.destroyed = true;
         });
-        this.cm.__add(function() {
-
-        this.tw.createMs(this.blackScreen.alpha, 0>1.0, TType.TEaseIn, 500.0).end(() -> this.cm.signal("fadeToBlack"));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        level.lAudio.playEvent(hxd.Res.sfx.cine.intro_slime_penetration, 1.0, 1.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "fadeToBlack");
-        this.cm.__add(function(): Void {
-        doSwap();
-    }, 0, null);
-        this.cm.__add(function() {
-
-        this.tw.createMs(this.blackScreen.alpha, 1>0.0, TType.TEaseIn, 500.0);
-    }, 0, null);
-        this.cm.__add(function() {
-        var play: AnimManager = hero.spr.get_anim().play("rebirth", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 1.2;
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1500, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("lookAtHimself", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2000, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.user.itemMeta.revealItem("Cultist", true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("yes", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.say(Lang.t.get("\"Jolie robe !\"", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public override function onDispose(): Void {

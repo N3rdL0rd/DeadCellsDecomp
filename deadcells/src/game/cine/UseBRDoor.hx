@@ -17,39 +17,16 @@ class UseBRDoor extends GameCinematic {
             hero.hasGravity = false;
             hero.spr.get_anim().play("stairs", null, null).loop(null).setSpeed(1.0);
             150;
+            this.tw.create_(function(): Dynamic { return (hero.sprScaleX + hero.sprScaleY) * 0.5; }, function(this_: Dynamic): Void { hero.sprScaleX = hero.sprScaleY = cast(this_, Float); }, null, 0.8, TType.TLinear, 1300.0);
+            this.tw.createMs(hero.yr, 0.0, TType.TLinear, 1300.0);
+            this.tw.createMs(hero.xr, hero.xr + 1.3, TType.TLinear, 1300.0);
+            300;
+            this.tw.createMs(hero.sprAlpha, 1>0.0, 1000);
+            1200;
+            hero.sprScaleX = hero.sprScaleY = 1.0;
+            hero.hasGravity = true;
+            onComplete();
+            this.destroyed = true;
         });
-        this.cm.__add(function(): Void {
-        var tw2: Tweenie = this.tw;
-
-        var _tween: Tween = tw2.create_(function(): Dynamic { return (hero.sprScaleX + hero.sprScaleY) * 0.5; }, function(this_: Dynamic): Void { hero.sprScaleX = hero.sprScaleY = cast(this_, Float); }, null, 0.8, TType.TLinear, 1300.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(hero.yr, 0.0, TType.TLinear, 1300.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(hero.xr, hero.xr + 1.3, TType.TLinear, 1300.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(hero.sprAlpha, 1>0.0, 1000);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1200, null);
-        this.cm.__add(function(): Void {
-        hero.sprScaleX = hero.sprScaleY = 1.0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.hasGravity = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        onComplete();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 }

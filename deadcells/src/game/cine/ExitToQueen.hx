@@ -27,28 +27,14 @@ class ExitToQueen extends GameCinematic {
             if (nextMusic == null || !tool.MusicManager.isCurrentMusic(nextMusic)) {
                 Audio.ME.stopMusic(1.0);
             }
+            this.tw.createMs(this.blackScreen.alpha, 0>1.0, TType.TEaseIn, 500.0).end(() -> this.cm.signal("fadeToBlack"));
+            end("fadeToBlack");
+            1000;
+            if (to != null) {
+                cine.LevelTransition.goto(to);
+            }
+            this.blackScreen.remove();
+            this.destroyed = true;
         });
-        this.cm.__add(function() {
-
-        this.tw.createMs(this.blackScreen.alpha, 0>1.0, TType.TEaseIn, 500.0).end(() -> this.cm.signal("fadeToBlack"));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "fadeToBlack");
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        if (to != null) {
-            this.cm.__add(function(): Void {
-        cine.LevelTransition.goto(to);
-    }, 0, null);
-        }
-        this.cm.__add(function() {
-        var arg0BlackScreen: h2d.Bitmap = this.blackScreen;
-        if (arg0BlackScreen != null && arg0BlackScreen.parent != null) {
-            arg0BlackScreen.parent.removeChild(arg0BlackScreen);
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 }

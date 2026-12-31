@@ -41,6 +41,15 @@ class Mob extends Entity {
 
     @:s public var type: String;
     public var _infos: Rows.MobRow;
+
+    public var infos(get, never): Rows.MobRow;
+
+    extern inline function get_infos(): Rows.MobRow {
+        if (this._infos == null) {
+            this._infos = Data.mob.byId.get(this.type);
+        }
+        return this._infos;
+    }
     @:s public var forcedBlueprint: String;
     @:s public var delayedVolte: { var dir: Int; var tf: Int; };
     @:s public var allowHitOverlapAnims: Bool;

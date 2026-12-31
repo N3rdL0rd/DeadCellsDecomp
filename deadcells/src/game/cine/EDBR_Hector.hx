@@ -24,28 +24,11 @@ class EDBR_Hector extends EnterDookuBRCineBase {
         var middleM: Marker = parent.middleM;
         var dooku: en.mob.boss.Dooku = (cast pr.Game.ME.curLevel.entitiesByClass.get(35699) : Array<en.mob.boss.Dooku>)[0];
         if (boss != null) {
-            this.cm.__beginNewQueue();
-            this.cm.__add(function(): Void {
-        Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);
-    }, 0, null);
-            this.cm.__add(() -> {
-        var me: Room;
-        var levelMap: LevelMap;
-        if (boss._level == null) {
-            me = null;
-        } else {
-            if (boss._level == null) {
-                levelMap = null;
-            } else {
-                levelMap = boss._level.map;
-            }
-            me = levelMap.getRoomAt(boss.cx, boss.cy);
-        }
-        this.heroWalkUntil(h, (me.x + middleM.cx + 5) * 24, -1, (null : (Void -> Void)));
-        return;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 1000, null);
+            this.cm.create({
+                Audio.ME.fadeMainMusicToVolume(0.0, 1.3, null);
+                this.heroWalkUntil(h, (boss.getRoom().x + middleM.cx + 5) * 24, -1, (null : (Void -> Void)));
+                1000;
+            });
             this.cm.__add(function(): Void {
         var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -174,20 +157,11 @@ class EDBR_Hector extends EnterDookuBRCineBase {
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 2500, null);
-            if (boss._infos == null) {
-                boss._infos = Data.mob.byId.get(boss.type);
-            }
-            if (boss._infos.props.combatMusic != null) {
+            if (boss.infos.props.combatMusic != null) {
                 this.cm.__add(function() {
         var me: Audio = Audio.ME;
-        if (boss._infos == null) {
-            boss._infos = Data.mob.byId.get(boss.type);
-        }
-        var loop: hxd.res.Sound = tool.MusicManager.get(boss._infos.props.combatMusic, null);
-        if (boss._infos == null) {
-            boss._infos = Data.mob.byId.get(boss.type);
-        }
-        me.overrideMusic(loop, tool.MusicManager.get(boss._infos.props.combatMusicIntro, null), null);
+        var loop: hxd.res.Sound = tool.MusicManager.get(boss.infos.props.combatMusic, null);
+        me.overrideMusic(loop, tool.MusicManager.get(boss.infos.props.combatMusicIntro, null), null);
     }, 0, null);
             }
             this.cm.__add(function(): Void {

@@ -162,17 +162,11 @@ class Knight extends en.inter.Npc {
                 this.say(Lang.t.get("Mais vous n'êtes pas le premier dans ce cas là, si c'est votre question...",null), null, null, null);
                 end;
                 this.closeAllSays();
+                this.h.spr.get_anim().play("travolta", null, null).setSpeed(0.75).onEnd(() -> gc.cm.signal("anim"));
+                end("anim");
+                onComplete();
+                gc.destroyed = true;
             });
-            gc.cm.__add(function(): Void {
-                var play: AnimManager = this.h.spr.get_anim().play("travolta", null, null);
-                if (!play.destroyed && play.stack.length > 0) {
-                    play.stack[play.stack.length - 1].speed = 0.75;
-                }
-                play.onEnd(() -> gc.cm.signal("anim"));
-            }, 0, null);
-            gc.cm.__add(function() {}, 0, "anim");
-            gc.cm.__add(() -> onComplete(), 0, null);
-            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
             gc.onSkip = onComplete;
             case 1:
             var gc1: GameCinematic = new GameCinematic();

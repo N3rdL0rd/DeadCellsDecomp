@@ -25,11 +25,7 @@ class EnterRoomBoss extends GameCinematic {
                 e.destroy();
             }
             var langT: GetText = Lang.t;
-            var boss2: en.mob.Boss = this.boss;
-            if (boss2._infos == null) {
-                boss2._infos = Data.mob.byId.get(boss2.type);
-            }
-            var name: String = langT.get(boss2._infos.name, null);
+            var name: String = langT.get(this.boss.infos.name, null);
             if (Std.is(this.boss, en.mob.boss.Behemoth) && game.user.story.hasEverVisitedLoreRoom("Behemoth4")) {
                 name = "Castaing";
             }
@@ -46,33 +42,12 @@ class EnterRoomBoss extends GameCinematic {
             this.cm.create({
                 this.boss.lookAt(hero);
                 HUD.ME.hide(null);
+                if (this.boss.infos.props.combatMusic != null) {
+                    Audio.ME.overrideMusic(tool.MusicManager.get(this.boss.infos.props.combatMusic, null), tool.MusicManager.get(this.boss.infos.props.combatMusicIntro, null), null);
+                }
+                500;
+                this.boss._level.viewport.tweenZoom(1.3, 300.0);
             });
-            var boss3: en.mob.Boss = this.boss;
-            if (boss3._infos == null) {
-                boss3._infos = Data.mob.byId.get(boss3.type);
-            }
-            if (boss3._infos.props.combatMusic != null) {
-                this.cm.__add(function() {
-        var me: Audio = Audio.ME;
-        var arg0Boss: en.mob.Boss = this.boss;
-        if (arg0Boss._infos == null) {
-            arg0Boss._infos = Data.mob.byId.get(arg0Boss.type);
-        }
-        var loop: hxd.res.Sound = tool.MusicManager.get(arg0Boss._infos.props.combatMusic, null);
-        var arg0Boss2: en.mob.Boss = this.boss;
-        if (arg0Boss2._infos == null) {
-            arg0Boss2._infos = Data.mob.byId.get(arg0Boss2.type);
-        }
-        me.overrideMusic(loop, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
-    }, 0, null);
-            }
-            this.cm.__add(function(): Void {
-        }, 500, null);
-            this.cm.__add(function() {
-        var viewport: Viewport = this.boss._level.viewport;
-
-        viewport.tw.createMs(viewport.zoom, 1.3, 300.0).update(viewport.updateSizes);
-    }, 0, null);
             if (skipCine) {
                 for (e in bossDoors) {
                     this.cm.__add(function(): Void {

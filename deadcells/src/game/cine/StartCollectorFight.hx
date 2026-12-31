@@ -32,11 +32,7 @@ class StartCollectorFight extends GameCinematic {
                 e.destroy();
             }
             var langT: GetText = Lang.t;
-            var boss: en.mob.boss.Collector = this.boss;
-            if (boss._infos == null) {
-                boss._infos = Data.mob.byId.get(boss.type);
-            }
-            var name: String = langT.get(boss._infos.name, null);
+            var name: String = langT.get(this.boss.infos.name, null);
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
             var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());

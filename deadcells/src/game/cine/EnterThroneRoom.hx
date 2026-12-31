@@ -28,11 +28,7 @@ class EnterThroneRoom extends GameCinematic {
             e.destroy();
         }
         var langT: GetText = Lang.t;
-        var boss4: en.mob.boss.KingsHand = this.boss;
-        if (boss4._infos == null) {
-            boss4._infos = Data.mob.byId.get(boss4.type);
-        }
-        var nameBossTxt: Text = Assets.makeMedievalText(langT.get(boss4._infos.name, null), true, null, null);
+        var nameBossTxt: Text = Assets.makeMedievalText(langT.get(this.boss.infos.name, null), true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
         var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var x: Float = Std.int(customStageWidth - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
@@ -47,49 +43,19 @@ class EnterThroneRoom extends GameCinematic {
             hero.lookAt(this.boss);
             HUD.ME.hide(null);
             500;
+            if (this.boss.infos.props.combatMusic != null) {
+                Audio.ME.overrideMusic(tool.MusicManager.get(this.boss.infos.props.combatMusic, null), tool.MusicManager.get(this.boss.infos.props.combatMusicIntro, null), null);
+            }
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 300.0);
+            if (this.throne == null) {
+                pr.Game.ME.curLevel.viewport.track(this.boss, false);
+            } else {
+                pr.Game.ME.curLevel.viewport.goTo((this.boss.getFootX() + this.throne.getFootX() * 1.5) / 2.5, this.boss.getCenterY() - 30.0, null);
+            }
+            900;
+            this.boss.spr.get_anim().stopWithStateAnims();
+            600;
         });
-        var boss3: en.mob.boss.KingsHand = this.boss;
-        if (boss3._infos == null) {
-            boss3._infos = Data.mob.byId.get(boss3.type);
-        }
-        if (boss3._infos.props.combatMusic != null) {
-            this.cm.__add(function() {
-        var me: Audio = Audio.ME;
-        var arg0Boss: en.mob.boss.KingsHand = this.boss;
-        if (arg0Boss._infos == null) {
-            arg0Boss._infos = Data.mob.byId.get(arg0Boss.type);
-        }
-        var loop: hxd.res.Sound = tool.MusicManager.get(arg0Boss._infos.props.combatMusic, null);
-        var arg0Boss2: en.mob.boss.KingsHand = this.boss;
-        if (arg0Boss2._infos == null) {
-            arg0Boss2._infos = Data.mob.byId.get(arg0Boss2.type);
-        }
-        me.overrideMusic(loop, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.3, 300.0).update(curLevelViewport.updateSizes);
-        }, 0, null);
-        if (this.throne == null) {
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.boss, false);
-    }, 0, null);
-        } else {
-            this.cm.__add(function() {
-        var arg0Boss: en.mob.boss.KingsHand = this.boss;
-        var arg0Throne: en.inter.Throne = this.throne;
-        var arg0Boss2: en.mob.boss.KingsHand = this.boss;
-        pr.Game.ME.curLevel.viewport.goTo(((arg0Boss.cx + arg0Boss.xr) * 24.0 + (arg0Throne.cx + arg0Throne.xr) * 24.0 * 1.5) / 2.5, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5 - 30.0, null);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        }, 900, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 600, null);
         if (this.throne != null) {
             if (this.throne.kingIsDead()) {
                 this.cm.__add(function(): Void {

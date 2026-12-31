@@ -24,11 +24,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         this.hero.cancelVelocities();
         this.hero.resetTpItems();
         var langT: GetText = Lang.t;
-        var queen6: en.mob.boss.Queen = this.queen;
-        if (queen6._infos == null) {
-            queen6._infos = Data.mob.byId.get(queen6.type);
-        }
-        var name: String = langT.get(queen6._infos.name, null);
+        var name: String = langT.get(this.queen.infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
         pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
         var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
@@ -45,16 +41,8 @@ class EnterRoomQueenBoss extends GameCinematic {
         var musicChanged2: Bool = musicChanged;
         if (!musicChanged2) {
             var me: Audio = Audio.ME;
-            var queen2: en.mob.boss.Queen = this.queen;
-            if (queen2._infos == null) {
-                queen2._infos = Data.mob.byId.get(queen2.type);
-            }
-            var loop: hxd.res.Sound = tool.MusicManager.get(queen2._infos.props.combatMusic, null);
-            var queen3: en.mob.boss.Queen = this.queen;
-            if (queen3._infos == null) {
-                queen3._infos = Data.mob.byId.get(queen3.type);
-            }
-            me.overrideMusic(loop, tool.MusicManager.get(queen3._infos.props.combatMusicIntro, null), null);
+            var loop: hxd.res.Sound = tool.MusicManager.get(this.queen.infos.props.combatMusic, null);
+            me.overrideMusic(loop, tool.MusicManager.get(this.queen.infos.props.combatMusicIntro, null), null);
             musicChanged = true;
         }
         this.queen.setHeadPosition(en.mob.boss.HeadPosition.Normal, 0.5);
@@ -179,22 +167,11 @@ class EnterRoomQueenBoss extends GameCinematic {
     }, 0, null);
                 var queen5: en.mob.boss.Queen;
                 queen5 = this.queen;
-                if (queen5._infos == null) {
-                    queen5._infos = Data.mob.byId.get(queen5.type);
-                }
-                if (queen5._infos.props.combatMusic != null) {
+                if (queen5.infos.props.combatMusic != null) {
                     this.cm.__add(function() {
         var me2: Audio = Audio.ME;
-        var arg0Queen: en.mob.boss.Queen = this.queen;
-        if (arg0Queen._infos == null) {
-            arg0Queen._infos = Data.mob.byId.get(arg0Queen.type);
-        }
-        var loop: hxd.res.Sound = tool.MusicManager.get(arg0Queen._infos.props.combatMusic, null);
-        var arg0Queen2: en.mob.boss.Queen = this.queen;
-        if (arg0Queen2._infos == null) {
-            arg0Queen2._infos = Data.mob.byId.get(arg0Queen2.type);
-        }
-        me2.overrideMusic(loop, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
+        var loop: hxd.res.Sound = tool.MusicManager.get(this.queen.infos.props.combatMusic, null);
+        me2.overrideMusic(loop, tool.MusicManager.get(this.queen.infos.props.combatMusicIntro, null), null);
     }, 0, null);
                     this.cm.__add(function(): Void {
         musicChanged = true;
@@ -246,22 +223,11 @@ class EnterRoomQueenBoss extends GameCinematic {
             } else {
                 var queen7: en.mob.boss.Queen;
                 queen7 = this.queen;
-                if (queen7._infos == null) {
-                    queen7._infos = Data.mob.byId.get(queen7.type);
-                }
-                if (queen7._infos.props.combatMusic != null) {
+                if (queen7.infos.props.combatMusic != null) {
                     this.cm.__add(function() {
         var me2: Audio = Audio.ME;
-        var arg0Queen: en.mob.boss.Queen = this.queen;
-        if (arg0Queen._infos == null) {
-            arg0Queen._infos = Data.mob.byId.get(arg0Queen.type);
-        }
-        var loop: hxd.res.Sound = tool.MusicManager.get(arg0Queen._infos.props.combatMusic, null);
-        var arg0Queen2: en.mob.boss.Queen = this.queen;
-        if (arg0Queen2._infos == null) {
-            arg0Queen2._infos = Data.mob.byId.get(arg0Queen2.type);
-        }
-        me2.overrideMusic(loop, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
+        var loop: hxd.res.Sound = tool.MusicManager.get(this.queen.infos.props.combatMusic, null);
+        me2.overrideMusic(loop, tool.MusicManager.get(this.queen.infos.props.combatMusicIntro, null), null);
     }, 0, null);
                     this.cm.__add(function(): Void {
         musicChanged = true;
@@ -298,38 +264,14 @@ class EnterRoomQueenBoss extends GameCinematic {
                 500;
                 this.queen.spr.get_anim().play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true);
                 end("anim");
+                if (this.queen.infos.props.combatMusic != null) {
+                    Audio.ME.overrideMusic(tool.MusicManager.get(this.queen.infos.props.combatMusic, null), tool.MusicManager.get(this.queen.infos.props.combatMusicIntro, null), null);
+                }
+                500;
+                this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
+                this.queen.spr.get_anim().play("introLoop2toIdle", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
+                pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 3.0);
             });
-            var queen8: en.mob.boss.Queen = this.queen;
-            if (queen8._infos == null) {
-                queen8._infos = Data.mob.byId.get(queen8.type);
-            }
-            if (queen8._infos.props.combatMusic != null) {
-                this.cm.__add(function() {
-        var me2: Audio = Audio.ME;
-        var arg0Queen: en.mob.boss.Queen = this.queen;
-        if (arg0Queen._infos == null) {
-            arg0Queen._infos = Data.mob.byId.get(arg0Queen.type);
-        }
-        var loop: hxd.res.Sound = tool.MusicManager.get(arg0Queen._infos.props.combatMusic, null);
-        var arg0Queen2: en.mob.boss.Queen = this.queen;
-        if (arg0Queen2._infos == null) {
-            arg0Queen2._infos = Data.mob.byId.get(arg0Queen2.type);
-        }
-        me2.overrideMusic(loop, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
-    }, 0, null);
-            }
-            this.cm.__add(function(): Void {
-        }, 500, null);
-            this.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        this.queen.spr.get_anim().play("introLoop2toIdle", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 3.0);
-    }, 0, null);
             i = 0;
             while (i < 100) {
                 i++;

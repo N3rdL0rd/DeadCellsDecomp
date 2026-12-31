@@ -340,84 +340,40 @@ class ScoringDoor extends en.Interactive {
                 800;
                 this.isOpening = true;
                 by.spr.get_anim().stopWithStateAnims();
+                this.tw.createMs(this.circleClock.alpha, 0.0, TType.TBurnOut, 1000);
+                this.tw.createMs(this.minutesClock.alpha, 0.0, TType.TBurnOut, 1000);
+                this.tw.createMs(this.hourClock.alpha, 0.0, TType.TBurnOut, 1000);
+                1000;
+                Audio.ME.playUIEvent(hxd.Res.sfx.inter.door_iron2, null);
+                this.tw.createMs(this.leftTriangle.scaleY, 1.5, TType.TBurnOut, 500.0);
+                this.tw.createMs(this.rightTriangle.scaleY, 1.5, TType.TBurnOut, 500.0);
+                this.tw.createMs(this.rightDoor.scaleX, 0.5, TType.TBurnOut, 500.0);
+                this.tw.createMs(this.leftDoor.scaleX, 0.5, TType.TBurnOut, 500.0).end(() -> gc.cm.signal("endOpening"));
+                end("endOpening");
+                this._level.viewport.shakeS(1.0, 0.0, 1.0);
+                500;
+                gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0, 1, (null:Void->Void));
+                end("walk");
+                by.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
+                by.spr.get_anim().play("walkOut", null, null);
+                300;
+                by.tw.createMs(by.sprAlpha, 1>0.0, 1000);
+                500;
+                by.heroHead.cineHeadMode = tool.HeadMode.None;
+                100;
+                gc.cm.__addParallel(function() { Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.daily_doorclose, null); }, 300, null);
+                this.tw.createMs(this.leftTriangle.scaleY, 0.0, TType.TBurnOut, 500.0);
+                this.tw.createMs(this.rightTriangle.scaleY, 0.0, TType.TBurnOut, 500.0);
+                this.tw.createMs(this.rightDoor.scaleX, 1.0, TType.TBurnOut, 500.0);
+                this.tw.createMs(this.leftDoor.scaleX, 1.0, TType.TBurnOut, 500.0).end(() -> gc.cm.signal("endOpening"));
+                end("endOpening");
+                this._level.viewport.shakeS(1.0, 0.0, 1.0);
+                this.tw.createMs(this.circleClock.alpha, 1.0, TType.TBurnOut, 1000);
+                this.tw.createMs(this.minutesClock.alpha, 1.0, TType.TBurnOut, 1000);
+                this.tw.createMs(this.hourClock.alpha, 1.0, TType.TBurnOut, 1000);
+                1000;
+                gc.destroyed = true;
             });
-            gc.cm.__add(function() {
-        var user: ((Float) -> Void);
-        this.tw.createMs(this.circleClock.alpha, 0.0, TType.TBurnOut, 1000);
-    }, 0, null);
-            gc.cm.__add(function() {
-        var user: ((Float) -> Void);
-        this.tw.createMs(this.minutesClock.alpha, 0.0, TType.TBurnOut, 1000);
-    }, 0, null);
-            gc.cm.__add(function() {
-        var user: ((Float) -> Void);
-        this.tw.createMs(this.hourClock.alpha, 0.0, TType.TBurnOut, 1000);
-    }, 0, null);
-            gc.cm.__add(function() {}, 1000, null);
-            gc.cm.__add(function() { Audio.ME.playUIEvent(hxd.Res.sfx.inter.door_iron2, null); }, 0, null);
-            gc.cm.__add(function() {
-        var user: ((Float) -> Void);
-        this.tw.createMs(this.leftTriangle.scaleY, 1.5, TType.TBurnOut, 500.0);
-    }, 0, null);
-            gc.cm.__add(function() {
-        var user: ((Float) -> Void);
-        this.tw.createMs(this.rightTriangle.scaleY, 1.5, TType.TBurnOut, 500.0);
-    }, 0, null);
-            gc.cm.__add(function() {
-        var user: ((Float) -> Void);
-        this.tw.createMs(this.rightDoor.scaleX, 0.5, TType.TBurnOut, 500.0);
-    }, 0, null);
-            gc.cm.__add(function(): Void {
-
-            this.tw.createMs(this.leftDoor.scaleX, 0.5, TType.TBurnOut, 500.0).end(() -> gc.cm.signal("endOpening"));
-        }, 0, null);
-            gc.cm.__add(function() {}, 0, "endOpening");
-            gc.cm.__add(() -> this._level.viewport.shakeS(1.0, 0.0, 1.0), 0, null);
-            gc.cm.__add(function() {}, 500, null);
-            gc.cm.__add(() -> gc.heroWalkUntil(by, (this.cx + this.xr) * 24.0, 1, (null:Void->Void)), 0, null);
-            gc.cm.__add(function() {}, 0, "walk");
-            gc.cm.__add(function() { by.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye; }, 0, null);
-            gc.cm.__add(function() { by.spr.get_anim().play("walkOut", null, null); }, 0, null);
-            gc.cm.__add(function() {}, 300, null);
-            gc.cm.__add(function() {
-        var user: ((Float) -> Void);
-        by.tw.createMs(by.sprAlpha, 1>0.0, 1000);
-    }, 0, null);
-            gc.cm.__add(function() {}, 500, null);
-            gc.cm.__add(function() { by.heroHead.cineHeadMode = tool.HeadMode.None; }, 0, null);
-            gc.cm.__add(function() {}, 100, null);
-            gc.cm.__add(() -> gc.cm.__addParallel(function() { Audio.ME.playUIEvent(hxd.Res.sfx.gpfeedback.daily_doorclose, null); }, 300, null), 0, null);
-            gc.cm.__add(function() {
-        var user: ((Float) -> Void);
-        this.tw.createMs(this.leftTriangle.scaleY, 0.0, TType.TBurnOut, 500.0);
-    }, 0, null);
-            gc.cm.__add(function() {
-        var user: ((Float) -> Void);
-        this.tw.createMs(this.rightTriangle.scaleY, 0.0, TType.TBurnOut, 500.0);
-    }, 0, null);
-            gc.cm.__add(function() {
-        var user: ((Float) -> Void);
-        this.tw.createMs(this.rightDoor.scaleX, 1.0, TType.TBurnOut, 500.0);
-    }, 0, null);
-            gc.cm.__add(function(): Void {
-            this.tw.createMs(this.leftDoor.scaleX, 1.0, TType.TBurnOut, 500.0).end(() -> gc.cm.signal("endOpening"));
-        }, 0, null);
-            gc.cm.__add(function() {}, 0, "endOpening");
-            gc.cm.__add(() -> this._level.viewport.shakeS(1.0, 0.0, 1.0), 0, null);
-            gc.cm.__add(function() {
-        var user: ((Float) -> Void);
-        this.tw.createMs(this.circleClock.alpha, 1.0, TType.TBurnOut, 1000);
-    }, 0, null);
-            gc.cm.__add(function() {
-        var user: ((Float) -> Void);
-        this.tw.createMs(this.minutesClock.alpha, 1.0, TType.TBurnOut, 1000);
-    }, 0, null);
-            gc.cm.__add(function() {
-        var user: ((Float) -> Void);
-        this.tw.createMs(this.hourClock.alpha, 1.0, TType.TBurnOut, 1000);
-    }, 0, null);
-            gc.cm.__add(function() {}, 1000, null);
-            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
             gc.onDisposeCb = function() {
         var launchMode: LaunchMode;
         Main.ME.writeSave();

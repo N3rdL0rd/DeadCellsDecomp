@@ -41,66 +41,30 @@ class EndCollectorPostSmashKS extends GameCinematic {
         Audio.ME.overrideMusic(tool.MusicManager.get("obesvatory_end_loop", null), null, null);
         super.showGameTime();
         this.onResize();
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.3, 1000).update(curLevelViewport.updateSizes);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hero, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().playCustomSequence("kickChest", 19, 34, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2000, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("C'est enfin terminé... Quel gâchis !", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("what", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("Le remède...", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("lookAtHimself", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2500, null);
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("Malgrès le peu que j'en ai bu...On dirait qu'il fonctionne !", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("Mon enveloppe semble enfin à nouveau lié à mon esprit...", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("determined", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
+        this.cm.create({
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 1000);
+            pr.Game.ME.curLevel.viewport.track(this.hero, true);
+            this.hero.spr.get_anim().playCustomSequence("kickChest", 19, 34, null);
+            2000;
+            this.hero.say(Lang.t.get("C'est enfin terminé... Quel gâchis !", null), null, null, null);
+            this.hero.spr.get_anim().play("what", null, null);
+            1000;
+            end;
+            this.hero.say(Lang.t.get("Le remède...", null), null, null, null);
+            end;
+            this.closeAllSays();
+            this.hero.spr.get_anim().play("lookAtHimself", null, null);
+            2500;
+            this.closeAllSays();
+            this.hero.say(Lang.t.get("Malgrès le peu que j'en ai bu...On dirait qu'il fonctionne !", null), null, null, null);
+            end;
+            this.hero.say(Lang.t.get("Mon enveloppe semble enfin à nouveau lié à mon esprit...", null), null, null, null);
+            this.hero.spr.get_anim().play("determined", null, null);
+            1000;
+            end;
+            this.closeAllSays();
+            this.hero.spr.get_anim().stopWithStateAnims();
+        });
         this.cm.__add(function() {
         var absDiff: Float;
         var left: Int;

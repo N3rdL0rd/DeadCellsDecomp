@@ -1082,10 +1082,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var level2: pr.Level = this._level;
             var xPx: Float = (this.cx+this.xr)*24.0;
             var centerY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            FlashLight.create(level2, xPx, centerY, cast(this._infos.glowOuterColor, Int), 240.0, 5.0, 0.5, null);
+            FlashLight.create(level2, xPx, centerY, cast(this.infos.glowOuterColor, Int), 240.0, 5.0, 0.5, null);
             this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0, 1.0, 0.5);
             this._level.fx.customMask(16711680, 0.5, 0.0, 0.1, 0.15, null);
             this._level.viewport.shakeS(2.0, 2.0, 0.3);
@@ -2519,10 +2516,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function createBodyPart(): Array<en.BodyPart> {
         var bodyPartArray: Array<en.BodyPart> = ([] : Array<en.BodyPart>);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var flesh: Null<Int> = this._infos.flesh1;
+        var flesh: Null<Int> = this.infos.flesh1;
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }

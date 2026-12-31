@@ -6019,6 +6019,17 @@ class Fx extends Process {
         }
     }
 
+    /** A screen flash that fades out over one and a half times its duration. **/
+    extern public inline function flashMask(color: Int, ?alpha: Float, ?duration: Float): Void {
+        if (duration == null) {
+            duration = 0.1;
+        }
+        if (alpha == null) {
+            alpha = 0.35;
+        }
+        this.customMask(color, alpha, 0.04, duration, duration * 1.5);
+    }
+
     public function customMask(color: Int, alpha: Float, fadeInS: Float, durationS: Float, fadeOutS: Float, add: Null<Bool> = true): Void {
         if (!Main.ME.options.lightFlashes) {
             return;

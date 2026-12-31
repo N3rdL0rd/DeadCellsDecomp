@@ -49,10 +49,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         super.setAffectS(27, 99999.0);
         super.setAffectS(25, 99999.0);
         super.setAffectS(5, 99999.0);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        this.waitTimeDesync = cast(this._infos.props.delay, Float);
+        this.waitTimeDesync = cast(this.infos.props.delay, Float);
         this.isAlwaysUpdated = true;
         this.hei = 72.0;
         this.radius = 16.32;
@@ -170,10 +167,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         this.chainLeft = new en.mob.AmazonSurvival.AmazonSurvivalChain();
         var chainLeft: en.mob.AmazonSurvival.AmazonSurvivalChain = this.chainLeft;
         var level2: pr.Level = this._level;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        chainLeft.init(level2, this._infos.props.chainSegmentCount, this, null);
+        chainLeft.init(level2, this.infos.props.chainSegmentCount, this, null);
         this.chainLeft.getEndX = () -> this.get_ballLeftX();
         this.chainLeft.getEndY = () -> this.get_ballLeftY();
         this.chainLeft.getStartX = () -> this.get_handLeftX();
@@ -181,10 +175,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         this.chainRight = new en.mob.AmazonSurvival.AmazonSurvivalChain();
         var chainRight: en.mob.AmazonSurvival.AmazonSurvivalChain = this.chainRight;
         var level3: pr.Level = this._level;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        chainRight.init(level3, this._infos.props.chainSegmentCount, this, null);
+        chainRight.init(level3, this.infos.props.chainSegmentCount, this, null);
         this.chainRight.getEndX = () -> this.get_ballRightX();
         this.chainRight.getEndY = () -> this.get_ballRightY();
         this.chainRight.getStartX = () -> this.get_handRightX();

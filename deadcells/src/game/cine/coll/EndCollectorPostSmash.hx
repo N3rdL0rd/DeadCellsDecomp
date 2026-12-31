@@ -135,82 +135,35 @@ class EndCollectorPostSmash extends GameCinematic {
         pr.Game.ME.curLevel.scroller.addChildAt(this.rayOfLight, Const.DP_ROOM_MAIN_BACK);
         Audio.ME.overrideMusic(tool.MusicManager.get("obesvatory_end_loop", null), null, null);
         pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_collector_dissolve_loop, null, null, null).holdWhile(() -> !this.destroyed, true, function(chan: hxd.snd.Channel): Void { chan.set_volume(chan.volume + (this.dissolutionLevel / 100.0 - chan.volume) * 0.05); });
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.3, 1000).update(curLevelViewport.updateSizes);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hero, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().playCustomSequence("kickChest", 19, 34, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2000, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("C'est enfin terminé... Quel gâchis !",null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("what", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.dissolutionLevel = 1;
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Hero: en.Hero = this.hero;
-        this.walkUntil(this.hero, (arg0Hero.cx + arg0Hero.xr) * 24.0 + 120 * -this.hero.dir, null, 0.15, true, 2.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "walk");
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("Le remède...",null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("lookAtHimself", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.dissolutionLevel = 5;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2500, null);
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("On dirait qu'il fonctionne.",null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.dissolutionLevel = 10;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.say(Lang.t.get("Ma peau... Je suis en train de me consumer... Serait-ce la fin de ma malédiction ?",null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
+        this.cm.create({
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 1000);
+            pr.Game.ME.curLevel.viewport.track(this.hero, true);
+            this.hero.spr.get_anim().playCustomSequence("kickChest", 19, 34, null);
+            2000;
+            this.hero.say(Lang.t.get("C'est enfin terminé... Quel gâchis !",null), null, null, null);
+            this.hero.spr.get_anim().play("what", null, null);
+            1000;
+            end;
+            this.closeAllSays();
+            this.dissolutionLevel = 1;
+            this.walkUntil(this.hero, this.hero.getFootX() + 120 * -this.hero.dir, null, 0.15, true, 2.0, null);
+            end("walk");
+            pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+            500;
+            this.hero.say(Lang.t.get("Le remède...",null), null, null, null);
+            end;
+            this.closeAllSays();
+            this.hero.spr.get_anim().play("lookAtHimself", null, null);
+            this.dissolutionLevel = 5;
+            2500;
+            this.closeAllSays();
+            this.hero.say(Lang.t.get("On dirait qu'il fonctionne.",null), null, null, null);
+            end;
+            this.dissolutionLevel = 10;
+            this.hero.say(Lang.t.get("Ma peau... Je suis en train de me consumer... Serait-ce la fin de ma malédiction ?",null), null, null, null);
+            end;
+            this.closeAllSays();
+        });
         this.cm.__add(function(): Void {
         var cdInst: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;

@@ -75,32 +75,13 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
             this.lvl.cm.create({
                 1000;
                 this.isOpened = true;
+                this.lvl.fx.flashMask(16744448, 0.5, 0.25);
+                this.lvl.viewport.shakeS(0.0, 1.0, 5.5);
+                disp.switchColors(this.isOpened);
+                this.lvl.lAudio.playEvent(hxd.Res.sfx.cine.temple_change, null, null, null);
+                5500;
+                Audio.ME.playMusic(tool.MusicManager.get("templecutpart2", null), null);
             });
-            this.lvl.cm.__add(function() {
-        var value2: Null<Float> = 0.5;
-        var value: Null<Float> = 0.25;
-        if (value == null) {
-            value = 0.1;
-        }
-        if (value2 == null) {
-            value2 = 0.35;
-        }
-        this.lvl.fx.customMask(16744448, cast(value2, Float), 0.04, cast(value, Float), cast(value, Float) * 1.5, null);
-    }, 0, null);
-            this.lvl.cm.__add(function(): Void {
-        this.lvl.viewport.shakeS(0.0, 1.0, 5.5);
-    }, 0, null);
-            this.lvl.cm.__add(function(): Void {
-        disp.switchColors(this.isOpened);
-    }, 0, null);
-            this.lvl.cm.__add(function(): Void {
-        this.lvl.lAudio.playEvent(hxd.Res.sfx.cine.temple_change, null, null, null);
-    }, 0, null);
-            this.lvl.cm.__add(function(): Void {
-        }, 5500, null);
-            this.lvl.cm.__add(function(): Void {
-        Audio.ME.playMusic(tool.MusicManager.get("templecutpart2", null), null);
-    }, 0, null);
             for (atd in (cast this.lvl.entitiesByClass.get(9227) : Array<en.inter.door.ATDoor>)) {
                 atd.toggle();
             }

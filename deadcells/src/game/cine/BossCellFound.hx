@@ -13,25 +13,12 @@ class BossCellFound extends GameCinematic {
         this.cm.create({
             this.heroWalkUntilEntity(hero, c, cast 48, 2.0, null);
             end("walk");
+            Audio.ME.playJingle(hxd.Res.sfx.inter.pick_bosscells, 4.0, 1.0, 4.0);
+            hero.spr.get_anim().play("what", null, null).setSpeed(0.5).stopOnLastFrame();
+            200;
+            c.hasGravity = false;
+            this.tw.create_(function(): Dynamic { return (c.sprScaleX + c.sprScaleY) * 0.5; }, function(this_: Dynamic): Void { c.sprScaleX = c.sprScaleY = cast(this_, Float); }, null, 0.75, null, cast 3000);
         });
-        this.cm.__add(function(): Void {
-        Audio.ME.playJingle(hxd.Res.sfx.inter.pick_bosscells, 4.0, 1.0, 4.0);
-    }, 0, null);
-        this.cm.__add(function() {
-        var play: AnimManager = hero.spr.get_anim().play("what", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.5;
-        }
-        play.stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        c.hasGravity = false;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.sprScaleX + c.sprScaleY) * 0.5; }, function(this_: Dynamic): Void { c.sprScaleX = c.sprScaleY = cast(this_, Float); }, null, 0.75, null, cast 3000);
-        }, 0, null);
         this.cm.__add(function(): Void {
         var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cx + c.xr) * 24.0; }, function(x: Dynamic): Void {
         var v: Float = cast(x, Float);

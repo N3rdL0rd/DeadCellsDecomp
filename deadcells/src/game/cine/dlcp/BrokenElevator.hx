@@ -10,14 +10,9 @@ class BrokenElevator extends GameCinematic {
             elevator.cineShake();
             hero.bump(0.0, -0.5, null);
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_purple_garden_elevator_stop, null, null, null);
+            2000;
+            this.destroyed = true;
         });
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_purple_garden_elevator_stop, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2000, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 }

@@ -506,18 +506,10 @@ class FakeHeroDeath extends GameCinematic {
 
     public function restartMusic(): Void {
         var me: Audio = Audio.ME;
-        var queen2: en.mob.boss.Queen = this.queen;
-        if (queen2._infos == null) {
-            queen2._infos = Data.mob.byId.get(queen2.type);
-        }
-        me.overrideMusic(tool.MusicManager.get(queen2._infos.props.combatMusic, null), null, null);
+        me.overrideMusic(tool.MusicManager.get(this.queen.infos.props.combatMusic, null), null, null);
         Audio.ME.musicOverride.set_pause(false);
         var musicOverride: hxd.snd.Channel = Audio.ME.musicOverride;
-        var queen3: en.mob.boss.Queen = this.queen;
-        if (queen3._infos == null) {
-            queen3._infos = Data.mob.byId.get(queen3.type);
-        }
-        musicOverride.set_position(cast(queen3._infos.props.range, Float));
+        musicOverride.set_position(cast(this.queen.infos.props.range, Float));
         Audio.ME.fadeOverrideMusicToVolume(1.0, 0.33, null);
     }
 

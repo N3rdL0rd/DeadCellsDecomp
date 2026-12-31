@@ -33,11 +33,7 @@ class EnterGiantRoom extends GameCinematic {
                 e.destroy();
             }
             var langT: GetText = Lang.t;
-            var boss4: en.mob.boss.Giant = this.boss;
-            if (boss4._infos == null) {
-                boss4._infos = Data.mob.byId.get(boss4.type);
-            }
-            var name: String = langT.get(boss4._infos.name, null);
+            var name: String = langT.get(this.boss.infos.name, null);
             if (Std.is(this.boss, en.mob.boss.Behemoth) && game.user.story.hasEverVisitedLoreRoom("Behemoth4")) {
                 name = "Castaing";
             }
@@ -60,125 +56,51 @@ class EnterGiantRoom extends GameCinematic {
                     this.boss.leftHand.forceClosed = true;
                     this.boss.rightHand.forceClosed = true;
                     this.boss.spr.set(null, "leftHeadSide", 0, false);
-                });
-                this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.3, 300.0).update(curLevelViewport.updateSizes);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, this.boss.combatZoneCXMid * 24, null, (null : (Void -> Void)));
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1250, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_giant_fist_lavaout, this.boss.leftHand, null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "walk");
-                this.cm.__add(function(): Void {
-        this.boss.leftHand.cineStomp();
-    }, 0, null);
-                if (bossDoors.length > 0) {
-                    for (e in bossDoors) {
-                        this.cm.__add(function(): Void {
-        e.closeAndLock(function(): Void {
-        });
-    }, 0, null);
+                    pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 300.0);
+                    this.heroWalkUntil(hero, this.boss.combatZoneCXMid * 24, null, (null : (Void -> Void)));
+                    1250;
+                    pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_giant_fist_lavaout, this.boss.leftHand, null, null, null);
+                    this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
+                    end("walk");
+                    this.boss.leftHand.cineStomp();
+                    if (bossDoors.length > 0) {
+                        for (e in bossDoors) {
+                            e.closeAndLock(function(): Void {
+                            });
+                        }
                     }
-                }
-                this.cm.__add(function(): Void {
-        }, 50, null);
-                this.cm.__add(function(): Void {
-        this.boss.setLeftFloorState(false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-    }, 0, null);
-                this.cm.__add(() -> {
-        var bossLeftHand: en.mob.boss.giant.Hand = this.boss.leftHand;
-        var bossLeftHand2: en.mob.boss.giant.Hand = this.boss.leftHand;
-        pr.Game.ME.curLevel.viewport.goTo((bossLeftHand.cx + bossLeftHand.xr) * 24.0 + ((hero.cx + hero.xr) * 24.0 - (bossLeftHand2.cx + bossLeftHand2.xr) * 24.0) * 0.5, hero.get_headY(), null);
-        return;
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        hero.lookAt(this.boss.leftHand);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("rise", null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1000, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_giant_fist_lavaout, this.boss.rightHand, null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 250, null);
-                this.cm.__add(function(): Void {
-        hero.lookAt(this.boss.rightHand);
-    }, 0, null);
-                this.cm.__add(() -> {
-        var bossRightHand: en.mob.boss.giant.Hand = this.boss.rightHand;
-        var bossRightHand2: en.mob.boss.giant.Hand = this.boss.rightHand;
-        pr.Game.ME.curLevel.viewport.goTo((bossRightHand.cx + bossRightHand.xr) * 24.0 - ((bossRightHand2.cx + bossRightHand2.xr) * 24.0 - (hero.cx + hero.xr) * 24.0) * 0.5, hero.get_headY(), null);
-        return;
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 750, null);
-                this.cm.__add(function(): Void {
-        hero.bump(((this.boss.combatZoneCXMin + 4.5) * 24.0 - (hero.cx + hero.xr) * 24.0) / 24.0 * 0.2, -0.4, true);
-    }, 0, null);
-                this.cm.__add(() -> {
-        var boss2: en.mob.boss.Giant = this.boss;
-        pr.Game.ME.curLevel.viewport.goTo((boss2.cx + boss2.xr) * 24.0, hero.get_headY(), null);
-        return;
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.rightHand.cineStomp();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 50, null);
-                this.cm.__add(function(): Void {
-        this.boss.setRightFloorState(false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_lavaout, null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.moveTo(this.boss.get_idleX(), this.boss.get_idleY(), 1.0, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 2.0);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1000, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.boss, false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1000, null);
-                this.cm.__add(function() {
-        this.tw.createMs(this.nameBossTxt.alpha, 1.0, 400.0);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 500, null);
-                this.cm.__add(function(): Void {
-        Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
-    }, 0, null);
+                    50;
+                    this.boss.setLeftFloorState(false);
+                    pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+                    pr.Game.ME.curLevel.viewport.goTo(this.boss.leftHand.getFootX() + ((hero.cx + hero.xr) * 24.0 - this.boss.leftHand.getFootX()) * 0.5, hero.get_headY(), null);
+                    hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
+                    500;
+                    hero.lookAt(this.boss.leftHand);
+                    500;
+                    hero.spr.get_anim().play("rise", null, null);
+                    1000;
+                    pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_giant_fist_lavaout, this.boss.rightHand, null, null, null);
+                    this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
+                    250;
+                    hero.lookAt(this.boss.rightHand);
+                    pr.Game.ME.curLevel.viewport.goTo(this.boss.rightHand.getFootX() - (this.boss.rightHand.getFootX() - (hero.cx + hero.xr) * 24.0) * 0.5, hero.get_headY(), null);
+                    750;
+                    hero.bump(((this.boss.combatZoneCXMin + 4.5) * 24.0 - (hero.cx + hero.xr) * 24.0) / 24.0 * 0.2, -0.4, true);
+                    pr.Game.ME.curLevel.viewport.goTo(this.boss.getFootX(), hero.get_headY(), null);
+                    this.boss.rightHand.cineStomp();
+                    50;
+                    this.boss.setRightFloorState(false);
+                    500;
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_lavaout, null, null, null);
+                    this.boss.moveTo(this.boss.get_idleX(), this.boss.get_idleY(), 1.0, null);
+                    pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 2.0);
+                    1000;
+                    pr.Game.ME.curLevel.viewport.track(this.boss, false);
+                    1000;
+                    this.tw.createMs(this.nameBossTxt.alpha, 1.0, 400.0);
+                    500;
+                    Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
+                });
                 this.cm.__add(function() {
         var arg0Boss: en.mob.boss.Giant = this.boss;
         if (arg0Boss.life > 0 && !arg0Boss.destroyed) {
@@ -483,27 +405,14 @@ class EnterGiantRoom extends GameCinematic {
                     this.boss.leftHand.forceClosed = true;
                     this.boss.rightHand.forceClosed = true;
                     this.boss.spr.set(null, "leftHeadSide", 0, false);
+                    pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 300.0);
+                    this.heroWalkUntil(hero, this.boss.combatZoneCXMid * 24, null, (null : (Void -> Void)));
+                    1250;
+                    pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_giant_fist_lavaout, this.boss.leftHand, null, null, null);
+                    this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
+                    end("walk");
+                    this.boss.leftHand.cineStomp();
                 });
-                this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.3, 300.0).update(curLevelViewport.updateSizes);
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, this.boss.combatZoneCXMid * 24, null, (null : (Void -> Void)));
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 1250, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.cine.rtc_giant_fist_lavaout, this.boss.leftHand, null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "walk");
-                this.cm.__add(function(): Void {
-        this.boss.leftHand.cineStomp();
-    }, 0, null);
                 if (bossDoors.length > 0) {
                     var i: Int;
                     i = 0;
@@ -728,24 +637,13 @@ class UseChallengeZDoor extends GameCinematic {
                 hero._level.viewport.shakeS(0.75, 0.0, 0.5);
                 pr.Game.ME.curLevel.viewport.bumpDir(hero.dir, cast 2);
                 pr.Game.ME.curLevel.fx.footKick(hero);
+                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_break, 0.2, null, null);
+                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, cast 1, null, null);
+                hero.bump(-hero.dir * 0.3, -0.15, true);
+                50;
+                onComplete();
+                this.destroyed = true;
             });
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_break, 0.2, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, cast 1, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        hero.bump(-hero.dir * 0.3, -0.15, true);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 50, null);
-            this.cm.__add(function(): Void {
-        onComplete();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
         } else {
             this.cm.create({
                 if (!door.isOpen) {
@@ -767,24 +665,13 @@ class UseChallengeZDoor extends GameCinematic {
                 hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
                 hero.spr.get_anim().play("walkOut", null, null).setSpeed(1.5);
                 100;
+                this.tw.createMs(hero.sprAlpha, 1>0.0, 200);
+                100;
+                hero.heroHead.cineHeadMode = tool.HeadMode.None;
+                100;
+                onComplete();
+                this.destroyed = true;
             });
-            this.cm.__add(function(): Void {
-
-        this.tw.createMs(hero.sprAlpha, 1>0.0, 200);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 100, null);
-            this.cm.__add(function(): Void {
-        hero.heroHead.cineHeadMode = tool.HeadMode.None;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 100, null);
-            this.cm.__add(function(): Void {
-        onComplete();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
         }
     }
 }

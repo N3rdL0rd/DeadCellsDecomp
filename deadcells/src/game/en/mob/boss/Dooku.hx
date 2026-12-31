@@ -424,19 +424,15 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             end("next1");
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16777215, 432.0, cast 4, cast 1, null);
             this._level.fx.playDookuAnim(this.sbDookuFx, "fxDookuDeath", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 400.79999999999995, this.dir, false, 1.0, cast 1);
-        });
-        gc.cm.__add(function(): Void {
             this.tw.createMs(this.spr.alpha, 1>0.0, 800.0).end(() -> gc.cm.signal("next2"));
-        }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 0, "next2");
-        gc.cm.__add(function(): Void { this.spr.alpha = 0.0; }, 0, null);
-        gc.cm.__add(function(): Void { this.spr.set_visible(false); }, 0, null);
-        gc.cm.__add(function(): Void { this.visible = false; }, 0, null);
-        gc.cm.__add(function(): Void {
-        }, 1000, null);
-        gc.cm.__add(function(): Void { this.kill(); }, 0, null);
-        gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
+            end("next2");
+            this.spr.alpha = 0.0;
+            this.spr.set_visible(false);
+            this.visible = false;
+            1000;
+            this.kill();
+            gc.destroyed = true;
+        });
         super.notifyHeroOfDeath();
         return true;
     }

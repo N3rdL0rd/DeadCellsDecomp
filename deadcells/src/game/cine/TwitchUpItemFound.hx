@@ -31,37 +31,19 @@ class TwitchUpItemFound extends GameCinematic {
         this.cm.create({
             this.heroWalkUntilEntity(hero, e, 26.400000000000002, (null : (Void -> Void)));
             end("walk");
+            hero.spr.get_anim().play("idleCastA", null, null).setSpeed(1.0).stopOnLastFrame();
+            if (!fromShrine) {
+                this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, TType.TEaseIn, 250.0);
+                this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - 25.0 - ih * 0.5, TType.TEaseIn, 100.0);
+            }
+            320;
+            if (fromShrine) {
+                (cast e : en.inter.UpgradeShrine).breakIt();
+            } else {
+                e.destroy();
+            }
+            100;
         });
-        this.cm.__add(function() {
-        var play: AnimManager = hero.spr.get_anim().play("idleCastA", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 1.0;
-        }
-        play.stopOnLastFrame();
-    }, 0, null);
-        if (!fromShrine) {
-            this.cm.__add(function(): Void {
-
-        this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, TType.TEaseIn, 250.0);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-
-        this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - 25.0 - ih * 0.5, TType.TEaseIn, 100.0);
-        }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        }, 320, null);
-        if (fromShrine) {
-            this.cm.__add(function(): Void {
-        (cast e : en.inter.UpgradeShrine).breakIt();
-    }, 0, null);
-        } else {
-            this.cm.__add(function(): Void {
-        e.destroy();
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        }, 100, null);
         this.cm.__add(function() {
         var str: String;
         var item2: h2d.Tile;

@@ -28,23 +28,12 @@ class UseRunicZDoor extends GameCinematic {
             hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
             hero.spr.get_anim().play("walkOut", null, null).setSpeed(1.5);
             100;
+            this.tw.createMs(hero.sprAlpha, 1>0.0, 250);
+            150;
+            hero.heroHead.cineHeadMode = tool.HeadMode.None;
+            150;
+            onComplete();
+            this.destroyed = true;
         });
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(hero.sprAlpha, 1>0.0, 250);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 150, null);
-        this.cm.__add(function(): Void {
-        hero.heroHead.cineHeadMode = tool.HeadMode.None;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 150, null);
-        this.cm.__add(function(): Void {
-        onComplete();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 }

@@ -21,56 +21,26 @@ class BloodFountainTrigger extends GameCinematic {
             end("walk");
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
             fountain.beginFlow();
+            pr.Game.ME.curLevel.lAudio.addAmbientPoint(hxd.Res.sfx.env.blood_fountain_loop, (fountain.cx + fountain.xr) * 24.0, (fountain.cy + fountain.yr) * 24.0 - fountain.hei * 0.5, null);
+            hero.bump(0.1, -0.1, null);
+            1000;
+            hero.lookAt(fountain);
+            500;
+            hero.spr.get_anim().play("remain", null, null).loop(null);
+            1000;
+            hero.say(Lang.t.get("...", null), null, null, null);
+            end;
+            hero.closeSay();
+            hero.say(Lang.t.get("DLCP_LORE_PG_FOUNTAIN_2", null), null, null, null);
+            end;
+            hero.closeSay();
+            hero.say(Lang.t.get("DLCP_LORE_PG_FOUNTAIN_3", null), null, null, null);
+            end;
+            hero.closeSay();
+            500;
+            this.heroPlayAnim(hero, "what");
+            end("heroAnim");
         });
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.addAmbientPoint(hxd.Res.sfx.env.blood_fountain_loop, (fountain.cx + fountain.xr) * 24.0, (fountain.cy + fountain.yr) * 24.0 - fountain.hei * 0.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.bump(0.1, -0.1, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        hero.lookAt(fountain);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("remain", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        hero.say(Lang.t.get("...", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        hero.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.say(Lang.t.get("DLCP_LORE_PG_FOUNTAIN_2", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        hero.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.say(Lang.t.get("DLCP_LORE_PG_FOUNTAIN_3", null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        hero.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.heroPlayAnim(hero, "what");
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "heroAnim");
         this.cm.__add(() -> {
         var dir: Int;
         if (fountain == null) {

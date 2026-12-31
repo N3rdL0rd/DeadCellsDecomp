@@ -46,36 +46,16 @@ class ExitToAdele extends GameCinematic {
             }
             this.heroWalkUntil(hero, (exit.cx + exit.xr) * 24.0 - 192.0, exit.dir, cast 99999, () -> this.cm.signal(null));
             end;
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_DeathChain_Loop, null, null, null).holdWhile(() -> sfxShakeLoop, true, 0.1, null);
+            pr.Game.ME.curLevel.viewport.shakeS(8.0, 8.0, 4.0);
+            hero.spr.get_anim().play("idleHoulala", null, null).play("houlala", 99999, true);
+            pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+            500;
+            chain.active = true;
+            500;
+            hero.dir = -exit.dir;
+            1000;
         });
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_DeathChain_Loop, null, null, null).holdWhile(() -> sfxShakeLoop, true, 0.1, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(8.0, 8.0, 4.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("idleHoulala", null, null).play("houlala", 99999, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        chain.active = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(() -> {
-        var dir: Int = (-exit.dir >= 0 ? 1 : -1);
-        if (hero.onDirChange != null && hero.dir != dir) {
-            hero.onDirChange(dir);
-        }
-        @:bypassAccessor hero.dir = dir;
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
         this.cm.__add(function() {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         pr.Game.ME.curLevel.fx.deathTransitionExplosion((hero.cx + hero.xr) * 24.0, curLevelViewport.realY + curLevelViewport.hei * 0.5 + 24.0, 72.0, 7143676);

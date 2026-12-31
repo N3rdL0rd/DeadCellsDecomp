@@ -28,27 +28,12 @@ class MajorItemFound extends GameCinematic {
         this.cm.create({
             this.heroWalkUntilEntity(hero, e, cast 48, 2.0, null);
             end("walk");
+            Audio.ME.playJingle(hxd.Res.sfx.inter.pick_meta, 4.0, 1.0, 4.0);
+            hero.spr.get_anim().play("what", null, null).setSpeed(0.5).stopOnLastFrame();
+            200;
+            this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 35, 1200.0).end(this.cm.signal.bind((null : Dynamic)));
+            this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, 800.0);
         });
-        this.cm.__add(function(): Void {
-        Audio.ME.playJingle(hxd.Res.sfx.inter.pick_meta, 4.0, 1.0, 4.0);
-    }, 0, null);
-        this.cm.__add(function() {
-        var play: AnimManager = hero.spr.get_anim().play("what", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 0.5;
-        }
-        play.stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(this.icon.x, (hero.cx + hero.xr) * 24.0 + hero.dir * 35, 1200.0).end(this.cm.signal.bind((null : Dynamic)));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(this.icon.y, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, 800.0);
-        }, 0, null);
         this.cm.__add(function() {
         var getCdObject: CdInst;
         var arg0Cd: Cooldown = this.cd;

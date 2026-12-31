@@ -41,60 +41,26 @@ class EntranceTeleportation extends GameCinematic {
             this.cm.create({
                 this.heroWalkUntil(hero, (teleporter.cx + teleporter.xr) * 24.0 + 15 * (hero == null ? teleporter.dir : ((teleporter.cx + teleporter.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), cast((teleporter == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (teleporter.cx + teleporter.xr) * 24.0 ? -1 : 1)), Int), () -> this.cm.signal(null));
                 end;
+                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rune_tp, null, null, null);
+                200;
+                pr.Game.ME.curLevel.viewport.stopTracking();
+                hero.spr.get_anim().play("secretPortal", null, null).setSpeed(1.4);
+                500;
+                teleporter.cd.setF("used", teleporter.cd.baseFps, false);
+                endAnim();
             });
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rune_tp, null, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 200, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.stopTracking();
-    }, 0, null);
-            this.cm.__add(function() {
-        var play: AnimManager = hero.spr.get_anim().play("secretPortal", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 1.4;
-        }
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 500, null);
-            this.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var teleporterCd: tool.Cooldown = teleporter.cd;
-        teleporterCd.setF("used", teleporter.cd.baseFps, false);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        endAnim();
-    }, 0, null);
         } else {
             this.cm.create({
                 this.heroWalkUntil(hero, (teleporter.cx + teleporter.xr) * 24.0 + 15 * (hero == null ? teleporter.dir : ((teleporter.cx + teleporter.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), cast((teleporter == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (teleporter.cx + teleporter.xr) * 24.0 ? -1 : 1)), Int), () -> this.cm.signal(null));
                 end;
+                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rune_tp, null, null, null);
+                200;
+                pr.Game.ME.curLevel.viewport.stopTracking();
+                hero.spr.get_anim().play("secretPortal", null, null).setSpeed(1.4);
+                500;
+                teleporter.cd.setF("used", teleporter.cd.baseFps, false);
+                Main.ME.fadeIn(null, null, 0.5, () -> this.delayer.addF(null, loadSubLevel, 1.0));
             });
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rune_tp, null, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 200, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.stopTracking();
-    }, 0, null);
-            this.cm.__add(function() {
-        var play: AnimManager = hero.spr.get_anim().play("secretPortal", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 1.4;
-        }
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 500, null);
-            this.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var teleporterCd: tool.Cooldown = teleporter.cd;
-        teleporterCd.setF("used", teleporter.cd.baseFps, false);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        Main.ME.fadeIn(null, null, 0.5, () -> this.delayer.addF(null, loadSubLevel, 1.0));
-        }, 0, null);
         }
     }
 }

@@ -30,17 +30,10 @@ class LeaveCollector extends GameCinematic {
             coll.say(Lang.t.get("HORS DE MA VUE ! Ta présence m'ennuie.", null), 9051678, null, null);
             end;
             pr.Game.ME.curLevel.viewport.track(hero, null);
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
+            pr.Game.ME.user.story.incNpcProgress(NpcId.Collector);
+            this.destroyed = true;
         });
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.user.story.incNpcProgress(NpcId.Collector);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
         this.onSkip = function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;

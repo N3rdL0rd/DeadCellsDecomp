@@ -92,29 +92,13 @@ class GiantEscape extends GameCinematic {
             this.hero.say(Lang.t.get("La vache, il y est pas allé de main morte.", null), null, null, null);
             end;
             pr.Game.ME.curLevel.viewport.goTo(this.head.x, this.head.y, null);
+            this.tw.createMs(this.head.y, this.headTargetY, 2000.0);
+            pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.rtc_giant_fist_lavaout, this.hero.getFootX(), this.hero.getCenterY(), null, null, null);
+            pr.Game.ME.curLevel.viewport.shakeS(3.0, 3.0, 3.0);
+            2000;
+            this.closeAllSays();
+            this.destroyed = true;
         });
-        this.cm.__add(function() {
-
-        this.tw.createMs(this.head.y, this.headTargetY, 2000.0);
-    }, 0, null);
-        this.cm.__add(function() {
-        var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loadCache: hxd.res.Sound = hxd.Res.sfx.cine.rtc_giant_fist_lavaout;
-        var arg0Hero: en.Hero = this.hero;
-        var arg0Hero2: en.Hero = this.hero;
-        curLevelLAudio.playEventAt(loadCache, (arg0Hero.cx + arg0Hero.xr) * 24.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(3.0, 3.0, 3.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2000, null);
-        this.cm.__add(function(): Void {
-        this.closeAllSays();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public override function postUpdate(): Void {

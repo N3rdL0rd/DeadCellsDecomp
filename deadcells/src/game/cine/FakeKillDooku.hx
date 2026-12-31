@@ -61,11 +61,7 @@ class SpawnTheBeast extends Entity {
         }
         var heroSpawnPos: Marker = this.bossRoom.getMarker("CustomSpot", "heroSpawnSpot");
         var langT: GetText = Lang.t;
-        var boss4: en.mob.boss.DookuBeast = this.boss;
-        if (boss4._infos == null) {
-            boss4._infos = Data.mob.byId.get(boss4.type);
-        }
-        var name: String = langT.get(boss4._infos.name, null);
+        var name: String = langT.get(this.boss.infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, { chars: Lang.getCurrentCharset(), font: "avril" });
         this._level.game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
         var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
@@ -84,11 +80,8 @@ class SpawnTheBeast extends Entity {
             mainCine.manager.startBeastPhase(this.boss);
             hero.setPosCase(this.bossRoom.x + heroSpawnPos.cx, this.bossRoom.y + heroSpawnPos.cy, null, null);
             this._level.viewport.cancelShake();
+            this._level.tw.createMs(this.mask.alpha, 1>0.0, 1000);
         });
-        gc.cm.__add(function() {
-        var fn: ((Float) -> Void);
-        this._level.tw.createMs(this.mask.alpha, 1>0.0, 1000);
-    }, 0, null);
         gc.cm.__add(function() {
         var cdInst2: CdInst;
         var viewport: Viewport = this._level.viewport;
@@ -222,23 +215,11 @@ class SpawnTheBeast extends Entity {
         var fn2: ((Float) -> Void);
         this._level.tw.createMs(nameBossTxt.alpha, 1.0, 300.0);
         }, 0, null);
-        var boss5: en.mob.boss.DookuBeast = this.boss;
-        if (boss5._infos == null) {
-            boss5._infos = Data.mob.byId.get(boss5.type);
-        }
-        if (boss5._infos.props.combatMusic != null) {
+        if (this.boss.infos.props.combatMusic != null) {
             gc.cm.__add(function() {
         var me: Audio = Audio.ME;
-        var arg0Boss: en.mob.boss.DookuBeast = this.boss;
-        if (arg0Boss._infos == null) {
-            arg0Boss._infos = Data.mob.byId.get(arg0Boss.type);
-        }
-        var loop: hxd.res.Sound = tool.MusicManager.get(arg0Boss._infos.props.combatMusic, null);
-        var arg0Boss2: en.mob.boss.DookuBeast = this.boss;
-        if (arg0Boss2._infos == null) {
-            arg0Boss2._infos = Data.mob.byId.get(arg0Boss2.type);
-        }
-        me.overrideMusic(loop, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
+        var loop: hxd.res.Sound = tool.MusicManager.get(this.boss.infos.props.combatMusic, null);
+        me.overrideMusic(loop, tool.MusicManager.get(this.boss.infos.props.combatMusicIntro, null), null);
     }, 0, null);
         }
         gc.cm.__add(function() {

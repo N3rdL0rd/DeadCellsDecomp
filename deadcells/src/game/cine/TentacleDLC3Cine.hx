@@ -29,75 +29,33 @@ class TentacleDLC3Cine extends GameCinematic {
             pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
             this.tentacle.dx = 0.8;
             this.tentacle.spr.get_anim().play("run", null, null).loop(null);
+            pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.npc.npc_fisherman_tentacle_loop, this.tentacle, null, null, null).holdWhile(() -> this.tentacle.dx > 0.0, true, 0.0, null);
+            500;
+            this.hero.dir = -1;
+            this.hero.spr.get_anim().play("what", null, null).stopOnLastFrame();
+            pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+            400;
+            this.tentacle.spr.get_anim().play("hey", null, null);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.npc.npc_fisherman_tentacle_move1, null, null, null);
+            1000;
+            this.tentacle.spr.get_anim().play("give", null, null);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.npc.npc_fisherman_tentacle_move2, null, null, null);
+            500;
+            if (this.note != null) {
+                this.note.show();
+                pr.Game.ME.user.story.setNpcProgress(NpcId.Fisherfish, 1);
+            }
+            if (bringKey) {
+                this.dropKey();
+            }
+            this.itemsGiven = true;
+            200;
+            this.tentacle.spr.get_anim().play("leave", null, null).stopOnLastFrame();
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.npc.npc_fisherman_tentacle_move3, null, null, null);
+            1000;
+            this.hero.spr.get_anim().stopWithStateAnims();
+            this.destroyed = true;
         });
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.npc.npc_fisherman_tentacle_loop, this.tentacle, null, null, null).holdWhile(() -> this.tentacle.dx > 0.0, true, 0.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function() {
-        var arg0Hero: en.Hero = this.hero;
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != -1) {
-            arg0Hero.onDirChange(-1);
-        }
-        @:bypassAccessor arg0Hero.dir = -1;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("what", null, null).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 400, null);
-        this.cm.__add(function(): Void {
-        this.tentacle.spr.get_anim().play("hey", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.npc.npc_fisherman_tentacle_move1, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.tentacle.spr.get_anim().play("give", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.npc.npc_fisherman_tentacle_move2, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        if (this.note != null) {
-            this.cm.__add(function(): Void {
-        this.note.show();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.user.story.setNpcProgress(NpcId.Fisherfish, 1);
-    }, 0, null);
-        }
-        if (bringKey) {
-            this.cm.__add(function(): Void {
-        this.dropKey();
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        this.itemsGiven = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        this.tentacle.spr.get_anim().play("leave", null, null).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.npc.npc_fisherman_tentacle_move3, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
         this.onSkip = this.onSkipCine;
     }
 

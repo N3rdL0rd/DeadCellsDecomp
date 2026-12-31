@@ -328,6 +328,11 @@ class Viewport extends Process implements hxbit.Serializable {
         this.tw.createS(this.zoom, to, sec).update(this.updateSizes);
     }
 
+    /** Tweens the zoom, resizing the view along the way. **/
+    extern public inline function tweenZoom(target: Float, ms: Float): Void {
+        this.tw.createMs(this.zoom, target, ms).update(this.updateSizes);
+    }
+
     public function updateSizes(): Void {
         var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var value: Float = customStageWidth / (Main.ME.pixelScale * this.zoom);

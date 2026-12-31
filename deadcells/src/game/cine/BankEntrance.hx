@@ -66,84 +66,18 @@ class BankEntrance extends GameCinematic {
                     hero.say(Lang.t.get("U28_SIGN_CINE_DIALOG_1",null), null, null, null);
                     end;
                     hero.closeSay();
+                    this.walkTo.sayAside(Lang.t.get("U28_SIGN_CINE_DIALOG_2",null));
+                    end;
+                    this.walkTo.sayAside(Lang.t.get("U28_SIGN_CINE_DIALOG_3",null));
+                    end;
+                    this.walkTo.closeSay();
+                    hero.say(Lang.t.get("U28_SIGN_CINE_DIALOG_4",null), null, null, null);
+                    end;
+                    hero.closeSay();
+                    this.dropKey(hasBanker);
+                    300;
+                    this.destroyed = true;
                 });
-                this.cm.__add(function() {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var frames: Float;
-        var value: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var arg0WalkTo: Entity = this.walkTo;
-        var text: String = Lang.t.get("U28_SIGN_CINE_DIALOG_2",null);
-        if (arg0WalkTo.life > 0 && !arg0WalkTo.destroyed) {
-            arg0WalkTo.say(text, null, null, null);
-            if (arg0WalkTo.lastSay != null) {
-                cd2 = arg0WalkTo.cd;
-                cd3 = arg0WalkTo.cd;
-                toolCdInst = arg0WalkTo.cd.fastCheck.get(arg0WalkTo.cd.key("keepSaying"));
-                if (toolCdInst == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst.frames;
-                }
-                cd2.setF("keepSaying", frames / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps, false);
-                arg0WalkTo.lastSay.hideBg();
-                arg0WalkTo.lastSay.tf.set_textColor(16777215);
-            }
-        }
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function() {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var frames: Float;
-        var value: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var arg0WalkTo: Entity = this.walkTo;
-        var text: String = Lang.t.get("U28_SIGN_CINE_DIALOG_3",null);
-        if (arg0WalkTo.life > 0 && !arg0WalkTo.destroyed) {
-            arg0WalkTo.say(text, null, null, null);
-            if (arg0WalkTo.lastSay != null) {
-                cd2 = arg0WalkTo.cd;
-                cd3 = arg0WalkTo.cd;
-                toolCdInst = arg0WalkTo.cd.fastCheck.get(arg0WalkTo.cd.key("keepSaying"));
-                if (toolCdInst == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst.frames;
-                }
-                cd2.setF("keepSaying", frames / arg0WalkTo.cd.baseFps * 0.7 * cd3.baseFps, false);
-                arg0WalkTo.lastSay.hideBg();
-                arg0WalkTo.lastSay.tf.set_textColor(16777215);
-            }
-        }
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        this.walkTo.closeSay();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        hero.say(Lang.t.get("U28_SIGN_CINE_DIALOG_4",null), null, null, null);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 0, "");
-                this.cm.__add(function(): Void {
-        hero.closeSay();
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        this.dropKey(hasBanker);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        }, 300, null);
-                this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
             }
         }
     }

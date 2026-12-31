@@ -23,50 +23,22 @@ class PurpleTeleport extends GameCinematic {
         this.cm.create({
             this.heroWalkUntil(hero, (from.cx + from.xr) * 24.0, hero.dir, (null : (Void -> Void)));
             end;
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.reverse_room_use_1, null, null, null);
+            hero.spr.get_anim().play("teleport", null, null).stopOnLastFrame();
+            hero.setAffectS(4, totalTime);
+            hero.disableRepellingForS(totalTime, true);
+            hero.lockControlsS(totalTime);
+            hero.cancelVelocities();
+            1000;
+            pr.Game.ME.curLevel.fx.purpleTeleportLightBeam((hero.cx + hero.xr) * 24.0, 16777215, 60, 0.3, cast 1, 0.3);
+            300;
+            hero.spr.blendMode = h2d.BlendMode.Add;
+            this.tw.createMs(hero.sprAlpha, 0.0, 1000.0);
+            1300;
+            this.tw.createMs(this.mask.alpha, 0>1.0, 1000);
+            1500;
+            onComplete();
         });
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.reverse_room_use_1, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("teleport", null, null).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.setAffectS(4, totalTime);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.disableRepellingForS(totalTime, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.lockControlsS(totalTime);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.cancelVelocities();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.purpleTeleportLightBeam((hero.cx + hero.xr) * 24.0, 16777215, 60, 0.3, cast 1, 0.3);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function(): Void {
-        hero.spr.blendMode = h2d.BlendMode.Add;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(hero.sprAlpha, 0.0, 1000.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1300, null);
-        this.cm.__add(function() {
-
-        this.tw.createMs(this.mask.alpha, 0>1.0, 1000);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1500, null);
-        this.cm.__add(function(): Void {
-        onComplete();
-    }, 0, null);
     }
 
     public override function onDispose(): Void {

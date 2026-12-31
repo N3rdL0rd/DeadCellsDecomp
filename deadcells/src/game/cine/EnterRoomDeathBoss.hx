@@ -80,10 +80,7 @@ class EnterRoomDeathBoss extends GameCinematic {
             shadowSprBack.set_visible(false);
             shadowSprFront.set_visible(false);
             var langT: GetText = Lang.t;
-            if (boss._infos == null) {
-                boss._infos = Data.mob.byId.get(boss.type);
-            }
-            var name: String = langT.get(boss._infos.name, null);
+            var name: String = langT.get(boss.infos.name, null);
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
             var x: Int = Std.int(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
@@ -214,20 +211,11 @@ class EnterRoomDeathBoss extends GameCinematic {
 
         this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
         }, 0, null);
-            if (boss._infos == null) {
-                boss._infos = Data.mob.byId.get(boss.type);
-            }
-            if (boss._infos.props.combatMusic != null) {
+            if (boss.infos.props.combatMusic != null) {
                 this.cm.__add(function() {
         var me: Audio = Audio.ME;
-        if (boss._infos == null) {
-            boss._infos = Data.mob.byId.get(boss.type);
-        }
-        var loop: hxd.res.Sound = tool.MusicManager.get(boss._infos.props.combatMusic, null);
-        if (boss._infos == null) {
-            boss._infos = Data.mob.byId.get(boss.type);
-        }
-        me.overrideMusic(loop, tool.MusicManager.get(boss._infos.props.combatMusicIntro, null), null);
+        var loop: hxd.res.Sound = tool.MusicManager.get(boss.infos.props.combatMusic, null);
+        me.overrideMusic(loop, tool.MusicManager.get(boss.infos.props.combatMusicIntro, null), null);
     }, 0, null);
             }
             this.cm.__add(function(): Void {

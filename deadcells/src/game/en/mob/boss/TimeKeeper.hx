@@ -309,14 +309,8 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return ret;
     };
         this.hook = new tool.HookChainTimeKeeper(this, "smallChain", "hook", this.rangeHook * 24, targetGetterFunction, 8186742);
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var glowInnerColor: Null<Int> = this._infos.glowInnerColor;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        super.setGlowColor(cast(glowInnerColor, Int), this._infos.glowOuterColor, null, this.hook.grappling);
+        var glowInnerColor: Null<Int> = this.infos.glowInnerColor;
+        super.setGlowColor(cast(glowInnerColor, Int), this.infos.glowOuterColor, null, this.hook.grappling);
         this.onions = ([] : Array<HSprite>);
         this.radiusSwords = ([] : Array<RadiusSword>);
         this.fxHook = null;
@@ -596,10 +590,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     framesToSec3 = 0.0;
                 }
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                fx2.chargeStarFree(x, y, framesToSec3, cast(this._infos.glowInnerColor, Int));
+                fx2.chargeStarFree(x, y, framesToSec3, cast(this.infos.glowInnerColor, Int));
             } else {
                 this.spr.get_anim().play("atkB", null, null);
                 var fx3: Fx = this._level.fx;
@@ -611,10 +602,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 } else {
                     framesToSec = 0.0;
                 }
-                if (this._infos == null) {
-                    this._infos = Data.mob.byId.get(this.type);
-                }
-                fx3.chargeStarFree(x, y, framesToSec, cast(this._infos.glowInnerColor, Int));
+                fx3.chargeStarFree(x, y, framesToSec, cast(this.infos.glowInnerColor, Int));
             }
             this.move.stop();
             this.cancelVelocities();
@@ -1094,10 +1082,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 framesToSec4 = 0.0;
             }
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            fx2.chargeStarFree(dir4, speed4 - 72.0, framesToSec4, cast(this._infos.glowInnerColor, Int));
+            fx2.chargeStarFree(dir4, speed4 - 72.0, framesToSec4, cast(this.infos.glowInnerColor, Int));
             this.move.stop();
             this.cancelVelocities();
             this.bigFrontAttk.playReleaseSfx(null, null);
@@ -2613,29 +2598,11 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             this.doLevelUp();
                             2000;
                             this._level.viewport.track(this._level.game.hero, null);
+                            this._level.fx.flashMask(16777215, 0.75, 0.75);
+                            1250;
+                            this.cd.setF("stopLU", this.cd.baseFps, false);
+                            gc.destroyed = true;
                         });
-                        gc.cm.__add(function() {
-        var value: Null<Float> = 0.75;
-        var value2: Null<Float> = 0.75;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        this._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
-    }, 0, null);
-                        gc.cm.__add(function() {
-        /* nop */
-    }, 1250, null);
-                        gc.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd.setF("stopLU", this.cd.baseFps, false);
-    }, 0, null);
-                        gc.cm.__add(function() {
-        gc.destroyed = true;
-    }, 0, null);
                     }
                     if (this.bossRushModifiers.enabled && this.bossRushModifiers.heal > 0.0) {
                         this.delayer.addS(null, function() {
@@ -3387,10 +3354,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var glowInnerColor: Null<Int>;
                     glowInnerColor = this._infos.glowInnerColor;
-                    if (this._infos == null) {
-                        this._infos = Data.mob.byId.get(this.type);
-                    }
-                    super.setGlowColor(cast(glowInnerColor, Int), this._infos.glowOuterColor, null, sp);
+                    super.setGlowColor(cast(glowInnerColor, Int), this.infos.glowOuterColor, null, sp);
                     this._level.scroller.addChildAt(sp, Const.DP_ROOM_MAIN);
                     this.onions.push(sp);
                 }
@@ -3619,10 +3583,7 @@ private class RadiusSword {
                 glowInnerColor = be6._infos.glowInnerColor;
                 var be3: en.mob.boss.TimeKeeper;
                 be3 = this.be;
-                if (be3._infos == null) {
-                    be3._infos = Data.mob.byId.get(be3.type);
-                }
-                be5.setGlowColor(cast(glowInnerColor, Int), be3._infos.glowOuterColor, null, sp);
+                be5.setGlowColor(cast(glowInnerColor, Int), be3.infos.glowOuterColor, null, sp);
                 this.level.scroller.addChildAt(sp, Const.DP_ROOM_BACK - 1);
                 this.ots.push(sp);
             }

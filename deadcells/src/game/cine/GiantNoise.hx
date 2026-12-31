@@ -9,32 +9,14 @@ class GiantNoise extends GameCinematic {
     public function new(h: en.Hero) {
         super();
         this.hero = h;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function() {
-        var curLevelLAudio: LevelAudio = pr.Game.ME.curLevel.lAudio;
-        var loadCache: hxd.res.Sound = hxd.Res.sfx.cine.big_door_break;
-        var arg0Hero: en.Hero = this.hero;
-        var arg0Hero2: en.Hero = this.hero;
-        curLevelLAudio.playEventAt(loadCache, (arg0Hero.cx + arg0Hero.xr) * 24.0 + 48.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Hero: en.Hero = this.hero;
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
-            arg0Hero.onDirChange(1);
-        }
-        @:bypassAccessor arg0Hero.dir = 1;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
-    }, 0, null);
+        this.cm.create({
+            pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.cine.big_door_break, this.hero.getFootX() + 48.0, this.hero.getCenterY(), null, null, null);
+            500;
+            this.hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
+            pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
+            this.hero.dir = 1;
+            pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
+        });
         this.cm.__add(function(): Void {
         var value: Null<Float> = 0.15;
         var value2: Null<Float> = cast 2;

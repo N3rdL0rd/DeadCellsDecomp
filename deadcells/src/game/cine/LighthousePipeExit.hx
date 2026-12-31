@@ -28,31 +28,16 @@ class LighthousePipeExit extends GameCinematic {
         var baseY: Float = (hom.cy + hom.yr) * 24.0;
         this.hom.hasGravity = false;
         var insideVol: Float = 0.3;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-            var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-            curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.3, 1500.0).update(curLevelViewport.updateSizes);
-        }, 0, null);
-        this.cm.__add(function(): Void {
+        this.cm.create({
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.3, 1500.0);
             pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, baseY, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function() {
-            var arg0Hom: en.Homunculus = this.hom;
-            this.homMoveY((arg0Hom.cy + arg0Hom.yr) * 24.0, 0.1);
-        }, 0, null);
-        this.cm.__add(function(): Void {
+            1000;
+            this.homMoveY(this.hom.getFootY(), 0.1);
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_slime_release, null, null, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "move");
-        this.cm.__add(function(): Void {
+            end("move");
             pr.Game.ME.curLevel.viewport.bumpAng(-1.57, 1.5);
-        }, 0, null);
-        this.cm.__add(function(): Void {
             pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.weapon.weapon_shovel_hit, 0.7, null, null);
-        }, 0, null);
+        });
         this.cm.__add(function(): Void {
             var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
             curLevelViewport.customSlowSpeed = -1.0;

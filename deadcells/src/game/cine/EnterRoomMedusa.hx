@@ -20,79 +20,31 @@ class EnterRoomMedusa extends GameCinematic {
             e.destroy();
         }
         var langT: GetText = Lang.t;
-        if (medusa._infos == null) {
-            medusa._infos = Data.mob.byId.get(medusa.type);
-        }
-        var name: String = langT.get(medusa._infos.name, null);
+        var name: String = langT.get(medusa.infos.name, null);
         this.cm.create({
             medusa.lookAt(hero);
             HUD.ME.hide(null);
+            if (medusa.infos.props.combatMusic != null) {
+                Audio.ME.overrideMusic(tool.MusicManager.get(medusa.infos.props.combatMusic, null), tool.MusicManager.get(medusa.infos.props.combatMusicIntro, null), null);
+            }
+            500;
+            medusa._level.viewport.tweenZoom(1.3, 300.0);
+            pr.Game.ME.curLevel.viewport.track(medusa, false);
+            500;
+            1000;
+            for (e in bossDoors) {
+                e.closeAndLock(null);
+            }
+            500;
+            hero.lookAt(medusa);
+            pr.Game.ME.curLevel.viewport.track(hero, false);
+            HUD.ME.show(null);
+            medusa.setNemesisTarget(hero);
+            medusa._level.viewport.tweenZoom(1.0, 500.0);
+            medusa.unlockAi();
+            medusa.setReady();
+            medusa.removeAllAffects(5);
+            this.destroyed = true;
         });
-        if (medusa._infos == null) {
-            medusa._infos = Data.mob.byId.get(medusa.type);
-        }
-        if (medusa._infos.props.combatMusic != null) {
-            this.cm.__add(function() {
-        var me: Audio = Audio.ME;
-        if (medusa._infos == null) {
-            medusa._infos = Data.mob.byId.get(medusa.type);
-        }
-        var loop: hxd.res.Sound = tool.MusicManager.get(medusa._infos.props.combatMusic, null);
-        if (medusa._infos == null) {
-            medusa._infos = Data.mob.byId.get(medusa.type);
-        }
-        me.overrideMusic(loop, tool.MusicManager.get(medusa._infos.props.combatMusicIntro, null), null);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function() {
-        var viewport: Viewport = medusa._level.viewport;
-
-        viewport.tw.createMs(viewport.zoom, 1.3, 300.0).update(viewport.updateSizes);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(medusa, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        for (e in bossDoors) {
-            this.cm.__add(function(): Void {
-        e.closeAndLock(null);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        hero.lookAt(medusa);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        medusa.setNemesisTarget(hero);
-    }, 0, null);
-        this.cm.__add(function() {
-        var viewport: Viewport = medusa._level.viewport;
-
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        medusa.unlockAi();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        medusa.setReady();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        medusa.removeAllAffects(5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 }

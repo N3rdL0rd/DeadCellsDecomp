@@ -242,55 +242,26 @@ class SewerCreature extends en.inter.Npc {
                     }
                     2000;
                     this.h.spr.get_anim().stopWithStateAnims();
+                    if (this.willShow) {
+                        this.angryRandomPhrase();
+                        this.h.bumpAwayFrom(this, cast 2, null);
+                        100;
+                        this.spr.get_anim().play("gollumGrab", null, null).loop(null).setSpeed(0.5);
+                        this.isPresent = true;
+                        end;
+                        this.h.spr.get_anim().play("fuckOff", null, null);
+                        1500;
+                        this.spr.get_anim().stopWithStateAnims();
+                        this.angryRandomEndPhrase();
+                        end;
+                        this.closeAllSays();
+                        this.leave();
+                    } else {
+                        this.h.sayAside(Lang.t.get("Il n'y a personne...",null));
+                    }
+                    1000;
+                    this.onEndCinematic(gc);
                 });
-                if (this.willShow) {
-                    gc.cm.__add(() -> this.angryRandomPhrase(), 0, null);
-                    gc.cm.__add(() -> this.h.bumpAwayFrom(this, cast 2, null), 0, null);
-                    gc.cm.__add(function() {}, 100, null);
-                    gc.cm.__add(function() {
-        var loop: AnimManager = this.spr.get_anim().play("gollumGrab", null, null).loop(null);
-        if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = 0.5;
-        }
-    }, 0, null);
-                    gc.cm.__add(function() { this.isPresent = true; }, 0, null);
-                    gc.cm.__add(function() {}, 0, "");
-                    gc.cm.__add(function() { this.h.spr.get_anim().play("fuckOff", null, null); }, 0, null);
-                    gc.cm.__add(function() {}, 1500, null);
-                    gc.cm.__add(() -> this.spr.get_anim().stopWithStateAnims(), 0, null);
-                    gc.cm.__add(() -> this.angryRandomEndPhrase(), 0, null);
-                    gc.cm.__add(function() {}, 0, "");
-                    gc.cm.__add(() -> this.closeAllSays(), 0, null);
-                    gc.cm.__add(() -> this.leave(), 0, null);
-                } else {
-                    gc.cm.__add(function() {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var frames: Float;
-        var arg0H: en.Hero = this.h;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
-        var label: String = Lang.t.get("Il n'y a personne...",null);
-        if (arg0H.life > 0 && !arg0H.destroyed) {
-            arg0H.say(label, null, null, null);
-            if (arg0H.lastSay != null) {
-                cd2 = arg0H.cd;
-                cd3 = arg0H.cd;
-                toolCdInst = arg0H.cd.fastCheck.get(arg0H.cd.key("keepSaying"));
-                if (toolCdInst == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst.frames;
-                }
-                cd2.setF("keepSaying", frames / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
-                arg0H.lastSay.hideBg();
-                arg0H.lastSay.tf.set_textColor(16777215);
-            }
-        }
-    }, 0, null);
-                }
-                gc.cm.__add(function() {}, 1000, null);
-                gc.cm.__add(() -> this.onEndCinematic(gc), 0, null);
                 gc.onSkip = () -> {
         this.leave();
         this.onEndCinematic(gc);

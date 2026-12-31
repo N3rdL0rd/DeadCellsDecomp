@@ -59,34 +59,16 @@ class FirstCastleScreamerMeeting extends GameCinematic {
             this.walkUntil(this.mob, this.mob.getFootX() + 48.0, null, 0.35, false, 2.0, null);
             end("walk");
             300;
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.25, 200.0);
+            200;
+            this.mob.spr.get_anim().play("atkA", null, null);
+            150;
+            this.mob.us.breakIt();
+            200;
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
+            300;
+            this.destroyed = true;
         });
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.25, 200.0).update(curLevelViewport.updateSizes);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        this.mob.spr.get_anim().play("atkA", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 150, null);
-        this.cm.__add(function(): Void {
-        this.mob.us.breakIt();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
         this.onDisposeCb = function() {
         var cdInst: tool.Cooldown.ToolCdInst;
         this.mob.unlockAi();
@@ -99,10 +81,7 @@ class FirstCastleScreamerMeeting extends GameCinematic {
         var gameLog: LogManager = arg0Mob._level.game.log;
         var langT: GetText = Lang.t;
         var langT2: GetText = Lang.t;
-        if (arg0Mob._infos == null) {
-            arg0Mob._infos = Data.mob.byId.get(arg0Mob.type);
-        }
-        gameLog.textWithTitle(langT.get("Un ::name:: !", { _name: langT2.get(arg0Mob._infos.name, null) }), Lang.t.get("Rattrapez le vite !", null), null, null);
+        gameLog.textWithTitle(langT.get("Un ::name:: !", { _name: langT2.get(arg0Mob.infos.name, null) }), Lang.t.get("Rattrapez le vite !", null), null, null);
         pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
     };
     }

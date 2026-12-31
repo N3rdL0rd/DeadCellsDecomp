@@ -63,139 +63,59 @@ class EnterLighthouse extends GameCinematic {
             this.manager.chaseStarted = true;
             this.manager.startFightMusic(true);
             HUD.ME.hide(null);
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.2, 300.0);
+            150;
+            hero._level.viewport.tweenZoom(1.0, 500.0);
+            pr.Game.ME.curLevel.viewport.track(lustre, false);
+            450;
+            for (e in (cast pr.Game.ME.curLevel.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
+                e.shine = false;
+                e.closeAndLock(null);
+            }
+            hero.lookAt(this.servanteSurvival);
+            pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+            pr.Game.ME.curLevel.fx.attackAnnounce(this.servanteSurvival);
+            260;
+            x[0] = this.tw.createMs(lustre.spr.rotation, -0.7, TType.TBurnIn, 700.0);
+            x[0].onEnd = function() {
+                x[0] = this.tw.createMs(lustre.spr.rotation, 0.3, TType.TBurnIn, 1100.0);
+                x[0].onEnd = function() {
+                x[0] = this.tw.createMs(lustre.spr.rotation, -0.15, TType.TBurnIn, 700.0);
+                x[0].onEnd = function() {
+                lustre.enableAllPhysics();
+
+                this.tw.createMs(lustre.spr.rotation, -0.4, TType.TLinear, 1800.0);
+                };
+                };
+            };
+            1865;
+            hero.setPosCase(this.entranceRoom.x + playerFinalPos.cx, this.entranceRoom.y + playerFinalPos.cy, null, null);
+            pr.Game.ME.curLevel.viewport.track(this.servanteSurvival, false);
+            pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
+            this.servanteSurvival.spr.get_anim().play("introduction", null, null);
+            200;
+            this.servanteSurvival.didIntroduce = true;
+            this.servanteSurvival.lookAt(hero);
+            this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
+            this.cd.setS("fire", 5.0, true, null);
+            this.tw.createMs(this.manager.fireAmbientChannel.volume, 1.0, 1000);
+            2500;
+            this.servanteSurvival.scream();
+            1000;
+            this.manager.fireStarted = true;
+            (game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0)).end(nameBossTxt.remove);
+            hero._level.viewport.tweenZoom(1.0, 500.0);
+            hero.lookAt(this.servanteSurvival);
+            hero.noDamageDuringBossBattle = true;
+            this.servanteSurvival.tpAwayFromHeroBool = false;
+            this.servanteSurvival.setNemesisTarget(hero);
+            this.manager.fireScroll = true;
+            pr.Game.ME.curLevel.viewport.track(hero, false);
+            HUD.ME.show(null);
+            this.manager.initFireStartingPoint();
+            this.manager.initSanicAchievement();
+            this.destroyed = true;
         });
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.2, 300.0).update(curLevelViewport.updateSizes);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 150, null);
-        this.cm.__add(function() {
-        var viewport: Viewport = hero._level.viewport;
-
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(lustre, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 450, null);
-        for (e in (cast pr.Game.ME.curLevel.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
-            this.cm.__add(function(): Void {
-        e.shine = false;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        e.closeAndLock(null);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        hero.lookAt(this.servanteSurvival);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(this.servanteSurvival);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 260, null);
-        this.cm.__add(function(): Void {
-        x[0] = this.tw.createMs(lustre.spr.rotation, -0.7, TType.TBurnIn, 700.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        x[0].onEnd = function() {
-        x[0] = this.tw.createMs(lustre.spr.rotation, 0.3, TType.TBurnIn, 1100.0);
-        x[0].onEnd = function() {
-        x[0] = this.tw.createMs(lustre.spr.rotation, -0.15, TType.TBurnIn, 700.0);
-        x[0].onEnd = function() {
-        lustre.enableAllPhysics();
-
-        this.tw.createMs(lustre.spr.rotation, -0.4, TType.TLinear, 1800.0);
-        };
-        };
-    };
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1865, null);
-        this.cm.__add(function(): Void {
-        hero.setPosCase(this.entranceRoom.x + playerFinalPos.cx, this.entranceRoom.y + playerFinalPos.cy, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.servanteSurvival, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.servanteSurvival.spr.get_anim().play("introduction", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        this.servanteSurvival.didIntroduce = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.servanteSurvival.lookAt(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-        }, 0, null);
-        this.cm.__add(function() {
-        var cdInst: CdInst;
-        this.cd.setS("fire", 5.0, true, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        this.tw.createMs(this.manager.fireAmbientChannel.volume, 1.0, 1000);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2500, null);
-        this.cm.__add(function(): Void {
-        this.servanteSurvival.scream();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.manager.fireStarted = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        (game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0)).end(nameBossTxt.remove);
-        }, 0, null);
-        this.cm.__add(function() {
-        var viewport: Viewport = hero._level.viewport;
-
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.lookAt(this.servanteSurvival);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.noDamageDuringBossBattle = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.servanteSurvival.tpAwayFromHeroBool = false;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.servanteSurvival.setNemesisTarget(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.manager.fireScroll = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.manager.initFireStartingPoint();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.manager.initSanicAchievement();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public override function postUpdate(): Void {

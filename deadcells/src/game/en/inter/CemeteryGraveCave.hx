@@ -220,51 +220,41 @@ class CemeteryGraveCave extends en.Interactive {
                     gc.heroWalkUntil(by, standX, null, (null : (Void -> Void)));
                     end;
                 }
-            });
-            gc.cm.__add(function(): Void {         Audio.ME.playJingle(hxd.Res.sfx.cine.insert_cavern_key, 4.0, 1.0, 4.0); }, 0, null);
-            gc.cm.__add(function(): Void { by.lookAt(this); }, 0, null);
-            gc.cm.__add(function() {}, 100, null);
-            gc.cm.__add(function(): Void { this._level.scroller.addChildAt(keySpr, Const.DP_FOREGROUND); }, 0, null);
-            gc.cm.__add(function() { by.spr.get_anim().play("carryItem", null, null).stopOnLastFrame(); }, 0, null);
-            gc.cm.__add(function(): Void {         
-                this.tw.createMs(keySpr.x, (by.cx + by.xr) * 24.0 + by.dir * 20>(by.cx + by.xr) * 24.0, 300.0); }, 0, null);
-            gc.cm.__add(function(): Void {         
-                this.tw.createMs(keySpr.y, (by.cy + by.yr) * 24.0 - by.hei * 0.5>by.get_headY() - 30.0, 450.0); }, 0, null);
-            gc.cm.__add(function() {}, 450, null);
-            gc.cm.__add(function(): Void { this._level.fx.majorItemShine(keySpr.x, keySpr.y, 2596568); }, 0, null);
-            gc.cm.__add(function() {}, 800, null);
-            gc.cm.__add(function(): Void { by.spr.get_anim().stopWithStateAnims(); }, 0, null);
-            gc.cm.__add(function(): Void {
+                Audio.ME.playJingle(hxd.Res.sfx.cine.insert_cavern_key, 4.0, 1.0, 4.0);
+                by.lookAt(this);
+                100;
+                this._level.scroller.addChildAt(keySpr, Const.DP_FOREGROUND);
+                by.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
+                this.tw.createMs(keySpr.x, (by.cx + by.xr) * 24.0 + by.dir * 20>(by.cx + by.xr) * 24.0, 300.0);
+                this.tw.createMs(keySpr.y, (by.cy + by.yr) * 24.0 - by.hei * 0.5>by.get_headY() - 30.0, 450.0);
+                450;
+                this._level.fx.majorItemShine(keySpr.x, keySpr.y, 2596568);
+                800;
+                by.spr.get_anim().stopWithStateAnims();
                 this.tw.createMs(keySpr.x, (this.cx + this.xr) * 24.0 + 7.0, TType.TEase, 800.0);
-            }, 0, null);
-            gc.cm.__add(function(): Void {
                 this.tw.createMs(keySpr.y, (this.cy + this.yr) * 24.0 - 60.0, TType.TEase, 800.0);
-            }, 0, null);
-            gc.cm.__add(function() {}, 800, null);
-            gc.cm.__add(function(): Void { this._level.fx.majorItemShine(keySpr.x, keySpr.y, 2596568); }, 0, null);
-            gc.cm.__add(function(): Void { this._level.scroller.addChildAt(keySpr, Const.DP_ROOM_BACK); }, 0, null);
-            gc.cm.__add(function(): Void { this._level.lDisp.applyLayerConf(keySpr, "MainBackWalls"); }, 0, null);
-            gc.cm.__add(function(): Void { this.glow.setGlowDatas(cast colorsData); }, 0, null);
-            gc.cm.__add(function(): Void {         
-                glowPowerTween = this.tw.createMs(glowPower, 4.0>1.0, TType.TEaseOut, 800.0); }, 0, null);
-            gc.cm.__add(function(): Void {         glowPowerTween.onUpdate = function() {
+                800;
+                this._level.fx.majorItemShine(keySpr.x, keySpr.y, 2596568);
+                this._level.scroller.addChildAt(keySpr, Const.DP_ROOM_BACK);
+                this._level.lDisp.applyLayerConf(keySpr, "MainBackWalls");
+                this.glow.setGlowDatas(cast colorsData);
+                glowPowerTween = this.tw.createMs(glowPower, 4.0>1.0, TType.TEaseOut, 800.0);
+                glowPowerTween.onUpdate = function() {
                     var currentGlow: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = this.glow.getGlowData(0);
                     glowData = currentGlow;
                     glowData.power = glowPower;
                     this.glow.setGlowDatas([glowData]);
-                }; }, 0, null);
-            gc.cm.__add(function() {}, 200, null);
-            gc.cm.__add(function(): Void { this.openDoor(by); }, 0, null);
-            gc.cm.__add(function() {}, 500, null);
-            gc.cm.__add(function(): Void { this._level.viewport.track(by, null); }, 0, null);
-            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
-            gc.cm.__add(function(): Void { by.cancelVelocities(); }, 0, null);
-            gc.cm.__add(function(): Void { by.spr.get_anim().stopWithStateAnims(); }, 0, null);
-            gc.cm.__add(function() {
-                var byCd: tool.Cooldown = by.cd;
-                byCd.setF("jumpLock", 0.15 * by.cd.baseFps, false);
-            }, 0, null);
-            gc.cm.__add(function(): Void { by.lookAt(this); }, 0, null);
+                };
+                200;
+                this.openDoor(by);
+                500;
+                this._level.viewport.track(by, null);
+                gc.destroyed = true;
+                by.cancelVelocities();
+                by.spr.get_anim().stopWithStateAnims();
+                by.cd.setF("jumpLock", 0.15 * by.cd.baseFps, false);
+                by.lookAt(this);
+            });
         } else {
             var gc: GameCinematic = new GameCinematic();
             var standX = (this.cx + this.xr) * 24.0 - 36.0;

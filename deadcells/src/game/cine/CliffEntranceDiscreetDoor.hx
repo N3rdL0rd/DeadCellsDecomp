@@ -36,79 +36,16 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
             end;
             hero.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
             1000;
+            hero.sayAside(Lang.t.get("Comdemned to protect our dead.", null));
+            4000;
+            hero.sayAside(Lang.t.get("The wardens will recognize their own.", null));
+            4000;
+            hero.spr.get_anim().play("remainIdle", null, null);
+            pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+            hero.spr.get_anim().play("what", null, null);
+            1000;
+            hero.spr.get_anim().stopWithStateAnims();
+            this.destroyed = true;
         });
-        this.cm.__add(function() {
-        var heroCd: tool.Cooldown;
-        var heroCd2: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var frames: Float;
-        var value: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var label: String = Lang.t.get("Comdemned to protect our dead.", null);
-        if (hero.life > 0 && !hero.destroyed) {
-            hero.say(label, null, null, null);
-            if (hero.lastSay != null) {
-                heroCd = hero.cd;
-                heroCd2 = hero.cd;
-                toolCdInst = hero.cd.fastCheck.get(hero.cd.key("keepSaying"));
-                if (toolCdInst == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst.frames;
-                }
-                heroCd.setF("keepSaying", frames / hero.cd.baseFps * 0.7 * heroCd2.baseFps, false);
-                hero.lastSay.hideBg();
-                hero.lastSay.tf.set_textColor(16777215);
-            }
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 4000, null);
-        this.cm.__add(function() {
-        var heroCd: tool.Cooldown;
-        var heroCd2: tool.Cooldown;
-        var toolCdInst: tool.Cooldown.ToolCdInst;
-        var frames: Float;
-        var value: Float;
-        var toolCdInst2: tool.Cooldown.ToolCdInst;
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var label: String = Lang.t.get("The wardens will recognize their own.", null);
-        if (hero.life > 0 && !hero.destroyed) {
-            hero.say(label, null, null, null);
-            if (hero.lastSay != null) {
-                heroCd = hero.cd;
-                heroCd2 = hero.cd;
-                toolCdInst = hero.cd.fastCheck.get(hero.cd.key("keepSaying"));
-                if (toolCdInst == null) {
-                    frames = 0.0;
-                } else {
-                    frames = toolCdInst.frames;
-                }
-                heroCd.setF("keepSaying", frames / hero.cd.baseFps * 0.7 * heroCd2.baseFps, false);
-                hero.lastSay.hideBg();
-                hero.lastSay.tf.set_textColor(16777215);
-            }
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 4000, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("remainIdle", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("what", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 }

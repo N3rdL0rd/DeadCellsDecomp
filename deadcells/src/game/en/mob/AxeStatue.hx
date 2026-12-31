@@ -68,10 +68,7 @@ class AxeStatue extends en.Mob {
     public function enablePhysics(): Void {
         this.collisionMode = CollisionMode.Normal;
         this.hasGravity = true;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        this.baseWeight = cast(this._infos.weight, Float);
+        this.baseWeight = cast(this.infos.weight, Float);
     }
 
     public override function initGfx(): Void {
@@ -177,10 +174,7 @@ class AxeStatue extends en.Mob {
             this.hideSpr.setFrame(0);
             this.hideSpr.get_anim().stopWithoutStateAnims(null, null);
             (cast this.hideSpr.addShader(new Stone(3.0, 1.25)) : Stone);
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: cast(this._infos.props.color, Int) }];
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: cast(this.infos.props.color, Int) }];
             this.glowShader = new GlowKey(colorsData);
             (cast this.hideSpr.addShader(this.glowShader) : GlowKey);
             this._level.scroller.addChildAt(this.hideSpr, Const.DP_ROOM_BACK_FX);
@@ -706,19 +700,11 @@ class AxeStatue extends en.Mob {
             return;
         }
         this.isRevealed = true;
-        this._level.cm.__beginNewQueue();
-        this._level.cm.__add(function(): Void { this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_statue_wake, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null); }, 0, null);
-        this._level.cm.__add(function() {
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        var glowInnerColor: Null<Int> = this._infos.glowInnerColor;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        this.changeStatueGlowColor(cast(glowInnerColor, Int), cast(this._infos.glowOuterColor, Int));
-    }, 0, null);
-        this._level.cm.__add(() -> this._level.viewport.shakeS(1.2, 1.2, 2.0), 0, null);
+        this._level.cm.create({
+            this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_statue_wake, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
+            this.changeStatueGlowColor(cast(this.infos.glowInnerColor, Int), cast(this.infos.glowOuterColor, Int));
+            this._level.viewport.shakeS(1.2, 1.2, 2.0);
+        });
         this._level.cm.__add(function() {
         var fx2: Fx = this._level.fx;
         var cellX: Float = this.cx + this.xr;

@@ -8,99 +8,35 @@ import libs.misc.Tweenie.Tween;
 class CursedTreasureOpening extends GameCinematic {
     public function new(hero: en.Hero, chest: en.inter.CursedChest) {
         super();
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        hero.lookAt(chest);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.5, 500.0).update(curLevelViewport.updateSizes);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(chest, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (chest.cx + chest.xr) * 24.0 - 44.0, 1, () -> this.cm.signal(null));
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("openChest", null, null).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var cd2: tool.Cooldown = chest.cd;
-        cd2.setF("jump", 99999.0 * chest.cd.baseFps, false);
-    }, 300, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 470, null);
-        this.cm.__add(function(): Void {
-        chest.gagS(0.48);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.cursedChestTongue(chest.get_headX() - 7.0, chest.get_headY() - 1.0, 0.48);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.chest_cursed_open, 0.75, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 480, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.cursedChestPuke(chest.get_headX(), chest.get_headY() + 6.0, -1, 9708374);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        chest.recoil(9.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var value: Null<Float> = 0.2;
-        var value2: Null<Float> = 0.9;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(15402245, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 900, null);
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(chest.chainFall, 0>1.0, TType.TEaseIn, 550.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 0.4);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        chest.reveal(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.setAffectS(5, 0.3);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+        this.cm.create({
+            hero.lookAt(chest);
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.5, 500.0);
+            100;
+            pr.Game.ME.curLevel.viewport.track(chest, null);
+            100;
+            this.heroWalkUntil(hero, (chest.cx + chest.xr) * 24.0 - 44.0, 1, () -> this.cm.signal(null));
+            end;
+            200;
+            hero.spr.get_anim().play("openChest", null, null).stopOnLastFrame();
+            300 >> chest.cd.setF("jump", 99999.0 * chest.cd.baseFps, false);
+            470;
+            chest.gagS(0.48);
+            pr.Game.ME.curLevel.fx.cursedChestTongue(chest.get_headX() - 7.0, chest.get_headY() - 1.0, 0.48);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.chest_cursed_open, 0.75, null, null);
+            480;
+            pr.Game.ME.curLevel.fx.cursedChestPuke(chest.get_headX(), chest.get_headY() + 6.0, -1, 9708374);
+            chest.recoil(9.0);
+            pr.Game.ME.curLevel.fx.flashMask(15402245, 0.2, 0.9);
+            900;
+            this.tw.createMs(chest.chainFall, 0>1.0, TType.TEaseIn, 550.0);
+            pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.0, 0.4);
+            chest.reveal(hero);
+            1000;
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
+            hero.spr.get_anim().stopWithStateAnims();
+            pr.Game.ME.curLevel.viewport.track(hero, null);
+            hero.setAffectS(5, 0.3);
+            this.destroyed = true;
+        });
     }
 }

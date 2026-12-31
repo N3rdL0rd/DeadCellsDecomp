@@ -10,65 +10,28 @@ class MonsterDoor extends GameCinematic {
             hero.spr.get_anim().playCustomSequence("openChest", 12, 30, null).stopOnLastFrame();
             door.shake(0.2, 0.1, false);
             350;
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_lock3, 0.75, null, null);
+            door.shake(0.4, 0.2, false);
+            350;
+            hero.spr.get_anim().playCustomSequence("openChest", 16, 30, null).stopOnLastFrame();
+            door.shake(0.4, 0.2, false);
+            800;
+            hero.spr.get_anim().stopWithStateAnims();
+            500;
+            this.heroWalkUntilEntity(hero, door, 26.400000000000002, 2.0, null);
+            end;
+            hero.spr.get_anim().play("kickChest", null, null);
+            600;
+            hero.bump(-hero.dir * 0.1, 0.0, null);
+            pr.Game.ME.curLevel.fx.footKick(hero);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.75, null, null);
+            door.shake(1.0, 0.5, true);
+            pr.Game.ME.curLevel.viewport.bumpDir(-hero.dir, cast 1);
+            1000;
+            hero.spr.get_anim().play("what", null, null);
+            1000;
+            hero.spr.get_anim().stopWithStateAnims();
+            this.destroyed = true;
         });
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_lock3, 0.75, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        door.shake(0.4, 0.2, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 350, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().playCustomSequence("openChest", 16, 30, null).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        door.shake(0.4, 0.2, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 800, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.heroWalkUntilEntity(hero, door, 26.400000000000002, 2.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("kickChest", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 600, null);
-        this.cm.__add(function(): Void {
-        hero.bump(-hero.dir * 0.1, 0.0, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.footKick(hero);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.door_knock, 0.75, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        door.shake(1.0, 0.5, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.bumpDir(-hero.dir, cast 1);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("what", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 }

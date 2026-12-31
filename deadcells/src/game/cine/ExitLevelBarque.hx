@@ -40,23 +40,14 @@ class ExitLevelBarque extends GameCinematic {
             hero.frict = 1.0;
             barqueExit.frict = 1.0;
             this.goToDx(0.5, 2.0);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.fisherman_boat_move, null, null, null);
+            3500;
+            this.resetHeroBeforeTransition();
+            if (to != null) {
+                cine.LevelTransition.goto(to);
+            }
+            this.destroyed = true;
         });
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.fisherman_boat_move, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 3500, null);
-        this.cm.__add(function(): Void {
-        this.resetHeroBeforeTransition();
-    }, 0, null);
-        if (to != null) {
-            this.cm.__add(function(): Void {
-        cine.LevelTransition.goto(to);
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public function goToDx(targetDx: Float, inTimeS: Float): Void {

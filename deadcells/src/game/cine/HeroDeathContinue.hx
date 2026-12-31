@@ -13,61 +13,27 @@ class HeroDeathContinue extends HeroDeathBase {
         super(e, lostBody);
         this.hero.visible = false;
         Audio.ME.stopMusic(cast 4);
-        this.cm.__beginNewQueue();
-        if (lostBody) {
-            this.cm.__add(function() {
-
-        this.tw.createMs(this.mask.alpha, 0>1.0, 2000);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 500, null);
-            this.cm.__add(function(): Void {
-        this.gameOverTitle();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> this.continueScreen(), 2000, null);
-    }, 0, null);
-        } else {
-            this.cm.__add(function() {
-
-        this.tw.createMs(this.mask.alpha, 0>0.6, 500.0);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        Boot.ME.slowMo(0.8, 0.25, true, false);
-    }, 0, null);
-            this.cm.__add(function() {
-        var arg0Corpse: en.HeroDeadCorpse = this.corpse;
-        var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
-        pr.Game.ME.curLevel.fx.dispShockWave((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, 10.0, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.customMask(12976128, 0.35, 0.04, 0.1, 0.15000000000000002, null);
-    }, 0, null);
-            this.cm.__add(function() {
-        var arg0Corpse: en.HeroDeadCorpse = this.corpse;
-        var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
-        pr.Game.ME.curLevel.fx.bleeding((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, this.corpse.dir);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.corpse.startLethalFall();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> this.gameOverTitle(), 1000, null);
-    }, 0, null);
-            this.cm.__add(function() {
-
-        this.tw.createMs(this.mask.alpha, 1.0, 500.0);
-    }, 0, null);
-            if (this.attacker != null && !this.attacker.destroyed) {
-                this.cm.__add(function() {
-
-        this.tw.createMs(this.attacker.sprAlpha, 0.0, 700);
-    }, 0, null);
+        this.cm.create({
+            if (lostBody) {
+                this.tw.createMs(this.mask.alpha, 0>1.0, 2000);
+                500;
+                this.gameOverTitle();
+                2000 >> this.continueScreen();
+            } else {
+                this.tw.createMs(this.mask.alpha, 0>0.6, 500.0);
+                Boot.ME.slowMo(0.8, 0.25, true, false);
+                pr.Game.ME.curLevel.fx.dispShockWave(this.corpse.getFootX(), this.corpse.getCenterY(), 10.0, null, null);
+                pr.Game.ME.curLevel.fx.customMask(12976128, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+                pr.Game.ME.curLevel.fx.bleeding(this.corpse.getFootX(), this.corpse.getCenterY(), this.corpse.dir);
+                this.corpse.startLethalFall();
+                1000 >> this.gameOverTitle();
+                this.tw.createMs(this.mask.alpha, 1.0, 500.0);
+                if (this.attacker != null && !this.attacker.destroyed) {
+                    this.tw.createMs(this.attacker.sprAlpha, 0.0, 700);
+                }
+                2000 >> this.continueScreen();
             }
-            this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> this.continueScreen(), 2000, null);
-    }, 0, null);
-        }
+        });
     }
 
     public function continueScreen(): Void {

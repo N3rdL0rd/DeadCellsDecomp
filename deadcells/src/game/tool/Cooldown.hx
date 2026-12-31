@@ -97,6 +97,16 @@ import en.Active;
         return frames / max;
     }
 
+    extern public inline function _secToFrames(seconds: Float): Float {
+        return seconds * this.baseFps;
+    }
+
+    /** Frames left on a cooldown. **/
+    extern public inline function _getF(k: Int): Float {
+        var inst: CdInst = this.fastCheck.get(k);
+        return inst == null ? 0.0 : inst.frames;
+    }
+
     public inline function _setS(k: Int, t: Float, onlyIfLonger: Bool): Void {
         this._setF(k, t * this.baseFps, onlyIfLonger);
     }

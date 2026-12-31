@@ -48,167 +48,67 @@ class EnterThroneRoomAsKing extends GameCinematic {
             this.boss.closeSay();
             this.boss.spr.get_anim().play("knee", null, null).stopOnLastFrame();
             300;
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_kneel, null, null, null);
+            700;
+            this.boss.say(Lang.t.get("Comment est-ce possible ?",null), null, null, null);
+            500;
+            this.boss.spr.get_anim().play("knee", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
+            end("anim");
+            500;
+            end;
+            this.boss.closeSay();
+            this.boss.spr.get_anim().play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
+            end("anim");
+            this.boss.say(Lang.t.get("?!",null), null, null, null);
+            1000;
+            this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
+            end("anim");
+            1500;
+            this.boss.closeSay();
+            this.boss.spr.get_anim().play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
+            end("anim");
+            500;
+            this.boss.say(Lang.t.get("?!?",null), null, null, null);
+            this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
+            end("anim");
+            500;
+            this.boss.closeSay();
+            this.boss.spr.get_anim().play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
+            end("anim");
+            200;
+            this.boss.say(Lang.t.get("?!?!",null), null, null, null);
+            this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
+            end("anim");
+            200;
+            this.boss.spr.get_anim().play("show", null, null);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_point, null, null, null);
+            pr.Game.ME.curLevel.fx.surprise(this.boss, null);
+            this.boss.say(Lang.t.get("Attendez... vous n'êtes pas le Roi !",null), null, null, null);
+            end;
+            this.boss.closeSay();
+            this.boss.say(Lang.t.get("Vous lui avez volé son corps !",null), null, null, null);
+            Audio.ME.playSpeechEvent(hxd.Res.sfx.cine.rtc_hotk_shout1, null, null);
+            this.boss.spr.get_anim().play("pasContent", null, null);
+            end;
+            this.boss.closeSay();
+            this.boss.spr.get_anim().play("imposteur", null, null);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_point, null, null, null);
+            300;
+            this.boss.say(Lang.t.get("IMPOSTEUR !!",null), null, null, null);
+            Audio.ME.playSpeechEvent(hxd.Res.sfx.cine.rtc_hotk_shout2, null, null);
+            end;
+            this.boss.closeSay();
+            this.boss.spr.get_anim().play("walk", null, null);
+            this.cd.setF("walking", 0.7 * this.cd.baseFps, true, null);
+            700;
+            this.boss.spr.get_anim().play("runShield", null, null).loop(null);
         });
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_kneel, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 700, null);
-        this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Comment est-ce possible ?",null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("knee", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("?!",null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        }, 1500, null);
-        this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("?!?",null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("lookBack", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("?!?!",null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_move, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "anim");
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("show", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_point, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.surprise(this.boss, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Attendez... vous n'êtes pas le Roi !",null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("Vous lui avez volé son corps !",null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        Audio.ME.playSpeechEvent(hxd.Res.sfx.cine.rtc_hotk_shout1, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("pasContent", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("imposteur", null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_hotk_point, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function(): Void {
-        this.boss.say(Lang.t.get("IMPOSTEUR !!",null), null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        Audio.ME.playSpeechEvent(hxd.Res.sfx.cine.rtc_hotk_shout2, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "");
-        this.cm.__add(function(): Void {
-        this.boss.closeSay();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("walk", null, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        var cdInst: CdInst;
-        var arg0Cd: Cooldown = this.cd;
-        arg0Cd.setF("walking", 0.7 * this.cd.baseFps, true, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 700, null);
-        this.cm.__add(function(): Void {
-        this.boss.spr.get_anim().play("runShield", null, null).loop(null);
-    }, 0, null);
         this.cm.__add(() -> {
         var heroCx: Int = this.hero.cx;
         var heroXr: Float = this.hero.xr;
@@ -281,23 +181,11 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(2.5, 0.6, 0.3);
     }, 0, null);
-        var boss: en.mob.boss.KingsHand = this.boss;
-        if (boss._infos == null) {
-            boss._infos = Data.mob.byId.get(boss.type);
-        }
-        if (boss._infos.props.combatMusic != null) {
+        if (this.boss.infos.props.combatMusic != null) {
             this.cm.__add(function() {
         var me: Audio = Audio.ME;
-        var arg0Boss: en.mob.boss.KingsHand = this.boss;
-        if (arg0Boss._infos == null) {
-            arg0Boss._infos = Data.mob.byId.get(arg0Boss.type);
-        }
-        var loop: hxd.res.Sound = tool.MusicManager.get(arg0Boss._infos.props.combatMusic, null);
-        var arg0Boss2: en.mob.boss.KingsHand = this.boss;
-        if (arg0Boss2._infos == null) {
-            arg0Boss2._infos = Data.mob.byId.get(arg0Boss2.type);
-        }
-        me.overrideMusic(loop, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
+        var loop: hxd.res.Sound = tool.MusicManager.get(this.boss.infos.props.combatMusic, null);
+        me.overrideMusic(loop, tool.MusicManager.get(this.boss.infos.props.combatMusicIntro, null), null);
     }, 0, null);
         }
         this.cm.__add(function() {

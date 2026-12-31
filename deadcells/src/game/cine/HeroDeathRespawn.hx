@@ -64,28 +64,19 @@ class HeroDeathRespawn extends GameCinematic {
             mob = Std.downcast(attacker, en.Mob);
             var flag: Bool;
             if (mob != null) {
-                if (mob._infos == null) {
-                    mob._infos = Data.mob.byId.get(mob.type);
-                }
-                flag = mob._infos.props != null;
+                flag = mob.infos.props != null;
             } else {
                 flag = false;
             }
             var hasHighlightOnKill: Bool;
             if (flag) {
-                if (mob._infos == null) {
-                    mob._infos = Data.mob.byId.get(mob.type);
-                }
-                hasHighlightOnKill = mob._infos.props.highlightOnKill != null;
+                hasHighlightOnKill = mob.infos.props.highlightOnKill != null;
             } else {
                 hasHighlightOnKill = false;
             }
             var flag3: Bool;
             if (hasHighlightOnKill) {
-                if (mob._infos == null) {
-                    mob._infos = Data.mob.byId.get(mob.type);
-                }
-                flag3 = !cast(mob._infos.props.highlightOnKill, Bool);
+                flag3 = !cast(mob.infos.props.highlightOnKill, Bool);
             } else {
                 flag3 = false;
             }
@@ -115,47 +106,20 @@ class HeroDeathRespawn extends GameCinematic {
         maskFrontTile.dy = -Std.int(0.5 * maskFrontTile.height);
         this.maskFront.alpha = 0.0;
         Audio.ME.stopMusic(cast 2);
-        this.cm.__beginNewQueue();
-        this.cm.__add(function() {
-
-        this.tw.createMs(this.maskBack.alpha, 0>0.6, 500.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        Boot.ME.slowMo(0.8, 0.25, true, false);
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Corpse: en.HeroDeadCorpse = this.corpse;
-        var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
-        pr.Game.ME.curLevel.fx.dispShockWave((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, 10.0, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.customMask(12976128, 0.35, 0.04, 0.1, 0.15000000000000002, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        var arg0Corpse: en.HeroDeadCorpse = this.corpse;
-        var arg0Corpse2: en.HeroDeadCorpse = this.corpse;
-        pr.Game.ME.curLevel.fx.bleeding((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, this.corpse.dir);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        Audio.ME.playUIEvent(hxd.Res.load(this.hero.get_infos().sounds.death).toSound(), null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.corpse.startLethalFall();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 0, "corpseStabilized");
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function() {
-
-        this.tw.createMs(this.maskFront.alpha, 0>1.0, 300.0).end(this.respawn);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 600, null);
-        this.cm.__add(function() {
-
-        this.tw.createMs(this.maskFront.alpha, 1>0.0, 300.0).end(this.destroy);
-    }, 0, null);
+        this.cm.create({
+            this.tw.createMs(this.maskBack.alpha, 0>0.6, 500.0);
+            Boot.ME.slowMo(0.8, 0.25, true, false);
+            pr.Game.ME.curLevel.fx.dispShockWave(this.corpse.getFootX(), this.corpse.getCenterY(), 10.0, null, null);
+            pr.Game.ME.curLevel.fx.customMask(12976128, 0.35, 0.04, 0.1, 0.15000000000000002, null);
+            pr.Game.ME.curLevel.fx.bleeding(this.corpse.getFootX(), this.corpse.getCenterY(), this.corpse.dir);
+            Audio.ME.playUIEvent(hxd.Res.load(this.hero.get_infos().sounds.death).toSound(), null);
+            this.corpse.startLethalFall();
+            end("corpseStabilized");
+            100;
+            this.tw.createMs(this.maskFront.alpha, 0>1.0, 300.0).end(this.respawn);
+            600;
+            this.tw.createMs(this.maskFront.alpha, 1>0.0, 300.0).end(this.destroy);
+        });
         this.onDisposeCb = this.onDispose;
         this.cancellable = false;
     }

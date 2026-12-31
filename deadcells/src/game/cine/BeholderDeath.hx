@@ -43,176 +43,63 @@ class BeholderDeath extends GameCinematic {
             150;
             this.eyeRolling(4);
             150;
+            pr.Game.ME.curLevel.fx.flashMask(16777215, 0.5, 0.05);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_flashdeath, null, null, null);
+            this.ghostA = true;
+            pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.6, 0.2);
+            this.eyeRolling(0);
+            100;
+            this.eyeRolling(1);
+            100;
+            this.eyeRolling(2);
+            100;
+            this.eyeRolling(3);
+            100;
+            this.eyeRolling(4);
+            100;
+            this.eyeRolling(5);
+            100;
+            this.eyeRolling(6);
+            100;
+            this.eyeRolling(7);
+            100;
+            this.eyeRolling(8);
+            100;
+            this.eyeRolling(9);
+            100;
+            pr.Game.ME.curLevel.fx.flashMask(16777215, 0.5, 0.05);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_flashdeath, null, null, null);
+            this.ghostB = true;
+            this.multGhost = 0.02;
+            pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.9, 0.2);
+            for (i in 0...15) {
+                this.eyeRolling(i);
+                50;
+            }
+            pr.Game.ME.curLevel.fx.flashMask(16777215, 0.5, 0.05);
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_flashdeath, null, null, null);
+            this.ghostC = true;
+            this.multGhost = 0.05;
+            pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.2, 0.2);
+            for (i in 0...25) {
+                this.eyeRolling(i);
+                30;
+            }
+            this.bodyExplosion();
+            50;
+            pr.Game.ME.curLevel.fx.customMask(16777215, 1.0, 0.15, 0.1, 0.5, null);
+            200;
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_die, null, null, null);
+            this.bodyPartExplosion();
+            pr.Game.ME.curLevel.viewport.shakeS(0.5, 2.0, 2.0);
+            200;
+            b.kill();
+            b._level.scroller.decalAlpha = 0.0;
+            2000;
+            pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.0, 500.0);
+            this.destroyed = true;
         });
-        this.cm.__add(function(): Void {
-        var value: Null<Float> = 0.5;
-        var value2: Null<Float> = 0.05;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_flashdeath, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.ghostA = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.6, 0.2);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.eyeRolling(0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        this.eyeRolling(1);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        this.eyeRolling(2);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        this.eyeRolling(3);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        this.eyeRolling(4);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        this.eyeRolling(5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        this.eyeRolling(6);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        this.eyeRolling(7);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        this.eyeRolling(8);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        this.eyeRolling(9);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        var value: Null<Float> = 0.5;
-        var value2: Null<Float> = 0.05;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_flashdeath, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.ghostB = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.multGhost = 0.02;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.9, 0.2);
-    }, 0, null);
-        for (i in 0...15) {
-            this.cm.__add(function(): Void {
-        this.eyeRolling(i);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 50, null);
-        }
-        this.cm.__add(function(): Void {
-        var value: Null<Float> = 0.5;
-        var value2: Null<Float> = 0.05;
-        if (value2 == null) {
-            value2 = 0.1;
-        }
-        if (value == null) {
-            value = 0.35;
-        }
-        pr.Game.ME.curLevel.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_flashdeath, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.ghostC = true;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.multGhost = 0.05;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.2, 0.2);
-    }, 0, null);
-        for (i in 0...25) {
-            this.cm.__add(function(): Void {
-        this.eyeRolling(i);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 30, null);
-        }
-        this.cm.__add(function(): Void {
-        this.bodyExplosion();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 50, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.customMask(16777215, 1.0, 0.15, 0.1, 0.5, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.enm.enm_beholder_die, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.bodyPartExplosion();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.5, 2.0, 2.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        b.kill();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        b._level.scroller.decalAlpha = 0.0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 2000, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.0, 500.0).update(curLevelViewport.updateSizes);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
         this.onSkip = () -> {
         if (!b.destroyed) {
             b.kill();
@@ -283,16 +170,8 @@ class BeholderDeath extends GameCinematic {
             var b2: en.mob.boss.Beholder = this.b;
             var bCenterY: Float = (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5;
             var affixes = this.b.receivedAffixes;
-            var b5: en.mob.boss.Beholder = this.b;
-            if (b5._infos == null) {
-                b5._infos = Data.mob.byId.get(b5.type);
-            }
-            var flesh1: Null<Int> = b5._infos.flesh1;
-            var b3: en.mob.boss.Beholder = this.b;
-            if (b3._infos == null) {
-                b3._infos = Data.mob.byId.get(b3.type);
-            }
-            var bp: en.BodyPart = new en.BodyPart(level2, bX, bCenterY, cast affixes, cast([flesh1, b3._infos.flesh2][Std.random(2)], Int), 7278867, false, true, null, null);
+            var flesh1: Null<Int> = this.b.infos.flesh1;
+            var bp: en.BodyPart = new en.BodyPart(level2, bX, bCenterY, cast affixes, cast([flesh1, this.b.infos.flesh2][Std.random(2)], Int), 7278867, false, true, null, null);
             bp.init();
             bp.bump(Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 2.0 * (Std.random(2) * 2 - 1), null);
             var random: Float = Math.random();

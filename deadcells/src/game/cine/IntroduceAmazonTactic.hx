@@ -18,11 +18,7 @@ class IntroduceAmazonTactic extends GameCinematic {
         this.hero = _hero;
         this.servante = (cast this.hero._level.entitiesByClass.get(52880) : Array<en.mob.AmazonTactic>)[0];
         var langT: GetText = Lang.t;
-        var servante: en.mob.AmazonTactic = this.servante;
-        if (servante._infos == null) {
-            servante._infos = Data.mob.byId.get(servante.type);
-        }
-        var name: String = langT.get(servante._infos.name, null);
+        var name: String = langT.get(this.servante.infos.name, null);
         var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
         var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
@@ -43,79 +39,29 @@ class IntroduceAmazonTactic extends GameCinematic {
                 this.servante.spr.get_anim().play("wait", null, null).loop(null);
                 500;
                 pr.Game.ME.curLevel.viewport.track(this.servante, false);
+                this.servante._level.viewport.tweenZoom(1.3, 300.0);
+                this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
+                2000;
+                this.servante.spr.get_anim().play("introduction", null, null);
+                pr.Game.ME.curLevel.fx.attackAnnounce(this.servante);
+                pr.Game.ME.curLevel.viewport.track(this.servante, false);
+                this.servante.lookAt(this.hero);
+                this.servante.scream();
+                1500;
+                this.hero.lookAt(this.servante);
+                game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
+                pr.Game.ME.curLevel.viewport.track(this.hero, false);
+                HUD.ME.show(null);
+                this.servante.setNemesisTarget(this.hero);
+                this.servante.unlockAi();
+                this.servante.removeAllAffects(27);
+                this.servante.removeAllAffects(25);
+                this.servante.removeAllAffects(5);
+                this.servante.cd.setF("prepareTeleJump", 2.0 * this.servante.cd.baseFps, false);
+                this.hero._level.viewport.tweenZoom(1.0, 500.0);
+                this.hero.hasGravity = true;
+                this.destroyed = true;
             });
-            this.cm.__add(function() {
-        var viewport: Viewport = this.servante._level.viewport;
-
-        viewport.tw.createMs(viewport.zoom, 1.3, 300.0).update(viewport.updateSizes);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-
-        this.tw.createMs(nameBossTxt.alpha, 1.0, 400.0);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 2000, null);
-            this.cm.__add(function(): Void {
-        this.servante.spr.get_anim().play("introduction", null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.attackAnnounce(this.servante);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.servante, false);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servante.lookAt(this.hero);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servante.scream();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 1500, null);
-            this.cm.__add(function(): Void {
-        this.hero.lookAt(this.servante);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-
-        game.tw.createMs(nameBossTxt.alpha, 0.0, 600.0).end(nameBossTxt.remove);
-        }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(this.hero, false);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        HUD.ME.show(null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servante.setNemesisTarget(this.hero);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servante.unlockAi();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servante.removeAllAffects(27);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servante.removeAllAffects(25);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.servante.removeAllAffects(5);
-    }, 0, null);
-            this.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var servanteCd: tool.Cooldown = this.servante.cd;
-        servanteCd.setF("prepareTeleJump", 2.0 * this.servante.cd.baseFps, false);
-    }, 0, null);
-            this.cm.__add(function() {
-        var viewport: Viewport = this.hero._level.viewport;
-
-        viewport.tw.createMs(viewport.zoom, 1.0, 500.0).update(viewport.updateSizes);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.hero.hasGravity = true;
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
         } else {
             this.destroyed = true;
         }

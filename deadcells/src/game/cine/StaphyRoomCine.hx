@@ -52,46 +52,21 @@ class StaphyRoomCine extends GameCinematic {
             this.hero.bump(-this.hero.dir * 0.4, -0.1, null);
             pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
             pr.Game.ME.curLevel.fx.bloodHitFree(x, y, 1);
+            pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.env.hit_flesh, x, y, cast 1, null, null);
+            500;
+            pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 0.5);
+            pr.Game.ME.curLevel.fx.bloodHitFree(x, y, -1);
+            pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.env.hit_blood, x, y, cast 1, null, null);
+            700;
+            pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 0.5);
+            pr.Game.ME.curLevel.fx.bloodHitFree(x, y, 1);
+            pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.env.hit_flesh, x, y, cast 1, null, null);
+            1000;
+            pr.Game.ME.curLevel.viewport.shakeS(5.0, 5.0, 1.5);
+            pr.Game.ME.curLevel.fx.gibExplosion(x, y);
+            pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.env.hit_blood_stack, x, y, cast 1, null, null);
+            this.dropKey(manager.cx, manager.cy);
         });
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.env.hit_flesh, x, y, cast 1, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 0.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.bloodHitFree(x, y, -1);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.env.hit_blood, x, y, cast 1, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 700, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 0.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.bloodHitFree(x, y, 1);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.env.hit_flesh, x, y, cast 1, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(5.0, 5.0, 1.5);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.gibExplosion(x, y);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventAt(hxd.Res.sfx.env.hit_blood_stack, x, y, cast 1, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.dropKey(manager.cx, manager.cy);
-    }, 0, null);
         this.cm.__add(() -> {
         var s_LilStaphy: en.mob.S_LilStaphy = new en.mob.S_LilStaphy(this.hero._level, manager.cx, manager.cy, 1, 1, this.hero, tool.InventItem.fromItem("SpawnLilStaphy", null), 0);
         s_LilStaphy.init();

@@ -13,41 +13,19 @@ class SecretExitOpening extends GameCinematic {
         var oc: Int = (!portal.isExit ? 16301458 : 8450041);
         var userUserStats: UserStats = pr.Game.ME.user.userStats;
         userUserStats.secretPortalOpened++;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        hero.lookAt(lever);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var fn: ((Float) -> Void);
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.tw.createMs(curLevelViewport.zoom, 1.5, 500.0).update(curLevelViewport.updateSizes);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 100, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("secretPortal", null, null).stopOnLastFrame();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        Audio.ME.playUIEvent(hxd.Res.sfx.cine.rune_summon, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0), 750, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1170, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.secretLeverGround((lever.cx + lever.xr) * 24.0, (lever.cy + lever.yr) * 24.0, c, 0.6);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.8, 0.1);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        lever.runeShake = 1.0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        var fn2: ((Float) -> Void);
-        this.tw.createMs(lever.runeScale, 1.2>2.0, 600);
-        }, 0, null);
+        this.cm.create({
+            hero.lookAt(lever);
+            pr.Game.ME.curLevel.viewport.tweenZoom(1.5, 500.0);
+            100;
+            hero.spr.get_anim().play("secretPortal", null, null).stopOnLastFrame();
+            Audio.ME.playUIEvent(hxd.Res.sfx.cine.rune_summon, null);
+            750 >> pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0);
+            1170;
+            pr.Game.ME.curLevel.fx.secretLeverGround((lever.cx + lever.xr) * 24.0, (lever.cy + lever.yr) * 24.0, c, 0.6);
+            pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.8, 0.1);
+            lever.runeShake = 1.0;
+            this.tw.createMs(lever.runeScale, 1.2>2.0, 600);
+        });
         var i: Int = 0;
         while (i < 20) {
             i++;

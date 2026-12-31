@@ -140,11 +140,8 @@ class StartAmazonTacticBossFight extends GameCinematic {
         this.cm.create({
             HUD.ME.hide(null);
             500;
+            servante._level.viewport.tweenZoom(1.0, 300.0);
         });
-        this.cm.__add(function() {
-        var viewport: Viewport = servante._level.viewport;
-        viewport.tw.createMs(viewport.zoom, 1.0, 300.0).update(viewport.updateSizes);
-    }, 0, null);
         if (bossDoors.length > 0 && servante.life > 0 && !servante.destroyed) {
             for (e in bossDoors) {
                 if ((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)) == (servante._level == null ? null : (servante._level == null ? null : servante._level.map).getRoomAt(servante.cx, servante.cy))) {

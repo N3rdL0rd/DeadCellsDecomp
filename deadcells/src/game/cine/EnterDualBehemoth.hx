@@ -34,11 +34,7 @@ class EnterDualBehemoth extends GameCinematic {
                 e.destroy();
             }
             var langT: GetText = Lang.t;
-            var boss5: en.mob.boss.Behemoth = this.boss;
-            if (boss5._infos == null) {
-                boss5._infos = Data.mob.byId.get(boss5.type);
-            }
-            var name: String = langT.get(boss5._infos.name, null);
+            var name: String = langT.get(this.boss.infos.name, null);
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
             var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
@@ -52,28 +48,11 @@ class EnterDualBehemoth extends GameCinematic {
             this.cm.create({
                 this.boss.lookAt(hero);
                 HUD.ME.hide(null);
+                if (this.boss.infos.props.combatMusic != null) {
+                    Audio.ME.overrideMusic(tool.MusicManager.get(this.boss.infos.props.combatMusic, null), tool.MusicManager.get(this.boss.infos.props.combatMusicIntro, null), null);
+                }
+                500;
             });
-            var boss4: en.mob.boss.Behemoth = this.boss;
-            if (boss4._infos == null) {
-                boss4._infos = Data.mob.byId.get(boss4.type);
-            }
-            if (boss4._infos.props.combatMusic != null) {
-                this.cm.__add(function() {
-        var me: Audio = Audio.ME;
-        var arg0Boss: en.mob.boss.Behemoth = this.boss;
-        if (arg0Boss._infos == null) {
-            arg0Boss._infos = Data.mob.byId.get(arg0Boss.type);
-        }
-        var loop: hxd.res.Sound = tool.MusicManager.get(arg0Boss._infos.props.combatMusic, null);
-        var arg0Boss2: en.mob.boss.Behemoth = this.boss;
-        if (arg0Boss2._infos == null) {
-            arg0Boss2._infos = Data.mob.byId.get(arg0Boss2.type);
-        }
-        me.overrideMusic(loop, tool.MusicManager.get(arg0Boss2._infos.props.combatMusicIntro, null), null);
-    }, 0, null);
-            }
-            this.cm.__add(function(): Void {
-        }, 500, null);
             if (skipCine) {
                 for (e in forceFields) {
                     this.cm.__add(function(): Void {

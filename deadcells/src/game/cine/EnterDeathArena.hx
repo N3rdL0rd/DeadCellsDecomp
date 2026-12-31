@@ -27,28 +27,13 @@ class EnterDeathArena extends GameCinematic {
             diveSkill.prepare();
             1100;
             deathChain.active = false;
+            deathChain.chainGrabSprite.remove();
+            hero.spr.get_anim().stopWithStateAnims();
+            this.tw.createMs(deathChain.dy, 0.5>0.5, 500.0);
+            300;
+            deathChain.destroy();
+            this.destroyed = true;
         });
-        this.cm.__add(function() {
-        var deathChainChainGrabSprite: HSprite = deathChain.chainGrabSprite;
-        if (deathChainChainGrabSprite != null && deathChainChainGrabSprite.parent != null) {
-            deathChainChainGrabSprite.parent.removeChild(deathChainChainGrabSprite);
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(deathChain.dy, 0.5>0.5, 500.0);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 300, null);
-        this.cm.__add(function(): Void {
-        deathChain.destroy();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 
     public function getDiveAttackData(): Rows.HeroSkillsRow {

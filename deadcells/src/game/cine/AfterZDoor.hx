@@ -40,18 +40,10 @@ class AfterZDoor extends GameCinematic {
             hero.set_sprAlpha(0.0);
             hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
             200;
+            this.tw.createMs(hero.sprAlpha, 0>1.0, 150);
+            this.heroWalkUntil(hero, (hero.cx + hero.xr) * 24.0 + hero.dir * 24, hero.dir, (null : (Void -> Void)));
+            150;
+            this.destroyed = true;
         });
-        this.cm.__add(function(): Void {
-
-        this.tw.createMs(hero.sprAlpha, 0>1.0, 150);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        this.heroWalkUntil(hero, (hero.cx + hero.xr) * 24.0 + hero.dir * 24, hero.dir, (null : (Void -> Void)));
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 150, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
     }
 }

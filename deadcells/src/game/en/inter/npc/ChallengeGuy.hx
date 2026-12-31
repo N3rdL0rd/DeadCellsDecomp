@@ -89,62 +89,44 @@ class ChallengeGuy extends en.inter.Npc {
             hero.spr.get_anim().play("yes", null, null);
             1000;
             this._level.fx.attackAnnounce(hero);
+            this.tw.createMs(this.sprAlpha, 0.0, 300.0).end(() -> gc.cm.signal("twAlpha"));
+            end("twAlpha");
+            300 >> hero.spr.get_anim().play("remain", null, null).loop(null);
+            this.setPosCase(hero.cx + 7, hero.cy, null, null);
+            this.lookAt(hero);
+            this.tw.createMs(this.sprAlpha, 1.0, 300.0).end(() -> gc.cm.signal("twAlpha"));
+            end("twAlpha");
+            1500;
+            hero.lookAt(this);
+            this._level.fx.attackAnnounce(hero);
+            hero.spr.get_anim().stopWithStateAnims();
+            this.say(Lang.t.get("Et tu aimerais bien prendre ces trésors, hein ?",null), null, null, null);
+            end;
+            this.closeAllSays();
+            300;
+            hero.spr.get_anim().play("ohYes", null, null);
+            1000;
+            this.tw.createMs(this.sprAlpha, 0.0, 300.0).end(() -> gc.cm.signal("twAlpha"));
+            end("twAlpha");
+            300 >> hero.spr.get_anim().play("remain", null, null).loop(null);
+            this.setPosCase(hero.cx - 4, hero.cy, null, null);
+            this.lookAt(hero);
+            this.tw.createMs(this.sprAlpha, 1.0, 300.0).end(() -> gc.cm.signal("twAlpha"));
+            end("twAlpha");
+            1000;
+            hero.lookAt(this);
+            this._level.fx.attackAnnounce(hero);
+            hero.spr.get_anim().stopWithStateAnims();
+            this.closeAllSays();
+            this.say(Lang.t.get("Et bien sache que si tu décides de les prendre, sortir d'ici sera beaucoup moins aisé que d'y entrer...",null), null, null, null);
+            end;
+            hero.spr.get_anim().play("what", null, null);
+            this.say(Lang.t.get("Bonne chance... NYAH AH AH AH AH AH AH",null), 12589080, null, null);
+            this.tw.createMs(this.sprAlpha, 0.0, 500.0);
+            2500;
+            this.onComplete();
+            gc.destroyed = true;
         });
-        gc.cm.__add(function(): Void {
-
-            this.tw.createMs(this.sprAlpha, 0.0, 300.0).end(() -> gc.cm.signal("twAlpha"));
-        }, 0, null);
-        gc.cm.__add(function() {}, 0, "twAlpha");
-        gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(function(): Void { hero.spr.get_anim().play("remain", null, null).loop(null); }, 300, null);
-        }, 0, null);
-        gc.cm.__add(() -> this.setPosCase(hero.cx + 7, hero.cy, null, null), 0, null);
-        gc.cm.__add(() -> this.lookAt(hero), 0, null);
-        gc.cm.__add(function(): Void {
-
-            this.tw.createMs(this.sprAlpha, 1.0, 300.0).end(() -> gc.cm.signal("twAlpha"));
-        }, 0, null);
-        gc.cm.__add(function() {}, 0, "twAlpha");
-        gc.cm.__add(function() {}, 1500, null);
-        gc.cm.__add(() -> hero.lookAt(this), 0, null);
-        gc.cm.__add(() -> this._level.fx.attackAnnounce(hero), 0, null);
-        gc.cm.__add(() -> hero.spr.get_anim().stopWithStateAnims(), 0, null);
-        gc.cm.__add(() -> this.say(Lang.t.get("Et tu aimerais bien prendre ces trésors, hein ?",null), null, null, null), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> this.closeAllSays(), 0, null);
-        gc.cm.__add(function() {}, 300, null);
-        gc.cm.__add(function() { hero.spr.get_anim().play("ohYes", null, null); }, 0, null);
-        gc.cm.__add(function() {}, 1000, null);
-        gc.cm.__add(function(): Void {
-
-            this.tw.createMs(this.sprAlpha, 0.0, 300.0).end(() -> gc.cm.signal("twAlpha"));
-        }, 0, null);
-        gc.cm.__add(function() {}, 0, "twAlpha");
-        gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(function(): Void { hero.spr.get_anim().play("remain", null, null).loop(null); }, 300, null);
-        }, 0, null);
-        gc.cm.__add(() -> this.setPosCase(hero.cx - 4, hero.cy, null, null), 0, null);
-        gc.cm.__add(() -> this.lookAt(hero), 0, null);
-        gc.cm.__add(function(): Void {
-            this.tw.createMs(this.sprAlpha, 1.0, 300.0).end(() -> gc.cm.signal("twAlpha"));
-        }, 0, null);
-        gc.cm.__add(function() {}, 0, "twAlpha");
-        gc.cm.__add(function() {}, 1000, null);
-        gc.cm.__add(() -> hero.lookAt(this), 0, null);
-        gc.cm.__add(() -> this._level.fx.attackAnnounce(hero), 0, null);
-        gc.cm.__add(() -> hero.spr.get_anim().stopWithStateAnims(), 0, null);
-        gc.cm.__add(() -> this.closeAllSays(), 0, null);
-        gc.cm.__add(() -> this.say(Lang.t.get("Et bien sache que si tu décides de les prendre, sortir d'ici sera beaucoup moins aisé que d'y entrer...",null), null, null, null), 0, null);
-        gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(function() { hero.spr.get_anim().play("what", null, null); }, 0, null);
-        gc.cm.__add(() -> this.say(Lang.t.get("Bonne chance... NYAH AH AH AH AH AH AH",null), 12589080, null, null), 0, null);
-        gc.cm.__add(function(): Void {
-
-        this.tw.createMs(this.sprAlpha, 0.0, 500.0);
-    }, 0, null);
-        gc.cm.__add(function() {}, 2500, null);
-        gc.cm.__add(() -> this.onComplete(), 0, null);
-        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
         gc.onSkip = this.onComplete;
     }
 

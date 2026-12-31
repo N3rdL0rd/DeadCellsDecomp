@@ -45,96 +45,37 @@ class SubTeleportation extends GameCinematic {
         this.cm.create({
             this.heroWalkUntil(hero, (teleporter.cx + teleporter.xr) * 24.0 + 15 * cast((hero == null ? teleporter.dir : ((teleporter.cx + teleporter.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), Int), cast((teleporter == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (teleporter.cx + teleporter.xr) * 24.0 ? -1 : 1)), Int), () -> this.cm.signal(null));
             end;
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rune_tp, null, null, null);
+            200;
+            pr.Game.ME.curLevel.viewport.stopTracking();
+            hero.spr.get_anim().play("secretPortal", null, null).setSpeed(1.4);
+            500;
+            teleporter.cd.setF("used", teleporter.cd.baseFps, false);
+            pr.Game.ME.curLevel.fx.electricPillar((teleporter.cx + teleporter.xr) * 24.0, (teleporter.cy + teleporter.yr) * 24.0, 24.0, 60.0, 2071776);
+            pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0);
+            hero.spr.get_anim().suspend();
+            pr.Game.ME.curLevel.fx.customMask(59537, 1.0, 0.0, 0.0, 1.0, null);
+            pr.Game.ME.curLevel.fx.entityTeleport((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, (t.cx + 0.5) * 24.0, (t.cy + 1) * 24 - hero.hei * 0.5, c);
+            hero.setPosCase(t.cx + xOff, t.cy, null, null);
+            hero.onTeleportation();
+            pr.Game.ME.curLevel.viewport.track(hero, true);
+            pr.Game.ME.curLevel.viewport.x -= Math.cos(tang) * 100.0;
+            pr.Game.ME.curLevel.viewport.y -= Math.sin(tang) * 100.0;
+            pr.Game.ME.curLevel.viewport.shakeS(0.5, 1.0, 1.0);
+            if (onComplete != null) {
+                onComplete();
+            }
+            200;
+            hero.spr.get_anim().stopWithoutStateAnims("secretPortal", 23);
+            150;
+            hero.spr.get_anim().unsuspend();
+            hero.spr.get_anim().stopWithStateAnims();
+            hero.disableRepellingForS(1.0, true);
+            50;
+            this.destroyed = true;
+            if (onEnd != null) {
+                onEnd();
+            }
         });
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rune_tp, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.stopTracking();
-    }, 0, null);
-        this.cm.__add(function() {
-        var play: AnimManager = hero.spr.get_anim().play("secretPortal", null, null);
-        if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = 1.4;
-        }
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 500, null);
-        this.cm.__add(function() {
-        var cdInst: tool.Cooldown.ToolCdInst;
-        var teleporterCd: tool.Cooldown = teleporter.cd;
-        teleporterCd.setF("used", teleporter.cd.baseFps, false);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.electricPillar((teleporter.cx + teleporter.xr) * 24.0, (teleporter.cy + teleporter.yr) * 24.0, 24.0, 60.0, 2071776);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().suspend();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.customMask(59537, 1.0, 0.0, 0.0, 1.0, null);
-    }, 0, null);
-        this.cm.__add(() -> {
-        pr.Game.ME.curLevel.fx.entityTeleport((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, (t.cx + 0.5) * 24.0, (t.cy + 1) * 24 - hero.hei * 0.5, c);
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.setPosCase(t.cx + xOff, t.cy, null, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.onTeleportation();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.track(hero, true);
-    }, 0, null);
-        this.cm.__add(() -> {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.x -= Math.cos(tang) * 100.0;
-        return;
-    }, 0, null);
-        this.cm.__add(() -> {
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.y -= Math.sin(tang) * 100.0;
-        return;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.shakeS(0.5, 1.0, 1.0);
-    }, 0, null);
-        if (onComplete != null) {
-            this.cm.__add(function(): Void {
-        onComplete();
-    }, 0, null);
-        }
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().stopWithoutStateAnims("secretPortal", 23);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 150, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().unsuspend();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().stopWithStateAnims();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.disableRepellingForS(1.0, true);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 50, null);
-        this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
-        if (onEnd != null) {
-            this.cm.__add(function(): Void {
-        onEnd();
-    }, 0, null);
-        }
     }
 }
