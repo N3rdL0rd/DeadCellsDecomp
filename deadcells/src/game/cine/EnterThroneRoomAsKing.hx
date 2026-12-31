@@ -57,7 +57,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Mon... Mon roi ??", null), null, null, null);
+        this.boss.say(Lang.t.get("Mon... Mon roi ??",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 250, null);
@@ -86,7 +86,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 700, null);
         this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Comment est-ce possible ?", null), null, null, null);
+        this.boss.say(Lang.t.get("Comment est-ce possible ?",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 500, null);
@@ -113,7 +113,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "anim");
         this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "?!", null), null, null, null);
+        this.boss.say(Lang.t.get("?!",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 1000, null);
@@ -145,7 +145,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "?!?", null), null, null, null);
+        this.boss.say(Lang.t.get("?!?",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
@@ -175,7 +175,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 200, null);
         this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "?!?!", null), null, null, null);
+        this.boss.say(Lang.t.get("?!?!",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
@@ -201,7 +201,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         pr.Game.ME.curLevel.fx.surprise(this.boss, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Attendez... vous n'êtes pas le Roi !", null), null, null, null);
+        this.boss.say(Lang.t.get("Attendez... vous n'êtes pas le Roi !",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -209,7 +209,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.closeSay();
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Vous lui avez volé son corps !", null), null, null, null);
+        this.boss.say(Lang.t.get("Vous lui avez volé son corps !",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         var audioTmp9 = Audio.ME;
@@ -235,7 +235,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 300, null);
         this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "IMPOSTEUR !!", null), null, null, null);
+        this.boss.say(Lang.t.get("IMPOSTEUR !!",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         var audioTmp11 = Audio.ME;

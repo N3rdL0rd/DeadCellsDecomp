@@ -245,20 +245,20 @@ class BankEntrance extends en.Interactive {
 
     public override function minimapTracking(): Void {
         super.minimapTracking();
-        HUD.ME.minimap.track(this, 16774943, (this.isOpen ? "minimapGoldChestOpen" : "minimapGoldChest"), null, null, null, GetText.inlineL113(Lang.t, "The Bank", null), null);
+        HUD.ME.minimap.track(this, 16774943, (this.isOpen ? "minimapGoldChestOpen" : "minimapGoldChest"), null, null, null, Lang.t.get("The Bank",null), null);
     }
 
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         e.distance = 24.0;
-        e.addActivate(GetText.inlineL113(Lang.t, "Go to the Bank", null), null, null);
+        e.addActivate(Lang.t.get("Go to the Bank",null), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         if (this.isLock) {
-            var inlineL113: String = GetText.inlineL113(Lang.t, "Cette porte s'ouvrira à la fin des votes en cours.", null);
+            var inlineL113: String = Lang.t.get("Cette porte s'ouvrira à la fin des votes en cours.",null);
             if (by.life > 0 && !by.destroyed) {
                 by.say(inlineL113, null, null, null);
                 if (by.lastSay != null) {

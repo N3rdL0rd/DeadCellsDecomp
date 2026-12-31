@@ -40,7 +40,7 @@ class ShovelCampFire extends en.Interactive {
         }
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(GetText.inlineL113(Lang.t, "U32_SHOVEL_SLEEP", null), null, null);
+        e.addActivate(Lang.t.get("U32_SHOVEL_SLEEP",null), null, null);
     }
 
     public override function canBeActivated(by: en.Hero): Bool {

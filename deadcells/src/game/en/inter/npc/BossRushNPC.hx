@@ -85,7 +85,7 @@ class BossRushNPC extends en.inter.Npc {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         var doLoad: (Void -> Void) = () -> pr.Game.ME.subLevels[0].quitBossRush(!pr.Game.ME.bossRush.isOver());
-        var text: String = (pr.Game.ME.bossRush.isOver() ? GetText.inlineL113(Lang.t, "U31_BOSSRUSH_CONFIRMATION_END || Quit after winning or losing", null) : GetText.inlineL113(Lang.t, "U31_BOSSRUSH_CONFIRMATION_QUIT", null));
+        var text: String = (pr.Game.ME.bossRush.isOver() ? Lang.t.get("U31_BOSSRUSH_CONFIRMATION_END || Quit after winning or losing",null) : Lang.t.get("U31_BOSSRUSH_CONFIRMATION_QUIT",null));
         new Confirmation(null, text, doLoad, function() {}, null, null, null);
     }
 
@@ -134,7 +134,7 @@ class BossRushNPC extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var inlineL113: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_ENTER_1 || Dialog in prison start", null);
+                var inlineL113: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_ENTER_1 || Dialog in prison start",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
@@ -151,7 +151,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_ENTER_2 || Dialog in prison start", null);
+                var inlineL113_2: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_ENTER_2 || Dialog in prison start",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
@@ -168,7 +168,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_ENTER_3 || Dialog in prison start", null);
+                var inlineL113_3: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_ENTER_3 || Dialog in prison start",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
@@ -185,7 +185,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             case 3:
-                var inlineL113_4: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_ENTER_4 || Dialog in prison start", null);
+                var inlineL113_4: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_ENTER_4 || Dialog in prison start",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
@@ -202,7 +202,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_5: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_ENTER_5 || Dialog in prison start", null);
+                var inlineL113_5: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_ENTER_5 || Dialog in prison start",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_5, null, null, null);
                     if (this.lastSay != null) {
@@ -228,7 +228,7 @@ class BossRushNPC extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var inlineL113: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_BEGIN_1 || Dialog when beginning boss rush", null);
+                var inlineL113: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_BEGIN_1 || Dialog when beginning boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
@@ -245,7 +245,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_BEGIN_2 || Dialog when beginning boss rush", null);
+                var inlineL113_2: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_BEGIN_2 || Dialog when beginning boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
@@ -262,7 +262,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_BEGIN_3 || Dialog when beginning boss rush", null);
+                var inlineL113_3: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_BEGIN_3 || Dialog when beginning boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
@@ -279,7 +279,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             case 3:
-                var inlineL113_4: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_BEGIN_4 || Dialog when beginning boss rush", null);
+                var inlineL113_4: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_BEGIN_4 || Dialog when beginning boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
@@ -296,7 +296,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_5: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_BEGIN_5 || Dialog when beginning boss rush", null);
+                var inlineL113_5: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_BEGIN_5 || Dialog when beginning boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_5, null, null, null);
                     if (this.lastSay != null) {
@@ -322,7 +322,7 @@ class BossRushNPC extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var inlineL113: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_CONTINUE_1 || Dialog between bosses", null);
+                var inlineL113: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_CONTINUE_1 || Dialog between bosses",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
@@ -339,7 +339,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_CONTINUE_2 || Dialog between bosses", null);
+                var inlineL113_2: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_CONTINUE_2 || Dialog between bosses",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
@@ -356,7 +356,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_CONTINUE_3 || Dialog between bosses", null);
+                var inlineL113_3: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_CONTINUE_3 || Dialog between bosses",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
@@ -373,7 +373,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             case 3:
-                var inlineL113_4: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_CONTINUE_4 || Dialog between bosses", null);
+                var inlineL113_4: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_CONTINUE_4 || Dialog between bosses",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
@@ -390,7 +390,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_5: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_CONTINUE_5 || Dialog between bosses", null);
+                var inlineL113_5: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_CONTINUE_5 || Dialog between bosses",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_5, null, null, null);
                     if (this.lastSay != null) {
@@ -416,7 +416,7 @@ class BossRushNPC extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var inlineL113: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_FINISH_1 || Dialog after completing boss rush", null);
+                var inlineL113: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_FINISH_1 || Dialog after completing boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
@@ -433,7 +433,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_FINISH_2 || Dialog after completing boss rush", null);
+                var inlineL113_2: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_FINISH_2 || Dialog after completing boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
@@ -450,7 +450,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_FINISH_3 || Dialog after completing boss rush", null);
+                var inlineL113_3: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_FINISH_3 || Dialog after completing boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
@@ -467,7 +467,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             case 3:
-                var inlineL113_4: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_FINISH_4 || Dialog after completing boss rush", null);
+                var inlineL113_4: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_FINISH_4 || Dialog after completing boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
@@ -484,7 +484,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_5: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_FINISH_5 || Dialog after completing boss rush", null);
+                var inlineL113_5: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_FINISH_5 || Dialog after completing boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_5, null, null, null);
                     if (this.lastSay != null) {
@@ -510,7 +510,7 @@ class BossRushNPC extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 5;
         switch (randVal) {
             case 0:
-                var inlineL113: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_DEATH_1 || Dialog after dying in boss rush", null);
+                var inlineL113: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_DEATH_1 || Dialog after dying in boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
@@ -527,7 +527,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_DEATH_2 || Dialog after dying in boss rush", null);
+                var inlineL113_2: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_DEATH_2 || Dialog after dying in boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
@@ -544,7 +544,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_DEATH_3 || Dialog after dying in boss rush", null);
+                var inlineL113_3: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_DEATH_3 || Dialog after dying in boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
@@ -561,7 +561,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             case 3:
-                var inlineL113_4: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_DEATH_4 || Dialog after dying in boss rush", null);
+                var inlineL113_4: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_DEATH_4 || Dialog after dying in boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
@@ -578,7 +578,7 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_5: String = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_NPC_TALK_DEATH_5 || Dialog after dying in boss rush", null);
+                var inlineL113_5: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_DEATH_5 || Dialog after dying in boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_5, null, null, null);
                     if (this.lastSay != null) {

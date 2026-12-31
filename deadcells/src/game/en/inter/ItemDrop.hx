@@ -1449,14 +1449,14 @@ class ItemDrop extends en.Interactive {
                 tooltip.title(str);
                 tooltip.text(this.item.getGameplayDesc(null), null, null);
                 if (!this.longPressPickup && this.allowSale && this.item.canBeSold(null) && !this._level.game.isScoring() && !this._level.game.isTraining() && this._level.map.id != "RichterCastle") {
-                    tooltip.takeAndSell(GetText.inlineL113(Lang.t, "Ramasser", null), GetText.inlineL113(Lang.t, "Recycler ({::v::@GO}{iconCoin@img})", { _v: this.item.getSellValue(null) }));
+                    tooltip.takeAndSell(Lang.t.get("Ramasser",null), Lang.t.get("Recycler ({::v::@GO}{iconCoin@img})",{ _v: this.item.getSellValue(null) }));
                 } else {
-                    tooltip.activate(GetText.inlineL113(Lang.t, "Ramasser", null), null, this.longPressPickup);
+                    tooltip.activate(Lang.t.get("Ramasser",null), null, this.longPressPickup);
                 }
             }
         } else {
-            tooltip.title(GetText.inlineL113(Lang.t, "Artefact inconnu", null));
-            tooltip.activate(GetText.inlineL113(Lang.t, "Ramasser", null), null, null);
+            tooltip.title(Lang.t.get("Artefact inconnu",null));
+            tooltip.activate(Lang.t.get("Ramasser",null), null, null);
         }
     }
 
@@ -2238,7 +2238,7 @@ class ItemDrop extends en.Interactive {
         } else {
             if (lp == this.longPressPickup) {
                 if (!this.item.isUsefulFor(by)) {
-                    super.popError(GetText.inlineL113(Lang.t, "Pas utile pour l'instant", null), null);
+                    super.popError(Lang.t.get("Pas utile pour l'instant",null), null);
                 } else {
                     this.removeLargeTip(true);
                     itemKind = this.item.kind;
@@ -2317,7 +2317,7 @@ class ItemDrop extends en.Interactive {
             by.onItemRecycling(this.item);
             super.destroy();
         } else {
-            super.popError(GetText.inlineL113(Lang.t, "Impossible de vendre cet objet.", null), null);
+            super.popError(Lang.t.get("Impossible de vendre cet objet.",null), null);
         }
     }
 

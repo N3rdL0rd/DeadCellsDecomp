@@ -165,14 +165,14 @@ class TitleScreen extends Pkg_ui_Process {
         var wasEnabled: Null<Bool> = tool.File.getSteamCloudStatus();
         if (cast(wasEnabled, Bool) && !cloudEnabled) {
             var p: ModalPopUp = new ModalPopUp();
-            p.text(GetText.inlineL113(Lang.t, "Sauvegarde inaccessible", null), null, true);
-            p.text(GetText.inlineL113(Lang.t, "Votre sauvegarde synchronisée sur Steam Cloud n'est pas accessible actuellement (mode hors-ligne ou problème de connexion).", null), null);
-            p.text(GetText.inlineL113(Lang.t, "Vous pouvez jouer sur une nouvelle sauvegarde ou relancer le jeu après avoir vérifié vos paramètres.", null), null);
+            p.text(Lang.t.get("Sauvegarde inaccessible",null), null, true);
+            p.text(Lang.t.get("Votre sauvegarde synchronisée sur Steam Cloud n'est pas accessible actuellement (mode hors-ligne ou problème de connexion).",null), null);
+            p.text(Lang.t.get("Vous pouvez jouer sur une nouvelle sauvegarde ou relancer le jeu après avoir vérifié vos paramètres.",null), null);
         } else {
             if (wasEnabled == false && cloudEnabled && tool.File.canTransfer()) {
-                new Confirmation(null, GetText.inlineL113(Lang.t, "Steam Cloud est maintenant activé, mais votre précédente sauvegarde a été effectuée en local.\nSouhaitez-vous continuer avec Steam Cloud ?", null), function(): Void {
+                new Confirmation(null, Lang.t.get("Steam Cloud est maintenant activé, mais votre précédente sauvegarde a été effectuée en local.\nSouhaitez-vous continuer avec Steam Cloud ?",null), function(): Void {
         tool.File.saveSteamCloudStatus();
-        new Confirmation(null, GetText.inlineL113(Lang.t, "Souhaitez-vous transférer vos sauvegardes locales sur Steam Cloud ?\nAttention, si vous aviez déjà des sauvegardes sur Steam Cloud, elles seront définitivement perdues !", null), function(): Void { tool.File.transferLocalToCloud(); }, function(): Void {
+        new Confirmation(null, Lang.t.get("Souhaitez-vous transférer vos sauvegardes locales sur Steam Cloud ?\nAttention, si vous aviez déjà des sauvegardes sur Steam Cloud, elles seront définitivement perdues !",null), function(): Void { tool.File.transferLocalToCloud(); }, function(): Void {
         }, null, null, null);
         }, () -> Cloud.enable(false), null, null, null);
             }
@@ -374,11 +374,11 @@ class TitleScreen extends Pkg_ui_Process {
         var lg: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = Lang.getCurrent();
         if (lg != null && lg.isMod) {
             var build: Text = this.build;
-            build.set_text(build.text + (" - " : LocaleString).add(GetText.inlineL113(Lang.t, "Traduction réalisée par un joueur || You can include your name in this text, it will be displayed on the Title Screen", null)));
+            build.set_text(build.text + (" - " : LocaleString).add(Lang.t.get("Traduction réalisée par un joueur || You can include your name in this text, it will be displayed on the Title Screen",null)));
         }
         this.build.onResize();
         if (this.padWarning != null) {
-            this.padWarning.set_text(GetText.inlineL113(Lang.t, "Il est conseillé de jouer à Dead Cells avec une manette !", null));
+            this.padWarning.set_text(Lang.t.get("Il est conseillé de jouer à Dead Cells avec une manette !",null));
             this.padWarning.onResize();
         }
     }
@@ -400,20 +400,20 @@ class TitleScreen extends Pkg_ui_Process {
     public function mainMenu(): Void {
         this.isMainMenu = true;
         this.clearMenu();
-        this.addMenu(GetText.inlineL113(Lang.t, "Jouer", null), () -> this.playMenu(), null, null);
-        this.addMenu(GetText.inlineL113(Lang.t, "Options", null), (this.showOptions.bind(null) : Void -> Void), null, null);
-        var slotName: String = GetText.inlineL113(Lang.t, "Slot ::index::", { _index: cast(Main.ME.options.curSlot, Int) + 1 });
-        this.addMenu(GetText.inlineL113(Lang.t, "Sauvegarde : ::name::", { _name: slotName }), this.saveMenu, null, null);
+        this.addMenu(Lang.t.get("Jouer",null), () -> this.playMenu(), null, null);
+        this.addMenu(Lang.t.get("Options",null), (this.showOptions.bind(null) : Void -> Void), null, null);
+        var slotName: String = Lang.t.get("Slot ::index::",{ _index: cast(Main.ME.options.curSlot, Int) + 1 });
+        this.addMenu(Lang.t.get("Sauvegarde : ::name::",{ _name: slotName }), this.saveMenu, null, null);
         if (Main.canOpenURL()) {
-            this.addMenu(GetText.inlineL113(Lang.t, "Notes de mise à jour", null), function() {
+            this.addMenu(Lang.t.get("Notes de mise à jour",null), function() {
                 Main.openURL("https://dead-cells.com/patchnotes/" + Main.GAME_VERSION);
             }, null, null);
         }
         if (tool.DLC.canShowStore()) {
-            var addonText: String = GetText.inlineL113(Lang.t, "Contenu additionnel || PC terminology for DLC", null);
+            var addonText: String = Lang.t.get("Contenu additionnel || PC terminology for DLC",null);
             this.addMenu(addonText, () -> this.showDLCs(), null, null, 16768512);
         }
-        this.addMenu(GetText.inlineL113(Lang.t, "Quitter le jeu", null), function() {
+        this.addMenu(Lang.t.get("Quitter le jeu",null), function() {
             Boot.exit();
         }, null, null);
         this.news.onMove = function() {
@@ -455,7 +455,7 @@ class TitleScreen extends Pkg_ui_Process {
                 var gameExistsOnTwitch: Bool;
                 gameExistsOnTwitch = gameExists && this.user != null && this.user.mainGameData != null && this.user.mainGameData._twitchMode;
                 if (gameExistsOnTwitch) {
-                    var inlineL113: String = gameExistAndIsCustom ? GetText.inlineL113(Lang.t, "Continuer (mode personnalisé - streaming)", null) : GetText.inlineL113(Lang.t, "Continuer (mode normal - streaming)", null);
+                    var inlineL113: String = gameExistAndIsCustom ? Lang.t.get("Continuer (mode personnalisé - streaming)",null) : Lang.t.get("Continuer (mode normal - streaming)",null);
                     var fn: (Void -> Void);
                     fn = function() {
         if (!Main.ME.isStreamConfigured()) {
@@ -464,13 +464,13 @@ class TitleScreen extends Pkg_ui_Process {
             this.close(() -> Main.ME.launchGame(LaunchMode.LoadSave, false, 0.8));
         }
     };
-                    var inlineL113_2: String = !Main.ME.isStreamConfigured() ? GetText.inlineL113(Lang.t, "Vous devez configurer un compte de streaming pour pouvoir jouer à ce mode.", null) : null;
+                    var inlineL113_2: String = !Main.ME.isStreamConfigured() ? Lang.t.get("Vous devez configurer un compte de streaming pour pouvoir jouer à ce mode.",null) : null;
                     this.addMenu(inlineL113, fn, inlineL113_2, null);
                 } else {
                     if (!gameExistsOnTwitch) {
                         var close: (((Void -> Void)) -> Void);
                         close = this.close;
-                        var inlineL113_3: String = gameExistAndIsCustom ? GetText.inlineL113(Lang.t, "Continuer (mode personnalisé)", null) : GetText.inlineL113(Lang.t, "Continuer (mode normal)", null);
+                        var inlineL113_3: String = gameExistAndIsCustom ? Lang.t.get("Continuer (mode personnalisé)",null) : Lang.t.get("Continuer (mode normal)",null);
                         this.addMenu(inlineL113_3, () -> close(() -> Main.ME.launchGame(LaunchMode.LoadSave, false, 0.8)), null, null);
                     }
                 }
@@ -478,7 +478,7 @@ class TitleScreen extends Pkg_ui_Process {
             if (this.menuItems.length > 0) {
                 this.menuItemsWrapper.addSpacing(Std.int(this.get_pixelScale() * 9.0));
             }
-            var inlineL113_4: String = GetText.inlineL113(Lang.t, "Mode normal", null);
+            var inlineL113_4: String = Lang.t.get("Mode normal",null);
             var fn2: (Void -> Void) = () -> {
         if (gameExists) {
             this.confirmNewGame(false);
@@ -487,14 +487,14 @@ class TitleScreen extends Pkg_ui_Process {
         }
         return;
     };
-            var inlineL113_5: String = gameExists ? GetText.inlineL113(Lang.t, "(La progression auprès du Collecteur et les Runes seront conservés)", null) : null;
+            var inlineL113_5: String = gameExists ? Lang.t.get("(La progression auprès du Collecteur et les Runes seront conservés)",null) : null;
             this.addMenu(inlineL113_4, fn2, inlineL113_5, null);
             var customIsEnabled: Bool = this.user != null && this.user.canPlayCustomGame();
             var bind: (Void -> Void) = this.customModeMenu.bind(false);
-            var inlineL113_6: String = GetText.inlineL113(Lang.t, "Mode personnalisé", null);
-            var inlineL113_7: String = customIsEnabled ? null : GetText.inlineL113(Lang.t, "À débloquer dans le mode normal", null);
+            var inlineL113_6: String = Lang.t.get("Mode personnalisé",null);
+            var inlineL113_7: String = customIsEnabled ? null : Lang.t.get("À débloquer dans le mode normal",null);
             this.addMenu(inlineL113_6, bind, inlineL113_7, customIsEnabled);
-            var inlineL113_8: String = this.isStreamEnable ? GetText.inlineL113(Lang.t, "Streaming : Activé", null) : GetText.inlineL113(Lang.t, "Streaming : Désactivé", null);
+            var inlineL113_8: String = this.isStreamEnable ? Lang.t.get("Streaming : Activé",null) : Lang.t.get("Streaming : Désactivé",null);
             this.addMenu(inlineL113_8, function() {
         if (!Main.ME.isStreamConfigured()) {
             this.showOptions(OptionsSection.S_Stream);
@@ -508,16 +508,16 @@ class TitleScreen extends Pkg_ui_Process {
                 this.menuItemsWrapper.addSpacing(Std.int(this.get_pixelScale() * 9.0));
             }
             var scoreEnabled: Bool = this.user != null && this.user.itemMeta.hasPermanentItem("ScoringKey");
-            var help: String = !scoreEnabled ? GetText.inlineL113(Lang.t, "À débloquer dans le mode normal", null) : GetText.inlineL113(Lang.t, "Vous devez être connecté à Internet pour pouvoir jouer à ce mode.", null);
-            this.addMenu(GetText.inlineL113(Lang.t, "Défi Quotidien", null), () -> this.close(() -> Main.ME.launchGame(LaunchMode.NewScoringGame, false, 0.8)), help, scoreEnabled);
+            var help: String = !scoreEnabled ? Lang.t.get("À débloquer dans le mode normal",null) : Lang.t.get("Vous devez être connecté à Internet pour pouvoir jouer à ce mode.",null);
+            this.addMenu(Lang.t.get("Défi Quotidien",null), () -> this.close(() -> Main.ME.launchGame(LaunchMode.NewScoringGame, false, 0.8)), help, scoreEnabled);
         } else {
-            this.addMenu(GetText.inlineL113(Lang.t, "Sauvegarde inaccessible", null), function(): Void {
-        }, GetText.inlineL113(Lang.t, "Cette sauvegarde nécessite une version plus récente du jeu.", null), null);
+            this.addMenu(Lang.t.get("Sauvegarde inaccessible",null), function(): Void {
+        }, Lang.t.get("Cette sauvegarde nécessite une version plus récente du jeu.",null), null);
         }
         if (this.menuItems.length > 0) {
             this.menuItemsWrapper.addSpacing(Std.int(this.get_pixelScale() * 9.0));
         }
-        var inlineL113_9: String = GetText.inlineL113(Lang.t, "UPDATE_POPUP_SHOW", null);
+        var inlineL113_9: String = Lang.t.get("UPDATE_POPUP_SHOW",null);
         var popupFn2: (Void -> Void);
         var popupFn: (Void -> Void) = () -> new UpdatePopUp(null, null);
         if (popupFn == null) {
@@ -643,7 +643,7 @@ class TitleScreen extends Pkg_ui_Process {
 
     public function confirmNewGame(custom: Bool): Void {
         var bind: (Void -> Void) = this.startNewGame.bind(custom);
-        new Confirmation(this, ((GetText.inlineL113(Lang.t, "Abandonner la partie en cours ?", null) : LocaleString).add(Lang.t.untranslated("\n\n")) : LocaleString).add(GetText.inlineL113(Lang.t, "(La progression auprès du Collecteur et les Runes seront conservés)", null)), bind, function(): Void {
+        new Confirmation(this, ((Lang.t.get("Abandonner la partie en cours ?",null) : LocaleString).add(Lang.t.untranslated("\n\n")) : LocaleString).add(Lang.t.get("(La progression auprès du Collecteur et les Runes seront conservés)",null)), bind, function(): Void {
         }, null, null, null);
     }
 

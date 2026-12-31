@@ -113,7 +113,7 @@ class CemeteryGraveCave extends en.Interactive {
         var opened: Null<Int> = story.counters.exists("cavernDoorOpened") ? story.counters.get("cavernDoorOpened") : 0;
         if (opened != 1) {
             super.createLightTip(null).addActivate(
-                this.hasKey() ? GetText.inlineL113(Lang.t, "Utiliser", null) : GetText.inlineL113(Lang.t, "Inspecter", null),
+                this.hasKey() ? Lang.t.get("Utiliser",null) : Lang.t.get("Inspecter",null),
                 null, null);
         }
     }
@@ -353,14 +353,14 @@ class CemeteryGraveCave extends en.Interactive {
             gc1.cm.__add(function() {}, 100, null);
             gc1.cm.__add(function() { by.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
             gc1.cm.__add(() -> {
-                var inlineL113: String = GetText.inlineL113(Lang.t, "Drôle d'idée d'avoir placé une tombe sous terre...", null);
+                var inlineL113: String = Lang.t.get("Drôle d'idée d'avoir placé une tombe sous terre...",null);
                 this.narrate(by, inlineL113, null);
                 return;
             }, 0, null);
             gc1.cm.__add(function() {}, 0, "");
             gc1.cm.__add(function() { by.spr.get_anim().play("what", null, null).stopOnLastFrame(); }, 0, null);
             gc1.cm.__add(() -> {
-                var inlineL113: String = GetText.inlineL113(Lang.t, "Et puis le trou qui sert à placer un artefact pour ouvrir la porte...Pas très discret !", null);
+                var inlineL113: String = Lang.t.get("Et puis le trou qui sert à placer un artefact pour ouvrir la porte...Pas très discret !",null);
                 this.narrate(by, inlineL113, null);
                 return;
             }, 0, null);

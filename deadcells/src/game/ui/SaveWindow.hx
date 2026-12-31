@@ -209,7 +209,7 @@ class SaveWindow extends h2d.Layers {
                 logo.y = hei;
             }
         }
-        var inlineL113: String = (isCurSlot ? GetText.inlineL113(Lang.t, "0::index:: (actif)", { _index: si.index + 1 }) : GetText.inlineL113(Lang.t, "0::index::", { _index: si.index + 1 }));
+        var inlineL113: String = (isCurSlot ? Lang.t.get("0::index:: (actif)",{ _index: si.index + 1 }) : Lang.t.get("0::index::",{ _index: si.index + 1 }));
         var tSlot: Text = Assets.makeText(inlineL113, null, true, this);
         var text: String;
         if (si != null && si.header != null && si.header.buildDate == tool.Save.DEBUG_MAGIC_BUILD_DATE) {
@@ -291,7 +291,7 @@ class SaveWindow extends h2d.Layers {
         line.y = y;
         var tEmpty: Text;
         if (!si.exists) {
-            tEmpty = Assets.makeText(GetText.inlineL113(Lang.t, "Vide", null), null, true, this);
+            tEmpty = Assets.makeText(Lang.t.get("Vide",null), null, true, this);
             tEmpty.maxWidthWanted = wid;
             tEmpty.onResize();
             tEmpty.set_textAlign(h2d.Text.Align.Center);
@@ -304,7 +304,7 @@ class SaveWindow extends h2d.Layers {
             if (si.versionNumber == (cast 20)) {
                 text = Lang.t.untranslated("This save was used in the private alpha of \"Fatal Falls\".\n" + "It is incompatible with the current version of the game but will unlock when \"Fatal Falls\" is released.\n" + "We sincerely apologise for the inconvenience.");
             } else {
-                text = GetText.inlineL113(Lang.t, "Error while loading this save.", null);
+                text = Lang.t.get("Error while loading this save.",null);
             }
             var color: Int = (si.versionNumber == (cast 20) ? 16776960 : 16711680);
             tEmpty = Assets.makeText(text, color, true, this);
@@ -317,7 +317,7 @@ class SaveWindow extends h2d.Layers {
             return;
         }
         if (!si.usable || si.user == null) {
-            tEmpty = Assets.makeText(GetText.inlineL113(Lang.t, "Sauvegarde incompatible avec la version actuelle du jeu", null), null, true, this);
+            tEmpty = Assets.makeText(Lang.t.get("Sauvegarde incompatible avec la version actuelle du jeu",null), null, true, this);
             tEmpty.maxWidthWanted = wid;
             tEmpty.onResize();
             tEmpty.set_textAlign(h2d.Text.Align.Center);
@@ -326,15 +326,15 @@ class SaveWindow extends h2d.Layers {
             tEmpty.y = y4;
             return;
         }
-        var strDate = (si.lastChange == null ? Lang.t.untranslated("") : GetText.inlineL113(Lang.t, "::d::/::m::/::y:: ::hour::", { _d: DateTools.format(si.lastChange, "%d"), _m: DateTools.format(si.lastChange, "%m"), _y: DateTools.format(si.lastChange, "%y"), _hour: DateTools.format(si.lastChange, "%H:%M") }));
-        var tTime: Text = Assets.makeText((GetText.inlineL113(Lang.t, "Dernière partie :", null) : LocaleString).add(Lang.t.untranslated("\n" + strDate)), null, true, this);
+        var strDate = (si.lastChange == null ? Lang.t.untranslated("") : Lang.t.get("::d::/::m::/::y:: ::hour::",{ _d: DateTools.format(si.lastChange, "%d"), _m: DateTools.format(si.lastChange, "%m"), _y: DateTools.format(si.lastChange, "%y"), _hour: DateTools.format(si.lastChange, "%H:%M") }));
+        var tTime: Text = Assets.makeText((Lang.t.get("Dernière partie :",null) : LocaleString).add(Lang.t.untranslated("\n" + strDate)), null, true, this);
         tTime.maxWidthWanted = wid;
         tTime.onResize();
         tTime.set_textAlign(h2d.Text.Align.Center);
         var y5: Float = line.y + pixel(3.0);
         tTime.x = 0.0;
         tTime.y = y5;
-        var tRun: Text = Assets.makeText((GetText.inlineL113(Lang.t, "Nombre de runs :", null) : LocaleString).add(Lang.t.untranslated("\n" + si.user.userStats.runs)), null, true, this);
+        var tRun: Text = Assets.makeText((Lang.t.get("Nombre de runs :",null) : LocaleString).add(Lang.t.untranslated("\n" + si.user.userStats.runs)), null, true, this);
         tRun.maxWidthWanted = wid;
         tRun.onResize();
         tRun.set_textAlign(h2d.Text.Align.Center);

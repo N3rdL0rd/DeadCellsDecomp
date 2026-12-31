@@ -45,7 +45,7 @@ class BankATMButton extends en.Interactive {
         }
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(GetText.inlineL113(Lang.t, "U28_MONEY_MACHINE_PROMPT ::amountGet:: || Prompt on the money where you can lend money", { _amountGet: 2000.0 }), null, null);
+        e.addActivate(Lang.t.get("U28_MONEY_MACHINE_PROMPT ::amountGet:: || Prompt on the money where you can lend money",{ _amountGet: 2000.0 }), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
@@ -77,7 +77,7 @@ class BankATMButton extends en.Interactive {
             this.reduceUseLeft();
         } else {
             this._level.lAudio.playEvent(this.maxBorrowSound, null, null, null);
-            var inlineL113: String = GetText.inlineL113(Lang.t, "U28_ATM_LIMIT", null);
+            var inlineL113: String = Lang.t.get("U28_ATM_LIMIT",null);
             var color: Null<Int> = Text.COLORS.get("BR");
             if (color == null) {
                 color = 16777215;
@@ -114,7 +114,7 @@ class BankATMButton extends en.Interactive {
             var random: Int = Std.random(4);
             switch (random) {
                 case 0:
-                    var inlineL113: String = GetText.inlineL113(Lang.t, "U28_ATM_GIVE_MONEY_1", null);
+                    var inlineL113: String = Lang.t.get("U28_ATM_GIVE_MONEY_1",null);
                     if (this.life > 0 && !this.destroyed) {
                         this.say(inlineL113, null, null, null);
                         if (this.lastSay != null) {
@@ -128,7 +128,7 @@ class BankATMButton extends en.Interactive {
                         }
                     }
                 case 1:
-                    var inlineL113_2: String = GetText.inlineL113(Lang.t, "U28_ATM_GIVE_MONEY_2", null);
+                    var inlineL113_2: String = Lang.t.get("U28_ATM_GIVE_MONEY_2",null);
                     if (this.life > 0 && !this.destroyed) {
                         this.say(inlineL113_2, null, null, null);
                         if (this.lastSay != null) {
@@ -142,7 +142,7 @@ class BankATMButton extends en.Interactive {
                         }
                     }
                 case 2:
-                    var inlineL113_3: String = GetText.inlineL113(Lang.t, "U28_ATM_GIVE_MONEY_3", null);
+                    var inlineL113_3: String = Lang.t.get("U28_ATM_GIVE_MONEY_3",null);
                     if (this.life > 0 && !this.destroyed) {
                         this.say(inlineL113_3, null, null, null);
                         if (this.lastSay != null) {
@@ -156,7 +156,7 @@ class BankATMButton extends en.Interactive {
                         }
                     }
                 case 3:
-                    var inlineL113_4: String = GetText.inlineL113(Lang.t, "U28_ATM_GIVE_MONEY_4", null);
+                    var inlineL113_4: String = Lang.t.get("U28_ATM_GIVE_MONEY_4",null);
                     if (this.life > 0 && !this.destroyed) {
                         this.say(inlineL113_4, null, null, null);
                         if (this.lastSay != null) {
@@ -170,7 +170,7 @@ class BankATMButton extends en.Interactive {
                         }
                     }
                 default:
-                    var inlineL113_5: String = GetText.inlineL113(Lang.t, "U28_ATM_GIVE_MONEY_1", null);
+                    var inlineL113_5: String = Lang.t.get("U28_ATM_GIVE_MONEY_1",null);
                     if (this.life > 0 && !this.destroyed) {
                         this.say(inlineL113_5, null, null, null);
                         if (this.lastSay != null) {

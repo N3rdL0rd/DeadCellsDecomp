@@ -309,7 +309,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 1000, null);
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Vous... Ici ?", null), null, null, null);
+        this.boss.say(Lang.t.get("Vous... Ici ?",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
@@ -327,7 +327,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 800, null);
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Le Mal-être vous a bien changé !", null), null, null, null);
+        this.boss.say(Lang.t.get("Le Mal-être vous a bien changé !",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
@@ -362,7 +362,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 2500, null);
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Ah ça oui !", null), null, null, null);
+        this.boss.say(Lang.t.get("Ah ça oui !",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
@@ -385,7 +385,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 500, null);
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "À la hauteur de votre insolence !", null), null, null, null);
+        this.boss.say(Lang.t.get("À la hauteur de votre insolence !",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
@@ -406,7 +406,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 500, null);
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Celle qui aura mené le Royaume à sa perte", null), null, null, null);
+        this.boss.say(Lang.t.get("Celle qui aura mené le Royaume à sa perte",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
@@ -416,7 +416,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 100, null);
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Malgrès toutes mes mises en garde...", null), null, null, null);
+        this.boss.say(Lang.t.get("Malgrès toutes mes mises en garde...",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
@@ -449,7 +449,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 500, null);
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Il n'y a plus l'ombre d'un espoir à présent...", null), null, null, null);
+        this.boss.say(Lang.t.get("Il n'y a plus l'ombre d'un espoir à présent...",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
@@ -478,7 +478,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 100, null);
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "MOUREZ!!!", null), null, null, null);
+        this.boss.say(Lang.t.get("MOUREZ!!!",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         var audioTmp7 = pr.Game.ME.curLevel.lAudio;

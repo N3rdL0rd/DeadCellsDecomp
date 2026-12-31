@@ -59,7 +59,7 @@ class Knight extends en.inter.Npc {
     public override function onFocus(): Void {
         if (this.gotKilled()) {
             var e: LightTip = super.createLightTip(null);
-            e.addActivate(GetText.inlineL113(Lang.t, "Examiner", null), null, null);
+            e.addActivate(Lang.t.get("Examiner",null), null, null);
             var user: User = (this._level == null ? null : this._level.game.user);
             if (!user.itemMeta.hasPermanentItem("TrainingUnlock") && this.progress >= 4 && !this.hasDroppedKey) {
                 var e1: en.inter.ItemDrop;
@@ -80,7 +80,7 @@ class Knight extends en.inter.Npc {
         if (this.cd.fastCheck.exists(878706688)) {
             if (this.gotKilled()) {
                 h2 = this.h;
-                var text: String = GetText.inlineL113(Lang.t, "Elle est morte.", null);
+                var text: String = Lang.t.get("Elle est morte.",null);
                 if (h2.life > 0 && !h2.destroyed) {
                     h2.say(text, null, null, null);
                     if (h2.lastSay != null) {
@@ -93,7 +93,7 @@ class Knight extends en.inter.Npc {
                     }
                 }
             } else {
-                var text: String = GetText.inlineL113(Lang.t, "Vous avez mieux à faire...", null);
+                var text: String = Lang.t.get("Vous avez mieux à faire...",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(text, null, null, null);
                     if (this.lastSay != null) {
@@ -126,7 +126,7 @@ class Knight extends en.inter.Npc {
             gc.cm.__add(function() {}, 100, null);
             gc.cm.__add(() -> this.h.lookAt(this), 0, null);
             gc.cm.__add(function() {}, 300, null);
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous ne seriez pas le prisonnier décapité, vous ?", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Vous ne seriez pas le prisonnier décapité, vous ?",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeSay(), 0, null);
             gc.cm.__add(function() {}, 150, null);
@@ -136,13 +136,13 @@ class Knight extends en.inter.Npc {
             gc.cm.__add(function() {}, 1250, null);
             gc.cm.__add(() -> this.say("...", null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez perdu votre langue ?", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Vous avez perdu votre langue ?",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Oh. Oui, pardon. Vous N'AVEZ PLUS de langue.", null), 12589080, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Oh. Oui, pardon. Vous N'AVEZ PLUS de langue.",null), 12589080, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             gc.cm.__add(function() {}, 400, null);
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Cela doit être étrange de revenir d'entre les morts.", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Cela doit être étrange de revenir d'entre les morts.",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             gc.cm.__add(function() {
@@ -152,7 +152,7 @@ class Knight extends en.inter.Npc {
                 }
             }, 0, null);
             gc.cm.__add(function() {}, 600, null);
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez sûrement remarqué non ?", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Vous avez sûrement remarqué non ?",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             gc.cm.__add(function() {}, 200, null);
@@ -160,11 +160,11 @@ class Knight extends en.inter.Npc {
             gc.cm.__add(function() {}, 600, null);
             gc.cm.__add(() -> this.setHeadFlip(false), 0, null);
             gc.cm.__add(function() {}, 200, null);
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous ne pouvez plus mourir.", null), 12589080, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Vous ne pouvez plus mourir.",null), 12589080, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ignore pourquoi...", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("J'ignore pourquoi...",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Mais vous n'êtes pas le premier dans ce cas là, si c'est votre question...", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Mais vous n'êtes pas le premier dans ce cas là, si c'est votre question...",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             gc.cm.__add(function(): Void {
@@ -187,9 +187,9 @@ class Knight extends en.inter.Npc {
             gc1.cm.__add(function() {}, 100, null);
             gc1.cm.__add(() -> this.h.lookAt(this), 0, null);
             gc1.cm.__add(function() {}, 200, null);
-            gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Déjà de retour ?", null), null, null, null), 0, null);
+            gc1.cm.__add(() -> this.say(Lang.t.get("Déjà de retour ?",null), null, null, null), 0, null);
             gc1.cm.__add(function() {}, 0, "");
-            gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ca n'a pas l'air de s'être très bien passé pour vous on dirait.", null), null, null, null), 0, null);
+            gc1.cm.__add(() -> this.say(Lang.t.get("Ca n'a pas l'air de s'être très bien passé pour vous on dirait.",null), null, null, null), 0, null);
             gc1.cm.__add(function() {}, 0, "");
             gc1.cm.__add(() -> this.closeAllSays(), 0, null);
             gc1.cm.__add(function() {}, 100, null);
@@ -199,7 +199,7 @@ class Knight extends en.inter.Npc {
             gc1.cm.__add(function() {}, 1200, null);
             gc1.cm.__add(() -> this.setHeadFlip(false), 0, null);
             gc1.cm.__add(function() {}, 600, null);
-            gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez remarqué que tout semble différent à chaque fois ?", null), null, null, null), 0, null);
+            gc1.cm.__add(() -> this.say(Lang.t.get("Vous avez remarqué que tout semble différent à chaque fois ?",null), null, null, null), 0, null);
             gc1.cm.__add(function() {}, 0, "");
             gc1.cm.__add(() -> this.closeAllSays(), 0, null);
             gc1.cm.__add(function() {
@@ -227,9 +227,9 @@ class Knight extends en.inter.Npc {
                 }
             }, 0, null);
             gc1.cm.__add(function() {}, 600, null);
-            gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "On croirait presque que cette île est vivante.", null), 12589080, null, null), 0, null);
+            gc1.cm.__add(() -> this.say(Lang.t.get("On croirait presque que cette île est vivante.",null), 12589080, null, null), 0, null);
             gc1.cm.__add(function() {}, 0, "");
-            gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "C'est ridicule, n'est-ce pas ?", null), null, null, null), 0, null);
+            gc1.cm.__add(() -> this.say(Lang.t.get("C'est ridicule, n'est-ce pas ?",null), null, null, null), 0, null);
             gc1.cm.__add(function() {}, 0, "");
             gc1.cm.__add(() -> onComplete(), 0, null);
             gc1.cm.__add(function() { gc1.destroyed = true; }, 0, null);
@@ -243,9 +243,9 @@ class Knight extends en.inter.Npc {
             gc2.cm.__add(function() {}, 100, null);
             gc2.cm.__add(() -> this.h.lookAt(this), 0, null);
             gc2.cm.__add(function() {}, 100, null);
-            gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Drôle d'endroit, tout de même.", null), null, null, null), 0, null);
+            gc2.cm.__add(() -> this.say(Lang.t.get("Drôle d'endroit, tout de même.",null), null, null, null), 0, null);
             gc2.cm.__add(function() {}, 0, "");
-            gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ca sera sûrement très joli, quand toutes ces flasques seront remplies avec l'aide du Collecteur.", null), null, null, null), 0, null);
+            gc2.cm.__add(() -> this.say(Lang.t.get("Ca sera sûrement très joli, quand toutes ces flasques seront remplies avec l'aide du Collecteur.",null), null, null, null), 0, null);
             gc2.cm.__add(function() {}, 0, "");
             gc2.cm.__add(function() {}, 100, null);
             gc2.cm.__add(() -> this.setHeadFlip(true), 0, null);
@@ -254,7 +254,7 @@ class Knight extends en.inter.Npc {
             gc2.cm.__add(function() {}, 1200, null);
             gc2.cm.__add(() -> this.setHeadFlip(false), 0, null);
             gc2.cm.__add(function() {}, 300, null);
-            gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous y travaillez, n'est-ce pas ?", null), null, null, null), 0, null);
+            gc2.cm.__add(() -> this.say(Lang.t.get("Vous y travaillez, n'est-ce pas ?",null), null, null, null), 0, null);
             gc2.cm.__add(function() {}, 0, "");
             gc2.cm.__add(() -> this.closeAllSays(), 0, null);
             gc2.cm.__add(function() {}, 100, null);
@@ -262,11 +262,11 @@ class Knight extends en.inter.Npc {
             gc2.cm.__add(function() {}, 700, null);
             gc2.cm.__add(() -> this.setHeadFlip(false), 0, null);
             gc2.cm.__add(function() {}, 100, null);
-            gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ah ah, oui... Evidemment que vous y travaillez.", null), null, null, null), 0, null);
+            gc2.cm.__add(() -> this.say(Lang.t.get("Ah ah, oui... Evidemment que vous y travaillez.",null), null, null, null), 0, null);
             gc2.cm.__add(function() {}, 0, "");
             gc2.cm.__add(() -> this.closeAllSays(), 0, null);
             gc2.cm.__add(function() {}, 500, null);
-            gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Comme tous les autres.", null), null, null, null), 0, null);
+            gc2.cm.__add(() -> this.say(Lang.t.get("Comme tous les autres.",null), null, null, null), 0, null);
             gc2.cm.__add(function() {}, 0, "");
             gc2.cm.__add(() -> this.closeAllSays(), 0, null);
             gc2.cm.__add(function() { this.h.spr.get_anim().play("what", null, null); }, 0, null);
@@ -288,7 +288,7 @@ class Knight extends en.inter.Npc {
                 var get3: tool.Cooldown.ToolCdInst;
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
-                var text: String = GetText.inlineL113(Lang.t, "Elle est MORTE.", null);
+                var text: String = Lang.t.get("Elle est MORTE.",null);
                 if (arg0H.life > 0 && !arg0H.destroyed) {
                     arg0H.say(text, null, null, null);
                     if (arg0H.lastSay != null) {
@@ -319,7 +319,7 @@ class Knight extends en.inter.Npc {
                 var get3: tool.Cooldown.ToolCdInst;
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
-                var text: String = GetText.inlineL113(Lang.t, "Et c'est récent...", null);
+                var text: String = Lang.t.get("Et c'est récent...",null);
                 if (arg0H.life > 0 && !arg0H.destroyed) {
                     arg0H.say(text, null, null, null);
                     if (arg0H.lastSay != null) {
@@ -372,7 +372,7 @@ class Knight extends en.inter.Npc {
                 var get3: tool.Cooldown.ToolCdInst;
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
-                var text: String = GetText.inlineL113(Lang.t, "Oh... Intéressant !", null);
+                var text: String = Lang.t.get("Oh... Intéressant !",null);
                 if (arg0H.life > 0 && !arg0H.destroyed) {
                     arg0H.say(text, null, null, null);
                     if (arg0H.lastSay != null) {
@@ -409,7 +409,7 @@ class Knight extends en.inter.Npc {
                 var get3: tool.Cooldown.ToolCdInst;
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
-                var text: String = GetText.inlineL113(Lang.t, "Morte depuis un moment.", null);
+                var text: String = Lang.t.get("Morte depuis un moment.",null);
                 if (arg0H.life > 0 && !arg0H.destroyed) {
                     arg0H.say(text, null, null, null);
                     if (arg0H.lastSay != null) {

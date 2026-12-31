@@ -81,15 +81,15 @@ class Banker extends en.inter.Npc {
         var speechId: Int = this.speechId;
         switch (speechId) {
             case 0:
-                super.say(GetText.inlineL113(Lang.t, "U28_BANKER_DIALOG_1", null), null, null, null);
+                super.say(Lang.t.get("U28_BANKER_DIALOG_1",null), null, null, null);
             case 1:
-                super.say(GetText.inlineL113(Lang.t, "U28_BANKER_DIALOG_2", null), null, null, null);
+                super.say(Lang.t.get("U28_BANKER_DIALOG_2",null), null, null, null);
             case 2:
-                super.say(GetText.inlineL113(Lang.t, "U28_BANKER_DIALOG_3", null), null, null, null);
+                super.say(Lang.t.get("U28_BANKER_DIALOG_3",null), null, null, null);
             case 3:
-                super.say(GetText.inlineL113(Lang.t, "U28_BANKER_DIALOG_4", null), null, null, null);
+                super.say(Lang.t.get("U28_BANKER_DIALOG_4",null), null, null, null);
             default:
-                super.say(GetText.inlineL113(Lang.t, "...", null), null, null, null);
+                super.say(Lang.t.get("...",null), null, null, null);
         }
         this.speechId++;
     }
@@ -98,13 +98,13 @@ class Banker extends en.inter.Npc {
         var doorSpeechId: Int = this.doorSpeechId;
         switch (doorSpeechId) {
             case 0:
-                super.say(GetText.inlineL113(Lang.t, "U28_BANKER_DIALOG_NEED_KEY_1", null), null, null, null);
+                super.say(Lang.t.get("U28_BANKER_DIALOG_NEED_KEY_1",null), null, null, null);
             case 1:
-                super.say(GetText.inlineL113(Lang.t, "U28_BANKER_DIALOG_NEED_KEY_2", null), null, null, null);
+                super.say(Lang.t.get("U28_BANKER_DIALOG_NEED_KEY_2",null), null, null, null);
             case 2:
-                super.say(GetText.inlineL113(Lang.t, "U28_BANKER_DIALOG_NEED_KEY_3", null), null, null, null);
+                super.say(Lang.t.get("U28_BANKER_DIALOG_NEED_KEY_3",null), null, null, null);
             default:
-                var inlineL113: String = GetText.inlineL113(Lang.t, "U28_BANKER_DIALOG_NEED_KEY_4", null);
+                var inlineL113: String = Lang.t.get("U28_BANKER_DIALOG_NEED_KEY_4",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
@@ -133,7 +133,7 @@ class Banker extends en.inter.Npc {
         var s: String;
         switch (Std.random(3)) {
             case 0:
-                s = GetText.inlineL113(Lang.t, "U28_BANKER_GREET_1", null);
+                s = Lang.t.get("U28_BANKER_GREET_1",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(s, null, null, null);
                     if (this.lastSay != null) {
@@ -155,7 +155,7 @@ class Banker extends en.inter.Npc {
                     }
                 }
             case 1:
-                s = GetText.inlineL113(Lang.t, "U28_BANKER_GREET_2", null);
+                s = Lang.t.get("U28_BANKER_GREET_2",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(s, null, null, null);
                     if (this.lastSay != null) {
@@ -177,7 +177,7 @@ class Banker extends en.inter.Npc {
                     }
                 }
             case 2:
-                s = GetText.inlineL113(Lang.t, "U28_BANKER_GREET_3", null);
+                s = Lang.t.get("U28_BANKER_GREET_3",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(s, null, null, null);
                     if (this.lastSay != null) {
@@ -199,7 +199,7 @@ class Banker extends en.inter.Npc {
                     }
                 }
             default:
-                s = GetText.inlineL113(Lang.t, "U28_BANKER_GREET_1", null);
+                s = Lang.t.get("U28_BANKER_GREET_1",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(s, null, null, null);
                     if (this.lastSay != null) {

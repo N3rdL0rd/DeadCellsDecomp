@@ -839,7 +839,7 @@ class LegendaryAltar extends en.Interactive {
             return;
         }
         if (this.locked) {
-            super.popError(GetText.inlineL113(Lang.t, "Eliminez les ennemis proches d'abord", null), null);
+            super.popError(Lang.t.get("Eliminez les ennemis proches d'abord",null), null);
             return;
         }
         if (lp) {
@@ -872,11 +872,11 @@ class LegendaryAltar extends en.Interactive {
                 by.onItemRecycling(this.item);
                 this.onPick();
             } else {
-                super.popError(GetText.inlineL113(Lang.t, "Impossible de vendre cet objet.", null), null);
+                super.popError(Lang.t.get("Impossible de vendre cet objet.",null), null);
             }
         } else {
             if (!this.item.isUsefulFor(by)) {
-                super.popError(GetText.inlineL113(Lang.t, "Pas utile pour l'instant", null), null);
+                super.popError(Lang.t.get("Pas utile pour l'instant",null), null);
             } else {
                 this.removeLargeTip(true);
                 if (this.item.hasTag("Key")) {

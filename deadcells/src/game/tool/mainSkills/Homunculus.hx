@@ -22,7 +22,7 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
     public override function passiveFixedUpdate(): Void {
         super.passiveFixedUpdate();
         if (!this.hero.cd.fastCheck.exists(809500672) && !this.hero._level.game.hasCinematic() && !this.hero.controlsLocked() && !this.hero._level.game.isScoring() && this.hero._level.game.user.tutorial.tryToStart("homunculus")) {
-            this.hero.createTutoControlTip(28, GetText.inlineL113(Lang.t, "Quitter le corps", null));
+            this.hero.createTutoControlTip(28, Lang.t.get("Quitter le corps",null));
         }
     }
 
@@ -52,7 +52,7 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
             }
             if (!super.canUse()) {
                 this.hero._level.fx.refusal(this.hero.get_headX(), this.hero.get_headY(), 0.75);
-                                this.hero.popError(GetText.inlineL113(Lang.t, "Pas prêt", null), null);
+                                this.hero.popError(Lang.t.get("Pas prêt",null), null);
                 return false;
             }
             if (this.hero.cd.fastCheck.exists(719323136) && !this.hero.mainSkillsManager.tryInterruptBy(this)) {

@@ -291,13 +291,13 @@ class Boot extends hxd.App {
             pr.Game.ME.hud.blur();
             shouldResume = true;
         }
-        var padDisconnectedTxt: String = GetText.inlineL113(Lang.t, "Manette déconnectée", null);
+        var padDisconnectedTxt: String = Lang.t.get("Manette déconnectée",null);
         var confirm: Confirmation = new Confirmation(null, padDisconnectedTxt, function() {
             if (shouldResume && pr.Game.ME != null && pr.Game.ME.paused) {
                 pr.Game.ME.resume();
                 pr.Game.ME.hud.unblur();
             }
-        }, null, GetText.inlineL113(Lang.t, "Continuer", null), null, null);
+        }, null, Lang.t.get("Continuer",null), null, null);
         Main.ME.root.addChildAt(confirm.root, Const.ROOT_DP_PAD_UI);
     }
 

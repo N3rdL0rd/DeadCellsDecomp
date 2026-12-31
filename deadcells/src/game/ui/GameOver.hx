@@ -65,7 +65,7 @@ class GameOver extends Process {
             }
         }
         if (n > 0) {
-            var msg: String = (n > 1 ? GetText.inlineL113(Lang.t, "Vous avez perdu ::n:: cellules !", { _n: n }) : GetText.inlineL113(Lang.t, "Vous n'avez perdu qu'une cellule.", null));
+            var msg: String = (n > 1 ? Lang.t.get("Vous avez perdu ::n:: cellules !",{ _n: n }) : Lang.t.get("Vous n'avez perdu qu'une cellule.",null));
             this.cellText = Assets.makeMedievalText(msg, null, this.f, customFont);
             this.cellText.set_textColor(11620660);
         }

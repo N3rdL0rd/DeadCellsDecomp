@@ -45,15 +45,15 @@ class DLC {
     public static function getDLCName(id: tool.DLCId): String {
         switch (id) {
             case RiseOfTheGiant:
-                return GetText.inlineL113(Lang.t, "Rise of The Giant", null);
+                return Lang.t.get("Rise of The Giant",null);
             case BadSeed:
-                return GetText.inlineL113(Lang.t, "The Bad Seed", null);
+                return Lang.t.get("The Bad Seed",null);
             case FatalFalls:
-                return GetText.inlineL113(Lang.t, "Fatal Falls", null);
+                return Lang.t.get("Fatal Falls",null);
             case TheQueenAndTheSea:
-                return GetText.inlineL113(Lang.t, "The Queen and the Sea", null);
+                return Lang.t.get("The Queen and the Sea",null);
             case Purple:
-                return GetText.inlineL113(Lang.t, "DLCP_NAME_TEXT", null);
+                return Lang.t.get("DLCP_NAME_TEXT",null);
             default:
                 return null;
         }

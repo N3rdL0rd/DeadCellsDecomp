@@ -42,7 +42,7 @@ class ATSwitch extends en.inter.button.Button {
     }
 
     public override function onActivationFail(by: en.Hero): Void {
-        by.popError(GetText.inlineL113(Lang.t, "Eliminez d'abord les ennemis proches !", null), null);
+        by.popError(Lang.t.get("Eliminez d'abord les ennemis proches !",null), null);
     }
 
     public override function setActivated(): Void {

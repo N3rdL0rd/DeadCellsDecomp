@@ -551,7 +551,7 @@ class Game extends Process implements hxbit.Serializable {
         }
         if (flag) {
             var twitch: tool.TwitchIrc = this.twitch;
-            var inlineL113: String = GetText.inlineL113(Lang.t, "Le support du chat a été désactivé par le streamer. Veuillez utiliser l'extension Twitch pour voter.", null);
+            var inlineL113: String = Lang.t.get("Le support du chat a été désactivé par le streamer. Veuillez utiliser l'extension Twitch pour voter.",null);
             var mainChannel: String = (twitch.mainChannel == null ? "__main" : twitch.mainChannel);
             twitch.sendMessage(mainChannel, inlineL113);
         }
@@ -598,7 +598,7 @@ class Game extends Process implements hxbit.Serializable {
                     }
                 }
                 if (flag2) {
-                    this.log.twitch(GetText.inlineL113(Lang.t, "Votre Poulet ::user:: a choisi de vous soigner !", { _user: chicken.displayName }), null, 2875772, Assets.getItem("Flask1"));
+                    this.log.twitch(Lang.t.get("Votre Poulet ::user:: a choisi de vous soigner !",{ _user: chicken.displayName }), null, 2875772, Assets.getItem("Flask1"));
                     var heroCd: tool.Cooldown;
                     heroCd = this.hero.cd;
                     var value: Float;
@@ -607,7 +607,7 @@ class Game extends Process implements hxbit.Serializable {
                 var mainSkill3: tool.mainSkills.HealCaptainChicken;
                 mainSkill3 = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.HealCaptainChicken) : tool.mainSkills.HealCaptainChicken);
                 if (mainSkill3 != null && mainSkill3.healCalls > 0 && m.firstWordIs("noheal")) {
-                    this.log.twitch(GetText.inlineL113(Lang.t, "Votre Poulet ::user:: a refusé de vous soigner !", { _user: chicken.displayName }), null, 15741212, Assets.getItem("Flask1"));
+                    this.log.twitch(Lang.t.get("Votre Poulet ::user:: a refusé de vous soigner !",{ _user: chicken.displayName }), null, 15741212, Assets.getItem("Flask1"));
                     var mainSkill2: tool.mainSkills.HealCaptainChicken;
                     mainSkill2 = (cast this.hero.mainSkillsManager.getMainSkill(tool.mainSkills.HealCaptainChicken) : tool.mainSkills.HealCaptainChicken);
                     if (mainSkill2 != null) {
@@ -618,10 +618,10 @@ class Game extends Process implements hxbit.Serializable {
                     var twitch: tool.TwitchIrc;
                     twitch = this.twitch;
                     var inlineL113: String;
-                    inlineL113 = GetText.inlineL113(Lang.t, "::user:: a quitté le rôle de Poulet. Merci d'avoir prévenu :)", { _user: chicken.displayName });
+                    inlineL113 = Lang.t.get("::user:: a quitté le rôle de Poulet. Merci d'avoir prévenu :)",{ _user: chicken.displayName });
                     var mainChannel: String = (twitch.mainChannel == null ? "__main" : twitch.mainChannel);
                     twitch.sendMessage(mainChannel, inlineL113);
-                    this.log.twitch(GetText.inlineL113(Lang.t, "::user:: a choisi de ne plus être Poulet, un nouveau vote a été lancé.", { _user: chicken.displayName }), null, 16711680, Assets.getItem("Flask1"));
+                    this.log.twitch(Lang.t.get("::user:: a choisi de ne plus être Poulet, un nouveau vote a été lancé.",{ _user: chicken.displayName }), null, 16711680, Assets.getItem("Flask1"));
                     this.banCurrentChicken();
                 }
             }
@@ -669,7 +669,7 @@ class Game extends Process implements hxbit.Serializable {
                     0;
                 }
             };
-            var errorMessage: String = GetText.inlineL113(langT, "::user:: Attendez ::t:: sec avant de lancer une nouvelle attaque de boss", { _user: dataTwitchBossDisplayName, _t: n2 });
+            var errorMessage: String = langT.get("::user:: Attendez ::t:: sec avant de lancer une nouvelle attaque de boss",{ _user: dataTwitchBossDisplayName, _t: n2 });
             if (this.data.twitchNewVoteSystem) {
                 this.sendTwitchExtensionMessage("bossError", errorMessage);
             } else {
@@ -1286,7 +1286,7 @@ class Game extends Process implements hxbit.Serializable {
                             this.sendTwitchExtensionMessage("bossSkills", haxe.format.JsonPrinter.print({ options: tool.vote.BecomeBoss.ALL_COMMANDS }, null, null));
                         } else {
                             var arg0Twitch: tool.TwitchIrc = this.twitch;
-                            var inlineL113: String = GetText.inlineL113(Lang.t, "::user:: Attaques de boss disponibles : ::cmds::", { _user: this.data.twitchBossDisplayName, _cmds: "\"" + tool.vote.BecomeBoss.ALL_COMMANDS.join("\", \"") + "\"" });
+                            var inlineL113: String = Lang.t.get("::user:: Attaques de boss disponibles : ::cmds::",{ _user: this.data.twitchBossDisplayName, _cmds: "\"" + tool.vote.BecomeBoss.ALL_COMMANDS.join("\", \"") + "\"" });
                             if (arg0Twitch.mainChannel == null) {
                                 mainChannel2 = "__main";
                             } else {
@@ -1302,7 +1302,7 @@ class Game extends Process implements hxbit.Serializable {
 
     public function onTwitchSubscribe(msgId: String, subscriber: String, giftSentBy: String): Void {
         var log: LogManager = this.log;
-        var inlineL113: String = GetText.inlineL113(Lang.t, "Nouvel abonné : ::user::", { _user: "@" + subscriber });
+        var inlineL113: String = Lang.t.get("Nouvel abonné : ::user::",{ _user: "@" + subscriber });
         var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("NewSubscriber");
         log.twitch(inlineL113, null, 9203936, Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size));
         if (this.hero.cd.fastCheck.exists(824180736)) {
@@ -1823,7 +1823,7 @@ class Game extends Process implements hxbit.Serializable {
                         var log: LogManager = self.log;
                         var gPModeDesc: String = Lang.getGPModeDesc(self.gameplayMods[i]);
                         var gameplayMod: GameplayMod = self.gameplayMods[i];
-                        var inlineL113: String = (gameplayMod == self.nextTwitchGameplayMod ? GetText.inlineL113(Lang.t, "Modification votée par vos spectateurs", null) : null);
+                        var inlineL113: String = (gameplayMod == self.nextTwitchGameplayMod ? Lang.t.get("Modification votée par vos spectateurs",null) : null);
                         var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("TwitchGameplayMod");
                         log.twitch(gPModeDesc, inlineL113, 8507318, Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size));
                     }, 1.5 + 2 * i);}
@@ -1865,13 +1865,13 @@ class Game extends Process implements hxbit.Serializable {
                             self.user.userStats.reachBiome(id, null);
                         }
                         if (self.isScoring()) {
-                            self.log.textWithTitle(GetText.inlineL113(Lang.t, "Défi Quotidien", null), Lang.t.get(lInfos.name, null), null, null);
+                            self.log.textWithTitle(Lang.t.get("Défi Quotidien",null), Lang.t.get(lInfos.name, null), null, null);
                             var audioTmp1 = Audio.ME;
                             var loaderTmp1 = hxd.Res.get_loader();
                             audioTmp1.playUIEvent((cast loaderTmp1.loadCache("sfx/gpfeedback/gong.wav", hxd.res.Sound) : hxd.res.Sound), null);
                         }
                         if (hasExplorationBonusIncentive) {
-                            self.log.textWithTitle(GetText.inlineL113(Lang.t, "Incentivized biomes || Incentive popup on enter level", null), GetText.inlineL113(Lang.t, "Mobs will drop more cells and gold here.", null), null, null);
+                            self.log.textWithTitle(Lang.t.get("Incentivized biomes || Incentive popup on enter level",null), Lang.t.get("Mobs will drop more cells and gold here.",null), null, null);
                             var audioTmp2 = Audio.ME;
                             var loaderTmp2 = hxd.Res.get_loader();
                             audioTmp2.playUIEvent((cast loaderTmp2.loadCache("sfx/gpfeedback/gong.wav", hxd.res.Sound) : hxd.res.Sound), null);
@@ -1924,7 +1924,7 @@ class Game extends Process implements hxbit.Serializable {
                 this.endGamePopUps.push(function() {
                     var p: ModalPopUp = new ModalPopUp(false, null);
                     p.onClose = () -> self.checkForNextPopUp();
-                    p.text(GetText.inlineL113(Lang.t, "U30_FIRST_BC_UNLOCKED_POPUP", null), null, true);
+                    p.text(Lang.t.get("U30_FIRST_BC_UNLOCKED_POPUP",null), null, true);
                 });
             }
             if (this.endGamePopUps.length > 0) {
@@ -1954,7 +1954,7 @@ class Game extends Process implements hxbit.Serializable {
                     }
                 }
                 if (Main.ME.options.twitchCommentary) {
-                    new tool.vote.DeathTaunt(GetText.inlineL113(Lang.t, "Notre héros est mort(e) !", null));
+                    new tool.vote.DeathTaunt(Lang.t.get("Notre héros est mort(e) !",null));
                 }
             }
             for (v in this.twitchVotes) {
@@ -1990,7 +1990,7 @@ class Game extends Process implements hxbit.Serializable {
                         new tool.vote.BecomeBoss();
                     }
                     if (Main.ME.options.twitchCommentary) {
-                        new tool.vote.Encourage(GetText.inlineL113(Lang.t, "Boss droit devant", null));
+                        new tool.vote.Encourage(Lang.t.get("Boss droit devant",null));
                     }
                 }
             }

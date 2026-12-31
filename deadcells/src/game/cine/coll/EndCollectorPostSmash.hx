@@ -153,7 +153,7 @@ class EndCollectorPostSmash extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 2000, null);
         this.cm.__add(function(): Void {
-        this.hero.say(GetText.inlineL113(Lang.t, "C'est enfin terminé... Quel gâchis !", null), null, null, null);
+        this.hero.say(Lang.t.get("C'est enfin terminé... Quel gâchis !",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("what", null, null);
@@ -180,7 +180,7 @@ class EndCollectorPostSmash extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function(): Void {
-        this.hero.say(GetText.inlineL113(Lang.t, "Le remède...", null), null, null, null);
+        this.hero.say(Lang.t.get("Le remède...",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -199,7 +199,7 @@ class EndCollectorPostSmash extends GameCinematic {
         this.closeAllSays();
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.hero.say(GetText.inlineL113(Lang.t, "On dirait qu'il fonctionne.", null), null, null, null);
+        this.hero.say(Lang.t.get("On dirait qu'il fonctionne.",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -207,7 +207,7 @@ class EndCollectorPostSmash extends GameCinematic {
         this.dissolutionLevel = 10;
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.hero.say(GetText.inlineL113(Lang.t, "Ma peau... Je suis en train de me consumer... Serait-ce la fin de ma malédiction ?", null), null, null, null);
+        this.hero.say(Lang.t.get("Ma peau... Je suis en train de me consumer... Serait-ce la fin de ma malédiction ?",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -264,7 +264,7 @@ class EndCollectorPostSmash extends GameCinematic {
         this.dissolutionLevel = 25;
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.hero.say(GetText.inlineL113(Lang.t, "Ce Royaume est peut-être perdu à jamais... mais au moins, je vais enfin trouver la paix.", null), null, null, null);
+        this.hero.say(Lang.t.get("Ce Royaume est peut-être perdu à jamais... mais au moins, je vais enfin trouver la paix.",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -323,7 +323,7 @@ class EndCollectorPostSmash extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1500, null);
         this.cm.__add(function(): Void {
-        this.hero.say(GetText.inlineL113(Lang.t, "Adieu !", null), null, null, null);
+        this.hero.say(Lang.t.get("Adieu !",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 1500, null);
@@ -336,7 +336,7 @@ class EndCollectorPostSmash extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 3000, null);
         this.cm.__add(function(): Void {
-        this.hom.say(GetText.inlineL113(Lang.t, "...", null), null, null, null);
+        this.hom.say(Lang.t.get("...",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -354,7 +354,7 @@ class EndCollectorPostSmash extends GameCinematic {
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return this.blackBg.alpha; }, function(_setV: Dynamic): Void { this.blackBg.alpha = cast(_setV, Float); }, null, 0.0, null, 300.0);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.hom.say(GetText.inlineL113(Lang.t, "...Et bien quoi ??? Ça ne marche pas ?!", null), null, null, null);
+        this.hom.say(Lang.t.get("...Et bien quoi ??? Ça ne marche pas ?!",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         Audio.ME.stopMusic(null);

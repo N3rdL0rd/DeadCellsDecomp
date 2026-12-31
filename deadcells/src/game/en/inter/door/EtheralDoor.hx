@@ -290,7 +290,7 @@ class EtheralDoor extends en.inter.Door {
         super.onFocus();
         if (this._closed) {
             var e: LightTip = super.createLightTip(null);
-            e.addActivate(GetText.inlineL113(Lang.t, "Ouvrir", null), null, null);
+            e.addActivate(Lang.t.get("Ouvrir",null), null, null);
         }
     }
 

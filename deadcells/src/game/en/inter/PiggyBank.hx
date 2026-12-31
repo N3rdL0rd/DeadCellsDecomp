@@ -33,7 +33,7 @@ class PiggyBank extends en.Interactive {
         }
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(GetText.inlineL113(Lang.t, "U28_PIGGYBANK_GIVE_MONEY ::amountGive::", { _amountGive: 1 }), null, null);
+        e.addActivate(Lang.t.get("U28_PIGGYBANK_GIVE_MONEY ::amountGive::",{ _amountGive: 1 }), null, null);
     }
 
     public override function canBeActivated(by: en.Hero): Bool {

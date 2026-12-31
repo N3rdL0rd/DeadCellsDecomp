@@ -59,7 +59,7 @@ class TrainingMobPresetBook extends en.Interactive {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         e.distance = 24.0;
-        e.addActivate(GetText.inlineL113(Lang.t, "Select a biome preset || Biome preset select", null), null, null);
+        e.addActivate(Lang.t.get("Select a biome preset || Biome preset select",null), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

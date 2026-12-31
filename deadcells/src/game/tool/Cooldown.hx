@@ -806,7 +806,7 @@ class TwitchVote implements hxbit.Serializable {
         var get2: CdInst = this.cd.fastCheck.get(159383552);
         var frames: Float = (get2 == null ? 0.0 : get2.frames);
         if (frames / this.cd.baseFps > 600.0) {
-            this.timeText.set_text(GetText.inlineL113(Lang.t, "Attente...", null));
+            this.timeText.set_text(Lang.t.get("Attente...",null));
             this.timeText.set_textColor(11765868);
         } else {
             var timeText: Text = this.timeText;
@@ -3683,7 +3683,7 @@ class Weapon {
     }
 
     public function onOutOfAmmoTry(): Void {
-        this.owner.popError(GetText.inlineL113(Lang.t, "Plus de munitions", null), null);
+        this.owner.popError(Lang.t.get("Plus de munitions",null), null);
         if (!this.owner.cd.fastCheck.exists(1103101952)) {
             for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
                 var flag: Bool;
@@ -3703,7 +3703,7 @@ class Weapon {
                 }
                 var p: Pointer;
                 if (flag) {
-                    p = new Pointer(e.snappedEnt, GetText.inlineL113(Lang.t, "Munitions accrochées sur cet ennemi", null), 3.8, 10214874);
+                    p = new Pointer(e.snappedEnt, Lang.t.get("Munitions accrochées sur cet ennemi",null), 3.8, 10214874);
                     var ownerCd: tool.Cooldown;
                     ownerCd = this.owner.cd;
                     ownerCd._setF(1103101952, 4.0 * this.owner.cd.baseFps, false);
@@ -3731,7 +3731,7 @@ class Weapon {
                     flag3 = false;
                 }
                 if (flag3) {
-                    p = new Pointer(e, GetText.inlineL113(Lang.t, "Ramassez l'objet ici", null), 3.8, 10214874);
+                    p = new Pointer(e, Lang.t.get("Ramassez l'objet ici",null), 3.8, 10214874);
                     var ownerCd2: tool.Cooldown;
                     ownerCd2 = this.owner.cd;
                     ownerCd2._setF(1103101952, 4.0 * this.owner.cd.baseFps, false);

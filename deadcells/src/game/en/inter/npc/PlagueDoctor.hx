@@ -31,7 +31,7 @@ class PlagueDoctor extends en.inter.Npc {
             return;
         }
         if (this.cd.fastCheck.exists(882900992)) {
-            var inlineL113: String = GetText.inlineL113(Lang.t, "Je sais que c'est bon, mais il ne faut pas en abuser...", null);
+            var inlineL113: String = Lang.t.get("Je sais que c'est bon, mais il ne faut pas en abuser...",null);
             if (this.life > 0 && !this.destroyed) {
                 super.say(inlineL113, null, null, null);
                 if (this.lastSay != null) {
@@ -63,23 +63,23 @@ class PlagueDoctor extends en.inter.Npc {
             gc.cm.__add(function() {}, 100, null);
             gc.cm.__add(() -> this.h.lookAt(this), 0, null);
             gc.cm.__add(function() {}, 300, null);
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ah ! Un client !", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Ah ! Un client !",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous avez la peau bien pâle, vous avez dû attraper la maladie...", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Vous avez la peau bien pâle, vous avez dû attraper la maladie...",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeSay(), 0, null);
             gc.cm.__add(function() {}, 150, null);
             gc.cm.__add(function() { this.h.spr.get_anim().play("what", null, null); }, 0, null);
             gc.cm.__add(function() {}, 1250, null);
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ne vous inquiétez pas, je sais comment soigner les gens.", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Ne vous inquiétez pas, je sais comment soigner les gens.",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Je ne suis pas comme ce charlatan d'alchimiste !", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Je ne suis pas comme ce charlatan d'alchimiste !",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Il n'y connaît rien...", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Il n'y connaît rien...",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Je suis un homme de science moi !", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Je suis un homme de science moi !",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Bref approchez et détendez vous, ca risque de piquer un peu.", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Bref approchez et détendez vous, ca risque de piquer un peu.",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             if (this.progress == 0) {
@@ -104,16 +104,16 @@ class PlagueDoctor extends en.inter.Npc {
         gc.cm.__add(function() {}, 100, null);
         gc.cm.__add(() -> this.h.lookAt(this), 0, null);
         gc.cm.__add(function() {}, 300, null);
-        gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Eh voila ! Ca va mieux hein ?", null), null, null, null), 0, null);
+        gc.cm.__add(() -> this.say(Lang.t.get("Eh voila ! Ca va mieux hein ?",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(function() {}, 100, null);
         gc.cm.__add(function() { this.h.spr.get_anim().play("fuckOff", null, null); }, 0, null);
         gc.cm.__add(function() {}, 1500, null);
-        gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Quoi ? Une bonne petite saignée ca marche à tous les coups !", null), null, null, null), 0, null);
+        gc.cm.__add(() -> this.say(Lang.t.get("Quoi ? Une bonne petite saignée ca marche à tous les coups !",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Faites pas votre chochotte...", null), null, null, null), 0, null);
+        gc.cm.__add(() -> this.say(Lang.t.get("Faites pas votre chochotte...",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Tenez prenez un bonbon, c'est offert par la maison.", null), null, null, null), 0, null);
+        gc.cm.__add(() -> this.say(Lang.t.get("Tenez prenez un bonbon, c'est offert par la maison.",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
         var cd2: tool.Cooldown = this.cd;

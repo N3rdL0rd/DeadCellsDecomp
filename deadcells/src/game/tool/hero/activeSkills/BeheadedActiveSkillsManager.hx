@@ -814,7 +814,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                         this.hero._level.fx.dispShockWave(this.hero.get_headX(), this.hero.get_headY(), 240.0, null, null);
                         this.hero._level.game.hud.minimap.revealAll();
                         gameLog = this.hero._level.game.log;
-                        inlineL113 = GetText.inlineL113(Lang.t, "Les secrets des Architectes vous ont été révélés.", null);
+                        inlineL113 = Lang.t.get("Les secrets des Architectes vous ont été révélés.",null);
                         iKind = i.kind;
                         switch (iKind) {
                             case Weapon(enumParam501):

@@ -36,7 +36,7 @@ class SubTeleporter extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(GetText.inlineL113(Lang.t, "Utiliser", null), null, null);
+        e.addActivate(Lang.t.get("Utiliser",null), null, null);
     }
 
     public function getTarget(searchInLevel: Bool = false): { var isTeleporter: Bool; var pt: tool.CPoint; } {
@@ -284,7 +284,7 @@ class SubTeleporter extends en.Interactive {
     }
 
     public function failed(h: en.Hero): Void {
-        var inlineL113: String = GetText.inlineL113(Lang.t, "Ça ne semble pas fonctionner.", null);
+        var inlineL113: String = Lang.t.get("Ça ne semble pas fonctionner.",null);
         if (h.life > 0 && !h.destroyed) {
             h.say(inlineL113, null, null, null);
             if (h.lastSay != null) {

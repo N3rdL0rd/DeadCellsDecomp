@@ -905,7 +905,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     }
                     stopDashAndNextAtkIfAlone();
                 case 15:
-                    super.popText(GetText.inlineL113(Lang.t, "Résiste", null), 2651298);
+                    super.popText(Lang.t.get("Résiste",null), 2651298);
                     return;
                 case 23:
                     if (sec < 0.5) {

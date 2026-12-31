@@ -1053,7 +1053,7 @@ class PetMob extends en.Mob {
     public override function onFocus(): Void {
         if (this.canBeActivated((cast this.parent : en.Hero))) {
             var lt: LightTip = super.createLightTip(null);
-            lt.addControlLabel([6], GetText.inlineL113(Lang.t, "U30_PAT_ACTION", null), true);
+            lt.addControlLabel([6], Lang.t.get("U30_PAT_ACTION",null), true);
         }
     }
 

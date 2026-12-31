@@ -126,7 +126,7 @@ class RichterNpc extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_MET_RICHTER_NPC_TALK_1 || After First encounter in prison start corridor", null);
+                var inlineL113: String = Lang.t.get("DLCP_MET_RICHTER_NPC_TALK_1 || After First encounter in prison start corridor",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
@@ -143,7 +143,7 @@ class RichterNpc extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = GetText.inlineL113(Lang.t, "DLCP_MET_RICHTER_NPC_TALK_2 || After First encounter in prison start corridor", null);
+                var inlineL113_2: String = Lang.t.get("DLCP_MET_RICHTER_NPC_TALK_2 || After First encounter in prison start corridor",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
@@ -160,7 +160,7 @@ class RichterNpc extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = GetText.inlineL113(Lang.t, "DLCP_MET_RICHTER_NPC_TALK_3 || After First encounter in prison start corridor", null);
+                var inlineL113_3: String = Lang.t.get("DLCP_MET_RICHTER_NPC_TALK_3 || After First encounter in prison start corridor",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
@@ -177,7 +177,7 @@ class RichterNpc extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_4: String = GetText.inlineL113(Lang.t, "DLCP_MET_RICHTER_NPC_TALK_5 || After First encounter in prison start corridor", null);
+                var inlineL113_4: String = Lang.t.get("DLCP_MET_RICHTER_NPC_TALK_5 || After First encounter in prison start corridor",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
@@ -203,7 +203,7 @@ class RichterNpc extends en.inter.Npc {
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 4;
         switch (randVal) {
             case 0:
-                var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_PRISON_NPC_TALK_1", null);
+                var inlineL113: String = Lang.t.get("DLCP_RICHTER_PRISON_NPC_TALK_1",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
@@ -220,7 +220,7 @@ class RichterNpc extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_PRISON_NPC_TALK_2", null);
+                var inlineL113_2: String = Lang.t.get("DLCP_RICHTER_PRISON_NPC_TALK_2",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
@@ -237,7 +237,7 @@ class RichterNpc extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_PRISON_NPC_TALK_3", null);
+                var inlineL113_3: String = Lang.t.get("DLCP_RICHTER_PRISON_NPC_TALK_3",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
@@ -254,7 +254,7 @@ class RichterNpc extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_4: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_PRISON_NPC_TALK_4", null);
+                var inlineL113_4: String = Lang.t.get("DLCP_RICHTER_PRISON_NPC_TALK_4",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_4, null, null, null);
                     if (this.lastSay != null) {
@@ -279,7 +279,7 @@ class RichterNpc extends en.inter.Npc {
         rseed.seed = seed;
         var randVal: Int = ((Std.int(seed) & 1073741823) : Int) % 2;
         if (randVal == 0) {
-            var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_DOOKU_NPC_TALK_1", null);
+            var inlineL113: String = Lang.t.get("DLCP_RICHTER_DOOKU_NPC_TALK_1",null);
             if (this.life > 0 && !this.destroyed) {
                 super.say(inlineL113, null, null, null);
                 if (this.lastSay != null) {
@@ -296,7 +296,7 @@ class RichterNpc extends en.inter.Npc {
                 }
             }
         } else {
-            var inlineL113_2: String = GetText.inlineL113(Lang.t, "DLCP_RICHTER_DOOKU_NPC_TALK_2", null);
+            var inlineL113_2: String = Lang.t.get("DLCP_RICHTER_DOOKU_NPC_TALK_2",null);
             if (this.life > 0 && !this.destroyed) {
                 super.say(inlineL113_2, null, null, null);
                 if (this.lastSay != null) {

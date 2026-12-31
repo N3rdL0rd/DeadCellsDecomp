@@ -690,7 +690,7 @@ class UpgradeShrine extends en.Interactive {
             }
             e.title(str2);
             e.text(this.item.getGameplayDesc(null), null, null);
-            e.activate(GetText.inlineL113(Lang.t, "Prendre", null), null, null);
+            e.activate(Lang.t.get("Prendre",null), null, null);
         }
     }
 

@@ -59,12 +59,12 @@ class BankDoorSign extends en.Interactive {
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> by.lookAt(this), 0, null);
         gc.cm.__add(function() { by.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
-        gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "U28_BANKER_SIGN_DIALOG_1", null), null, null, null), 0, null);
+        gc.cm.__add(() -> by.say(Lang.t.get("U28_BANKER_SIGN_DIALOG_1",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(function() { by.spr.get_anim().play("what", null, null); }, 0, null);
-        gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "U28_BANKER_SIGN_DIALOG_2", null), null, null, null), 0, null);
+        gc.cm.__add(() -> by.say(Lang.t.get("U28_BANKER_SIGN_DIALOG_2",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "U28_BANKER_SIGN_DIALOG_3", null), null, null, null), 0, null);
+        gc.cm.__add(() -> by.say(Lang.t.get("U28_BANKER_SIGN_DIALOG_3",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> by.closeSay(), 0, null);
         gc.cm.__add(function() { gc.destroyed = true; }, 0, null);

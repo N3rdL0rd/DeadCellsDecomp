@@ -225,7 +225,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         super.disposeBackpackWeapon(0);
         if (this.hero.inventory.hasWeaponInBackpack()) {
             if (this.hero._level.game.user.tutorial.tryToStart("dropBackpack")) {
-                this.hero.createTutoControlTip(6, GetText.inlineL113(Lang.t, "Appuyer longtemps pour vider le sac", null));
+                this.hero.createTutoControlTip(6, Lang.t.get("Appuyer longtemps pour vider le sac",null));
             }
             var backpackWeapon: tool.Cooldown.Weapon = tool.Cooldown.Weapon.create(this.hero, this.hero.inventory.getBackpackWeapon());
             backpackWeapon.item.removeAllAffixes("ShopRerolled");
@@ -1212,10 +1212,10 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
         super.updateTutorials();
         if (!this.hero._level.game.hasCinematic() && !this.hero.controlsLocked() && Main.ME.options.controlTuto && !this.hero._level.game.isScoring() && this.hero._level.map.infos.id == "PrisonStart") {
             if (this.mainWeapons[0] != null && this.hero._level.game.user.tutorial.tryToStart("attackM")) {
-                this.hero.createTutoControlTip(this.weaponInputs[0], GetText.inlineL113(Lang.t, "Arme principale", null));
+                this.hero.createTutoControlTip(this.weaponInputs[0], Lang.t.get("Arme principale",null));
             }
             if (this.mainWeapons[1] != null && this.hero._level.game.user.tutorial.tryToStart("attackS")) {
-                this.hero.createTutoControlTip(this.weaponInputs[1], GetText.inlineL113(Lang.t, "Arme secondaire", null));
+                this.hero.createTutoControlTip(this.weaponInputs[1], Lang.t.get("Arme secondaire",null));
             }
         }
     }

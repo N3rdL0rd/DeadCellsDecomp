@@ -17,20 +17,20 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
         this.surv = surv;
         this.showPct = true;
         this.keepOnNextLevel = true;
-        super.setDesc(GetText.inlineL113(Lang.t, "Amélioration :", null));
+        super.setDesc(Lang.t.get("Amélioration :",null));
         if (brut) {
-            super.addVoteOption("brut", GetText.inlineL113(Lang.t, "Brutalité", null), null);
+            super.addVoteOption("brut", Lang.t.get("Brutalité",null), null);
             super.addAlias("brutality", "brut");
             super.addAlias("b", "brut");
         }
         if (tact) {
-            super.addVoteOption("tact", GetText.inlineL113(Lang.t, "Tactique", null), null);
+            super.addVoteOption("tact", Lang.t.get("Tactique",null), null);
             super.addAlias("tactics", "tact");
             super.addAlias("tactic", "tact");
             super.addAlias("t", "tact");
         }
         if (surv) {
-            super.addVoteOption("surv", GetText.inlineL113(Lang.t, "Survie", null), null);
+            super.addVoteOption("surv", Lang.t.get("Survie",null), null);
             super.addAlias("survival", "surv");
             super.addAlias("s", "surv");
         }
@@ -38,9 +38,9 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
 
     public override function onDelayedVoteInit(): Void {
         super.onDelayedVoteInit();
-        super.send(GetText.inlineL113(Lang.t, "CHOISISSEZ L'AMÉLIORATION!", null));
+        super.send(Lang.t.get("CHOISISSEZ L'AMÉLIORATION!",null));
         if (this.firstVoter != null) {
-            super.send(GetText.inlineL113(Lang.t, "::user:: a voté en premier.", { _user: "@" + this.firstVoter }));
+            super.send(Lang.t.get("::user:: a voté en premier.",{ _user: "@" + this.firstVoter }));
         }
         super.sendChoices();
         super.setExpireS(20.0);
@@ -170,7 +170,7 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
         }
         var n: Int = Std.int(100.0 * super.getVotePct("brut"));
         var n2: Int = Std.int(100.0 * super.getVotePct("tact"));
-        var inlineL113: String = GetText.inlineL113(langT, "Vos spectateurs ont choisi : ::item:: (::b::% brutalité, ::t::% tactique et ::s::% survie)", { _item: str, _b: n, _t: n2, _s: Std.int(100.0 * super.getVotePct("surv")) });
+        var inlineL113: String = langT.get("Vos spectateurs ont choisi : ::item:: (::b::% brutalité, ::t::% tactique et ::s::% survie)",{ _item: str, _b: n, _t: n2, _s: Std.int(100.0 * super.getVotePct("surv")) });
         log.twitch(inlineL113, null, 11388623, switch (i.kind) {
             case Weapon(id): Assets.getItem(id);
             case Active(id): Assets.getItem(id);

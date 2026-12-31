@@ -37,7 +37,7 @@ class GameInfos extends Process {
         this.controller = Boot.ME.controller.createAccess("gameInfos", true);
         this.bg = new BG(this, true);
         this.root.addChildAt(this.bg, 0);
-        this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "INFORMATIONS", null), null, null, null);
+        this.title = Assets.makeMedievalText(Lang.t.get("INFORMATIONS",null), null, null, null);
         this.root.addChildAt(this.title, 0);
         this.mainFlow = new h2d.Flow(null);
         this.root.addChildAt(this.mainFlow, 1);
@@ -90,7 +90,7 @@ class GameInfos extends Process {
                 var dim:Float = customStageWidth3 * 0.3;     arg0FGameplayMod2.set_minWidth(arg0FGameplayMod3.set_maxWidth(Std.int(dim)));
                 this.fGameplayMod.set_minHeight(this.fGameplayMod.set_maxHeight(this.heiContent));
                 var user: User = pr.Game.ME.user;
-                var text: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Modificateurs Gameplay", null), null, true, this.fGameplayMod);
+                var text: Text = Assets.makeText(Lang.t.get("Modificateurs Gameplay",null), null, true, this.fGameplayMod);
                 this.fGameplayMod.getProperties(text).paddingLeft = (Std.int(this.get_pixelScale() * 2.0));
                 var zzSmooth1: Null<Bool> = null;
                 var arg0FGameplayMod4: h2d.Object = this.fGameplayMod;
@@ -116,7 +116,7 @@ class GameInfos extends Process {
                 var pixelScale: Float = this.get_pixelScale();
                 line.scaleY = pixelScale;
                 if (pr.Game.ME.gameplayMods.length == 0) {
-                    var noneText: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Aucun", null), null, true, this.fGameplayMod);
+                    var noneText: Text = Assets.makeText(Lang.t.get("Aucun",null), null, true, this.fGameplayMod);
                     this.fGameplayMod.getProperties(noneText).set_isAbsolute(true);
                     var fGameplayModMaxWidth: Null<Int> = this.fGameplayMod.maxWidth;
                     var x: Float = cast(fGameplayModMaxWidth, Int) - Std.int((noneText.get_textWidth() * noneText.scaleX)) >> 1;
@@ -140,7 +140,7 @@ class GameInfos extends Process {
         this.fBlueprint.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.fBlueprint.padTop = cast 5;
         this.mainFlow.addChild(this.fBlueprint);
-        var bpText: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Schémas", null), null, true, this.fBlueprint);
+        var bpText: Text = Assets.makeText(Lang.t.get("Schémas",null), null, true, this.fBlueprint);
         var zzSmooth2: Null<Bool> = null;
         var fBlueprint2: h2d.Object = this.fBlueprint;
         var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
@@ -165,7 +165,7 @@ class GameInfos extends Process {
         fBp.set_multiline(true);
         var noneText: Text = null;
         if (pr.Game.ME.hero.blueprints.length == 0) {
-            noneText = Assets.makeText(GetText.inlineL113(Lang.t, "Aucun", null), null, true, this.fBlueprint);
+            noneText = Assets.makeText(Lang.t.get("Aucun",null), null, true, this.fBlueprint);
             this.fBlueprint.getProperties(noneText).set_isAbsolute(true);
         }
         var icons: Array<HSprite> = ([] : Array<HSprite>);
@@ -351,9 +351,9 @@ class GameInfos extends Process {
                 var user: User = pr.Game.ME.user;
                 var inlineL113: String;
                 if (user.br_numActivated() <= 1) {
-                    inlineL113 = GetText.inlineL113(Lang.t, "::num:: Cellule Souche de Boss activée", { _num: user.br_numActivated() });
+                    inlineL113 = Lang.t.get("::num:: Cellule Souche de Boss activée",{ _num: user.br_numActivated() });
                 } else {
-                    inlineL113 = GetText.inlineL113(Lang.t, "::num:: Cellules Souches de Boss activées", { _num: user.br_numActivated() });
+                    inlineL113 = Lang.t.get("::num:: Cellules Souches de Boss activées",{ _num: user.br_numActivated() });
                 }
                 var text: Text = Assets.makeText(inlineL113, null, true, this.fBossCell);
                 this.fBossCell.getProperties(text).horizontalAlign = h2d.Flow.FlowAlign.Middle;
@@ -403,7 +403,7 @@ class GameInfos extends Process {
                         var arg0FBossCell7: FlowBox = this.fBossCell;
                         var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain1");
                         var sub3: h2d.Tile = Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size);
-                        var inlineL113_2: String = GetText.inlineL113(Lang.t, "Réduit le nombre de fontaines de soin", null);
+                        var inlineL113_2: String = Lang.t.get("Réduit le nombre de fontaines de soin",null);
                         var flow3: h2d.Flow = new h2d.Flow(null);
                         flow3.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         flow3.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
@@ -418,7 +418,7 @@ class GameInfos extends Process {
                     case 2:
                         var arg0FBossCell8: FlowBox = this.fBossCell;
                         var item: h2d.Tile = Assets.getItem("FlaskRefill");
-                        var realHei3: String = GetText.inlineL113(Lang.t, "Retire toutes les fontaines de soin (mais laisse des recharges unitaires de fiole de soin à la place)", null);
+                        var realHei3: String = Lang.t.get("Retire toutes les fontaines de soin (mais laisse des recharges unitaires de fiole de soin à la place)",null);
                         var flow4: h2d.Flow = new h2d.Flow(null);
                         flow4.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         flow4.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
@@ -434,7 +434,7 @@ class GameInfos extends Process {
                         var arg0FBossCell9: FlowBox = this.fBossCell;
                         var get4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain2");
                         var sub4: h2d.Tile = Assets.truelleIcons.sub(get4.tile.x * get4.tile.size, get4.tile.y * get4.tile.size, get4.tile.size, get4.tile.size);
-                        var inlineL113_3: String = GetText.inlineL113(Lang.t, "Retire toutes les fontaines de soin (ne laisse que quelques recharges unitaires de fiole de soin)", null);
+                        var inlineL113_3: String = Lang.t.get("Retire toutes les fontaines de soin (ne laisse que quelques recharges unitaires de fiole de soin)",null);
                         var flow5: h2d.Flow = new h2d.Flow(null);
                         flow5.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         flow5.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
@@ -450,7 +450,7 @@ class GameInfos extends Process {
                         var arg0FBossCell6: FlowBox = this.fBossCell;
                         var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain2");
                         var sub2: h2d.Tile = Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size);
-                        var inlineL113_4: String = GetText.inlineL113(Lang.t, "Retire tous moyens de remplir votre fiole de soin.", null);
+                        var inlineL113_4: String = Lang.t.get("Retire tous moyens de remplir votre fiole de soin.",null);
                         var flow2: h2d.Flow = new h2d.Flow(null);
                         flow2.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         flow2.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
@@ -470,7 +470,7 @@ class GameInfos extends Process {
                         var arg0FBossCell11: FlowBox = this.fBossCell;
                         var get6: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Cell2");
                         var sub6: h2d.Tile = Assets.truelleIcons.sub(get6.tile.x * get6.tile.size, get6.tile.y * get6.tile.size, get6.tile.size, get6.tile.size);
-                        var inlineL113_5: String = GetText.inlineL113(Lang.t, "2x plus de cellules sur les ennemis", null);
+                        var inlineL113_5: String = Lang.t.get("2x plus de cellules sur les ennemis",null);
                         var flow7: h2d.Flow = new h2d.Flow(null);
                         flow7.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         flow7.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
@@ -486,7 +486,7 @@ class GameInfos extends Process {
                         var arg0FBossCell10: FlowBox = this.fBossCell;
                         var get5: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Cell3");
                         var sub5: h2d.Tile = Assets.truelleIcons.sub(get5.tile.x * get5.tile.size, get5.tile.y * get5.tile.size, get5.tile.size, get5.tile.size);
-                        var inlineL113_6: String = GetText.inlineL113(Lang.t, "3x plus de cellules sur les ennemis", null);
+                        var inlineL113_6: String = Lang.t.get("3x plus de cellules sur les ennemis",null);
                         var flow6: h2d.Flow = new h2d.Flow(null);
                         flow6.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         flow6.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
@@ -507,7 +507,7 @@ class GameInfos extends Process {
                         var arg0FBossCell12: FlowBox = this.fBossCell;
                         get7 = Data.truelle.byId.get("Forge");
                         var sub7: h2d.Tile = Assets.truelleIcons.sub(get7.tile.x * get7.tile.size, get7.tile.y * get7.tile.size, get7.tile.size, get7.tile.size);
-                        var inlineL113_7: String = GetText.inlineL113(Lang.t, "Améliore la Forge Légendaire :\n{::rang1::%@PE} maximum pour le rang {\"::name1::\"@PE}\n{::rang2::%@PE} maximum pour le rang {\"::name2::\"@PE}\n{::rang3::%@PE} maximum pour le rang {\"::name3::\"@PE}", { _rang1: prctP, _name1: Lang.getRawItemUpgradeSuffix(1, false), _rang2: prctPP, _name2: Lang.getRawItemUpgradeSuffix(2, false), _rang3: prctS, _name3: Lang.getRawItemUpgradeSuffix(3, false) });
+                        var inlineL113_7: String = Lang.t.get("Améliore la Forge Légendaire :\n{::rang1::%@PE} maximum pour le rang {\"::name1::\"@PE}\n{::rang2::%@PE} maximum pour le rang {\"::name2::\"@PE}\n{::rang3::%@PE} maximum pour le rang {\"::name3::\"@PE}",{ _rang1: prctP, _name1: Lang.getRawItemUpgradeSuffix(1, false), _rang2: prctPP, _name2: Lang.getRawItemUpgradeSuffix(2, false), _rang3: prctS, _name3: Lang.getRawItemUpgradeSuffix(3, false) });
                         var flow8: h2d.Flow = new h2d.Flow(null);
                         flow8.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         flow8.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
@@ -523,7 +523,7 @@ class GameInfos extends Process {
                         var arg0FBossCell13: FlowBox = this.fBossCell;
                         get8 = Data.truelle.byId.get("Forge");
                         var sub8: h2d.Tile = Assets.truelleIcons.sub(get8.tile.x * get8.tile.size, get8.tile.y * get8.tile.size, get8.tile.size, get8.tile.size);
-                        var inlineL113_8: String = GetText.inlineL113(Lang.t, "Améliore la Forge Légendaire :\n{::rang1::%@PE} maximum pour le rang {\"::name1::\"@PE}\n{::rang2::%@PE} maximum pour le rang {\"::name2::\"@PE}", { _rang1: prctP, _name1: Lang.getRawItemUpgradeSuffix(1, false), _rang2: prctPP, _name2: Lang.getRawItemUpgradeSuffix(2, false) });
+                        var inlineL113_8: String = Lang.t.get("Améliore la Forge Légendaire :\n{::rang1::%@PE} maximum pour le rang {\"::name1::\"@PE}\n{::rang2::%@PE} maximum pour le rang {\"::name2::\"@PE}",{ _rang1: prctP, _name1: Lang.getRawItemUpgradeSuffix(1, false), _rang2: prctPP, _name2: Lang.getRawItemUpgradeSuffix(2, false) });
                         var flow9: h2d.Flow = new h2d.Flow(null);
                         flow9.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         flow9.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
@@ -541,7 +541,7 @@ class GameInfos extends Process {
                     var arg0FBossCell14: FlowBox = this.fBossCell;
                     var get9: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Infection");
                     var sub9: h2d.Tile = Assets.truelleIcons.sub(get9.tile.x * get9.tile.size, get9.tile.y * get9.tile.size, get9.tile.size, get9.tile.size);
-                    var inlineL113_9: String = GetText.inlineL113(Lang.t, "Les ennemis sont porteurs du Mal-être et une grande partie de la nourriture est infectée !", null);
+                    var inlineL113_9: String = Lang.t.get("Les ennemis sont porteurs du Mal-être et une grande partie de la nourriture est infectée !",null);
                     var flow10: h2d.Flow = new h2d.Flow(null);
                     flow10.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                     flow10.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
@@ -558,7 +558,7 @@ class GameInfos extends Process {
                     var arg0FBossCell15: FlowBox = this.fBossCell;
                     var get10: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BossCell");
                     var sub10: h2d.Tile = Assets.truelleIcons.sub(get10.tile.x * get10.tile.size, get10.tile.y * get10.tile.size, get10.tile.size, get10.tile.size);
-                    var inlineL113_10: String = GetText.inlineL113(Lang.t, "Permet d'obtenir la prochaine Cellule Souche de Boss !", null);
+                    var inlineL113_10: String = Lang.t.get("Permet d'obtenir la prochaine Cellule Souche de Boss !",null);
                     var flow11: h2d.Flow = new h2d.Flow(null);
                     flow11.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                     flow11.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
@@ -670,7 +670,7 @@ class GameInfos extends Process {
                 var dim:Float = customStageWidth2 * 0.3;     arg0FInfection2.set_minWidth(arg0FInfection3.set_maxWidth(Std.int(dim)));
                 this.fInfection.set_minHeight(this.fInfection.set_maxHeight(this.heiContent));
                 var user: User = pr.Game.ME.user;
-                var text: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Niveau d'infection au Malaise : ::level::", { _level: pr.Game.ME.data.infectionTier }), null, true, this.fInfection);
+                var text: Text = Assets.makeText(Lang.t.get("Niveau d'infection au Malaise : ::level::",{ _level: pr.Game.ME.data.infectionTier }), null, true, this.fInfection);
                 this.fInfection.getProperties(text).horizontalAlign = h2d.Flow.FlowAlign.Middle;
                 var zzSmooth5: Null<Bool> = null;
                 var arg0FInfection4: h2d.Object = this.fInfection;

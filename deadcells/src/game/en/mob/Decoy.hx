@@ -1824,10 +1824,10 @@ class Decoy extends en.Mob {
         if (flag && !this.cd._hasSetS(1115684864, (3.0 + Math.random() * 2.0), false)) {
             var talkId: Int = this.talkId;
             var str: String = switch (talkId) {
-                case 0: GetText.inlineL113(Lang.t, "Tapez moi !", null);
-                case 1: GetText.inlineL113(Lang.t, "Je suis sans défense !", null);
-                case 2: GetText.inlineL113(Lang.t, "Hey bande de nazes !", null);
-                default: GetText.inlineL113(Lang.t, "Je suis là !", null);
+                case 0: Lang.t.get("Tapez moi !",null);
+                case 1: Lang.t.get("Je suis sans défense !",null);
+                case 2: Lang.t.get("Hey bande de nazes !",null);
+                default: Lang.t.get("Je suis là !",null);
             }
             if (this.life > 0 && !this.destroyed) {
                 super.say(str, null, null, null);

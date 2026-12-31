@@ -232,7 +232,7 @@ class MoreMobs extends pr.InfectionRule {
             mob.lockAiS(2.0);
             if (Math.random() < 0.5) {
                 var inlineL113: String;
-                inlineL113 = GetText.inlineL113(Lang.t, "Coucou toi!", null);
+                inlineL113 = Lang.t.get("Coucou toi!",null);
                 if (mob.life > 0 && !mob.destroyed) {
                     mob.say(inlineL113, null, null, null);
                     if (mob.lastSay != null) {

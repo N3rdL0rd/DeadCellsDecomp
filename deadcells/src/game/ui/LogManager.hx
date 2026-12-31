@@ -753,7 +753,7 @@ class LogManager extends Process {
     }
 
     public function elite(name: String): Void {
-        this.text(GetText.inlineL113(Lang.t, "::name:: !", { _name: name }), Text.COLORS.get("MO"), Assets.gameElements.getTile("elite", (null : libs.heaps.slib.TileFlipMode)), null);
+        this.text(Lang.t.get("::name:: !",{ _name: name }), Text.COLORS.get("MO"), Assets.gameElements.getTile("elite", (null : libs.heaps.slib.TileFlipMode)), null);
     }
 
     public function textWithTitle(title: String, str: String, c: Null<Int> = 16760576, icon: h2d.Tile): Void {
@@ -1007,7 +1007,7 @@ class LogManager extends Process {
         var fText: h2d.Flow = new h2d.Flow(fb);
         fText.set_isVertical(true);
         var tfTitle: Text = new Text(fText, true, null);
-        tfTitle.set_text(GetText.inlineL113(Lang.t, "Haut fait : ::title::", { _title: title }));
+        tfTitle.set_text(Lang.t.get("Haut fait : ::title::",{ _title: title }));
         tfTitle.set_textColor(16760576);
         var tfDesc: Text = new Text(fText, null, null);
         tfDesc.set_text(desc);
@@ -1279,7 +1279,7 @@ class LogManager extends Process {
         fb.getProperties(box).set_isAbsolute(true);
         var title: Text = new Text(fb, true, null);
         title.set_textColor(16767232);
-        title.set_text(GetText.inlineL113(Lang.t, "U35_HEAD_UNLOCKLOG_TITLE", null));
+        title.set_text(Lang.t.get("U35_HEAD_UNLOCKLOG_TITLE",null));
         title.set_textColor(55807);
         var item: tool.InventItem = tool.InventItem.fromItem(headKind, null);
         if (item._itemData == null) {
@@ -1578,18 +1578,18 @@ class LogManager extends Process {
             if (step == null) {
                 throw k + " is not a daily reward";
             }
-            title.set_text(GetText.inlineL113(Lang.t, "Schéma pour avoir terminé ::num:: fois le Défi Quotidien :", { _num: step }));
+            title.set_text(Lang.t.get("Schéma pour avoir terminé ::num:: fois le Défi Quotidien :",{ _num: step }));
         } else {
             if (isRevealed) {
                 var text: String = switch (rarity) {
-                    case "Enigma": GetText.inlineL113(Lang.t, "U32_ENIGMA_SKIN_UNLOCK", null);
-                    case "Rare": GetText.inlineL113(Lang.t, "Schéma RARE débloqué :", null);
-                    default: GetText.inlineL113(Lang.t, "Schéma débloqué :", null);
+                    case "Enigma": Lang.t.get("U32_ENIGMA_SKIN_UNLOCK",null);
+                    case "Rare": Lang.t.get("Schéma RARE débloqué :",null);
+                    default: Lang.t.get("Schéma débloqué :",null);
                 }
                 title.set_text(text);
                 title.set_textColor((rarity == "Enigma" ? 13369344 : 55807));
             } else {
-                title.set_text(((rarity == "Rare" ? GetText.inlineL113(Lang.t, "Schéma RARE obtenu :", null) : GetText.inlineL113(Lang.t, "Schéma obtenu :", null))));
+                title.set_text(((rarity == "Rare" ? Lang.t.get("Schéma RARE obtenu :",null) : Lang.t.get("Schéma obtenu :",null))));
             }
         }
         var l: h2d.Flow = new h2d.Flow(fb);

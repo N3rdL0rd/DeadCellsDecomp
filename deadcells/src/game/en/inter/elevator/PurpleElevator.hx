@@ -78,7 +78,7 @@ class PurpleElevator extends SimpleElevator {
 
     public function refusal(hero: en.Hero): Void {
         hero.closeSay();
-        hero.say(GetText.inlineL113(Lang.t, "DLCP_ELEVATOR_BLOCKED_ALUCARD || Quand on essaie d'intéragir avec l'ascenseur bloqué par alucard", null), null, null, null);
+        hero.say(Lang.t.get("DLCP_ELEVATOR_BLOCKED_ALUCARD || Quand on essaie d'intéragir avec l'ascenseur bloqué par alucard",null), null, null, null);
         this._level.fx.refusal((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, null);
     }
 
@@ -90,7 +90,7 @@ class PurpleElevator extends SimpleElevator {
     public override function onFocus(): Void {
         var lt: LightTip = super.createLightTip(null);
         lt.distance = Std.int(lt.get_pixelScale() * 14.0);
-        var inlineL113: String = (this.isGoingTo(this.yTop) ? GetText.inlineL113(Lang.t, "U28_ELEVATOR_GO_DOWN", null) : GetText.inlineL113(Lang.t, "U28_ELEVATOR_GO_UP", null));
+        var inlineL113: String = (this.isGoingTo(this.yTop) ? Lang.t.get("U28_ELEVATOR_GO_DOWN",null) : Lang.t.get("U28_ELEVATOR_GO_UP",null));
         lt.addActivate(inlineL113, null, null);
     }
 

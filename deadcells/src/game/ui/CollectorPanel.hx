@@ -71,12 +71,12 @@ class CollectorPanel extends Process {
         this.root.addChild(this.mainFlow);
         var titleText: String;
         if (Std.is(collectorNpc, en.inter.npc.Collector)) {
-            titleText = GetText.inlineL113(Lang.t, "LE COLLECTEUR", null);
+            titleText = Lang.t.get("LE COLLECTEUR",null);
         } else {
             if (Std.is(collectorNpc, en.inter.npc.CollectorShanoa)) {
-                titleText = GetText.inlineL113(Lang.t, "DLCP_COLLECTOR_SHANOA_NAME", null);
+                titleText = Lang.t.get("DLCP_COLLECTOR_SHANOA_NAME",null);
             } else {
-                titleText = GetText.inlineL113(Lang.t, "PAS LE COLLECTEUR", null);
+                titleText = Lang.t.get("PAS LE COLLECTEUR",null);
             }
         }
         this.title = Assets.makeMedievalText(titleText, null, this.mainFlow, null);
@@ -229,7 +229,7 @@ class CollectorPanel extends Process {
     }
 
     public function getEmptyStr(): String {
-        return GetText.inlineL113(Lang.t, "\"Reviens me voir quand tu auras trouvé de nouveaux parchemins...\"", null);
+        return Lang.t.get("\"Reviens me voir quand tu auras trouvé de nouveaux parchemins...\"",null);
     }
 
     public function canInvest(data: tool.ItemMetaManager.ItemProgress): Bool {
@@ -1303,7 +1303,7 @@ class CollectorPanel extends Process {
             var item: Rows.ItemRow2 = Data.item.byId.get(data.itemId);
             var user: User = pr.Game.ME.user;
             if (item.commonProps.reqItem != null && !user.itemMeta.hasUnlockedItem(item.commonProps.reqItem)) {
-                status.set_text(GetText.inlineL113(Lang.t, "{Verrouillé@LO} : débloquer \"::name::\"", { _name: Lang.t.get((item.commonProps : Data.Item_commonProps).reqItem.name, null) }));
+                status.set_text(Lang.t.get("{Verrouillé@LO} : débloquer \"::name::\"",{ _name: Lang.t.get((item.commonProps : Data.Item_commonProps).reqItem.name, null) }));
             } else {
                 var flag15: Bool;
                 if ((cast item : Data.Item).dlc != null) {
@@ -1346,14 +1346,14 @@ class CollectorPanel extends Process {
                 }
                 if (flag15) {
                     var dlcEnum: tool.DLCId = tool.DLC.getEnumFromCdbId(item.dlc);
-                    status.set_text(GetText.inlineL113(Lang.t, "{Locked@LO}: requires DLC ::dlcName:: || DLC possession warning", { _dlcName: tool.DLC.getDLCName(dlcEnum) }));
+                    status.set_text(Lang.t.get("{Locked@LO}: requires DLC ::dlcName:: || DLC possession warning",{ _dlcName: tool.DLC.getDLCName(dlcEnum) }));
                 } else {
                     if (user.itemMeta.countUnlockedItems() < cast(item.commonProps.reqUnlocks, Int)) {
                         var n: Int = (cast(item.commonProps.reqUnlocks, Int) : Int) - user.itemMeta.countUnlockedItems();
                         if (n > 1) {
-                            status.set_text(GetText.inlineL113(Lang.t, "{Verrouillé@LO} : débloquer ::n:: objets supplémentaires", { _n: n }));
+                            status.set_text(Lang.t.get("{Verrouillé@LO} : débloquer ::n:: objets supplémentaires",{ _n: n }));
                         } else {
-                            status.set_text(GetText.inlineL113(Lang.t, "{Verrouillé@LO} : débloquer 1 objet supplémentaire", null));
+                            status.set_text(Lang.t.get("{Verrouillé@LO} : débloquer 1 objet supplémentaire",null));
                         }
                     }
                 }
@@ -1361,7 +1361,7 @@ class CollectorPanel extends Process {
         } else {
             var group3: Int = (cast Data.item.byId.get(data.itemId) : Rows.ItemRow2).group;
             if (group3 != 9) {
-                status.set_text(GetText.inlineL113(Lang.t, "Vous pouvez re-verrouiller les objets indésirables avec le {Mode Personnalisé@LE}.", null));
+                status.set_text(Lang.t.get("Vous pouvez re-verrouiller les objets indésirables avec le {Mode Personnalisé@LE}.",null));
             }
         }
         return () -> {
@@ -3383,8 +3383,8 @@ class CellCount extends h2d.Flow {
 
     public function update(): Void {
         this.text.set_text(pr.Game.ME.hero.cells > 1
-            ? GetText.inlineL113(Lang.t, "::n:: cellules restantes", { _n: pr.Game.ME.hero.cells })
-            : GetText.inlineL113(Lang.t, "::n:: cellule restante", { _n: pr.Game.ME.hero.cells }));
+            ? Lang.t.get("::n:: cellules restantes",{ _n: pr.Game.ME.hero.cells })
+            : Lang.t.get("::n:: cellule restante",{ _n: pr.Game.ME.hero.cells }));
     }
 
     public function onResize(): Void {

@@ -1067,9 +1067,9 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         }
         if (i.hasTag("NoUse")) {
             if (i.hasTag("Depleted") && i.hasTag("RefillOnFlaskUse")) {
-                this.hero.popError(GetText.inlineL113(Lang.t, "Objet épuisé (voir description).", null), null);
+                this.hero.popError(Lang.t.get("Objet épuisé (voir description).",null), null);
             } else {
-                this.hero.popError(GetText.inlineL113(Lang.t, "Ça ne sert à rien.", null), null);
+                this.hero.popError(Lang.t.get("Ça ne sert à rien.",null), null);
             }
         } else {
             return true;

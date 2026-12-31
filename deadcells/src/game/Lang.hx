@@ -139,7 +139,7 @@ class Lang {
                         n = 2;
                     }
                 } else {
-                    return GetText.inlineL113(Lang.t, "::s::s", { _s: s });
+                    return Lang.t.get("::s::s",{ _s: s });
                 }
                 var ms2: String;
                 ms2 = Std.string(ms);
@@ -149,7 +149,7 @@ class Lang {
                     }
                     ms2 = "0" + ms2;
                 }
-                return GetText.inlineL113(langT, "::s::s ::ms::ms", { _s: s, _ms: ms2 });
+                return langT.get("::s::s ::ms::ms",{ _s: s, _ms: ms2 });
             }
             if (h == 0) {
                 if (cast(withMs, Bool)) {
@@ -168,7 +168,7 @@ class Lang {
                         }
                         ms3 = "0" + ms3;
                     }
-                    return GetText.inlineL113(langT2, "::m::m ::s::s ::ms::ms", { _m: m, _s: s, _ms: ms3 });
+                    return langT2.get("::m::m ::s::s ::ms::ms",{ _m: m, _s: s, _ms: ms3 });
                 }
                 var langT3: GetText;
                 langT3 = Lang.t;
@@ -177,7 +177,7 @@ class Lang {
                 while (str.length < 2) {
                     str = "0" + str;
                 }
-                return GetText.inlineL113(langT3, "::m::m ::s::s", { _m: m, _s: str });
+                return langT3.get("::m::m ::s::s",{ _m: m, _s: str });
             }
             if (cast(withMs, Bool)) {
                 var langT4: GetText;
@@ -205,7 +205,7 @@ class Lang {
                     }
                     ms4 = "0" + ms4;
                 }
-                return GetText.inlineL113(langT4, "::h::h ::m::m ::s::s ::ms::ms", { _h: h, _m: str2, _s: str3, _ms: ms4 });
+                return langT4.get("::h::h ::m::m ::s::s ::ms::ms",{ _h: h, _m: str2, _s: str3, _ms: ms4 });
             }
             var langT5: GetText = Lang.t;
             var str4: String = Std.string(m);
@@ -216,7 +216,7 @@ class Lang {
             while (str5.length < 2) {
                 str5 = "0" + str5;
             }
-            return GetText.inlineL113(langT5, "::h::h ::m::m ::s::s", { _h: h, _m: str4, _s: str5 });
+            return langT5.get("::h::h ::m::m ::s::s",{ _h: h, _m: str4, _s: str5 });
         }
         if (h == 0 && m == 0) {
             var langT6: GetText;
@@ -228,7 +228,7 @@ class Lang {
                     n4 = 2;
                 }
             } else {
-                return GetText.inlineL113(Lang.t, "::s:: seconde(s)", { _s: s });
+                return Lang.t.get("::s:: seconde(s)",{ _s: s });
             }
             var ms5: String;
             ms5 = Std.string(ms);
@@ -238,7 +238,7 @@ class Lang {
                 }
                 ms5 = "0" + ms5;
             }
-            return GetText.inlineL113(langT6, "::s:: seconde(s) ::ms:: milliseconde(s)", { _s: s, _ms: ms5 });
+            return langT6.get("::s:: seconde(s) ::ms:: milliseconde(s)",{ _s: s, _ms: ms5 });
         }
         if (h == 0) {
             if (cast(withMs, Bool)) {
@@ -262,7 +262,7 @@ class Lang {
                     }
                     ms6 = "0" + ms6;
                 }
-                return GetText.inlineL113(langT7, "::m:: minute(s) ::s:: seconde(s) ::ms:: milliseconde(s)", { _m: m, _s: str6, _ms: ms6 });
+                return langT7.get("::m:: minute(s) ::s:: seconde(s) ::ms:: milliseconde(s)",{ _m: m, _s: str6, _ms: ms6 });
             }
             var langT8: GetText;
             langT8 = Lang.t;
@@ -271,7 +271,7 @@ class Lang {
             while (str7.length < 2) {
                 str7 = "0" + str7;
             }
-            return GetText.inlineL113(langT8, "::m:: minute(s) ::s:: seconde(s)", { _m: m, _s: str7 });
+            return langT8.get("::m:: minute(s) ::s:: seconde(s)",{ _m: m, _s: str7 });
         }
         if (cast(withMs, Bool)) {
             var langT9: GetText;
@@ -299,7 +299,7 @@ class Lang {
                 }
                 ms7 = "0" + ms7;
             }
-            return GetText.inlineL113(langT9, "::h:: heure(s) ::m:: minute(s) ::s:: seconde(s) ::ms:: milliseconde(s)", { _h: h, _m: str8, _s: str9, _ms: ms7 });
+            return langT9.get("::h:: heure(s) ::m:: minute(s) ::s:: seconde(s) ::ms:: milliseconde(s)",{ _h: h, _m: str8, _s: str9, _ms: ms7 });
         }
         var langT10: GetText = Lang.t;
         var str10: String = Std.string(m);
@@ -310,49 +310,49 @@ class Lang {
         while (str11.length < 2) {
             str11 = "0" + str11;
         }
-        return GetText.inlineL113(langT10, "::h:: heure(s) ::m:: minute(s) ::s:: seconde(s)", { _h: h, _m: str10, _s: str11 });
+        return langT10.get("::h:: heure(s) ::m:: minute(s) ::s:: seconde(s)",{ _h: h, _m: str10, _s: str11 });
     }
 
     public static function getCustomPresetName(id: CGPreset): String {
         switch (id) {
             case SpeedRun:
-                return GetText.inlineL113(Lang.t, "Speed Run", null);
+                return Lang.t.get("Speed Run",null);
             case FullBrut:
-                return GetText.inlineL113(Lang.t, "J'aime la Brutalité", null);
+                return Lang.t.get("J'aime la Brutalité",null);
             case FullTact:
-                return GetText.inlineL113(Lang.t, "J'aime la Tactique", null);
+                return Lang.t.get("J'aime la Tactique",null);
             case FullSurv:
-                return GetText.inlineL113(Lang.t, "J'aime la Survie", null);
+                return Lang.t.get("J'aime la Survie",null);
             case FullCaC:
-                return GetText.inlineL113(Lang.t, "Au plus près du danger", null);
+                return Lang.t.get("Au plus près du danger",null);
             case FullDistance:
-                return GetText.inlineL113(Lang.t, "Chasseur prudent", null);
+                return Lang.t.get("Chasseur prudent",null);
             case GlassNinja:
-                return GetText.inlineL113(Lang.t, "Un coup, un mort (la vôtre)", null);
+                return Lang.t.get("Un coup, un mort (la vôtre)",null);
             case Megafection:
-                return GetText.inlineL113(Lang.t, "Maladie foudroyante", null);
+                return Lang.t.get("Maladie foudroyante",null);
             case FireAndFlame:
-                return GetText.inlineL113(Lang.t, "Tout feu tout flamme !", null);
+                return Lang.t.get("Tout feu tout flamme !",null);
             case CustomPreset1:
-                return GetText.inlineL113(Lang.t, "Présélection personnalisée ::index::", { _index: 1 });
+                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 1 });
             case CustomPreset2:
-                return GetText.inlineL113(Lang.t, "Présélection personnalisée ::index::", { _index: 2 });
+                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 2 });
             case CustomPreset3:
-                return GetText.inlineL113(Lang.t, "Présélection personnalisée ::index::", { _index: 3 });
+                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 3 });
             case CustomPreset4:
-                return GetText.inlineL113(Lang.t, "Présélection personnalisée ::index::", { _index: 4 });
+                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 4 });
             case CustomPreset5:
-                return GetText.inlineL113(Lang.t, "Présélection personnalisée ::index::", { _index: 5 });
+                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 5 });
             case CustomPreset6:
-                return GetText.inlineL113(Lang.t, "Présélection personnalisée ::index::", { _index: 6 });
+                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 6 });
             case CustomPreset7:
-                return GetText.inlineL113(Lang.t, "Présélection personnalisée ::index::", { _index: 7 });
+                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 7 });
             case CustomPreset8:
-                return GetText.inlineL113(Lang.t, "Présélection personnalisée ::index::", { _index: 8 });
+                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 8 });
             case CustomPreset9:
-                return GetText.inlineL113(Lang.t, "Présélection personnalisée ::index::", { _index: 9 });
+                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 9 });
             case CustomPreset10:
-                return GetText.inlineL113(Lang.t, "Présélection personnalisée ::index::", { _index: 10 });
+                return Lang.t.get("Présélection personnalisée ::index::",{ _index: 10 });
             default:
                 return null;
         }
@@ -361,249 +361,249 @@ class Lang {
     public static function getAchievementDesc(id: EAchievement): String {
         switch (id) {
             case BIOME_REACHED_COURTYARD:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint la Promenade des Condamnés pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint la Promenade des Condamnés pour la première fois !",null);
             case BIOME_REACHED_PRISONROOF:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint les Toits de la Prison pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint les Toits de la Prison pour la première fois !",null);
             case BIOME_REACHED_BRIDGE:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint le Pont Noir pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint le Pont Noir pour la première fois !",null);
             case BIOME_REACHED_OSSUARY:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint le Charnier pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint le Charnier pour la première fois !",null);
             case BIOME_REACHED_PRISONDEPTH:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint les Profondeurs de la Prison pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint les Profondeurs de la Prison pour la première fois !",null);
             case BIOME_REACHED_SEWERS:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint les Egouts Toxiques pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint les Egouts Toxiques pour la première fois !",null);
             case BIOME_REACHED_SEWERSDEPTH:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint l'Ancien Réseau d'Egouts pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint l'Ancien Réseau d'Egouts pour la première fois !",null);
             case BIOME_REACHED_STILTVILLAGE:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint le Gué des Brumes pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint le Gué des Brumes pour la première fois !",null);
             case BIOME_REACHED_CEMETERY:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint le Cimetière du Val pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint le Cimetière du Val pour la première fois !",null);
             case BIOME_REACHED_CRYPT:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint le Sépulcre Oublié pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint le Sépulcre Oublié pour la première fois !",null);
             case BIOME_REACHED_CLOCKTOWER:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint la Tour de l'Horloge pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint la Tour de l'Horloge pour la première fois !",null);
             case BIOME_REACHED_TOPCLOCKTOWER:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint la Salle de l'Horloge pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint la Salle de l'Horloge pour la première fois !",null);
             case BIOME_REACHED_ANCIENTTEMPLE:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint le Temple Ancien pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint le Temple Ancien pour la première fois !",null);
             case BIOME_REACHED_CASTLE:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint le Château pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint le Château pour la première fois !",null);
             case BIOME_REACHED_THRONE:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint le Trône pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint le Trône pour la première fois !",null);
             case EXPLO_GETRUNE_VINE:
-                return GetText.inlineL113(Lang.t, "Vous avez absorbé la Rune des Vignes !", null);
+                return Lang.t.get("Vous avez absorbé la Rune des Vignes !",null);
             case EXPLO_GETRUNE_SCORING:
-                return GetText.inlineL113(Lang.t, "Vous avez absorbé la Rune du Challenger !", null);
+                return Lang.t.get("Vous avez absorbé la Rune du Challenger !",null);
             case EXPLO_GETRUNE_TELEPORT:
-                return GetText.inlineL113(Lang.t, "Vous avez absorbé la Rune de Téléportation !", null);
+                return Lang.t.get("Vous avez absorbé la Rune de Téléportation !",null);
             case EXPLO_GETRUNE_BREAKGROUND:
-                return GetText.inlineL113(Lang.t, "Vous avez absorbé la Rune du Bélier !", null);
+                return Lang.t.get("Vous avez absorbé la Rune du Bélier !",null);
             case EXPLO_GETRUNE_WALLGRAB:
-                return GetText.inlineL113(Lang.t, "Vous avez absorbé la Rune de l'Araignée !", null);
+                return Lang.t.get("Vous avez absorbé la Rune de l'Araignée !",null);
             case EXPLO_FIRST_TIMEDDOOR:
-                return GetText.inlineL113(Lang.t, "Vous avez ouvert votre première porte minutée !", null);
+                return Lang.t.get("Vous avez ouvert votre première porte minutée !",null);
             case EXPLO_FIRST_RIFTCHALLENGE:
-                return GetText.inlineL113(Lang.t, "Vous avez réussi une Faille de Défi !", null);
+                return Lang.t.get("Vous avez réussi une Faille de Défi !",null);
             case EXPLO_FIRST_SECRETZONE:
-                return GetText.inlineL113(Lang.t, "Vous avez trouvé votre première zone secrète !", null);
+                return Lang.t.get("Vous avez trouvé votre première zone secrète !",null);
             case FEAT_KILLWITH_ELEVATOR:
-                return GetText.inlineL113(Lang.t, "Tuer un ennemi avec un ascenseur.", null);
+                return Lang.t.get("Tuer un ennemi avec un ascenseur.",null);
             case FEAT_KILLYOURSELF_ELEVATOR:
-                return GetText.inlineL113(Lang.t, "Se suicider avec un ascenseur.", null);
+                return Lang.t.get("Se suicider avec un ascenseur.",null);
             case FEAT_KILLYOURSELF_NOPE:
-                return GetText.inlineL113(Lang.t, "Vous avez déjoué la mort !", null);
+                return Lang.t.get("Vous avez déjoué la mort !",null);
             case FEAT_DEATH_LOST_100_CELLS:
-                return GetText.inlineL113(Lang.t, "Vous êtes mort avec au moins 100 cellules sur vous.", null);
+                return Lang.t.get("Vous êtes mort avec au moins 100 cellules sur vous.",null);
             case FEAT_DIVE_SPIKES:
-                return GetText.inlineL113(Lang.t, "Faire une attaque plongeante... et atterrir dans des piques mortelles !", null);
+                return Lang.t.get("Faire une attaque plongeante... et atterrir dans des piques mortelles !",null);
             case FEAT_ENDGAME_STARTWEAPON:
-                return GetText.inlineL113(Lang.t, "Vous avez terminé le jeu avec l'épée, l'arc, ou le bouclier de départ.", null);
+                return Lang.t.get("Vous avez terminé le jeu avec l'épée, l'arc, ou le bouclier de départ.",null);
             case FEAT_SURVIVE_CURSE:
-                return GetText.inlineL113(Lang.t, "Être maudit... et y survivre !", null);
+                return Lang.t.get("Être maudit... et y survivre !",null);
             case FEAT_COMPLETE_1_DAILYRUN:
-                return GetText.inlineL113(Lang.t, "Vous avez terminé un défi quotidien, bravo !", null);
+                return Lang.t.get("Vous avez terminé un défi quotidien, bravo !",null);
             case FIGHT_BEAT_100_ELITES:
-                return GetText.inlineL113(Lang.t, "Vous avez triomphé de près de 100 monstres élites !", null);
+                return Lang.t.get("Vous avez triomphé de près de 100 monstres élites !",null);
             case FIGHT_BEAT_BEHEMOTH:
-                return GetText.inlineL113(Lang.t, "Vous avez battu \"Le Concierge\" !", null);
+                return Lang.t.get("Vous avez battu \"Le Concierge\" !",null);
             case FIGHT_BEAT_BEHOLDER:
-                return GetText.inlineL113(Lang.t, "Vous avez battu \"Conjonctivius\" !", null);
+                return Lang.t.get("Vous avez battu \"Conjonctivius\" !",null);
             case FIGHT_BEAT_BERSERK:
-                return GetText.inlineL113(Lang.t, "Vous avez battu la Gardienne du Temps !", null);
+                return Lang.t.get("Vous avez battu la Gardienne du Temps !",null);
             case FIGHT_BEAT_KINGSHAND:
-                return GetText.inlineL113(Lang.t, "Vous avez battu la Main du Roi !", null);
+                return Lang.t.get("Vous avez battu la Main du Roi !",null);
             case FIGHT_BEAT_BEHEMOTH_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "Vous avez vaincu \"Le Concierge\" sans prendre le moindre coup !", null);
+                return Lang.t.get("Vous avez vaincu \"Le Concierge\" sans prendre le moindre coup !",null);
             case FIGHT_BEAT_BEHOLDER_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "Vous avez vaincu \"Conjonctivius\" sans prendre le moindre coup !", null);
+                return Lang.t.get("Vous avez vaincu \"Conjonctivius\" sans prendre le moindre coup !",null);
             case FIGHT_BEAT_BERSERK_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "Vous avez battu la Gardienne du Temps sans prendre le moindre coup !", null);
+                return Lang.t.get("Vous avez battu la Gardienne du Temps sans prendre le moindre coup !",null);
             case FIGHT_BEAT_KINGSHAND_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "Vous avez battu La Main du Roi sans prendre le moindre coup !", null);
+                return Lang.t.get("Vous avez battu La Main du Roi sans prendre le moindre coup !",null);
             case EQUIP_UNLOCK_10_WEAPONS:
-                return GetText.inlineL113(Lang.t, "Vous avez débloqué 10 armes !", null);
+                return Lang.t.get("Vous avez débloqué 10 armes !",null);
             case EQUIP_UNLOCK_10_ACTIVES:
-                return GetText.inlineL113(Lang.t, "Vous avez débloqué 10 actifs !", null);
+                return Lang.t.get("Vous avez débloqué 10 actifs !",null);
             case EQUIP_ENDGAME_YOLO:
-                return GetText.inlineL113(Lang.t, "Vous avez terminé le jeu avec \"l'Ygdar Orus Li Ox\" en votre possession !", null);
+                return Lang.t.get("Vous avez terminé le jeu avec \"l'Ygdar Orus Li Ox\" en votre possession !",null);
             case EQUIP_ENDGAME_CURSEDSWORD:
-                return GetText.inlineL113(Lang.t, "Vous avez terminé le jeu avec l'Épée Maudite en votre possession !", null);
+                return Lang.t.get("Vous avez terminé le jeu avec l'Épée Maudite en votre possession !",null);
             case EXPLO_GETBOSSRUNE_FIRST:
-                return GetText.inlineL113(Lang.t, "Vous avez absorbé votre première Cellule Souche de Boss !", null);
+                return Lang.t.get("Vous avez absorbé votre première Cellule Souche de Boss !",null);
             case EXPLO_GETBOSSRUNE_SECOND:
-                return GetText.inlineL113(Lang.t, "Vous avez absorbé votre deuxième Cellule Souche de Boss !", null);
+                return Lang.t.get("Vous avez absorbé votre deuxième Cellule Souche de Boss !",null);
             case EXPLO_GETBOSSRUNE_THIRD:
-                return GetText.inlineL113(Lang.t, "Vous avez absorbé votre troisième Cellule Souche de Boss !", null);
+                return Lang.t.get("Vous avez absorbé votre troisième Cellule Souche de Boss !",null);
             case EXPLO_GETBOSSRUNE_FOURTH:
-                return GetText.inlineL113(Lang.t, "Vous avez absorbé votre quatrième Cellule Souche de Boss", null);
+                return Lang.t.get("Vous avez absorbé votre quatrième Cellule Souche de Boss",null);
             case FEAT_ENDGAME_BOSSRUNE_1:
-                return GetText.inlineL113(Lang.t, "Vous avez terminé le jeu avec une Cellule Souche de Boss d'inoculée !", null);
+                return Lang.t.get("Vous avez terminé le jeu avec une Cellule Souche de Boss d'inoculée !",null);
             case FEAT_ENDGAME_BOSSRUNE_2:
-                return GetText.inlineL113(Lang.t, "Vous avez terminé le jeu avec deux Cellules Souches de Boss d'inoculées !", null);
+                return Lang.t.get("Vous avez terminé le jeu avec deux Cellules Souches de Boss d'inoculées !",null);
             case FEAT_ENDGAME_BOSSRUNE_3:
-                return GetText.inlineL113(Lang.t, "Vous avez terminé le jeu avec trois Cellules Souches de Boss d'inoculées !", null);
+                return Lang.t.get("Vous avez terminé le jeu avec trois Cellules Souches de Boss d'inoculées !",null);
             case FEAT_ENDGAME_BOSSRUNE_4:
-                return GetText.inlineL113(Lang.t, "Vous avez terminé le jeu avec quatre Cellules Souches de Boss d'inoculées", null);
+                return Lang.t.get("Vous avez terminé le jeu avec quatre Cellules Souches de Boss d'inoculées",null);
             case BIOME_REACHED_BEHOLDERPIT:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint la Crypte Nauséabonde pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint la Crypte Nauséabonde pour la première fois !",null);
             case EXPLO_GETBOSSRUNE_FIFTH:
-                return GetText.inlineL113(Lang.t, "Vous avez absorbé votre cinquième Cellule Souche de Boss", null);
+                return Lang.t.get("Vous avez absorbé votre cinquième Cellule Souche de Boss",null);
             case FIGHT_BEAT_GIANT:
-                return GetText.inlineL113(Lang.t, "Vous avez battu Gigantus !", null);
+                return Lang.t.get("Vous avez battu Gigantus !",null);
             case FIGHT_BEAT_COLLECTOR:
-                return GetText.inlineL113(Lang.t, "Vous avez battu le Collector !", null);
+                return Lang.t.get("Vous avez battu le Collector !",null);
             case BIOME_REACHED_CAVERN:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint la Caverne pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint la Caverne pour la première fois !",null);
             case BIOME_REACHED_ASTROLAB:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint l'Astrolab pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint l'Astrolab pour la première fois !",null);
             case BIOME_REACHED_GIANT:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint le Repaire du Gardien pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint le Repaire du Gardien pour la première fois !",null);
             case BIOME_REACHED_OBSERVATORY:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint l'Observatoire pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint l'Observatoire pour la première fois !",null);
             case FEAT_ENDGAME_BOSSRUNE_5:
-                return GetText.inlineL113(Lang.t, "Vous avez terminé le jeu avec cinq Cellules Souches de Boss d'inoculées", null);
+                return Lang.t.get("Vous avez terminé le jeu avec cinq Cellules Souches de Boss d'inoculées",null);
             case FIGHT_BEAT_GIANT_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "Vous avez vaincu Gigantus sans prendre le moindre coup !", null);
+                return Lang.t.get("Vous avez vaincu Gigantus sans prendre le moindre coup !",null);
             case FIGHT_BEAT_COLLECTOR_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "Vous avez vaincu le Collecteur sans prendre le moindre coup !", null);
+                return Lang.t.get("Vous avez vaincu le Collecteur sans prendre le moindre coup !",null);
             case FIGHT_BEAT_MAMATICK:
-                return GetText.inlineL113(Lang.t, "Vous avez vaincu Maman Tique !", null);
+                return Lang.t.get("Vous avez vaincu Maman Tique !",null);
             case FIGHT_BEAT_MAMATICK_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "Vous avez vaincu Maman Tique sans prendre le moindre coup !", null);
+                return Lang.t.get("Vous avez vaincu Maman Tique sans prendre le moindre coup !",null);
             case FEAT_ENDGAME_NOKILL_MUSHROOM_BOI:
-                return GetText.inlineL113(Lang.t, "Vous avez terminé le jeu sans sacrifier le Compagnon Champignon une seule fois !", null);
+                return Lang.t.get("Vous avez terminé le jeu sans sacrifier le Compagnon Champignon une seule fois !",null);
             case FEAT_EXPLODE_MUSHROOM_BOI:
-                return GetText.inlineL113(Lang.t, "Sacrifier le Compagnon Champignon.", null);
+                return Lang.t.get("Sacrifier le Compagnon Champignon.",null);
             case FEAT_SACRIFICE_MUSHROOM_BOI:
-                return GetText.inlineL113(Lang.t, "Apaiser la colère de Maman Tique.", null);
+                return Lang.t.get("Apaiser la colère de Maman Tique.",null);
             case FEAT_PRISON_NOBREAK_DOOR:
-                return GetText.inlineL113(Lang.t, "Terminer le premier niveau sans briser de porte.", null);
+                return Lang.t.get("Terminer le premier niveau sans briser de porte.",null);
             case BIOME_REACHED_GREENHOUSE:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint la Serre pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint la Serre pour la première fois !",null);
             case BIOME_REACHED_SWAMP:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint le Marais des Fugitifs pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint le Marais des Fugitifs pour la première fois !",null);
             case BIOME_REACHED_SWAMPHEART:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint la Tanière pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint la Tanière pour la première fois !",null);
             case BIOME_REACHED_PRISONCORRUPT:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint la Prison Corrompue pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint la Prison Corrompue pour la première fois !",null);
             case BIOME_REACHED_DISTILLERY:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint la Distillerie pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint la Distillerie pour la première fois !",null);
             case FEAT_FINISHLEVEL_NOLAUNCHER:
-                return GetText.inlineL113(Lang.t, "Vous avez terminé la Distillerie sans utiliser le Lance-Tonneaux !", null);
+                return Lang.t.get("Vous avez terminé la Distillerie sans utiliser le Lance-Tonneaux !",null);
             case FEAT_KILLWITH_BARREL:
-                return GetText.inlineL113(Lang.t, "Vous avez tué un Travailleur Infecté avec son propre tonneau !", null);
+                return Lang.t.get("Vous avez tué un Travailleur Infecté avec son propre tonneau !",null);
             case BIOME_REACHED_GARDENER:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint le Jardin Royal pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint le Jardin Royal pour la première fois !",null);
             case BIOME_REACHED_CLIFF:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint la Falaise pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint la Falaise pour la première fois !",null);
             case BIOME_REACHED_TUMULUS:
-                return GetText.inlineL113(Lang.t, "Vous avez atteint le Tumulus pour la première fois !", null);
+                return Lang.t.get("Vous avez atteint le Tumulus pour la première fois !",null);
             case FIGHT_BEAT_GARDENER_NOBOUNCE:
-                return GetText.inlineL113(Lang.t, "Vous avez vaincu le Jardinier sans utiliser de champignon !", null);
+                return Lang.t.get("Vous avez vaincu le Jardinier sans utiliser de champignon !",null);
             case FIGHT_BEAT_GARDENER:
-                return GetText.inlineL113(Lang.t, "Vous avez vaincu le Jardinier !", null);
+                return Lang.t.get("Vous avez vaincu le Jardinier !",null);
             case FIGHT_BEAT_GARDENER_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "Vous avez vaincu le Jardinier sans prendre le moindre coup !", null);
+                return Lang.t.get("Vous avez vaincu le Jardinier sans prendre le moindre coup !",null);
             case FEAT_NECROMANT_REVIVE_3_MOBS:
-                return GetText.inlineL113(Lang.t, "Vous avez laissé le Necromant ressusciter 3 ennemis", null);
+                return Lang.t.get("Vous avez laissé le Necromant ressusciter 3 ennemis",null);
             case FEAT_FLYINGSWORD_JEALOUSY:
-                return GetText.inlineL113(Lang.t, "Sacrifier un pet avec l'épée volante", null);
+                return Lang.t.get("Sacrifier un pet avec l'épée volante",null);
             case FEAT_LIGHTNING_WATER_KILL:
-                return GetText.inlineL113(Lang.t, "Tuer un ennemi par électrocution dans l'eau", null);
+                return Lang.t.get("Tuer un ennemi par électrocution dans l'eau",null);
             case FEAT_COMBO_SICKLES:
-                return GetText.inlineL113(Lang.t, "Vous avez fait un combo avec les serpes", null);
+                return Lang.t.get("Vous avez fait un combo avec les serpes",null);
             case FEAT_PENDULO_TRAP_KILL:
-                return GetText.inlineL113(Lang.t, "Vous avez tué un ennemi grâce à un piège", null);
+                return Lang.t.get("Vous avez tué un ennemi grâce à un piège",null);
             case FEAT_COSTUME_REQUIRED:
-                return GetText.inlineL113(Lang.t, "Vous vous êtes bien sapés", null);
+                return Lang.t.get("Vous vous êtes bien sapés",null);
             case BIOME_REACHED_SHIPWRECK:
-                return GetText.inlineL113(Lang.t, "Reach the Shipwreck for the first time! || Achievement desc", null);
+                return Lang.t.get("Reach the Shipwreck for the first time! || Achievement desc",null);
             case BIOME_REACHED_LIGHTHOUSE:
-                return GetText.inlineL113(Lang.t, "Reach the Lighthouse for the first time!", null);
+                return Lang.t.get("Reach the Lighthouse for the first time!",null);
             case BIOME_REACHED_QUEENARENA:
-                return GetText.inlineL113(Lang.t, "Reach the Crown for the first time!", null);
+                return Lang.t.get("Reach the Crown for the first time!",null);
             case FIGHT_BEAT_QUEEN:
-                return GetText.inlineL113(Lang.t, "You beat the Queen!", null);
+                return Lang.t.get("You beat the Queen!",null);
             case FIGHT_BEAT_QUEEN_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "You beat the Queen without taking a single hit!", null);
+                return Lang.t.get("You beat the Queen without taking a single hit!",null);
             case FIGHT_BEAT_QUEEN_FALL:
-                return GetText.inlineL113(Lang.t, "Beat the Queen by pushing her into the void", null);
+                return Lang.t.get("Beat the Queen by pushing her into the void",null);
             case FIGHT_BEAT_QUEEN_CARDS:
-                return GetText.inlineL113(Lang.t, "Beat the Queen with the Killing Deck", null);
+                return Lang.t.get("Beat the Queen with the Killing Deck",null);
             case FIGHT_BEAT_QUEEN_COSTUME:
-                return GetText.inlineL113(Lang.t, "Beat the Queen with a Queen outfit", null);
+                return Lang.t.get("Beat the Queen with a Queen outfit",null);
             case FEAT_STAPHY_EVOLVE:
-                return GetText.inlineL113(Lang.t, "Get the Leghugger to evolve", null);
+                return Lang.t.get("Get the Leghugger to evolve",null);
             case FEAT_KILL_PIRATE_CANNON:
-                return GetText.inlineL113(Lang.t, "Kill a Pirate Captain with the Scavenged Bombard", null);
+                return Lang.t.get("Kill a Pirate Captain with the Scavenged Bombard",null);
             case FEAT_WRECKINGBALL_STRIKE:
-                return GetText.inlineL113(Lang.t, "Kill five enemies with a single throw and recall of the Wrecking Ball", null);
+                return Lang.t.get("Kill five enemies with a single throw and recall of the Wrecking Ball",null);
             case FEAT_HANDHOOK_SPIKES:
-                return GetText.inlineL113(Lang.t, "Throw an enemy into spikes using the Hand Hook", null);
+                return Lang.t.get("Throw an enemy into spikes using the Hand Hook",null);
             case FEAT_SHARK_WATER:
-                return GetText.inlineL113(Lang.t, "Help the shark get back to the water", null);
+                return Lang.t.get("Help the shark get back to the water",null);
             case FEAT_SERVANT_COSTUME:
-                return GetText.inlineL113(Lang.t, "Finish the Lighthouse while wearing a Servant outfit", null);
+                return Lang.t.get("Finish the Lighthouse while wearing a Servant outfit",null);
             case FEAT_TWO_PETS:
-                return GetText.inlineL113(Lang.t, "Have 2 pets active at the same time", null);
+                return Lang.t.get("Have 2 pets active at the same time",null);
             case FEAT_STAPHY_KILL_STAPHY:
-                return GetText.inlineL113(Lang.t, "Get the Leghugger to kill an Armored Shrimp", null);
+                return Lang.t.get("Get the Leghugger to kill an Armored Shrimp",null);
             case FIGHT_BEAT_AMAZONS:
-                return GetText.inlineL113(Lang.t, "You finished the Lighthouse!", null);
+                return Lang.t.get("You finished the Lighthouse!",null);
             case FIGHT_BEAT_AMAZONS_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "You finished the Lighthouse without taking any damage!", null);
+                return Lang.t.get("You finished the Lighthouse without taking any damage!",null);
             case BIOME_REACHED_BANK:
-                return GetText.inlineL113(Lang.t, "U28_ACHIEV_DESC_BIOME_REACHED_BANK", null);
+                return Lang.t.get("U28_ACHIEV_DESC_BIOME_REACHED_BANK",null);
             case FEAT_DEBT:
-                return GetText.inlineL113(Lang.t, "U28_ACHIEV_DESC_FEAT_DEBT", null);
+                return Lang.t.get("U28_ACHIEV_DESC_FEAT_DEBT",null);
             case FIGHT_BEAT_MIMIC:
-                return GetText.inlineL113(Lang.t, "U28_ACHIEV_DESC_FIGHT_BEAT_MIMIC", null);
+                return Lang.t.get("U28_ACHIEV_DESC_FIGHT_BEAT_MIMIC",null);
             case BIOME_REACHED_PGARDEN:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_DESC_BIOME_REACHED_PGARDEN", null);
+                return Lang.t.get("DLCP_ACHIEV_DESC_BIOME_REACHED_PGARDEN",null);
             case BIOME_REACHED_PCASTLE:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_DESC_BIOME_REACHED_PCASTLE", null);
+                return Lang.t.get("DLCP_ACHIEV_DESC_BIOME_REACHED_PCASTLE",null);
             case BIOME_REACHED_DEATH:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_DESC_BIOME_REACHED_DEATH", null);
+                return Lang.t.get("DLCP_ACHIEV_DESC_BIOME_REACHED_DEATH",null);
             case BIOME_REACHED_DOOKU:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_DESC_BIOME_REACHED_DOOKU", null);
+                return Lang.t.get("DLCP_ACHIEV_DESC_BIOME_REACHED_DOOKU",null);
             case FIGHT_BEAT_DEATH:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_DESC_FIGHT_BEAT_DEATH", null);
+                return Lang.t.get("DLCP_ACHIEV_DESC_FIGHT_BEAT_DEATH",null);
             case FIGHT_BEAT_DEATH_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_DESC_FIGHT_BEAT_DEATH_NODAMAGE", null);
+                return Lang.t.get("DLCP_ACHIEV_DESC_FIGHT_BEAT_DEATH_NODAMAGE",null);
             case FIGHT_BEAT_DOOKU:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_DESC_FIGHT_BEAT_DOOKU", null);
+                return Lang.t.get("DLCP_ACHIEV_DESC_FIGHT_BEAT_DOOKU",null);
             case FIGHT_BEAT_DOOKU_BEAST:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_DESC_FIGHT_BEAT_DOOKU_BEAST", null);
+                return Lang.t.get("DLCP_ACHIEV_DESC_FIGHT_BEAT_DOOKU_BEAST",null);
             case FIGHT_BEAT_DOOKU_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_DESC_FIGHT_BEAT_DOOKU_NO_DAMAGE", null);
+                return Lang.t.get("DLCP_ACHIEV_DESC_FIGHT_BEAT_DOOKU_NO_DAMAGE",null);
             case FEAT_CAT_KILL_DEATH:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_DESC_FEAT_CAT_KILL_DEATH", null);
+                return Lang.t.get("DLCP_ACHIEV_DESC_FEAT_CAT_KILL_DEATH",null);
             case FEAT_AXE_KILL_WWOLF:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_DESC_FEAT_AXE_KILL_WWOLF", null);
+                return Lang.t.get("DLCP_ACHIEV_DESC_FEAT_AXE_KILL_WWOLF",null);
             case FEAT_VKILLER_KILL_DOOKU:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_DESC_FEAT_VKILLER_KILL_DOOKU", null);
+                return Lang.t.get("DLCP_ACHIEV_DESC_FEAT_VKILLER_KILL_DOOKU",null);
             case FEAT_BIBLE_MULTI_HIT:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_DESC_FEAT_BIBLE_MULTI_HIT", null);
+                return Lang.t.get("DLCP_ACHIEV_DESC_FEAT_BIBLE_MULTI_HIT",null);
             default:
                 return null;
         }
@@ -612,249 +612,249 @@ class Lang {
     public static function getAchievementName(id: EAchievement): String {
         switch (id) {
             case BIOME_REACHED_COURTYARD:
-                return GetText.inlineL113(Lang.t, "L'air frais a du bon", null);
+                return Lang.t.get("L'air frais a du bon",null);
             case BIOME_REACHED_PRISONROOF:
-                return GetText.inlineL113(Lang.t, "Une vue magnifique", null);
+                return Lang.t.get("Une vue magnifique",null);
             case BIOME_REACHED_BRIDGE:
-                return GetText.inlineL113(Lang.t, "Un moment de répit... ?", null);
+                return Lang.t.get("Un moment de répit... ?",null);
             case BIOME_REACHED_OSSUARY:
-                return GetText.inlineL113(Lang.t, "Comme une odeur de chair brulée", null);
+                return Lang.t.get("Comme une odeur de chair brulée",null);
             case BIOME_REACHED_PRISONDEPTH:
-                return GetText.inlineL113(Lang.t, "Des geoliers peu commode...", null);
+                return Lang.t.get("Des geoliers peu commode...",null);
             case BIOME_REACHED_SEWERS:
-                return GetText.inlineL113(Lang.t, "Pas besoin de plombier italien", null);
+                return Lang.t.get("Pas besoin de plombier italien",null);
             case BIOME_REACHED_SEWERSDEPTH:
-                return GetText.inlineL113(Lang.t, "Attention aux mycoses...", null);
+                return Lang.t.get("Attention aux mycoses...",null);
             case BIOME_REACHED_STILTVILLAGE:
-                return GetText.inlineL113(Lang.t, "Il est frais mon poisson !", null);
+                return Lang.t.get("Il est frais mon poisson !",null);
             case BIOME_REACHED_CEMETERY:
-                return GetText.inlineL113(Lang.t, "Vous auriez pu ramener des fleurs...", null);
+                return Lang.t.get("Vous auriez pu ramener des fleurs...",null);
             case BIOME_REACHED_CRYPT:
-                return GetText.inlineL113(Lang.t, "Peur du noir ?", null);
+                return Lang.t.get("Peur du noir ?",null);
             case BIOME_REACHED_CLOCKTOWER:
-                return GetText.inlineL113(Lang.t, "Tic... Tac...", null);
+                return Lang.t.get("Tic... Tac...",null);
             case BIOME_REACHED_TOPCLOCKTOWER:
-                return GetText.inlineL113(Lang.t, "Bataille au sommet", null);
+                return Lang.t.get("Bataille au sommet",null);
             case BIOME_REACHED_ANCIENTTEMPLE:
-                return GetText.inlineL113(Lang.t, "Pas le temps pour l'archéologie", null);
+                return Lang.t.get("Pas le temps pour l'archéologie",null);
             case BIOME_REACHED_CASTLE:
-                return GetText.inlineL113(Lang.t, "Prière de ne pas abîmer le marbre", null);
+                return Lang.t.get("Prière de ne pas abîmer le marbre",null);
             case BIOME_REACHED_THRONE:
-                return GetText.inlineL113(Lang.t, "Ployer le genou ? JAMAIS !", null);
+                return Lang.t.get("Ployer le genou ? JAMAIS !",null);
             case EXPLO_GETRUNE_VINE:
-                return GetText.inlineL113(Lang.t, "Fini les chatouillis !", null);
+                return Lang.t.get("Fini les chatouillis !",null);
             case EXPLO_GETRUNE_SCORING:
-                return GetText.inlineL113(Lang.t, "Fini la procrastination !", null);
+                return Lang.t.get("Fini la procrastination !",null);
             case EXPLO_GETRUNE_TELEPORT:
-                return GetText.inlineL113(Lang.t, "Fini le frottage !", null);
+                return Lang.t.get("Fini le frottage !",null);
             case EXPLO_GETRUNE_BREAKGROUND:
-                return GetText.inlineL113(Lang.t, "Fini la délicatesse !", null);
+                return Lang.t.get("Fini la délicatesse !",null);
             case EXPLO_GETRUNE_WALLGRAB:
-                return GetText.inlineL113(Lang.t, "Fini la pesanteur !", null);
+                return Lang.t.get("Fini la pesanteur !",null);
             case EXPLO_FIRST_TIMEDDOOR:
-                return GetText.inlineL113(Lang.t, "Rapide !", null);
+                return Lang.t.get("Rapide !",null);
             case EXPLO_FIRST_RIFTCHALLENGE:
-                return GetText.inlineL113(Lang.t, "Ca n'était pas si difficile que ça, si ?", null);
+                return Lang.t.get("Ca n'était pas si difficile que ça, si ?",null);
             case EXPLO_FIRST_SECRETZONE:
-                return GetText.inlineL113(Lang.t, "Fin limier", null);
+                return Lang.t.get("Fin limier",null);
             case FEAT_KILLWITH_ELEVATOR:
-                return GetText.inlineL113(Lang.t, "Attention à la fermeture des portes...", null);
+                return Lang.t.get("Attention à la fermeture des portes...",null);
             case FEAT_KILLYOURSELF_ELEVATOR:
-                return GetText.inlineL113(Lang.t, "La mort vient d'en haut", null);
+                return Lang.t.get("La mort vient d'en haut",null);
             case FEAT_KILLYOURSELF_NOPE:
-                return GetText.inlineL113(Lang.t, "Ah ah, pas cette fois !", null);
+                return Lang.t.get("Ah ah, pas cette fois !",null);
             case FEAT_DEATH_LOST_100_CELLS:
-                return GetText.inlineL113(Lang.t, "Quel gâchis...", null);
+                return Lang.t.get("Quel gâchis...",null);
             case FEAT_DIVE_SPIKES:
-                return GetText.inlineL113(Lang.t, "On l'a tous fait une fois...", null);
+                return Lang.t.get("On l'a tous fait une fois...",null);
             case FEAT_ENDGAME_STARTWEAPON:
-                return GetText.inlineL113(Lang.t, "Bah quoi, elles ne sont pas si mal, ces armes...", null);
+                return Lang.t.get("Bah quoi, elles ne sont pas si mal, ces armes...",null);
             case FEAT_SURVIVE_CURSE:
-                return GetText.inlineL113(Lang.t, "Péché absous", null);
+                return Lang.t.get("Péché absous",null);
             case FEAT_COMPLETE_1_DAILYRUN:
-                return GetText.inlineL113(Lang.t, "Toujours plus fort, toujours plus vite.", null);
+                return Lang.t.get("Toujours plus fort, toujours plus vite.",null);
             case FIGHT_BEAT_100_ELITES:
-                return GetText.inlineL113(Lang.t, "Même pas peur !", null);
+                return Lang.t.get("Même pas peur !",null);
             case FIGHT_BEAT_BEHEMOTH:
-                return GetText.inlineL113(Lang.t, "Fat & Furious", null);
+                return Lang.t.get("Fat & Furious",null);
             case FIGHT_BEAT_BEHOLDER:
-                return GetText.inlineL113(Lang.t, "T'as pas un truc dans l'oeil ?", null);
+                return Lang.t.get("T'as pas un truc dans l'oeil ?",null);
             case FIGHT_BEAT_BERSERK:
-                return GetText.inlineL113(Lang.t, "Fine lame", null);
+                return Lang.t.get("Fine lame",null);
             case FIGHT_BEAT_KINGSHAND:
-                return GetText.inlineL113(Lang.t, "Le dernier rempart tombe...", null);
+                return Lang.t.get("Le dernier rempart tombe...",null);
             case FIGHT_BEAT_BEHEMOTH_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "Vite fait, bien fait", null);
+                return Lang.t.get("Vite fait, bien fait",null);
             case FIGHT_BEAT_BEHOLDER_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "Avoir le compas dans l'oeil", null);
+                return Lang.t.get("Avoir le compas dans l'oeil",null);
             case FIGHT_BEAT_BERSERK_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "Tel est pris...", null);
+                return Lang.t.get("Tel est pris...",null);
             case FIGHT_BEAT_KINGSHAND_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "Terminé en un tour de main, ah ah !", null);
+                return Lang.t.get("Terminé en un tour de main, ah ah !",null);
             case EQUIP_UNLOCK_10_WEAPONS:
-                return GetText.inlineL113(Lang.t, "Slash ! Slash !", null);
+                return Lang.t.get("Slash ! Slash !",null);
             case EQUIP_UNLOCK_10_ACTIVES:
-                return GetText.inlineL113(Lang.t, "Bien équipé !", null);
+                return Lang.t.get("Bien équipé !",null);
             case EQUIP_ENDGAME_YOLO:
-                return GetText.inlineL113(Lang.t, "Jamais tombé au combat", null);
+                return Lang.t.get("Jamais tombé au combat",null);
             case EQUIP_ENDGAME_CURSEDSWORD:
-                return GetText.inlineL113(Lang.t, "J'aime vivre dangereusement", null);
+                return Lang.t.get("J'aime vivre dangereusement",null);
             case EXPLO_GETBOSSRUNE_FIRST:
-                return GetText.inlineL113(Lang.t, "Extraction chirurgicale", null);
+                return Lang.t.get("Extraction chirurgicale",null);
             case EXPLO_GETBOSSRUNE_SECOND:
-                return GetText.inlineL113(Lang.t, "Extraction d'une main de maître", null);
+                return Lang.t.get("Extraction d'une main de maître",null);
             case EXPLO_GETBOSSRUNE_THIRD:
-                return GetText.inlineL113(Lang.t, "Extraction d'une rare précision", null);
+                return Lang.t.get("Extraction d'une rare précision",null);
             case EXPLO_GETBOSSRUNE_FOURTH:
-                return GetText.inlineL113(Lang.t, "Extraction fine", null);
+                return Lang.t.get("Extraction fine",null);
             case FEAT_ENDGAME_BOSSRUNE_1:
-                return GetText.inlineL113(Lang.t, "Les choses sérieuses commencent...", null);
+                return Lang.t.get("Les choses sérieuses commencent...",null);
             case FEAT_ENDGAME_BOSSRUNE_2:
-                return GetText.inlineL113(Lang.t, "A vaincre sans péril...", null);
+                return Lang.t.get("A vaincre sans péril...",null);
             case FEAT_ENDGAME_BOSSRUNE_3:
-                return GetText.inlineL113(Lang.t, "Harder Better Faster Stronger", null);
+                return Lang.t.get("Harder Better Faster Stronger",null);
             case FEAT_ENDGAME_BOSSRUNE_4:
-                return GetText.inlineL113(Lang.t, "Allez, on s'accroche !", null);
+                return Lang.t.get("Allez, on s'accroche !",null);
             case BIOME_REACHED_BEHOLDERPIT:
-                return GetText.inlineL113(Lang.t, "Même les rats n'y vont plus...", null);
+                return Lang.t.get("Même les rats n'y vont plus...",null);
             case EXPLO_GETBOSSRUNE_FIFTH:
-                return GetText.inlineL113(Lang.t, "Extraction parfaite", null);
+                return Lang.t.get("Extraction parfaite",null);
             case FIGHT_BEAT_GIANT:
-                return GetText.inlineL113(Lang.t, "Ce n'est pas la taille qui compte", null);
+                return Lang.t.get("Ce n'est pas la taille qui compte",null);
             case FIGHT_BEAT_COLLECTOR:
-                return GetText.inlineL113(Lang.t, "Je mets les pieds où je veux...", null);
+                return Lang.t.get("Je mets les pieds où je veux...",null);
             case BIOME_REACHED_CAVERN:
-                return GetText.inlineL113(Lang.t, "Toi, tu creuses", null);
+                return Lang.t.get("Toi, tu creuses",null);
             case BIOME_REACHED_ASTROLAB:
-                return GetText.inlineL113(Lang.t, "Attention à la chute...", null);
+                return Lang.t.get("Attention à la chute...",null);
             case BIOME_REACHED_GIANT:
-                return GetText.inlineL113(Lang.t, "Chaud devant !", null);
+                return Lang.t.get("Chaud devant !",null);
             case BIOME_REACHED_OBSERVATORY:
-                return GetText.inlineL113(Lang.t, "La tête dans les étoiles", null);
+                return Lang.t.get("La tête dans les étoiles",null);
             case FEAT_ENDGAME_BOSSRUNE_5:
-                return GetText.inlineL113(Lang.t, "Bravo, tout simplement, bravo.", null);
+                return Lang.t.get("Bravo, tout simplement, bravo.",null);
             case FIGHT_BEAT_GIANT_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "C'est l'histoire de David...", null);
+                return Lang.t.get("C'est l'histoire de David...",null);
             case FIGHT_BEAT_COLLECTOR_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "Plus rien à collecter...", null);
+                return Lang.t.get("Plus rien à collecter...",null);
             case FIGHT_BEAT_MAMATICK:
-                return GetText.inlineL113(Lang.t, "Je t'ai à l'oeil ...", null);
+                return Lang.t.get("Je t'ai à l'oeil ...",null);
             case FIGHT_BEAT_MAMATICK_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "Fini de me pomper l'air!", null);
+                return Lang.t.get("Fini de me pomper l'air!",null);
             case FEAT_ENDGAME_NOKILL_MUSHROOM_BOI:
-                return GetText.inlineL113(Lang.t, "C'est qui le plus beau des champignons?", null);
+                return Lang.t.get("C'est qui le plus beau des champignons?",null);
             case FEAT_EXPLODE_MUSHROOM_BOI:
-                return GetText.inlineL113(Lang.t, "Une place de choix en enfer", null);
+                return Lang.t.get("Une place de choix en enfer",null);
             case FEAT_SACRIFICE_MUSHROOM_BOI:
-                return GetText.inlineL113(Lang.t, "Pacte avec le diable", null);
+                return Lang.t.get("Pacte avec le diable",null);
             case FEAT_PRISON_NOBREAK_DOOR:
-                return GetText.inlineL113(Lang.t, "Gentleman", null);
+                return Lang.t.get("Gentleman",null);
             case BIOME_REACHED_GREENHOUSE:
-                return GetText.inlineL113(Lang.t, "Va jouer dehors !", null);
+                return Lang.t.get("Va jouer dehors !",null);
             case BIOME_REACHED_SWAMP:
-                return GetText.inlineL113(Lang.t, "Il est moche, il est puant, mais c'est leur marais !", null);
+                return Lang.t.get("Il est moche, il est puant, mais c'est leur marais !",null);
             case BIOME_REACHED_SWAMPHEART:
-                return GetText.inlineL113(Lang.t, "Dans la vase jusqu'aux genoux ...", null);
+                return Lang.t.get("Dans la vase jusqu'aux genoux ...",null);
             case BIOME_REACHED_PRISONCORRUPT:
-                return GetText.inlineL113(Lang.t, "Ne. Touche. A. Rien!", null);
+                return Lang.t.get("Ne. Touche. A. Rien!",null);
             case BIOME_REACHED_DISTILLERY:
-                return GetText.inlineL113(Lang.t, "Santé !", null);
+                return Lang.t.get("Santé !",null);
             case FEAT_FINISHLEVEL_NOLAUNCHER:
-                return GetText.inlineL113(Lang.t, "Sapeur né", null);
+                return Lang.t.get("Sapeur né",null);
             case FEAT_KILLWITH_BARREL:
-                return GetText.inlineL113(Lang.t, "Retour à l'envoyeur", null);
+                return Lang.t.get("Retour à l'envoyeur",null);
             case BIOME_REACHED_GARDENER:
-                return GetText.inlineL113(Lang.t, "Qui est entré dans mon mausolée ?!", null);
+                return Lang.t.get("Qui est entré dans mon mausolée ?!",null);
             case BIOME_REACHED_CLIFF:
-                return GetText.inlineL113(Lang.t, "Attention à la marche", null);
+                return Lang.t.get("Attention à la marche",null);
             case BIOME_REACHED_TUMULUS:
-                return GetText.inlineL113(Lang.t, "Croa Croa !", null);
+                return Lang.t.get("Croa Croa !",null);
             case FIGHT_BEAT_GARDENER_NOBOUNCE:
-                return GetText.inlineL113(Lang.t, "Boing non merci !", null);
+                return Lang.t.get("Boing non merci !",null);
             case FIGHT_BEAT_GARDENER:
-                return GetText.inlineL113(Lang.t, "L'arroseur arrosé", null);
+                return Lang.t.get("L'arroseur arrosé",null);
             case FIGHT_BEAT_GARDENER_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "La main verte", null);
+                return Lang.t.get("La main verte",null);
             case FEAT_NECROMANT_REVIVE_3_MOBS:
-                return GetText.inlineL113(Lang.t, "Premiers soins", null);
+                return Lang.t.get("Premiers soins",null);
             case FEAT_FLYINGSWORD_JEALOUSY:
-                return GetText.inlineL113(Lang.t, "Moi jaloux ?", null);
+                return Lang.t.get("Moi jaloux ?",null);
             case FEAT_LIGHTNING_WATER_KILL:
-                return GetText.inlineL113(Lang.t, "A là CloClo", null);
+                return Lang.t.get("A là CloClo",null);
             case FEAT_COMBO_SICKLES:
-                return GetText.inlineL113(Lang.t, "Combo Sickles", null);
+                return Lang.t.get("Combo Sickles",null);
             case FEAT_PENDULO_TRAP_KILL:
-                return GetText.inlineL113(Lang.t, "Pris au piège", null);
+                return Lang.t.get("Pris au piège",null);
             case FEAT_COSTUME_REQUIRED:
-                return GetText.inlineL113(Lang.t, "Nous vous attendions...", null);
+                return Lang.t.get("Nous vous attendions...",null);
             case BIOME_REACHED_SHIPWRECK:
-                return GetText.inlineL113(Lang.t, "Iceberg right ahead!", null);
+                return Lang.t.get("Iceberg right ahead!",null);
             case BIOME_REACHED_LIGHTHOUSE:
-                return GetText.inlineL113(Lang.t, "8th wonder", null);
+                return Lang.t.get("8th wonder",null);
             case BIOME_REACHED_QUEENARENA:
-                return GetText.inlineL113(Lang.t, "A sparkle in the night", null);
+                return Lang.t.get("A sparkle in the night",null);
             case FIGHT_BEAT_QUEEN:
-                return GetText.inlineL113(Lang.t, "Her Majesty", null);
+                return Lang.t.get("Her Majesty",null);
             case FIGHT_BEAT_QUEEN_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "Lilibet", null);
+                return Lang.t.get("Lilibet",null);
             case FIGHT_BEAT_QUEEN_FALL:
-                return GetText.inlineL113(Lang.t, "Long live the Queen", null);
+                return Lang.t.get("Long live the Queen",null);
             case FIGHT_BEAT_QUEEN_CARDS:
-                return GetText.inlineL113(Lang.t, "Full house", null);
+                return Lang.t.get("Full house",null);
             case FIGHT_BEAT_QUEEN_COSTUME:
-                return GetText.inlineL113(Lang.t, "On Her Majesty's Secret Service", null);
+                return Lang.t.get("On Her Majesty's Secret Service",null);
             case FEAT_STAPHY_EVOLVE:
-                return GetText.inlineL113(Lang.t, "Oh how fast they grow!", null);
+                return Lang.t.get("Oh how fast they grow!",null);
             case FEAT_KILL_PIRATE_CANNON:
-                return GetText.inlineL113(Lang.t, "Black flag", null);
+                return Lang.t.get("Black flag",null);
             case FEAT_WRECKINGBALL_STRIKE:
-                return GetText.inlineL113(Lang.t, "Spare!", null);
+                return Lang.t.get("Spare!",null);
             case FEAT_HANDHOOK_SPIKES:
-                return GetText.inlineL113(Lang.t, "Plank walk", null);
+                return Lang.t.get("Plank walk",null);
             case FEAT_SHARK_WATER:
-                return GetText.inlineL113(Lang.t, "Put that thing back where it came from or so help me", null);
+                return Lang.t.get("Put that thing back where it came from or so help me",null);
             case FEAT_SERVANT_COSTUME:
-                return GetText.inlineL113(Lang.t, "Infiltration", null);
+                return Lang.t.get("Infiltration",null);
             case FEAT_TWO_PETS:
-                return GetText.inlineL113(Lang.t, "Herder", null);
+                return Lang.t.get("Herder",null);
             case FEAT_STAPHY_KILL_STAPHY:
-                return GetText.inlineL113(Lang.t, "You're not my family", null);
+                return Lang.t.get("You're not my family",null);
             case FIGHT_BEAT_AMAZONS:
-                return GetText.inlineL113(Lang.t, "Firefighter", null);
+                return Lang.t.get("Firefighter",null);
             case FIGHT_BEAT_AMAZONS_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "Unwavering loyalty", null);
+                return Lang.t.get("Unwavering loyalty",null);
             case BIOME_REACHED_BANK:
-                return GetText.inlineL113(Lang.t, "U28_ACHIEV_TITLE_BIOME_REACHED_BANK", null);
+                return Lang.t.get("U28_ACHIEV_TITLE_BIOME_REACHED_BANK",null);
             case FEAT_DEBT:
-                return GetText.inlineL113(Lang.t, "U28_ACHIEV_TITLE_FEAT_DEBT", null);
+                return Lang.t.get("U28_ACHIEV_TITLE_FEAT_DEBT",null);
             case FIGHT_BEAT_MIMIC:
-                return GetText.inlineL113(Lang.t, "U28_ACHIEV_TITLE_FIGHT_BEAT_MIMIC", null);
+                return Lang.t.get("U28_ACHIEV_TITLE_FIGHT_BEAT_MIMIC",null);
             case BIOME_REACHED_PGARDEN:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_TITLE_BIOME_REACHED_PGARDEN", null);
+                return Lang.t.get("DLCP_ACHIEV_TITLE_BIOME_REACHED_PGARDEN",null);
             case BIOME_REACHED_PCASTLE:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_TITLE_BIOME_REACHED_PCASTLE", null);
+                return Lang.t.get("DLCP_ACHIEV_TITLE_BIOME_REACHED_PCASTLE",null);
             case BIOME_REACHED_DEATH:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_TITLE_BIOME_REACHED_DEATH", null);
+                return Lang.t.get("DLCP_ACHIEV_TITLE_BIOME_REACHED_DEATH",null);
             case BIOME_REACHED_DOOKU:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_TITLE_BIOME_REACHED_DOOKU", null);
+                return Lang.t.get("DLCP_ACHIEV_TITLE_BIOME_REACHED_DOOKU",null);
             case FIGHT_BEAT_DEATH:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_TITLE_FIGHT_BEAT_DEATH", null);
+                return Lang.t.get("DLCP_ACHIEV_TITLE_FIGHT_BEAT_DEATH",null);
             case FIGHT_BEAT_DEATH_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_TITLE_FIGHT_BEAT_DEATH_NODAMAGE", null);
+                return Lang.t.get("DLCP_ACHIEV_TITLE_FIGHT_BEAT_DEATH_NODAMAGE",null);
             case FIGHT_BEAT_DOOKU:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_TITLE_FIGHT_BEAT_DOOKU", null);
+                return Lang.t.get("DLCP_ACHIEV_TITLE_FIGHT_BEAT_DOOKU",null);
             case FIGHT_BEAT_DOOKU_BEAST:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_TITLE_FIGHT_BEAT_DOOKU_BEAST", null);
+                return Lang.t.get("DLCP_ACHIEV_TITLE_FIGHT_BEAT_DOOKU_BEAST",null);
             case FIGHT_BEAT_DOOKU_NODAMAGE:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_TITLE_FIGHT_BEAT_DOOKU_NO_DAMAGE", null);
+                return Lang.t.get("DLCP_ACHIEV_TITLE_FIGHT_BEAT_DOOKU_NO_DAMAGE",null);
             case FEAT_CAT_KILL_DEATH:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_TITLE_FEAT_CAT_KILL_DEATH", null);
+                return Lang.t.get("DLCP_ACHIEV_TITLE_FEAT_CAT_KILL_DEATH",null);
             case FEAT_AXE_KILL_WWOLF:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_TITLE_FEAT_AXE_KILL_WWOLF", null);
+                return Lang.t.get("DLCP_ACHIEV_TITLE_FEAT_AXE_KILL_WWOLF",null);
             case FEAT_VKILLER_KILL_DOOKU:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_TITLE_FEAT_VKILLER_KILL_DOOKU", null);
+                return Lang.t.get("DLCP_ACHIEV_TITLE_FEAT_VKILLER_KILL_DOOKU",null);
             case FEAT_BIBLE_MULTI_HIT:
-                return GetText.inlineL113(Lang.t, "DLCP_ACHIEV_TITLE_FEAT_BIBLE_MULTI_HIT", null);
+                return Lang.t.get("DLCP_ACHIEV_TITLE_FEAT_BIBLE_MULTI_HIT",null);
             default:
                 return null;
         }
@@ -863,29 +863,29 @@ class Lang {
     public static function getGPModeDesc(gpMode: GameplayMod): String {
         switch (gpMode) {
             case ForcedDarkness:
-                return GetText.inlineL113(Lang.t, "OBSCURITÉ MORTELLE : le niveau est plongé dans la pénombre.", null);
+                return Lang.t.get("OBSCURITÉ MORTELLE : le niveau est plongé dans la pénombre.",null);
             case DeathBombs:
-                return GetText.inlineL113(Lang.t, "POT DE DÉPART : les ennemis lachent une bombe en mourant.", null);
+                return Lang.t.get("POT DE DÉPART : les ennemis lachent une bombe en mourant.",null);
             case ExplodingDoors:
-                return GetText.inlineL113(Lang.t, "PORTES PIÉGÉES : les portes explosent.", null);
+                return Lang.t.get("PORTES PIÉGÉES : les portes explosent.",null);
             case BloodThirst:
-                return GetText.inlineL113(Lang.t, "SOIF DE SANG : tuez des ennemis continuellement ou mourez !", null);
+                return Lang.t.get("SOIF DE SANG : tuez des ennemis continuellement ou mourez !",null);
             case FullPoison:
-                return GetText.inlineL113(Lang.t, "VENIMEUX : tous ce qui vous blesse vous empoisonne.", null);
+                return Lang.t.get("VENIMEUX : tous ce qui vous blesse vous empoisonne.",null);
             case ChickenLightning:
-                return GetText.inlineL113(Lang.t, "POULETHOR : le Poulet attaque les ennemis proches.", null);
+                return Lang.t.get("POULETHOR : le Poulet attaque les ennemis proches.",null);
             case ExtraFlyingBois:
-                return GetText.inlineL113(Lang.t, "HITCHCOCK : il y a des volatiles partout !", null);
+                return Lang.t.get("HITCHCOCK : il y a des volatiles partout !",null);
             case InvisibleMobs:
-                return GetText.inlineL113(Lang.t, "BRUMES : gare aux monstres invisibles !", null);
+                return Lang.t.get("BRUMES : gare aux monstres invisibles !",null);
             case BulletHell:
-                return GetText.inlineL113(Lang.t, "TIREURS : essayez de ne pas prendre un tir dans la tête.", null);
+                return Lang.t.get("TIREURS : essayez de ne pas prendre un tir dans la tête.",null);
             case SpikedMushrooms:
-                return GetText.inlineL113(Lang.t, "EMPALEURS : gare aux champignons...", null);
+                return Lang.t.get("EMPALEURS : gare aux champignons...",null);
             case SuperJumps:
-                return GetText.inlineL113(Lang.t, "SAUTS : vous pouvez sauter plusieurs fois en l'air", null);
+                return Lang.t.get("SAUTS : vous pouvez sauter plusieurs fois en l'air",null);
             case RandomEquipment:
-                return GetText.inlineL113(Lang.t, "ADAPTATION : L'équipement est remplacé par un autre du même type et de la couleur majoritaire à chaque niveau de transition", null);
+                return Lang.t.get("ADAPTATION : L'équipement est remplacé par un autre du même type et de la couleur majoritaire à chaque niveau de transition",null);
             default:
                 return null;
         }
@@ -895,78 +895,78 @@ class Lang {
         if (plural) {
             switch (group) {
                 case 0:
-                    return GetText.inlineL113(Lang.t, "Pièges déployables", null);
+                    return Lang.t.get("Pièges déployables",null);
                 case 1:
-                    return GetText.inlineL113(Lang.t, "Grenades", null);
+                    return Lang.t.get("Grenades",null);
                 case 2:
-                    return GetText.inlineL113(Lang.t, "Alliés", null);
+                    return Lang.t.get("Alliés",null);
                 case 3:
-                    return GetText.inlineL113(Lang.t, "Pouvoirs", null);
+                    return Lang.t.get("Pouvoirs",null);
                 case 4:
-                    return GetText.inlineL113(Lang.t, "Armes de mêlée", null);
+                    return Lang.t.get("Armes de mêlée",null);
                 case 5:
-                    return GetText.inlineL113(Lang.t, "Armes à distance", null);
+                    return Lang.t.get("Armes à distance",null);
                 case 6:
-                    return GetText.inlineL113(Lang.t, "Boucliers", null);
+                    return Lang.t.get("Boucliers",null);
                 case 7:
-                    return GetText.inlineL113(Lang.t, "Pendentifs", null);
+                    return Lang.t.get("Pendentifs",null);
                 case 8:
-                    return GetText.inlineL113(Lang.t, "Divers", null);
+                    return Lang.t.get("Divers",null);
                 case 9:
-                    return GetText.inlineL113(Lang.t, "Améliorations générales", null);
+                    return Lang.t.get("Améliorations générales",null);
                 case 10:
-                    return GetText.inlineL113(Lang.t, "Consommables", null);
+                    return Lang.t.get("Consommables",null);
                 case 11:
-                    return GetText.inlineL113(Lang.t, "Objets précieux", null);
+                    return Lang.t.get("Objets précieux",null);
                 case 12:
-                    return GetText.inlineL113(Lang.t, "Mutations", null);
+                    return Lang.t.get("Mutations",null);
                 case 13:
-                    return GetText.inlineL113(Lang.t, "Tenues", null);
+                    return Lang.t.get("Tenues",null);
                 case 14:
-                    return GetText.inlineL113(Lang.t, "Têtes", null);
+                    return Lang.t.get("Têtes",null);
                 case 15:
-                    return GetText.inlineL113(Lang.t, "Aspects", null);
+                    return Lang.t.get("Aspects",null);
                 case 16:
-                    return GetText.inlineL113(Lang.t, "U31_STATUE_UNLOCK_GROUP_NAME", null);
+                    return Lang.t.get("U31_STATUE_UNLOCK_GROUP_NAME",null);
                 default:
                     return null;
             }
         } else {
             switch (group) {
                 case 0:
-                    return GetText.inlineL113(Lang.t, "Piège déployable", null);
+                    return Lang.t.get("Piège déployable",null);
                 case 1:
-                    return GetText.inlineL113(Lang.t, "Grenade", null);
+                    return Lang.t.get("Grenade",null);
                 case 2:
-                    return GetText.inlineL113(Lang.t, "Allié", null);
+                    return Lang.t.get("Allié",null);
                 case 3:
-                    return GetText.inlineL113(Lang.t, "Pouvoir", null);
+                    return Lang.t.get("Pouvoir",null);
                 case 4:
-                    return GetText.inlineL113(Lang.t, "Arme de mêlée", null);
+                    return Lang.t.get("Arme de mêlée",null);
                 case 5:
-                    return GetText.inlineL113(Lang.t, "Arme à distance", null);
+                    return Lang.t.get("Arme à distance",null);
                 case 6:
-                    return GetText.inlineL113(Lang.t, "Bouclier", null);
+                    return Lang.t.get("Bouclier",null);
                 case 7:
-                    return GetText.inlineL113(Lang.t, "Pendentif", null);
+                    return Lang.t.get("Pendentif",null);
                 case 8:
-                    return GetText.inlineL113(Lang.t, "Divers", null);
+                    return Lang.t.get("Divers",null);
                 case 9:
-                    return GetText.inlineL113(Lang.t, "Amélioration générale", null);
+                    return Lang.t.get("Amélioration générale",null);
                 case 10:
-                    return GetText.inlineL113(Lang.t, "Consommable", null);
+                    return Lang.t.get("Consommable",null);
                 case 11:
-                    return GetText.inlineL113(Lang.t, "Objet précieux", null);
+                    return Lang.t.get("Objet précieux",null);
                 case 12:
-                    return GetText.inlineL113(Lang.t, "Mutation", null);
+                    return Lang.t.get("Mutation",null);
                 case 13:
-                    return GetText.inlineL113(Lang.t, "Tenue", null);
+                    return Lang.t.get("Tenue",null);
                 case 14:
-                    return GetText.inlineL113(Lang.t, "Tête", null);
+                    return Lang.t.get("Tête",null);
                 case 15:
-                    return GetText.inlineL113(Lang.t, "Aspect", null);
+                    return Lang.t.get("Aspect",null);
                 case 16:
-                    return GetText.inlineL113(Lang.t, "U31_STATUE_UNLOCK_GROUP_NAME", null);
+                    return Lang.t.get("U31_STATUE_UNLOCK_GROUP_NAME",null);
                 default:
                     return null;
             }
@@ -1125,11 +1125,11 @@ class Lang {
         }
         switch (k) {
             case "Brutality":
-                return GetText.inlineL113(Lang.t, "Brutalité", null);
+                return Lang.t.get("Brutalité",null);
             case "Survival":
-                return GetText.inlineL113(Lang.t, "Survie", null);
+                return Lang.t.get("Survie",null);
             case "Tactic":
-                return GetText.inlineL113(Lang.t, "Tactique", null);
+                return Lang.t.get("Tactique",null);
             default:
                 return null;
         }
@@ -1672,13 +1672,13 @@ class Lang {
     public static function getFontName(font: String): String {
         switch (font) {
             case "adys":
-                return (GetText.inlineL113(Lang.t, "U29_FONT_ADYS", null) : LocaleString).add(" {adysLogo@img}");
+                return (Lang.t.get("U29_FONT_ADYS",null) : LocaleString).add(" {adysLogo@img}");
             case "arial":
                 return "Arial";
             case "classic":
-                return GetText.inlineL113(Lang.t, "U29_FONT_CLASSIC", null);
+                return Lang.t.get("U29_FONT_CLASSIC",null);
             case "legacy":
-                return GetText.inlineL113(Lang.t, "U29_FONT_LEGACY", null);
+                return Lang.t.get("U29_FONT_LEGACY",null);
             default:
                 tool.log.LogUtils.logError("Undefined font " + font, cast { fileName: "src/Lang.hx", lineNumber: 66, className: "Lang", methodName: "getFontName" });
                 return "Undefined font";

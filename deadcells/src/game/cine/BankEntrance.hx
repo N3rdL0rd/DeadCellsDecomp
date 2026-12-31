@@ -26,27 +26,27 @@ class BankEntrance extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 2000, null);
             this.cm.__add(function(): Void {
-        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_1", null), null, null, null);
+        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_1",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
             this.cm.__add(function(): Void {
-        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_2", null), null, null, null);
+        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_2",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
             this.cm.__add(function(): Void {
-        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_3", null), null, null, null);
+        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_3",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
             this.cm.__add(function(): Void {
-        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_4", null), null, null, null);
+        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_4",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
             this.cm.__add(function(): Void {
-        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_5", null), null, null, null);
+        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_5",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -56,7 +56,7 @@ class BankEntrance extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 300, null);
             this.cm.__add(function(): Void {
-        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_GOLDENSKIN_DIALOG_6", null), null, null, null);
+        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_GOLDENSKIN_DIALOG_6",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -77,27 +77,27 @@ class BankEntrance extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 2000, null);
                 this.cm.__add(function(): Void {
-        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_1", null), null, null, null);
+        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_1",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
                 this.cm.__add(function(): Void {
-        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_2", null), null, null, null);
+        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_2",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
                 this.cm.__add(function(): Void {
-        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_3", null), null, null, null);
+        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_3",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
                 this.cm.__add(function(): Void {
-        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_4", null), null, null, null);
+        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_4",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
                 this.cm.__add(function(): Void {
-        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_5", null), null, null, null);
+        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_5",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
@@ -107,7 +107,7 @@ class BankEntrance extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 300, null);
                 this.cm.__add(function(): Void {
-        this.walkTo.say(GetText.inlineL113(Lang.t, "U28_BANKER_CINE_DIALOG_6", null), null, null, null);
+        this.walkTo.say(Lang.t.get("U28_BANKER_CINE_DIALOG_6",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
@@ -127,7 +127,7 @@ class BankEntrance extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 2000, null);
                 this.cm.__add(function(): Void {
-        hero.say(GetText.inlineL113(Lang.t, "U28_SIGN_CINE_DIALOG_1", null), null, null, null);
+        hero.say(Lang.t.get("U28_SIGN_CINE_DIALOG_1",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
@@ -143,7 +143,7 @@ class BankEntrance extends GameCinematic {
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0WalkTo: Entity = this.walkTo;
-        var inlineL113: String = GetText.inlineL113(Lang.t, "U28_SIGN_CINE_DIALOG_2", null);
+        var inlineL113: String = Lang.t.get("U28_SIGN_CINE_DIALOG_2",null);
         if (arg0WalkTo.life > 0 && !arg0WalkTo.destroyed) {
             arg0WalkTo.say(inlineL113, null, null, null);
             if (arg0WalkTo.lastSay != null) {
@@ -172,7 +172,7 @@ class BankEntrance extends GameCinematic {
         var get3: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var arg0WalkTo: Entity = this.walkTo;
-        var inlineL113: String = GetText.inlineL113(Lang.t, "U28_SIGN_CINE_DIALOG_3", null);
+        var inlineL113: String = Lang.t.get("U28_SIGN_CINE_DIALOG_3",null);
         if (arg0WalkTo.life > 0 && !arg0WalkTo.destroyed) {
             arg0WalkTo.say(inlineL113, null, null, null);
             if (arg0WalkTo.lastSay != null) {
@@ -196,7 +196,7 @@ class BankEntrance extends GameCinematic {
         this.walkTo.closeSay();
     }, 0, null);
                 this.cm.__add(function(): Void {
-        hero.say(GetText.inlineL113(Lang.t, "U28_SIGN_CINE_DIALOG_4", null), null, null, null);
+        hero.say(Lang.t.get("U28_SIGN_CINE_DIALOG_4",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");

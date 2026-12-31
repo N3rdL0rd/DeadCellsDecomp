@@ -290,51 +290,51 @@ class Options {
     public static function keyName(code: Int): String {
         switch (code) {
             case 0:
-                return GetText.inlineL113(Lang.t, "Clic G. || Mouse left click", null);
+                return Lang.t.get("Clic G. || Mouse left click",null);
             case 1:
-                return GetText.inlineL113(Lang.t, "Clic D. || Mouse right click", null);
+                return Lang.t.get("Clic D. || Mouse right click",null);
             case 2:
-                return GetText.inlineL113(Lang.t, "Clic M. || Mouse middle click", null);
+                return Lang.t.get("Clic M. || Mouse middle click",null);
             case 3:
-                return GetText.inlineL113(Lang.t, "Clic Préc. || Mouse back click", null);
+                return Lang.t.get("Clic Préc. || Mouse back click",null);
             case 4:
-                return GetText.inlineL113(Lang.t, "Clic Suiv. || Mouse forward click", null);
+                return Lang.t.get("Clic Suiv. || Mouse forward click",null);
             case 8:
-                return GetText.inlineL113(Lang.t, "Retour || Backspace key", null);
+                return Lang.t.get("Retour || Backspace key",null);
             case 9:
-                return GetText.inlineL113(Lang.t, "Tab", null);
+                return Lang.t.get("Tab",null);
             case 13:
-                return GetText.inlineL113(Lang.t, "Entrée", null);
+                return Lang.t.get("Entrée",null);
             case 16:
-                return GetText.inlineL113(Lang.t, "Maj || Shift key", null);
+                return Lang.t.get("Maj || Shift key",null);
             case 17:
-                return GetText.inlineL113(Lang.t, "Ctrl || Ctrl key", null);
+                return Lang.t.get("Ctrl || Ctrl key",null);
             case 18:
-                return GetText.inlineL113(Lang.t, "Alt || Alt key", null);
+                return Lang.t.get("Alt || Alt key",null);
             case 27:
-                return GetText.inlineL113(Lang.t, "Echap || Escape key", null);
+                return Lang.t.get("Echap || Escape key",null);
             case 32:
-                return GetText.inlineL113(Lang.t, "Espace", null);
+                return Lang.t.get("Espace",null);
             case 33:
-                return GetText.inlineL113(Lang.t, "Page préc.", null);
+                return Lang.t.get("Page préc.",null);
             case 34:
-                return GetText.inlineL113(Lang.t, "Page suiv.", null);
+                return Lang.t.get("Page suiv.",null);
             case 35:
-                return GetText.inlineL113(Lang.t, "Fin || End key", null);
+                return Lang.t.get("Fin || End key",null);
             case 36:
-                return GetText.inlineL113(Lang.t, "Début || Home key", null);
+                return Lang.t.get("Début || Home key",null);
             case 37:
-                return GetText.inlineL113(Lang.t, "Gauche", null);
+                return Lang.t.get("Gauche",null);
             case 38:
-                return GetText.inlineL113(Lang.t, "Haut", null);
+                return Lang.t.get("Haut",null);
             case 39:
-                return GetText.inlineL113(Lang.t, "Droite", null);
+                return Lang.t.get("Droite",null);
             case 40:
-                return GetText.inlineL113(Lang.t, "Bas", null);
+                return Lang.t.get("Bas",null);
             case 45:
-                return GetText.inlineL113(Lang.t, "Insér.", null);
+                return Lang.t.get("Insér.",null);
             case 46:
-                return GetText.inlineL113(Lang.t, "Suppr.", null);
+                return Lang.t.get("Suppr.",null);
             case 48:
                 return "0";
             case 49:
@@ -408,37 +408,37 @@ class Options {
             case 90:
                 return "Z";
             case 96:
-                return GetText.inlineL113(Lang.t, "Num. 0", null);
+                return Lang.t.get("Num. 0",null);
             case 97:
-                return GetText.inlineL113(Lang.t, "Num. 1", null);
+                return Lang.t.get("Num. 1",null);
             case 98:
-                return GetText.inlineL113(Lang.t, "Num. 2", null);
+                return Lang.t.get("Num. 2",null);
             case 99:
-                return GetText.inlineL113(Lang.t, "Num. 3", null);
+                return Lang.t.get("Num. 3",null);
             case 100:
-                return GetText.inlineL113(Lang.t, "Num. 4", null);
+                return Lang.t.get("Num. 4",null);
             case 101:
-                return GetText.inlineL113(Lang.t, "Num. 5", null);
+                return Lang.t.get("Num. 5",null);
             case 102:
-                return GetText.inlineL113(Lang.t, "Num. 6", null);
+                return Lang.t.get("Num. 6",null);
             case 103:
-                return GetText.inlineL113(Lang.t, "Num. 7", null);
+                return Lang.t.get("Num. 7",null);
             case 104:
-                return GetText.inlineL113(Lang.t, "Num. 8", null);
+                return Lang.t.get("Num. 8",null);
             case 105:
-                return GetText.inlineL113(Lang.t, "Num. 9", null);
+                return Lang.t.get("Num. 9",null);
             case 106:
-                return GetText.inlineL113(Lang.t, "Num. *", null);
+                return Lang.t.get("Num. *",null);
             case 107:
-                return GetText.inlineL113(Lang.t, "Num. +", null);
+                return Lang.t.get("Num. +",null);
             case 108:
-                return GetText.inlineL113(Lang.t, "Num. Entrée", null);
+                return Lang.t.get("Num. Entrée",null);
             case 109:
-                return GetText.inlineL113(Lang.t, "Num. -", null);
+                return Lang.t.get("Num. -",null);
             case 110:
-                return GetText.inlineL113(Lang.t, "Num. .", null);
+                return Lang.t.get("Num. .",null);
             case 111:
-                return GetText.inlineL113(Lang.t, "Num. /", null);
+                return Lang.t.get("Num. /",null);
             case 112:
                 return "F1";
             case 113:
@@ -464,20 +464,20 @@ class Options {
             case 123:
                 return "F12";
             case 272:
-                return GetText.inlineL113(Lang.t, "Maj. G. || Left shift key", null);
+                return Lang.t.get("Maj. G. || Left shift key",null);
             case 273:
-                return GetText.inlineL113(Lang.t, "Ctrl G. || Left control key", null);
+                return Lang.t.get("Ctrl G. || Left control key",null);
             case 274:
-                return GetText.inlineL113(Lang.t, "Alt G. || Left Alt key", null);
+                return Lang.t.get("Alt G. || Left Alt key",null);
             case 528:
-                return GetText.inlineL113(Lang.t, "Maj. D. || Right shift key", null);
+                return Lang.t.get("Maj. D. || Right shift key",null);
             case 529:
-                return GetText.inlineL113(Lang.t, "Ctrl D. || Right control key", null);
+                return Lang.t.get("Ctrl D. || Right control key",null);
             default:
                 if (code != 530) {
                     return "?";
                 }
-                return GetText.inlineL113(Lang.t, "Alt D. || Right Alt key", null);
+                return Lang.t.get("Alt D. || Right Alt key",null);
         }
     }
 

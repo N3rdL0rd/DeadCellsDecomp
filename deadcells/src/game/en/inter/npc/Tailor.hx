@@ -85,28 +85,28 @@ class Tailor extends en.inter.Npc {
             }, 0, null);
             gc.cm.__add(function(): Void {
                 gc.cm.__addParallel(function() {
-                    var inlineL113: String = GetText.inlineL113(Lang.t, "Et bah c'est pas trop tôt !", null);
+                    var inlineL113: String = Lang.t.get("Et bah c'est pas trop tôt !",null);
                     this.say(inlineL113, null, null, null);
                 }, 300, null);
             }, 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Approchez, approchez je vais pas vous couper...", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Approchez, approchez je vais pas vous couper...",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             gc.cm.__add(() -> gc.heroWalkUntilEntity(hero, this, cast 96, (null : Void -> Void)), 0, null);
             gc.cm.__add(function() {}, 0, "walk");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Je suis le Tailleur. Grâce à moi, vous pourrez changer de style, juste derrière, là.", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Je suis le Tailleur. Grâce à moi, vous pourrez changer de style, juste derrière, là.",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             gc.cm.__add(() -> this.setHeadFlip(true), 0, null);
             gc.cm.__add(() -> this._level.viewport.goTo((skinner.cx + skinner.xr) * 24.0, (skinner.cy + skinner.yr) * 24.0 - skinner.hei * 0.5 - 100.0, null), 0, null);
             gc.cm.__add(function() {}, 2000, null);
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ai passé un... marché dirons nous, avec notre \"ami\" commun le Collecteur.", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("J'ai passé un... marché dirons nous, avec notre \"ami\" commun le Collecteur.",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.setHeadFlip(false), 0, null);
             gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Vous lui apportez des schémas de tenue, et je vous les confectionne !", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Vous lui apportez des schémas de tenue, et je vous les confectionne !",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeAllSays(), 0, null);
             gc.cm.__add(function() { this.h.spr.get_anim().play("ohYes", null, null); }, 0, null);
@@ -122,9 +122,9 @@ class Tailor extends en.inter.Npc {
                 gc1.cm.__beginNewQueue();
                 gc1.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                 gc1.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "U34_UNLOCK_SCISSOR_CINE_1", null), null, null, null), 0, null);
+                gc1.cm.__add(() -> this.say(Lang.t.get("U34_UNLOCK_SCISSOR_CINE_1",null), null, null, null), 0, null);
                 gc1.cm.__add(function() {}, 0, "");
-                gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "U34_UNLOCK_SCISSOR_CINE_2", null), null, null, null), 0, null);
+                gc1.cm.__add(() -> this.say(Lang.t.get("U34_UNLOCK_SCISSOR_CINE_2",null), null, null, null), 0, null);
                 gc1.cm.__add(function() {}, 0, "");
                 gc1.cm.__add(() -> this.closeAllSays(), 0, null);
                 gc1.cm.__add(() -> this.onComplete(), 0, null);
@@ -153,11 +153,11 @@ class Tailor extends en.inter.Npc {
                             @:bypassAccessor arg0Daughter.dir = 1;
                         }, 0, null);
                         gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                        gc2.cm.__add(() -> this.daughter.say(GetText.inlineL113(Lang.t, "U34_UNLOCK_COMB_CINE_1", null), null, null, null), 0, null);
+                        gc2.cm.__add(() -> this.daughter.say(Lang.t.get("U34_UNLOCK_COMB_CINE_1",null), null, null, null), 0, null);
                         gc2.cm.__add(function() {}, 0, "");
-                        gc2.cm.__add(() -> this.daughter.say(GetText.inlineL113(Lang.t, "U34_UNLOCK_COMB_CINE_2", null), null, null, null), 0, null);
+                        gc2.cm.__add(() -> this.daughter.say(Lang.t.get("U34_UNLOCK_COMB_CINE_2",null), null, null, null), 0, null);
                         gc2.cm.__add(function() {}, 0, "");
-                        gc2.cm.__add(() -> this.daughter.say(GetText.inlineL113(Lang.t, "U34_UNLOCK_COMB_CINE_3", null), null, null, null), 0, null);
+                        gc2.cm.__add(() -> this.daughter.say(Lang.t.get("U34_UNLOCK_COMB_CINE_3",null), null, null, null), 0, null);
                         gc2.cm.__add(function() {}, 0, "");
                         gc2.cm.__add(() -> this.closeAllSays(), 0, null);
                         gc2.cm.__add(() -> this.onComplete(), 0, null);
@@ -172,10 +172,10 @@ class Tailor extends en.inter.Npc {
     public function dance(): Void {
         super.lookAt(this._level.game.hero);
         var txts: Array<String> = [
-            GetText.inlineL113(Lang.t, "Vous êtes MA-GNI-FIQUE !", null),
-            GetText.inlineL113(Lang.t, "SU-PERBE !", null),
-            GetText.inlineL113(Lang.t, "Si seulement Karl pouvait vous voir...", null),
-            GetText.inlineL113(Lang.t, "J'ADORE, J'ADHÈRE", null)
+            Lang.t.get("Vous êtes MA-GNI-FIQUE !",null),
+            Lang.t.get("SU-PERBE !",null),
+            Lang.t.get("Si seulement Karl pouvait vous voir...",null),
+            Lang.t.get("J'ADORE, J'ADHÈRE",null)
         ];
         var txt: String = txts[Std.random(txts.length)];
         if (this.life > 0 && !this.destroyed) {

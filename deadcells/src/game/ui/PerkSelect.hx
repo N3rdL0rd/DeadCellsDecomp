@@ -70,7 +70,7 @@ class PerkSelect extends Process {
         this.root.addChildAt(this.fbMain, 0);
         this.fbMain.set_isVertical(true);
         this.fbMain.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "Title", null), null, this.fbMain, null);
+        this.title = Assets.makeMedievalText(Lang.t.get("Title",null), null, this.fbMain, null);
         var maxPerksHere: Int = this.getMaxPerksHere();
         maxPerksHere -= this.hero.inventory.countItemGroup(12);
         if (maxPerksHere == 0) {
@@ -254,15 +254,15 @@ class PerkSelect extends Process {
         for (p in perkItems) {
             if (lastGroup != p.tier1) {
                 if (p.tier1 == "Brutality") {
-                    texts.push(Assets.makeText(GetText.inlineL113(Lang.t, "{Mutations ::name::@BR}", { _name: Lang.getTierName(p.tier1) }), null, true, this.perkFlow));
+                    texts.push(Assets.makeText(Lang.t.get("{Mutations ::name::@BR}",{ _name: Lang.getTierName(p.tier1) }), null, true, this.perkFlow));
                 } else {
                     if (p.tier1 == "Tactic") {
-                        texts.push(Assets.makeText(GetText.inlineL113(Lang.t, "{Mutations ::name::@TA}", { _name: Lang.getTierName(p.tier1) }), null, true, this.perkFlow));
+                        texts.push(Assets.makeText(Lang.t.get("{Mutations ::name::@TA}",{ _name: Lang.getTierName(p.tier1) }), null, true, this.perkFlow));
                     } else {
                         if (p.tier1 == "Survival") {
-                            texts.push(Assets.makeText(GetText.inlineL113(Lang.t, "{Mutations ::name::@SU}", { _name: Lang.getTierName(p.tier1) }), null, true, this.perkFlow));
+                            texts.push(Assets.makeText(Lang.t.get("{Mutations ::name::@SU}",{ _name: Lang.getTierName(p.tier1) }), null, true, this.perkFlow));
                         } else {
-                            texts.push(Assets.makeText(GetText.inlineL113(Lang.t, "Mutations Générales", null), null, true, this.perkFlow));
+                            texts.push(Assets.makeText(Lang.t.get("Mutations Générales",null), null, true, this.perkFlow));
                         }
                     }
                 }
@@ -3065,11 +3065,11 @@ class PerkSelect extends Process {
 
     public function refreshResetLabel(): Void {
         if (pr.Game.ME.isTraining() || (pr.Game.ME.isBossRush() && pr.Game.ME.bossRush.shouldPerkResetBeFree())) {
-            this.reset.set_text(GetText.inlineL113(Lang.t, "Reset mutations || Mutation reset", null));
+            this.reset.set_text(Lang.t.get("Reset mutations || Mutation reset",null));
         } else {
             this.reset.set_text(pr.Game.ME.data.money < this.getResetCost()
-                ? GetText.inlineL113(Lang.t, "Reset mutations ({::gold::@LO}{iconCoin@img})", { _gold: this.getResetCost() })
-                : GetText.inlineL113(Lang.t, "Reset mutations ({::gold::@GO}{iconCoin@img})", { _gold: this.getResetCost() }));
+                ? Lang.t.get("Reset mutations ({::gold::@LO}{iconCoin@img})",{ _gold: this.getResetCost() })
+                : Lang.t.get("Reset mutations ({::gold::@GO}{iconCoin@img})",{ _gold: this.getResetCost() }));
         }
     }
 
@@ -3274,7 +3274,7 @@ class PerkSelect extends Process {
         var loaderSfx: hxd.res.Loader = hxd.Res.get_loader();
         audio.playUIEvent((cast loaderSfx.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
         if (!pr.Game.ME.isTraining() && (!pr.Game.ME.isBossRush() || !pr.Game.ME.bossRush.shouldPerkResetBeFree())) {
-            var inlineL113: String = GetText.inlineL113(Lang.t, "Voulez vous vraiment réinitialiser vos mutations pour {::gold::@GO}{iconCoin@img} ?", { _gold: this.getResetCost() });
+            var inlineL113: String = Lang.t.get("Voulez vous vraiment réinitialiser vos mutations pour {::gold::@GO}{iconCoin@img} ?",{ _gold: this.getResetCost() });
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             new Confirmation(this, inlineL113, () -> this.resetPerks(), function(): Void {
             }, null, null, (cast loader.loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound) : hxd.res.Sound));

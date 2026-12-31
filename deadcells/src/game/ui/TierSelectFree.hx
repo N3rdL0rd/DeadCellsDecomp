@@ -134,7 +134,7 @@ class TierSelectFree extends TierSelect {
         this.chosenTact = hero.tacticTier;
         this.chosenSurv = hero.survivalTier;
         super(hero, sourceEnt, tool.InventItem.fromItem("AnyUp", null));
-        this.title.set_text(GetText.inlineL113(Lang.t, "U34_CHOOSE_SCROLLS", null));
+        this.title.set_text(Lang.t.get("U34_CHOOSE_SCROLLS",null));
         var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
         nativeArray[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
         nativeArray[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
@@ -276,8 +276,8 @@ class TierSelectFree extends TierSelect {
     }
 
     public function updateTexts(): Void {
-        this.infoTotalText.set_text(GetText.inlineL113(Lang.t, "U34_SCROLLS_TOTAL : ::v::", { _v: this.curTotalScrolls }));
-        this.infoRecommendedText.set_text(GetText.inlineL113(Lang.t, "U34_SCROLLS_RECOMMENDED : ::v::", { _v: this.recommendedTotalScrolls }));
+        this.infoTotalText.set_text(Lang.t.get("U34_SCROLLS_TOTAL : ::v::",{ _v: this.curTotalScrolls }));
+        this.infoRecommendedText.set_text(Lang.t.get("U34_SCROLLS_RECOMMENDED : ::v::",{ _v: this.recommendedTotalScrolls }));
     }
 
     public override function addTier(wid: Int, hei: Int, ii: tool.InventItem, mainTier: String): Void {
@@ -552,7 +552,7 @@ class TierSelectFree extends TierSelect {
         k = "TacticUp";
         i = tool.InventItem.fromItem(k, null);
         HUD.ME.onItemPick(i, this.sourceEnt.get_globalSprX(), this.sourceEnt.get_globalSprY());
-        pr.Game.ME.log.textBmp(GetText.inlineL113(Lang.t, "U34_SCROLLS_CHOSEN", null), 16762368, Icon.createItemIcon("AnyUp", null), null);
+        pr.Game.ME.log.textBmp(Lang.t.get("U34_SCROLLS_CHOSEN",null), 16762368, Icon.createItemIcon("AnyUp", null), null);
         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/pick_book.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.closing = true;
         if (pr.Game.ME != null) {

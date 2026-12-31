@@ -301,9 +301,9 @@ class RunicZDoor extends en.inter.ZDoor {
         var user: User = (this._level == null ? null : this._level.game.user);
         if (user.br_hasAny()) {
             if (this.neededRunes > 1) {
-                this.popError(GetText.inlineL113(Lang.t, "::n:: cellules de boss requises", { _n: this.neededRunes }), null);
+                this.popError(Lang.t.get("::n:: cellules de boss requises",{ _n: this.neededRunes }), null);
             } else {
-                this.popError(GetText.inlineL113(Lang.t, "1 cellule de boss requise", null), null);
+                this.popError(Lang.t.get("1 cellule de boss requise",null), null);
             }
         }
     });
@@ -342,7 +342,7 @@ class RunicZDoor extends en.inter.ZDoor {
                 e.setDelayS(0.5);
             }
         }
-        e.addActivate(GetText.inlineL113(Lang.t, "Ouvrir", null), null, null);
+        e.addActivate(Lang.t.get("Ouvrir",null), null, null);
     }
 
     public override function postUpdate(): Void {

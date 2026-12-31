@@ -97,7 +97,7 @@ class MariaCat extends en.Mob {
     public override function onFocus(): Void {
         if (this.canBeActivated(this._level.game.hero)) {
             var lt: LightTip = super.createLightTip(null);
-            lt.addControlLabel([6], GetText.inlineL113(Lang.t, "DLCP_MARIA_CAT_INTERACT", null), true);
+            lt.addControlLabel([6], Lang.t.get("DLCP_MARIA_CAT_INTERACT",null), true);
         }
     }
 
@@ -122,7 +122,7 @@ class MariaCat extends en.Mob {
         var audioTmp = this._level.lAudio;
         var loaderTmp = hxd.Res.get_loader();
         audioTmp.playEventAt((cast loaderTmp.loadCache("sfx/inter/drop_key.wav", hxd.res.Sound) : hxd.res.Sound), (key.cx + key.xr) * 24.0, (key.cy + key.yr) * 24.0 - key.hei * 0.5, null, null, null);
-        var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_MARIA_CAT_MEOW", null);
+        var inlineL113: String = Lang.t.get("DLCP_MARIA_CAT_MEOW",null);
         if (this.life > 0 && !this.destroyed) {
             super.say(inlineL113, null, null, null);
             if (this.lastSay != null) {

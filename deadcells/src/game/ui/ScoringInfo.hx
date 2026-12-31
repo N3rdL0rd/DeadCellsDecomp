@@ -68,7 +68,7 @@ class ScoringInfo extends Process {
         this.textComboNum = new h2d.Text(Assets.fontOnlyNum16, this.leftPart);
         this.textComboNum.set_textColor(8770815);
         this.textCombo = Assets.makeText(null, null, true, this.leftPart);
-        this.textCombo.set_text(GetText.inlineL113(Lang.t, "Bonus", null));
+        this.textCombo.set_text(Lang.t.get("Bonus",null));
         this.textCombo.set_textColor(895743);
         this.rightPart = new h2d.Object(this.wrapper);
         var zzSmooth1: Null<Bool> = null;

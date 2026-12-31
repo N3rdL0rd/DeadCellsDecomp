@@ -66,7 +66,7 @@ class Loading extends h2d.Layers {
                 text.parent.removeChild(text);
             }
         }
-        this.text = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "Chargement...", null), null, this.loadingFlow, null);
+        this.text = Assets.makeMedievalText(Lang.t.get("Chargement...",null), null, this.loadingFlow, null);
     }
 
     public function setColor(col: Null<Int>): Void {
@@ -142,7 +142,7 @@ class Loading extends h2d.Layers {
         this.subFlow = new h2d.Flow(this.lvlFlow);
         if (data.gameTimeS != null) {
             var timeText: Text = new Text(this.subFlow, true, false);
-            timeText.set_text(GetText.inlineL113(Lang.t, "Temps actuel : ::time::", { _time: Lang.ftime(cast(data.gameTimeS, Float), false, Main.ME.options.displayMilliseconds) }));
+            timeText.set_text(Lang.t.get("Temps actuel : ::time::",{ _time: Lang.ftime(cast(data.gameTimeS, Float), false, Main.ME.options.displayMilliseconds) }));
             this.lvlTexts.push(timeText);
         }
         if (data.bossRuneActivated != null && cast(data.bossRuneActivated, Int) > 0 && cast(data.bossRuneActivated, Int) < (cast Data.difficulty.all : Array<{ var aggressiveMobs: Bool; var approxUpMobTierRatio: Float; var bossExtraLife: Float; var carriedInfection: Bool; var cellDropMultiplier: Int; var difficultyLevel: Int; var eliteExtraLife: Float; var exitsLocked: Bool; var extraElitesPerLevel: Int; var extraLootLevel: Int; var extraMobDensity: Float; @:optional var forgeCaps: Dynamic; var fountainLockLevel: Int; var goldRatio: Float; @:optional var icon: Rows.ItemRowIcon; @:optional var id: String; @:optional var levelSettings: Array<{ @:optional var extraAtkTiers: Null<Int>; @:optional var extraLifeTier: Null<Int>; var level: String; var mobAtkTier: Int; @:optional var mobLifeTier: Null<Int>; }>; var levelsWithCursedMobsCap: Int; var maxUpLevelForStartItems: Int; @:optional var minAmuletLevel: Null<Int>; @:optional var name: String; }>).length) {

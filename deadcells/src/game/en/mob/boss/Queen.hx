@@ -230,13 +230,13 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.init();
         var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(4);
         var langT: GetText = Lang.t;
-        nativeArray[0] = GetText.inlineL113(langT, "Enough with this! || Queen shield fury announce 1", null);
+        nativeArray[0] = langT.get("Enough with this! || Queen shield fury announce 1",null);
         var langT2: GetText = Lang.t;
-        nativeArray[1] = GetText.inlineL113(langT2, "Stop hiding! || Queen shield fury announce 2", null);
+        nativeArray[1] = langT2.get("Stop hiding! || Queen shield fury announce 2",null);
         var langT3: GetText = Lang.t;
-        nativeArray[2] = GetText.inlineL113(langT3, "Try parrying this... || Queen shield fury announce 3", null);
+        nativeArray[2] = langT3.get("Try parrying this... || Queen shield fury announce 3",null);
         var langT4: GetText = Lang.t;
-        nativeArray[3] = GetText.inlineL113(langT4, "Fight for real now! || Queen shield fury announce 4", null);
+        nativeArray[3] = langT4.get("Fight for real now! || Queen shield fury announce 4",null);
         this.shieldTaunts = cast hl.types.ArrayObj.alloc(nativeArray);
         if (!super.isReady()) {
             for (focus in (cast pr.Level.inlineL41(this._level.entitiesByClass, 8781) : Array<en.FocusEntity>)) {
@@ -2436,19 +2436,19 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(7);
         var langT: GetText = Lang.t;
-        nativeArray[0] = GetText.inlineL113(langT, "Is that all you got? || Queen taunt 1", null);
+        nativeArray[0] = langT.get("Is that all you got? || Queen taunt 1",null);
         var langT2: GetText = Lang.t;
-        nativeArray[1] = GetText.inlineL113(langT2, "Hey, you left your liver here. || Queen taunt 2", null);
+        nativeArray[1] = langT2.get("Hey, you left your liver here. || Queen taunt 2",null);
         var langT3: GetText = Lang.t;
-        nativeArray[2] = GetText.inlineL113(langT3, "Pathetic... || Queen taunt 3", null);
+        nativeArray[2] = langT3.get("Pathetic... || Queen taunt 3",null);
         var langT4: GetText = Lang.t;
-        nativeArray[3] = GetText.inlineL113(langT4, "Run away. Now. || Queen taunt 4", null);
+        nativeArray[3] = langT4.get("Run away. Now. || Queen taunt 4",null);
         var langT5: GetText = Lang.t;
-        nativeArray[4] = GetText.inlineL113(langT5, "Shall I send you back? || Queen taunt 5", null);
+        nativeArray[4] = langT5.get("Shall I send you back? || Queen taunt 5",null);
         var langT6: GetText = Lang.t;
-        nativeArray[5] = GetText.inlineL113(langT6, "GIT GUD || Queen taunt king only 1", null);
+        nativeArray[5] = langT6.get("GIT GUD || Queen taunt king only 1",null);
         var langT7: GetText = Lang.t;
-        nativeArray[6] = GetText.inlineL113(langT7, "GIT BETTER || Queen taunt king only 2", null);
+        nativeArray[6] = langT7.get("GIT BETTER || Queen taunt king only 2",null);
         var taunts: Array<String> = cast hl.types.ArrayObj.alloc(nativeArray);
         var inf8: Rows.MobSkillRow = super.getOldSkillInfos("taunt");
         this.tauntAtk = super.createOldMobSkill(inf8);
@@ -3966,7 +3966,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 return;
             };
         }
-        var tpReactions:Array<String>=[GetText.inlineL113(Lang.t, "Stop that! || Queen fall tp reaction 1", null), GetText.inlineL113(Lang.t, "You'll pay for that! || Queen fall tp reaction 2", null), GetText.inlineL113(Lang.t, "That was not pleasant. || Queen fall tp reaction 3", null), GetText.inlineL113(Lang.t, "What a clever use of your environment, you should be proud. || Queen fall tp reaction 4", null)];
+        var tpReactions:Array<String>=[Lang.t.get("Stop that! || Queen fall tp reaction 1",null), Lang.t.get("You'll pay for that! || Queen fall tp reaction 2",null), Lang.t.get("That was not pleasant. || Queen fall tp reaction 3",null), Lang.t.get("What a clever use of your environment, you should be proud. || Queen fall tp reaction 4",null)];
         var inf6: Rows.MobSkillRow = super.getOldSkillInfos("fallTp");
         this.maxFallBeforeTp = cast(inf6.props.max, Int);
         this.maxFallLeniency = cast(inf6.props.count, Int);
@@ -9390,7 +9390,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             flag = false;
         }
         if (flag) {
-            super.popText(GetText.inlineL113(Lang.t, "Parade !", null), 65535);
+            super.popText(Lang.t.get("Parade !",null), 65535);
 #if deadcells_windows
             pr.ChromaEffectPlayer.instance().play(chroma.effects.ChromaEffectList.cellCollectEffect);
 #end

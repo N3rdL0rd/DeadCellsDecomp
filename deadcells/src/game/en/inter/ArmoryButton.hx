@@ -41,7 +41,7 @@ class ArmoryButton extends en.Interactive {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         e.distance = 24.0;
-        e.addActivate(GetText.inlineL113(Lang.t, "Activer", null), null, null);
+        e.addActivate(Lang.t.get("Activer",null), null, null);
     }
 
     public function deactivate(): Void {

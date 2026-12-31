@@ -58,7 +58,7 @@ class DeadCultist extends en.Interactive {
         this.hasBlueprintToDrop = !user.itemMeta.hasRevealedItem("Cultist");
         var e: LightTip = super.createLightTip(null);
         e.distance = 24.0;
-        e.addActivate(GetText.inlineL113(Lang.t, "Inspecter", null), null, null);
+        e.addActivate(Lang.t.get("Inspecter",null), null, null);
     }
 
     public override function onFocusHomunculus(by: en.Homunculus): Void {
@@ -67,7 +67,7 @@ class DeadCultist extends en.Interactive {
             return;
         }
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(GetText.inlineL113(Lang.t, "Posséder", null), null, null);
+        e.addActivate(Lang.t.get("Posséder",null), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

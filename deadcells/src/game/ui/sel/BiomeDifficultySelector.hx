@@ -64,6 +64,6 @@ class BiomeDifficultySelector extends BiomeSelector {
     }
 
     public override function getTitleText(): String {
-        return GetText.inlineL113(Lang.t, "U34_COPY_BIOME_DIFFICULTY", null);
+        return Lang.t.get("U34_COPY_BIOME_DIFFICULTY",null);
     }
 }

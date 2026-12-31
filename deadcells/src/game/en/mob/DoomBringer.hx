@@ -380,7 +380,7 @@ class DoomBringer extends en.Mob {
             var saying: String;
             switch (rndSaying) {
                 case 0:
-                    saying = GetText.inlineL113(Lang.t, "U35_DOOM_BRINGER_WALK_SPEECH_0", null);
+                    saying = Lang.t.get("U35_DOOM_BRINGER_WALK_SPEECH_0",null);
                     if (this.life > 0 && !this.destroyed) {
                         super.say(saying, null, null, null);
                         if (this.lastSay != null) {
@@ -394,7 +394,7 @@ class DoomBringer extends en.Mob {
                         }
                     }
                 case 1:
-                    saying = GetText.inlineL113(Lang.t, "U35_DOOM_BRINGER_WALK_SPEECH_1", null);
+                    saying = Lang.t.get("U35_DOOM_BRINGER_WALK_SPEECH_1",null);
                     if (this.life > 0 && !this.destroyed) {
                         super.say(saying, null, null, null);
                         if (this.lastSay != null) {
@@ -408,7 +408,7 @@ class DoomBringer extends en.Mob {
                         }
                     }
                 case 2:
-                    saying = GetText.inlineL113(Lang.t, "U35_DOOM_BRINGER_WALK_SPEECH_2", null);
+                    saying = Lang.t.get("U35_DOOM_BRINGER_WALK_SPEECH_2",null);
                     if (this.life > 0 && !this.destroyed) {
                         super.say(saying, null, null, null);
                         if (this.lastSay != null) {
@@ -439,7 +439,7 @@ class DoomBringer extends en.Mob {
         var rndSaying: Int = Std.random(3);
         switch (rndSaying) {
             case 0:
-                var inlineL113: String = GetText.inlineL113(Lang.t, "U35_DOOM_BRINGER_CURSE_SPEECH_0", null);
+                var inlineL113: String = Lang.t.get("U35_DOOM_BRINGER_CURSE_SPEECH_0",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
@@ -456,7 +456,7 @@ class DoomBringer extends en.Mob {
                     }
                 }
             case 1:
-                var inlineL113_2: String = GetText.inlineL113(Lang.t, "U35_DOOM_BRINGER_CURSE_SPEECH_1", null);
+                var inlineL113_2: String = Lang.t.get("U35_DOOM_BRINGER_CURSE_SPEECH_1",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
@@ -473,7 +473,7 @@ class DoomBringer extends en.Mob {
                     }
                 }
             case 2:
-                var inlineL113_3: String = GetText.inlineL113(Lang.t, "U35_DOOM_BRINGER_CURSE_SPEECH_2", null);
+                var inlineL113_3: String = Lang.t.get("U35_DOOM_BRINGER_CURSE_SPEECH_2",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {
@@ -497,7 +497,7 @@ class DoomBringer extends en.Mob {
         var rndSaying: Int = Std.random(3);
         switch (rndSaying) {
             case 0:
-                var inlineL113: String = GetText.inlineL113(Lang.t, "U35_DOOM_BRINGER_STUN_SPEECH_0", null);
+                var inlineL113: String = Lang.t.get("U35_DOOM_BRINGER_STUN_SPEECH_0",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
@@ -514,7 +514,7 @@ class DoomBringer extends en.Mob {
                     }
                 }
             case 1:
-                var inlineL113_2: String = GetText.inlineL113(Lang.t, "U35_DOOM_BRINGER_STUN_SPEECH_1", null);
+                var inlineL113_2: String = Lang.t.get("U35_DOOM_BRINGER_STUN_SPEECH_1",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
@@ -531,7 +531,7 @@ class DoomBringer extends en.Mob {
                     }
                 }
             case 2:
-                var inlineL113_3: String = GetText.inlineL113(Lang.t, "U35_DOOM_BRINGER_STUN_SPEECH_2", null);
+                var inlineL113_3: String = Lang.t.get("U35_DOOM_BRINGER_STUN_SPEECH_2",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {

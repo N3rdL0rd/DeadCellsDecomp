@@ -88,7 +88,7 @@ class TailorDaughter extends en.inter.Npc {
         new TailorDaughterCine(h, this);
     } else {
         if (this.checkHeads()) {
-            var t: String = GetText.inlineL113(Lang.t, "U35_TAILORDAUGHTER_NEWHEADS", null);
+            var t: String = Lang.t.get("U35_TAILORDAUGHTER_NEWHEADS",null);
             if (this.life > 0 && !this.destroyed) {
                 super.say(t, null, null, null);
                 if (this.lastSay != null) {
@@ -103,11 +103,11 @@ class TailorDaughter extends en.inter.Npc {
             }
         } else {
             var s: String = switch (Std.random(4)) {
-                case 0: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_1", null);
-                case 1: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_2", null);
-                case 2: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_3", null);
-                case 3: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_4", null);
-                default: GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_GREET_5", null);
+                case 0: Lang.t.get("U34_TAILORDAUGHTER_GREET_1",null);
+                case 1: Lang.t.get("U34_TAILORDAUGHTER_GREET_2",null);
+                case 2: Lang.t.get("U34_TAILORDAUGHTER_GREET_3",null);
+                case 3: Lang.t.get("U34_TAILORDAUGHTER_GREET_4",null);
+                default: Lang.t.get("U34_TAILORDAUGHTER_GREET_5",null);
             };
             if (this.life > 0 && !this.destroyed) {
                 super.say(s, null, null, null);
@@ -154,9 +154,9 @@ class TailorDaughter extends en.inter.Npc {
     public override function onFocus(): Void {
         var e: LightTip = super.createLightTip(null);
         if (this._level.game.hero.heroHead.heroHasHead) {
-            e.addActivate(GetText.inlineL113(Lang.t, "Parler", null), null, null);
+            e.addActivate(Lang.t.get("Parler",null), null, null);
         } else {
-            e.addActivate(GetText.inlineL113(Lang.t, "U34_TAILORDAUGHTER_CHANGE_HEAD", null), null, null);
+            e.addActivate(Lang.t.get("U34_TAILORDAUGHTER_CHANGE_HEAD",null), null, null);
         }
     }
 
@@ -169,20 +169,20 @@ class TailorDaughter extends en.inter.Npc {
         var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(5);
         var t: String;
         var langT: GetText = Lang.t;
-        nativeArray[0] = GetText.inlineL113(langT, "U34_TAILORDAUGHTER_TEXT_1", null);
+        nativeArray[0] = langT.get("U34_TAILORDAUGHTER_TEXT_1",null);
         var langT2: GetText = Lang.t;
-        nativeArray[1] = GetText.inlineL113(langT2, "U34_TAILORDAUGHTER_TEXT_2", null);
+        nativeArray[1] = langT2.get("U34_TAILORDAUGHTER_TEXT_2",null);
         var langT3: GetText = Lang.t;
-        nativeArray[2] = GetText.inlineL113(langT3, "U34_TAILORDAUGHTER_TEXT_3", null);
+        nativeArray[2] = langT3.get("U34_TAILORDAUGHTER_TEXT_3",null);
         var langT4: GetText = Lang.t;
-        nativeArray[3] = GetText.inlineL113(langT4, "U34_TAILORDAUGHTER_TEXT_4", null);
+        nativeArray[3] = langT4.get("U34_TAILORDAUGHTER_TEXT_4",null);
         var langT5: GetText = Lang.t;
-        nativeArray[4] = GetText.inlineL113(langT5, "U34_TAILORDAUGHTER_TEXT_5", null);
+        nativeArray[4] = langT5.get("U34_TAILORDAUGHTER_TEXT_5",null);
         var texts: Array<String> = cast hl.types.ArrayObj.alloc(nativeArray);
         if (this.sid < texts.length) {
             t = texts[this.sid];
         } else {
-            t = GetText.inlineL113(Lang.t, "...", null);
+            t = Lang.t.get("...",null);
         }
         if (this.life > 0 && !this.destroyed) {
             super.say(t, null, null, null);

@@ -306,7 +306,7 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
         super.updateTutorials();
         if (!this.hero._level.game.hasCinematic() && !this.hero.controlsLocked() && !this.hero._level.game.isScoring()) {
             if (this.mainWeapons[0] != null && this.hero._level.game.user.tutorial.tryToStart("attackRichter")) {
-                this.hero.createTutoControlTip(this.weaponInputs[0], GetText.inlineL113(Lang.t, "Arme", null));
+                this.hero.createTutoControlTip(this.weaponInputs[0], Lang.t.get("Arme",null));
             }
         }
     }

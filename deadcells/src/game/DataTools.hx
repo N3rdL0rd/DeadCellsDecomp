@@ -5,11 +5,11 @@ class ItemTools {
     public static function getBlueprintLocalizedName(item: Rows.ItemRow2): String {
         if (item.id != "SnakeSwordWeapon" && item.id != "SnakeSwordWeaponAlt") {
             if (item.id == "TickScytheLeft") {
-                return GetText.inlineL113(Lang.t, "Faux-griffe", null);
+                return Lang.t.get("Faux-griffe",null);
             }
             return Lang.t.get(item.name, null);
         }
-        return GetText.inlineL113(Lang.t, "DLCP_SNAKE_SWORD_UNLOCK_NAME", null);
+        return Lang.t.get("DLCP_SNAKE_SWORD_UNLOCK_NAME",null);
     }
 
     public static function hasTag(item: Rows.ItemRow2, tagId: String): Bool {

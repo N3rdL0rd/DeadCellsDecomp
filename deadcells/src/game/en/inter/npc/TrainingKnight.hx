@@ -106,13 +106,13 @@ class TrainingKnight extends en.inter.Npc {
             gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void))), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {}, 100, null);
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Pick which monsters you want to fight and press the button. || TutoKnight Training room tuto", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Pick which monsters you want to fight and press the button. || TutoKnight Training room tuto",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "You can also select a zone and all the enemies from the room will turn into ones taken from that zone!", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("You can also select a zone and all the enemies from the room will turn into ones taken from that zone!",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Remember: you can't die here. You'll just go back at the entrance.", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Remember: you can't die here. You'll just go back at the entrance.",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Give it your all!", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Give it your all!",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeSay(), 0, null);
             gc.cm.__add(() -> this.onComplete(), 0, null);
@@ -128,13 +128,13 @@ class TrainingKnight extends en.inter.Npc {
             gc1.cm.__add(() -> gc1.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void))), 0, null);
             gc1.cm.__add(function() {}, 0, "");
             gc1.cm.__add(function() {}, 100, null);
-            gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "In case you forgot how my training room works... || TutoKnight training room speech repeat", null), null, null, null), 0, null);
+            gc1.cm.__add(() -> this.say(Lang.t.get("In case you forgot how my training room works... || TutoKnight training room speech repeat",null), null, null, null), 0, null);
             gc1.cm.__add(function() {}, 0, "");
-            gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Just pick your gear, choose your mutations and go kill some monsters!", null), null, null, null), 0, null);
+            gc1.cm.__add(() -> this.say(Lang.t.get("Just pick your gear, choose your mutations and go kill some monsters!",null), null, null, null), 0, null);
             gc1.cm.__add(function() {}, 0, "");
-            gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Behind the first door, you can fight any monster you have already encountered.", null), null, null, null), 0, null);
+            gc1.cm.__add(() -> this.say(Lang.t.get("Behind the first door, you can fight any monster you have already encountered.",null), null, null, null), 0, null);
             gc1.cm.__add(function() {}, 0, "");
-            gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "There are also big doors at the back of the room, but I don't know where they lead...", null), null, null, null), 0, null);
+            gc1.cm.__add(() -> this.say(Lang.t.get("There are also big doors at the back of the room, but I don't know where they lead...",null), null, null, null), 0, null);
             gc1.cm.__add(function() {}, 0, "");
             gc1.cm.__add(() -> this.closeSay(), 0, null);
             gc1.cm.__add(() -> this.onComplete(), 0, null);
@@ -156,17 +156,17 @@ class TrainingKnight extends en.inter.Npc {
                 gc.cm.__add(() -> gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void))), 0, null);
                 gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(function() {}, 100, null);
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Hello there! Welcome to the Combat Room! || Ghost training room tuto first time", null), null, null, null), 0, null);
+                gc.cm.__add(() -> this.say(Lang.t.get("Hello there! Welcome to the Combat Room! || Ghost training room tuto first time",null), null, null, null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "I'm handling it for my knightly friend. You can call it undead solidarity.", null), null, null, null), 0, null);
+                gc.cm.__add(() -> this.say(Lang.t.get("I'm handling it for my knightly friend. You can call it undead solidarity.",null), null, null, null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Pick which monsters you want to fight and press the button.", null), null, null, null), 0, null);
+                gc.cm.__add(() -> this.say(Lang.t.get("Pick which monsters you want to fight and press the button.",null), null, null, null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "You can even select enemies from a specific zone of the island and instantly fill the room with them!", null), null, null, null), 0, null);
+                gc.cm.__add(() -> this.say(Lang.t.get("You can even select enemies from a specific zone of the island and instantly fill the room with them!",null), null, null, null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Oh and don't worry: you can't die here. You'll just go back at the entrance.", null), null, null, null), 0, null);
+                gc.cm.__add(() -> this.say(Lang.t.get("Oh and don't worry: you can't die here. You'll just go back at the entrance.",null), null, null, null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Give it your all and train like crazy!", null), null, null, null), 0, null);
+                gc.cm.__add(() -> this.say(Lang.t.get("Give it your all and train like crazy!",null), null, null, null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(() -> this.closeSay(), 0, null);
                 gc.cm.__add(() -> this.onCompleteProgress(), 0, null);
@@ -186,15 +186,15 @@ class TrainingKnight extends en.inter.Npc {
                     gc1.cm.__add(() -> gc1.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null : (Void -> Void))), 0, null);
                     gc1.cm.__add(function() {}, 0, "");
                     gc1.cm.__add(function() {}, 100, null);
-                    gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Oh hi there. I'm not dead anymore! || TutoKnight training room tuto first time", null), null, null, null), 0, null);
+                    gc1.cm.__add(() -> this.say(Lang.t.get("Oh hi there. I'm not dead anymore! || TutoKnight training room tuto first time",null), null, null, null), 0, null);
                     gc1.cm.__add(function() {}, 0, "");
-                    gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Welcome to my very own training room!", null), null, null, null), 0, null);
+                    gc1.cm.__add(() -> this.say(Lang.t.get("Welcome to my very own training room!",null), null, null, null), 0, null);
                     gc1.cm.__add(function() {}, 0, "");
-                    gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Just pick your gear, choose your mutations and go kill some monsters!", null), null, null, null), 0, null);
+                    gc1.cm.__add(() -> this.say(Lang.t.get("Just pick your gear, choose your mutations and go kill some monsters!",null), null, null, null), 0, null);
                     gc1.cm.__add(function() {}, 0, "");
-                    gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Behind the first door, you can fight any monster you have already encountered.", null), null, null, null), 0, null);
+                    gc1.cm.__add(() -> this.say(Lang.t.get("Behind the first door, you can fight any monster you have already encountered.",null), null, null, null), 0, null);
                     gc1.cm.__add(function() {}, 0, "");
-                    gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "There are also big doors at the back of the room, but I don't know where they lead...", null), null, null, null), 0, null);
+                    gc1.cm.__add(() -> this.say(Lang.t.get("There are also big doors at the back of the room, but I don't know where they lead...",null), null, null, null), 0, null);
                     gc1.cm.__add(function() {}, 0, "");
                     gc1.cm.__add(() -> this.closeSay(), 0, null);
                     gc1.cm.__add(function() {}, 150, null);
@@ -208,7 +208,7 @@ class TrainingKnight extends en.inter.Npc {
                     var sentenceIndex: Int = Std.random(3);
                     switch (sentenceIndex) {
                         case 0:
-                            var inlineL113: String = GetText.inlineL113(Lang.t, "Hello again! || TutoKnight training room emote", null);
+                            var inlineL113: String = Lang.t.get("Hello again! || TutoKnight training room emote",null);
                             if (this.life > 0 && !this.destroyed) {
                                 super.say(inlineL113, null, null, null);
                                 if (this.lastSay != null) {
@@ -227,7 +227,7 @@ class TrainingKnight extends en.inter.Npc {
                                 }
                             }
                         case 1:
-                            var inlineL113_2: String = GetText.inlineL113(Lang.t, "It's great to see you invested in your training!", null);
+                            var inlineL113_2: String = Lang.t.get("It's great to see you invested in your training!",null);
                             if (this.life > 0 && !this.destroyed) {
                                 super.say(inlineL113_2, null, null, null);
                                 if (this.lastSay != null) {
@@ -246,7 +246,7 @@ class TrainingKnight extends en.inter.Npc {
                                 }
                             }
                         case 2:
-                            var inlineL113_3: String = GetText.inlineL113(Lang.t, "No pain, no gain!", null);
+                            var inlineL113_3: String = Lang.t.get("No pain, no gain!",null);
                             if (this.life > 0 && !this.destroyed) {
                                 super.say(inlineL113_3, null, null, null);
                                 if (this.lastSay != null) {

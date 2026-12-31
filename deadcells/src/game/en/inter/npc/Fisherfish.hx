@@ -103,11 +103,11 @@ class Fisherfish extends en.inter.Npc {
                 gc.cm.__add(function() {}, 500, null);
                 gc.cm.__add(function() { hero.spr.get_anim().play("heyIdle", null, null); }, 0, null);
                 gc.cm.__add(function() {
-        this.say(GetText.inlineL113(Lang.t, "Hello! || Fisherman first encounter dialog", null), null, null, null);
+        this.say(Lang.t.get("Hello! || Fisherman first encounter dialog",null), null, null, null);
     }, 0, null);
                 gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(function() {
-        this.say(GetText.inlineL113(Lang.t, "I heard tales about a dubious yet capable being roaming around the island... I guess you’re the one?", null), null, null, null);
+        this.say(Lang.t.get("I heard tales about a dubious yet capable being roaming around the island... I guess you’re the one?",null), null, null, null);
     }, 0, null);
                 gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(function() { hero.spr.get_anim().play("me", null, null); }, 0, null);
@@ -115,7 +115,7 @@ class Fisherfish extends en.inter.Npc {
                 gc.cm.__add(function() { hero.spr.get_anim().play("ohYes", null, null); }, 0, null);
                 gc.cm.__add(function() {}, 1000, null);
                 gc.cm.__add(function() {
-        this.say(GetText.inlineL113(Lang.t, "Well no matter what or who you are, you’re stuck in here too, right?", null), null, null, null);
+        this.say(Lang.t.get("Well no matter what or who you are, you’re stuck in here too, right?",null), null, null, null);
     }, 0, null);
                 gc.cm.__add(function() {}, 0, "");
             } else {
@@ -123,7 +123,7 @@ class Fisherfish extends en.inter.Npc {
                 gc.cm.__add(function() {}, 500, null);
                 gc.cm.__add(function() { hero.spr.get_anim().play("heyIdle", null, null); }, 0, null);
                 gc.cm.__add(function() {
-        this.say(GetText.inlineL113(Lang.t, "Hey, I know you! || Fisherman first encounter dialog, if the player has seen him in BoatDock", null), null, null, null);
+        this.say(Lang.t.get("Hey, I know you! || Fisherman first encounter dialog, if the player has seen him in BoatDock",null), null, null, null);
     }, 0, null);
                 gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(function() { hero.spr.get_anim().play("me", null, null); }, 0, null);
@@ -131,37 +131,37 @@ class Fisherfish extends en.inter.Npc {
                 gc.cm.__add(function() { hero.spr.get_anim().play("ohYes", null, null); }, 0, null);
                 gc.cm.__add(function() {}, 1000, null);
                 gc.cm.__add(function() {
-        this.say(GetText.inlineL113(Lang.t, "We met on the docks and I...", null), null, null, null);
+        this.say(Lang.t.get("We met on the docks and I...",null), null, null, null);
     }, 0, null);
                 gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(function() {
-        this.say(GetText.inlineL113(Lang.t, "Yeah, sorry about all that impaling, I was only doing my job.", null), null, null, null);
+        this.say(Lang.t.get("Yeah, sorry about all that impaling, I was only doing my job.",null), null, null, null);
     }, 0, null);
                 gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(function() {
-        this.say(GetText.inlineL113(Lang.t, "Anyhow, you’re stuck in here too, right?", null), null, null, null);
+        this.say(Lang.t.get("Anyhow, you’re stuck in here too, right?",null), null, null, null);
     }, 0, null);
                 gc.cm.__add(function() {}, 0, "");
             }
             gc.cm.__add(function() { hero.spr.get_anim().play("yes", null, null); }, 0, null);
             gc.cm.__add(function() {}, 500, null);
             gc.cm.__add(function() {
-        this.say(GetText.inlineL113(Lang.t, "I may have an idea to get us out, but I need your help.", null), null, null, null);
+        this.say(Lang.t.get("I may have an idea to get us out, but I need your help.",null), null, null, null);
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
-        this.say(GetText.inlineL113(Lang.t, "While I was roaming around the island, looking for a ship decent enough to go across the sea, I discovered an old extinguished lighthouse at the extreme north of the Island.", null), null, null, null);
+        this.say(Lang.t.get("While I was roaming around the island, looking for a ship decent enough to go across the sea, I discovered an old extinguished lighthouse at the extreme north of the Island.",null), null, null, null);
     }, 0, null);
             gc.cm.__add(function() {}, 300, null);
             gc.cm.__add(function() { hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true); }, 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
-        this.say(GetText.inlineL113(Lang.t, "It's probably not much, but at least, that’s our best chance.", null), null, null, null);
+        this.say(Lang.t.get("It's probably not much, but at least, that’s our best chance.",null), null, null, null);
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() { hero.spr.get_anim().play("determined", null, null); }, 0, null);
             gc.cm.__add(function() {
-        this.say(GetText.inlineL113(Lang.t, "I will be waiting for you near the Castle, to bring you as close as I can... Unfortunately, the abominations hanging around mean I can’t go very close.", null), null, null, null);
+        this.say(Lang.t.get("I will be waiting for you near the Castle, to bring you as close as I can... Unfortunately, the abominations hanging around mean I can’t go very close.",null), null, null, null);
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> {
@@ -182,7 +182,7 @@ class Fisherfish extends en.inter.Npc {
             gc.cm.__add(() -> gc.heroWalkUntil(hero, (hero.cx + hero.xr) * 24.0 + hero.dir * 1.4 * 24.0, hero.dir, (null : Null<Float>), null), 0, null);
             gc.cm.__add(function() {}, 0, "walk");
             gc.cm.__add(function() {
-        this.say(GetText.inlineL113(Lang.t, "Oh, one last thing!", null), null, null, null);
+        this.say(Lang.t.get("Oh, one last thing!",null), null, null, null);
     }, 0, null);
             gc.cm.__add(() -> this._level.fx.attackAnnounce(hero), 0, null);
             gc.cm.__add(function() {}, 150, null);
@@ -203,18 +203,18 @@ class Fisherfish extends en.inter.Npc {
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
-        this.say(GetText.inlineL113(Lang.t, "Michel, one of the old keepers, used to live in the stilt village... Maybe you should pay a visit to his house?", null), null, null, null);
+        this.say(Lang.t.get("Michel, one of the old keepers, used to live in the stilt village... Maybe you should pay a visit to his house?",null), null, null, null);
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() { hero.spr.get_anim().play("yes", null, null).stopOnLastFrame(); }, 0, null);
             gc.cm.__add(function() {}, 0, "");
         } else {
             gc.cm.__add(function() {
-        this.say(GetText.inlineL113(Lang.t, "I will be waiting for you near the Castle, to bring you as close as I can... Unfortunately, the abominations hanging around mean I can’t go very close.", null), null, null, null);
+        this.say(Lang.t.get("I will be waiting for you near the Castle, to bring you as close as I can... Unfortunately, the abominations hanging around mean I can’t go very close.",null), null, null, null);
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {
-        this.say(GetText.inlineL113(Lang.t, "Michel, one of the old keepers, used to live in the stilt village... Maybe you should pay a visit to his house?", null), null, null, null);
+        this.say(Lang.t.get("Michel, one of the old keepers, used to live in the stilt village... Maybe you should pay a visit to his house?",null), null, null, null);
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");
         }

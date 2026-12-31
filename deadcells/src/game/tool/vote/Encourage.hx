@@ -17,9 +17,9 @@ class Encourage extends tool.Cooldown.TwitchVote {
         this.locksTwitchDoor = false;
         super.setDesc(reason);
         this.words = new haxe.ds.StringMap<String>();
-        this.words.set("cheers", GetText.inlineL113(Lang.t, "Courage !", null));
-        this.words.set("goodluck", GetText.inlineL113(Lang.t, "Bonne chance !", null));
-        this.words.set("go", GetText.inlineL113(Lang.t, "Vas y !", null));
+        this.words.set("cheers", Lang.t.get("Courage !",null));
+        this.words.set("goodluck", Lang.t.get("Bonne chance !",null));
+        this.words.set("go", Lang.t.get("Vas y !",null));
         this.words.set("doit", "Do it!");
         this.words.set("boi", "Boi!");
         this.words.set("<3", "<3");

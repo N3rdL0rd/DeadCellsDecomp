@@ -154,11 +154,11 @@ class SewerCreature extends en.inter.Npc {
                 random2 = Std.random(5);
                 var str: String;
                 str = switch (random2) {
-                    case 0: GetText.inlineL113(Lang.t, "Rapporte la moi vite !", null);
-                    case 1: GetText.inlineL113(Lang.t, "Elle est quelque part dans le coin ! Je le sais, je le SENS !", null);
-                    case 2: GetText.inlineL113(Lang.t, "Tu l'as trouvée ?", null);
-                    case 3: GetText.inlineL113(Lang.t, "Oh ma chère petite rune, où te trouves-tu...", null);
-                    default: GetText.inlineL113(Lang.t, "Ca y est ? Tu l'as ?", null);
+                    case 0: Lang.t.get("Rapporte la moi vite !",null);
+                    case 1: Lang.t.get("Elle est quelque part dans le coin ! Je le sais, je le SENS !",null);
+                    case 2: Lang.t.get("Tu l'as trouvée ?",null);
+                    case 3: Lang.t.get("Oh ma chère petite rune, où te trouves-tu...",null);
+                    default: Lang.t.get("Ca y est ? Tu l'as ?",null);
                 }
                 if (this.life > 0 && !this.destroyed) {
                     super.say(str, null, null, null);
@@ -181,11 +181,11 @@ class SewerCreature extends en.inter.Npc {
                     random3 = Std.random(5);
                     var str2: String;
                     str2 = switch (random3) {
-                        case 0: GetText.inlineL113(Lang.t, "Qu'est ce que tu attends ?! Vas-y !", null);
-                        case 1: GetText.inlineL113(Lang.t, "Ça n'est pas en restant ici que tu vas récupérer la... ma rune...", null);
-                        case 2: GetText.inlineL113(Lang.t, "Un peu de courage !", null);
-                        case 3: GetText.inlineL113(Lang.t, "Un peu de nerf !", null);
-                        default: GetText.inlineL113(Lang.t, "Tu ne voudrais pas abandonner une pauvre âme en peine, hein, dis moi ?", null);
+                        case 0: Lang.t.get("Qu'est ce que tu attends ?! Vas-y !",null);
+                        case 1: Lang.t.get("Ça n'est pas en restant ici que tu vas récupérer la... ma rune...",null);
+                        case 2: Lang.t.get("Un peu de courage !",null);
+                        case 3: Lang.t.get("Un peu de nerf !",null);
+                        default: Lang.t.get("Tu ne voudrais pas abandonner une pauvre âme en peine, hein, dis moi ?",null);
                     }
                     if (this.life > 0 && !this.destroyed) {
                         super.say(str2, null, null, null);
@@ -206,7 +206,7 @@ class SewerCreature extends en.inter.Npc {
             }
         } else {
             var h2: en.Hero = this.h;
-            var inlineL113: String = (this.talkDone ? GetText.inlineL113(Lang.t, "Il n'y a plus personne...", null) : GetText.inlineL113(Lang.t, "Il n'y a personne...", null));
+            var inlineL113: String = (this.talkDone ? Lang.t.get("Il n'y a plus personne...",null) : Lang.t.get("Il n'y a personne...",null));
             if (h2.life > 0 && !h2.destroyed) {
                 h2.say(inlineL113, null, null, null);
                 if (h2.lastSay != null) {
@@ -269,7 +269,7 @@ class SewerCreature extends en.inter.Npc {
         var frames: Float;
         var arg0H: en.Hero = this.h;
         var get5: tool.Cooldown.ToolCdInst;
-        var get5: String = GetText.inlineL113(Lang.t, "Il n'y a personne...", null);
+        var get5: String = Lang.t.get("Il n'y a personne...",null);
         if (arg0H.life > 0 && !arg0H.destroyed) {
             arg0H.say(get5, null, null, null);
             if (arg0H.lastSay != null) {
@@ -298,7 +298,7 @@ class SewerCreature extends en.inter.Npc {
             } else {
                 var h2: en.Hero;
                 h2 = this.h;
-                var inlineL113: String = (this.willShow ? GetText.inlineL113(Lang.t, "Il n'y a plus personne...", null) : GetText.inlineL113(Lang.t, "Il n'y a personne...", null));
+                var inlineL113: String = (this.willShow ? Lang.t.get("Il n'y a plus personne...",null) : Lang.t.get("Il n'y a personne...",null));
                 if (h2.life > 0 && !h2.destroyed) {
                     h2.say(inlineL113, null, null, null);
                     if (h2.lastSay != null) {
@@ -383,7 +383,7 @@ class SewerCreature extends en.inter.Npc {
                 gc.cm.__add(() -> h.cancelVelocities(), 0, null);
                 gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                 gc.cm.__add(() -> gc.heroWalkUntil(h, (this.cx + this.xr) * 24.0 - this.dir * 24 * 8, this.dir, (null : (Void -> Void))), 0, null);
-                gc.cm.__add(() -> gc.cm.__addParallel(function(){var text=GetText.inlineL113(Lang.t, "HEY TOI !", null); this.say(text, 12589080, null, null);},1500,null),0,null);
+                gc.cm.__add(() -> gc.cm.__addParallel(function(){var text=Lang.t.get("HEY TOI !",null); this.say(text, 12589080, null, null);},1500,null),0,null);
                 gc.cm.__add(function() {}, 0, "walk");
                 gc.cm.__add(() -> this._level.fx.attackAnnounce(h), 0, null);
                 gc.cm.__add(function() {}, 200, null);
@@ -396,20 +396,20 @@ class SewerCreature extends en.inter.Npc {
                     return;
                 }, 0, null);
                 gc.cm.__add(function() {}, 500, null);
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Viens voir un peu là !", null), null, null, null), 0, null);
+                gc.cm.__add(() -> this.say(Lang.t.get("Viens voir un peu là !",null), null, null, null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(() -> this.closeAllSays(), 0, null);
                 gc.cm.__add(() -> gc.heroWalkUntilEntity(h, this, cast 48, (null : (Void -> Void))), 0, null);
                 gc.cm.__add(function() {}, 0, "walk");
                 gc.cm.__add(() -> this.show(), 0, null);
                 gc.cm.__add(function() {}, 500, null);
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Un peu lent, mais t'as l'air de comprendre ce que je dis...", null), null, null, null), 0, null);
+                gc.cm.__add(() -> this.say(Lang.t.get("Un peu lent, mais t'as l'air de comprendre ce que je dis...",null), null, null, null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ai perdu une r... Je veux dire MA rune. Du coup, je suis coincé ici.", null), null, null, null), 0, null);
+                gc.cm.__add(() -> this.say(Lang.t.get("J'ai perdu une r... Je veux dire MA rune. Du coup, je suis coincé ici.",null), null, null, null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Et j'ai BESOIN de ma rune...", null), 12589080, null, null), 0, null);
+                gc.cm.__add(() -> this.say(Lang.t.get("Et j'ai BESOIN de ma rune...",null), 12589080, null, null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Tu ne voudrais pas aller me la chercher ?", null), null, null, null), 0, null);
+                gc.cm.__add(() -> this.say(Lang.t.get("Tu ne voudrais pas aller me la chercher ?",null), null, null, null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(() -> this.closeAllSays(), 0, null);
                 gc.cm.__add(function() { h.spr.get_anim().play("me", null, null); }, 0, null);
@@ -418,9 +418,9 @@ class SewerCreature extends en.inter.Npc {
                 gc.cm.__add(function() {}, 1200, null);
                 gc.cm.__add(function() { h.spr.get_anim().play("yes", null, null); }, 0, null);
                 gc.cm.__add(function() {}, 1000, null);
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Hé hé, merci. Elle est quelque part dans ces égouts, de ton côté de la grille.", null), null, null, null), 0, null);
+                gc.cm.__add(() -> this.say(Lang.t.get("Hé hé, merci. Elle est quelque part dans ces égouts, de ton côté de la grille.",null), null, null, null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
-                gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Rapporte la moi vite !", null), null, null, null), 0, null);
+                gc.cm.__add(() -> this.say(Lang.t.get("Rapporte la moi vite !",null), null, null, null), 0, null);
                 gc.cm.__add(function() {}, 0, "");
                 gc.cm.__add(function() {}, 500, null);
                 gc.cm.__add(() -> this.onEndCinematic(gc), 0, null);
@@ -435,12 +435,12 @@ class SewerCreature extends en.inter.Npc {
                 gc1.cm.__add(() -> h.cancelVelocities(), 0, null);
                 gc1.cm.__add(() -> this.spr.get_anim().stopWithStateAnims(), 0, null);
                 gc1.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-                gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ah ! Te revoilà !", null), null, null, null), 0, null);
+                gc1.cm.__add(() -> this.say(Lang.t.get("Ah ! Te revoilà !",null), null, null, null), 0, null);
                 gc1.cm.__add(function() {}, 0, "");
                 gc1.cm.__add(() -> this.closeAllSays(), 0, null);
                 gc1.cm.__add(() -> gc1.heroWalkUntilEntity(h, this, cast 48, (null : (Void -> Void))), 0, null);
                 gc1.cm.__add(function() {}, 0, "walk");
-                gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "C'est ici qu'elle se trouve ! La... MA rune se trouve un peu plus bas !", null), null, null, null), 0, null);
+                gc1.cm.__add(() -> this.say(Lang.t.get("C'est ici qu'elle se trouve ! La... MA rune se trouve un peu plus bas !",null), null, null, null), 0, null);
                 gc1.cm.__add(function() {}, 0, "");
                 gc1.cm.__add(() -> this.closeAllSays(), 0, null);
                 gc1.cm.__add(() -> gc1.heroWalkUntil(h, (this.cx + this.xr) * 24.0 - 139.2 * this.dir, -this.dir, (null : (Void -> Void))), 0, null);
@@ -450,11 +450,11 @@ class SewerCreature extends en.inter.Npc {
                 gc1.cm.__add(() -> h.lookAt(this), 0, null);
                 gc1.cm.__add(function() { h.spr.get_anim().play("no", null, null); }, 0, null);
                 gc1.cm.__add(function() {}, 1000, null);
-                gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Quoi ? Mais non, tu n'as rien à craindre !", null), null, null, null), 0, null);
+                gc1.cm.__add(() -> this.say(Lang.t.get("Quoi ? Mais non, tu n'as rien à craindre !",null), null, null, null), 0, null);
                 gc1.cm.__add(function() {}, 0, "");
-                gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Après être arrivé jusqu'ici, tu n'en feras qu'une bouchée !", null), null, null, null), 0, null);
+                gc1.cm.__add(() -> this.say(Lang.t.get("Après être arrivé jusqu'ici, tu n'en feras qu'une bouchée !",null), null, null, null), 0, null);
                 gc1.cm.__add(function() {}, 0, "");
-                gc1.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Alors... VAS-Y !", null), 12589080, null, null), 0, null);
+                gc1.cm.__add(() -> this.say(Lang.t.get("Alors... VAS-Y !",null), 12589080, null, null), 0, null);
                 gc1.cm.__add(function() {}, 0, "");
                 gc1.cm.__add(function() {}, 500, null);
                 gc1.cm.__add(() -> this.onEndCinematic(gc1), 0, null);
@@ -465,28 +465,28 @@ class SewerCreature extends en.inter.Npc {
                 gc2.cm.__add(() -> h.cancelVelocities(), 0, null);
                 gc2.cm.__add(() -> this.spr.get_anim().stopWithStateAnims(), 0, null);
                 gc2.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-                gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Hey, par ici !", null), null, null, null), 0, null);
+                gc2.cm.__add(() -> this.say(Lang.t.get("Hey, par ici !",null), null, null, null), 0, null);
                 gc2.cm.__add(function() {}, 0, "");
                 gc2.cm.__add(() -> this.closeAllSays(), 0, null);
                 gc2.cm.__add(() -> gc2.heroWalkUntil(h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2, -this.dir, (null : (Void -> Void))),0,null);
                 gc2.cm.__add(function() {}, 0, "walk");
-                gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ai vu ton combat, c'était plutôt impressionant.", null), null, null, null), 0, null);
+                gc2.cm.__add(() -> this.say(Lang.t.get("J'ai vu ton combat, c'était plutôt impressionant.",null), null, null, null), 0, null);
                 gc2.cm.__add(function() {}, 0, "");
-                gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Est-ce que... tu l'as récupérée ?", null), null, null, null), 0, null);
+                gc2.cm.__add(() -> this.say(Lang.t.get("Est-ce que... tu l'as récupérée ?",null), null, null, null), 0, null);
                 gc2.cm.__add(function() {}, 0, "");
                 gc2.cm.__add(() -> this.closeAllSays(), 0, null);
                 gc2.cm.__add(function() { h.spr.get_anim().play("ohYes", null, null); }, 0, null);
                 gc2.cm.__add(function() {}, 1000, null);
-                gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Très bien. Maintenant, donne la moi.", null), null, null, null), 0, null);
+                gc2.cm.__add(() -> this.say(Lang.t.get("Très bien. Maintenant, donne la moi.",null), null, null, null), 0, null);
                 gc2.cm.__add(function() {}, 0, "");
                 gc2.cm.__add(() -> this.closeAllSays(), 0, null);
                 gc2.cm.__add(function() { h.spr.get_anim().play("remain", null, null); }, 0, null);
                 gc2.cm.__add(function() {}, 1200, null);
                 gc2.cm.__add(function() { h.spr.get_anim().play("no", null, null); }, 0, null);
                 gc2.cm.__add(function() {}, 1000, null);
-                gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'ai dit...", null), null, null, null), 0, null);
+                gc2.cm.__add(() -> this.say(Lang.t.get("J'ai dit...",null), null, null, null), 0, null);
                 gc2.cm.__add(function() {}, 0, "");
-                gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "DONNE LA MOI !", null), 12589080, null, null), 0, null);
+                gc2.cm.__add(() -> this.say(Lang.t.get("DONNE LA MOI !",null), 12589080, null, null), 0, null);
                 gc2.cm.__add(function() {}, 100, null);
                 gc2.cm.__add(function() {
                     var loop: AnimManager = this.spr.get_anim().play("gollumGrab", null, null).loop(null);
@@ -501,9 +501,9 @@ class SewerCreature extends en.inter.Npc {
                 gc2.cm.__add(function() { h.spr.get_anim().play("fuckOff", null, null); }, 0, null);
                 gc2.cm.__add(function() {}, 1500, null);
                 gc2.cm.__add(() -> this.spr.get_anim().stopWithStateAnims(), 0, null);
-                gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "J'en étais sûr... Tu es comme les autres, après tout...", null), null, null, null), 0, null);
+                gc2.cm.__add(() -> this.say(Lang.t.get("J'en étais sûr... Tu es comme les autres, après tout...",null), null, null, null), 0, null);
                 gc2.cm.__add(function() {}, 0, "");
-                gc2.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Tu vas le regretter...", null), null, null, null), 0, null);
+                gc2.cm.__add(() -> this.say(Lang.t.get("Tu vas le regretter...",null), null, null, null), 0, null);
                 gc2.cm.__add(function() {}, 0, "");
                 gc2.cm.__add(() -> this.closeAllSays(), 0, null);
                 gc2.cm.__add(function() { h.spr.get_anim().play("what", null, null); }, 0, null);
@@ -525,21 +525,21 @@ class SewerCreature extends en.inter.Npc {
         var counter: Null<Int> = (story.counters.exists("hasTeleportKeyBeforeNPC") ? story.counters.get("hasTeleportKeyBeforeNPC") : 0);
         if (counter == 1) {
             if (Std.random(2) == 0) {
-                super.say(GetText.inlineL113(Lang.t, "DONNE MOI LA RUNE !", null), null, null, null);
+                super.say(Lang.t.get("DONNE MOI LA RUNE !",null), null, null, null);
             } else {
-                super.say(GetText.inlineL113(Lang.t, "C'est MA rune !", null), null, null, null);
+                super.say(Lang.t.get("C'est MA rune !",null), null, null, null);
             }
         } else {
             var random: Int = Std.random(4);
             switch (random) {
                 case 0:
-                    super.say(GetText.inlineL113(Lang.t, "DONNE LA MOI !", null), 12589080, null, null);
+                    super.say(Lang.t.get("DONNE LA MOI !",null), 12589080, null, null);
                 case 1:
-                    super.say(GetText.inlineL113(Lang.t, "A MOIIII !", null), 12589080, null, null);
+                    super.say(Lang.t.get("A MOIIII !",null), 12589080, null, null);
                 case 2:
-                    super.say(GetText.inlineL113(Lang.t, "RAH !", null), 12589080, null, null);
+                    super.say(Lang.t.get("RAH !",null), 12589080, null, null);
                 default:
-                    super.say(GetText.inlineL113(Lang.t, "ALLEZ !", null), 12589080, null, null);
+                    super.say(Lang.t.get("ALLEZ !",null), 12589080, null, null);
             }
         }
     }
@@ -550,19 +550,19 @@ class SewerCreature extends en.inter.Npc {
         var counter: Null<Int> = (story.counters.exists("hasTeleportKeyBeforeNPC") ? story.counters.get("hasTeleportKeyBeforeNPC") : 0);
         if (counter == 1) {
             if (Std.random(2) == 0) {
-                super.say(GetText.inlineL113(Lang.t, "Je VEUX ma rune !", null), null, null, null);
+                super.say(Lang.t.get("Je VEUX ma rune !",null), null, null, null);
             } else {
-                super.say(GetText.inlineL113(Lang.t, "Je récupèrerai ma rune, sois-en sûr...", null), null, null, null);
+                super.say(Lang.t.get("Je récupèrerai ma rune, sois-en sûr...",null), null, null, null);
             }
         } else {
             var random: Int = Std.random(3);
             switch (random) {
                 case 0:
-                    super.say(GetText.inlineL113(Lang.t, "Je VEUX ma rune !", null), null, null, null);
+                    super.say(Lang.t.get("Je VEUX ma rune !",null), null, null, null);
                 case 1:
-                    super.say(GetText.inlineL113(Lang.t, "Je la récupèrerai, sois-en sûr...", null), null, null, null);
+                    super.say(Lang.t.get("Je la récupèrerai, sois-en sûr...",null), null, null, null);
                 default:
-                    super.say(GetText.inlineL113(Lang.t, "Tu ne perds rien pour attendre...", null), null, null, null);
+                    super.say(Lang.t.get("Tu ne perds rien pour attendre...",null), null, null, null);
             }
         }
     }
@@ -605,9 +605,9 @@ class SewerCreature extends en.inter.Npc {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         if (this.isPresent) {
-            e.addActivate(GetText.inlineL113(Lang.t, "Parler", null), null, null);
+            e.addActivate(Lang.t.get("Parler",null), null, null);
         } else {
-            e.addActivate(GetText.inlineL113(Lang.t, "Regarder", null), null, null);
+            e.addActivate(Lang.t.get("Regarder",null), null, null);
         }
     }
 

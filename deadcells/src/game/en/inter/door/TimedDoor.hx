@@ -158,7 +158,7 @@ class TimedDoor extends en.inter.Door {
         super.onActivate(by, lp);
         var value: Float = this.limitS - this._level.game.data.gameTimeS;
         if ((value < 0.0 ? 0.0 : value) <= 0.0 && !this.cd._hasSetS(1115684864, 0.4, false) && !this.cd.fastCheck.exists(1117782016)) {
-            var inlineL113: String = GetText.inlineL113(Lang.t, "Cette porte a été condamnée il y a ::time::. Dommage...", { _time: Lang.ftime(this._level.game.data.gameTimeS - this.limitS, true, null) });
+            var inlineL113: String = Lang.t.get("Cette porte a été condamnée il y a ::time::. Dommage...",{ _time: Lang.ftime(this._level.game.data.gameTimeS - this.limitS, true, null) });
             if (by.life > 0 && !by.destroyed) {
                 by.say(inlineL113, null, null, null);
                 if (by.lastSay != null) {
@@ -181,7 +181,7 @@ class TimedDoor extends en.inter.Door {
         super.onFocus();
         if (this._closed) {
             var e: LightTip = super.createLightTip(null);
-            e.addActivate(GetText.inlineL113(Lang.t, "Ouvrir", null), null, null);
+            e.addActivate(Lang.t.get("Ouvrir",null), null, null);
         }
     }
 
@@ -194,7 +194,7 @@ class TimedDoor extends en.inter.Door {
             super.applyPermanentlyOpen();
         }
         if (k == "announce") {
-            this._level.game.log.text(GetText.inlineL113(Lang.t, "Porte minutée déverrouillée !", null), null, null, null);
+            this._level.game.log.text(Lang.t.get("Porte minutée déverrouillée !",null), null, null, null);
             Achievements.setAchievement(EAchievement.EXPLO_FIRST_TIMEDDOOR);
         }
     }
@@ -305,7 +305,7 @@ class TimedDoor extends en.inter.Door {
                     cd6 = this.cd;
                     cd6._setF(1117782016, 99999.0 * this.cd.baseFps, false);
                     if (this._level.game.data._twitchMode && Main.ME.options.twitchCommentary) {
-                        new tool.vote.Praise(GetText.inlineL113(Lang.t, "Porte minutée ouverte !", null));
+                        new tool.vote.Praise(Lang.t.get("Porte minutée ouverte !",null));
                     }
                 }
             }

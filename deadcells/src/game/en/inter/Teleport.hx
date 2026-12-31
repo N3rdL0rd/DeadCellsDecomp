@@ -314,8 +314,8 @@ class Teleport extends en.Interactive {
         } else {
             this._level.fx.refusal(this.pentagram.x, this.pentagram.y, null);
             var e: Tooltip = super.createLargeTip(cast 20);
-            e.title(GetText.inlineL113(Lang.t, "Pas d'autre téléporteur disponible", null));
-            e.text(GetText.inlineL113(Lang.t, "Aucune destination disponible.", null), 16731983, null);
+            e.title(Lang.t.get("Pas d'autre téléporteur disponible",null));
+            e.text(Lang.t.get("Aucune destination disponible.",null), 16731983, null);
             return;
         }
         for (t in inlineL41) {
@@ -347,12 +347,12 @@ class Teleport extends en.Interactive {
         super.onFocus();
         if (this.broken) {
             var e: Tooltip = super.createLargeTip(null);
-            e.title(GetText.inlineL113(Lang.t, "Téléporteur cassé", null));
+            e.title(Lang.t.get("Téléporteur cassé",null));
         } else {
             if (this._level.nbTeleportOpened >= 2) {
                 var e1: LightTip;
                 e1 = super.createLightTip(null);
-                e1.addActivate(GetText.inlineL113(Lang.t, "Se téléporter", null), null, null);
+                e1.addActivate(Lang.t.get("Se téléporter",null), null, null);
             }
         }
     }

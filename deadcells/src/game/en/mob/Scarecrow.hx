@@ -82,7 +82,7 @@ class Scarecrow extends en.Mob {
             var value5: Float = dps * value4;
             value3 = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) / value4;
         }
-        var dpsTxt: String = GetText.inlineL113(langT, "U34_DPS ::dps::", { _dps: value3 });
+        var dpsTxt: String = langT.get("U34_DPS ::dps::",{ _dps: value3 });
         var langT2: GetText = Lang.t;
         var avg: Float = this.avg;
         var n7: Null<Int> = 1;
@@ -98,7 +98,7 @@ class Scarecrow extends en.Mob {
             var value8: Float = avg * value7;
             value6 = Std.int((value8 > 0.0 ? value8 + 0.5 : (value8 < 0.0 ? value8 - 0.5 : 0.0))) / value7;
         }
-        var avgTxt: String = GetText.inlineL113(langT2, "U34_AVG ::avg::", { _avg: value6 });
+        var avgTxt: String = langT2.get("U34_AVG ::avg::",{ _avg: value6 });
         var langT3: GetText = Lang.t;
         var highest: Float = this.highest;
         var n9: Null<Int> = 1;
@@ -114,12 +114,12 @@ class Scarecrow extends en.Mob {
             var value11: Float = highest * value10;
             value9 = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) / value10;
         }
-        var highestTxt: String = GetText.inlineL113(langT3, "U34_HIGHEST ::highest::", { _highest: value9 });
+        var highestTxt: String = langT3.get("U34_HIGHEST ::highest::",{ _highest: value9 });
         var langT4: GetText = Lang.t;
         var value12: Float = Math.pow(10.0, 1.0);
         var value13: Float = t * value12;
-        var timeTxt: String = GetText.inlineL113(langT4, "U34_TIME ::time::", { _time: Std.int((value13 > 0.0 ? value13 + 0.5 : (value13 < 0.0 ? value13 - 0.5 : 0.0))) / value12 });
-        var totalTxt: String = GetText.inlineL113(Lang.t, "U34_TOTAL ::total::", { _total: this.totalDmg });
+        var timeTxt: String = langT4.get("U34_TIME ::time::",{ _time: Std.int((value13 > 0.0 ? value13 + 0.5 : (value13 < 0.0 ? value13 - 0.5 : 0.0))) / value12 });
+        var totalTxt: String = Lang.t.get("U34_TOTAL ::total::",{ _total: this.totalDmg });
         var txt: String = dpsTxt + " | " + avgTxt + " | " + highestTxt + " | " + timeTxt + " | " + totalTxt;
         var stringBuf: StringBuf = this.stringBuf;
         var str: String = Std.string(Date.now()) + " - ";

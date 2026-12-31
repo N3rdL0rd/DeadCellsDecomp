@@ -193,7 +193,7 @@ class MeetCollectorEnd extends GameCinematic {
         }, 500, null);
         if (this.hero.hasSkin("king", null)) {
             this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "Oh... Je vois que vous avez retrouvé votre enveloppe originelle.", null), null, null, null);
+        this.collector.say(Lang.t.get("Oh... Je vois que vous avez retrouvé votre enveloppe originelle.",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -207,7 +207,7 @@ class MeetCollectorEnd extends GameCinematic {
         }, 1000, null);
         } else {
             this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "Bienvenue mon lugubre ami !", null), null, null, null);
+        this.collector.say(Lang.t.get("Bienvenue mon lugubre ami !",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -229,7 +229,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 300, null);
         this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "Voici le Catalyseur, mon... je veux dire, notre dernier espoir.", null), null, null, null);
+        this.collector.say(Lang.t.get("Voici le Catalyseur, mon... je veux dire, notre dernier espoir.",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -341,7 +341,7 @@ class MeetCollectorEnd extends GameCinematic {
         }
         }, 0, null);
         this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "Combien d'aberrations avez-vous fait disparaître cette fois ? Combien de Cellules m’avez-vous amenées ?", null), null, null, null);
+        this.collector.say(Lang.t.get("Combien d'aberrations avez-vous fait disparaître cette fois ? Combien de Cellules m’avez-vous amenées ?",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -359,7 +359,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "Auriez-vous l’amabilité de les déposer dans le Catalyseur, s’il vous plaît ?", null), null, null, null);
+        this.collector.say(Lang.t.get("Auriez-vous l’amabilité de les déposer dans le Catalyseur, s’il vous plaît ?",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -589,7 +589,7 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "Tout repose sur cette machine, celle qui devrait élaborer... La Panacée.", null), null, null, null);
+        this.collector.say(Lang.t.get("Tout repose sur cette machine, celle qui devrait élaborer... La Panacée.",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -616,12 +616,12 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "Avez-vous déjà entendu parler de ce mythe ? Le remède à tout les maux...", null), null, null, null);
+        this.collector.say(Lang.t.get("Avez-vous déjà entendu parler de ce mythe ? Le remède à tout les maux...",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
         this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "...distillé à partir de l’essence même de la vie.", null), null, null, null);
+        this.collector.say(Lang.t.get("...distillé à partir de l’essence même de la vie.",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -798,22 +798,22 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "Enfin, à en croire les écrits des Premiers Alchimistes.", null), null, null, null);
+        this.collector.say(Lang.t.get("Enfin, à en croire les écrits des Premiers Alchimistes.",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
         this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "Des histoires absurdes imaginées par de vieux séniles. Des contes pour enfant crédules...", null), null, null, null);
+        this.collector.say(Lang.t.get("Des histoires absurdes imaginées par de vieux séniles. Des contes pour enfant crédules...",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
         this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "Dépendance. Perte d’empathie. Soif de violence. Folie. Destruction.", null), null, null, null);
+        this.collector.say(Lang.t.get("Dépendance. Perte d’empathie. Soif de violence. Folie. Destruction.",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
         this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "Jouer avec l’essence vitale n’a jamais rien apporté de bénéfique.", null), null, null, null);
+        this.collector.say(Lang.t.get("Jouer avec l’essence vitale n’a jamais rien apporté de bénéfique.",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -983,12 +983,12 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "Seulement... J’ai déjà écumé chaque recoin de l’île, plongé mes mains dans les entrailles des morts...", null), null, null, null);
+        this.collector.say(Lang.t.get("Seulement... J’ai déjà écumé chaque recoin de l’île, plongé mes mains dans les entrailles des morts...",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
         this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "...et disséqué les vivants. Peu furent volontaires, tous m'ont supplié d'arrêter.", null), null, null, null);
+        this.collector.say(Lang.t.get("...et disséqué les vivants. Peu furent volontaires, tous m'ont supplié d'arrêter.",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -1004,17 +1004,17 @@ class MeetCollectorEnd extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "Est-ce là le seul espoir qu'il me reste ? De vieux contes et légendes ?", null), null, null, null);
+        this.collector.say(Lang.t.get("Est-ce là le seul espoir qu'il me reste ? De vieux contes et légendes ?",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
         this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "...", null), null, null, null);
+        this.collector.say(Lang.t.get("...",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
         this.cm.__add(function(): Void {
-        this.collector.say(GetText.inlineL113(Lang.t, "Pathétique...", null), null, null, null);
+        this.collector.say(Lang.t.get("Pathétique...",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");

@@ -74,7 +74,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "VOUS!!!", null), null, null, null);
+        this.boss.say(Lang.t.get("VOUS!!!",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         var audioTmp1 = Audio.ME;
@@ -87,12 +87,12 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "");
         this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Vous avez finalement réussi à détruire toutes les possibilités pour nous sauver du mal-être...", null), null, null, null);
+        this.boss.say(Lang.t.get("Vous avez finalement réussi à détruire toutes les possibilités pour nous sauver du mal-être...",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
         this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Tous ces efforts permanents que je fais pour contenir ce fléau sont vains...", null), null, null, null);
+        this.boss.say(Lang.t.get("Tous ces efforts permanents que je fais pour contenir ce fléau sont vains...",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -105,7 +105,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         audioTmp2.playSpeechEvent((cast loaderTmp2.loadCache("sfx/npc/npc_speech_lady_shout.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "PAR VOTRE FAUTE !", null), null, null, null);
+        this.boss.say(Lang.t.get("PAR VOTRE FAUTE !",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(1.3, 1.3, 0.5);
@@ -121,7 +121,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Je n'ai plus le choix, je vais devoir faire quelques changements...", null), null, null, null);
+        this.boss.say(Lang.t.get("Je n'ai plus le choix, je vais devoir faire quelques changements...",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 3000, null);
@@ -257,7 +257,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 800, null);
         this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Non mais ho !", null), null, null, null);
+        this.boss.say(Lang.t.get("Non mais ho !",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 2000, null);

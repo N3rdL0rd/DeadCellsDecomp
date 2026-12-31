@@ -681,10 +681,10 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         super.onOwnerDamaged(attack);
         if (Main.ME.options.controlTuto) {
             if (this.hero._level.game.user.tutorial.tryToStart("dodge1")) {
-                this.hero.createTutoControlTip(1, GetText.inlineL113(Lang.t, "Esquiver", null));
+                this.hero.createTutoControlTip(1, Lang.t.get("Esquiver",null));
             }
             if (this.hero._level.game.user.tutorial.tryToStart("dodge2")) {
-                this.hero.createTutoControlTip(1, GetText.inlineL113(Lang.t, "Esquiver", null));
+                this.hero.createTutoControlTip(1, Lang.t.get("Esquiver",null));
             }
         }
     }

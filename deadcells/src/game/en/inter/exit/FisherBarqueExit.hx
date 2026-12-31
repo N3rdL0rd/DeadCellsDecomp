@@ -162,13 +162,13 @@ class FisherBarqueExit extends en.inter.Exit {
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> h.lookAt(this), 0, null);
             gc.cm.__add(function() {}, 100, null);
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "So you came! || Fisherman second encounter, first time", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("So you came! || Fisherman second encounter, first time",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "We'll set sail as soon as you're ready.", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("We'll set sail as soon as you're ready.",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Be advised that what's lurking in the Shipwreck is really... unsavory, even by my standards.", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Be advised that what's lurking in the Shipwreck is really... unsavory, even by my standards.",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "But I'm sure you didn't come that far to get cold feet, did you?", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("But I'm sure you didn't come that far to get cold feet, did you?",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> h.spr.get_anim().stopWithStateAnims(), 0, null);
             gc.cm.__add(() -> this.closeSay(), 0, null);
@@ -181,7 +181,7 @@ class FisherBarqueExit extends en.inter.Exit {
             var user: User = this._level == null ? null : this._level.game.user;
             user.story.incNpcProgress(NpcId.Fisherfish);
         } else {
-            super.say(GetText.inlineL113(Lang.t, "Ready to go? || Fisherman asking hero before going to Shipwreck", null), null, null, null);
+            super.say(Lang.t.get("Ready to go? || Fisherman asking hero before going to Shipwreck",null), null, null, null);
         }
     }
 
@@ -214,7 +214,7 @@ class FisherBarqueExit extends en.inter.Exit {
             var transitionTo2: Rows.LevelRow2 = ((cast get3 : Data.Level).transitionTo != null ? (cast ((cast get3 : Data.Level).transitionTo)) : get3);
             level3 = transitionTo2;
         }
-        return GetText.inlineL113(langT2, "Sail to ::destName::", { _destName: langT.get(level3.name, null) });
+        return langT2.get("Sail to ::destName::",{ _destName: langT.get(level3.name, null) });
     }
 
     public override function fixedUpdate(): Void {

@@ -3193,7 +3193,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             var flag3: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (flag3 && this.cy < this.playZone.walkY) {
-                super.popText(GetText.inlineL113(Lang.t, "Mais que fais-je ici ?!", null), 9353412);
+                super.popText(Lang.t.get("Mais que fais-je ici ?!",null), 9353412);
                 this.setAction(en.mob.boss.KHAction.KH_Wait);
                 this.move.stop();
                 var playZone4: Platform = this.playZone;

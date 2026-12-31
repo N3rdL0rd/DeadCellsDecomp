@@ -22,7 +22,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
         super.passiveFixedUpdate();
         if (!this.hero._level.game.hasCinematic() && !this.hero.controlsLocked() && Main.ME.options.controlTuto && !this.hero._level.game.isScoring()) {
             if (super.get_healings() > 0 && 1.0 - this.hero.life / this.hero.maxLife >= cast(this.skillInfos.props.power, Float) && this.hero._level.game.user.tutorial.tryToStart("heal")) {
-                this.hero.createTutoControlTip(7, GetText.inlineL113(Lang.t, "Se soigner", null));
+                this.hero.createTutoControlTip(7, Lang.t.get("Se soigner",null));
             }
             if (this.hero._level.game.user.tutorial.current == "heal" && (super.get_healings() <= 0 || 1.0 - this.hero.life / this.hero.maxLife < cast(this.skillInfos.props.power, Float))) {
                 this.hero.cancelTuto();
@@ -80,7 +80,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
         }
         playCustomSequence.playCustomSequence("drink", 14, 0, true);
         if (!this.cd._hasSetF(1254096896, 3.0 * this.cd.baseFps, false)) {
-            this.hero.popText(GetText.inlineL113(Lang.t, "Maintenir pour se soigner", null), 16757504);
+            this.hero.popText(Lang.t.get("Maintenir pour se soigner",null), 16757504);
         }
     }
 
@@ -100,7 +100,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
             this.hero.setGlowColor(cast(this.skillInfos.props.color, Int), null, null, null);
             this.hero.spr.get_anim().playCustomSequence("drink", 0, 14, null).playCustomSequence("drink", 14, 0, true);
             this.hero._level.fx.flaskDepleted(this.hero, 16711680);
-            this.hero.popError(GetText.inlineL113(Lang.t, "Pas besoin de soin", null), null);
+            this.hero.popError(Lang.t.get("Pas besoin de soin",null), null);
             this.hero.heroSignals.healFailedSignal.dispatch();
             return false;
         }
@@ -121,14 +121,14 @@ class CollectorFlask extends tool.mainSkills.Heal {
             flag = false;
         }
         if (flag) {
-            this.hero._level.game.log.text(GetText.inlineL113(Lang.t, "Fiole de soin remplie et PV restaurés", null), 16777215, null, null);
+            this.hero._level.game.log.text(Lang.t.get("Fiole de soin remplie et PV restaurés",null), 16777215, null, null);
         } else {
             var hero3: en.Hero = this.hero;
             if (hero3.life < hero3.maxLife) {
-                this.hero._level.game.log.text(GetText.inlineL113(Lang.t, "PV restaurés", null), 16777215, null, null);
+                this.hero._level.game.log.text(Lang.t.get("PV restaurés",null), 16777215, null, null);
             } else {
                 if (super.get_healings() < super.get_maxHealings()) {
-                    this.hero._level.game.log.text(GetText.inlineL113(Lang.t, "Fiole de soin remplie", null), 16777215, null, null);
+                    this.hero._level.game.log.text(Lang.t.get("Fiole de soin remplie",null), 16777215, null, null);
                 }
             }
         }

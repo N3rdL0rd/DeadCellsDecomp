@@ -1299,7 +1299,7 @@ class MultiFloorElevator extends en.inter.Elevator {
                 if (flag) {
                     if (!this.focusDown && this.currentFloor > 0) {
                         e = super.createLightTip(null);
-                        e.addActivate(GetText.inlineL113(Lang.t, "U28_ELEVATOR_GO_DOWN", null), null, null);
+                        e.addActivate(Lang.t.get("U28_ELEVATOR_GO_DOWN",null), null, null);
                         this.hoverButtons(false, true);
                     }
                     this.focusDown = true;
@@ -1534,7 +1534,7 @@ class MultiFloorElevator extends en.inter.Elevator {
                     if (flag8) {
                         if (!this.focusUp && this.currentFloor + 1 < this.elevatorDoors.length) {
                             e = super.createLightTip(null);
-                            e.addActivate(GetText.inlineL113(Lang.t, "U28_ELEVATOR_GO_UP", null), null, null);
+                            e.addActivate(Lang.t.get("U28_ELEVATOR_GO_UP",null), null, null);
                             this.hoverButtons(true, false);
                         }
                         this.focusUp = true;

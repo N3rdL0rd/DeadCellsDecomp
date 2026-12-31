@@ -53,7 +53,7 @@ class SummaryBossRuneEffect extends h2d.Layers {
             flow.set_padding(Std.int(5.0 * this.get_pixelScale()));
         }
         super.addChildAt(flow, 1);
-        var title: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Configuration actuelle", null), null, false, null);
+        var title: Text = Assets.makeText(Lang.t.get("Configuration actuelle",null), null, false, null);
         flow.addChild(title);
         var flowIcons: h2d.Flow = new h2d.Flow(null);
         flowIcons.set_isVertical(false);

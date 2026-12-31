@@ -271,7 +271,7 @@ class FakeHeroDeath extends GameCinematic {
         this.gameOverScreen.dispose();
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.queen.say(GetText.inlineL113(Lang.t, "Oh no you don't! || Queen reacting to first hero death before reviving him.", null), null, null, null);
+        this.queen.say(Lang.t.get("Oh no you don't! || Queen reacting to first hero death before reviving him.",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.queen.spr.get_anim().unsuspend();
@@ -352,7 +352,7 @@ class FakeHeroDeath extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 0, "beheadedRisen");
         this.cm.__add(function(): Void {
-        this.queen.say(GetText.inlineL113(Lang.t, "I'm not done with you. || After Queen recovered beheaded's corpse and is about to revive him.", null), null, null, null);
+        this.queen.say(Lang.t.get("I'm not done with you. || After Queen recovered beheaded's corpse and is about to revive him.",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hideBars(function(): Void {
@@ -472,7 +472,7 @@ class FakeHeroDeath extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.queen.say(GetText.inlineL113(Lang.t, "Now fight. For real, this time. || After Queen revived the beheaded.", null), null, null, null);
+        this.queen.say(Lang.t.get("Now fight. For real, this time. || After Queen revived the beheaded.",null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.queen.unlockAi();
@@ -813,20 +813,20 @@ class FakeHeroDeath extends GameCinematic {
         var hero: en.Hero = this.hero;
         var t: String;
         if (hero._level.game.data.heroInfection >= hero.getInfectionMax()) {
-            t = GetText.inlineL113(Lang.t, "Mort par infection", null);
+            t = Lang.t.get("Mort par infection",null);
         } else {
             if (this.hero.affects[32].length <= 0 && !this.hero.hasWeaponEquipped("EvilSword") && !this.hero.hasWeaponEquippedInBackpack("EvilSword")) {
                 if (this.hero.inventory.hasEquipedAffix("QuadDamage")) {
-                    t = GetText.inlineL113(Lang.t, "Corps détruit (dégâts x4)", null);
+                    t = Lang.t.get("Corps détruit (dégâts x4)",null);
                 } else {
                     if (!this.hero.inventory.hasEquipedAffix("DoubleDamage") && !this.hero.inventory.hasEquipedAffix("DoubleDamage")) {
-                        t = GetText.inlineL113(Lang.t, "Corps détruit", null);
+                        t = Lang.t.get("Corps détruit",null);
                     } else {
-                        t = GetText.inlineL113(Lang.t, "Corps détruit (dégâts x2)", null);
+                        t = Lang.t.get("Corps détruit (dégâts x2)",null);
                     }
                 }
             } else {
-                t = GetText.inlineL113(Lang.t, "Mort par malédiction", null);
+                t = Lang.t.get("Mort par malédiction",null);
             }
         }
         return new GameOver(t, false, null);

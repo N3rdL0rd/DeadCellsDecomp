@@ -109,7 +109,7 @@ class DefaultPause extends Pause {
         bg2.topBotSame = true;
         bg2.onResize();
         this.root.addChildAt(this.bg, 0);
-        this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "ÉQUIPEMENT", null), null, null, null);
+        this.title = Assets.makeMedievalText(Lang.t.get("ÉQUIPEMENT",null), null, null, null);
         this.root.addChildAt(this.title, 0);
         this.botMenu = new h2d.Flow(null);
         this.botMenu.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
@@ -122,7 +122,7 @@ class DefaultPause extends Pause {
         this.botMenu.addChild(this.tierBar);
         this.options = ([] : Array<{ var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; }>);
         this.curOptionId = 0;
-        var makeText5: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Retour", null), null, true, this.botMenu);
+        var makeText5: Text = Assets.makeText(Lang.t.get("Retour",null), null, true, this.botMenu);
         makeText5.set_textAlign(h2d.Text.Align.Center);
         var interactive: h2d.Interactive = new h2d.Interactive(makeText5.get_textWidth(), makeText5.get_textHeight(), makeText5, null);
         var menuBack: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText5, inter: interactive, cb: function() {
@@ -202,7 +202,7 @@ class DefaultPause extends Pause {
             return;
         };
         this.btnBack = makeText5;
-        var makeText2: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Infos", null), null, true, this.botMenu);
+        var makeText2: Text = Assets.makeText(Lang.t.get("Infos",null), null, true, this.botMenu);
         makeText2.set_textAlign(h2d.Text.Align.Center);
         var interactive2: h2d.Interactive = new h2d.Interactive(makeText2.get_textWidth(), makeText2.get_textHeight(), makeText2, null);
         var info: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText2, inter: interactive2, cb: function() {
@@ -270,7 +270,7 @@ class DefaultPause extends Pause {
             return;
         };
         this.btnInfos = makeText2;
-        var makeText3: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Options", null), null, true, this.botMenu);
+        var makeText3: Text = Assets.makeText(Lang.t.get("Options",null), null, true, this.botMenu);
         makeText3.set_textAlign(h2d.Text.Align.Center);
         var interactive3: h2d.Interactive = new h2d.Interactive(makeText3.get_textWidth(), makeText3.get_textHeight(), makeText3, null);
         var info2: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText3, inter: interactive3, cb: function() {
@@ -339,7 +339,7 @@ class DefaultPause extends Pause {
         };
         this.btnOptions = makeText3;
         if (!pr.Game.ME.isScoring() || pr.Game.ME.scoring == null || pr.Game.ME.scoring.startedWithAssistMode != false) {
-            var makeText4: Text = Assets.makeText(GetText.inlineL113(Lang.t, "U29_ASSIST_MODE", null), null, true, this.botMenu);
+            var makeText4: Text = Assets.makeText(Lang.t.get("U29_ASSIST_MODE",null), null, true, this.botMenu);
             makeText4.set_textAlign(h2d.Text.Align.Center);
             var interactive4: h2d.Interactive = new h2d.Interactive(makeText4.get_textWidth(), makeText4.get_textHeight(), makeText4, null);
             var info3: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText4, inter: interactive4, cb: function() {
@@ -411,14 +411,14 @@ class DefaultPause extends Pause {
                 this.btnAssist.set_textColor(10060031);
             }
         }
-        var makeText6: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Recommencer", null), null, true, this.botMenu);
+        var makeText6: Text = Assets.makeText(Lang.t.get("Recommencer",null), null, true, this.botMenu);
         makeText6.set_textAlign(h2d.Text.Align.Center);
         var interactive6: h2d.Interactive = new h2d.Interactive(makeText6.get_textWidth(), makeText6.get_textHeight(), makeText6, null);
         var menuStart: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText6, inter: interactive6, cb: function() {
                 var isScoring: Bool = pr.Game.ME != null && pr.Game.ME.isScoring();
-                var confirmText: String = GetText.inlineL113(Lang.t, "Abandonner la partie en cours ?", null);
+                var confirmText: String = Lang.t.get("Abandonner la partie en cours ?",null);
                 if (!isScoring) {
-                    confirmText = (confirmText : LocaleString).add((Lang.t.untranslated("\n\n") : LocaleString).add(GetText.inlineL113(Lang.t, "(La progression auprès du Collecteur et les Runes seront conservés)", null)));
+                    confirmText = (confirmText : LocaleString).add((Lang.t.untranslated("\n\n") : LocaleString).add(Lang.t.get("(La progression auprès du Collecteur et les Runes seront conservés)",null)));
                 }
                 var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_start.wav", hxd.res.Sound); }) : hxd.res.Sound);
                 new Confirmation(this, confirmText, () -> {
@@ -497,11 +497,11 @@ class DefaultPause extends Pause {
             return;
         };
         this.btnRetry = makeText6;
-        var makeText7: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Quitter", null), null, true, this.botMenu);
+        var makeText7: Text = Assets.makeText(Lang.t.get("Quitter",null), null, true, this.botMenu);
         makeText7.set_textAlign(h2d.Text.Align.Center);
         var interactive5: h2d.Interactive = new h2d.Interactive(makeText7.get_textWidth(), makeText7.get_textHeight(), makeText7, null);
         var info4: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText7, inter: interactive5, cb: function() {
-                new Confirmation(this, GetText.inlineL113(Lang.t, "Voulez vous retourner à l'écran titre ?", null), function() {
+                new Confirmation(this, Lang.t.get("Voulez vous retourner à l'écran titre ?",null), function() {
                     Main.ME.writeSave();
                     if (pr.Game.ME.isScoring()) {
                         var baseFlags = 0; var ef = baseFlags | 2;
@@ -2497,11 +2497,11 @@ class DefaultPause extends Pause {
                     }
                 }
             } else {
-                untranslated = GetText.inlineL113(Lang.t, "No item in backpack", null);
+                untranslated = Lang.t.get("No item in backpack",null);
             }
             backpackName.set_text(untranslated);
             if (pr.Game.ME.hero.inventory.hasWeaponInBackpack()) {
-                this.labelBackpackSwap = new ControlLabel([34], GetText.inlineL113(Lang.t, "BACKPACK_SWAP_TEXT", null), null, null, null, null);
+                this.labelBackpackSwap = new ControlLabel([34], Lang.t.get("BACKPACK_SWAP_TEXT",null), null, null, null, null);
                 this.backpackTextFlow.addChild(this.labelBackpackSwap);
             }
             this.backpackFlow.onBeforeReflow = function() {
@@ -2810,25 +2810,25 @@ class DefaultPause extends Pause {
 
     public override function onLeavingOptionsMenu(): Void {
         if (this.title != null) {
-            this.title.set_text(GetText.inlineL113(Lang.t, "ÉQUIPEMENT", null));
+            this.title.set_text(Lang.t.get("ÉQUIPEMENT",null));
         }
         if (this.btnBack != null) {
-            this.btnBack.set_text(GetText.inlineL113(Lang.t, "Retour", null));
+            this.btnBack.set_text(Lang.t.get("Retour",null));
         }
         if (this.btnInfos != null) {
-            this.btnInfos.set_text(GetText.inlineL113(Lang.t, "Infos", null));
+            this.btnInfos.set_text(Lang.t.get("Infos",null));
         }
         if (this.btnOptions != null) {
-            this.btnOptions.set_text(GetText.inlineL113(Lang.t, "Options", null));
+            this.btnOptions.set_text(Lang.t.get("Options",null));
         }
         if (this.btnAssist != null) {
-            this.btnAssist.set_text(GetText.inlineL113(Lang.t, "U29_ASSIST_MODE", null));
+            this.btnAssist.set_text(Lang.t.get("U29_ASSIST_MODE",null));
         }
         if (this.btnRetry != null) {
-            this.btnRetry.set_text(GetText.inlineL113(Lang.t, "Recommencer", null));
+            this.btnRetry.set_text(Lang.t.get("Recommencer",null));
         }
         if (this.btnQuit != null) {
-            this.btnQuit.set_text(GetText.inlineL113(Lang.t, "Quitter", null));
+            this.btnQuit.set_text(Lang.t.get("Quitter",null));
         }
         this.onResize();
     }

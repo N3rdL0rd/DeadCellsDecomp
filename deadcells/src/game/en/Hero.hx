@@ -914,7 +914,7 @@ class Hero extends Entity {
         for (item in pr.Infection.getRulesActivatingAtTier(this._level.game.data.infectionTier)) {
             iconList.push(Assets.getInfectionRule(item.ruleId));
         }
-        this._level.game.log.titleWithIconList(GetText.inlineL113(Lang.t, "Your malaise tier has increased!", null), iconList, 16754176, Assets.gameElements.getTile("affectInfection"));
+        this._level.game.log.titleWithIconList(Lang.t.get("Your malaise tier has increased!",null), iconList, 16754176, Assets.gameElements.getTile("affectInfection"));
     }
 
     public function getInfectionTickLimitS(): Null<Float> {
@@ -956,7 +956,7 @@ class Hero extends Entity {
         var value: Float = this._level.game.data.heroInfection - n;
         this.setInfection((value > 0.0 ? value : 0.0), notify);
         if (cast(notify, Bool) && this._level.game.data.heroInfection < old) {
-            super.popText(GetText.inlineL113(Lang.t, "Infection au Mal-être réduite", null), 2861665);
+            super.popText(Lang.t.get("Infection au Mal-être réduite",null), 2861665);
         }
     }
 
@@ -3607,7 +3607,7 @@ class Hero extends Entity {
                             }
                         case "BrutalityUp":
                             var gameLog2: LogManager = this._level.game.log;
-                            var inlineL113 = GetText.inlineL113(Lang.t, "{Brutalité@BR} augmentée !", null);
+                            var inlineL113 = Lang.t.get("{Brutalité@BR} augmentée !",null);
                             var iKind18: tool.InventItemKind = i.kind;
                             switch (iKind18) {
                                 case Weapon(enumParam1449):
@@ -3652,7 +3652,7 @@ class Hero extends Entity {
                             }
                         case "SurvivalUp":
                             var gameLog3: LogManager = this._level.game.log;
-                            var inlineL113 = GetText.inlineL113(Lang.t, "{Survie@SU} augmentée !", null);
+                            var inlineL113 = Lang.t.get("{Survie@SU} augmentée !",null);
                             var iKind19: tool.InventItemKind = i.kind;
                             switch (iKind19) {
                                 case Weapon(enumParam1461):
@@ -3690,7 +3690,7 @@ class Hero extends Entity {
                             me2.playUIEvent((cast loader2.loadCache(enumParam2, hxd.res.Sound) : hxd.res.Sound), null);
                         case "TacticUp":
                             var gameLog4: LogManager = this._level.game.log;
-                            var inlineL113 = GetText.inlineL113(Lang.t, "{Tactique@TA} augmentée !", null);
+                            var inlineL113 = Lang.t.get("{Tactique@TA} augmentée !",null);
                             var iKind20: tool.InventItemKind = i.kind;
                             switch (iKind20) {
                                 case Weapon(enumParam1473):
@@ -4001,11 +4001,11 @@ class Hero extends Entity {
                     var hp: Int = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0)));
                     if (this.inventory.hasItem("P_Health")) {
                         hp = 0;
-                        super.popText(GetText.inlineL113(Lang.t, "Sans effet", null), 11888708);
+                        super.popText(Lang.t.get("Sans effet",null), 11888708);
                     } else {
                         var value4: Float = cast(pct, Float) * 100.0;
                         var langT: GetText = Lang.t;
-                        super.popText(GetText.inlineL113(langT, "+::prct::% PV", { _prct: Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) }), 3132017);
+                        super.popText(langT.get("+::prct::% PV",{ _prct: Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) }), 3132017);
                     }
                     new pow.Heal(this, hp, inf.props.duration, null);
                     var audioRecv8 = Audio.ME;
@@ -4016,7 +4016,7 @@ class Hero extends Entity {
                         this.curse(Std.int(cast(inf1.props.count, Int) / cast(inf1.props.prct, Float)), null);
                     }
                     if (i.hasAffix("InfectedFood")) {
-                        this._level.game.log.text(GetText.inlineL113(Lang.t, "Nourriture infectée par le Mal-être", null), 16754176, null, null);
+                        this._level.game.log.text(Lang.t.get("Nourriture infectée par le Mal-être",null), 16754176, null, null);
                         var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var iKind24: tool.InventItemKind = i.kind;
                         switch (iKind24) {
@@ -4149,7 +4149,7 @@ class Hero extends Entity {
                             this.hudOnItemPick(pick975, from.get_globalSprX(), from.get_globalSprY());
                             this.computeTiers();
                             var gameLog6: LogManager = this._level.game.log;
-                            var inlineL113 = GetText.inlineL113(Lang.t, "Vos 3 caractéristiques ont été augmentées !", null);
+                            var inlineL113 = Lang.t.get("Vos 3 caractéristiques ont été augmentées !",null);
                             var iKind26: tool.InventItemKind = i.kind;
                             switch (iKind26) {
                                 case Weapon(enumParam1533):
@@ -4275,7 +4275,7 @@ class Hero extends Entity {
                                     this.computeTiers();
                                 }
                                 var gameLog7: LogManager = this._level.game.log;
-                                var inlineL113 = GetText.inlineL113(Lang.t, "U31_BOSSRUSH_PICK_STAT_UPGRADE", null);
+                                var inlineL113 = Lang.t.get("U31_BOSSRUSH_PICK_STAT_UPGRADE",null);
                                 var iKind27: tool.InventItemKind = i.kind;
                                 switch (iKind27) {
                                     case Weapon(enumParam1545):
@@ -4321,9 +4321,9 @@ class Hero extends Entity {
                             }
                             var v = user2.pickDeathCells();
                             if (v == 1) {
-                                inlineL113 = GetText.inlineL113(Lang.t, "::n:: Cellule retrouvée", { _n: v });
+                                inlineL113 = Lang.t.get("::n:: Cellule retrouvée",{ _n: v });
                             } else {
-                                inlineL113 = GetText.inlineL113(Lang.t, "::n:: Cellules retrouvées", { _n: v });
+                                inlineL113 = Lang.t.get("::n:: Cellules retrouvées",{ _n: v });
                             }
                             super.popText(inlineL113, cast(Text.COLORS.get("CE"), Int));
                             this.addCells(v, true);
@@ -4338,7 +4338,7 @@ class Hero extends Entity {
                                 user3 = this._level.game.user;
                             }
                             var v = user3.pickDeathMoney();
-                            super.popText(GetText.inlineL113(Lang.t, "::n:: {iconCoin@img} retrouvé", { _n: v }), 16760576);
+                            super.popText(Lang.t.get("::n:: {iconCoin@img} retrouvé",{ _n: v }), 16760576);
                             this.addMoney(v, true);
                             var audioRecv4 = Audio.ME;
                             var loader4: hxd.res.Loader = hxd.Res.get_loader();
@@ -4441,7 +4441,7 @@ class Hero extends Entity {
                             this.removeInfection(Std.int(propsPower2), null, null);
                         case "PermanentPoisonRemedy":
                             super.removeAllAffects(75);
-                            super.popText(GetText.inlineL113(Lang.t, "Corruption interrompue", null), 16744461);
+                            super.popText(Lang.t.get("Corruption interrompue",null), 16744461);
                             var value5: Float = this.maxLife * cast(inf.props.prct, Float);
                             var n4: Int;
                             if (value5 > 0.0) {
@@ -4618,7 +4618,7 @@ class Hero extends Entity {
                             }
                             i._itemData = dataItem11.byId.get(enumParam5);
                         }
-                        this.curse(cast(i._itemData.props.count, Int), GetText.inlineL113(Lang.t, "Vous avez ramassé un artefact maudit !", null));
+                        this.curse(cast(i._itemData.props.count, Int), Lang.t.get("Vous avez ramassé un artefact maudit !",null));
                     }
                 }
                 this._level.fx.pickUpMoney((from.cx + from.xr) * 24.0, (from.cy + from.yr) * 24.0 - from.hei * 0.5);
@@ -5044,7 +5044,7 @@ class Hero extends Entity {
                         }
                     }
                 } else {
-                    this._level.game.log.text(GetText.inlineL113(Lang.t, "Artefact meta déjà obtenu.", null), 13578292, null, null);
+                    this._level.game.log.text(Lang.t.get("Artefact meta déjà obtenu.",null), 13578292, null, null);
                 }
             case Perk(_):
                 this.inventory.add(i);
@@ -5574,14 +5574,14 @@ class Hero extends Entity {
         if (!Main.ME.options.hideCursePopup && !hidePopup) {
             var e: ModalPopUp = new ModalPopUp(5179136);
             if (reason == null) {
-                e.text(GetText.inlineL113(Lang.t, "Vous avez offensé les Dieux !", null), 16760576, true);
+                e.text(Lang.t.get("Vous avez offensé les Dieux !",null), 16760576, true);
             } else {
                 e.text(reason, 16760576, true);
             }
             e.icon(Assets.ui.getTile("iconCursed18"));
-            e.text(GetText.inlineL113(Lang.t, "Un seul coup reçu... et vous êtes MORT. Eliminez ::n:: ennemis pour lever cette malédiction.", { _n: count }), null, true);
+            e.text(Lang.t.get("Un seul coup reçu... et vous êtes MORT. Eliminez ::n:: ennemis pour lever cette malédiction.",{ _n: count }), null, true);
             if (this._level.game.isScoring()) {
-                e.text(GetText.inlineL113(Lang.t, "Une fois levée, vous gagnerez 25 points supplémentaires !", null), 16760576);
+                e.text(Lang.t.get("Une fois levée, vous gagnerez 25 points supplémentaires !",null), 16760576);
                 var gameScoring: ScoringMode;
                 gameScoring = this._level.game.scoring;
                 gameScoring.curseMult++;
@@ -5594,7 +5594,7 @@ class Hero extends Entity {
         var pct: Float;
         var value: Float;
         var value2: Float;
-        this._level.game.log.text(this._level.game.isScoring() ? GetText.inlineL113(Lang.t, "Malédiction levée (::pts:: points !)", { _pts: Std.int(cast 25) }) : GetText.inlineL113(Lang.t, "Malédiction levée.", null), null, null, null);
+        this._level.game.log.text(this._level.game.isScoring() ? Lang.t.get("Malédiction levée (::pts:: points !)",{ _pts: Std.int(cast 25) }) : Lang.t.get("Malédiction levée.",null), null, null, null);
         if (this.cd.fastCheck.exists(681574400)) {
             Audio.ME.playJingle(GetAudio.inlineL62(Audio.a, "U35_CurseEnd", SoundType.GpFeedback));
         } else {
@@ -6494,7 +6494,7 @@ class Hero extends Entity {
                         }
                         str2 = (onlyName12 : LocaleString).add(rpSpace11);
                 }
-                gameLog.textWithTitle(str2, GetText.inlineL113(Lang.t, "Mort évitée !", null), null, Assets.gameElements.getTile("affectCurse"));
+                gameLog.textWithTitle(str2, Lang.t.get("Mort évitée !",null), null, Assets.gameElements.getTile("affectCurse"));
                 this._level.fx.yolo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                 this._level.fx.dust((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 60, 11548106);
                 var value4: Null<Float> = 0.3;
@@ -6879,7 +6879,7 @@ class Hero extends Entity {
                         }
                         ctlLabel = (ctlValue2 : LocaleString).add(rtSuffix);
                 }
-                var inlineL113: String = GetText.inlineL113(Lang.t, "U31_WISHES_GRANTED", null);
+                var inlineL113: String = Lang.t.get("U31_WISHES_GRANTED",null);
                 get2 = Data.truelle.byId.get("WishGranted");
                 gameLog.textWithTitle(ctlLabel, inlineL113, null, Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size));
                 this.transformInventoryPerk(item, tool.InventItem.fromItem("P_WishesDepleted", null));
@@ -9297,7 +9297,7 @@ class Hero extends Entity {
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playEvent((cast loader.loadCache("sfx/active/active_map_use.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
             this._level.fx.dispShockWave(this.get_headX(), this.get_headY(), 240.0, null, null);
-            this._level.game.log.text(GetText.inlineL113(Lang.t, "Instinct de l'explorateur", null), null, null, null);
+            this._level.game.log.text(Lang.t.get("Instinct de l'explorateur",null), null, null, null);
         }
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         for (r in levelMap.rooms) {
@@ -9330,7 +9330,7 @@ class Hero extends Entity {
                 if (this._level.game.isScoring() && !this._level.game.scoring.started) {
                     this._level.game.scoring.started = true;
                     this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 10.0, null, null);
-                    this._level.game.log.text(GetText.inlineL113(Lang.t, "C'est parti !", null), 12898011, null, null);
+                    this._level.game.log.text(Lang.t.get("C'est parti !",null), 12898011, null, null);
                     var audioRecv = Audio.ME;
                     var loader: hxd.res.Loader = hxd.Res.get_loader();
                     audioRecv.playJingle((cast loader.loadCache("sfx/gpfeedback/daily_start1.wav", hxd.res.Sound) : hxd.res.Sound));
@@ -17804,7 +17804,7 @@ class Hero extends Entity {
                 var loader: hxd.res.Loader = hxd.Res.get_loader();
                 audioRecv.playEvent((cast loader.loadCache("sfx/gpfeedback/malaise_clear.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
                 this.removeInfection(infectionToRemove, false, null);
-                this._level.game.log.text(GetText.inlineL113(Lang.t, "Malaise cleared", null), 5215927, null, null);
+                this._level.game.log.text(Lang.t.get("Malaise cleared",null), 5215927, null, null);
                 this._level.game.infection.isLessThanTenPrctMobsLeft = true;
             }
             var currentMobLeftTier: Int = this.checkInfectionTierLevel(normPercentMobsLeft);

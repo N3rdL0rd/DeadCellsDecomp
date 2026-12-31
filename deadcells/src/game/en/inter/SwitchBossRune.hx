@@ -110,12 +110,12 @@ class ToolTipBossRune extends Pkg_ui_Process {
         this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
         var user: User = this.sbr._level.game.user;
         if (user.br_numActivated() == 0) {
-            this.fb.addChild(Assets.makeMedievalText(GetText.inlineL113(Lang.t, "AUCUNE CELLULE SOUCHE DE BOSS", null), null, null, null));
+            this.fb.addChild(Assets.makeMedievalText(Lang.t.get("AUCUNE CELLULE SOUCHE DE BOSS",null), null, null, null));
         } else {
             if (user.br_numActivated() <= 1) {
-                this.fb.addChild(Assets.makeMedievalText(GetText.inlineL113(Lang.t, "::rune:: CELLULE SOUCHE DE BOSS ACTIVÉE", { _rune: user.br_numActivated() }), null, null, null));
+                this.fb.addChild(Assets.makeMedievalText(Lang.t.get("::rune:: CELLULE SOUCHE DE BOSS ACTIVÉE",{ _rune: user.br_numActivated() }), null, null, null));
             } else {
-                this.fb.addChild(Assets.makeMedievalText(GetText.inlineL113(Lang.t, "::rune:: CELLULES SOUCHES DE BOSS ACTIVÉES", { _rune: user.br_numActivated() }), null, null, null));
+                this.fb.addChild(Assets.makeMedievalText(Lang.t.get("::rune:: CELLULES SOUCHES DE BOSS ACTIVÉES",{ _rune: user.br_numActivated() }), null, null, null));
             }
         }
         var n: Null<Int> = 0;
@@ -179,7 +179,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
             case 1:
                 var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain1");
                 var sub3: h2d.Tile = Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size);
-                var inlineL113: String = GetText.inlineL113(Lang.t, "Réduit le nombre de fontaines de soin", null);
+                var inlineL113: String = Lang.t.get("Réduit le nombre de fontaines de soin",null);
                 var flow3: h2d.Flow = new h2d.Flow(null);
                 flow3.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                 flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
@@ -194,7 +194,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 flowDetail.addChild(flow3);
             case 2:
                 var item: h2d.Tile = Assets.getItem("FlaskRefill");
-                var inlineL113_2: String = GetText.inlineL113(Lang.t, "Retire toutes les fontaines de soin (mais laisse des recharges unitaires de fiole de soin à la place)", null);
+                var inlineL113_2: String = Lang.t.get("Retire toutes les fontaines de soin (mais laisse des recharges unitaires de fiole de soin à la place)",null);
                 var flow4: h2d.Flow = new h2d.Flow(null);
                 flow4.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                 flow4.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
@@ -210,7 +210,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
             case 3:
                 var get4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain2");
                 var sub4: h2d.Tile = Assets.truelleIcons.sub(get4.tile.x * get4.tile.size, get4.tile.y * get4.tile.size, get4.tile.size, get4.tile.size);
-                var inlineL113_3: String = GetText.inlineL113(Lang.t, "Retire toutes les fontaines de soin (ne laisse que quelques recharges unitaires de fiole de soin)", null);
+                var inlineL113_3: String = Lang.t.get("Retire toutes les fontaines de soin (ne laisse que quelques recharges unitaires de fiole de soin)",null);
                 var flow5: h2d.Flow = new h2d.Flow(null);
                 flow5.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                 flow5.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
@@ -226,7 +226,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
             default:
                 var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain2");
                 var sub2: h2d.Tile = Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size);
-                var inlineL113_4: String = GetText.inlineL113(Lang.t, "Retire tous moyens de remplir votre fiole de soin.", null);
+                var inlineL113_4: String = Lang.t.get("Retire tous moyens de remplir votre fiole de soin.",null);
                 var flow2: h2d.Flow = new h2d.Flow(null);
                 flow2.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                 flow2.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
@@ -246,7 +246,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
             case 2:
                 var get6: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Cell2");
                 var sub6: h2d.Tile = Assets.truelleIcons.sub(get6.tile.x * get6.tile.size, get6.tile.y * get6.tile.size, get6.tile.size, get6.tile.size);
-                var inlineL113_5: String = GetText.inlineL113(Lang.t, "2x plus de cellules sur les ennemis", null);
+                var inlineL113_5: String = Lang.t.get("2x plus de cellules sur les ennemis",null);
                 var flow7: h2d.Flow = new h2d.Flow(null);
                 flow7.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                 flow7.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
@@ -262,7 +262,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
             default:
                 var get5: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Cell3");
                 var sub5: h2d.Tile = Assets.truelleIcons.sub(get5.tile.x * get5.tile.size, get5.tile.y * get5.tile.size, get5.tile.size, get5.tile.size);
-                var inlineL113_6: String = GetText.inlineL113(Lang.t, "3x plus de cellules sur les ennemis", null);
+                var inlineL113_6: String = Lang.t.get("3x plus de cellules sur les ennemis",null);
                 var flow6: h2d.Flow = new h2d.Flow(null);
                 flow6.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                 flow6.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
@@ -286,7 +286,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 var sub7: h2d.Tile;
                 sub7 = Assets.truelleIcons.sub(get7.tile.x * get7.tile.size, get7.tile.y * get7.tile.size, get7.tile.size, get7.tile.size);
                 var inlineL113_7: String;
-                inlineL113_7 = GetText.inlineL113(Lang.t, "Améliore la Forge Légendaire :\n{::rang1::%@PE} maximum pour le rang {\"::name1::\"@PE}\n{::rang2::%@PE} maximum pour le rang {\"::name2::\"@PE}\n{::rang3::%@PE} maximum pour le rang {\"::name3::\"@PE}", { _rang1: prctP, _name1: Lang.getRawItemUpgradeSuffix(1, false), _rang2: prctPP, _name2: Lang.getRawItemUpgradeSuffix(2, false), _rang3: prctS, _name3: Lang.getRawItemUpgradeSuffix(3, false) });
+                inlineL113_7 = Lang.t.get("Améliore la Forge Légendaire :\n{::rang1::%@PE} maximum pour le rang {\"::name1::\"@PE}\n{::rang2::%@PE} maximum pour le rang {\"::name2::\"@PE}\n{::rang3::%@PE} maximum pour le rang {\"::name3::\"@PE}",{ _rang1: prctP, _name1: Lang.getRawItemUpgradeSuffix(1, false), _rang2: prctPP, _name2: Lang.getRawItemUpgradeSuffix(2, false), _rang3: prctS, _name3: Lang.getRawItemUpgradeSuffix(3, false) });
                 var flow8: h2d.Flow;
                 flow8 = new h2d.Flow(null);
                 flow8.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
@@ -309,7 +309,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
                 var sub8: h2d.Tile;
                 sub8 = Assets.truelleIcons.sub(get8.tile.x * get8.tile.size, get8.tile.y * get8.tile.size, get8.tile.size, get8.tile.size);
                 var inlineL113_8: String;
-                inlineL113_8 = GetText.inlineL113(Lang.t, "Améliore la Forge Légendaire :\n{::rang1::%@PE} maximum pour le rang {\"::name1::\"@PE}\n{::rang2::%@PE} maximum pour le rang {\"::name2::\"@PE}", { _rang1: prctP, _name1: Lang.getRawItemUpgradeSuffix(1, false), _rang2: prctPP, _name2: Lang.getRawItemUpgradeSuffix(2, false) });
+                inlineL113_8 = Lang.t.get("Améliore la Forge Légendaire :\n{::rang1::%@PE} maximum pour le rang {\"::name1::\"@PE}\n{::rang2::%@PE} maximum pour le rang {\"::name2::\"@PE}",{ _rang1: prctP, _name1: Lang.getRawItemUpgradeSuffix(1, false), _rang2: prctPP, _name2: Lang.getRawItemUpgradeSuffix(2, false) });
                 var flow9: h2d.Flow;
                 flow9 = new h2d.Flow(null);
                 flow9.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
@@ -331,7 +331,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
         if (user.br_hasDifficultyBonus()) {
             var get9: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("QuarterUp");
             var sub9: h2d.Tile = Assets.truelleIcons.sub(get9.tile.x * get9.tile.size, get9.tile.y * get9.tile.size, get9.tile.size, get9.tile.size);
-            var inlineL113_9: String = GetText.inlineL113(Lang.t, "Ramassez quatre quarts de parchemin pour gagner un point d'amélioration au choix !", null);
+            var inlineL113_9: String = Lang.t.get("Ramassez quatre quarts de parchemin pour gagner un point d'amélioration au choix !",null);
             var flow10: h2d.Flow = new h2d.Flow(null);
             flow10.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
             flow10.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
@@ -348,7 +348,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
         if (user.br_hasInfection()) {
             var get10: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Infection");
             var sub10: h2d.Tile = Assets.truelleIcons.sub(get10.tile.x * get10.tile.size, get10.tile.y * get10.tile.size, get10.tile.size, get10.tile.size);
-            var inlineL113_10: String = GetText.inlineL113(Lang.t, "Les ennemis sont porteurs du Mal-être et une grande partie de la nourriture est infectée !", null);
+            var inlineL113_10: String = Lang.t.get("Les ennemis sont porteurs du Mal-être et une grande partie de la nourriture est infectée !",null);
             var flow11: h2d.Flow = new h2d.Flow(null);
             flow11.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
             flow11.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
@@ -366,7 +366,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
         if (maxLevelsWithCursedMobs > 0) {
             var get11: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("CursedMobs");
             var sub11: h2d.Tile = Assets.truelleIcons.sub(get11.tile.x * get11.tile.size, get11.tile.y * get11.tile.size, get11.tile.size, get11.tile.size);
-            var inlineL113_11: String = GetText.inlineL113(Lang.t, "U35_BOSS_CELL_SELECT_CURSED_MOBS - Cursed mobs can spawn in up to {::count::@PE} biomes!", { _count: maxLevelsWithCursedMobs });
+            var inlineL113_11: String = Lang.t.get("U35_BOSS_CELL_SELECT_CURSED_MOBS - Cursed mobs can spawn in up to {::count::@PE} biomes!",{ _count: maxLevelsWithCursedMobs });
             var flow12: h2d.Flow = new h2d.Flow(null);
             flow12.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
             flow12.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
@@ -383,7 +383,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
         if (user.br_hasAnyActivated() && user.br_numGot() == user.br_numActivated() && user.br_numGot() < 5) {
             var get12: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BossCell");
             var sub12: h2d.Tile = Assets.truelleIcons.sub(get12.tile.x * get12.tile.size, get12.tile.y * get12.tile.size, get12.tile.size, get12.tile.size);
-            var inlineL113_12: String = GetText.inlineL113(Lang.t, "Permet d'obtenir la prochaine Cellule Souche de Boss !", null);
+            var inlineL113_12: String = Lang.t.get("Permet d'obtenir la prochaine Cellule Souche de Boss !",null);
             var flow13: h2d.Flow = new h2d.Flow(null);
             flow13.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
             flow13.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
@@ -569,7 +569,7 @@ class SwitchBossRune extends en.Interactive {
             return;
         }
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(GetText.inlineL113(Lang.t, "Activer", null), null, null);
+        e.addActivate(Lang.t.get("Activer",null), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

@@ -76,7 +76,7 @@ class ChallengeGuy extends en.inter.Npc {
             this.tw.create_(function(): Dynamic { return this.sprAlpha; }, function(this_: Dynamic): Void { this.set_sprAlpha(cast(this_, Float)); }, null, 1.0, null, 100.0).end(() -> gc.cm.signal("twAlpha"));
         }, 0, null);
         gc.cm.__add(function() {}, 0, "twAlpha");
-        gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "BOUH !", null), 12589080, null, null), 0, null);
+        gc.cm.__add(() -> this.say(Lang.t.get("BOUH !",null), 12589080, null, null), 0, null);
         gc.cm.__add(() -> this._level.fx.attackAnnounce(by), 0, null);
         gc.cm.__add(() -> by.lookAt(this), 0, null);
         gc.cm.__add(function() {}, 100, null);
@@ -85,9 +85,9 @@ class ChallengeGuy extends en.inter.Npc {
         }, 0, null);
         gc.cm.__add(() -> by.bumpAwayFrom(this, 1.2, null), 0, null);
         gc.cm.__add(function() {}, 800, null);
-        gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "NYAH AH AH AH AH AH AH AH AH AH AH AH", null), 12589080, null, null), 0, null);
+        gc.cm.__add(() -> this.say(Lang.t.get("NYAH AH AH AH AH AH AH AH AH AH AH AH",null), 12589080, null, null), 0, null);
         gc.cm.__add(function() {}, 1500, null);
-        gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Alors comme ça, tu as réussi à trouver cet endroit...", null), null, null, null), 0, null);
+        gc.cm.__add(() -> this.say(Lang.t.get("Alors comme ça, tu as réussi à trouver cet endroit...",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
         gc.cm.__add(function() { by.spr.get_anim().play("yes", null, null); }, 0, null);
@@ -114,7 +114,7 @@ class ChallengeGuy extends en.inter.Npc {
         gc.cm.__add(() -> by.lookAt(this), 0, null);
         gc.cm.__add(() -> this._level.fx.attackAnnounce(by), 0, null);
         gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
-        gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Et tu aimerais bien prendre ces trésors, hein ?", null), null, null, null), 0, null);
+        gc.cm.__add(() -> this.say(Lang.t.get("Et tu aimerais bien prendre ces trésors, hein ?",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
         gc.cm.__add(function() {}, 300, null);
@@ -141,10 +141,10 @@ class ChallengeGuy extends en.inter.Npc {
         gc.cm.__add(() -> this._level.fx.attackAnnounce(by), 0, null);
         gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
-        gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Et bien sache que si tu décides de les prendre, sortir d'ici sera beaucoup moins aisé que d'y entrer...", null), null, null, null), 0, null);
+        gc.cm.__add(() -> this.say(Lang.t.get("Et bien sache que si tu décides de les prendre, sortir d'ici sera beaucoup moins aisé que d'y entrer...",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(function() { by.spr.get_anim().play("what", null, null); }, 0, null);
-        gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Bonne chance... NYAH AH AH AH AH AH AH", null), 12589080, null, null), 0, null);
+        gc.cm.__add(() -> this.say(Lang.t.get("Bonne chance... NYAH AH AH AH AH AH AH",null), 12589080, null, null), 0, null);
         gc.cm.__add(function(): Void {
         var arg0Tw: Tweenie = this.tw;
 

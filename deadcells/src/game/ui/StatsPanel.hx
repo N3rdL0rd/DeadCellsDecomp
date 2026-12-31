@@ -49,7 +49,7 @@ class StatsPanel extends Process {
         this.root.addChildAt(this.fb, 0);
         this.fb.set_isVertical(true);
         this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.title = Assets.makeText(GetText.inlineL113(Lang.t, "PROGRESSION", null), null, true, this.fb);
+        this.title = Assets.makeText(Lang.t.get("PROGRESSION",null), null, true, this.fb);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         var zzSmooth0: Null<Bool> = null;
         var fb2: h2d.Object = this.fb;
@@ -123,20 +123,20 @@ class StatsPanel extends Process {
             fCategory.set_verticalSpacing(((Std.int(this.get_pixelScale() * 3.0)) : Int));
             fCategory.removeChildren();
             this.stats = ([] : Array<Text>);
-            this.stats.push(Assets.makeText(GetText.inlineL113(Lang.t, "Améliorations", null), null, true, fCategory));
+            this.stats.push(Assets.makeText(Lang.t.get("Améliorations",null), null, true, fCategory));
             var n4: Int = Std.int(this.get_pixelScale() * 10.0);
             fCategory.addSpacing(n4);
-            this.stats.push(Assets.makeText(GetText.inlineL113(Lang.t, "Armes", null), null, true, fCategory));
-            this.stats.push(Assets.makeText(GetText.inlineL113(Lang.t, "Compétences", null), null, true, fCategory));
-            this.stats.push(Assets.makeText(GetText.inlineL113(Lang.t, "Mutations", null), null, true, fCategory));
+            this.stats.push(Assets.makeText(Lang.t.get("Armes",null), null, true, fCategory));
+            this.stats.push(Assets.makeText(Lang.t.get("Compétences",null), null, true, fCategory));
+            this.stats.push(Assets.makeText(Lang.t.get("Mutations",null), null, true, fCategory));
             fCategory.addSpacing(((Std.int(this.get_pixelScale() * 10.0)) : Int));
-            this.stats.push(Assets.makeText(GetText.inlineL113(Lang.t, "Général", null), null, true, fCategory));
-            this.stats.push(Assets.makeText(GetText.inlineL113(Lang.t, "Exploration", null), null, true, fCategory));
-            this.stats.push(Assets.makeText(GetText.inlineL113(Lang.t, "Biomes", null), null, true, fCategory));
-            this.stats.push(Assets.makeText(GetText.inlineL113(Lang.t, "Monstres", null), null, true, fCategory));
-            this.stats.push(Assets.makeText(GetText.inlineL113(Lang.t, "Morts", null), null, true, fCategory));
+            this.stats.push(Assets.makeText(Lang.t.get("Général",null), null, true, fCategory));
+            this.stats.push(Assets.makeText(Lang.t.get("Exploration",null), null, true, fCategory));
+            this.stats.push(Assets.makeText(Lang.t.get("Biomes",null), null, true, fCategory));
+            this.stats.push(Assets.makeText(Lang.t.get("Monstres",null), null, true, fCategory));
+            this.stats.push(Assets.makeText(Lang.t.get("Morts",null), null, true, fCategory));
             fCategory.addSpacing(((Std.int(this.get_pixelScale() * 10.0)) : Int));
-            this.stats.push(Assets.makeText(GetText.inlineL113(Lang.t, "Hauts faits", null), null, true, fCategory));
+            this.stats.push(Assets.makeText(Lang.t.get("Hauts faits",null), null, true, fCategory));
             for (i in 0...this.stats.length) {
                 var s: Text = this.stats[i];
                 var inter: h2d.Interactive = new h2d.Interactive(cast(fCategory.minWidth, Int) / s.scaleX, s.get_textHeight(), s, null);
@@ -864,7 +864,7 @@ class StatsPanel extends Process {
     public function showWeapons(): Void {
         var n: Int;
         {
-        var inlineL113: String = GetText.inlineL113(Lang.t, "Schémas d'armes rapportés au Collecteur", null);
+        var inlineL113: String = Lang.t.get("Schémas d'armes rapportés au Collecteur",null);
         var userStatsWeaponBlueprintBring: Dynamic = pr.Game.ME.user.userStats.weaponBlueprintBring;
         var flow: h2d.Flow = new h2d.Flow(this.fContent);
         n = this.fContent.children.length;
@@ -885,7 +885,7 @@ class StatsPanel extends Process {
         Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsWeaponBlueprintBring) + "@PE}"), null, true, flow);
         }
         {
-        var label: String = GetText.inlineL113(Lang.t, "Armes disponibles", null);
+        var label: String = Lang.t.get("Armes disponibles",null);
         var weaponsUnlocked: Dynamic = pr.Game.ME.user.userStats.get_weaponsUnlocked();
         var flow2: h2d.Flow = new h2d.Flow(this.fContent);
         n = this.fContent.children.length;
@@ -979,7 +979,7 @@ class StatsPanel extends Process {
     public function showSkills(): Void {
         var n: Int;
         {
-        var inlineL113: String = GetText.inlineL113(Lang.t, "Schémas de compétences rapportés au Collecteur", null);
+        var inlineL113: String = Lang.t.get("Schémas de compétences rapportés au Collecteur",null);
         var userStatsActiveBlueprintBring: Dynamic = pr.Game.ME.user.userStats.activeBlueprintBring;
         var flow: h2d.Flow = new h2d.Flow(this.fContent);
         n = this.fContent.children.length;
@@ -1000,7 +1000,7 @@ class StatsPanel extends Process {
         Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsActiveBlueprintBring) + "@PE}"), null, true, flow);
         }
         {
-        var label: String = GetText.inlineL113(Lang.t, "Compétences disponibles", null);
+        var label: String = Lang.t.get("Compétences disponibles",null);
         var activesUnlocked: Dynamic = pr.Game.ME.user.userStats.get_activesUnlocked();
         var flow2: h2d.Flow = new h2d.Flow(this.fContent);
         n = this.fContent.children.length;
@@ -1094,7 +1094,7 @@ class StatsPanel extends Process {
     public function showPerks(): Void {
         var n: Int;
         {
-        var inlineL113: String = GetText.inlineL113(Lang.t, "Schémas de mutations rapportés au Collecteur", null);
+        var inlineL113: String = Lang.t.get("Schémas de mutations rapportés au Collecteur",null);
         var userStatsPerksBlueprintBring: Dynamic = pr.Game.ME.user.userStats.perksBlueprintBring;
         var flow: h2d.Flow = new h2d.Flow(this.fContent);
         n = this.fContent.children.length;
@@ -1115,7 +1115,7 @@ class StatsPanel extends Process {
         Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsPerksBlueprintBring) + "@PE}"), null, true, flow);
         }
         {
-        var label: String = GetText.inlineL113(Lang.t, "Mutations disponibles", null);
+        var label: String = Lang.t.get("Mutations disponibles",null);
         var perksUnlocked: Dynamic = pr.Game.ME.user.userStats.get_perksUnlocked();
         var flow2: h2d.Flow = new h2d.Flow(this.fContent);
         n = this.fContent.children.length;
@@ -1211,7 +1211,7 @@ class StatsPanel extends Process {
 
     public function showGeneral(): Void {
         {
-            var inlineL113: String = GetText.inlineL113(Lang.t, "Nombre total de parties", null);
+            var inlineL113: String = Lang.t.get("Nombre total de parties",null);
             var userStatsRuns: Dynamic = pr.Game.ME.user.userStats.runs;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1249,7 +1249,7 @@ class StatsPanel extends Process {
             n = value7 / value5;
         }
         {
-            var inlineL113_2: String = GetText.inlineL113(Lang.t, "Nombre total de parties terminées", null);
+            var inlineL113_2: String = Lang.t.get("Nombre total de parties terminées",null);
             var obj: Dynamic = pr.Game.ME.user.userStats.runsCompleted + " (" + n + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1296,7 +1296,7 @@ class StatsPanel extends Process {
             hSprite.alpha = cast(v08, Float);
         }
         {
-            var inlineL113_3: String = GetText.inlineL113(Lang.t, "Plus grande quantité d'Or obtenue en même temps", null);
+            var inlineL113_3: String = Lang.t.get("Plus grande quantité d'Or obtenue en même temps",null);
             var userStatsGreaterQuantityGold: Dynamic = pr.Game.ME.user.userStats.greaterQuantityGold;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1318,7 +1318,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsGreaterQuantityGold) + "@PE}"), null, true, flow);
         }
         {
-            var inlineL113_4: String = GetText.inlineL113(Lang.t, "Or total gagné", null);
+            var inlineL113_4: String = Lang.t.get("Or total gagné",null);
             var userStatsGoldEarned: Dynamic = pr.Game.ME.user.userStats.goldEarned;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1340,7 +1340,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsGoldEarned) + "@PE}"), null, true, flow);
         }
         {
-            var inlineL113_5: String = GetText.inlineL113(Lang.t, "Or total dépensé", null);
+            var inlineL113_5: String = Lang.t.get("Or total dépensé",null);
             var userStatsGoldSpent: Dynamic = pr.Game.ME.user.userStats.goldSpent;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1387,7 +1387,7 @@ class StatsPanel extends Process {
             hSprite.alpha = cast(v08, Float);
         }
         {
-            var inlineL113_6: String = GetText.inlineL113(Lang.t, "Plus grande quantité de Cellules obtenue en même temps", null);
+            var inlineL113_6: String = Lang.t.get("Plus grande quantité de Cellules obtenue en même temps",null);
             var userStatsGreaterQuantityCell: Dynamic = pr.Game.ME.user.userStats.greaterQuantityCell;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1409,7 +1409,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsGreaterQuantityCell) + "@PE}"), null, true, flow);
         }
         {
-            var inlineL113_7: String = GetText.inlineL113(Lang.t, "Cellules gagnées", null);
+            var inlineL113_7: String = Lang.t.get("Cellules gagnées",null);
             var userStatsCellsEarned: Dynamic = pr.Game.ME.user.userStats.cellsEarned;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1431,7 +1431,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsCellsEarned) + "@PE}"), null, true, flow);
         }
         {
-            var inlineL113_8: String = GetText.inlineL113(Lang.t, "Cellules dépensées", null);
+            var inlineL113_8: String = Lang.t.get("Cellules dépensées",null);
             var userStatsCellsSpent: Dynamic = pr.Game.ME.user.userStats.cellsSpent;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1478,7 +1478,7 @@ class StatsPanel extends Process {
             hSprite.alpha = cast(v08, Float);
         }
         {
-            var inlineL113_9: String = GetText.inlineL113(Lang.t, "Téléportations utilisés", null);
+            var inlineL113_9: String = Lang.t.get("Téléportations utilisés",null);
             var userStatsTeleportation: Dynamic = pr.Game.ME.user.userStats.teleportation;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1500,7 +1500,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsTeleportation) + "@PE}"), null, true, flow);
         }
         {
-            var inlineL113_10: String = GetText.inlineL113(Lang.t, "Soins utilisés", null);
+            var inlineL113_10: String = Lang.t.get("Soins utilisés",null);
             var userStatsHealUsed: Dynamic = pr.Game.ME.user.userStats.healUsed;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1522,7 +1522,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(userStatsHealUsed) + "@PE}"), null, true, flow);
         }
         {
-            var inlineL113_11: String = GetText.inlineL113(Lang.t, "Malédictions survécues", null);
+            var inlineL113_11: String = Lang.t.get("Malédictions survécues",null);
             var userStatsCurseSurvived: Dynamic = pr.Game.ME.user.userStats.curseSurvived;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1547,7 +1547,7 @@ class StatsPanel extends Process {
 
     public function showExploration(): Void {
         {
-            var inlineL113: String = GetText.inlineL113(Lang.t, "Coffres normaux ouverts", null);
+            var inlineL113: String = Lang.t.get("Coffres normaux ouverts",null);
             var rpValue: Dynamic = pr.Game.ME.user.userStats.normalChestOpened;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1569,7 +1569,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
         }
         {
-            var inlineL113_2: String = GetText.inlineL113(Lang.t, "Coffres maudits ouverts", null);
+            var inlineL113_2: String = Lang.t.get("Coffres maudits ouverts",null);
             var rpValue: Dynamic = pr.Game.ME.user.userStats.cursedChestOpened;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1616,7 +1616,7 @@ class StatsPanel extends Process {
             hSprite.alpha = cast(v08, Float);
         }
         {
-            var inlineL113_3: String = GetText.inlineL113(Lang.t, "Portails secrets ouverts", null);
+            var inlineL113_3: String = Lang.t.get("Portails secrets ouverts",null);
             var rpValue: Dynamic = pr.Game.ME.user.userStats.secretPortalOpened;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1659,7 +1659,7 @@ class StatsPanel extends Process {
             }
         }
         {
-            var inlineL113_4: String = GetText.inlineL113(Lang.t, "Défis de portail secret réussis", null);
+            var inlineL113_4: String = Lang.t.get("Défis de portail secret réussis",null);
             var rpValue: Dynamic = pr.Game.ME.user.userStats.challengeSucceded + " (" + suc + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1701,7 +1701,7 @@ class StatsPanel extends Process {
             }
         }
         {
-            var inlineL113_5: String = GetText.inlineL113(Lang.t, "Défis de portail secret ratés", null);
+            var inlineL113_5: String = Lang.t.get("Défis de portail secret ratés",null);
             var rpValue: Dynamic = pr.Game.ME.user.userStats.challengeFailed + " (" + fail + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1789,7 +1789,7 @@ class StatsPanel extends Process {
             }
         }
         {
-            var inlineL113_6: String = GetText.inlineL113(Lang.t, "Défis de porte chronométré réussis", null);
+            var inlineL113_6: String = Lang.t.get("Défis de porte chronométré réussis",null);
             var rpValue: Dynamic = pr.Game.ME.user.userStats.timedDoorChallSucceeded + " (" + suc + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1811,7 +1811,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
         }
         {
-            var inlineL113_7: String = GetText.inlineL113(Lang.t, "Défis de porte chronométré ratés", null);
+            var inlineL113_7: String = Lang.t.get("Défis de porte chronométré ratés",null);
             var rpValue: Dynamic = pr.Game.ME.user.userStats.timedDoorChallFailed + " (" + fail + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1899,7 +1899,7 @@ class StatsPanel extends Process {
             }
         }
         {
-            var inlineL113_8: String = GetText.inlineL113(Lang.t, "Défis de porte de perfection réussis", null);
+            var inlineL113_8: String = Lang.t.get("Défis de porte de perfection réussis",null);
             var rpValue: Dynamic = pr.Game.ME.user.userStats.perfectKillsChallSucceeded + " (" + suc + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1921,7 +1921,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
         }
         {
-            var inlineL113_9: String = GetText.inlineL113(Lang.t, "Défis de porte de perfection ratés", null);
+            var inlineL113_9: String = Lang.t.get("Défis de porte de perfection ratés",null);
             var rpValue: Dynamic = pr.Game.ME.user.userStats.perfectKillsChallFailed + " (" + fail + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -1985,7 +1985,7 @@ class StatsPanel extends Process {
             n += m1.killed;
         }
         {
-        var totalLabel: String = GetText.inlineL113(Lang.t, "Total de monstres occis", null);
+        var totalLabel: String = Lang.t.get("Total de monstres occis",null);
         var flow: h2d.Flow = new h2d.Flow(this.fContent);
         if (this.fContent.children.length > 1) {
             layoutKey = "st_counterReducing";
@@ -2003,7 +2003,7 @@ class StatsPanel extends Process {
         Assets.makeText(Lang.t.untranslated("{" + Std.string(n) + "@PE}"), null, true, flow);
         }
         {
-        var eliteLabel: String = GetText.inlineL113(Lang.t, "Total de monstres élites occis", null);
+        var eliteLabel: String = Lang.t.get("Total de monstres élites occis",null);
         var n2: Int = 0;
         for (monster in pr.Game.ME.user.userStats.monsters) {
             n2 += monster.elites;
@@ -2126,7 +2126,7 @@ class StatsPanel extends Process {
 
     public function showDeath(): Void {
         {
-            var inlineL113: String = GetText.inlineL113(Lang.t, "Morts", null);
+            var inlineL113: String = Lang.t.get("Morts",null);
             var rpValue: Int = ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (mob in userUserStats.monsters) deaths += mob.killedBy; deaths; });
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -2165,7 +2165,7 @@ class StatsPanel extends Process {
             prct = value6 / value4;
         }
         {
-            var inlineL113_2: String = GetText.inlineL113(Lang.t, "Morts par un ennemi", null);
+            var inlineL113_2: String = Lang.t.get("Morts par un ennemi",null);
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
@@ -2202,7 +2202,7 @@ class StatsPanel extends Process {
             prct = value6 / value4;
         }
         {
-            var inlineL113_3: String = GetText.inlineL113(Lang.t, "Morts par un piège", null);
+            var inlineL113_3: String = Lang.t.get("Morts par un piège",null);
             var rpValue: Dynamic = pr.Game.ME.user.userStats.deathByTrap + " (" + prct + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -2240,7 +2240,7 @@ class StatsPanel extends Process {
             prct = value6 / value4;
         }
         {
-            var inlineL113_4: String = GetText.inlineL113(Lang.t, "Morts dans une salle de Défi", null);
+            var inlineL113_4: String = Lang.t.get("Morts dans une salle de Défi",null);
             var rpValue: Dynamic = pr.Game.ME.user.userStats.deathByTrapCL + " (" + prct + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -2278,7 +2278,7 @@ class StatsPanel extends Process {
             prct = value6 / value4;
         }
         {
-            var inlineL113_5: String = GetText.inlineL113(Lang.t, "Morts par chute mortelle", null);
+            var inlineL113_5: String = Lang.t.get("Morts par chute mortelle",null);
             var rpValue: Dynamic = pr.Game.ME.user.userStats.deathByFatalFall + " (" + prct + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -2316,7 +2316,7 @@ class StatsPanel extends Process {
             prct = value6 / value4;
         }
         {
-            var inlineL113_6: String = GetText.inlineL113(Lang.t, "Morts par infection", null);
+            var inlineL113_6: String = Lang.t.get("Morts par infection",null);
             var rpValue: Dynamic = pr.Game.ME.user.userStats.deathByInfection + " (" + prct + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -2354,7 +2354,7 @@ class StatsPanel extends Process {
             prct = value6 / value4;
         }
         {
-            var inlineL113_7: String = GetText.inlineL113(Lang.t, "Morts par suicide", null);
+            var inlineL113_7: String = Lang.t.get("Morts par suicide",null);
             var rpValue: Dynamic = pr.Game.ME.user.userStats.deathBySuicide + " (" + prct + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -2401,7 +2401,7 @@ class StatsPanel extends Process {
             hSprite.alpha = cast(v08, Float);
         }
         {
-            var inlineL113_8: String = GetText.inlineL113(Lang.t, "Cellules perdus", null);
+            var inlineL113_8: String = Lang.t.get("Cellules perdus",null);
             var rpValue: Dynamic = pr.Game.ME.user.userStats.cellsLost;
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {

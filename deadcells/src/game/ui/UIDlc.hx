@@ -42,7 +42,7 @@ class UIDlc extends Process {
         this.root.addChildAt(this.fb, 0);
         this.fb.set_isVertical(true);
         this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "Contenu Additionnel", null), null, this.fb, null);
+        this.title = Assets.makeMedievalText(Lang.t.get("Contenu Additionnel",null), null, this.fb, null);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         var nativeArray: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
         nativeArray[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };

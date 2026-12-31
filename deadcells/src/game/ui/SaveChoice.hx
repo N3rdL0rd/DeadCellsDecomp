@@ -45,7 +45,7 @@ class SaveChoice extends Process {
         this.root.addChildAt(this.fb, 0);
         this.fb.set_isVertical(true);
         this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "SAUVEGARDES", null), null, this.fb, null);
+        this.title = Assets.makeMedievalText(Lang.t.get("SAUVEGARDES",null), null, this.fb, null);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         var zzSmooth0: Null<Bool> = null;
         var fb2: h2d.Object = this.fb;
@@ -339,7 +339,7 @@ class SaveChoice extends Process {
             if (this.copyFromSlot != this.saves[this.curSaveId].si.index) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 this.fControlLabel.set_visible(false);
-                new Confirmation(this, ((GetText.inlineL113(Lang.t, "Êtes vous sûr de vouloir copier la sauvegarde de l'emplacement 0::from:: à l'emplacement 0::to:: ?", { _from: this.copyFromSlot + 1, _to: this.saves[this.curSaveId].si.index + 1 }) : LocaleString).add(Lang.t.untranslated("\n\n")) : LocaleString).add(GetText.inlineL113(Lang.t, "(L'actuelle sauvegarde sur l'emplacement 0::to:: sera écrasé !)", { _to: this.saves[this.curSaveId].si.index + 1 })), function() {
+                new Confirmation(this, ((Lang.t.get("Êtes vous sûr de vouloir copier la sauvegarde de l'emplacement 0::from:: à l'emplacement 0::to:: ?",{ _from: this.copyFromSlot + 1, _to: this.saves[this.curSaveId].si.index + 1 }) : LocaleString).add(Lang.t.untranslated("\n\n")) : LocaleString).add(Lang.t.get("(L'actuelle sauvegarde sur l'emplacement 0::to:: sera écrasé !)",{ _to: this.saves[this.curSaveId].si.index + 1 })), function() {
         this.fControlLabel.set_visible(true);
         tool.Save.copy(this.copyFromSlot, this.saves[this.curSaveId].si.index);
         this.isCopying = false;
@@ -377,7 +377,7 @@ class SaveChoice extends Process {
         var audio: Audio = Audio.ME;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audio.playUIEvent((cast loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound) : hxd.res.Sound), null);
-        var inlineL113: String = GetText.inlineL113(Lang.t, "Êtes vous sûr de vouloir supprimer cette sauvegarde ?", null);
+        var inlineL113: String = Lang.t.get("Êtes vous sûr de vouloir supprimer cette sauvegarde ?",null);
         var fn: (Void -> Void) = function() {
         var index: Null<Int>;
         this.fControlLabel.set_visible(true);

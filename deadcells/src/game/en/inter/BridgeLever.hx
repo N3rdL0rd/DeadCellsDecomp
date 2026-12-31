@@ -137,7 +137,7 @@ class BridgeLever extends en.Interactive {
         super.onFocus();
         if (this.bridge.isBridgeUp) {
             var e: LightTip = super.createLightTip(null);
-            e.addActivate(GetText.inlineL113(Lang.t, "DLCP_BRIDGE_LEVER", null), null, null);
+            e.addActivate(Lang.t.get("DLCP_BRIDGE_LEVER",null), null, null);
         }
     }
 

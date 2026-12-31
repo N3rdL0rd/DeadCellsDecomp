@@ -209,7 +209,7 @@ class Merchant extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(GetText.inlineL113(Lang.t, "Parler", null), null, null);
+        e.addActivate(Lang.t.get("Parler",null), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
@@ -226,12 +226,12 @@ class Merchant extends en.Interactive {
             var t: String;
             switch (this.sid) {
                 case 0:
-                    t = GetText.inlineL113(Lang.t, "Pff... Pas moyen de trouver un bon morceau ici...", null);
+                    t = Lang.t.get("Pff... Pas moyen de trouver un bon morceau ici...",null);
                 case 1:
-                    t = GetText.inlineL113(Lang.t, "Tiens, prends ça, je m'en sert pas de toute façon... Et si tu trouves un bon plat, ramènes-m'en un peu, d'accord ?", null);
+                    t = Lang.t.get("Tiens, prends ça, je m'en sert pas de toute façon... Et si tu trouves un bon plat, ramènes-m'en un peu, d'accord ?",null);
                 default:
                     this.sid = -1;
-                    t = GetText.inlineL113(Lang.t, "...", null);
+                    t = Lang.t.get("...",null);
             }
             this.sid++;
             if (this.life > 0 && !this.destroyed) {
@@ -251,26 +251,26 @@ class Merchant extends en.Interactive {
                 if (!this.hasSaidEasterEgg && this._level.game.hero.inventory.countItemKind("Pan") > 0 && this._level.game.hero.inventory.countItemKind("TentacleWhip") > 0) {
                     this.hasSaidEasterEgg = true;
                     this.sid--;
-                    t = GetText.inlineL113(Lang.t, "Tentacule grillée ! Très bon choix !", null);
+                    t = Lang.t.get("Tentacule grillée ! Très bon choix !",null);
                 } else {
                     switch (this.sid) {
                         case 0:
-                            t = GetText.inlineL113(Lang.t, "Tout est à vendre !", null);
+                            t = Lang.t.get("Tout est à vendre !",null);
                         case 1:
-                            t = GetText.inlineL113(Lang.t, "Qu'est-ce qu'il vous faut ?", null);
+                            t = Lang.t.get("Qu'est-ce qu'il vous faut ?",null);
                         case 2:
-                            t = GetText.inlineL113(Lang.t, "Vous achetez quelque chose ou bien ?", null);
+                            t = Lang.t.get("Vous achetez quelque chose ou bien ?",null);
                         case 3:
-                            t = GetText.inlineL113(Lang.t, "Dites, ça va finir par me gonfler...", null);
+                            t = Lang.t.get("Dites, ça va finir par me gonfler...",null);
                         case 4:
-                            t = GetText.inlineL113(Lang.t, "...", null);
+                            t = Lang.t.get("...",null);
                         case 5:
-                            t = GetText.inlineL113(Lang.t, "BON ! Vous m'achetez quelque chose ?!", null);
+                            t = Lang.t.get("BON ! Vous m'achetez quelque chose ?!",null);
                         case 6:
-                            t = GetText.inlineL113(Lang.t, "Fallait que je tombe sur l'idiot de l'île.", null);
+                            t = Lang.t.get("Fallait que je tombe sur l'idiot de l'île.",null);
                         default:
                             this.sid = -1;
-                            t = GetText.inlineL113(Lang.t, "...", null);
+                            t = Lang.t.get("...",null);
                     }
                 }
                 this.sid++;
@@ -286,7 +286,7 @@ class Merchant extends en.Interactive {
                     }
                 }
             } else {
-                var inlineL113: String = GetText.inlineL113(Lang.t, "Je n'ai rien à vous vendre, dégagez !", null);
+                var inlineL113: String = Lang.t.get("Je n'ai rien à vous vendre, dégagez !",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {

@@ -10,30 +10,30 @@ class OpenChest extends tool.Cooldown.TwitchVote {
         super();
         this.chest = e;
         super.set_oneVotePerUser(false);
-        super.setDesc(GetText.inlineL113(Lang.t, "Ouvrez le coffre :", null));
+        super.setDesc(Lang.t.get("Ouvrez le coffre :",null));
         var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(11);
         var langT: GetText = Lang.t;
-        nativeArray[0] = GetText.inlineL113(langT, "paf", null);
+        nativeArray[0] = langT.get("paf",null);
         var langT2: GetText = Lang.t;
-        nativeArray[1] = GetText.inlineL113(langT2, "pif", null);
+        nativeArray[1] = langT2.get("pif",null);
         var langT3: GetText = Lang.t;
-        nativeArray[2] = GetText.inlineL113(langT3, "pouf", null);
+        nativeArray[2] = langT3.get("pouf",null);
         var langT4: GetText = Lang.t;
-        nativeArray[3] = GetText.inlineL113(langT4, "bam", null);
+        nativeArray[3] = langT4.get("bam",null);
         var langT5: GetText = Lang.t;
-        nativeArray[4] = GetText.inlineL113(langT5, "toc", null);
+        nativeArray[4] = langT5.get("toc",null);
         var langT6: GetText = Lang.t;
-        nativeArray[5] = GetText.inlineL113(langT6, "tac", null);
+        nativeArray[5] = langT6.get("tac",null);
         var langT7: GetText = Lang.t;
-        nativeArray[6] = GetText.inlineL113(langT7, "boum", null);
+        nativeArray[6] = langT7.get("boum",null);
         var langT8: GetText = Lang.t;
-        nativeArray[7] = GetText.inlineL113(langT8, "crac", null);
+        nativeArray[7] = langT8.get("crac",null);
         var langT9: GetText = Lang.t;
-        nativeArray[8] = GetText.inlineL113(langT9, "poc", null);
+        nativeArray[8] = langT9.get("poc",null);
         var langT10: GetText = Lang.t;
-        nativeArray[9] = GetText.inlineL113(langT10, "bing", null);
+        nativeArray[9] = langT10.get("bing",null);
         var langT11: GetText = Lang.t;
-        nativeArray[10] = GetText.inlineL113(langT11, "pan", null);
+        nativeArray[10] = langT11.get("pan",null);
         var words: Array<String> = cast hl.types.ArrayObj.alloc(nativeArray);
         super.addVoteOption(words.splice(Std.random(words.length), 1)[0], null, null);
         super.addVoteOption(words.splice(Std.random(words.length), 1)[0], null, null);
@@ -44,9 +44,9 @@ class OpenChest extends tool.Cooldown.TwitchVote {
 
     public override function onDelayedVoteInit(): Void {
         super.onDelayedVoteInit();
-        super.send(GetText.inlineL113(Lang.t, "OUVREZ LE COFFRE !", null));
+        super.send(Lang.t.get("OUVREZ LE COFFRE !",null));
         if (this.firstVoter != null) {
-            super.send(GetText.inlineL113(Lang.t, "Premier coup porté par @::user::.", { _user: this.firstVoter }));
+            super.send(Lang.t.get("Premier coup porté par @::user::.",{ _user: this.firstVoter }));
         }
         super.sendChoices();
     }

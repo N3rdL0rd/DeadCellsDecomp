@@ -93,22 +93,22 @@ class EnterRoomQueenBoss extends GameCinematic {
                 counter = 0;
             }
             if (counter == 1) {
-                dialogIntro1 = GetText.inlineL113(Lang.t, "DLC3_QUEEN_INTRO_TEXT_1_KING || When seeing the queen again with the king skin", null);
-                dialogIntro2 = GetText.inlineL113(Lang.t, "DLC3_QUEEN_INTRO_TEXT_2_KING", null);
+                dialogIntro1 = Lang.t.get("DLC3_QUEEN_INTRO_TEXT_1_KING || When seeing the queen again with the king skin",null);
+                dialogIntro2 = Lang.t.get("DLC3_QUEEN_INTRO_TEXT_2_KING",null);
             } else {
-                dialogIntro1 = GetText.inlineL113(Lang.t, "DLC3_QUEEN_INTRO_TEXT_1_FIRST_KING || First encounter with the queen with the king skin", null);
-                dialogIntro2 = GetText.inlineL113(Lang.t, "DLC3_QUEEN_INTRO_TEXT_2_FIRST_KING", null);
+                dialogIntro1 = Lang.t.get("DLC3_QUEEN_INTRO_TEXT_1_FIRST_KING || First encounter with the queen with the king skin",null);
+                dialogIntro2 = Lang.t.get("DLC3_QUEEN_INTRO_TEXT_2_FIRST_KING",null);
             }
             pr.Game.ME.user.story.counters.set("queenMetKing", 1);
         } else {
             var userStory2: tool.StoryManager = pr.Game.ME.user.story;
             var counter2: Null<Int> = (userStory2.counters.exists("queenMetNormal") ? userStory2.counters.get("queenMetNormal") : 0);
             if (counter2 == 1) {
-                dialogIntro1 = GetText.inlineL113(Lang.t, "DLC3_QUEEN_INTRO_TEXT_1 || When seeing the queen again", null);
-                dialogIntro2 = GetText.inlineL113(Lang.t, "DLC3_QUEEN_INTRO_TEXT_2", null);
+                dialogIntro1 = Lang.t.get("DLC3_QUEEN_INTRO_TEXT_1 || When seeing the queen again",null);
+                dialogIntro2 = Lang.t.get("DLC3_QUEEN_INTRO_TEXT_2",null);
             } else {
-                dialogIntro1 = GetText.inlineL113(Lang.t, "DLC3_QUEEN_INTRO_TEXT_1_FIRST || First encounter with the queen", null);
-                dialogIntro2 = GetText.inlineL113(Lang.t, "DLC3_QUEEN_INTRO_TEXT_2_FIRST", null);
+                dialogIntro1 = Lang.t.get("DLC3_QUEEN_INTRO_TEXT_1_FIRST || First encounter with the queen",null);
+                dialogIntro2 = Lang.t.get("DLC3_QUEEN_INTRO_TEXT_2_FIRST",null);
             }
             pr.Game.ME.user.story.counters.set("queenMetNormal", 1);
         }

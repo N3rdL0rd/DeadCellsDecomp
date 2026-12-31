@@ -1562,7 +1562,7 @@ class BubbleShieldPower extends Power {
             }
         }
         if (this.parriedSomething) {
-            (cast this.owner : en.Hero).popText(GetText.inlineL113(Lang.t, "Parade !", null), 65535);
+            (cast this.owner : en.Hero).popText(Lang.t.get("Parade !",null), 65535);
             if (this.item.hasAffix("ParryStreak")) {
                 this.item.addAffix("GenericCounter", true);
             }

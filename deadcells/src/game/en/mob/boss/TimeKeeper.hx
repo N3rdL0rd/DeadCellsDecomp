@@ -1011,7 +1011,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             inf.cancelVelocities();
             inf.setAffectS(8, cast(inf1.props.stunTime, Float));
             inf.lookAt(this);
-            var inlineL113: String = GetText.inlineL113(Lang.t, "Viens par ici, toi !", null);
+            var inlineL113: String = Lang.t.get("Viens par ici, toi !",null);
             var life: Int = this.life;
             if (life > 0 && !this.destroyed) {
                 this.say(inlineL113, null, null, null);
@@ -2613,7 +2613,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
                         gc.cm.__add(() -> this.lockAiS(99999.0), 0, null);
                         gc.cm.__add(() -> this.lookAt(this.nemesisTarget), 0, null);
-                        gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Finissons-en !", null), 9965584, null, null), 0, null);
+                        gc.cm.__add(() -> this.say(Lang.t.get("Finissons-en !",null), 9965584, null, null), 0, null);
                         if (this.bossRushModifiers.enabled && this.bossRushModifiers.heal > 0.0 && tct != null) {
                             gc.cm.__add(function() {
         tct.speedMult = -20.0;
@@ -2810,7 +2810,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
         gc.cm.__add(() -> this.lookAt(this.nemesisTarget), 0, null);
-        gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Ca va mal finir...", null), null, null, null), 0, null);
+        gc.cm.__add(() -> this.say(Lang.t.get("Ca va mal finir...",null), null, null, null), 0, null);
         gc.cm.__add(function(): Void {
         }, 0, "");
         gc.cm.__add(() -> this.closeSay(), 0, null);

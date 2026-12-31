@@ -49,7 +49,7 @@ class ModalPopUp extends Process {
         this.fb.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.flowControl = new h2d.Flow(null);
         this.flowControl.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        this.controlIcon = new ControlLabel([14], GetText.inlineL113(Lang.t, "Continuer", null), null, null, null, null);
+        this.controlIcon = new ControlLabel([14], Lang.t.get("Continuer",null), null, null, null, null);
         this.flowControl.addChild(this.controlIcon);
         this.flowControl.onBeforeReflow = function() {
         this.controlIcon.reflow();

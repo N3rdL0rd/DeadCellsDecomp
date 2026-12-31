@@ -73,7 +73,7 @@ class ForgeLegendary extends Process {
         this.fb.set_isVertical(true);
         this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.fb.padBot = cast 10;
-        this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "FORGE LÉGENDAIRE", null), null, this.fb, null);
+        this.title = Assets.makeMedievalText(Lang.t.get("FORGE LÉGENDAIRE",null), null, this.fb, null);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         var zzSmooth: Null<Bool> = null;
         var fb2: h2d.Object = this.fb;
@@ -109,8 +109,8 @@ class ForgeLegendary extends Process {
         this.fBars.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
         this.fBars.onBeforeReflow = function(): Void { this.fBars.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0)); };
         this.count.setValue(pr.Game.ME.hero.cells, false);
-        this.title.set_text(GetText.inlineL113(Lang.t, "FORGE LÉGENDAIRE", null));
-        this.subText.set_text(GetText.inlineL113(Lang.t, "Investir des cellules augmente de façon {permanente@PE} la fréquence des objets de qualité.", null));
+        this.title.set_text(Lang.t.get("FORGE LÉGENDAIRE",null));
+        this.subText.set_text(Lang.t.get("Investir des cellules augmente de façon {permanente@PE} la fréquence des objets de qualité.",null));
         var countW: Count = this.count;
         var cellColor: Int = cast(Text.COLORS.get("CE"), Int);
         countW.text.set_textColor(cellColor);
@@ -215,7 +215,7 @@ class ForgeLegendary extends Process {
                 tf.set_text("");
                 subTf.set_text("");
                 if (pct > 0 || Main.ME.user.itemMeta.f_canInvestOn(upLevel)) {
-                    var inlineL113 = GetText.inlineL113(Lang.t, "::pct::% des objets trouvés seront de qualité \"::q::\".", { _pct: pct, _q: Lang.getRawItemUpgradeSuffix(upLevel, false) });
+                    var inlineL113 = Lang.t.get("::pct::% des objets trouvés seront de qualité \"::q::\".",{ _pct: pct, _q: Lang.getRawItemUpgradeSuffix(upLevel, false) });
                     tf.set_text(inlineL113);
                     tf.set_textColor(16777215);
                     var maxWidthWanted:Float = Std.int(this.get_pixelScale() * 280.0);
@@ -276,13 +276,13 @@ class ForgeLegendary extends Process {
                     var nReq: Int = userItemMeta.f_getMinBCRequiredCurrent(upLevel, f_getIngameLootRatio3);
                     if (upLevel>1 && !Main.ME.user.itemMeta.f_isBarComplete(upLevel-1)) {
                         text.set_textColor(16711680);
-                        text.set_text(GetText.inlineL113(Lang.t, "VERROUILLÉ ( Jauge précédente incomplète )", null));
+                        text.set_text(Lang.t.get("VERROUILLÉ ( Jauge précédente incomplète )",null));
                     } else if (Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel)==0.0 || (pct>0 && !Main.ME.user.itemMeta.f_canInvestOn(upLevel))) {
                         text.set_textColor(16711680);
                         if (nReq == 1) {
-                            text.set_text(GetText.inlineL113(Lang.t, "VERROUILLÉ ( ::num:: Cellule de boss requise )", { _num: nReq }));
+                            text.set_text(Lang.t.get("VERROUILLÉ ( ::num:: Cellule de boss requise )",{ _num: nReq }));
                         } else {
-                            text.set_text(GetText.inlineL113(Lang.t, "VERROUILLÉ ( ::num:: Cellules de boss requises )", { _num: nReq }));
+                            text.set_text(Lang.t.get("VERROUILLÉ ( ::num:: Cellules de boss requises )",{ _num: nReq }));
                         }
                     }
                 }

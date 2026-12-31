@@ -52,7 +52,7 @@ class DancingGhosts extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(GetText.inlineL113(Lang.t, "Regarder", null), null, null);
+        e.addActivate(Lang.t.get("Regarder",null), null, null);
     }
 
     public override function canBeActivated(by: en.Hero): Bool {

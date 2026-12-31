@@ -135,7 +135,7 @@ class LeaderboardPanel extends Process {
             return;
         }
         var dateSegs: Array<String> = this.data.date.split("-");
-        Assets.makeText(GetText.inlineL113(Lang.t, "::d::/::m::/::y::", { _d: dateSegs[2], _m: dateSegs[1], _y: dateSegs[0] }), null, true, this.dateCont);
+        Assets.makeText(Lang.t.get("::d::/::m::/::y::",{ _d: dateSegs[2], _m: dateSegs[1], _y: dateSegs[0] }), null, true, this.dateCont);
         if (this.data.scores.length > 0) {
             var lastRank: Int = (this.data.scores[0].pos : Int) - 1;
             var rankSpacerAdded: Bool = false;
@@ -146,7 +146,7 @@ class LeaderboardPanel extends Process {
                     if (this.data.scores[i].pos != lastRank + 1) {
                         var line: h2d.Flow;
                         line = this.addLine(this.entryWid, alt);
-                        Assets.makeText(GetText.inlineL113(Lang.t, "...", null), null, true, line);
+                        Assets.makeText(Lang.t.get("...",null), null, true, line);
                         rankSpacerAdded = true;
                         alt = !alt;
                     }
@@ -257,7 +257,7 @@ class LeaderboardPanel extends Process {
         this.mainFlow.padTop = cast 24;
         this.mainFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 8.0) >> 1);
         this.root.addChildAt(this.mainFlow, 1);
-        var title: Text = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "CLASSEMENT DÉFI QUOTIDIEN", null), null, this.mainFlow, null);
+        var title: Text = Assets.makeMedievalText(Lang.t.get("CLASSEMENT DÉFI QUOTIDIEN",null), null, this.mainFlow, null);
         title.set_textAlign(h2d.Text.Align.Center);
         title.maxWidthWanted = wid;
         title.onResize();
@@ -341,7 +341,7 @@ class LeaderboardPanel extends Process {
         }
         root3.x = x2;
         root3.y = 0.0;
-        this.loadingLabel = Assets.makeText(GetText.inlineL113(Lang.t, "Chargement...", null), null, true, this.entryMask);
+        this.loadingLabel = Assets.makeText(Lang.t.get("Chargement...",null), null, true, this.entryMask);
         setPos(this.loadingLabel, this.entryMask.width - Std.int(this.loadingLabel.get_textWidth() * this.loadingLabel.scaleX) >> 1, this.entryMask.height - Std.int(this.loadingLabel.get_textHeight() * this.loadingLabel.scaleY) >> 1);
     }
 

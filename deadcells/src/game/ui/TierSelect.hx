@@ -2399,16 +2399,16 @@ class TierInfo {
         switch (tier2) {
             case "Brutality":
                 calculateScale(this.get_brutTier(), this.brutIncrease, 0, 0);
-                this.mainInfo.set_text(GetText.inlineL113(Lang.t, "+::prct::% damage on {BRUTALITY@BR} objects (Total: +::total::%). || Stat damage desc", { _prct: roundedScaleFactor, _total: totalScale[0] }));
+                this.mainInfo.set_text(Lang.t.get("+::prct::% damage on {BRUTALITY@BR} objects (Total: +::total::%). || Stat damage desc",{ _prct: roundedScaleFactor, _total: totalScale[0] }));
             case "Survival":
                 calculateScale(this.get_survTier(), 0, 0, this.survIncrease);
-                this.mainInfo.set_text(GetText.inlineL113(Lang.t, "+::prct::% damage on {SURVIVAL@SU} objects (Total: +::total::%).", { _prct: roundedScaleFactor, _total: totalScale[0] }));
+                this.mainInfo.set_text(Lang.t.get("+::prct::% damage on {SURVIVAL@SU} objects (Total: +::total::%).",{ _prct: roundedScaleFactor, _total: totalScale[0] }));
             case "Tactic":
                 calculateScale(this.get_tactTier(), 0, this.tactIncrease, 0);
-                this.mainInfo.set_text(GetText.inlineL113(Lang.t, "+::prct::% damage on {TACTIC@TA} objects (Total: +::total::%).", { _prct: roundedScaleFactor, _total: totalScale[0] }));
+                this.mainInfo.set_text(Lang.t.get("+::prct::% damage on {TACTIC@TA} objects (Total: +::total::%).",{ _prct: roundedScaleFactor, _total: totalScale[0] }));
         }
         if (lifeDeltaPct[0] > 0.0) {
-            this.descInfo.set_text(GetText.inlineL113(Lang.t, "+::prct::% PV.", { _prct: lifeDeltaPct[0] }));
+            this.descInfo.set_text(Lang.t.get("+::prct::% PV.",{ _prct: lifeDeltaPct[0] }));
         }
     }
 
@@ -2474,7 +2474,7 @@ class TierSelect extends Process {
         this.root.addChildAt(this.fb, 0);
         this.fb.set_isVertical(true);
         this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "CHOISISSEZ 1 AMÉLIORATION", null), null, this.fb, null);
+        this.title = Assets.makeMedievalText(Lang.t.get("CHOISISSEZ 1 AMÉLIORATION",null), null, this.fb, null);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         var zzSmooth: Null<Bool> = null;
         var fb2: h2d.Object = this.fb;

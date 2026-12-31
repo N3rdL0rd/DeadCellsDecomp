@@ -90,7 +90,7 @@ class Freeze extends tool.Cooldown.Weapon {
                     e1Cd = e1.cd;
                     e1Cd._setF(1465909248, 18.0 * e1.cd.baseFps, false);
                 } else {
-                    e1.popText(GetText.inlineL113(Lang.t, "Résiste", null), 16748823);
+                    e1.popText(Lang.t.get("Résiste",null), 16748823);
                 }
                 anyHit = true;
             }

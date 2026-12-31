@@ -25,7 +25,7 @@ class TentacleNote extends en.Interactive {
         if (this.isActive) {
             var e: LightTip = super.createLightTip(null);
             e.distance = 24.0;
-            e.addActivate(GetText.inlineL113(Lang.t, "Inspecter", null), null, null);
+            e.addActivate(Lang.t.get("Inspecter",null), null, null);
         }
     }
 
@@ -49,17 +49,17 @@ class TentacleNote extends en.Interactive {
         gc.cm.__add(() -> this._level.viewport.goTo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null), 0, null);
         gc.cm.__add(() -> by.lookAt(this), 0, null);
         gc.cm.__add(function() { by.spr.get_anim().play("crouchInteract", null, null).loop(null); }, 0, null);
-        gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "Dear prisonner, || Fisherman's Letter", null), null, null, null), 0, null);
+        gc.cm.__add(() -> by.say(Lang.t.get("Dear prisonner, || Fisherman's Letter",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "Tired of killing the same monsters over and over?", null), null, null, null), 0, null);
+        gc.cm.__add(() -> by.say(Lang.t.get("Tired of killing the same monsters over and over?",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "Bored by the landscapes of this small island?", null), null, null, null), 0, null);
+        gc.cm.__add(() -> by.say(Lang.t.get("Bored by the landscapes of this small island?",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "Well, I definitely am.", null), null, null, null), 0, null);
+        gc.cm.__add(() -> by.say(Lang.t.get("Well, I definitely am.",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "I think we can help each other.", null), null, null, null), 0, null);
+        gc.cm.__add(() -> by.say(Lang.t.get("I think we can help each other.",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "Meet me in the sewers, where I’m restocking for food.", null), null, null, null), 0, null);
+        gc.cm.__add(() -> by.say(Lang.t.get("Meet me in the sewers, where I’m restocking for food.",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> this.onCompleteCine(), 0, null);
         gc.cm.__add(function() { gc.destroyed = true; }, 0, null);

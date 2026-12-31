@@ -15,9 +15,9 @@ class QueenDefeated extends GameCinematic {
         var hasKing: Bool = this.hero.hasSkin("king", null);
         var dialogEnd: String;
         if (hasKing) {
-            dialogEnd = GetText.inlineL113(Lang.t, "I wish things had turned out otherwise. Cursed be the Malaise! || Queen last words with king", null);
+            dialogEnd = Lang.t.get("I wish things had turned out otherwise. Cursed be the Malaise! || Queen last words with king",null);
         } else {
-            dialogEnd = GetText.inlineL113(Lang.t, "I guess... the die is cast then... || Queen last words", null);
+            dialogEnd = Lang.t.get("I guess... the die is cast then... || Queen last words",null);
         }
         var curLevelMap: LevelMap = pr.Game.ME.curLevel.map;
         var n: Int = queen.cx + 2 * queen.dir;

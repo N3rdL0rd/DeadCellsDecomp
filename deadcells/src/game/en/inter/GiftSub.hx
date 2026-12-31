@@ -27,7 +27,7 @@ class GiftSub extends en.Interactive {
     public override function onCooldownEnd(k: String, s: Int): Void {
         super.onCooldownEnd(k, s);
         if (k == "giftTalk") {
-            super.say(GetText.inlineL113(Lang.t, "Ho. Ho. Ho.", null), 9181722, null, null);
+            super.say(Lang.t.get("Ho. Ho. Ho.",null), 9181722, null, null);
         }
     }
 

@@ -170,7 +170,7 @@ class BiomeSelector extends GridSelector {
 
     public override function updateRightFlow(): Void {
         this.nameText.set_text(this.isEntryLocked(super.getEntryAt(this.curX, this.curY).i)
-            ? GetText.inlineL113(Lang.t, "VERROUILLÉ", null)
+            ? Lang.t.get("VERROUILLÉ",null)
             : this.get_curBiome().name);
         this.updateTextsPosition();
     }
@@ -208,7 +208,7 @@ class BiomeSelector extends GridSelector {
     }
 
     public override function getTitleText(): String {
-        return GetText.inlineL113(Lang.t, "Levels", null);
+        return Lang.t.get("Levels",null);
     }
 
     public override function onResize(): Void {

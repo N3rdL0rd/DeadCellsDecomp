@@ -1976,7 +1976,7 @@ import ui.hud.MiniMap;
         this.viewport.track(this.game.hero, true);
         this.viewport.shakeS(0.0, 1.0, 2.0);
         var gameHero: en.Hero = this.game.hero;
-        var inlineL113: String = GetText.inlineL113(Lang.t, "On dirait que quelque chose a changé...", null);
+        var inlineL113: String = Lang.t.get("On dirait que quelque chose a changé...",null);
         if (gameHero.life > 0 && !gameHero.destroyed) {
             gameHero.say(inlineL113, null, null, null);
             if (gameHero.lastSay != null) {
@@ -4452,9 +4452,9 @@ import ui.hud.MiniMap;
                 case "triggerTorch":
                     (new en.deco.TriggerTorch(this, cx, cy, m.dir == 1)).init();
                 case "wip":
-                    (new en.inter.WorkInProgress(this, cx, cy, GetText.inlineL113(Lang.t, "\"Travaux en cours\", impossible de continuer par là.", null))).init();
+                    (new en.inter.WorkInProgress(this, cx, cy, Lang.t.get("\"Travaux en cours\", impossible de continuer par là.",null))).init();
                 case "wipEnd":
-                    (new en.inter.WorkInProgress(this, cx, cy, GetText.inlineL113(Lang.t, "\"TRAVAUX EN COURS\"\nBravo ! Vous avez atteint la fin (actuelle) du jeu !", null))).init();
+                    (new en.inter.WorkInProgress(this, cx, cy, Lang.t.get("\"TRAVAUX EN COURS\"\nBravo ! Vous avez atteint la fin (actuelle) du jeu !",null))).init();
                 default:
                     tool.log.LogUtils.logWarning('Unknown custom entity ${m.customId} in room ${r.tplName}', cast { fileName: "src/pr/Level.hx", lineNumber: 2950, className: "pr.Level", methodName: "spawnCustomEntity" });
             }
@@ -4648,7 +4648,7 @@ import ui.hud.MiniMap;
                     destLevel = (cast Data.level.byId.get("Lighthouse") : Rows.LevelRow2).id;
                     color = cast((cast Data.level.byId.get("Lighthouse") : Rows.LevelRow2).props.doorColor, Int);
                     bossKind = (cast Data.mob.byId.get("AmazonSurvival") : Rows.MobRow).id;
-                    bossName = GetText.inlineL113(Lang.t, "U28_SERVANTS", null);
+                    bossName = Lang.t.get("U28_SERVANTS",null);
                     customBossName = true;
                     doorName = "exitDoorLighthouse";
                 case "timeKeeper":

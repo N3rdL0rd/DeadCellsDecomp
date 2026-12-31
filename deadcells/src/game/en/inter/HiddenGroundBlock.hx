@@ -229,7 +229,7 @@ class HiddenGroundBlock extends en.Interactive {
         }
         this._level.fx.hiddenGroundBlockExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 4940167);
         var gameLog: LogManager = this._level.game.log;
-        var inlineL113: String = GetText.inlineL113(Lang.t, "Secret découvert", null);
+        var inlineL113: String = Lang.t.get("Secret découvert",null);
         var itemKind: tool.InventItemKind = this.item.kind;
         switch (itemKind) {
             case Weapon(enumParam331):

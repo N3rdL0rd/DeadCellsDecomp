@@ -3597,7 +3597,7 @@ class CustomItemChooser extends Process {
             var minWidth: Int = Std.int(this.get_pixelScale() * 25.0);
             f.getProperties(statusIcon).minWidth = minWidth;
             var text: Text = new Text(f, false, null);
-            text.set_text(GetText.inlineL113(Lang.t, "Nécessite d'être débloqué auprès du Collecteur", null));
+            text.set_text(Lang.t.get("Nécessite d'être débloqué auprès du Collecteur",null));
             text.maxWidthWanted = Std.int(this.fbItems.x) >> 1;
             text.onResize();
         };

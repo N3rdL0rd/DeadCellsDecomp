@@ -2727,7 +2727,7 @@ class S_LilStaphy extends en.pet.PetMob {
 
     public override function noPetReaction(): Void {
         var parent: en.Hero = (cast this.parent : en.Hero);
-        var inlineL113: String = GetText.inlineL113(Lang.t, "U30_STAFFY_NOPAT", null);
+        var inlineL113: String = Lang.t.get("U30_STAFFY_NOPAT",null);
         if (parent.life > 0 && !parent.destroyed) {
             parent.say(inlineL113, null, null, null);
             if (parent.lastSay != null) {
@@ -2747,7 +2747,7 @@ class S_LilStaphy extends en.pet.PetMob {
 
     public override function petReaction(): Void {
         var parent: en.Hero = (cast this.parent : en.Hero);
-        var inlineL113: String = GetText.inlineL113(Lang.t, "U30_STAFFY_PAT", null);
+        var inlineL113: String = Lang.t.get("U30_STAFFY_PAT",null);
         if (parent.life > 0 && !parent.destroyed) {
             parent.say(inlineL113, null, null, null);
             if (parent.lastSay != null) {

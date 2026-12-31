@@ -31,7 +31,7 @@ class HotkBossCellNote extends en.Interactive {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         e.distance = 24.0;
-        e.addActivate(GetText.inlineL113(Lang.t, "Inspecter", null), null, null);
+        e.addActivate(Lang.t.get("Inspecter",null), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
@@ -43,11 +43,11 @@ class HotkBossCellNote extends en.Interactive {
         gc.cm.__add(function() {}, 100, null);
         gc.cm.__add(() -> by.lookAt(this), 0, null);
         gc.cm.__add(function() { by.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
-        gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "\"If you read this, it means that I'm dead.\" || 5th BC clue", null), null, null, null), 0, null);
+        gc.cm.__add(() -> by.say(Lang.t.get("\"If you read this, it means that I'm dead.\" || 5th BC clue",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "\"You need to investigate the report about the Giant's corpse having disappeared from the Prison.\"", null), null, null, null), 0, null);
+        gc.cm.__add(() -> by.say(Lang.t.get("\"You need to investigate the report about the Giant's corpse having disappeared from the Prison.\"",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "\"The King entrusted him with something that mustn't fall in the wrong hands.\"", null), null, null, null), 0, null);
+        gc.cm.__add(() -> by.say(Lang.t.get("\"The King entrusted him with something that mustn't fall in the wrong hands.\"",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> by.closeSay(), 0, null);
         gc.cm.__add(function() { by.spr.get_anim().play("what", null, null); }, 0, null);

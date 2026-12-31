@@ -29,7 +29,7 @@ class RichterCastleExit extends en.inter.exit.BgDoor {
     }
 
     public override function getDestName(): String {
-        return GetText.inlineL113(Lang.t, "Next level", null);
+        return Lang.t.get("Next level",null);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

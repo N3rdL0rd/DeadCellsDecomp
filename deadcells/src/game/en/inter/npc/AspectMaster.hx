@@ -58,7 +58,7 @@ class AspectMaster extends en.inter.Npc {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(GetText.inlineL113(Lang.t, "Parler", null), null, null);
+        e.addActivate(Lang.t.get("Parler",null), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
@@ -76,7 +76,7 @@ class AspectMaster extends en.inter.Npc {
         user.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 3, true);
         var hasJustUnlockedGuillainHead: Bool = tool.HeadCheckHelper.checkGuillainMeetHeads(null);
         if (this.locked) {
-            var inlineL113: String = GetText.inlineL113(Lang.t, "U35_ASPECTMASTER_NOTAVAILABLE", null);
+            var inlineL113: String = Lang.t.get("U35_ASPECTMASTER_NOTAVAILABLE",null);
             if (this.life > 0 && !this.destroyed) {
                 super.say(inlineL113, null, null, null);
                 if (this.lastSay != null) {
@@ -125,19 +125,19 @@ class AspectMaster extends en.inter.Npc {
             gc.cm.__add(() -> gc.heroWalkUntil(this.h, (this.cx + this.xr) * 24.0 + this.dir * 24 * 2.4, -this.dir, (null:Void->Void)), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() {}, 100, null);
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Hello! I just arrived here! || Doc Guillain first dialog", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Hello! I just arrived here! || Doc Guillain first dialog",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "I'm the new doctor.", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("I'm the new doctor.",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "I noticed that you were having a hard time surviving the island and I'm looking for a new guin... ahem... collaborator, to help me do some experiments! I call them Aspects.", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("I noticed that you were having a hard time surviving the island and I'm looking for a new guin... ahem... collaborator, to help me do some experiments! I call them Aspects.",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "They are incredible enhancements, designed to make their host way stronger.", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("They are incredible enhancements, designed to make their host way stronger.",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Would you like to try one? Come on, it's free!", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Would you like to try one? Come on, it's free!",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "I mean, I owe you that much, considering that I developed them using your corp... errrm, stuff that I found.", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("I mean, I owe you that much, considering that I developed them using your corp... errrm, stuff that I found.",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Oh and come back often! I tend to develop new Aspects with every new... source of material!", null), null, null, null), 0, null);
+            gc.cm.__add(() -> this.say(Lang.t.get("Oh and come back often! I tend to develop new Aspects with every new... source of material!",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> this.closeSay(), 0, null);
             gc.cm.__add(() -> onComplete(), 0, null);
@@ -160,7 +160,7 @@ class AspectMaster extends en.inter.Npc {
         var random: Int = Std.random(3);
         switch (random) {
             case 0:
-                var inlineL113: String = GetText.inlineL113(Lang.t, "Howdy, science friend! How are we going to enhance you today? || Doc Guillain emotes", null);
+                var inlineL113: String = Lang.t.get("Howdy, science friend! How are we going to enhance you today? || Doc Guillain emotes",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113, null, null, null);
                     if (this.lastSay != null) {
@@ -177,7 +177,7 @@ class AspectMaster extends en.inter.Npc {
                     }
                 }
             case 1:
-                var inlineL113_2: String = GetText.inlineL113(Lang.t, "Over here! Come give your body to science!", null);
+                var inlineL113_2: String = Lang.t.get("Over here! Come give your body to science!",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_2, null, null, null);
                     if (this.lastSay != null) {
@@ -194,7 +194,7 @@ class AspectMaster extends en.inter.Npc {
                     }
                 }
             case 2:
-                var inlineL113_3: String = GetText.inlineL113(Lang.t, "My other collaborators? Let's just say that they... HAD to quit.", null);
+                var inlineL113_3: String = Lang.t.get("My other collaborators? Let's just say that they... HAD to quit.",null);
                 if (this.life > 0 && !this.destroyed) {
                     super.say(inlineL113_3, null, null, null);
                     if (this.lastSay != null) {

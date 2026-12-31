@@ -25,10 +25,10 @@ class BankSubTeleporter extends en.inter.SubTeleporter {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
         if (this.tpId == "MI_BankChallenge") {
-            e.addActivate(GetText.inlineL113(Lang.t, "U28_END_CHALLENGE_TP_TEXT", null), null, null);
+            e.addActivate(Lang.t.get("U28_END_CHALLENGE_TP_TEXT",null), null, null);
         }
         if (this.tpId != null && this.tpId.lastIndexOf("BankFloorTP", null) != -1) {
-            e.addActivate(GetText.inlineL113(Lang.t, "U28_END_FLOOR_TP_TEXT", null), null, null);
+            e.addActivate(Lang.t.get("U28_END_FLOOR_TP_TEXT",null), null, null);
         }
     }
 
@@ -45,7 +45,7 @@ class BankSubTeleporter extends en.inter.SubTeleporter {
             case "BankFloorTP1", "BankFloorTP2":
                 if (!this.get_heroHasCard() && !this.activated) {
                     if (!this.cd.fastCheck.exists(8388608)) {
-                        super.popText(GetText.inlineL113(Lang.t, "U28_END_TP_NEED_KEY", null), cast(Text.COLORS.get("LO"), Int));
+                        super.popText(Lang.t.get("U28_END_TP_NEED_KEY",null), cast(Text.COLORS.get("LO"), Int));
                     }
                     return;
                 }

@@ -282,12 +282,12 @@ class MiniMap extends Process {
         this.root.addChildAt(this.line, 10);
         this.fControl = new h2d.Flow(null);
         this.fControl.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        var select: ControlLabel = new ControlLabel([14], GetText.inlineL113(Lang.t, "Sélectionner", null), null, null, null, null);
-        var zoom: ControlLabel = new ControlLabel([18, 17], GetText.inlineL113(Lang.t, "Zoom", null), null, null, null, null);
-        var toggleWorldMap: ControlLabel = new ControlLabel([33], GetText.inlineL113(Lang.t, "Switch map display || Map mode switch", null), null, null, null, null);
-        var focus: ControlLabel = new ControlLabel([19], GetText.inlineL113(Lang.t, "Focus", null), null, null, null, null);
+        var select: ControlLabel = new ControlLabel([14], Lang.t.get("Sélectionner",null), null, null, null, null);
+        var zoom: ControlLabel = new ControlLabel([18, 17], Lang.t.get("Zoom",null), null, null, null, null);
+        var toggleWorldMap: ControlLabel = new ControlLabel([33], Lang.t.get("Switch map display || Map mode switch",null), null, null, null, null);
+        var focus: ControlLabel = new ControlLabel([19], Lang.t.get("Focus",null), null, null, null, null);
         var navigate: ControlLabel = new ControlLabel([24, 26, 27, 25], Lang.t.untranslated(""), null, null, null, null);
-        var cancel: ControlLabel = new ControlLabel([16], GetText.inlineL113(Lang.t, "Fermer", null), null, null, null, null);
+        var cancel: ControlLabel = new ControlLabel([16], Lang.t.get("Fermer",null), null, null, null, null);
         this.fControl.addChild(select);
         this.fControl.addChild(zoom);
         this.fControl.addChild(toggleWorldMap);
@@ -334,10 +334,10 @@ class MiniMap extends Process {
 
     public function updateTitles(): Void {
         if (this.target.origin != null) {
-            this.title.set_text(GetText.inlineL113(Lang.t, "CHOISISSEZ UNE DESTINATION", null));
+            this.title.set_text(Lang.t.get("CHOISISSEZ UNE DESTINATION",null));
         } else {
             if (this.get_showWorldMap()) {
-                this.title.set_text(GetText.inlineL113(Lang.t, "WORLD MAP || World map title", null));
+                this.title.set_text(Lang.t.get("WORLD MAP || World map title",null));
             } else {
                 if (this.level.map.infos.name != null && this.level.map.infos.name.length > 0) {
                     var titleText: Text = this.title;
@@ -356,7 +356,7 @@ class MiniMap extends Process {
             }
         }
         if (this.target.origin != null) {
-            this.subText.set_text(GetText.inlineL113(Lang.t, "Prenez garde aux mouches quand vous vous téléporterez...", null));
+            this.subText.set_text(Lang.t.get("Prenez garde aux mouches quand vous vous téléporterez...",null));
         } else {
             if (!this.get_showWorldMap() && Loading.LLD != null && Loading.LLD.level == this.level.map.id && Loading.LLD.desc != null) {
                 this.subText.set_text(Lang.t.get(Loading.LLD.desc, null));

@@ -117,22 +117,22 @@ class HeroDeathBase extends GameCinematic {
             var hero2: en.Hero = this.hero;
             var t: String;
             if (hero2._level.game.data.heroInfection >= hero2.getInfectionMax()) {
-                t = GetText.inlineL113(Lang.t, "Mort par infection", null);
+                t = Lang.t.get("Mort par infection",null);
             } else {
                 var hero3: en.Hero;
                 hero3 = this.hero;
                 if (hero3.affects[32].length <= 0 && !hero3.hasWeaponEquipped("EvilSword") && !hero3.hasWeaponEquippedInBackpack("EvilSword") || this.hero.inventory.hasItem("ASP_Damned")) {
                     if (this.hero.inventory.hasEquipedAffix("QuadDamage")) {
-                        t = GetText.inlineL113(Lang.t, "Corps détruit (dégâts x4)", null);
+                        t = Lang.t.get("Corps détruit (dégâts x4)",null);
                     } else {
                         if (!this.hero.inventory.hasEquipedAffix("DoubleDamage") && !this.hero.inventory.hasEquipedAffix("DoubleDamage")) {
-                            t = GetText.inlineL113(Lang.t, "Corps détruit", null);
+                            t = Lang.t.get("Corps détruit",null);
                         } else {
-                            t = GetText.inlineL113(Lang.t, "Corps détruit (dégâts x2)", null);
+                            t = Lang.t.get("Corps détruit (dégâts x2)",null);
                         }
                     }
                 } else {
-                    t = GetText.inlineL113(Lang.t, "Mort par malédiction", null);
+                    t = Lang.t.get("Mort par malédiction",null);
                 }
             }
             this.gameOver = new GameOver(t, true, null);

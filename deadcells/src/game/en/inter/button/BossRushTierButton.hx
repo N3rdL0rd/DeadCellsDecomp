@@ -26,7 +26,7 @@ class BossRushTierButton extends en.inter.button.Button {
     }
 
     public override function getLightTipStr(): String {
-        return GetText.inlineL113(Lang.t, "U31_TIERBUTTON_CHOOSE", null);
+        return Lang.t.get("U31_TIERBUTTON_CHOOSE",null);
     }
 
     public function getActivatedGlowColor(): Int {

@@ -134,7 +134,7 @@ class OptionsBase extends Process {
         this.selection = hSprite;
         this.selection.alpha = 0.0;
         this.root.addChildAt(this.selection, 1);
-        var pressTxt: String = GetText.inlineL113(Lang.t, "Appuyez sur un bouton. || XBox terminology", null);
+        var pressTxt: String = Lang.t.get("Appuyez sur un bouton. || XBox terminology",null);
         this.pressText = new Text(null, true, null);
         this.pressText.set_text(pressTxt);
         this.pressText.set_visible(false);
@@ -1747,15 +1747,15 @@ class OptionsBase extends Process {
         return;
     };
         var SLIDERS_OFFSET_X: Int = Std.int(this.get_pixelScale() * 40.0);
-        var hueSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_HUE", null), function(h2: Float): Void {
+        var hueSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(Lang.t.get("U29_COLOR_HUE",null), function(h2: Float): Void {
             colorHSV.h = h2;
             onSliderUpdate();
         }, colorHSV.h, step, flow, false, "sliderLine", SLIDERS_OFFSET_X);
-        var satSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_SAT", null), function(h2: Float): Void {
+        var satSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(Lang.t.get("U29_COLOR_SAT",null), function(h2: Float): Void {
             colorHSV.s = h2;
             onSliderUpdate();
         }, colorHSV.s, step, flow, false, "sliderLine", SLIDERS_OFFSET_X);
-        var valSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(GetText.inlineL113(Lang.t, "U29_COLOR_VAL", null), function(h2: Float): Void {
+        var valSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(Lang.t.get("U29_COLOR_VAL",null), function(h2: Float): Void {
             colorHSV.l = h2;
             onSliderUpdate();
         }, colorHSV.l, step, flow, false, "sliderLine", SLIDERS_OFFSET_X);

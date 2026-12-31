@@ -97,7 +97,7 @@ class StartCollectorFightAlt extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo((hero.cx + hero.xr) * 24.0 + 120.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - 50.0, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Ah ah ah, te revoilà, comme je l'avais dit !", null), null, null, null);
+        this.boss.say(Lang.t.get("Ah ah ah, te revoilà, comme je l'avais dit !",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
@@ -110,7 +110,7 @@ class StartCollectorFightAlt extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 1000, null);
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Laisse moi te débarrasser de tes Cellules, mon bon ami...", null), null, null, null);
+        this.boss.say(Lang.t.get("Laisse moi te débarrasser de tes Cellules, mon bon ami...",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
@@ -240,17 +240,17 @@ class StartCollectorFightAlt extends GameCinematic {
         this.boss.spr.get_anim().play("laugh", null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Cette sensation... Je ne m'en lasse pas.", null), null, null, null);
+        this.boss.say(Lang.t.get("Cette sensation... Je ne m'en lasse pas.",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Je ne me suis pas senti aussi bien depuis une éternité !", null), null, null, null);
+        this.boss.say(Lang.t.get("Je ne me suis pas senti aussi bien depuis une éternité !",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Sois gentil et ramènes en plus...  Je vais te montrer la sortie !", null), null, null, null);
+        this.boss.say(Lang.t.get("Sois gentil et ramènes en plus...  Je vais te montrer la sortie !",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
@@ -430,7 +430,7 @@ class StartCollectorFightAlt extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 600, null);
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "C’est l’heure de la piqûre !", null), null, null, null);
+        this.boss.say(Lang.t.get("C’est l’heure de la piqûre !",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");

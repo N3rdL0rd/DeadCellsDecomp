@@ -69,7 +69,7 @@ class ShopCategory extends en.Interactive {
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             if (roomAt.merchant == null) {
-                return GetText.inlineL113(Lang.t, "Aléatoire", null);
+                return Lang.t.get("Aléatoire",null);
             }
             var roomAt2: Room;
             if (this._level == null) {
@@ -81,11 +81,11 @@ class ShopCategory extends en.Interactive {
             var enumIndex: Int = Type.enumIndex(roomAt2.merchant.type);
             switch (enumIndex) {
                 case 0, 2, 4:
-                    return GetText.inlineL113(Lang.t, "Aléatoire", null);
+                    return Lang.t.get("Aléatoire",null);
                 case 1:
-                    return GetText.inlineL113(Lang.t, "Capacités aléatoires", null);
+                    return Lang.t.get("Capacités aléatoires",null);
                 case 3:
-                    return GetText.inlineL113(Lang.t, "Armes aléatoires", null);
+                    return Lang.t.get("Armes aléatoires",null);
                 default:
                     return Lang.getTierName(this.cat);
             }
@@ -479,7 +479,7 @@ class ShopCategory extends en.Interactive {
                 roomAt = levelMap.getRoomAt(this.cx, this.cy);
             }
             if (roomAt.merchant == null) {
-                cat = GetText.inlineL113(Lang.t, "Obtenir des équipements aléatoires (Choix définitif).", null);
+                cat = Lang.t.get("Obtenir des équipements aléatoires (Choix définitif).",null);
             } else {
                 var roomAt2: Room;
                 if (this._level == null) {
@@ -492,18 +492,18 @@ class ShopCategory extends en.Interactive {
                 enumIndex = Type.enumIndex(roomAt2.merchant.type);
                 switch (enumIndex) {
                     case 0, 2, 4:
-                        cat = GetText.inlineL113(Lang.t, "Obtenir des équipements aléatoires (Choix définitif).", null);
+                        cat = Lang.t.get("Obtenir des équipements aléatoires (Choix définitif).",null);
                     case 1:
-                        cat = GetText.inlineL113(Lang.t, "Obtenir des Capacités aléatoires (Choix définitif).", null);
+                        cat = Lang.t.get("Obtenir des Capacités aléatoires (Choix définitif).",null);
                     case 3:
-                        cat = GetText.inlineL113(Lang.t, "Obtenir des Armes aléatoires (Choix définitif)", null);
+                        cat = Lang.t.get("Obtenir des Armes aléatoires (Choix définitif)",null);
                 }
             }
             e.text(cat, null, null);
         } else {
-            e.text(GetText.inlineL113(Lang.t, "Obtenir des objets de la catégorie ::c:: (Choix définitif).", { _c: this.getCategoryName() }), null, null);
+            e.text(Lang.t.get("Obtenir des objets de la catégorie ::c:: (Choix définitif).",{ _c: this.getCategoryName() }), null, null);
         }
-        e.activate(GetText.inlineL113(Lang.t, "Sélectionner", null), null, null);
+        e.activate(Lang.t.get("Sélectionner",null), null, null);
     }
 
     public override function postUpdate(): Void {

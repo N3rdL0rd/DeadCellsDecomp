@@ -13,10 +13,10 @@ class FallTaunt extends tool.Cooldown.TwitchVote {
         this.keepOnNextLevel = true;
         this.blinkOnVote = false;
         this.locksTwitchDoor = false;
-        super.setDesc(GetText.inlineL113(Lang.t, "Aaaaaah !", null));
+        super.setDesc(Lang.t.get("Aaaaaah !",null));
         this.words = new haxe.ds.StringMap<String>();
-        this.words.set("nicefall", GetText.inlineL113(Lang.t, "Joli plongeon !", null));
-        this.words.set("ahah", GetText.inlineL113(Lang.t, "Ah ah ah", null));
+        this.words.set("nicefall", Lang.t.get("Joli plongeon !",null));
+        this.words.set("ahah", Lang.t.get("Ah ah ah",null));
         this.words.set("lol", "LOL");
         this.words.set("rofl", "ROFL");
         this.words.set("boy", "Boi!");
@@ -32,7 +32,7 @@ class FallTaunt extends tool.Cooldown.TwitchVote {
 
     public override function onDelayedVoteInit(): Void {
         super.onDelayedVoteInit();
-        super.send(GetText.inlineL113(Lang.t, "Aaaaaah !", null));
+        super.send(Lang.t.get("Aaaaaah !",null));
         super.sendChoices();
         super.setExpireS(10.0);
     }

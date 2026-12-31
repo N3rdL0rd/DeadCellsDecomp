@@ -175,7 +175,7 @@ class CustomItemManager extends Process {
                     minWidth = Std.int(this.get_pixelScale() * 25.0);
                     f.getProperties(statusIcon).minWidth = minWidth;
                     text = new Text(f, false, null);
-                    text.set_text(GetText.inlineL113(Lang.t, "Nécessite d'être débloqué auprès du Collecteur", null));
+                    text.set_text(Lang.t.get("Nécessite d'être débloqué auprès du Collecteur",null));
                     text.maxWidthWanted = Std.int(this.fbItems.x) >> 1;
                     text.onResize();
                 case 1:
@@ -186,7 +186,7 @@ class CustomItemManager extends Process {
                     bmp.scaleX = arg0PixelScale;
                     bmp.scaleY = arg0PixelScale;
                     text = new Text(f, false, null);
-                    text.set_text(GetText.inlineL113(Lang.t, "Disponible", null));
+                    text.set_text(Lang.t.get("Disponible",null));
                 case 2:
                     bmp = Icon.createItemIcon(this.items[0].id, f);
                     arg0PixelScale2 = this.get_pixelScale();
@@ -196,7 +196,7 @@ class CustomItemManager extends Process {
                     minWidth3 = Std.int(this.get_pixelScale() * 25.0);
                     f.getProperties(bmp).minWidth = minWidth3;
                     text = new Text(f, false, null);
-                    text.set_text(GetText.inlineL113(Lang.t, "Pas disponible", null));
+                    text.set_text(Lang.t.get("Pas disponible",null));
             }
         }
     };

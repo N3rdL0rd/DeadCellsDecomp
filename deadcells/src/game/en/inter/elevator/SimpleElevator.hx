@@ -15,7 +15,7 @@ class SimpleElevator extends en.inter.Elevator {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(GetText.inlineL113(Lang.t, "Utiliser", null), null, null);
+        e.addActivate(Lang.t.get("Utiliser",null), null, null);
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {

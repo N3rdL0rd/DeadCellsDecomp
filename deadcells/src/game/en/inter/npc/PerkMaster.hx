@@ -78,15 +78,15 @@ class PerkMaster extends en.inter.Npc {
         var e: Tooltip = super.createLargeTip(null);
         e.trackEntity(this._level.viewport, this, Position.Bottom, cast 80);
         if (this._level.game.data.cgData != null && this._level.game.data.cgData.perkDisabled) {
-            e.activate(GetText.inlineL113(Lang.t, "Parler à Guillain", null), null, null);
+            e.activate(Lang.t.get("Parler à Guillain",null), null, null);
         } else {
             var n: Int = this.getAvailablePerks();
             if (n > 0) {
-                var inlineL113: String = (n > 1 ? GetText.inlineL113(Lang.t, "::n:: mutations disponibles", { _n: n }) : GetText.inlineL113(Lang.t, "1 mutation disponible", null));
+                var inlineL113: String = (n > 1 ? Lang.t.get("::n:: mutations disponibles",{ _n: n }) : Lang.t.get("1 mutation disponible",null));
                 e.title(inlineL113);
             }
-            e.activate(GetText.inlineL113(Lang.t, "Mutations", null), null, null);
-            e.activate(GetText.inlineL113(Lang.t, "Parler à Guillain", null), null, true);
+            e.activate(Lang.t.get("Mutations",null), null, null);
+            e.activate(Lang.t.get("Parler à Guillain",null), null, true);
         }
     }
 
@@ -96,7 +96,7 @@ class PerkMaster extends en.inter.Npc {
         user.story.setBitFlag(tool.HeadCheckHelper.guillainHeadFlagName, 0, true);
         var hasJustUnlockedGuillainHead: Bool = tool.HeadCheckHelper.checkGuillainMeetHeads(null);
         if (this._level.game.data.cgData != null && this._level.game.data.cgData.perkDisabled) {
-            super.say(GetText.inlineL113(Lang.t, "Vous... vous z'avez pas le droit aux mutations auzourd'hui !", null), null, null, null);
+            super.say(Lang.t.get("Vous... vous z'avez pas le droit aux mutations auzourd'hui !",null), null, null, null);
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(522190848, 0.5 * this.cd.baseFps, false);
             if (hasJustUnlockedGuillainHead) {
@@ -108,29 +108,29 @@ class PerkMaster extends en.inter.Npc {
             var speechId: Int = this.speechId;
             switch (speechId) {
                 case 0:
-                    super.say(GetText.inlineL113(Lang.t, "Z... Ze suis bien content d'avoir découvert ce tas de cadavres !", null), null, null, null);
+                    super.say(Lang.t.get("Z... Ze suis bien content d'avoir découvert ce tas de cadavres !",null), null, null, null);
                 case 1:
-                    super.say(GetText.inlineL113(Lang.t, "Vous n'imazinez pas tout ce qu'on trouve là dedans !", null), null, null, null);
+                    super.say(Lang.t.get("Vous n'imazinez pas tout ce qu'on trouve là dedans !",null), null, null, null);
                 case 2:
-                    super.say(GetText.inlineL113(Lang.t, "Tiens, d... d... d'ailleurs, ce... c'est drôle, vous leur ressemblez beaucoup.", null), null, null, null);
+                    super.say(Lang.t.get("Tiens, d... d... d'ailleurs, ce... c'est drôle, vous leur ressemblez beaucoup.",null), null, null, null);
                 case 3:
-                    super.say(GetText.inlineL113(Lang.t, "Ah, et d... désolé pour l'odeur.", null), null, null, null);
+                    super.say(Lang.t.get("Ah, et d... désolé pour l'odeur.",null), null, null, null);
                 case 4:
-                    super.say(GetText.inlineL113(Lang.t, "En tous cas, c'est b... bien plus amusant que de revendre de la ca... c... camelotte.", null), null, null, null);
+                    super.say(Lang.t.get("En tous cas, c'est b... bien plus amusant que de revendre de la ca... c... camelotte.",null), null, null, null);
                 case 5:
-                    super.say(GetText.inlineL113(Lang.t, "Bon, ze vais regarder si ze peux vous tr... trouver d'autres immondices dans ces c... corps !", null), null, null, null);
+                    super.say(Lang.t.get("Bon, ze vais regarder si ze peux vous tr... trouver d'autres immondices dans ces c... corps !",null), null, null, null);
                 case 6:
-                    super.say(GetText.inlineL113(Lang.t, "On se reparle p... plus tard !", null), null, null, null);
+                    super.say(Lang.t.get("On se reparle p... plus tard !",null), null, null, null);
                 case 7:
-                    super.say(GetText.inlineL113(Lang.t, "...", null), null, null, null);
+                    super.say(Lang.t.get("...",null), null, null, null);
                 case 8:
-                    super.say(GetText.inlineL113(Lang.t, "Euh...", null), null, null, null);
+                    super.say(Lang.t.get("Euh...",null), null, null, null);
                 case 9:
-                    super.say(GetText.inlineL113(Lang.t, "...", null), null, null, null);
+                    super.say(Lang.t.get("...",null), null, null, null);
                 case 10:
-                    super.say(GetText.inlineL113(Lang.t, "*tousse*", null), null, null, null);
+                    super.say(Lang.t.get("*tousse*",null), null, null, null);
                 default:
-                    super.say(GetText.inlineL113(Lang.t, "...", null), null, null, null);
+                    super.say(Lang.t.get("...",null), null, null, null);
             }
             this.speechId++;
             if (hasJustUnlockedGuillainHead) {
@@ -181,7 +181,7 @@ class PerkMaster extends en.inter.Npc {
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
         super.lookAt(h);
-        var inlineL113: String = GetText.inlineL113(Lang.t, "Hé, bonjour monsieur le prisonnier !", null);
+        var inlineL113: String = Lang.t.get("Hé, bonjour monsieur le prisonnier !",null);
         if (this.life > 0 && !this.destroyed) {
             super.say(inlineL113, null, null, null);
             if (this.lastSay != null) {

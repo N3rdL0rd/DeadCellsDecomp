@@ -1818,7 +1818,7 @@ class BaseShield extends tool.Cooldown.Weapon {
 }
 
     public function triggerParryFeedbacks(): Void {
-        this.owner.popText(GetText.inlineL113(Lang.t, "Parade !", null), 65535);
+        this.owner.popText(Lang.t.get("Parade !",null), 65535);
         var value: Null<Float> = 0.2;
         var value2: Null<Float> = 0.1;
         if (value2 == null) {

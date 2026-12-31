@@ -81,9 +81,9 @@ class Flower extends en.Interactive {
         super.colorBlink(16708028, cast 1, 0.25);
         var life: Int = this.life;
         var str: String = switch (life) {
-            case 1: GetText.inlineL113(Lang.t, "Mais !?", null);
-            case 2: GetText.inlineL113(Lang.t, "Aie !", null);
-            default: GetText.inlineL113(Lang.t, "Aie !!", null);
+            case 1: Lang.t.get("Mais !?",null);
+            case 2: Lang.t.get("Aie !",null);
+            default: Lang.t.get("Aie !!",null);
         }
         if (this.life > 0 && !this.destroyed) {
             super.say(str, null, null, null);

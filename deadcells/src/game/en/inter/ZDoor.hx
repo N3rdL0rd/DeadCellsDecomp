@@ -320,7 +320,7 @@ class ZDoor extends en.Interactive {
         if (!this.lockZDoor && (!this._level.game.isBossRush() || this._level.map.id == "BossRushHUB" || !this._level.game.bossRush.hasBossRemaining(null))) {
             super.onFocus();
             var e: LightTip = super.createLightTip(null);
-            e.addActivate(GetText.inlineL113(Lang.t, "Franchir", null), null, null);
+            e.addActivate(Lang.t.get("Franchir",null), null, null);
         }
     }
 

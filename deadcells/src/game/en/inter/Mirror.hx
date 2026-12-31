@@ -137,7 +137,7 @@ class Mirror extends en.Interactive {
         var frames: Float;
         var value2: Float;
         var gameHero: en.Hero = this._level.game.hero;
-        var inlineL113: String = GetText.inlineL113(Lang.t, "C'est comme si je devais encore faire quelque chose avec cette créature...", null);
+        var inlineL113: String = Lang.t.get("C'est comme si je devais encore faire quelque chose avec cette créature...",null);
         if (gameHero.life > 0 && !gameHero.destroyed) {
             gameHero.say(inlineL113, null, null, null);
             if (gameHero.lastSay != null) {
@@ -234,7 +234,7 @@ class Mirror extends en.Interactive {
     public override function onFocus(): Void {
         super.onFocus();
         var t: LightTip = super.createLightTip(null);
-        t.addActivate(GetText.inlineL113(Lang.t, "Utiliser", null), null, null);
+        t.addActivate(Lang.t.get("Utiliser",null), null, null);
     }
 
     public override function onActivate(by: en.Hero, longPress: Bool): Void {
@@ -245,7 +245,7 @@ class Mirror extends en.Interactive {
         if (this.mobId != null) {
             this.showMob();
         } else {
-            var inlineL113: String = GetText.inlineL113(Lang.t, "On dirait que ce miroir n'a plus rien à me montrer...", null);
+            var inlineL113: String = Lang.t.get("On dirait que ce miroir n'a plus rien à me montrer...",null);
             if (by.life > 0 && !by.destroyed) {
                 by.say(inlineL113, null, null, null);
                 if (by.lastSay != null) {

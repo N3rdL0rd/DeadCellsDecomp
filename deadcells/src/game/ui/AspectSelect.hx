@@ -58,7 +58,7 @@ class AspectSelect extends Process {
         this.root.addChildAt(this.fbMain, 0);
         this.fbMain.set_isVertical(true);
         this.fbMain.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "Title", null), null, this.fbMain, null);
+        this.title = Assets.makeMedievalText(Lang.t.get("Title",null), null, this.fbMain, null);
         this.title.set_text(Lang.t.get("PICK AN ASPECT || Aspect selection prompt", null));
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         var zzSmooth0: Null<Bool> = null;
@@ -286,7 +286,7 @@ class AspectSelect extends Process {
         gbColor.y = (n7 >> 8 & 255) / 255.0;
         gbColor.z = (n7 & 255) / 255.0;
         gbColor.w = (n7 >>> 24) / 255.0;
-        this.warning = Assets.makeText(GetText.inlineL113(Lang.t, "U34_ASPECT_WARNING || Aspect warning", null), 16711680, true, this.fbMain);
+        this.warning = Assets.makeText(Lang.t.get("U34_ASPECT_WARNING || Aspect warning",null), 16711680, true, this.fbMain);
         this.curAspectId = 0;
         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         this.onResize();

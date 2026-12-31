@@ -75,7 +75,7 @@ class ForgeUnderground extends Process {
         this.root.addChildAt(this.fb, 1);
         this.fb.set_isVertical(true);
         this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "FORGE MINEURE", null), null, this.fb, null);
+        this.title = Assets.makeMedievalText(Lang.t.get("FORGE MINEURE",null), null, this.fb, null);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         var zzSmooth: Null<Bool> = null;
         var fb2: h2d.Object = this.fb;
@@ -127,7 +127,7 @@ class ForgeUnderground extends Process {
         this.fb.getProperties(this.fBars).horizontalAlign = h2d.Flow.FlowAlign.Left;
         this.fBars.onBeforeReflow = function(): Void { this.fBars.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0)); };
         this.count.setValue(pr.Game.ME.data.money, false);
-        this.subText.set_text(GetText.inlineL113(Lang.t, "Reforgez un objet équipé pour tenter d'obtenir de meilleurs {modificateurs@AF} ou pour augmenter sa puissance.", null));
+        this.subText.set_text(Lang.t.get("Reforgez un objet équipé pour tenter d'obtenir de meilleurs {modificateurs@AF} ou pour augmenter sa puissance.",null));
         var count: Count = this.count;
         var get2: Int = cast(Text.COLORS.get("GO"), Int);
         count.text.set_textColor(get2);
@@ -371,7 +371,7 @@ class ForgeUnderground extends Process {
             flag2 = true;
         }
         if (flag2) {
-            this.emptyText = Assets.makeText(GetText.inlineL113(Lang.t, "Pas d'améliorations possible avec votre équipement actuel", null), null, true, null);
+            this.emptyText = Assets.makeText(Lang.t.get("Pas d'améliorations possible avec votre équipement actuel",null), null, true, null);
             this.emptyText.set_textAlign(h2d.Text.Align.Center);
             this.choiceMask.addChild(this.emptyText);
         }
@@ -413,7 +413,7 @@ class ForgeUnderground extends Process {
         var rerollFlow: FlowBox = FlowBox.createBoxMain(choiceFlow, 6, 7, 0);
         rerollFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         rerollFlow.box.alpha = 0.2;
-        var rerollText: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Reforger les {modificateurs@AF}", null), null, true, rerollFlow);
+        var rerollText: Text = Assets.makeText(Lang.t.get("Reforger les {modificateurs@AF}",null), null, true, rerollFlow);
         var rerollGold: Text = Assets.makeText(null, null, true, rerollFlow);
         rerollFlow.getProperties(rerollGold).horizontalAlign = h2d.Flow.FlowAlign.Right;
         var fn: (Void -> Bool) = function(): Bool {
@@ -612,7 +612,7 @@ class ForgeUnderground extends Process {
         refineFlow.set_minHeight(n7);
         var n8: Int = Std.int(this.get_pixelScale() * 2.0);
         refineFlow.getProperties(refineText).paddingTop = -n8;
-        var inlineL113: String = GetText.inlineL113(Lang.t, "Augmenter en qualité \"::q::\"", { _q: Lang.getRawItemUpgradeSuffix(i.getUpgradeLevel() + 1, false) });
+        var inlineL113: String = Lang.t.get("Augmenter en qualité \"::q::\"",{ _q: Lang.getRawItemUpgradeSuffix(i.getUpgradeLevel() + 1, false) });
         refineText.set_text(inlineL113);
         refineText.onResize();
         refineText.set_textColor((notEnoughMoney ? 8355711 : 16777215));

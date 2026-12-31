@@ -22,15 +22,15 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
     public override function initTexts(): Void {
         var nativeArray: hl.NativeArray<String> = new hl.NativeArray<String>(5);
         var langT: GetText = Lang.t;
-        nativeArray[0] = GetText.inlineL113(langT, "DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_01", null);
+        nativeArray[0] = langT.get("DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_01",null);
         var langT2: GetText = Lang.t;
-        nativeArray[1] = GetText.inlineL113(langT2, "DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_02", null);
+        nativeArray[1] = langT2.get("DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_02",null);
         var langT3: GetText = Lang.t;
-        nativeArray[2] = GetText.inlineL113(langT3, "DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_03", null);
+        nativeArray[2] = langT3.get("DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_03",null);
         var langT4: GetText = Lang.t;
-        nativeArray[3] = GetText.inlineL113(langT4, "DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_04", null);
+        nativeArray[3] = langT4.get("DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_04",null);
         var langT5: GetText = Lang.t;
-        nativeArray[4] = GetText.inlineL113(langT5, "DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_05", null);
+        nativeArray[4] = langT5.get("DLCP_DOOKU_INTERACTION_SPAWNGHOSTENEMIES_05",null);
         this.textsToSay = cast hl.types.ArrayObj.alloc(nativeArray);
     }
 

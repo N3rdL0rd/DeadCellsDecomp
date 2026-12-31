@@ -104,14 +104,14 @@ class Collector extends en.mob.Boss {
         super.setAffectResist(133, 0.75);
         super.setAffectResist(8, 0.75);
         this.randomSay = ([] : Array<String>);
-        this.randomSay.push(GetText.inlineL113(Lang.t, "Encore ! Ramène moi plus de cellules !", null));
-        this.randomSay.push(GetText.inlineL113(Lang.t, "Allez ! Juste quelques unes de plus !", null));
-        this.randomSay.push(GetText.inlineL113(Lang.t, "Ne sois pas si radin ! Pense à ton pote !", null));
-        this.randomSay.push(GetText.inlineL113(Lang.t, "Avez-vous déjà vu quelque chose d’aussi beau ?", null));
-        this.randomSay.push(GetText.inlineL113(Lang.t, "Rabat-joie", null));
-        this.randomSay.push(GetText.inlineL113(Lang.t, "Qui est un bon toutou ? Qui ?", null));
-        this.randomSay.push(GetText.inlineL113(Lang.t, "Ramenes-en plus, sale parasite !", null));
-        this.randomSay.push(GetText.inlineL113(Lang.t, "J’en ai besoin ! Juste une dernière fois !", null));
+        this.randomSay.push(Lang.t.get("Encore ! Ramène moi plus de cellules !",null));
+        this.randomSay.push(Lang.t.get("Allez ! Juste quelques unes de plus !",null));
+        this.randomSay.push(Lang.t.get("Ne sois pas si radin ! Pense à ton pote !",null));
+        this.randomSay.push(Lang.t.get("Avez-vous déjà vu quelque chose d’aussi beau ?",null));
+        this.randomSay.push(Lang.t.get("Rabat-joie",null));
+        this.randomSay.push(Lang.t.get("Qui est un bon toutou ? Qui ?",null));
+        this.randomSay.push(Lang.t.get("Ramenes-en plus, sale parasite !",null));
+        this.randomSay.push(Lang.t.get("J’en ai besoin ! Juste une dernière fois !",null));
         this.currentSay = 0;
     }
 

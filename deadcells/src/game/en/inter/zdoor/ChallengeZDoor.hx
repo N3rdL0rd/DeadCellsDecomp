@@ -354,12 +354,12 @@ class ChallengeZDoor extends en.inter.ZDoor {
             case BossRune(_):
             case PerfectKills(n):
                 if (n <= 0) {
-                    this.popError(GetText.inlineL113(Lang.t, "Condition: ne subir aucun dégât dans le niveau précédent.", null), null);
+                    this.popError(Lang.t.get("Condition: ne subir aucun dégât dans le niveau précédent.",null), null);
                 } else {
-                    this.popError(GetText.inlineL113(Lang.t, "Condition: tuer ::n:: ennemis sans subir de dégât.", { _n: n }), null);
+                    this.popError(Lang.t.get("Condition: tuer ::n:: ennemis sans subir de dégât.",{ _n: n }), null);
                 }
             case Timed(mins):
-                this.popError(GetText.inlineL113(Lang.t, "Cette porte a été condamnée il y a ::time::. Dommage...", { _time: Lang.ftime(this._level.game.data.gameTimeS - mins * 60.0, true, null) }), null);
+                this.popError(Lang.t.get("Cette porte a été condamnée il y a ::time::. Dommage...",{ _time: Lang.ftime(this._level.game.data.gameTimeS - mins * 60.0, true, null) }), null);
             case Conditional, TumulusAntichamber, CliffEnigma, TrainingArena, PurpleTeleport, BossRushTeleport:
         }
     });
@@ -400,7 +400,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
     public override function onFocus(): Void {
         super.onFocus();
         var e: LightTip = super.createLightTip(null);
-        e.addActivate(GetText.inlineL113(Lang.t, "Ouvrir", null), null, null);
+        e.addActivate(Lang.t.get("Ouvrir",null), null, null);
     }
 
     public override function postUpdate(): Void {

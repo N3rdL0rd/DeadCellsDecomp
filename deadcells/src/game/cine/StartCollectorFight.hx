@@ -59,17 +59,17 @@ class StartCollectorFight extends GameCinematic {
         this.boss.spr.get_anim().play("laugh", null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Cette sensation... Incroyable.", null), null, null, null);
+        this.boss.say(Lang.t.get("Cette sensation... Incroyable.",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Je ne me suis pas senti aussi bien depuis une éternité !", null), null, null, null);
+        this.boss.say(Lang.t.get("Je ne me suis pas senti aussi bien depuis une éternité !",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Sois gentil et ramènes en plus...  Je vais te montrer la sortie !", null), null, null, null);
+        this.boss.say(Lang.t.get("Sois gentil et ramènes en plus...  Je vais te montrer la sortie !",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");
@@ -268,7 +268,7 @@ class StartCollectorFight extends GameCinematic {
                 this.cm.__add(function(): Void {
         }, 600, null);
                 this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "C’est l’heure de la piqûre !", null), null, null, null);
+        this.boss.say(Lang.t.get("C’est l’heure de la piqûre !",null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 0, "");

@@ -124,7 +124,7 @@ class CryptDemon extends en.inter.Npc {
         var frames: Float;
         super.onActivate(by, lp);
         if (this.cd.fastCheck.exists(878706688)) {
-            var inlineL113: String = GetText.inlineL113(Lang.t, "Suivez la lumière.", null);
+            var inlineL113: String = Lang.t.get("Suivez la lumière.",null);
             if (this.life > 0 && !this.destroyed) {
                 this.say(inlineL113, null, null, null);
                 if (this.lastSay != null) {
@@ -153,20 +153,20 @@ class CryptDemon extends en.inter.Npc {
             gc.cm.__add(function() {}, 100, null);
             gc.cm.__add(() -> self.h.lookAt(self), 0, null);
             gc.cm.__add(function() {}, 300, null);
-            gc.cm.__add(() -> self.say(GetText.inlineL113(Lang.t, "Voici donc l'anomalie qu'elle recherche...", null), null, null, null), 0, null);
+            gc.cm.__add(() -> self.say(Lang.t.get("Voici donc l'anomalie qu'elle recherche...",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> self.closeAllSays(), 0, null);
             gc.cm.__add(function() { self.h.spr.get_anim().play("me", null, null).stopOnLastFrame(); }, 0, null);
             gc.cm.__add(function() {}, 500, null);
-            gc.cm.__add(() -> self.say(GetText.inlineL113(Lang.t, "Vous vous êtes aventuré bien loin sous la surface, Déchu.", null), null, null, null), 0, null);
+            gc.cm.__add(() -> self.say(Lang.t.get("Vous vous êtes aventuré bien loin sous la surface, Déchu.",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> self.say(GetText.inlineL113(Lang.t, "Obscure est la voie que vous avez choisi d'emprunter...", null), null, null, null), 0, null);
+            gc.cm.__add(() -> self.say(Lang.t.get("Obscure est la voie que vous avez choisi d'emprunter...",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> self.closeAllSays(), 0, null);
             gc.cm.__add(function() {}, 300, null);
-            gc.cm.__add(() -> self.say(GetText.inlineL113(Lang.t, "La lumière des stèles gardiennes vous accompagnera.", null), null, null, null), 0, null);
+            gc.cm.__add(() -> self.say(Lang.t.get("La lumière des stèles gardiennes vous accompagnera.",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
-            gc.cm.__add(() -> self.say(GetText.inlineL113(Lang.t, "Mais pour combien de temps encore ?", null), null, null, null), 0, null);
+            gc.cm.__add(() -> self.say(Lang.t.get("Mais pour combien de temps encore ?",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> self.closeSay(), 0, null);
             gc.cm.__add(function() {}, 500, null);
@@ -177,7 +177,7 @@ class CryptDemon extends en.inter.Npc {
             gc.cm.__add(() -> self.h.spr.get_anim().stopWithStateAnims(), 0, null);
             gc.cm.__add(function() {}, 500, null);
             gc.cm.__add(() -> self._level.viewport.shakeS(0.3, 0.3, 0.6), 0, null);
-            gc.cm.__add(() -> self.say(GetText.inlineL113(Lang.t, "Derrière vous, la grosse LUMIERE, juste là !", null), 9175040, null, null), 0, null);
+            gc.cm.__add(() -> self.say(Lang.t.get("Derrière vous, la grosse LUMIERE, juste là !",null), 9175040, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(() -> self.closeAllSays(), 0, null);
             gc.cm.__add(function() { self.h.spr.get_anim().play("me", null, null).stopOnLastFrame(); }, 0, null);
@@ -217,7 +217,7 @@ class CryptDemon extends en.inter.Npc {
     }, 0, null);
             gc.cm.__add(function() { self.h.spr.get_anim().play("yes", null, null); }, 0, null);
             gc.cm.__add(function() {}, 1200, null);
-            gc.cm.__add(() -> self.say(GetText.inlineL113(Lang.t, "...", null), null, null, null), 0, null);
+            gc.cm.__add(() -> self.say(Lang.t.get("...",null), null, null, null), 0, null);
             gc.cm.__add(function() {}, 0, "");
             gc.cm.__add(function() { self.h.spr.get_anim().play("what", null, null).reverse(); }, 0, null);
             gc.cm.__add(() -> self.h.spr.get_anim().stopWithStateAnims(), 0, null);

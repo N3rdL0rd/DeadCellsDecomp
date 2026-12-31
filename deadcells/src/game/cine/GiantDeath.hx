@@ -124,7 +124,7 @@ class GiantDeath extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 200, null);
             this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Vous étiez un exemple pour nous tous...", null), null, null, null);
+        this.boss.say(Lang.t.get("Vous étiez un exemple pour nous tous...",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -195,7 +195,7 @@ class GiantDeath extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 200, null);
             this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Pourquoi vous êtes vous conforté dans le choix de la destruction?", null), null, null, null);
+        this.boss.say(Lang.t.get("Pourquoi vous êtes vous conforté dans le choix de la destruction?",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -210,7 +210,7 @@ class GiantDeath extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 800, null);
             this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Vous avez même fini par détruire votre propre corps...", null), null, null, null);
+        this.boss.say(Lang.t.get("Vous avez même fini par détruire votre propre corps...",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -275,7 +275,7 @@ class GiantDeath extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 500, null);
             this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Mon roi...", null), null, null, null);
+        this.boss.say(Lang.t.get("Mon roi...",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -306,7 +306,7 @@ class GiantDeath extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 800, null);
             this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "Vous...", null), null, null, null);
+        this.boss.say(Lang.t.get("Vous...",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -357,7 +357,7 @@ class GiantDeath extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 1.0);
     }, 0, null);
             this.cm.__add(function(): Void {
-        this.boss.say(GetText.inlineL113(Lang.t, "VOUS ETES UN GROS CON !!!", null), null, null, null);
+        this.boss.say(Lang.t.get("VOUS ETES UN GROS CON !!!",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         this.boss.lastSay.offset(96.0, 192.0);

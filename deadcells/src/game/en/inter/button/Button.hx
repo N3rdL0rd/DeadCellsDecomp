@@ -30,7 +30,7 @@ class Button extends en.Interactive {
     }
 
     public function getLightTipStr(): String {
-        return GetText.inlineL113(Lang.t, "Activer", null);
+        return Lang.t.get("Activer",null);
     }
 
     public override function initGfx(): Void {

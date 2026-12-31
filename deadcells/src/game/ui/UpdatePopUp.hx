@@ -92,7 +92,7 @@ class UpdatePopUp extends Process {
         this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.fb.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.fb.padBot = cast 30;
-        this.title = Assets.makeText(GetText.inlineL113(Lang.t, "UPDATE_POPUP_TITLE", null), 16777215, true, this.fb);
+        this.title = Assets.makeText(Lang.t.get("UPDATE_POPUP_TITLE",null), 16777215, true, this.fb);
         this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         this.fb.addSpacing(Std.int(this.get_pixelScale() * 4.0));
         var zzSmooth1: Null<Bool> = null;
@@ -116,7 +116,7 @@ class UpdatePopUp extends Process {
         var bmpParent: FlowBox = this.fb;
         this.bmp = new h2d.Bitmap(titleLib.getTile("updateBanner", 0, 0.0, 0.0), bmpParent);
         this.fb.addSpacing(Std.int(this.get_pixelScale() * 4.0));
-        this.text = Assets.makeText(GetText.inlineL113(Lang.t, "UPDATE_POPUP_DESC", null), 13421772, false, this.fb);
+        this.text = Assets.makeText(Lang.t.get("UPDATE_POPUP_DESC",null), 13421772, false, this.fb);
         this.text.set_textAlign(h2d.Text.Align.MultilineCenter);
         this.fControl = new h2d.Flow(null);
         var noLabel: String = "";

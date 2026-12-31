@@ -177,7 +177,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
 
     public override function onGreet(h: en.Hero): Void {
         super.onGreet(h);
-        super.say(GetText.inlineL113(Lang.t, "U32_NEOW_GREET_1", null), null, null, null);
+        super.say(Lang.t.get("U32_NEOW_GREET_1",null), null, null, null);
         this.talk();
     }
 
@@ -195,16 +195,16 @@ class SlayTheSpireNeow extends en.inter.Npc {
         gc.allowAutoSkipOption = false;
         gc.disableBars();
         gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "U32_NEOW_CINE_1", null), null, null, null), 0, null);
+        gc.cm.__add(() -> this.say(Lang.t.get("U32_NEOW_CINE_1",null), null, null, null), 0, null);
         gc.cm.__add(() -> this.talk(), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
-        gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "U32_NEOW_CINE_2", null), null, null, null), 0, null);
+        gc.cm.__add(() -> this.say(Lang.t.get("U32_NEOW_CINE_2",null), null, null, null), 0, null);
         gc.cm.__add(() -> this.talk(), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
         gc.cm.__add(() -> this.dropItem(), 0, null);
-        gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "U32_NEOW_CINE_3", null), null, null, null), 0, null);
+        gc.cm.__add(() -> this.say(Lang.t.get("U32_NEOW_CINE_3",null), null, null, null), 0, null);
         gc.cm.__add(() -> this.talk(), 0, null);
         gc.cm.__add(function() {}, 800, null);
         gc.cm.__add(function() {}, 0, "");
@@ -229,7 +229,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
     }, 0, null);
         gc.cm.__add(function() {}, 1000, null);
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
-        gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "U32_NEOW_CINE_4", null), null, null, null), 0, null);
+        gc.cm.__add(() -> this.say(Lang.t.get("U32_NEOW_CINE_4",null), null, null, null), 0, null);
         gc.cm.__add(() -> this.talk(), 0, null);
         gc.cm.__add(function() {}, 200, null);
         gc.cm.__add(function() {}, 0, "");

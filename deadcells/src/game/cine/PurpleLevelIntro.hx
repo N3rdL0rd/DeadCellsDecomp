@@ -23,7 +23,7 @@ class PurpleLevelIntro extends GameCinematic {
             this.textScale = 1.5;
         }
         if (mainId == "DookuArena") {
-            this.finalStageTxt = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "DLCP_FINAL_STAGE", null), false, null, null);
+            this.finalStageTxt = Assets.makeMedievalText(Lang.t.get("DLCP_FINAL_STAGE",null), false, null, null);
             game.root.addChildAt(this.finalStageTxt, Const.ROOT_DP_HUD);
             var finalStageTxt2: Text = this.finalStageTxt;
             var stage1: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());

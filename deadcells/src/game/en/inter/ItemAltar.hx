@@ -983,11 +983,11 @@ class ItemAltar extends en.Interactive {
                 by.onItemRecycling(this.item);
                 this.disable(true);
             } else {
-                super.popError(GetText.inlineL113(Lang.t, "Impossible de vendre cet objet.", null), null);
+                super.popError(Lang.t.get("Impossible de vendre cet objet.",null), null);
             }
         } else {
             if (!this.item.isUsefulFor(by)) {
-                super.popError(GetText.inlineL113(Lang.t, "Pas utile pour l'instant", null), null);
+                super.popError(Lang.t.get("Pas utile pour l'instant",null), null);
             } else {
                 this.removeLargeTip(true);
                 if (this.item.hasTag("Key")) {

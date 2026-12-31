@@ -86,7 +86,7 @@ class BossRushStatueSelector extends GridSelector {
         this.sectionsIconName.push("iconBRStatueWeapon");
         this.sectionsIconName.push("iconBRStatueMat");
         var basementCount: Int = cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).basement : Dynamic).range[0], Int);
-        cy = super.addSectionAt(GetText.inlineL113(Lang.t, "U31_STATUE_BASE_SECTION", null), cy, basementCount);
+        cy = super.addSectionAt(Lang.t.get("U31_STATUE_BASE_SECTION",null), cy, basementCount);
         this.sectionsCallbacks.push((this_) -> {
         this.updateItemBackground(0, bossRushData.basement, false, false);
         bossRushData.basement = this_;
@@ -94,7 +94,7 @@ class BossRushStatueSelector extends GridSelector {
         return;
     });
         var capCount: Int = cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).cap : Dynamic).range[0], Int);
-        cy = super.addSectionAt(GetText.inlineL113(Lang.t, "U31_STATUE_CAP", null), cy, capCount);
+        cy = super.addSectionAt(Lang.t.get("U31_STATUE_CAP",null), cy, capCount);
         this.sectionsCallbacks.push((this_) -> {
         this.updateItemBackground(1, bossRushData.cap, false, false);
         bossRushData.cap = this_;
@@ -102,7 +102,7 @@ class BossRushStatueSelector extends GridSelector {
         return;
     });
         var pantCount: Int = cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).pant : Dynamic).range[0], Int);
-        cy = super.addSectionAt(GetText.inlineL113(Lang.t, "U31_STATUE_PANT_SECTION", null), cy, pantCount);
+        cy = super.addSectionAt(Lang.t.get("U31_STATUE_PANT_SECTION",null), cy, pantCount);
         this.sectionsCallbacks.push((this_) -> {
         this.updateItemBackground(2, bossRushData.pant, false, false);
         bossRushData.pant = this_;
@@ -110,7 +110,7 @@ class BossRushStatueSelector extends GridSelector {
         return;
     });
         var skirtCount: Int = cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).skirt : Dynamic).range[0], Int);
-        cy = super.addSectionAt(GetText.inlineL113(Lang.t, "U31_STATUE_SKIRT_SECTION", null), cy, skirtCount);
+        cy = super.addSectionAt(Lang.t.get("U31_STATUE_SKIRT_SECTION",null), cy, skirtCount);
         this.sectionsCallbacks.push((this_) -> {
         this.updateItemBackground(3, bossRushData.skirt, false, false);
         bossRushData.skirt = this_;
@@ -118,7 +118,7 @@ class BossRushStatueSelector extends GridSelector {
         return;
     });
         var skullCount: Int = cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).skull : Dynamic).range[0], Int);
-        cy = super.addSectionAt(GetText.inlineL113(Lang.t, "U31_STATUE_SKULL_SECTION", null), cy, skullCount);
+        cy = super.addSectionAt(Lang.t.get("U31_STATUE_SKULL_SECTION",null), cy, skullCount);
         this.sectionsCallbacks.push((this_) -> {
         this.updateItemBackground(4, bossRushData.skull, false, false);
         bossRushData.skull = this_;
@@ -126,7 +126,7 @@ class BossRushStatueSelector extends GridSelector {
         return;
     });
         var topCount: Int = cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).top : Dynamic).range[0], Int);
-        cy = super.addSectionAt(GetText.inlineL113(Lang.t, "U31_STATUE_TOP_SECTION", null), cy, topCount);
+        cy = super.addSectionAt(Lang.t.get("U31_STATUE_TOP_SECTION",null), cy, topCount);
         this.sectionsCallbacks.push((this_) -> {
         this.updateItemBackground(5, bossRushData.top, false, false);
         bossRushData.top = this_;
@@ -134,7 +134,7 @@ class BossRushStatueSelector extends GridSelector {
         return;
     });
         var weaponCount: Int = cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).weapon : Dynamic).range[0], Int);
-        cy = super.addSectionAt(GetText.inlineL113(Lang.t, "U31_STATUE_WEAPON_SECTION", null), cy, weaponCount);
+        cy = super.addSectionAt(Lang.t.get("U31_STATUE_WEAPON_SECTION",null), cy, weaponCount);
         this.sectionsCallbacks.push((this_) -> {
         this.updateItemBackground(6, bossRushData.weapon, false, false);
         bossRushData.weapon = this_;
@@ -142,7 +142,7 @@ class BossRushStatueSelector extends GridSelector {
         return;
     });
         var materialCount: Int = cast(((haxe.rtti.Meta.getFields(tool.bossRush.BossRushData) : Dynamic).material : Dynamic).range[0], Int);
-        cy = super.addSectionAt(GetText.inlineL113(Lang.t, "U31_STATUE_MATERIAL_SECTION", null), cy, materialCount);
+        cy = super.addSectionAt(Lang.t.get("U31_STATUE_MATERIAL_SECTION",null), cy, materialCount);
         this.sectionsCallbacks.push((this_) -> {
         this.updateItemBackground(7, bossRushData.material, false, false);
         bossRushData.material = this_;

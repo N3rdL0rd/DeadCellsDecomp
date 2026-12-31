@@ -37,7 +37,7 @@ class ScoreTip extends Process {
         this.distance = 8.0 + Math.random() * 4.0;
         this.offY = 40.0;
         this.text = new Text(this.f, true);
-        this.text.set_text(cast(isTop, Bool) ? GetText.inlineL113(Lang.t, "Bonus +::num:: points !", { _num: Std.int(cast 5) }) : (cast(v, Int) <= 1 ? GetText.inlineL113(Lang.t, "::n:: pt", { _n: v }) : GetText.inlineL113(Lang.t, "::n:: pts", { _n: v })));
+        this.text.set_text(cast(isTop, Bool) ? Lang.t.get("Bonus +::num:: points !",{ _num: Std.int(cast 5) }) : (cast(v, Int) <= 1 ? Lang.t.get("::n:: pt",{ _n: v }) : Lang.t.get("::n:: pts",{ _n: v })));
         this.text.set_textColor(cast(isTop, Bool) ? 11459583 : 8770815);
         if (!cast(isTop, Bool) && cast(stepExtra, Int) > 0) {
             var t: String;

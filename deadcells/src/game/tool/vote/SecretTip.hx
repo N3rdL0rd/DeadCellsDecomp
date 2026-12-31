@@ -55,11 +55,11 @@ class SecretTip extends tool.Cooldown.TwitchVote {
         var recentCount: Int = this.recentCount;
         switch (recentCount) {
             case 1, 2:
-                pr.Game.ME.log.twitchTaunt(m.displayName, GetText.inlineL113(Lang.t, "..secret ?", null), 7629272);
+                pr.Game.ME.log.twitchTaunt(m.displayName, Lang.t.get("..secret ?",null), 7629272);
             case 3, 4, 5:
-                pr.Game.ME.log.twitchTaunt(m.displayName, GetText.inlineL113(Lang.t, "Secret !", null), 8716259);
+                pr.Game.ME.log.twitchTaunt(m.displayName, Lang.t.get("Secret !",null), 8716259);
             default:
-                pr.Game.ME.log.twitchTaunt(m.displayName, GetText.inlineL113(Lang.t, "SECRET !!", null), 16770871);
+                pr.Game.ME.log.twitchTaunt(m.displayName, Lang.t.get("SECRET !!",null), 16770871);
         }
     }
 

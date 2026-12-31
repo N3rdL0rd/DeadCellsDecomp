@@ -468,7 +468,7 @@ class ShopReroll extends en.Interactive {
         var e: Tooltip = super.createLargeTip(null);
         e.offset = 30;
         e.pos = Position.Top;
-        e.activate(GetText.inlineL113(Lang.t, "Renouveler la boutique", null), null, true);
+        e.activate(Lang.t.get("Renouveler la boutique",null), null, true);
     }
 
     public override function postUpdate(): Void {
@@ -508,11 +508,11 @@ class ShopReroll extends en.Interactive {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         super.onActivate(by, lp);
         if (!lp) {
-            super.popError(GetText.inlineL113(Lang.t, "Maintenez pour renouveler la boutique", null), null);
+            super.popError(Lang.t.get("Maintenez pour renouveler la boutique",null), null);
             return;
         }
         if (this._level.game.data.money < Std.int(cast 0)) {
-            super.popError(GetText.inlineL113(Lang.t, "Pas assez d'or !", null), null);
+            super.popError(Lang.t.get("Pas assez d'or !",null), null);
             this._level.fx.refusal((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast 2);
             return;
         }
@@ -591,7 +591,7 @@ class ShopReroll extends en.Interactive {
                 mi.p = newPrice;
                 e = new en.inter.ShopBooth(this._level, x, this.cy, mi.i, mi.p);
                 e.init();
-                var inlineL113: String = GetText.inlineL113(Lang.t, "+::n:: {iconCoin@img}", { _n: priceDiff });
+                var inlineL113: String = Lang.t.get("+::n:: {iconCoin@img}",{ _n: priceDiff });
                 e.popText(inlineL113, 16711680);
                 var fx2: Fx = this._level.fx;
                 var eCx2: Int = e.cx;

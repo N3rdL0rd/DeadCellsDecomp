@@ -13,7 +13,7 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
         this.showPct = false;
         this.longVoteLabels = true;
         this.keepOnNextLevel = true;
-        super.setDesc(GetText.inlineL113(Lang.t, "Modification du prochain niveau:", null));
+        super.setDesc(Lang.t.get("Modification du prochain niveau:",null));
         this.mods = new haxe.ds.StringMap<GameplayMod>();
         var all: Array<String> = cast Type.getEnumConstructs(GameplayMod);
         for (gp in all.copy()) {
@@ -71,9 +71,9 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
 
     public override function onDelayedVoteInit(): Void {
         super.onDelayedVoteInit();
-        super.send(GetText.inlineL113(Lang.t, "COMMENT VOULEZ-VOUS MODIFIER LE NIVEAU SUIVANT ?", null));
+        super.send(Lang.t.get("COMMENT VOULEZ-VOUS MODIFIER LE NIVEAU SUIVANT ?",null));
         if (this.firstVoter != null) {
-            super.send(GetText.inlineL113(Lang.t, "@::user:: a voté en premier.", { _user: this.firstVoter }));
+            super.send(Lang.t.get("@::user:: a voté en premier.",{ _user: this.firstVoter }));
         }
         super.sendChoices();
         super.setExpireS(20.0);

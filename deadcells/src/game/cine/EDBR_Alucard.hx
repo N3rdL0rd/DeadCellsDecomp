@@ -58,7 +58,7 @@ class EDBR_Alucard extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 0, "start");
             this.cm.__add(function(): Void {
-        h.say(GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_INTRO_1 || DIE MONSTER", null), null, null, null);
+        h.say(Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_1 || DIE MONSTER",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -66,7 +66,7 @@ class EDBR_Alucard extends EnterDookuBRCineBase {
         h.closeSay();
     }, 0, null);
             this.cm.__add(function(): Void {
-        fakeDooku.say(GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_INTRO_2 || IT WAS NOT BY...", null), 0, null, null);
+        fakeDooku.say(Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_2 || IT WAS NOT BY...",null), 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -74,12 +74,12 @@ class EDBR_Alucard extends EnterDookuBRCineBase {
         fakeDooku.closeSay();
     }, 0, null);
             this.cm.__add(function(): Void {
-        h.say(GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_INTRO_3 || Tribute!?!", null), null, null, null);
+        h.say(Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_3 || Tribute!?!",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
             this.cm.__add(function(): Void {
-        h.say(GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_INTRO_4 || You steal men's souls...", null), null, null, null);
+        h.say(Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_4 || You steal men's souls...",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -87,7 +87,7 @@ class EDBR_Alucard extends EnterDookuBRCineBase {
         h.closeSay();
     }, 0, null);
             this.cm.__add(function(): Void {
-        fakeDooku.say(GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_INTRO_5 || Religions", null), 0, null, null);
+        fakeDooku.say(Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_5 || Religions",null), 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -95,7 +95,7 @@ class EDBR_Alucard extends EnterDookuBRCineBase {
         fakeDooku.closeSay();
     }, 0, null);
             this.cm.__add(function(): Void {
-        h.say(GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_INTRO_6 || Your words are as ...", null), null, null, null);
+        h.say(Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_6 || Your words are as ...",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -130,7 +130,7 @@ class EDBR_Alucard extends EnterDookuBRCineBase {
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-        fakeDooku.say(GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_INTRO_7 || WHAT IS A MAN ", null), 0, null, null);
+        fakeDooku.say(Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_7 || WHAT IS A MAN ",null), 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");
@@ -219,7 +219,7 @@ class EDBR_Alucard extends EnterDookuBRCineBase {
             this.cm.__add(function(): Void {
         }, 1500, null);
             this.cm.__add(function() {
-        var inlineL113: String = GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_INTRO_8 || After tp text ", null);
+        var inlineL113: String = Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_8 || After tp text ",null);
         boss.say(inlineL113, 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -228,7 +228,7 @@ class EDBR_Alucard extends EnterDookuBRCineBase {
         boss.closeSay();
     }, 0, null);
             this.cm.__add(function(): Void {
-        h.say(GetText.inlineL113(Lang.t, "DLCP_DOOKU_ALUCARD_INTRO_9", null), null, null, null);
+        h.say(Lang.t.get("DLCP_DOOKU_ALUCARD_INTRO_9",null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 0, "");

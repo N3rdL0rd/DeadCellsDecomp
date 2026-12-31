@@ -789,10 +789,10 @@ class VineLadder extends en.Interactive {
         if (!this._level.game.hero.inventory.hasItem("LadderKey")) {
             e = super.createLightTip(null);
             e.setDelayS(1.0);
-            e.addActivate(GetText.inlineL113(Lang.t, "Chatouiller", null), null, 16767232);
+            e.addActivate(Lang.t.get("Chatouiller",null), null, 16767232);
         } else {
             e = super.createLightTip(null);
-            e.addActivate(GetText.inlineL113(Lang.t, "Utiliser", null), null, null);
+            e.addActivate(Lang.t.get("Utiliser",null), null, null);
         }
     }
 

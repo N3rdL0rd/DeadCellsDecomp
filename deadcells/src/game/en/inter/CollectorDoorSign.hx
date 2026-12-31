@@ -36,7 +36,7 @@ class CollectorDoorSign extends en.Interactive {
         gc.cm.__add(function() {}, 100, null);
         gc.cm.__add(() -> by.lookAt(this), 0, null);
         gc.cm.__add(function() { by.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
-        gc.cm.__add(() -> by.say(GetText.inlineL113(Lang.t, "\"Please DO NOT break that door!\" || Collector's door sign", null), null, null, null), 0, null);
+        gc.cm.__add(() -> by.say(Lang.t.get("\"Please DO NOT break that door!\" || Collector's door sign",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> by.closeSay(), 0, null);
         gc.cm.__add(function() { by.spr.get_anim().play("what", null, null); }, 0, null);

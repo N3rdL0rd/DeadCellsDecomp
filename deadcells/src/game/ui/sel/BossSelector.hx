@@ -670,7 +670,7 @@ class BossSelector extends GridSelector {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
             return;
         }
-        new Confirmation(this, GetText.inlineL113(Lang.t, "U34_CONFIRM_BR_CUSTOM", null), function(): Void {
+        new Confirmation(this, Lang.t.get("U34_CONFIRM_BR_CUSTOM",null), function(): Void {
                 this.close();
                 Audio.ME.stopMusic(cast 1);
                 (new UseBRDoor(pr.Game.ME.hero, this.parentDoor, function(): Void {

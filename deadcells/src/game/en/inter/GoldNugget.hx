@@ -168,13 +168,13 @@ class GoldNugget extends en.Interactive {
         for (i in 0...h.weaponsManager.mainWeapons.length) {
             var weapon: tool.Cooldown.Weapon = h.weaponsManager.mainWeapons[i];
             if (weapon != null && !weapon.item.hasTag("NoDamage")) {
-                e.addControlLabel([h.weaponsManager.weaponInputs[i]], GetText.inlineL113(Lang.t, "Briser", null), null);
+                e.addControlLabel([h.weaponsManager.weaponInputs[i]], Lang.t.get("Briser",null), null);
                 validWeaponFound = true;
                 break;
             }
         }
         if (!validWeaponFound) {
-            e.addControlLabel([6], GetText.inlineL113(Lang.t, "Briser", null), null);
+            e.addControlLabel([6], Lang.t.get("Briser",null), null);
         }
     }
 
