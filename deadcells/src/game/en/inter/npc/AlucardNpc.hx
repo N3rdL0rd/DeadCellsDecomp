@@ -215,9 +215,9 @@ class AlucardNpc extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_5: String = Lang.t.get("DLCP_MET_ALUCARD_NPC_TALK_5 || After First encounter in purple biome 1",null);
+                var text5: String = Lang.t.get("DLCP_MET_ALUCARD_NPC_TALK_5 || After First encounter in purple biome 1",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_5, null, null, null);
+                    super.say(text5, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;

@@ -979,10 +979,10 @@ class CustomGame extends Process {
                         var fn12: (Void -> Void);
                         fn12 = fn11;
                         this.createRadioWidget(text3, text4, fn12, this.cgData.timerPermanent == 1);
-                        var inlineL113_17: String;
-                        inlineL113_17 = Lang.t.get("Timer permanent",null);
-                        var inlineL113_18: String;
-                        inlineL113_18 = Lang.t.get("Le timer ne s'arrêtera plus dans les salles spéciales et quand les interfaces seront ouvertes.",null);
+                        var text5: String;
+                        text5 = Lang.t.get("Timer permanent",null);
+                        var text6: String;
+                        text6 = Lang.t.get("Le timer ne s'arrêtera plus dans les salles spéciales et quand les interfaces seront ouvertes.",null);
                         var fn13: (Void -> Int);
                         fn13 = function(): Int {
                             this.cgData.timerPermanent = 2;
@@ -990,14 +990,14 @@ class CustomGame extends Process {
                         };
                         var fn14: (Void -> Void);
                         fn14 = fn13;
-                        this.createRadioWidget(inlineL113_17, inlineL113_18, fn14, this.cgData.timerPermanent == 2);
-                        var inlineL113_19: String;
-                        inlineL113_19 = Lang.t.get("Nombre de Cellules de Boss activés",null);
+                        this.createRadioWidget(text5, text6, fn14, this.cgData.timerPermanent == 2);
+                        var text7: String;
+                        text7 = Lang.t.get("Nombre de Cellules de Boss activés",null);
                         var tiles5: Array<h2d.Tile>;
                         tiles5 = [Assets.getItem("BossRune1"), Assets.getItem("BossRune2"), Assets.getItem("BossRune3"), Assets.getItem("BossRune4"), Assets.getItem("BossRune5")];
                         var flag5: Bool;
                         flag5 = this.cgData.numBossCells >= 0;
-                        this.createCustomSlider(inlineL113_19, tiles5, flag5, this.cgData.numBossCells, this.user.br_numGot(), function(v: Int): Int {
+                        this.createCustomSlider(text7, tiles5, flag5, this.cgData.numBossCells, this.user.br_numGot(), function(v: Int): Int {
                             this.cgData.numBossCells = v;
                             return v;
                         });
@@ -1226,10 +1226,10 @@ class CustomGame extends Process {
                         var fn34: ((Bool) -> Void);
                         fn34 = fn33;
                         this.createToggleWidget(text3, text4, cgDataChargedObjectDisabled, fn34);
-                        var inlineL113_30: String;
-                        inlineL113_30 = Lang.t.get("Désactiver les Équipements Gratuits",null);
-                        var inlineL113_31: String;
-                        inlineL113_31 = Lang.t.get("Objets au sol, coffres normaux et maudits, salle de lore, et autels.",null);
+                        var text5: String;
+                        text5 = Lang.t.get("Désactiver les Équipements Gratuits",null);
+                        var text6: String;
+                        text6 = Lang.t.get("Objets au sol, coffres normaux et maudits, salle de lore, et autels.",null);
                         var cgDataFreeObjectDisabled: Bool;
                         cgDataFreeObjectDisabled = this.cgData.freeObjectDisabled;
                         var fn35: ((Bool) -> Bool);
@@ -1239,7 +1239,7 @@ class CustomGame extends Process {
                         };
                         var fn36: ((Bool) -> Void);
                         fn36 = fn35;
-                        this.createToggleWidget(inlineL113_30, inlineL113_31, cgDataFreeObjectDisabled, fn36);
+                        this.createToggleWidget(text5, text6, cgDataFreeObjectDisabled, fn36);
                     } else {
                         {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), Lang.t.get("Débloquez cette option en finissant le jeu en difficulté \"::diff::\".",{ _diff: Lang.getDifficultyName(1) }), function(): Void {
                         });

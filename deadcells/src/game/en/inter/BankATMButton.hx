@@ -170,9 +170,9 @@ class BankATMButton extends en.Interactive {
                         }
                     }
                 default:
-                    var inlineL113_5: String = Lang.t.get("U28_ATM_GIVE_MONEY_1",null);
+                    var text5: String = Lang.t.get("U28_ATM_GIVE_MONEY_1",null);
                     if (this.life > 0 && !this.destroyed) {
-                        this.say(inlineL113_5, null, null, null);
+                        this.say(text5, null, null, null);
                         if (this.lastSay != null) {
                             var cd4: tool.Cooldown = this.cd;
                             var cd3: tool.Cooldown = this.cd;

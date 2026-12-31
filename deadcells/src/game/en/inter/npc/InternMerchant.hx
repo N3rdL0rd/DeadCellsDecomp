@@ -124,9 +124,9 @@ class InternMerchant extends en.inter.Npc {
                     }
                 }
             case 4:
-                var inlineL113_5: String = Lang.t.get("Un jour, moi aussi j'aurai une vraie boutique.",null);
+                var text5: String = Lang.t.get("Un jour, moi aussi j'aurai une vraie boutique.",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_5, null, null, null);
+                    super.say(text5, null, null, null);
                     if (this.lastSay != null) {
                         var cd12: tool.Cooldown;
                         cd12 = this.cd;
@@ -146,9 +146,9 @@ class InternMerchant extends en.inter.Npc {
                     }
                 }
             case 5:
-                var inlineL113_6: String = Lang.t.get("Peut-être qu'ils arrêteront de m'appeler \"Guilain le stagiaire\".",null);
+                var text6: String = Lang.t.get("Peut-être qu'ils arrêteront de m'appeler \"Guilain le stagiaire\".",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_6, null, null, null);
+                    super.say(text6, null, null, null);
                     if (this.lastSay != null) {
                         var cd14: tool.Cooldown;
                         cd14 = this.cd;
@@ -168,9 +168,9 @@ class InternMerchant extends en.inter.Npc {
                     }
                 }
             case 6:
-                var inlineL113_7: String = Lang.t.get("Achetez quelque chose sinon ils vont me punir !",null);
+                var text7: String = Lang.t.get("Achetez quelque chose sinon ils vont me punir !",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_7, null, null, null);
+                    super.say(text7, null, null, null);
                     if (this.lastSay != null) {
                         var cd16: tool.Cooldown;
                         cd16 = this.cd;
@@ -190,9 +190,9 @@ class InternMerchant extends en.inter.Npc {
                     }
                 }
             case 7:
-                var inlineL113_8: String = Lang.t.get("Allez, s'il vous plait !",null);
+                var text8: String = Lang.t.get("Allez, s'il vous plait !",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_8, null, null, null);
+                    super.say(text8, null, null, null);
                     if (this.lastSay != null) {
                         var cd18: tool.Cooldown;
                         cd18 = this.cd;
@@ -212,9 +212,9 @@ class InternMerchant extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_9: String = Lang.t.get("...",null);
+                var text9: String = Lang.t.get("...",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_9, null, null, null);
+                    super.say(text9, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;

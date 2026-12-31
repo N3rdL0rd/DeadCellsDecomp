@@ -200,9 +200,9 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_5: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_ENTER_5 || Dialog in prison start",null);
+                var text5: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_ENTER_5 || Dialog in prison start",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_5, null, null, null);
+                    super.say(text5, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -294,9 +294,9 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_5: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_BEGIN_5 || Dialog when beginning boss rush",null);
+                var text5: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_BEGIN_5 || Dialog when beginning boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_5, null, null, null);
+                    super.say(text5, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -388,9 +388,9 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_5: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_CONTINUE_5 || Dialog between bosses",null);
+                var text5: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_CONTINUE_5 || Dialog between bosses",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_5, null, null, null);
+                    super.say(text5, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -482,9 +482,9 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_5: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_FINISH_5 || Dialog after completing boss rush",null);
+                var text5: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_FINISH_5 || Dialog after completing boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_5, null, null, null);
+                    super.say(text5, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
@@ -576,9 +576,9 @@ class BossRushNPC extends en.inter.Npc {
                     }
                 }
             default:
-                var inlineL113_5: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_DEATH_5 || Dialog after dying in boss rush",null);
+                var text5: String = Lang.t.get("U31_BOSSRUSH_NPC_TALK_DEATH_5 || Dialog after dying in boss rush",null);
                 if (this.life > 0 && !this.destroyed) {
-                    super.say(inlineL113_5, null, null, null);
+                    super.say(text5, null, null, null);
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;

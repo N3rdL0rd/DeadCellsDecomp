@@ -3952,7 +3952,7 @@ class NewItemDesc extends h2d.Layers {
         var itemData2: Rows.ItemRow2;
         var flag: Bool;
         var text4: String;
-        var inlineL113_5: String;
+        var text5: String;
         var t: String = "";
         var getScaledValue: ((Dynamic, Int) -> Int) = function(_value: Dynamic, _tier: Int): Int {
         var typeof: Type.ValueType;
@@ -4450,11 +4450,11 @@ class NewItemDesc extends h2d.Layers {
             var crit: Int = getScaledValue(this.ii.getBaseShieldDamage(true), tier);
             var add: String = (Lang.t.get("Absorbe ::v::% dégâts",{ _v: this.ii.getShieldAbsorb() * 100.0 }) : LocaleString).add(" - ");
             if (this.ii.hasTag("NoCritical")) {
-                inlineL113_5 = Lang.t.get("Inflige ::d:: dégâts",{ _d: base });
+                text5 = Lang.t.get("Inflige ::d:: dégâts",{ _d: base });
             } else {
-                inlineL113_5 = Lang.t.get("::d:: ({::crit::@CC}) dégâts",{ _d: base, _crit: crit });
+                text5 = Lang.t.get("::d:: ({::crit::@CC}) dégâts",{ _d: base, _crit: crit });
             }
-            t = t + (add : LocaleString).add(inlineL113_5);
+            t = t + (add : LocaleString).add(text5);
             var item: String = this.ii.getWeaponData().item;
             if (item == "AlucardShield") {
                 t = t + (" - " : LocaleString).add(Lang.t.get("::val:: ({::crit::@CC}) DPS",{ _val: baseDps, _crit: critDps }));

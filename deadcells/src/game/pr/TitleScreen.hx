@@ -494,8 +494,8 @@ class TitleScreen extends Pkg_ui_Process {
             var text3: String = Lang.t.get("Mode personnalisé",null);
             var text4: String = customIsEnabled ? null : Lang.t.get("À débloquer dans le mode normal",null);
             this.addMenu(text3, bind, text4, customIsEnabled);
-            var inlineL113_8: String = this.isStreamEnable ? Lang.t.get("Streaming : Activé",null) : Lang.t.get("Streaming : Désactivé",null);
-            this.addMenu(inlineL113_8, function() {
+            var text5: String = this.isStreamEnable ? Lang.t.get("Streaming : Activé",null) : Lang.t.get("Streaming : Désactivé",null);
+            this.addMenu(text5, function() {
         if (!Main.ME.isStreamConfigured()) {
             this.showOptions(OptionsSection.S_Stream);
         } else {

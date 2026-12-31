@@ -197,8 +197,8 @@ class Options extends OptionsBase {
         var langT6: GetText = Lang.t;
         nativeArray2[3] = langT6.get("U29_DIVE_ATTACK_BIND_CUSTOM_BIND",null);
         super.addListWidget(text3, text4, function(v): Void { Main.ME.options.diveAttackBind = v; }, optionsDiveAttackBind, 4, cast hl.types.ArrayObj.alloc(nativeArray2), 5, this.scrollerFlow);
-        var inlineL113_5: String = Lang.t.get("U35_JUMP_DOWN_BIND",null);
-        var inlineL113_6: String = Lang.t.get("U35_JUMP_DOWN_BIND_DESC",null);
+        var text5: String = Lang.t.get("U35_JUMP_DOWN_BIND",null);
+        var text6: String = Lang.t.get("U35_JUMP_DOWN_BIND_DESC",null);
         var optionsJumpDownBind: Int = Main.ME.options.jumpDownBind;
         var nativeArray3: hl.NativeArray<String> = new hl.NativeArray<String>(4);
         var langT7: GetText = Lang.t;
@@ -209,7 +209,7 @@ class Options extends OptionsBase {
         nativeArray3[2] = langT9.get("U35_JUMP_DOWN_BIND_DOUBLE_TAP",null);
         var langT10: GetText = Lang.t;
         nativeArray3[3] = langT10.get("U35_JUMP_DOWN_BIND_CUSTOM_BIND",null);
-        super.addListWidget(inlineL113_5, inlineL113_6, function(v): Void { Main.ME.options.jumpDownBind = v; }, optionsJumpDownBind, 4, cast hl.types.ArrayObj.alloc(nativeArray3), 5, this.scrollerFlow);
+        super.addListWidget(text5, text6, function(v): Void { Main.ME.options.jumpDownBind = v; }, optionsJumpDownBind, 4, cast hl.types.ArrayObj.alloc(nativeArray3), 5, this.scrollerFlow);
     }
 
     public function showGamepad(): Void {
@@ -260,8 +260,8 @@ class Options extends OptionsBase {
         var langT6: GetText = Lang.t;
         nativeArray2[2] = langT6.get("U29_RSTICK_BINDABLE",null);
         super.addListWidget(text3, text4, function(v): Void { Main.ME.options.rstickFunction = v; }, optionsRstickFunction, 3, cast hl.types.ArrayObj.alloc(nativeArray2), 5, this.scrollerFlow);
-        var inlineL113_5: String = Lang.t.get("U29_DPAD_FUNCTION || XBox terminology",null);
-        var inlineL113_6: String = Lang.t.get("U29_DPAD_FUNCTION_DESC || XBox terminology",null);
+        var text5: String = Lang.t.get("U29_DPAD_FUNCTION || XBox terminology",null);
+        var text6: String = Lang.t.get("U29_DPAD_FUNCTION_DESC || XBox terminology",null);
         var optionsDpadFunction: Int = Main.ME.options.dpadFunction;
         var nativeArray3: hl.NativeArray<String> = new hl.NativeArray<String>(3);
         var langT7: GetText = Lang.t;
@@ -270,7 +270,7 @@ class Options extends OptionsBase {
         nativeArray3[1] = langT8.get("U29_DPAD_CAMERA",null);
         var langT9: GetText = Lang.t;
         nativeArray3[2] = langT9.get("U29_DPAD_BINDABLE",null);
-        super.addListWidget(inlineL113_5, inlineL113_6, function(v): Void { Main.ME.options.dpadFunction = v; }, optionsDpadFunction, 3, cast hl.types.ArrayObj.alloc(nativeArray3), 5, this.scrollerFlow);
+        super.addListWidget(text5, text6, function(v): Void { Main.ME.options.dpadFunction = v; }, optionsDpadFunction, 3, cast hl.types.ArrayObj.alloc(nativeArray3), 5, this.scrollerFlow);
         super.updateScroller();
     }
 
@@ -642,11 +642,11 @@ class Options extends OptionsBase {
         var hudAlphaChanged3: ((Float) -> Void);
         hudAlphaChanged3 = hudAlphaChanged;
         super.addSliderWidget(text4, hudAlphaChanged3, Main.ME.options.hudAlpha, 0.1, this.scrollerFlow, true);
-        var inlineL113_7: String = Lang.t.get("U29_HUD_SIZE_NAME",null);
+        var text5: String = Lang.t.get("U29_HUD_SIZE_NAME",null);
         var hudSizeChanged: ((Float) -> Float) = this.hudSizeChanged;
         var hudSizeChanged3: ((Float) -> Void);
         hudSizeChanged3 = hudSizeChanged;
-        super.addSliderWidget(inlineL113_7, hudSizeChanged3, Main.ME.options.hudSize, 0.1, this.scrollerFlow, true, 0.5, 1.5, null);
+        super.addSliderWidget(text5, hudSizeChanged3, Main.ME.options.hudSize, 0.1, this.scrollerFlow, true, 0.5, 1.5, null);
         super.addSeparator(Lang.t.get("U29_VIDEO_SEPARATOR_HUD_ELEMENTS",null), this.scrollerFlow);
         var hideControlsDesc: String = Lang.t.get("Masque les touches de l'interface. || XBox terminology",null);
         super.addToggleWidget(Lang.t.get("Masquer contrôles",null), hideControlsDesc, function(): Bool {
