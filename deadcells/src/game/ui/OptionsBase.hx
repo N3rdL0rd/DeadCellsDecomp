@@ -2449,177 +2449,17 @@ class OptionsBase extends Process {
         }
     }
 
-    public static function __anon_36395(e: hxd.Event): Void {
-    }
 
-    public static function __anon_36396(e: hxd.Event): Void {
-    }
 
-    public static function __anon_36402(f: __ClosureCtx_23611): Void {
-        var var2: ((Int, ?Null<Bool>) -> Void) = (switch (f) { case __ClosureCtx_23611.Ctx(__param, _): __param; });
-        var var3: Int = (switch (f) { case __ClosureCtx_23611.Ctx(_, __param): __param; });
-        var var4: Bool = true;
-        var var5: hl.Ref<Bool> = new hl.Ref(var4);
-        var2(var3, var4);
-    }
 
-    public static function __anon_36417(ow: Pkg_ui_OptionsBase_OptionWidget): Void {
-        var outerWidth: Int = ow.get_outerWidth();
-        var var10: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        if (outerWidth < var10 >> 1) {
-            var var17: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            ow.interactive.width = var17 >> 1;
-        }
-    }
 
-    public static function __anon_36421(ow: Pkg_ui_OptionsBase_OptionWidget): Void {
-        var outerWidth: Int = ow.get_outerWidth();
-        var var10: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        if (outerWidth < var10 >> 1) {
-            var var17: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            ow.interactive.width = var17 >> 1;
-        }
-    }
 
-    public static function __anon_36425(ow: Pkg_ui_OptionsBase_OptionWidget): Void {
-        var outerWidth: Int = ow.get_outerWidth();
-        var var10: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        if (outerWidth < var10 >> 1) {
-            var var17: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            ow.interactive.width = var17 >> 1;
-        }
-    }
 
-    public static function __anon_36437(ow: __ClosureCtx_23645, wMax: Null<Int>): Void {
-        var sf: h2d.Flow = new h2d.Flow((switch (ow) { case __ClosureCtx_23645.Ctx(__param, _, _, _): __param; }));
-        sf.set_minWidth(sf.set_maxWidth(Std.int((switch (ow) { case __ClosureCtx_23645.Ctx(_, __param, _, _): __param; }) * 0.25)));
-        sf.set_minHeight((switch (ow) { case __ClosureCtx_23645.Ctx(__param, _, _, _): __param; }).get_outerHeight());
-        sf.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-        var icon: ControlIcon = new ControlIcon(cast 0, cast 0, sf);
-        icon.setKey(tool.MainKey.MK_Keyboard(wMax));
-        var sub: { var f: h2d.Flow; var icon: ControlIcon; } = { f: sf, icon: icon };
-        (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, __param, _): __param; }).push(sub);
-        sf.set_enableInteractive(true);
-        sf.interactive.set_cursor(hxd.Cursor.Button);
-        sf.interactive.propagateEvents = true;
-        sf.interactive.onClick = (subs) -> {
-        (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).curSubKeyboard = (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, __param, _): __param; }).indexOf(sub, null);
-        var indexOf2: Int = (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).widgets.indexOf((switch (ow) { case __ClosureCtx_23645.Ctx(__param, _, _, _): __param; }), null);
-        (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).select(indexOf2);
-        (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).onValidate();
-        return;
-    };
-        sf.interactive.onMove = (subs) -> {
-        var curSubKeyboard2: Int;
-        var var43: Int;
-        if (!(switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).cd.fastCheck.exists(285212672)) {
-            var var8: Pkg_ui_OptionsBase_OptionWidget = (switch (ow) { case __ClosureCtx_23645.Ctx(__param, _, _, _): __param; });
-            var var11: Pkg_ui_OptionsBase_OptionWidget = (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).widgets[(switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).curWidgetId];
-            if (var8 == var11) {
-                curSubKeyboard2 = (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).curSubKeyboard;
-                if (curSubKeyboard2 != (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, __param, _): __param; }).indexOf(sub, null)) {
-                    (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).curSubKeyboard = (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, __param, _): __param; }).indexOf(sub, null);
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-                    var43 = (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).widgets.indexOf((switch (ow) { case __ClosureCtx_23645.Ctx(__param, _, _, _): __param; }), null);
-                    (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).select(var43, false);
-                }
-            } else {
-                (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).curSubKeyboard = (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, __param, _): __param; }).indexOf(sub, null);
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-                var43 = (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).widgets.indexOf((switch (ow) { case __ClosureCtx_23645.Ctx(__param, _, _, _): __param; }), null);
-                (switch (ow) { case __ClosureCtx_23645.Ctx(_, _, _, __param): __param; }).select(var43, false);
-            }
-        }
-        return;
-    };
-    }
 
-    public static function __anon_36447(minValue: __ClosureCtx_23660, maxValue: hxd.Event): Void {
-        var curWidgetId2: Int = (switch (minValue) { case __ClosureCtx_23660.Ctx(_, _, _, _, _, _, _, __param, _): __param; }).curWidgetId;
-        if (curWidgetId2 != (switch (minValue) { case __ClosureCtx_23660.Ctx(_, _, _, _, _, _, _, __param, _): __param; }).widgets.indexOf((switch (minValue) { case __ClosureCtx_23660.Ctx(_, _, _, _, __param, _, _, _, _): __param; }), null)) {
-            var indexOf2: Int = (switch (minValue) { case __ClosureCtx_23660.Ctx(_, _, _, _, _, _, _, __param, _): __param; }).widgets.indexOf((switch (minValue) { case __ClosureCtx_23660.Ctx(_, _, _, _, __param, _, _, _, _): __param; }), null);
-            (switch (minValue) { case __ClosureCtx_23660.Ctx(_, _, _, _, _, _, _, __param, _): __param; }).select(indexOf2, false);
-        }
-        var var11: Bool = (switch (minValue) { case __ClosureCtx_23660.Ctx(_, _, _, _, _, _, _, _, __param): __param; })[0];
-        if (var11) {
-            var lerpVal: Float = (maxValue.relX - (switch (minValue) { case __ClosureCtx_23660.Ctx(_, _, __param, _, _, _, _, _, _): __param; })) / ((switch (minValue) { case __ClosureCtx_23660.Ctx(_, _, _, _, _, __param, _, _, _): __param; }).wid + Std.int((switch (minValue) { case __ClosureCtx_23660.Ctx(_, _, _, _, _, __param, _, _, _): __param; }).padH * (switch (minValue) { case __ClosureCtx_23660.Ctx(_, _, _, _, _, __param, _, _, _): __param; }).get_pixelScale()) * 2);
-            var var22: Array<Float> = (switch (minValue) { case __ClosureCtx_23660.Ctx(_, _, _, __param, _, _, _, _, _): __param; });
-            var22[0] = (switch (minValue) { case __ClosureCtx_23660.Ctx(__param, _, _, _, _, _, _, _, _): __param; }) + ((switch (minValue) { case __ClosureCtx_23660.Ctx(_, __param, _, _, _, _, _, _, _): __param; }) - (switch (minValue) { case __ClosureCtx_23660.Ctx(__param, _, _, _, _, _, _, _, _): __param; })) * lerpVal;
-            (switch (minValue) { case __ClosureCtx_23660.Ctx(_, _, _, _, _, _, __param, _, _): __param; })();
-        }
-    }
 
-    public static function __anon_36448(minValue: __ClosureCtx_23662, maxValue: hxd.Event): Void {
-        var lerpVal: Float = (maxValue.relX - (switch (minValue) { case __ClosureCtx_23662.Ctx(_, _, __param, _, _, _, _): __param; })) / ((switch (minValue) { case __ClosureCtx_23662.Ctx(_, _, _, _, __param, _, _): __param; }).wid + Std.int((switch (minValue) { case __ClosureCtx_23662.Ctx(_, _, _, _, __param, _, _): __param; }).padH * (switch (minValue) { case __ClosureCtx_23662.Ctx(_, _, _, _, __param, _, _): __param; }).get_pixelScale()) * 2);
-        var var13: Array<Float> = (switch (minValue) { case __ClosureCtx_23662.Ctx(_, _, _, __param, _, _, _): __param; });
-        var13[0] = (switch (minValue) { case __ClosureCtx_23662.Ctx(__param, _, _, _, _, _, _): __param; }) + ((switch (minValue) { case __ClosureCtx_23662.Ctx(_, __param, _, _, _, _, _): __param; }) - (switch (minValue) { case __ClosureCtx_23662.Ctx(__param, _, _, _, _, _, _): __param; })) * lerpVal;
-        (switch (minValue) { case __ClosureCtx_23662.Ctx(_, _, _, _, _, __param, _): __param; })();
-        var var18: Array<Dynamic> = (switch (minValue) { case __ClosureCtx_23662.Ctx(_, _, _, _, _, _, __param): __param; });
-        var18[0] = true;
-    }
 
-    public static function __anon_36451(colorHSV: __ClosureCtx_23668, onSliderUpdate: Float): Void {
-        (switch (colorHSV) { case __ClosureCtx_23668.Ctx(__param, _): __param; }).h = onSliderUpdate;
-        (switch (colorHSV) { case __ClosureCtx_23668.Ctx(_, __param): __param; })();
-    }
 
-    public static function __anon_36452(colorHSV: __ClosureCtx_23668, onSliderUpdate: Float): Void {
-        (switch (colorHSV) { case __ClosureCtx_23668.Ctx(__param, _): __param; }).s = onSliderUpdate;
-        (switch (colorHSV) { case __ClosureCtx_23668.Ctx(_, __param): __param; })();
-    }
 
-    public static function __anon_36453(colorHSV: __ClosureCtx_23668, onSliderUpdate: Float): Void {
-        (switch (colorHSV) { case __ClosureCtx_23668.Ctx(__param, _): __param; }).l = onSliderUpdate;
-        (switch (colorHSV) { case __ClosureCtx_23668.Ctx(_, __param): __param; })();
-    }
 
-    public static function __anon_36462(entryCount: __ClosureCtx_23679, i: Bool): Void {
-        var cd2: Cooldown = (switch (entryCount) { case __ClosureCtx_23679.Ctx(_, _, __param, _): __param; }).cd;
-        var var28: Float = 0.2 * (switch (entryCount) { case __ClosureCtx_23679.Ctx(_, _, __param, _): __param; }).cd.baseFps;
-        var var11: Bool;
-        if (cd2.fastCheck.exists(289406976)) {
-            var11 = true;
-        } else {
-            cd2._setCd(289406976, var28, false, null);
-            var11 = false;
-        }
-        if (var11) {
-            return;
-        }
-        if (i) {
-            var var24: Array<Int> = (switch (entryCount) { case __ClosureCtx_23679.Ctx(_, __param, _, _): __param; });
-            var24[0]--;
-            var var70: Int = (switch (entryCount) { case __ClosureCtx_23679.Ctx(_, __param, _, _): __param; })[0];
-            if (var70 < 0) {
-                var var75: Array<Int>;
-                var75 = (switch (entryCount) { case __ClosureCtx_23679.Ctx(_, __param, _, _): __param; });
-                var75[0] = (switch (entryCount) { case __ClosureCtx_23679.Ctx(__param, _, _, _): __param; }) - 1;
-            }
-        } else {
-            var var84: Array<Int> = (switch (entryCount) { case __ClosureCtx_23679.Ctx(_, __param, _, _): __param; });
-            var84[0]++;
-            var var95: Int = (switch (entryCount) { case __ClosureCtx_23679.Ctx(_, __param, _, _): __param; })[0];
-            if (var95 >= (switch (entryCount) { case __ClosureCtx_23679.Ctx(__param, _, _, _): __param; })) {
-                var var100: Array<Int>;
-                var100 = (switch (entryCount) { case __ClosureCtx_23679.Ctx(_, __param, _, _): __param; });
-                var100[0] = 0;
-            }
-        }
-        (switch (entryCount) { case __ClosureCtx_23679.Ctx(_, _, _, __param): __param; })();
-    }
 
-    public static function __anon_36464(flowName: __ClosureCtx_23683, flowState: hxd.Event): Void {
-        if ((switch (flowName) { case __ClosureCtx_23683.Ctx(_, _, __param, _, _): __param; }).cd.fastCheck.exists(285212672)) {
-            return;
-        }
-        var mouseX: Float = flowState.relX;
-        var flowStateRelX: Float = (switch (flowName) { case __ClosureCtx_23683.Ctx(_, __param, _, _, _): __param; }).x - (switch (flowName) { case __ClosureCtx_23683.Ctx(__param, _, _, _, _): __param; }).x;
-        var centerX: Float = flowStateRelX + (switch (flowName) { case __ClosureCtx_23683.Ctx(_, __param, _, _, _): __param; }).calculatedWidth / 2.0;
-        if (centerX < mouseX) {
-            (switch (flowName) { case __ClosureCtx_23683.Ctx(_, _, _, _, __param): __param; })(false);
-        } else {
-            (switch (flowName) { case __ClosureCtx_23683.Ctx(_, _, _, _, __param): __param; })(true);
-        }
-        (switch (flowName) { case __ClosureCtx_23683.Ctx(_, _, _, __param, _): __param; })();
-    }
 }

@@ -142,22 +142,4 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         }
     }
 
-    public static function __anon_36345(rootDuration: __ClosureCtx_23431, shouldRoot: Entity, atk: Entity): Void {
-        if ((switch (rootDuration) { case __ClosureCtx_23431.Ctx(_, __param, _, _): __param; }) && (switch (rootDuration) { case __ClosureCtx_23431.Ctx(_, _, __param, _): __param; }).isSuccess() && Std.is(atk, en.Mob) && atk.life > 0) {
-            var array2: hl.NativeArray<Dynamic> = (@:privateAccess (cast (switch (rootDuration) { case __ClosureCtx_23431.Ctx(__param, _, _, _): __param; }) : hl.types.ArrayObj<Dynamic>).array);
-            var var12: Float = cast(array2[0], Float);
-            var diminishingFactor: Float = atk.getDiminishingFactor(32, 2, 5, null);
-            array2[0] = var12 * diminishingFactor;
-            var var50: Float = cast((switch (rootDuration) { case __ClosureCtx_23431.Ctx(__param, _, _, _): __param; })[0], Float);
-            atk.setAffectS(15, var50);
-            var trueRootDuration: Float = atk.getHighestAffectDurationS(15);
-            if (!atk.cd._hasSetF(1524629504, atk.cd.baseFps, false)) {
-                (switch (rootDuration) { case __ClosureCtx_23431.Ctx(_, _, _, __param): __param; }).owner._level.fx.groundRoot((atk.cx + atk.xr) * 24.0, (atk.cy + atk.yr) * 24.0 - atk.hei * 0.5, 5211568, trueRootDuration);
-            }
-            var dpsValue: Float = Const.scaleHeroValueToTier((switch (rootDuration) { case __ClosureCtx_23431.Ctx(_, _, _, __param): __param; }).itemInf.props.dps, (switch (rootDuration) { case __ClosureCtx_23431.Ctx(_, _, _, __param): __param; }).owner.getRelevantTierFor((switch (rootDuration) { case __ClosureCtx_23431.Ctx(_, _, _, __param): __param; }).item)) * (1.0 + (switch (rootDuration) { case __ClosureCtx_23431.Ctx(_, _, _, __param): __param; }).item.getDamageBonus());
-            atk.setAffectS(102, trueRootDuration, dpsValue, null);
-            atk.dx *= 0.5;
-            atk.dy *= 0.5;
-        }
-    }
 }

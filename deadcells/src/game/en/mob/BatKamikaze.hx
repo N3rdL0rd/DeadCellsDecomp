@@ -886,35 +886,4 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
         return en.mob.BatKamikaze.__eclids;
     }
 
-    @:generated public static function __anon_27432(inf: __ClosureCtx_12341, atk: Float): Void {
-        (switch (inf) { case __ClosureCtx_12341.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
-        (switch (inf) { case __ClosureCtx_12341.Ctx(_, _, __param): __param; })._level.viewport.shakeS(1.0, 1.0, 0.5);
-        en.mob.BatKamikazeTemplate.explode((switch (inf) { case __ClosureCtx_12341.Ctx(_, _, __param): __param; }), (switch (inf) { case __ClosureCtx_12341.Ctx(__param, _, _): __param; }));
-        var diffLayer2: Int = (switch (inf) { case __ClosureCtx_12341.Ctx(_, _, __param): __param; }).diffLayer;
-        if (diffLayer2 >= 1) {
-            var inf1: Rows.MobSkillRow = (switch (inf) { case __ClosureCtx_12341.Ctx(_, _, __param): __param; }).getOldSkillInfos("sub");
-            var n: Null<Int> = inf1.props.count;
-            var base: Float = 6.28 / cast(n, Int);
-            var s: Null<Float> = inf1.props.speed;
-            for (i in 0...cast(n, Int)) {
-                var a: Float;
-                a = base + 6.28 * i / cast(n, Int);
-                var e: en.gr.EnemyFloatingGrenade;
-                e = new en.gr.EnemyFloatingGrenade((switch (inf) { case __ClosureCtx_12341.Ctx(_, _, __param): __param; }));
-                e.init();
-                var eCd: tool.Cooldown;
-                eCd = e.cd;
-                var var58: Float;
-                var58 = inf1.charge + 0.3 * i / (cast(n, Int) - 1);
-                var eCd2: tool.Cooldown;
-                eCd2 = e.cd;
-                eCd._setF(369098752, var58 * e.cd.baseFps, false);
-                e.throwFree(Math.cos(a) * cast(s, Float), Math.sin(a) * cast(s, Float));
-                e.frict = 0.9;
-                e.onTrigger = () -> en.mob.BatKamikazeTemplate.explode(e, inf1);
-            }
-        }
-        (switch (inf) { case __ClosureCtx_12341.Ctx(_, _, __param): __param; }).markAsSuicided();
-        (switch (inf) { case __ClosureCtx_12341.Ctx(_, _, __param): __param; }).kill();
-    }
 }

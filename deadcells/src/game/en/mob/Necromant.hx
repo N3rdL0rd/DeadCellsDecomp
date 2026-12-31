@@ -9,14 +9,6 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 
-enum __ClosureCtx_13531 {
-    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Necromant);
-}
-
-enum __ClosureCtx_13533 {
-    Ctx(arg0: Rows.MobSkillRow, arg1: en.mob.Necromant);
-}
-
 class Necromant extends en.Mob {
     public static var __eclids: Array<Int> = [47958, 32068, 38538];
     public var reviveSkill: OldSkill;
@@ -586,31 +578,7 @@ class Necromant extends en.Mob {
         return en.mob.Necromant.__eclids;
     }
 
-    @:generated public static function __anon_28338(inf: __ClosureCtx_13531): Void {
-        var loop2: AnimManager = (switch (inf) { case __ClosureCtx_13531.Ctx(_, _, __param): __param; }).spr.get_anim().play((switch (inf) { case __ClosureCtx_13531.Ctx(__param, _, _): __param; }).chargeAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast((switch (inf) { case __ClosureCtx_13531.Ctx(__param, _, _): __param; }).chargeAnimSpd, Float);
-        }
-        (switch (inf) { case __ClosureCtx_13531.Ctx(_, __param, _): __param; }).playChargeSfx(null, null);
-        (switch (inf) { case __ClosureCtx_13531.Ctx(_, _, __param): __param; }).isFleeing = false;
-    }
 
-    @:generated public static function __anon_28339(inf: __ClosureCtx_13531): Void {
-        var play2: AnimManager = (switch (inf) { case __ClosureCtx_13531.Ctx(_, _, __param): __param; }).spr.get_anim().play((switch (inf) { case __ClosureCtx_13531.Ctx(__param, _, _): __param; }).execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast((switch (inf) { case __ClosureCtx_13531.Ctx(__param, _, _): __param; }).execAnimSpd, Float);
-        }
-        (switch (inf) { case __ClosureCtx_13531.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
-    }
 
-    @:generated public static function __anon_28340(inf: __ClosureCtx_13531): Void {
-        (switch (inf) { case __ClosureCtx_13531.Ctx(_, _, __param): __param; })._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", ((switch (inf) { case __ClosureCtx_13531.Ctx(_, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_13531.Ctx(_, _, __param): __param; }).xr) * 24.0 + (switch (inf) { case __ClosureCtx_13531.Ctx(_, _, __param): __param; }).dir * (switch (inf) { case __ClosureCtx_13531.Ctx(__param, _, _): __param; }).radius * 24.0, ((switch (inf) { case __ClosureCtx_13531.Ctx(_, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_13531.Ctx(_, _, __param): __param; }).yr) * 24.0 - (switch (inf) { case __ClosureCtx_13531.Ctx(_, _, __param): __param; }).hei * 0.5, (switch (inf) { case __ClosureCtx_13531.Ctx(_, _, __param): __param; }).dir, 0.75, (switch (inf) { case __ClosureCtx_13531.Ctx(_, __param, _): __param; }).getCastSpeed(), null);
-    }
 
-    @:generated public static function __anon_28341(inf: __ClosureCtx_13533, this_: Entity): Void {
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit((switch (inf) { case __ClosureCtx_13533.Ctx(_, __param): __param; }), (switch (inf) { case __ClosureCtx_13533.Ctx(__param, _): __param; }).power, null, this_);
-        if (a.isSuccess()) {
-            this_.bump((switch (inf) { case __ClosureCtx_13533.Ctx(_, __param): __param; }).dir * cast((switch (inf) { case __ClosureCtx_13533.Ctx(__param, _): __param; }).props.bump, Float), -0.2, null);
-        }
-    }
 }

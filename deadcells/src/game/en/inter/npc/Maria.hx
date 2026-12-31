@@ -221,21 +221,9 @@ class Maria extends en.inter.Npc {
         return en.inter.npc.Maria.__eclids;
     }
 
-    @:generated public static function __anon_25928(): Void {
-    }
 
-    @:generated public static function __anon_25930(): Void {
-    }
 
-    @:generated public static function __anon_25932(): Void {
-    }
 
-    @:generated public static function __anon_25934(): Void {
-    }
 
-    @:generated public static function __anon_25936(): Void {
-    }
 
-    @:generated public static function __anon_25938(): Void {
-    }
 }

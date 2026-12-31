@@ -1462,8 +1462,6 @@ class MobsGen {
         return n;
     }
 
-    public static function __anon_32566(): Void {
-    }
 
     public static function __anon_32570(pf: Pkg_level_MobsGen_MobPlatform): Bool {
         var var10: Int = pf.left + pf.wid - 1;

@@ -16,10 +16,6 @@ import ui.Text;
 import ui.UIBox;
 import ui.icon.Icon;
 
-enum __ClosureCtx_24013 {
-    Ctx(arg0: GameInfos, arg1: Text, arg2: HSprite, arg3: h2d.Flow, arg4: Text);
-}
-
 class GameInfos extends Process {
     public var bg: BG;
     public var title: Text;
@@ -1016,47 +1012,4 @@ class GameInfos extends Process {
         }
     }
 
-    public static function __anon_36959(arg0: __ClosureCtx_24013): Void {
-        (switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).fBlueprint.set_verticalSpacing(Std.int((switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).get_pixelScale() * 10.0));
-        var fBlueprint2: FlowBox = (switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).fBlueprint;
-        var var38: Int = Std.int((switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).get_pixelScale() * 5.0);
-        fBlueprint2.set_paddingLeft(var38);
-        fBlueprint2.set_paddingRight(var38);
-        (switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).fBlueprint.set_paddingTop(Std.int((switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).get_pixelScale() * 5.0));
-        var fBlueprint3: FlowBox = (switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).fBlueprint;
-        var fBlueprint4: FlowBox = (switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).fBlueprint;
-        var childrenLength: Int = (switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).mainFlow.children.length;
-        var var18: Null<Int>;
-        if (childrenLength >= 2) {
-            var var57: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var18 = Std.int(var57 * 0.25);
-        } else {
-            var var65: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var18 = Std.int(var65 * 0.2);
-        }
-        fBlueprint3.set_minWidth(fBlueprint4.set_maxWidth(var18));
-        (switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).fBlueprint.set_minHeight((switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).fBlueprint.set_maxHeight((switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).heiContent));
-        (switch (arg0) { case __ClosureCtx_24013.Ctx(_, __param, _, _, _): __param; }).onResize();
-        (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, _, __param, _): __param; }).reflow();
-        var var86: Int = Std.int((switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).get_pixelScale() * 2.0);
-        (switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).fBlueprint.getProperties((switch (arg0) { case __ClosureCtx_24013.Ctx(_, __param, _, _, _): __param; })).paddingLeft = var86;
-        var fBlueprintMinWidth: Int = cast((switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).fBlueprint.minWidth, Int);
-        (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, __param, _, _): __param; }).scaleX = fBlueprintMinWidth;
-        var pixelScale: Float = (switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).get_pixelScale();
-        (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, __param, _, _): __param; }).scaleY = pixelScale;
-        if ((switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, _, _, __param): __param; }) != null) {
-            (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, _, _, __param): __param; }).onResize();
-            var fBlueprintMaxWidth: Null<Int> = (switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).fBlueprint.maxWidth;
-            var textWidth: Int = (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, _, _, __param): __param; }).get_textWidth();
-            var var110: Text = (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, _, _, __param): __param; });
-            var var116: Float = cast(fBlueprintMaxWidth, Int) - Std.int(textWidth * var110.scaleX) >> 1;
-            var fBlueprintMaxHeight: Null<Int> = (switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).fBlueprint.maxHeight;
-            var textHeight: Int = (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, _, _, __param): __param; }).get_textHeight();
-            var var121: Text = (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, _, _, __param): __param; });
-            var var122: Float = textHeight * var121.scaleY;
-            var var125: Int = cast(fBlueprintMaxHeight, Int) - Std.int(var122);
-            (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, _, _, __param): __param; }).x = var116;
-            (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, _, _, __param): __param; }).y = var125 >> 1;
-        }
-    }
 }

@@ -13,22 +13,6 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
 
-enum __ClosureCtx_12019 {
-    Ctx(arg0: en.mob.AmazonBrutal, arg1: Rows.MobSkillRow);
-}
-
-enum __ClosureCtx_12022 {
-    Ctx(arg0: en.mob.AmazonBrutal, arg1: tool.skill.OldMobSkill, arg2: Array<Dynamic>);
-}
-
-enum __ClosureCtx_12032 {
-    Ctx(arg0: en.mob.AmazonBrutal, arg1: OldSkill);
-}
-
-enum __ClosureCtx_12043 {
-    Ctx(arg0: GameCinematic, arg1: en.mob.AmazonBrutal);
-}
-
 class AmazonBrutal extends en.mob.AmazonBase {
     @:generated public static var __eclids: Array<Int> = [38651, 31269, 32068, 38538];
 
@@ -1601,127 +1585,15 @@ class AmazonBrutal extends en.mob.AmazonBase {
         return en.mob.AmazonBrutal.__eclids;
     }
 
-    @:generated public static function __anon_27037(arg0: __ClosureCtx_12019, inf: Float): Void {
-        var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).cd;
-        var bossRushModifiers2: { var enabled: Bool; var modifiersEnabled: Bool; } = (switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).bossRushModifiers;
-        var var27: Float;
-        if (bossRushModifiers2.enabled) {
-            var bossRushModifiers3: { var enabled: Bool; var modifiersEnabled: Bool; } = (switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).bossRushModifiers;
-            if (!bossRushModifiers3.modifiersEnabled) {
-                var27 = cast((switch (arg0) { case __ClosureCtx_12019.Ctx(_, __param): __param; }).props.stunTime, Float) * 1.4;
-            } else {
-                var27 = cast((switch (arg0) { case __ClosureCtx_12019.Ctx(_, __param): __param; }).props.stunTime, Float);
-            }
-        } else {
-            var27 = cast((switch (arg0) { case __ClosureCtx_12019.Ctx(_, __param): __param; }).props.stunTime, Float);
-        }
-        cd2._setF(618659840, var27 * (switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).cd.baseFps, false);
-        var activeAmazonLength: Int = (switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).manager.activeAmazon.length;
-        if (activeAmazonLength == 1) {
-            var cd3: tool.Cooldown = (switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).cd;
-            cd3._setF(-1721761792, cast((switch (arg0) { case __ClosureCtx_12019.Ctx(_, __param): __param; }).props.stunTime, Float) * (switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).cd.baseFps, false);
-        }
-        (switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).move.stop();
-    }
 
-    @:generated public static function __anon_27038(arg0: __ClosureCtx_12019, inf: Entity): Void {
-        var power2: Dynamic = (switch (arg0) { case __ClosureCtx_12019.Ctx(_, __param): __param; }).power;
-        var var18: Int = Std.int(((switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).brutalityTier + (switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).survivalTier + (switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).tacticTier) / 3.0);
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }), power2, var18);
-        tool.atk.AttackUtils.hit(a, inf);
-    }
 
-    @:generated public static function __anon_27051(arg0: __ClosureCtx_12022): Void {
-        var var5: Bool = (switch (arg0) { case __ClosureCtx_12022.Ctx(_, _, __param): __param; })[0];
-        if (var5) {
-            return;
-        }
-        var var14: Array<Dynamic> = (switch (arg0) { case __ClosureCtx_12022.Ctx(_, _, __param): __param; });
-        var14[0] = true;
-        (switch (arg0) { case __ClosureCtx_12022.Ctx(_, __param, _): __param; }).playReleaseSfx(null, function(): Bool {
-        var oldSkill: OldSkill;
-        if (!(switch (arg0) { case __ClosureCtx_12022.Ctx(__param, _, _): __param; }).spinning) {
-            oldSkill = (switch (arg0) { case __ClosureCtx_12022.Ctx(__param, _, _): __param; }).getOldSkill("dashAtk");
-            if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
-                throw "Not a OldMobSkill: " + "dashAtk";
-            }
-        } else {
-            return true;
-        }
-        return Std.downcast(oldSkill, tool.skill.OldMobSkill).chargeF > 0.0;
-    }, true, 0.0, null);
-    }
 
-    @:generated public static function __anon_27060(arg0: __ClosureCtx_12032): Void {
-        (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; })._level.fx.entityTeleport(((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).hei * 0.5, ((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).teleportTo.cx + 0.5) * 24.0 * 24.0, (((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).teleportTo.cy + 0.5) * 24.0 + 1.0) * 24.0 - (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).hei * 0.5, 16612096);
-        (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).spr.get_anim().play((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).infTeleport.execAnim, null, null).onEnd(() -> (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).spr.get_anim().stopWithStateAnims());
-        if (!(switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).tpAwayFromHeroBool) {
-            if ((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).fledChase) {
-                (switch (arg0) { case __ClosureCtx_12032.Ctx(_, __param): __param; }).playReleaseSfx(null, null);
-                (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).setPosCase((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).teleportTo.cx, (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).teleportTo.cy, null, null);
-            } else {
-                (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).setPosCase((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).teleportTo.cx, (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).teleportTo.cy, null, null);
-                (switch (arg0) { case __ClosureCtx_12032.Ctx(_, __param): __param; }).playReleaseSfx(null, null);
-            }
-        } else {
-            (switch (arg0) { case __ClosureCtx_12032.Ctx(_, __param): __param; }).playReleaseSfx(null, null);
-            (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).setPosCase((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).teleportTo.cx, (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).teleportTo.cy, null, null);
-        }
-        (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).nextIsTPBool = false;
-        (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).onWall = false;
-        var var128: String;
-        var var131: tool.Cooldown;
-        if (!(switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).cd.fastCheck.exists(1056964608)) {
-            if ((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).cd.fastCheck.exists(153092096)) {
-                var128 = (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).skillsPattern[(switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).currentSkill];
-                if (var128 == "dashAtk") {
-                    (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).startClimbing();
-                    var131 = (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).cd;
-                    var131._unsetK(1056964608);
-                }
-            }
-        } else {
-            var128 = (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).skillsPattern[(switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).currentSkill];
-            if (var128 == "dashAtk") {
-                (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).startClimbing();
-                var131 = (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).cd;
-                var131._unsetK(1056964608);
-            }
-        }
-        (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).tpResistance(false);
-        if (!(switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).onWall) {
-            var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).cd;
-            cd2._setF(618659840, cast((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).infTeleport.props.stunTime, Float) * (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).cd.baseFps, false);
-        }
-        (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).unlockAi();
-    }
 
-    @:generated public static function __anon_27067(gc: __ClosureCtx_12043): Void {
-        (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).spr.get_anim().play("death", null, null).onEnd(() -> (switch (gc) { case __ClosureCtx_12043.Ctx(__param, _): __param; }).cm.signal("deathAnim")).stopOnLastFrame();
-    }
 
-    @:generated public static function __anon_27069(): Void {
-    }
 
-    @:generated public static function __anon_27070(gc: __ClosureCtx_12043): Void {
-        (switch (gc) { case __ClosureCtx_12043.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; })._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
-    }
 
-    @:generated public static function __anon_27072(gc: __ClosureCtx_12043): Void {
-        (switch (gc) { case __ClosureCtx_12043.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
-    }
 
-    @:generated public static function __anon_27076(): Void {
-    }
 
-    @:generated public static function __anon_27077(gc: __ClosureCtx_12043): Void {
-        (switch (gc) { case __ClosureCtx_12043.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; })._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
-    }
 
-    @:generated public static function __anon_27079(gc: __ClosureCtx_12043): Void {
-        (switch (gc) { case __ClosureCtx_12043.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
-    }
 
-    @:generated public static function __anon_27081(): Void {
-    }
 }

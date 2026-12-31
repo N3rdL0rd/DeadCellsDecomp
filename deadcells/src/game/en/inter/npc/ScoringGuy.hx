@@ -123,51 +123,19 @@ class ScoringGuy extends en.inter.Npc {
         return en.inter.npc.ScoringGuy.__eclids;
     }
 
-    @:generated public static function __anon_26063(): Void {
-    }
 
-    @:generated public static function __anon_26065(): Void {
-    }
 
-    @:generated public static function __anon_26067(): Void {
-    }
 
-    @:generated public static function __anon_26069(): Void {
-    }
 
-    @:generated public static function __anon_26071(): Void {
-    }
 
-    @:generated public static function __anon_26074(): Void {
-    }
 
-    @:generated public static function __anon_26077(): Void {
-    }
 
-    @:generated public static function __anon_26079(): Void {
-    }
 
-    @:generated public static function __anon_26081(): Void {
-    }
 
-    @:generated public static function __anon_26083(): Void {
-    }
 
-    @:generated public static function __anon_26085(): Void {
-    }
 
-    @:generated public static function __anon_26087(): Void {
-    }
 
-    @:generated public static function __anon_26089(): Void {
-    }
 
-    @:generated public static function __anon_26092(): Void {
-    }
 
-    @:generated public static function __anon_26095(): Void {
-    }
 
-    @:generated public static function __anon_26098(): Void {
-    }
 }

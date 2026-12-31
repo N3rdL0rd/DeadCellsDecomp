@@ -298,10 +298,4 @@ class Bull extends en.Mob {
         return en.mob.Bull.__eclids;
     }
 
-    @:generated public static function __anon_27651(from: __ClosureCtx_12637, to: Entity, ad: Entity): Void {
-        var hitResult2: HitResult = (switch (from) { case __ClosureCtx_12637.Ctx(__param, _): __param; }).hitResult;
-        if (hitResult2 == HitResult.Block) {
-            (switch (from) { case __ClosureCtx_12637.Ctx(_, __param): __param; }).interruptCharge();
-        }
-    }
 }

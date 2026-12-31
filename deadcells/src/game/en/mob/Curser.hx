@@ -7,10 +7,6 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 
-enum __ClosureCtx_12769 {
-    Ctx(arg0: tool.skill.MobSkill, arg1: tool.skill.SkillProjectile, arg2: en.mob.Curser);
-}
-
 class Curser extends en.Mob {
     public static var __eclids: Array<Int> = [22574, 32068, 38538];
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
@@ -253,27 +249,4 @@ class Curser extends en.Mob {
         return en.mob.Curser.__eclids;
     }
 
-    @:generated public static function __anon_27742(projectileAtk: __ClosureCtx_12769, projectileSkill: tool.atk.AttackData, this_: Float): en.Bullet {
-        var var3: String = (switch (projectileAtk) { case __ClosureCtx_12769.Ctx(_, __param, _): __param; }).sprite;
-        if (var3 == null) {
-            var3 = "smallArrow";
-        }
-        var bullet: en.bu.HomingBullet = new en.bu.HomingBullet((switch (projectileAtk) { case __ClosureCtx_12769.Ctx(_, _, __param): __param; }), (switch (projectileAtk) { case __ClosureCtx_12769.Ctx(_, _, __param): __param; }).aTarget, projectileSkill, this_, (switch (projectileAtk) { case __ClosureCtx_12769.Ctx(_, __param, _): __param; }).speed, var3, cast((switch (projectileAtk) { case __ClosureCtx_12769.Ctx(__param, _, _): __param; }).infos.props.duration, Float));
-        bullet.init();
-        var bmp: Null<Float> = (switch (projectileAtk) { case __ClosureCtx_12769.Ctx(__param, _, _): __param; }).infos.props.bump;
-        bullet.bump(cast(bmp, Float) * Math.cos(this_), cast(bmp, Float) * Math.sin(this_), null);
-        var loop2: AnimManager = bullet.spr.get_anim().play((switch (projectileAtk) { case __ClosureCtx_12769.Ctx(_, __param, _): __param; }).sprite, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = 0.5;
-        }
-        bullet.beforeHit = function(projectileSkill: Entity, this_: tool.atk.AttackData) {
-        if (this_ != null && Std.is(projectileSkill, en.Hero)) {
-            tool.atk.AttackUtils.hit(this_, projectileSkill);
-            if (this_.hitResult != HitResult.Miss && this_.hitResult != HitResult.Block) {
-                (cast projectileSkill : en.Hero).curse(cast((switch (projectileAtk) { case __ClosureCtx_12769.Ctx(__param, _, _): __param; }).infos.props.count, Int), null, true);
-            }
-        }
-    };
-        return bullet;
-    }
 }

@@ -14,10 +14,6 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import light.Scatterer;
 import shader.Foggy;
 
-enum __ClosureCtx_18735 {
-    Ctx(arg0: ParallaxGroup, arg1: Array<Dynamic>, arg2: Array<Dynamic>, arg3: PrisonCourtyard);
-}
-
 class PrisonCourtyard extends BiomeDisp {
     public var biome: String;
     public var cloudGroups: Array<ParallaxGroup>;
@@ -535,12 +531,4 @@ class PrisonCourtyard extends BiomeDisp {
         }
     }
 
-    public static function __anon_33120(p: ParallaxGroup, __cx1: Array<Dynamic>, __cx2: Array<Dynamic>, __cx3: PrisonCourtyard, botTiles: Float, topTiles: Float, this_: Int): Void {
-        var bounds2: h2d.col.Bounds = p.bounds;
-        var var36: Float = p.vhei / (bounds2.yMax - bounds2.yMin);
-        var var37: ParallaxGroup = p;
-        var var12: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(1);
-        var12[0] = __cx2[this_];
-        var37.vfill(cast hl.types.ArrayObj.alloc(var12), botTiles, topTiles - __cx1[this_].height * ((1.0 - var36) * p.scrollY + var36), __cx3.lmap.bounds.yMin, null, __cx3.rng.random, null);
-    }
 }

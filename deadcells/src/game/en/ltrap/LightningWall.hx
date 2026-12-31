@@ -11,10 +11,6 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
 import shader.GlowKey;
 
-enum __ClosureCtx_11771 {
-    Ctx(arg0: Float, arg1: Float, arg2: en.ltrap.LightningWall);
-}
-
 class LightningWall extends en.LevelTrap {
     public static var __eclids: Array<Int> = [27514, 41441, 38538];
     @:s public var isVertical: Bool;
@@ -745,13 +741,4 @@ class LightningWall extends en.LevelTrap {
     public dynamic function onRotSet(lastRot: Int): Void {
     }
 
-    @:generated public static function __anon_26767(soundX: __ClosureCtx_11771, soundY: hxd.snd.Channel): Void {
-        var gameHero: en.Hero = (switch (soundX) { case __ClosureCtx_11771.Ctx(_, _, __param): __param; })._level.game.hero;
-        var var20: Float = (gameHero.cx + gameHero.xr) * 24.0;
-        var gameHero2: en.Hero = (switch (soundX) { case __ClosureCtx_11771.Ctx(_, _, __param): __param; })._level.game.hero;
-        var var31: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
-        var dist: Float = Math.sqrt(((switch (soundX) { case __ClosureCtx_11771.Ctx(__param, _, _): __param; }) - var20) * ((switch (soundX) { case __ClosureCtx_11771.Ctx(__param, _, _): __param; }) - var20) + ((switch (soundX) { case __ClosureCtx_11771.Ctx(_, __param, _): __param; }) - var31) * ((switch (soundX) { case __ClosureCtx_11771.Ctx(_, __param, _): __param; }) - var31));
-        var var47: Float = dist / (24 * (10 + (switch (soundX) { case __ClosureCtx_11771.Ctx(_, _, __param): __param; }).len));
-        soundY.set_volume(1.0 - (var47 < 0.0 ? 0.0 : (var47 > 1.0 ? 1.0 : var47)));
-    }
 }

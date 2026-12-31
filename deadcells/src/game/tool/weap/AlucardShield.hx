@@ -9,10 +9,6 @@ import libs.heaps.slib.AnimManager.AnimInstance;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
 
-enum __ClosureCtx_22679 {
-    Ctx(arg0: Rows.StrikeRow, arg1: Null<Float>, arg2: Array<Dynamic>, arg3: tool.weap.AlucardShield);
-}
-
 class AlucardShield extends tool.weap.BaseShield {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
@@ -340,27 +336,6 @@ class AlucardShield extends tool.weap.BaseShield {
         }
     }
 
-    public static function __anon_36153(chainInf: __ClosureCtx_22679, animDurationMultiplier: Float): Void {
-        var var6: Bool = (switch (chainInf) { case __ClosureCtx_22679.Ctx(_, _, __param, _): __param; })[0];
-        if (!var6) {
-            var hasAlucardSword: Bool = (switch (chainInf) { case __ClosureCtx_22679.Ctx(_, _, _, __param): __param; }).owner.weaponsManager.hasInMain(tool.weap.TPSword);
-            var animId: String = ((switch (chainInf) { case __ClosureCtx_22679.Ctx(_, _, _, __param): __param; }).get_cycle() < 3 && hasAlucardSword ? (switch (chainInf) { case __ClosureCtx_22679.Ctx(__param, _, _, _): __param; }).props.altAnim : (switch (chainInf) { case __ClosureCtx_22679.Ctx(__param, _, _, _): __param; }).animId);
-            var play2: AnimManager = (switch (chainInf) { case __ClosureCtx_22679.Ctx(_, _, _, __param): __param; }).owner.spr.get_anim().play(animId, null, null);
-            var sprLib: SpriteLib = (switch (chainInf) { case __ClosureCtx_22679.Ctx(_, _, _, __param): __param; }).owner.spr.lib;
-            var var22: LibGroup = (animId == null ? sprLib.currentGroup : sprLib.groups.get(animId));
-            if (!play2.destroyed && play2.stack.length > 0) {
-                var var25: AnimInstance;
-                var25 = play2.stack[play2.stack.length - 1];
-                var animLength: Int;
-                animLength = var22.anim.length;
-                var var53: Float;
-                var53 = cast((switch (chainInf) { case __ClosureCtx_22679.Ctx(_, __param, _, _): __param; }), Float) * 30.0;
-                var25.speed = animLength / var53;
-            }
-            var var55: Array<Dynamic> = (switch (chainInf) { case __ClosureCtx_22679.Ctx(_, _, __param, _): __param; });
-            var55[0] = true;
-        }
-    }
 
     public static function __anon_36154(): Void {
     }

@@ -1569,8 +1569,4 @@ class Hammer extends en.Mob {
         return en.mob.Hammer.__eclids;
     }
 
-    @:generated public static function __anon_28014(_arg: __ClosureCtx_13126, inf: Float): Void {
-        (switch (_arg) { case __ClosureCtx_13126.Ctx(_, __param): __param; }).spr.get_anim().stopWithStateAnims();
-        (switch (_arg) { case __ClosureCtx_13126.Ctx(_, __param): __param; }).get_mvWalk().hJump(-(switch (_arg) { case __ClosureCtx_13126.Ctx(_, __param): __param; }).dir * cast((switch (_arg) { case __ClosureCtx_13126.Ctx(__param, _): __param; }).props.distance, Float), 0.6, 1.4, false);
-    }
 }

@@ -668,24 +668,10 @@ class FisherBarqueExit extends en.inter.Exit {
         return en.inter.exit.FisherBarqueExit.__eclids;
     }
 
-    @:generated public static function __anon_25218(): Void {
-    }
 
-    @:generated public static function __anon_25220(): Void {
-    }
 
-    @:generated public static function __anon_25222(): Void {
-    }
 
-    @:generated public static function __anon_25224(): Void {
-    }
 
-    @:generated public static function __anon_25226(): Void {
-    }
 
-    @:generated public static function __anon_25228(): Void {
-    }
 
-    @:generated public static function __anon_25230(): Void {
-    }
 }

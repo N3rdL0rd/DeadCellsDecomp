@@ -1540,13 +1540,4 @@ class PressurePlate extends en.Interactive {
         return en.inter.PressurePlate.__eclids;
     }
 
-    @:generated public static function __anon_24341(all: Array<Dynamic>, x: Int): Bool {
-        for (e in (cast all : Array<en.ltrap.TriggeredSpikes>)) {
-            if (e.cx == x) {
-                e.toggle(false);
-                return true;
-            }
-        }
-        return false;
-    }
 }

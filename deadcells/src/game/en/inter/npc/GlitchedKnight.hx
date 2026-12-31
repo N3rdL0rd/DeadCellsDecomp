@@ -581,52 +581,19 @@ class GlitchedKnight extends en.inter.Npc {
         return en.inter.npc.GlitchedKnight.__eclids;
     }
 
-    @:generated public static function __anon_25667(): Void {
-    }
 
-    @:generated public static function __anon_25668(): Void {
-    }
 
-    @:generated public static function __anon_25670(): Void {
-    }
 
-    @:generated public static function __anon_25672(): Void {
-    }
 
-    @:generated public static function __anon_25674(): Void {
-    }
 
-    @:generated public static function __anon_25677(): Void {
-    }
 
-    @:generated public static function __anon_25680(): Void {
-    }
 
-    @:generated public static function __anon_25682(): Void {
-    }
 
-    @:generated public static function __anon_25684(): Void {
-    }
 
-    @:generated public static function __anon_25686(): Void {
-    }
 
-    @:generated public static function __anon_25690(): Void {
-    }
 
-    @:generated public static function __anon_25693(): Void {
-    }
 
-    @:generated public static function __anon_25696(): Void {
-    }
 
-    @:generated public static function __anon_25698(): Void {
-    }
 
-    @:generated public static function __anon_25700(arg0: __ClosureCtx_11276): Void {
-        (switch (arg0) { case __ClosureCtx_11276.Ctx(__param, _): __param; }).h.spr.get_anim().play("what", null, null).onEnd(() -> (switch (arg0) { case __ClosureCtx_11276.Ctx(_, __param): __param; }).cm.signal("anim"));
-    }
 
-    @:generated public static function __anon_25702(): Void {
-    }
 }

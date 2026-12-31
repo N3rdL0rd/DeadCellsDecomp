@@ -7,14 +7,6 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 
-enum __ClosureCtx_12263 {
-    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.AxeThrower);
-}
-
-enum __ClosureCtx_12265 {
-    Ctx(arg0: tool.skill.OldMobSkill, arg1: en.mob.AxeThrower);
-}
-
 class AxeThrower extends en.Mob {
     public static var __eclids: Array<Int> = [54010, 32068, 38538];
     @:s public var mainAxe: en.bu.MobThrowingAxe;
@@ -242,28 +234,5 @@ class AxeThrower extends en.Mob {
         return en.mob.AxeThrower.__eclids;
     }
 
-    @:generated public static function __anon_27401(atk: __ClosureCtx_12265): Void {
-        (switch (atk) { case __ClosureCtx_12265.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null);
-        (switch (atk) { case __ClosureCtx_12265.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
-    }
 
-    @:generated public static function __anon_27403(inf: __ClosureCtx_12263, atk: Float): Void {
-        (switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }).bump((switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }).dir * 0.2, 0.0, null);
-        var atkData: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }), (switch (inf) { case __ClosureCtx_12263.Ctx(__param, _, _): __param; }).power, null);
-        atkData.addTag(14);
-        var mobThrowingAxe: en.bu.MobThrowingAxe = new en.bu.MobThrowingAxe((switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }), atkData, (switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }).dir, cast((switch (inf) { case __ClosureCtx_12263.Ctx(__param, _, _): __param; }).props.distance, Float));
-        mobThrowingAxe.init();
-        (switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }).mainAxe = mobThrowingAxe;
-        var mainAxe2: en.bu.MobThrowingAxe = (switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }).mainAxe;
-        var mainAxe3: en.bu.MobThrowingAxe = (switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }).mainAxe;
-        (switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; })._level.fx.playAnimOld("shot", (mainAxe2.cx + mainAxe2.xr) * 24.0, (mainAxe3.cy + mainAxe3.yr) * 24.0 - mainAxe3.hei * 0.5, (switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }).dir, null, null, null);
-        var diffLayer2: Int = (switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }).diffLayer;
-        if (diffLayer2 >= 1) {
-            atkData = tool.atk.AttackUtils.createFromMob((switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }), (switch (inf) { case __ClosureCtx_12263.Ctx(__param, _, _): __param; }).power, null);
-            atkData.addTag(14);
-            (new en.bu.MobThrowingAxe((switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }), atkData, -(switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }).dir, cast((switch (inf) { case __ClosureCtx_12263.Ctx(__param, _, _): __param; }).props.distance, Float))).init();
-        }
-        (switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; })._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", ((switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }).xr) * 24.0, ((switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }).yr) * 24.0 - (switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }).hei * 0.5, (switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }).dir, 0.75, (switch (inf) { case __ClosureCtx_12263.Ctx(_, __param, _): __param; }).getCastSpeed(), null);
-        (switch (inf) { case __ClosureCtx_12263.Ctx(_, _, __param): __param; }).lockAiS(2.8);
-    }
 }

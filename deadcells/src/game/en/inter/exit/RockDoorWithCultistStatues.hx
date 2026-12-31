@@ -100,6 +100,4 @@ class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
         return en.inter.exit.RockDoorWithCultistStatues.__eclids;
     }
 
-    @:generated public static function __anon_25271(): Void {
-    }
 }

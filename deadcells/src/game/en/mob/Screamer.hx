@@ -13,14 +13,6 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.misc.Bresenham;
 import ui.LogManager;
 
-enum __ClosureCtx_13957 {
-    Ctx(arg0: Array<Int>, arg1: Array<Int>, arg2: en.mob.Screamer);
-}
-
-enum __ClosureCtx_13959 {
-    Ctx(arg0: tool.skill.OldMobSkill, arg1: en.mob.Screamer);
-}
-
 class Screamer extends en.Mob {
     public static var __eclids: Array<Int> = [60101, 32068, 38538];
     @:s public var birds: Array<en.mob.Fly>;
@@ -728,30 +720,6 @@ class Screamer extends en.Mob {
         return en.mob.Screamer.__eclids;
     }
 
-    @:generated public static function __anon_28635(left: __ClosureCtx_13957, right: Float): Void {
-        if (!(switch (left) { case __ClosureCtx_13957.Ctx(_, _, __param): __param; }).cd._hasSetF(473956352, 0.06 * (switch (left) { case __ClosureCtx_13957.Ctx(_, _, __param): __param; }).cd.baseFps, false)) {
-            var var57: Int = (switch (left) { case __ClosureCtx_13957.Ctx(_, __param, _): __param; })[0] + 1;
-            for (i in (switch (left) { case __ClosureCtx_13957.Ctx(__param, _, _): __param; })[0]...var57) {
-                var var58: en.mob.Screamer;
-                var58 = (switch (left) { case __ClosureCtx_13957.Ctx(_, _, __param): __param; });
-                var var24: pr.Level;
-                var24 = var58._level;
-                var fx2: Fx;
-                fx2 = var58._level.fx;
-                var var59: Float;
-                var59 = i * 24;
-                var var60: en.mob.Screamer;
-                var60 = (switch (left) { case __ClosureCtx_13957.Ctx(_, _, __param): __param; });
-                var cy2: Int;
-                cy2 = var60.cy;
-                fx2.screamerSwordAnnounce(var59, (var60.cy + 1) * 24, right);
-            }
-        }
-    }
 
-    @:generated public static function __anon_28636(atk: __ClosureCtx_13959): Void {
-        (switch (atk) { case __ClosureCtx_13959.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null);
-        (switch (atk) { case __ClosureCtx_13959.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
-    }
 
 }

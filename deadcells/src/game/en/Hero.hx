@@ -56,22 +56,6 @@ import ui.StatusIcon;
 import ui.Text;
 import ui.icon.Icon;
 
-enum __ClosureCtx_7767 {
-    Ctx(arg0: Entity, arg1: tool.InventItem, arg2: ((Bool) -> Void), arg3: en.Hero);
-}
-
-enum __ClosureCtx_7823 {
-    Ctx(arg0: Rows.AffixRow, arg1: en.Hero);
-}
-
-enum __ClosureCtx_7829 {
-    Ctx(arg0: tool.InventItem, arg1: Rows.AffixRow, arg2: en.Hero);
-}
-
-enum __ClosureCtx_7855 {
-    Ctx(arg0: tool.InventItem, arg1: Rows.AffixRow, arg2: en.Grenade, arg3: en.Hero);
-}
-
 class Hero extends Entity {
     public static var MAX_NEARBY_DIST: Int = 20;
     public static function create(game: pr.Game, kind: String): en.Hero {

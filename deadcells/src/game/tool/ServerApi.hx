@@ -5,14 +5,6 @@ import libs.AsyncHttp;
 import libs.GitVersion;
 import steam.Api;
 
-enum __ClosureCtx_21484 {
-    Ctx(arg0: ((String, String) -> Void), arg1: Array<Dynamic>);
-}
-
-enum __ClosureCtx_21489 {
-    Ctx(arg0: haxe.ds.StringMap<Dynamic>, arg1: Null<Bool>, arg2: ((tool.Result) -> Void), arg3: AsyncHttp);
-}
-
 class ServerApi {
     public static var HOST: String = "https://dead-cells.com";
 
@@ -200,41 +192,7 @@ class ServerApi {
         tool.ServerApi.request("/stats/collect", params, false, (r) -> {});
     }
 
-    public static function __anon_35069(onResult: __ClosureCtx_21484, ticket: Bool): Void {
-        if (ticket) {
-            var toHex2: String = (switch (onResult) { case __ClosureCtx_21484.Ctx(_, __param): __param; })[0].toHex();
-            tool.ServerApi.pfId = toHex2;
-            var name: String = Api.getUser().get_name();
-            tool.ServerApi.pfName = name;
-            (switch (onResult) { case __ClosureCtx_21484.Ctx(__param, _): __param; })(toHex2, name);
-        } else {
-            (switch (onResult) { case __ClosureCtx_21484.Ctx(__param, _): __param; })(null, null);
-        }
-    }
 
-    public static function __anon_35073(params: __ClosureCtx_21489, userRequired: String, onData: String): Void {
-        if (userRequired == null && cast((switch (params) { case __ClosureCtx_21489.Ctx(_, __param, _, _): __param; }), Bool)) {
-            haxe.Timer.delay(() -> (switch (params) { case __ClosureCtx_21489.Ctx(_, _, __param, _): __param; })(tool.Result.Error("Unable to retrieve userId")), 1);
-            return;
-        }
-        if (userRequired == null) {
-            (switch (params) { case __ClosureCtx_21489.Ctx(_, _, _, __param): __param; }).setParameter("uname", "");
-            (switch (params) { case __ClosureCtx_21489.Ctx(_, _, _, __param): __param; }).setParameter("pfId", "");
-        } else {
-            (switch (params) { case __ClosureCtx_21489.Ctx(_, _, _, __param): __param; }).setParameter("uname", onData);
-            (switch (params) { case __ClosureCtx_21489.Ctx(_, _, _, __param): __param; }).setParameter("pfId", userRequired);
-            if ((switch (params) { case __ClosureCtx_21489.Ctx(__param, _, _, _): __param; }) != null && (switch (params) { case __ClosureCtx_21489.Ctx(__param, _, _, _): __param; }).exists("key_payload")) {
-                var payload: String;
-                payload = (switch (params) { case __ClosureCtx_21489.Ctx(__param, _, _, _): __param; }).get("key_payload") + ":" + userRequired;
-                var hash: String;
-                hash = sys.ssl.Digest.make(haxe.io.Bytes.ofString(payload, null), cast "SHA256").toHex();
-                (switch (params) { case __ClosureCtx_21489.Ctx(_, _, _, __param): __param; }).setParameter("key", hash);
-            }
-        }
-        (switch (params) { case __ClosureCtx_21489.Ctx(_, _, _, __param): __param; }).request(true);
-    }
 
-    public static function __anon_35075(d: tool.Result): Void {
-    }
 }
 

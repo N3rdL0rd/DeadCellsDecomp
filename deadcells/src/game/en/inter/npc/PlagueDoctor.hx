@@ -132,66 +132,24 @@ class PlagueDoctor extends en.inter.Npc {
         return en.inter.npc.PlagueDoctor.__eclids;
     }
 
-    @:generated public static function __anon_26006(): Void {
-    }
 
-    @:generated public static function __anon_26007(): Void {
-    }
 
-    @:generated public static function __anon_26009(): Void {
-    }
 
-    @:generated public static function __anon_26011(): Void {
-    }
 
-    @:generated public static function __anon_26013(): Void {
-    }
 
-    @:generated public static function __anon_26015(): Void {
-    }
 
-    @:generated public static function __anon_26017(): Void {
-    }
 
-    @:generated public static function __anon_26019(): Void {
-    }
 
-    @:generated public static function __anon_26021(): Void {
-    }
 
-    @:generated public static function __anon_26023(): Void {
-    }
 
-    @:generated public static function __anon_26025(): Void {
-    }
 
-    @:generated public static function __anon_26027(): Void {
-    }
 
-    @:generated public static function __anon_26034(): Void {
-    }
 
-    @:generated public static function __anon_26035(): Void {
-    }
 
-    @:generated public static function __anon_26037(): Void {
-    }
 
-    @:generated public static function __anon_26039(): Void {
-    }
 
-    @:generated public static function __anon_26040(): Void {
-    }
 
-    @:generated public static function __anon_26042(): Void {
-    }
 
-    @:generated public static function __anon_26044(): Void {
-    }
 
-    @:generated public static function __anon_26046(): Void {
-    }
 
-    @:generated public static function __anon_26048(): Void {
-    }
 }

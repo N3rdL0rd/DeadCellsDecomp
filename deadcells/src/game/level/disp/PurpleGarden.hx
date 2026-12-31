@@ -19,14 +19,6 @@ import libs.heaps.slib.TileFlipMode;
 import shader.Foggy;
 import shader.ReflectIgnored;
 
-enum __ClosureCtx_18764 {
-    Ctx(arg0: ParallaxGroup, arg1: Rows.LevelParallaxRow, arg2: ((Float, Float, Int) -> Void), arg3: PurpleGarden);
-}
-
-enum __ClosureCtx_18768 {
-    Ctx(arg0: Int, arg1: Int, arg2: Int, arg3: StaticGeometryGroup, arg4: PurpleGarden);
-}
-
 class PurpleGarden extends BiomeDisp {
     public var sbGodRays: HSpriteBatch;
 
@@ -1092,54 +1084,7 @@ class PurpleGarden extends BiomeDisp {
         }
     }
 
-    public static function __anon_33177(p: ParallaxGroup, __cx1: Rows.LevelParallaxRow, __cx2: ((Float, Float, Int) -> Void), __cx3: PurpleGarden, inf: Float, onAdd: Float, this_: Int): Void {
-        if (__cx2 != null) {
-            __cx2(inf, onAdd, this_);
-        }
-        var bounds2: h2d.col.Bounds = p.bounds;
-        var hei: Float = bounds2.yMax - bounds2.yMin - onAdd;
-        __cx3.placeTower(inf, onAdd, hei, __cx1.pivotX, __cx1.pivotY, p);
-    }
 
-    public static function __anon_33178(ymin: Int, __cx1: Int, __cx2: Int, __cx3: StaticGeometryGroup, __cx4: PurpleGarden, setFlags: String, abortFlags: Int, group: Int, this_: Int, _arg: Int): Void {
-        var tileTop: h2d.Tile = __cx3.getTile("columnTileTop", 0, 0.5, 1.0, TileFlipMode.None, Main.ME != null && Main.ME.options.noBlood == false);
-        var curPixY: Int = group - _arg;
-        var nTry: Int = 0;
-        while (true) {
-            var var23: Int = curPixY - tileTop.height;
-            if (ymin * 24 >= var23) {
-                break;
-            }
-            if (nTry >= 100) {
-                break;
-            }
-            var var55: StaticGeometryGroup = __cx3;
-            var var31: PurpleGarden = __cx4;
-            var rng2: Rand = var31.rng;
-            var tile: h2d.Tile = var55.getTileRandom("columnTile", 0.5, 1.0, var31.rng.random, TileFlipMode.None, Main.ME != null && Main.ME.options.noBlood == false);
-            nTry++;
-            var tileHeight: Int;
-            tileHeight = tile.height;
-            var var70: Int;
-            var70 = curPixY - tileTop.height;
-            if (var70 - ymin * 24 >= tileHeight) {
-                var var74: PurpleGarden = __cx4;
-                var var75: StaticGeometryGroup = __cx3;
-                var var35: Float = abortFlags;
-                var var36: Float = curPixY;
-                var74.addPixelTile(var75, tile, var35, var36, __cx1, __cx2, null, null, null, null);
-                curPixY -= tile.height;
-            }
-        }
-        if (nTry >= 100) {
-            tool.log.LogUtils.logWarning("Number of tries over 100 in column placement for seed " + __cx4.level.map.seed, cast { fileName: "src/level/disp/PurpleGarden.hx", lineNumber: 309, className: "level.disp.PurpleGarden", methodName: "addColumnsInArea" });
-        }
-        var var90: PurpleGarden = __cx4;
-        var var91: StaticGeometryGroup = __cx3;
-        var var95: Null<Int> = __cx1;
-        var var96: Int = __cx2;
-        var90.addPixelTile(var91, tileTop, abortFlags, curPixY, var95, var96, null, null, null, null);
-    }
 }
 
 class Grid {

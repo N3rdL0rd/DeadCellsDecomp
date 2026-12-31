@@ -113,33 +113,13 @@ class DancingGhosts extends en.Interactive {
         return en.inter.DancingGhosts.__eclids;
     }
 
-    @:generated public static function __anon_23597(): Void {
-    }
 
-    @:generated public static function __anon_23599(): Void {
-    }
 
-    @:generated public static function __anon_23601(): Void {
-    }
 
-    @:generated public static function __anon_23603(): Void {
-    }
 
-    @:generated public static function __anon_23606(): Void {
-    }
 
-    @:generated public static function __anon_23611(): Void {
-    }
 
-    @:generated public static function __anon_23613(): Void {
-    }
 
-    @:generated public static function __anon_23614(): Void {
-    }
 
-    @:generated public static function __anon_23615(): Void {
-    }
 
-    @:generated public static function __anon_23618(): Void {
-    }
 }

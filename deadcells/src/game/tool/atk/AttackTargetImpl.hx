@@ -1092,9 +1092,4 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
     public function onAffectChange(x: Int, isActive: Bool): Void {
     }
 
-    public static function __anon_35950(atk: __ClosureCtx_21884, inf: Int, this_: Int): Void {
-        if ((switch (atk) { case __ClosureCtx_21884.Ctx(_, _, __param): __param; }).parent.sightCheckCase(inf, this_, false, null)) {
-            (switch (atk) { case __ClosureCtx_21884.Ctx(_, _, __param): __param; }).parent._level.addAreaAffectS(inf, this_, (0.7 + Math.random() * 0.5) * cast((switch (atk) { case __ClosureCtx_21884.Ctx(_, __param, _): __param; }).props.aoeDuration, Float), 90, cast((switch (atk) { case __ClosureCtx_21884.Ctx(_, __param, _): __param; }).props.duration, Float), Const.scaleHeroValueToTier((switch (atk) { case __ClosureCtx_21884.Ctx(_, __param, _): __param; }).props.dps, (switch (atk) { case __ClosureCtx_21884.Ctx(__param, _, _): __param; }).sourceTier) * (switch (atk) { case __ClosureCtx_21884.Ctx(__param, _, _): __param; }).dmgMultiplier, null);
-        }
-    }
 }

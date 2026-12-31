@@ -914,28 +914,6 @@ class Katana extends tool.Cooldown.Weapon {
         this.mobsToHit = ([] : Array<en.Mob>);
     }
 
-    public static function __anon_36207(ratio: Float): Void {
-    }
 
-    public static function __anon_36210(a: en.Mob, b: en.Mob): Int {
-        var var2: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
-        var var13: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
-        if (var2 < var13) {
-            return -1;
-        }
-        var var21: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
-        var var29: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
-        return (var29 < var21 ? 1 : 0);
-    }
 
-    public static function __anon_36212(a: en.Mob, b: en.Mob): Int {
-        var var2: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
-        var var13: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
-        if (var13 < var2) {
-            return -1;
-        }
-        var var21: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
-        var var29: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
-        return (var21 < var29 ? 1 : 0);
-    }
 }

@@ -58,21 +58,9 @@ class HotkBossCellNote extends en.Interactive {
         return en.inter.HotkBossCellNote.__eclids;
     }
 
-    @:generated public static function __anon_24131(): Void {
-    }
 
-    @:generated public static function __anon_24132(): Void {
-    }
 
-    @:generated public static function __anon_24136(): Void {
-    }
 
-    @:generated public static function __anon_24138(): Void {
-    }
 
-    @:generated public static function __anon_24140(): Void {
-    }
 
-    @:generated public static function __anon_24143(): Void {
-    }
 }

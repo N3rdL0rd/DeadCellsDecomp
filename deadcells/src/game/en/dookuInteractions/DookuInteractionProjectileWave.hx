@@ -7,10 +7,6 @@ import libs.Delayer;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 
-enum __ClosureCtx_9191 {
-    Ctx(arg0: Int, arg1: Int, arg2: Float, arg3: Int, arg4: en.dookuInteractions.DookuInteractionProjectileWave);
-}
-
 class DookuInteractionProjectileWave extends en.dookuInteractions.DookuInteraction {
     public function new(parent: en.dookuInteractions.DookuInteractionsManager) {
         super(parent);
@@ -91,24 +87,4 @@ class DookuInteractionProjectileWave extends en.dookuInteractions.DookuInteracti
         }
     }
 
-    public static function __anon_22759(cx: __ClosureCtx_9191): Void {
-        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (cx) { case __ClosureCtx_9191.Ctx(_, _, _, _, __param): __param; }).parent, (cast Data.dookuInteraction.byId.get((switch (cx) { case __ClosureCtx_9191.Ctx(_, _, _, _, __param): __param; }).type) : Rows.DookuInteractionRow).props.power, (switch (cx) { case __ClosureCtx_9191.Ctx(_, _, _, _, __param): __param; }).parent._level.map.mobDmgTier);
-        var parent2: en.dookuInteractions.DookuInteractionsManager = (switch (cx) { case __ClosureCtx_9191.Ctx(_, _, _, _, __param): __param; }).parent;
-        var propsSpeed: Float = cast((cast Data.dookuInteraction.byId.get((switch (cx) { case __ClosureCtx_9191.Ctx(_, _, _, _, __param): __param; }).type) : Rows.DookuInteractionRow).props.speed, Float);
-        var b: en.bu.DookuFireBall = new en.bu.DookuFireBall(parent2, atk, (switch (cx) { case __ClosureCtx_9191.Ctx(_, _, __param, _, _): __param; }), propsSpeed, 16737860, false);
-        b.init();
-        b.set_team((switch (cx) { case __ClosureCtx_9191.Ctx(_, _, _, _, __param): __param; }).parent._level.teamMob);
-        var parentDir: Int = (switch (cx) { case __ClosureCtx_9191.Ctx(_, _, _, _, __param): __param; }).parent.dir;
-        var var65: Float = cast((cast Data.dookuInteraction.byId.get((switch (cx) { case __ClosureCtx_9191.Ctx(_, _, _, _, __param): __param; }).type) : Rows.DookuInteractionRow).props.speed, Float) / 30.0;
-        b.dx = parentDir * var65;
-        b.dy = 0.0;
-        b.initOrigin((switch (cx) { case __ClosureCtx_9191.Ctx(__param, _, _, _, _): __param; }) * 24, (switch (cx) { case __ClosureCtx_9191.Ctx(_, __param, _, _, _): __param; }) * 24 + cast((cast Data.dookuInteraction.byId.get((switch (cx) { case __ClosureCtx_9191.Ctx(_, _, _, _, __param): __param; }).type) : Rows.DookuInteractionRow).props.offsetY, Float) * (switch (cx) { case __ClosureCtx_9191.Ctx(_, _, _, __param, _): __param; }));
-        b.maxDist = 840.0;
-        b.tail = en.BulletTail.Line(16737860, 1.0, null);
-        var bSpr: HSprite = b.spr;
-        bSpr.scaleX = 1.0;
-        bSpr.scaleY = 1.0;
-        b.ignoreWalls = true;
-        (switch (cx) { case __ClosureCtx_9191.Ctx(_, _, _, _, __param): __param; }).parent._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, (switch (cx) { case __ClosureCtx_9191.Ctx(_, _, _, _, __param): __param; }).parent.dir, null, null, null);
-    }
 }

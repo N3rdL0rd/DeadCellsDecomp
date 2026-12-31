@@ -84,9 +84,5 @@ class Skinner extends en.Interactive {
         return Skinner.__eclids;
     }
 
-    @:generated public static function __anon_24552(): Void {
-    }
 
-    @:generated public static function __anon_24561(): Void {
-    }
 }

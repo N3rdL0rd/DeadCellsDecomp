@@ -287,38 +287,14 @@ class SlayTheSpireNeow extends en.inter.Npc {
         return en.inter.npc.SlayTheSpireNeow.__eclids;
     }
 
-    @:generated public static function __anon_26267(): Void {
-    }
 
-    @:generated public static function __anon_26271(): Void {
-    }
 
-    @:generated public static function __anon_26276(): Void {
-    }
 
-    @:generated public static function __anon_26277(): Void {
-    }
 
-    @:generated public static function __anon_26280(hero: __ClosureCtx_9656): Void {
-        (switch (hero) { case __ClosureCtx_9656.Ctx(__param, _): __param; }).spr.get_anim().play("what", null, null).onEnd(() -> (switch (hero) { case __ClosureCtx_9656.Ctx(_, __param): __param; }).cm.signal("anim"));
-    }
 
-    @:generated public static function __anon_26282(): Void {
-    }
 
-    @:generated public static function __anon_26284(): Void {
-    }
 
-    @:generated public static function __anon_26288(): Void {
-    }
 
-    @:generated public static function __anon_26289(): Void {
-    }
 
-    @:generated public static function __anon_26291(hero: __ClosureCtx_9656): Void {
-        (switch (hero) { case __ClosureCtx_9656.Ctx(__param, _): __param; }).spr.get_anim().play("ohYes", null, null).onEnd(() -> (switch (hero) { case __ClosureCtx_9656.Ctx(_, __param): __param; }).cm.signal("anim"));
-    }
 
-    @:generated public static function __anon_26293(): Void {
-    }
 }

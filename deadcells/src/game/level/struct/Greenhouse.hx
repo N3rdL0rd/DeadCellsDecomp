@@ -763,13 +763,4 @@ class Greenhouse extends level.LevelStruct {
         return n;
     }
 
-    public static function __anon_33540(maze: tool.Labyrinth): Bool {
-        for (n in maze.nodes) {
-            if (n.children.length <= 2 && (maze.endNode != n || n.children.length < 2)) {
-                continue;
-            }
-            return false;
-        }
-        return true;
-    }
 }

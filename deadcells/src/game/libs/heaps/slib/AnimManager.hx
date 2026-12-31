@@ -1184,9 +1184,4 @@ class SpriteLib {
         return (@:privateAccess this.toString().bytes);
     }
 
-    public static function __anon_6724(var0: ((String, String) -> Int), var1: Dynamic, var2: Dynamic): Int {
-        var var3: String = (var1 == null ? null : Std.string(var1));
-        var var4: String = (var2 == null ? null : Std.string(var2));
-        return var0(var3, var4);
-    }
 }

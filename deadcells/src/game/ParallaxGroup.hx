@@ -1,22 +1,6 @@
 // This file has been completely decompiled.
 import libs.RandDeck;
 
-enum __ClosureCtx_5685 {
-    Ctx(arg0: Array<Dynamic>, arg1: Float, arg2: ((Float, Float, Int) -> Void), arg3: Float, arg4: Int, arg5: Array<Dynamic>, arg6: ParallaxGroup);
-}
-
-enum __ClosureCtx_5689 {
-    Ctx(arg0: Array<Dynamic>, arg1: Array<Float>, arg2: ((Float, Float, Int) -> Void), arg3: Float, arg4: Float, arg5: Int, arg6: Array<Dynamic>, arg7: ParallaxGroup);
-}
-
-enum __ClosureCtx_5692 {
-    Ctx(arg0: Array<Dynamic>, arg1: Float, arg2: ((Float, Float, Int) -> Void), arg3: h2d.Tile, arg4: Float, arg5: Array<Float>, arg6: Array<Int>, arg7: Int, arg8: Array<Dynamic>, arg9: ParallaxGroup);
-}
-
-enum __ClosureCtx_5698 {
-    Ctx(arg0: Array<h2d.Tile>, arg1: Float, arg2: ((Float, Float, Int) -> Void), arg3: Float, arg4: Array<Int>, arg5: Int, arg6: Array<Dynamic>, arg7: ParallaxGroup);
-}
-
 class ParallaxGroup extends h2d.TileGroup {
     public var scrollX: Float;
     public var scrollY: Float;
@@ -435,74 +419,7 @@ class ParallaxGroup extends h2d.TileGroup {
         return curOffset;
     }
 
-    public static function __anon_8443(tiles: __ClosureCtx_5685, y: Int, onAdd: Float): Null<Float> {
-        (switch (tiles) { case __ClosureCtx_5685.Ctx(_, _, _, _, _, _, __param): __param; }).parallaxAdd(cast((switch (tiles) { case __ClosureCtx_5685.Ctx(_, _, _, _, _, __param, _): __param; })[0], Float), (switch (tiles) { case __ClosureCtx_5685.Ctx(_, __param, _, _, _, _, _): __param; }), (switch (tiles) { case __ClosureCtx_5685.Ctx(__param, _, _, _, _, _, _): __param; })[y]);
-        if ((switch (tiles) { case __ClosureCtx_5685.Ctx(_, _, __param, _, _, _, _): __param; }) != null) {
-            (switch (tiles) { case __ClosureCtx_5685.Ctx(_, _, __param, _, _, _, _): __param; })(cast((switch (tiles) { case __ClosureCtx_5685.Ctx(_, _, _, _, _, __param, _): __param; })[0], Float), (switch (tiles) { case __ClosureCtx_5685.Ctx(_, __param, _, _, _, _, _): __param; }), y);
-        }
-        var var33: Array<Dynamic> = (switch (tiles) { case __ClosureCtx_5685.Ctx(_, _, _, _, _, __param, _): __param; });
-        var array2: hl.NativeArray<Dynamic> = (@:privateAccess (cast var33 : hl.types.ArrayObj<Dynamic>).array);
-        var var37: Float = cast(array2[0], Float);
-        var var46: Float = ((switch (tiles) { case __ClosureCtx_5685.Ctx(__param, _, _, _, _, _, _): __param; })[y].width + onAdd) * (switch (tiles) { case __ClosureCtx_5685.Ctx(_, _, _, _, __param, _, _): __param; }) / (switch (tiles) { case __ClosureCtx_5685.Ctx(_, _, _, __param, _, _, _): __param; });
-        array2[0] = var37 + var46;
-        return var33[0];
-    }
 
-    public static function __anon_8444(tiles: __ClosureCtx_5689, x: Int, onAdd: Float): Null<Float> {
-        var bounds2: h2d.col.Bounds = (switch (tiles) { case __ClosureCtx_5689.Ctx(_, _, _, _, _, _, _, __param): __param; }).bounds;
-        var var27: Float = (switch (tiles) { case __ClosureCtx_5689.Ctx(_, _, _, _, _, _, _, __param): __param; }).vwid / (bounds2.xMax - bounds2.xMin);
-        var var9: Array<Float> = (switch (tiles) { case __ClosureCtx_5689.Ctx(_, __param, _, _, _, _, _, _): __param; });
-        var var30: Float = var9[0];
-        var var31: Float = (switch (tiles) { case __ClosureCtx_5689.Ctx(_, _, _, __param, _, _, _, _): __param; });
-        var var35: Float = (1.0 - var27) * (switch (tiles) { case __ClosureCtx_5689.Ctx(_, _, _, _, _, _, _, __param): __param; }).scrollX + var27;
-        var9[0] = var30 + var31 / var35;
-        (switch (tiles) { case __ClosureCtx_5689.Ctx(_, _, _, _, _, _, _, __param): __param; }).parallaxAdd((switch (tiles) { case __ClosureCtx_5689.Ctx(_, __param, _, _, _, _, _, _): __param; })[0], cast((switch (tiles) { case __ClosureCtx_5689.Ctx(_, _, _, _, _, _, __param, _): __param; })[0], Float), (switch (tiles) { case __ClosureCtx_5689.Ctx(__param, _, _, _, _, _, _, _): __param; })[x]);
-        if ((switch (tiles) { case __ClosureCtx_5689.Ctx(_, _, __param, _, _, _, _, _): __param; }) != null) {
-            (switch (tiles) { case __ClosureCtx_5689.Ctx(_, _, __param, _, _, _, _, _): __param; })((switch (tiles) { case __ClosureCtx_5689.Ctx(_, __param, _, _, _, _, _, _): __param; })[0], cast((switch (tiles) { case __ClosureCtx_5689.Ctx(_, _, _, _, _, _, __param, _): __param; })[0], Float), x);
-        }
-        var var68: Array<Dynamic> = (switch (tiles) { case __ClosureCtx_5689.Ctx(_, _, _, _, _, _, __param, _): __param; });
-        var array2: hl.NativeArray<Dynamic> = (@:privateAccess (cast var68 : hl.types.ArrayObj<Dynamic>).array);
-        var var72: Float = cast(array2[0], Float);
-        var var82: Float = ((switch (tiles) { case __ClosureCtx_5689.Ctx(__param, _, _, _, _, _, _, _): __param; })[x].height + onAdd) * (switch (tiles) { case __ClosureCtx_5689.Ctx(_, _, _, _, _, __param, _, _): __param; }) / (switch (tiles) { case __ClosureCtx_5689.Ctx(_, _, _, _, __param, _, _, _): __param; });
-        array2[0] = var72 + var82;
-        return var68[0];
-    }
 
-    public static function __anon_8445(tiles: __ClosureCtx_5692, y: Int, onAdd: Int, randomAdditionalTile: Int): Float {
-        var var25: Int = (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, _, _, _, __param, _, _, _): __param; })[0];
-        var tile: h2d.Tile = (y == var25 ? (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, __param, _, _, _, _, _, _): __param; }) : (switch (tiles) { case __ClosureCtx_5692.Ctx(__param, _, _, _, _, _, _, _, _, _): __param; })[onAdd]);
-        (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, _, _, _, _, _, _, __param): __param; }).parallaxAdd(cast((switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, _, _, _, _, _, __param, _): __param; })[0], Float), (switch (tiles) { case __ClosureCtx_5692.Ctx(_, __param, _, _, _, _, _, _, _, _): __param; }), tile);
-        if ((switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, __param, _, _, _, _, _, _, _): __param; }) != null) {
-            (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, __param, _, _, _, _, _, _, _): __param; })(cast((switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, _, _, _, _, _, __param, _): __param; })[0], Float), (switch (tiles) { case __ClosureCtx_5692.Ctx(_, __param, _, _, _, _, _, _, _, _): __param; }), onAdd);
-        }
-        var array2: hl.NativeArray<Dynamic> = (@:privateAccess (cast (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, _, _, _, _, _, __param, _): __param; }) : hl.types.ArrayObj<Dynamic>).array);
-        var var47: Float = cast(array2[0], Float);
-        var var52: Int = (switch (tiles) { case __ClosureCtx_5692.Ctx(__param, _, _, _, _, _, _, _, _, _): __param; })[onAdd].width + randomAdditionalTile;
-        var var53: Int = (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, _, _, _, _, __param, _, _): __param; });
-        var var22: Float = (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, _, __param, _, _, _, _, _): __param; });
-        array2[0] = var47 + var52 * var53 / var22;
-        var var23: Array<Float> = (switch (tiles) { case __ClosureCtx_5692.Ctx(_, _, _, _, _, __param, _, _, _, _): __param; });
-        var varrmw0: Float;
-        varrmw0 = var23[0];
-        var23[0] = varrmw0 + tile.width + randomAdditionalTile;
-        return var23[0];
-    }
 
-    public static function __anon_8446(tiles: __ClosureCtx_5698, x: Int, onAdd: Int): Int {
-        (switch (tiles) { case __ClosureCtx_5698.Ctx(_, _, _, _, _, _, _, __param): __param; }).parallaxAdd((switch (tiles) { case __ClosureCtx_5698.Ctx(_, __param, _, _, _, _, _, _): __param; }), cast((switch (tiles) { case __ClosureCtx_5698.Ctx(_, _, _, _, _, _, __param, _): __param; })[0], Float), (switch (tiles) { case __ClosureCtx_5698.Ctx(__param, _, _, _, _, _, _, _): __param; })[x]);
-        if ((switch (tiles) { case __ClosureCtx_5698.Ctx(_, _, __param, _, _, _, _, _): __param; }) != null) {
-            (switch (tiles) { case __ClosureCtx_5698.Ctx(_, _, __param, _, _, _, _, _): __param; })((switch (tiles) { case __ClosureCtx_5698.Ctx(_, __param, _, _, _, _, _, _): __param; }), cast((switch (tiles) { case __ClosureCtx_5698.Ctx(_, _, _, _, _, _, __param, _): __param; })[0], Float), x);
-        }
-        var array2: hl.NativeArray<Dynamic> = (@:privateAccess (cast (switch (tiles) { case __ClosureCtx_5698.Ctx(_, _, _, _, _, _, __param, _): __param; }) : hl.types.ArrayObj<Dynamic>).array);
-        var var42: Float = cast(array2[0], Float);
-        var var46: Int = (switch (tiles) { case __ClosureCtx_5698.Ctx(__param, _, _, _, _, _, _, _): __param; })[x].height + onAdd;
-        var var47: Int = (switch (tiles) { case __ClosureCtx_5698.Ctx(_, _, _, _, _, __param, _, _): __param; });
-        var var18: Float = (switch (tiles) { case __ClosureCtx_5698.Ctx(_, _, _, __param, _, _, _, _): __param; });
-        array2[0] = var42 + var46 * var47 / var18;
-        var var19: Array<Int> = (switch (tiles) { case __ClosureCtx_5698.Ctx(_, _, _, _, __param, _, _, _): __param; });
-        var var21: Int = var19[0];
-        var var58: h2d.Tile = (switch (tiles) { case __ClosureCtx_5698.Ctx(__param, _, _, _, _, _, _, _): __param; })[x];
-        var19[0] = var21 + var58.height + onAdd;
-        return var19[0];
-    }
 }

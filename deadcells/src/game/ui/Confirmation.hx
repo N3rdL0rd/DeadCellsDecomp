@@ -294,11 +294,4 @@ class Confirmation extends Process {
         }
     }
 
-    public static function __anon_36545(e: __ClosureCtx_23768, onValidate: hxd.Event): Void {
-        if (!(switch (e) { case __ClosureCtx_23768.Ctx(_, __param): __param; }).closing) {
-            Audio.ME.playUIEvent((switch (e) { case __ClosureCtx_23768.Ctx(_, __param): __param; }).validSfx, null);
-            (switch (e) { case __ClosureCtx_23768.Ctx(_, __param): __param; }).close();
-            (switch (e) { case __ClosureCtx_23768.Ctx(__param, _): __param; })();
-        }
-    }
 }

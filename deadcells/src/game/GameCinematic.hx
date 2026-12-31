@@ -14,18 +14,6 @@ import ui.Answering;
 import ui.ControlLabel;
 import ui.Text;
 
-enum __ClosureCtx_5491 {
-    Ctx(arg0: ((Float) -> Void), arg1: Float, arg2: Array<Float>);
-}
-
-enum __ClosureCtx_5497 {
-    Ctx(arg0: Entity, arg1: Float, arg2: Bool, arg3: Float, arg4: Int, arg5: Array<Float>);
-}
-
-enum __ClosureCtx_5499 {
-    Ctx(arg0: Entity, arg1: Null<Int>, arg2: (Void -> Void), arg3: Int, arg4: GameCinematic);
-}
-
 class GameCinematic extends Process {
     public var id: String;
     public var cm: Cinematic;
@@ -572,81 +560,6 @@ class GameCinematic extends Process {
         return false;
     }
 
-    public static function __anon_8282(cb: __ClosureCtx_5491, freqS: Float): Void {
-        if (pr.Game.ME.framesToSec(pr.Game.ME.ftime) - (switch (cb) { case __ClosureCtx_5491.Ctx(_, _, __param): __param; })[0] >= (switch (cb) { case __ClosureCtx_5491.Ctx(_, __param, _): __param; })) {
-            (switch (cb) { case __ClosureCtx_5491.Ctx(__param, _, _): __param; })(freqS);
-            var framesToSec2: Float = pr.Game.ME.framesToSec(pr.Game.ME.ftime);
-            var var25: Array<Float> = (switch (cb) { case __ClosureCtx_5491.Ctx(_, _, __param): __param; });
-            var25[0] = framesToSec2;
-        }
-    }
 
-    public static function __anon_8300(e: __ClosureCtx_5497, spd: Process): Void {
-        var dir2: Int = (switch (e) { case __ClosureCtx_5497.Ctx(__param, _, _, _, _, _): __param; }).dir;
-        if (dir2 > 0 && ((switch (e) { case __ClosureCtx_5497.Ctx(__param, _, _, _, _, _): __param; }).cx + (switch (e) { case __ClosureCtx_5497.Ctx(__param, _, _, _, _, _): __param; }).xr) * 24.0 >= (switch (e) { case __ClosureCtx_5497.Ctx(_, _, _, _, __param, _): __param; })) {
-            spd.destroyed = true;
-            return;
-        }
-        var dir3: Int = (switch (e) { case __ClosureCtx_5497.Ctx(__param, _, _, _, _, _): __param; }).dir;
-        if (dir3 < 0) {
-            var var38: Float = (switch (e) { case __ClosureCtx_5497.Ctx(__param, _, _, _, _, _): __param; }).cx + (switch (e) { case __ClosureCtx_5497.Ctx(__param, _, _, _, _, _): __param; }).xr;
-            if ((switch (e) { case __ClosureCtx_5497.Ctx(_, _, _, _, __param, _): __param; }) >= var38 * 24.0) {
-                spd.destroyed = true;
-                return;
-            }
-        }
-        var var10: Array<Float> = (switch (e) { case __ClosureCtx_5497.Ctx(_, _, _, _, _, __param): __param; });
-        var varrmw0: Float;
-        varrmw0 = var10[0];
-        var10[0] = varrmw0 + pr.Game.ME.tmod;
-        var var53: Float = (switch (e) { case __ClosureCtx_5497.Ctx(_, _, _, _, _, __param): __param; })[0];
-        if (var53 >= 60.0 * (switch (e) { case __ClosureCtx_5497.Ctx(_, _, _, __param, _, _): __param; })) {
-            spd.destroyed = true;
-            return;
-        }
-        if ((switch (e) { case __ClosureCtx_5497.Ctx(_, _, __param, _, _, _): __param; })) {
-            var cd2: tool.Cooldown = (switch (e) { case __ClosureCtx_5497.Ctx(__param, _, _, _, _, _): __param; }).cd;
-            cd2._setF(222298112, 3.0, false);
-        }
-        var var86: Float = (switch (e) { case __ClosureCtx_5497.Ctx(__param, _, _, _, _, _): __param; }).dir * (switch (e) { case __ClosureCtx_5497.Ctx(_, __param, _, _, _, _): __param; });
-        var var94: Float = 0.85 + 0.15 * Math.sin(pr.Game.ME.ftime * 0.25);
-        (switch (e) { case __ClosureCtx_5497.Ctx(__param, _, _, _, _, _): __param; }).dx = var86 * var94;
-    }
 
-    public static function __anon_8301(e: __ClosureCtx_5499, dir: Process): Void {
-        var cx: Int = Std.int(((switch (e) { case __ClosureCtx_5499.Ctx(_, _, _, __param, _): __param; }) : Int) / 24);
-        var xr: Float = ((switch (e) { case __ClosureCtx_5499.Ctx(_, _, _, __param, _): __param; }) - cx * 24) / 24.0;
-        (switch (e) { case __ClosureCtx_5499.Ctx(__param, _, _, _, _): __param; }).setPosCase(cx, (switch (e) { case __ClosureCtx_5499.Ctx(__param, _, _, _, _): __param; }).cy, xr, (switch (e) { case __ClosureCtx_5499.Ctx(__param, _, _, _, _): __param; }).yr);
-        (switch (e) { case __ClosureCtx_5499.Ctx(__param, _, _, _, _): __param; }).dx = 0.0;
-        if ((switch (e) { case __ClosureCtx_5499.Ctx(_, __param, _, _, _): __param; }) != null) {
-            var dir2: Null<Int> = (switch (e) { case __ClosureCtx_5499.Ctx(__param, _, _, _, _): __param; }).dir;
-            if (dir2 == (switch (e) { case __ClosureCtx_5499.Ctx(_, __param, _, _, _): __param; })) {
-                if ((switch (e) { case __ClosureCtx_5499.Ctx(_, _, __param, _, _): __param; }) != null) {
-                    (switch (e) { case __ClosureCtx_5499.Ctx(_, _, __param, _, _): __param; })();
-                } else {
-                    (switch (e) { case __ClosureCtx_5499.Ctx(_, _, _, _, __param): __param; }).cm.signal("walk");
-                }
-            } else {
-                (switch (e) { case __ClosureCtx_5499.Ctx(_, _, _, _, __param): __param; }).delayer.addMs(null, function() {
-        var var1: Entity = (switch (e) { case __ClosureCtx_5499.Ctx(__param, _, _, _, _): __param; });
-        var var12: Int = (var1.dir * -1 >= 0 ? 1 : -1);
-        if (var1.onDirChange != null && var1.dir != var12) {
-            var1.onDirChange(var12);
-        }
-        @:bypassAccessor var1.dir = var12;
-        if ((switch (e) { case __ClosureCtx_5499.Ctx(_, _, __param, _, _): __param; }) != null) {
-            (switch (e) { case __ClosureCtx_5499.Ctx(_, _, __param, _, _): __param; })();
-        } else {
-            (switch (e) { case __ClosureCtx_5499.Ctx(_, _, _, _, __param): __param; }).cm.signal("walk");
-        }
-    }, 100.0);
-            }
-        } else {
-            if ((switch (e) { case __ClosureCtx_5499.Ctx(_, _, __param, _, _): __param; }) != null) {
-                (switch (e) { case __ClosureCtx_5499.Ctx(_, _, __param, _, _): __param; })();
-            } else {
-                (switch (e) { case __ClosureCtx_5499.Ctx(_, _, _, _, __param): __param; }).cm.signal("walk");
-            }
-        }
-    }
 }

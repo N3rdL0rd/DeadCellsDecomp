@@ -18,14 +18,6 @@ import shader.GlowKey;
 import shader.GradientHiLo;
 import shader.NormalMap;
 
-enum __ClosureCtx_21270 {
-    Ctx(arg0: (Void -> Bool), arg1: (Void -> Bool));
-}
-
-enum __ClosureCtx_21273 {
-    Ctx(arg0: HSprite, arg1: NormalMap);
-}
-
 class HeroHead implements hxbit.Serializable {
     public var level: pr.Level;
     public var hero: en.Hero;
@@ -2040,33 +2032,6 @@ class HeroHead implements hxbit.Serializable {
         }
     }
 
-    public static function __anon_34895(funcMode: __ClosureCtx_21270): Bool {
-        if ((switch (funcMode) { case __ClosureCtx_21270.Ctx(__param, _): __param; })()) {
-            return (switch (funcMode) { case __ClosureCtx_21270.Ctx(_, __param): __param; })();
-        }
-        return false;
-    }
 
-    public static function __anon_34896(mode: Int, state: Int): Int {
-        var valMode: Int = switch (mode) {
-            case 1: 4;
-            case 2: 2;
-            case 3: 3;
-            default: 1;
-        }
-        var valState: Int = switch (state) {
-            case 1: 3;
-            case 2: 2;
-            default: 1;
-        }
-        return valMode * valState;
-    }
 
-    public static function __anon_34897(spr: __ClosureCtx_21273): Void {
-        if ((switch (spr) { case __ClosureCtx_21273.Ctx(__param, _): __param; }) != null && (switch (spr) { case __ClosureCtx_21273.Ctx(__param, _): __param; }).frameData != null && (switch (spr) { case __ClosureCtx_21273.Ctx(__param, _): __param; }).lib != null) {
-            var curPage: Int = (switch (spr) { case __ClosureCtx_21273.Ctx(__param, _): __param; }).frameData.page;
-            var normalMapFromSprite: h3d.mat.Texture = (switch (spr) { case __ClosureCtx_21273.Ctx(__param, _): __param; }).lib.getNormalMapFromSprite((switch (spr) { case __ClosureCtx_21273.Ctx(__param, _): __param; }));
-            (switch (spr) { case __ClosureCtx_21273.Ctx(_, __param): __param; }).texture = normalMapFromSprite;
-        }
-    }
 }

@@ -20,18 +20,6 @@ import libs.misc.Tweenie.Tween;
 import shader.DirLighted;
 import shader.NormalMap;
 
-enum __ClosureCtx_13432 {
-    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Medusa);
-}
-
-enum __ClosureCtx_13441 {
-    Ctx(arg0: en.mob.Medusa, arg1: Rows.MobSkillRow, arg2: tool.atk.AttackData);
-}
-
-enum __ClosureCtx_13447 {
-    Ctx(arg0: GameCinematic, arg1: en.mob.Medusa);
-}
-
 class Medusa extends en.mob.Boss {
     @:generated public static var __eclids: Array<Int> = [13726, 44161, 32068, 38538];
 
@@ -1059,54 +1047,11 @@ class Medusa extends en.mob.Boss {
         return en.mob.Medusa.__eclids;
     }
 
-    @:generated public static function __anon_28247(inf: __ClosureCtx_13432): Void {
-        (switch (inf) { case __ClosureCtx_13432.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
-        var execAnim: AnimManager = (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).spr.get_anim().play((switch (inf) { case __ClosureCtx_13432.Ctx(__param, _, _): __param; }).execAnim, null, null);
-        if (!execAnim.destroyed && execAnim.stack.length > 0) {
-            execAnim.stack[execAnim.stack.length - 1].speed = cast((switch (inf) { case __ClosureCtx_13432.Ctx(__param, _, _): __param; }).execAnimSpd, Float);
-        }
-        execAnim.onEnd(function() {
-        if ((switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).cd.fastCheck.exists(1694498816)) {
-            (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).lookAtkFx = (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; })._level.fx.playDynamicAtlasAnim((switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).sbFx, DynamicLoadAtlas.FxMedusa, "fxPetrificationLoop", ((switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).xr) * 24.0, ((switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).yr) * 24.0, (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).dir, true, 90, 1.0, 1.0);
-        }
-    });
-        execAnim.play("PetrificationAtkLoop", 99999, true);
-        if (!execAnim.destroyed && execAnim.stack.length > 0) {
-            execAnim.stack[execAnim.stack.length - 1].speed = cast((switch (inf) { case __ClosureCtx_13432.Ctx(__param, _, _): __param; }).execAnimSpd, Float);
-        }
-        (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).lookAtkFx = (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; })._level.fx.playDynamicAtlasAnim((switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).sbFx, DynamicLoadAtlas.FxMedusa, (switch (inf) { case __ClosureCtx_13432.Ctx(__param, _, _): __param; }).fxId, ((switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).xr) * 24.0, ((switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).yr) * 24.0, (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).dir);
-        (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; })._level.fx.medusaGorgonLook((switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).get_headX(), (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).get_headY(), 240.0, 0.5, 12231073);
-    }
 
-    @:generated public static function __anon_28255(arg0: __ClosureCtx_13441, inf: Entity, atkData: Entity): Void {
-        if (!(switch (arg0) { case __ClosureCtx_13441.Ctx(_, _, __param): __param; }).isSuccess()) {
-            return;
-        }
-        atkData.bump((switch (arg0) { case __ClosureCtx_13441.Ctx(__param, _, _): __param; }).dir * cast((switch (arg0) { case __ClosureCtx_13441.Ctx(_, __param, _): __param; }).props.bump, Float) / 2.0, 0.0, null);
-        (switch (arg0) { case __ClosureCtx_13441.Ctx(__param, _, _): __param; }).queueAttack((switch (arg0) { case __ClosureCtx_13441.Ctx(__param, _, _): __param; }).frenzyFollowUpAtk, false, null);
-        (switch (arg0) { case __ClosureCtx_13441.Ctx(__param, _, _): __param; }).delayer.cancelById("stopFrenzyAtkAnim");
-    }
 
-    @:generated public static function __anon_28260(arg0: __ClosureCtx_13441, inf: Entity, atkData: Entity): Void {
-        if (!(switch (arg0) { case __ClosureCtx_13441.Ctx(_, _, __param): __param; }).isSuccess()) {
-            return;
-        }
-        atkData.bump((switch (arg0) { case __ClosureCtx_13441.Ctx(__param, _, _): __param; }).dir * cast((switch (arg0) { case __ClosureCtx_13441.Ctx(_, __param, _): __param; }).props.bump, Float) / 2.0, 0.0, null);
-        (switch (arg0) { case __ClosureCtx_13441.Ctx(__param, _, _): __param; }).queueAttack((switch (arg0) { case __ClosureCtx_13441.Ctx(__param, _, _): __param; }).frenzyFollowUpAtk, false, null);
-        (switch (arg0) { case __ClosureCtx_13441.Ctx(__param, _, _): __param; }).delayer.cancelById("stopFrenzyAtkAnim");
-    }
 
-    @:generated public static function __anon_28271(gc: __ClosureCtx_13447): Void {
-        (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).spr.get_anim().play("medusaDeath", null, null).stopOnLastFrame().onEnd(() -> (switch (gc) { case __ClosureCtx_13447.Ctx(__param, _): __param; }).cm.persistantSignal("anim"));
-    }
 
-    @:generated public static function __anon_28274(gc: __ClosureCtx_13447): Void {
-        (switch (gc) { case __ClosureCtx_13447.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; })._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
-    }
 
-    @:generated public static function __anon_28276(gc: __ClosureCtx_13447): Void {
-        (switch (gc) { case __ClosureCtx_13447.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
-    }
 
     @:generated public static function __anon_28278(): Void {
     }

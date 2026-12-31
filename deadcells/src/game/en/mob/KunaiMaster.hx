@@ -1133,64 +1133,8 @@ class KunaiMaster extends en.Mob {
         return en.mob.KunaiMaster.__eclids;
     }
 
-    @:generated public static function __anon_28158(inf: __ClosureCtx_13299, ang: Float): Void {
-        (switch (inf) { case __ClosureCtx_13299.Ctx(_, _, _, __param): __param; })._level.fx.chargeCircleToDot((switch (inf) { case __ClosureCtx_13299.Ctx(_, _, _, __param): __param; }).get_shootX() - (switch (inf) { case __ClosureCtx_13299.Ctx(_, _, _, __param): __param; }).dir * 24, (switch (inf) { case __ClosureCtx_13299.Ctx(_, _, _, __param): __param; }).get_shootY(), 24.0, ang, 16632320, 16580608);
-        var var14: Bool = (switch (inf) { case __ClosureCtx_13299.Ctx(_, _, __param, _): __param; })[0];
-        if (var14) {
-            var clampedShootAng: Float = (switch (inf) { case __ClosureCtx_13299.Ctx(_, _, _, __param): __param; }).getClampedShootAng((switch (inf) { case __ClosureCtx_13299.Ctx(_, _, _, __param): __param; }).aTarget, ((switch (inf) { case __ClosureCtx_13299.Ctx(_, _, _, __param): __param; }).dir == 1 ? 0.0 : 3.14), cast((switch (inf) { case __ClosureCtx_13299.Ctx(__param, _, _, _): __param; }).props.ang, Float));
-            var var22: Array<Float> = (switch (inf) { case __ClosureCtx_13299.Ctx(_, __param, _, _): __param; });
-            var22[0] = clampedShootAng;
-        }
-    }
 
-    @:generated public static function __anon_28159(inf: __ClosureCtx_13301, lastShootAng: Float): Void {
-        var var2: Array<Float> = (switch (inf) { case __ClosureCtx_13301.Ctx(_, __param, _, _): __param; });
-        var2[0] = (switch (inf) { case __ClosureCtx_13301.Ctx(_, _, __param, _): __param; })[0];
-        (switch (inf) { case __ClosureCtx_13301.Ctx(_, _, _, __param): __param; }).shoot((switch (inf) { case __ClosureCtx_13301.Ctx(__param, _, _, _): __param; }), (switch (inf) { case __ClosureCtx_13301.Ctx(_, _, __param, _): __param; })[0]);
-        var var32: en.mob.KunaiMaster = (switch (inf) { case __ClosureCtx_13301.Ctx(_, _, _, __param): __param; });
-        var var34: Int = var32.count - 1;
-        var32.count = var34;
-        if (var34 > 0) {
-            var oldSkill: OldSkill = (switch (inf) { case __ClosureCtx_13301.Ctx(_, _, _, __param): __param; }).getOldSkill("chain");
-            if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
-                throw "Not a OldMobSkill: " + "chain";
-            }
-            var var17: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-            (switch (inf) { case __ClosureCtx_13301.Ctx(_, _, _, __param): __param; }).queueAttack(var17, false, null);
-        }
-    }
 
-    @:generated public static function __anon_28163(lastShootAng: __ClosureCtx_13308, ang: Float): Void {
-        (switch (lastShootAng) { case __ClosureCtx_13308.Ctx(_, _, _, __param, _): __param; })._level.fx.chargeCircleToDot((switch (lastShootAng) { case __ClosureCtx_13308.Ctx(_, _, _, __param, _): __param; }).get_shootX(), (switch (lastShootAng) { case __ClosureCtx_13308.Ctx(_, _, _, __param, _): __param; }).get_shootY(), 24.0, ang, 16632320, 16580608);
-        var var14: Bool = (switch (lastShootAng) { case __ClosureCtx_13308.Ctx(_, _, __param, _, _): __param; })[0];
-        if (var14) {
-            var clampedShootAng: Float = (switch (lastShootAng) { case __ClosureCtx_13308.Ctx(_, _, _, __param, _): __param; }).getClampedShootAng((switch (lastShootAng) { case __ClosureCtx_13308.Ctx(_, _, _, __param, _): __param; }).aTarget, (switch (lastShootAng) { case __ClosureCtx_13308.Ctx(__param, _, _, _, _): __param; })[0], cast((switch (lastShootAng) { case __ClosureCtx_13308.Ctx(_, _, _, _, __param): __param; }).props.ang, Float));
-            var var36: Array<Float> = (switch (lastShootAng) { case __ClosureCtx_13308.Ctx(_, __param, _, _, _): __param; });
-            var36[0] = clampedShootAng;
-        }
-    }
 
-    @:generated public static function __anon_28164(lastShootAng: __ClosureCtx_13310, ang: Float): Void {
-        var var2: Array<Float> = (switch (lastShootAng) { case __ClosureCtx_13310.Ctx(__param, _, _, _): __param; });
-        var2[0] = (switch (lastShootAng) { case __ClosureCtx_13310.Ctx(_, __param, _, _): __param; })[0];
-        (switch (lastShootAng) { case __ClosureCtx_13310.Ctx(_, _, __param, _): __param; }).shoot((switch (lastShootAng) { case __ClosureCtx_13310.Ctx(_, _, _, __param): __param; }), (switch (lastShootAng) { case __ClosureCtx_13310.Ctx(_, __param, _, _): __param; })[0]);
-        var var32: en.mob.KunaiMaster = (switch (lastShootAng) { case __ClosureCtx_13310.Ctx(_, _, __param, _): __param; });
-        var var34: Int = var32.count - 1;
-        var32.count = var34;
-        if (var34 > 0) {
-            var oldSkill: OldSkill = (switch (lastShootAng) { case __ClosureCtx_13310.Ctx(_, _, __param, _): __param; }).getOldSkill("chain");
-            if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
-                throw "Not a OldMobSkill: " + "chain";
-            }
-            var var17: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-            (switch (lastShootAng) { case __ClosureCtx_13310.Ctx(_, _, __param, _): __param; }).queueAttack(var17, false, null);
-        }
-    }
 
-    @:generated public static function __anon_28169(inf: __ClosureCtx_13317, atk: Entity, this_: Entity): Void {
-        if ((switch (inf) { case __ClosureCtx_13317.Ctx(_, __param, _): __param; }).isSuccess()) {
-            var var23: Float = ((switch (inf) { case __ClosureCtx_13317.Ctx(_, _, __param): __param; }).brutalityTier + (switch (inf) { case __ClosureCtx_13317.Ctx(_, _, __param): __param; }).survivalTier + (switch (inf) { case __ClosureCtx_13317.Ctx(_, _, __param): __param; }).tacticTier) / 3.0;
-            this_.setAffectS(90, cast((switch (inf) { case __ClosureCtx_13317.Ctx(__param, _, _): __param; }).props.duration, Float), Const.scaleMobValueToTier((switch (inf) { case __ClosureCtx_13317.Ctx(__param, _, _): __param; }).props.dps, Std.int(var23)), null);
-        }
-    }
 }

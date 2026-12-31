@@ -282,15 +282,5 @@ class Scorpio extends en.Mob {
         return en.mob.Scorpio.__eclids;
     }
 
-    @:generated public static function __anon_28625(atk: __ClosureCtx_13935): Void {
-        (switch (atk) { case __ClosureCtx_13935.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null);
-        (switch (atk) { case __ClosureCtx_13935.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
-    }
 
-    @:generated public static function __anon_28630(arg0: __ClosureCtx_13941, inf: Entity, a: Entity): Void {
-        if ((switch (arg0) { case __ClosureCtx_13941.Ctx(_, _, __param): __param; }).isSuccess()) {
-            var var23: Float = ((switch (arg0) { case __ClosureCtx_13941.Ctx(__param, _, _): __param; }).brutalityTier + (switch (arg0) { case __ClosureCtx_13941.Ctx(__param, _, _): __param; }).survivalTier + (switch (arg0) { case __ClosureCtx_13941.Ctx(__param, _, _): __param; }).tacticTier) / 3.0;
-            a.setAffectS(90, cast((switch (arg0) { case __ClosureCtx_13941.Ctx(_, __param, _): __param; }).props.duration, Float), Const.scaleMobValueToTier((switch (arg0) { case __ClosureCtx_13941.Ctx(_, __param, _): __param; }).props.dps, Std.int(var23)), null);
-        }
-    }
 }

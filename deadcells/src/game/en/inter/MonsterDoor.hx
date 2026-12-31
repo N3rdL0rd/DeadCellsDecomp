@@ -557,60 +557,7 @@ class MonsterDoor extends en.inter.ZDoor {
         return en.inter.MonsterDoor.__eclids;
     }
 
-    @:generated public static function __anon_24232(arg0: __ClosureCtx_5315): Bool {
-        var viewport2: Viewport = (switch (arg0) { case __ClosureCtx_5315.Ctx(__param, _): __param; }).viewport;
-        var x2: Float = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).x;
-        var y2: Float = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).y;
-        var padding2: Int = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var var44: Float;
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    var hei2: Float;
-                    hei2 = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
-    }
 
-    @:generated public static function __anon_24233(arg0: __ClosureCtx_10273): Void {
-        (switch (arg0) { case __ClosureCtx_10273.Ctx(__param, _): __param; })._level.fx.aoeFire((switch (arg0) { case __ClosureCtx_10273.Ctx(_, __param): __param; }).x + Math.random() * 50.0 * (Std.random(2) * 2 - 1), (switch (arg0) { case __ClosureCtx_10273.Ctx(_, __param): __param; }).y, false);
-    }
 
-    @:generated public static function __anon_24234(arg0: __ClosureCtx_5315): Bool {
-        var viewport2: Viewport = (switch (arg0) { case __ClosureCtx_5315.Ctx(__param, _): __param; }).viewport;
-        var x2: Float = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).x;
-        var y2: Float = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).y;
-        var padding2: Int = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var var44: Float;
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    var hei2: Float;
-                    hei2 = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
-    }
 
-    @:generated public static function __anon_24235(arg0: __ClosureCtx_10273): Void {
-        (switch (arg0) { case __ClosureCtx_10273.Ctx(__param, _): __param; })._level.fx.dustSmoke((switch (arg0) { case __ClosureCtx_10273.Ctx(_, __param): __param; }).x - 144.0 + Math.random() * 40.0 * (Std.random(2) * 2 - 1), (switch (arg0) { case __ClosureCtx_10273.Ctx(_, __param): __param; }).y + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 0, cast 1);
-        (switch (arg0) { case __ClosureCtx_10273.Ctx(__param, _): __param; })._level.fx.dustSmoke((switch (arg0) { case __ClosureCtx_10273.Ctx(_, __param): __param; }).x + 120.0 + Math.random() * 40.0 * (Std.random(2) * 2 - 1), (switch (arg0) { case __ClosureCtx_10273.Ctx(_, __param): __param; }).y + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 0, cast 1);
-    }
 }

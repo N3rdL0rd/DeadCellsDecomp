@@ -1050,22 +1050,5 @@ class Pitcher extends en.Mob {
         return en.mob.Pitcher.__eclids;
     }
 
-    @:generated public static function __anon_28420(arg0: __ClosureCtx_13641, tLocked: Float): Void {
-        var var6: Bool = (switch (arg0) { case __ClosureCtx_13641.Ctx(_, __param, _, _): __param; })[0];
-        if (!var6 && (switch (arg0) { case __ClosureCtx_13641.Ctx(__param, _, _, _): __param; }).throwHardyAtk.getTouchingAreaFor((switch (arg0) { case __ClosureCtx_13641.Ctx(__param, _, _, _): __param; }).aTarget) != null) {
-            var aTargetCy: Int = (switch (arg0) { case __ClosureCtx_13641.Ctx(__param, _, _, _): __param; }).aTarget.cy;
-            var var13: Array<Int> = (switch (arg0) { case __ClosureCtx_13641.Ctx(_, _, __param, _): __param; });
-            var13[0] = (switch (arg0) { case __ClosureCtx_13641.Ctx(__param, _, _, _): __param; }).aTarget.cx;
-            var var26: Array<Int> = (switch (arg0) { case __ClosureCtx_13641.Ctx(_, _, _, __param): __param; });
-            var26[0] = aTargetCy;
-        }
-    }
 
-    @:generated public static function __anon_28431(arg0: __ClosureCtx_13649, inf: Entity, b: tool.atk.AttackData): Void {
-        (switch (arg0) { case __ClosureCtx_13649.Ctx(__param, _, _): __param; })._level.fx.dirtExplosion(((switch (arg0) { case __ClosureCtx_13649.Ctx(_, _, __param): __param; }).cx + (switch (arg0) { case __ClosureCtx_13649.Ctx(_, _, __param): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_13649.Ctx(_, _, __param): __param; }).cy + (switch (arg0) { case __ClosureCtx_13649.Ctx(_, _, __param): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_13649.Ctx(_, _, __param): __param; }).hei * 0.5, 24.0, 6507316, 6451334);
-        if (b.isSuccess()) {
-            inf.bump((switch (arg0) { case __ClosureCtx_13649.Ctx(__param, _, _): __param; }).dir * cast((switch (arg0) { case __ClosureCtx_13649.Ctx(_, __param, _): __param; }).props.bump, Float), 0.0, null);
-            inf.setAffectS(8, cast((switch (arg0) { case __ClosureCtx_13649.Ctx(_, __param, _): __param; }).props.duration, Float));
-        }
-    }
 }

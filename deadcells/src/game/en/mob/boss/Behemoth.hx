@@ -1295,42 +1295,11 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public dynamic function onLandCb(): Void {
     }
 
-    @:generated public static function __anon_28957(gc: __ClosureCtx_14427): Void {
-        (switch (gc) { case __ClosureCtx_14427.Ctx(_, __param): __param; }).spr.get_anim().play("lethalHit", null, null).stopOnLastFrame().onEnd(() -> (switch (gc) { case __ClosureCtx_14427.Ctx(__param, _): __param; }).cm.signal("anim"));
-    }
 
-    @:generated public static function __anon_28959(gc: __ClosureCtx_14427): Void {
-        (switch (gc) { case __ClosureCtx_14427.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_14427.Ctx(_, __param): __param; })._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
-    }
 
-    @:generated public static function __anon_28961(gc: __ClosureCtx_14427): Void {
-        (switch (gc) { case __ClosureCtx_14427.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_14427.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_14427.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_14427.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_14427.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_14427.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_14427.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
-    }
 
-    @:generated public static function __anon_28963(): Void {
-    }
 
-    @:generated public static function __anon_28964(): Void {
-    }
 
-    @:generated public static function __anon_28975(arg0: __ClosureCtx_14435, inf: Float): Void {
-        (switch (arg0) { case __ClosureCtx_14435.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null);
-        (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; })._level.fx.radiusCase(((switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).hei * 0.5, cast((switch (arg0) { case __ClosureCtx_14435.Ctx(_, __param, _): __param; }).props.distance, Float) * 24.0, 16711680, null);
-        var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cd;
-        cd2._setF(1828716544, cast((switch (arg0) { case __ClosureCtx_14435.Ctx(_, __param, _): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cd.baseFps, false);
-        (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; })._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_behemoth_auraloop.wav", hxd.res.Sound); }) : hxd.res.Sound), (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }), 0.5, null, null).holdWhile(function(): Bool {
-        if (!(switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).destroyed) {
-            return (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cd.fastCheck.exists(1828716544);
-        }
-        return false;
-    }, true, 0.0, null);
-    }
 
-    @:generated public static function __anon_28982(f: __ClosureCtx_12071): Void {
-        (switch (f) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
-    }
 
-    @:generated public static function __anon_28983(f: __ClosureCtx_12071): Void {
-        (switch (f) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
-    }
 }

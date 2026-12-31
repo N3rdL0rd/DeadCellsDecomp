@@ -259,7 +259,4 @@ class DeathArenaWall extends en.inter.ForceField {
         return en.mob.boss.death.DeathArenaWall.__eclids;
     }
 
-    @:generated public static function __anon_30232(spr: HSprite, _setV: Dynamic): Void {
-        spr.y = cast(_setV, Float);
-    }
 }

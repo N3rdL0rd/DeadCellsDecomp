@@ -1350,21 +1350,4 @@ class LeapingDuelyst extends en.Mob {
         return en.mob.LeapingDuelyst.__eclids;
     }
 
-    @:generated public static function __anon_28206(inf: __ClosureCtx_13367, atk: Float): Void {
-        var power2: Dynamic = (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).getOldSkillInfos("jump1").power;
-        (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).curLongJumpPower = power2;
-        (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).spr.get_anim().stopWithStateAnims();
-        (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; })._level.fx.jumpFrom(((switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).xr) * 24.0, ((switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).yr) * 24.0, (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).dir, 16711680);
-        var fx: HParticle = (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; })._level.fx.playAnimOld("fxAirDash", ((switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).xr) * 24.0, ((switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).yr) * 24.0, 1, 0.5, cast 1, false);
-        fx.a = 0.4;
-        var fxT: h2d.Tile = fx.t;
-        fxT.dx = -Std.int(0.5 * fxT.width);
-        fxT.dy = -Std.int(0.7 * fxT.height);
-        fx.animXr = 0.5;
-        fx.animYr = 0.7;
-        (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).get_mvWalk().hJump((switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).dir * (cast((switch (inf) { case __ClosureCtx_13367.Ctx(__param, _, _): __param; }).props.distance, Float) + 3.0), 1.2, 2.5, false);
-        var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).cd;
-        cd2._setF(1226833920, (switch (inf) { case __ClosureCtx_13367.Ctx(_, _, __param): __param; }).cd.baseFps, false);
-        (switch (inf) { case __ClosureCtx_13367.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
-    }
 }

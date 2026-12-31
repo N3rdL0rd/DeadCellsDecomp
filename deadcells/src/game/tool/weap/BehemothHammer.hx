@@ -13,10 +13,6 @@ enum __ClosureCtx_12071 {
     Ctx(arg0: ((Float, Float) -> Void), arg1: Float, arg2: Float);
 }
 
-enum __ClosureCtx_22721 {
-    Ctx(arg0: Array<Dynamic>, arg1: Array<Dynamic>, arg2: tool.weap.BehemothHammer);
-}
-
 class BehemothHammer extends tool.Cooldown.Weapon {
     public var animations: Array<{ var animSpd: Float; var atkAnim: String; var atkFx: String; var loadAnim: String; var loadFx: String; var preloadFrames: Int; var preloadFx: String; var preloadTing: Int; }>;
     public var animIndex: Int;
@@ -390,103 +386,6 @@ class BehemothHammer extends tool.Cooldown.Weapon {
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
     }
 
-    public static function __anon_36161(wasDeclaredReady: __ClosureCtx_22721, loadFX: Float): Void {
-        var sprGroupName: String = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).owner.spr.groupName;
-        var var11: { var animSpd: Float; var atkAnim: String; var atkFx: String; var loadAnim: String; var loadFx: String; var preloadFrames: Int; var preloadFx: String; var preloadTing: Int; } = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animations[(switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animIndex];
-        if (sprGroupName != var11.loadAnim) {
-            (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).owner.spr.get_anim().play((switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animations[(switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animIndex].loadAnim, null, null).loop(null);
-        }
-        var frame: Int = Math.floor((switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).preloadFxF / 30.0 / (cast((switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).get_curSkillInf().props.threshold, Float) - (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).get_curSkillInf().charge) * cast((switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).get_curSkillInf().props.fullCharge, Float) * (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animations[(switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animIndex].preloadTing);
-        var var97: HSprite;
-        if (frame >= 0) {
-            var var88: { var animSpd: Float; var atkAnim: String; var atkFx: String; var loadAnim: String; var loadFx: String; var preloadFrames: Int; var preloadFx: String; var preloadTing: Int; } = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animations[(switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animIndex];
-            if (frame < var88.preloadFrames) {
-                (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).preloadFx.setFrame(frame);
-            } else {
-                if ((switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).preloadFx != null) {
-                    var97 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).preloadFx;
-                    if (var97 != null && var97.parent != null) {
-                        var97.parent.removeChild(var97);
-                    }
-                }
-            }
-        } else {
-            if ((switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).preloadFx != null) {
-                var97 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).preloadFx;
-                if (var97 != null && var97.parent != null) {
-                    var97.parent.removeChild(var97);
-                }
-            }
-        }
-        var var109: Float = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).hammerChargeF / 30.0 / cast((switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).get_curSkillInf().props.threshold, Float);
-        var var119: Bool;
-        var var139: Array<Dynamic>;
-        var var159: HSprite;
-        var var160: Array<Dynamic>;
-        if (!((var109 < 0.0 ? 0.0 : (var109 > 1.0 ? 1.0 : var109)) >= 1.0)) {
-            if ((switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).item.hasAffix("InstantCharge")) {
-                var119 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(__param, _, _): __param; })[0];
-                if (!var119) {
-                    if (!(switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).item.hasAffix("InstantCharge")) {
-                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_crit.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
-                    }
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_behemoth_cc_charge2.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
-                    var139 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(__param, _, _): __param; });
-                    var139[0] = true;
-                    var159 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).owner._level.fx.playWeaponFx((switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).owner, (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animations[(switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animIndex].loadFx, 1.0, null, null, null);
-                    var160 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, __param, _): __param; });
-                    var160[0] = var159;
-                    (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, __param, _): __param; })[0].get_anim().loop(null);
-                    (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).setCritFeedback(null);
-                }
-            }
-        } else {
-            var119 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(__param, _, _): __param; })[0];
-            if (!var119) {
-                if (!(switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).item.hasAffix("InstantCharge")) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/hit_crit.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
-                }
-                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_behemoth_cc_charge2.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.3);
-                var139 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(__param, _, _): __param; });
-                var139[0] = true;
-                var159 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).owner._level.fx.playWeaponFx((switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).owner, (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animations[(switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animIndex].loadFx, 1.0, null, null, null);
-                var160 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, __param, _): __param; });
-                var160[0] = var159;
-                (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, __param, _): __param; })[0].get_anim().loop(null);
-                (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).setCritFeedback(null);
-            }
-        }
-    }
 
-    public static function __anon_36162(wasDeclaredReady: __ClosureCtx_22721, loadFX: Float): Void {
-        var var2: Array<Dynamic> = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(__param, _, _): __param; });
-        var2[0] = false;
-        (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).owner.spr.get_anim().play((switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animations[(switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).animIndex].atkAnim, null, null);
-        var var29: HSprite = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, __param, _): __param; })[0];
-        if (var29 != null) {
-            (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, __param, _): __param; })[0].get_anim().stopWithStateAnims();
-            var var42: HSprite = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, __param, _): __param; })[0];
-            if (var42 != null) {
-                var var48: HSprite;
-                var48 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, __param, _): __param; })[0];
-                if (var48.parent != null) {
-                    var parent2: h2d.Object;
-                    parent2 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, __param, _): __param; })[0].parent;
-                    var var61: HSprite;
-                    var61 = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, __param, _): __param; })[0];
-                    parent2.removeChild(var61);
-                }
-            }
-        }
-        if ((switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).preloadFx != null) {
-            var preloadFx2: HSprite = (switch (wasDeclaredReady) { case __ClosureCtx_22721.Ctx(_, _, __param): __param; }).preloadFx;
-            if (preloadFx2 != null && preloadFx2.parent != null) {
-                preloadFx2.parent.removeChild(preloadFx2);
-            }
-        }
-    }
 
-    public static function __anon_36164(f: __ClosureCtx_12071): Void {
-        (switch (f) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
-    }
 }

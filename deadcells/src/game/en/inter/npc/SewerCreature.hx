@@ -718,167 +718,55 @@ class SewerCreature extends en.inter.Npc {
         return en.inter.npc.SewerCreature.__eclids;
     }
 
-    @:generated public static function __anon_26107(): Void {
-    }
 
-    @:generated public static function __anon_26109(gc: __ClosureCtx_11391): Void {
-        (switch (gc) { case __ClosureCtx_11391.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_11391.Ctx(_, __param): __param; })._level.fx.attackAnnounce((switch (gc) { case __ClosureCtx_11391.Ctx(_, __param): __param; }).h), 1800, null);
-    }
 
-    @:generated public static function __anon_26111(): Void {
-    }
 
-    @:generated public static function __anon_26115(): Void {
-    }
 
-    @:generated public static function __anon_26118(): Void {
-    }
 
-    @:generated public static function __anon_26120(): Void {
-    }
 
-    @:generated public static function __anon_26123(): Void {
-    }
 
-    @:generated public static function __anon_26127(): Void {
-    }
 
-    @:generated public static function __anon_26133(gc: __ClosureCtx_11391): Void {
-        (switch (gc) { case __ClosureCtx_11391.Ctx(__param, _): __param; }).cm.__addParallel(function() {
-        var var11: String = GetText.inlineL113(Lang.t, "HEY TOI !", null);
-        (switch (gc) { case __ClosureCtx_11391.Ctx(_, __param): __param; }).say(var11, 12589080, null, null);
-    }, 1500, null);
-    }
 
-    @:generated public static function __anon_26135(): Void {
-    }
 
-    @:generated public static function __anon_26137(): Void {
-    }
 
-    @:generated public static function __anon_26139(): Void {
-    }
 
-    @:generated public static function __anon_26141(): Void {
-    }
 
-    @:generated public static function __anon_26144(): Void {
-    }
 
-    @:generated public static function __anon_26146(): Void {
-    }
 
-    @:generated public static function __anon_26148(): Void {
-    }
 
-    @:generated public static function __anon_26150(): Void {
-    }
 
-    @:generated public static function __anon_26152(): Void {
-    }
 
-    @:generated public static function __anon_26154(): Void {
-    }
 
-    @:generated public static function __anon_26157(): Void {
-    }
 
-    @:generated public static function __anon_26159(): Void {
-    }
 
-    @:generated public static function __anon_26161(): Void {
-    }
 
-    @:generated public static function __anon_26163(): Void {
-    }
 
-    @:generated public static function __anon_26165(): Void {
-    }
 
-    @:generated public static function __anon_26166(): Void {
-    }
 
-    @:generated public static function __anon_26173(): Void {
-    }
 
-    @:generated public static function __anon_26176(): Void {
-    }
 
-    @:generated public static function __anon_26178(): Void {
-    }
 
-    @:generated public static function __anon_26181(): Void {
-    }
 
-    @:generated public static function __anon_26183(): Void {
-    }
 
-    @:generated public static function __anon_26186(): Void {
-    }
 
-    @:generated public static function __anon_26188(): Void {
-    }
 
-    @:generated public static function __anon_26190(): Void {
-    }
 
-    @:generated public static function __anon_26192(): Void {
-    }
 
-    @:generated public static function __anon_26193(): Void {
-    }
 
-    @:generated public static function __anon_26200(): Void {
-    }
 
-    @:generated public static function __anon_26202(h: __ClosureCtx_11399): Void {
-        (switch (h) { case __ClosureCtx_11399.Ctx(_, _, __param): __param; }).heroWalkUntil((switch (h) { case __ClosureCtx_11399.Ctx(__param, _, _): __param; }), ((switch (h) { case __ClosureCtx_11399.Ctx(_, __param, _): __param; }).cx + (switch (h) { case __ClosureCtx_11399.Ctx(_, __param, _): __param; }).xr) * 24.0 + (switch (h) { case __ClosureCtx_11399.Ctx(_, __param, _): __param; }).dir * 24 * 2, -(switch (h) { case __ClosureCtx_11399.Ctx(_, __param, _): __param; }).dir, 2.0, null);
-    }
 
-    @:generated public static function __anon_26203(): Void {
-    }
 
-    @:generated public static function __anon_26205(): Void {
-    }
 
-    @:generated public static function __anon_26207(): Void {
-    }
 
-    @:generated public static function __anon_26210(): Void {
-    }
 
-    @:generated public static function __anon_26212(): Void {
-    }
 
-    @:generated public static function __anon_26215(): Void {
-    }
 
-    @:generated public static function __anon_26217(): Void {
-    }
 
-    @:generated public static function __anon_26219(): Void {
-    }
 
-    @:generated public static function __anon_26221(): Void {
-    }
 
-    @:generated public static function __anon_26225(): Void {
-    }
 
-    @:generated public static function __anon_26228(): Void {
-    }
 
-    @:generated public static function __anon_26231(): Void {
-    }
 
-    @:generated public static function __anon_26233(): Void {
-    }
 
-    @:generated public static function __anon_26237(): Void {
-    }
 
-    @:generated public static function __anon_26239(arg0: __ClosureCtx_11401): Void {
-        (switch (arg0) { case __ClosureCtx_11401.Ctx(__param, _): __param; }).leave();
-        (switch (arg0) { case __ClosureCtx_11401.Ctx(__param, _): __param; }).onEndCinematic((switch (arg0) { case __ClosureCtx_11401.Ctx(_, __param): __param; }));
-    }
 }

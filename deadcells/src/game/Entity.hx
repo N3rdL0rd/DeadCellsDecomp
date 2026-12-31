@@ -41,14 +41,6 @@ import ui.Tooltip;
 import ui.popd.PopDamageHotline;
 import ui.popd.PopDamageSts;
 
-enum __ClosureCtx_5117 {
-    Ctx(arg0: Int, arg1: HSprite, arg2: Array<Dynamic>, arg3: Tween, arg4: Entity);
-}
-
-enum __ClosureCtx_5119 {
-    Ctx(arg0: HSprite, arg1: Entity);
-}
-
 typedef Affect = { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
 
 class Entity implements hxbit.Serializable implements tool.EntityHelper {
@@ -5818,21 +5810,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         return Entity.__eclids;
     }
 
-    @:generated public static function __anon_6874(c: __ClosureCtx_5117): Void {
-        if ((switch (c) { case __ClosureCtx_5117.Ctx(_, _, _, _, __param): __param; }).destroyed) {
-            (switch (c) { case __ClosureCtx_5117.Ctx(_, _, _, __param, _): __param; }).endWithoutCallbacks();
-            return;
-        }
-        var colorMatrix: h3d.Matrix = (switch (c) { case __ClosureCtx_5117.Ctx(_, __param, _, _, _): __param; }).get_colorMatrix();
-        (switch (c) { case __ClosureCtx_5117.Ctx(_, _, _, _, __param): __param; }).colorBlend(colorMatrix, (switch (c) { case __ClosureCtx_5117.Ctx(__param, _, _, _, _): __param; }), cast((switch (c) { case __ClosureCtx_5117.Ctx(_, _, __param, _, _): __param; })[0], Float));
-    }
 
-    @:generated public static function __anon_6875(spr: __ClosureCtx_5119): Void {
-        if ((switch (spr) { case __ClosureCtx_5119.Ctx(_, __param): __param; }).destroyed) {
-            return;
-        }
-        (switch (spr) { case __ClosureCtx_5119.Ctx(__param, _): __param; }).set_colorMatrix((switch (spr) { case __ClosureCtx_5119.Ctx(_, __param): __param; }).colorMatrix);
-    }
 
     @:generated public static function __anon_37941(): Int {
         return 138;

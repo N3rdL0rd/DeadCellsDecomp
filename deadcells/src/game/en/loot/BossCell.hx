@@ -597,6 +597,4 @@ class BossCell extends en.Loot {
         return en.loot.BossCell.__eclids;
     }
 
-    @:generated public static function __anon_26607(): Void {
-    }
 }

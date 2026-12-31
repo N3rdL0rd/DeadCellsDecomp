@@ -7,10 +7,6 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 
-enum __ClosureCtx_13202 {
-    Ctx(arg0: tool.skill.OldMobSkill, arg1: en.mob.Hooker);
-}
-
 class Hooker extends en.Mob {
     public static var __eclids: Array<Int> = [6722, 32068, 38538];
     public var chain: tool.HookChain;
@@ -326,8 +322,4 @@ class Hooker extends en.Mob {
         return en.mob.Hooker.__eclids;
     }
 
-    @:generated public static function __anon_28070(_arg: __ClosureCtx_13202, atk: Float): Void {
-        (switch (_arg) { case __ClosureCtx_13202.Ctx(_, __param): __param; })._level.fx.playEnmAnim("fxHookerExport/fxHookAtk", ((switch (_arg) { case __ClosureCtx_13202.Ctx(_, __param): __param; }).cx + (switch (_arg) { case __ClosureCtx_13202.Ctx(_, __param): __param; }).xr) * 24.0 + (switch (_arg) { case __ClosureCtx_13202.Ctx(_, __param): __param; }).dir * 18, ((switch (_arg) { case __ClosureCtx_13202.Ctx(_, __param): __param; }).cy + (switch (_arg) { case __ClosureCtx_13202.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (_arg) { case __ClosureCtx_13202.Ctx(_, __param): __param; }).hei * 0.5 + 22.0, (switch (_arg) { case __ClosureCtx_13202.Ctx(_, __param): __param; }).dir, 0.75, (switch (_arg) { case __ClosureCtx_13202.Ctx(__param, _): __param; }).getCastSpeed(), null);
-        (switch (_arg) { case __ClosureCtx_13202.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
-    }
 }

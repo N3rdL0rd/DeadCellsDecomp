@@ -11,10 +11,6 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.misc.Bresenham;
 
-enum __ClosureCtx_13717 {
-    Ctx(arg0: tool.skill.OldMobSkill, arg1: en.mob.Runner);
-}
-
 class Runner extends en.Mob {
     public static var __eclids: Array<Int> = [42414, 32068, 38538];
     @:s public var tcx: Int;
@@ -668,13 +664,5 @@ class Runner extends en.Mob {
         return en.mob.Runner.__eclids;
     }
 
-    @:generated public static function __anon_28466(atk: __ClosureCtx_13717): Void {
-        (switch (atk) { case __ClosureCtx_13717.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null);
-        (switch (atk) { case __ClosureCtx_13717.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
-    }
 
-    @:generated public static function __anon_28467(atk: __ClosureCtx_13717): Void {
-        (switch (atk) { case __ClosureCtx_13717.Ctx(_, __param): __param; })._level.fx.playEnmAnim("fxAtkTracker/fxAtkTracker", ((switch (atk) { case __ClosureCtx_13717.Ctx(_, __param): __param; }).cx + (switch (atk) { case __ClosureCtx_13717.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (atk) { case __ClosureCtx_13717.Ctx(_, __param): __param; }).cy + (switch (atk) { case __ClosureCtx_13717.Ctx(_, __param): __param; }).yr) * 24.0, (switch (atk) { case __ClosureCtx_13717.Ctx(_, __param): __param; }).dir, cast 1, (switch (atk) { case __ClosureCtx_13717.Ctx(__param, _): __param; }).getCastSpeed(), null);
-        (switch (atk) { case __ClosureCtx_13717.Ctx(_, __param): __param; }).delayer.addS(null, () -> (switch (atk) { case __ClosureCtx_13717.Ctx(_, __param): __param; })._level.fx.playEnmAnim("fxAtkTracker/fxAtkTracker", ((switch (atk) { case __ClosureCtx_13717.Ctx(_, __param): __param; }).cx + (switch (atk) { case __ClosureCtx_13717.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (atk) { case __ClosureCtx_13717.Ctx(_, __param): __param; }).cy + (switch (atk) { case __ClosureCtx_13717.Ctx(_, __param): __param; }).yr) * 24.0, (switch (atk) { case __ClosureCtx_13717.Ctx(_, __param): __param; }).dir, cast 1, 0.66 * (switch (atk) { case __ClosureCtx_13717.Ctx(__param, _): __param; }).getCastSpeed(), null), 0.03);
-    }
 }

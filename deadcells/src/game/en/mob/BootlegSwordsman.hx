@@ -235,7 +235,4 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         return en.mob.BootlegSwordsman.__eclids;
     }
 
-    @:generated public static function __anon_27622(arg0: __ClosureCtx_12588, inf: Entity): Void {
-        tool.atk.AttackUtils.createFromMobAndHit((switch (arg0) { case __ClosureCtx_12588.Ctx(__param, _): __param; }), (switch (arg0) { case __ClosureCtx_12588.Ctx(_, __param): __param; }).power, null, inf);
-    }
 }

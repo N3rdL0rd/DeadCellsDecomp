@@ -128,45 +128,17 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
         return en.inter.npc.TrainingKnightBoss.__eclids;
     }
 
-    @:generated public static function __anon_26492(): Void {
-    }
 
-    @:generated public static function __anon_26494(): Void {
-    }
 
-    @:generated public static function __anon_26495(): Void {
-    }
 
-    @:generated public static function __anon_26497(): Void {
-    }
 
-    @:generated public static function __anon_26499(): Void {
-    }
 
-    @:generated public static function __anon_26501(): Void {
-    }
 
-    @:generated public static function __anon_26508(): Void {
-    }
 
-    @:generated public static function __anon_26510(): Void {
-    }
 
-    @:generated public static function __anon_26511(): Void {
-    }
 
-    @:generated public static function __anon_26513(): Void {
-    }
 
-    @:generated public static function __anon_26515(): Void {
-    }
 
-    @:generated public static function __anon_26517(): Void {
-    }
 
-    @:generated public static function __anon_26519(): Void {
-    }
 
-    @:generated public static function __anon_26521(): Void {
-    }
 }

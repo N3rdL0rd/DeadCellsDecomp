@@ -947,15 +947,5 @@ class DookuArena extends DynamicBiomeDisp {
         }
     }
 
-    public static function __anon_32937(f: ((?Null<Bool>) -> Void)): Void {
-        var var2: Bool = false;
-        var var3: hl.Ref<Bool> = new hl.Ref(var2);
-        f(var2);
-    }
 
-    public static function __anon_32954(f: ((?Null<Bool>) -> Void)): Void {
-        var var2: Bool = true;
-        var var3: hl.Ref<Bool> = new hl.Ref(var2);
-        f(var2);
-    }
 }

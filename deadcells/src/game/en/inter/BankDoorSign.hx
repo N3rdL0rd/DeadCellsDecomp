@@ -73,12 +73,6 @@ class BankDoorSign extends en.Interactive {
         return en.inter.BankDoorSign.__eclids;
     }
 
-    @:generated public static function __anon_23221(): Void {
-    }
 
-    @:generated public static function __anon_23224(): Void {
-    }
 
-    @:generated public static function __anon_23226(): Void {
-    }
 }

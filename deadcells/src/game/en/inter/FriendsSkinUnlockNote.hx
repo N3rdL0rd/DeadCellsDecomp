@@ -198,96 +198,34 @@ class FriendsSkinUnlockNote extends en.Interactive {
         return en.inter.FriendsSkinUnlockNote.__eclids;
     }
 
-    @:generated public static function __anon_23807(): Void {
-    }
 
-    @:generated public static function __anon_23808(): Void {
-    }
 
-    @:generated public static function __anon_23812(): Void {
-    }
 
-    @:generated public static function __anon_23815(): Void {
-    }
 
-    @:generated public static function __anon_23817(): Void {
-    }
 
-    @:generated public static function __anon_23819(): Void {
-    }
 
-    @:generated public static function __anon_23823(): Void {
-    }
 
-    @:generated public static function __anon_23826(): Void {
-    }
 
-    @:generated public static function __anon_23828(): Void {
-    }
 
-    @:generated public static function __anon_23831(): Void {
-    }
 
-    @:generated public static function __anon_23833(): Void {
-    }
 
-    @:generated public static function __anon_23836(): Void {
-    }
 
-    @:generated public static function __anon_23838(): Void {
-    }
 
-    @:generated public static function __anon_23841(): Void {
-    }
 
-    @:generated public static function __anon_23844(): Void {
-    }
 
-    @:generated public static function __anon_23847(): Void {
-    }
 
-    @:generated public static function __anon_23849(): Void {
-    }
 
-    @:generated public static function __anon_23852(): Void {
-    }
 
-    @:generated public static function __anon_23855(): Void {
-    }
 
-    @:generated public static function __anon_23857(): Void {
-    }
 
-    @:generated public static function __anon_23860(): Void {
-    }
 
-    @:generated public static function __anon_23864(): Void {
-    }
 
-    @:generated public static function __anon_23867(): Void {
-    }
 
-    @:generated public static function __anon_23870(): Void {
-    }
 
-    @:generated public static function __anon_23873(): Void {
-    }
 
-    @:generated public static function __anon_23876(): Void {
-    }
 
-    @:generated public static function __anon_23879(): Void {
-    }
 
-    @:generated public static function __anon_23882(): Void {
-    }
 
-    @:generated public static function __anon_23885(): Void {
-    }
 
-    @:generated public static function __anon_23887(): Void {
-    }
 
-    @:generated public static function __anon_23890(): Void {
-    }
 }

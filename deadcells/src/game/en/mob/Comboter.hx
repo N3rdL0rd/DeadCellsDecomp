@@ -14,10 +14,6 @@ enum __ClosureCtx_12071_Comboter {
     Ctx(arg0: ((Float, Float) -> Void), arg1: Float, arg2: Float);
 }
 
-enum __ClosureCtx_12729 {
-    Ctx(arg0: en.mob.Comboter, arg1: Null<Float>);
-}
-
 class Comboter extends en.Mob {
     public static var __eclids: Array<Int> = [42697, 32068, 38538];
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
@@ -2113,25 +2109,5 @@ class Comboter extends en.Mob {
         return en.mob.Comboter.__eclids;
     }
 
-    @:generated public static function __anon_27712(f: __ClosureCtx_12071_Comboter): Void {
-        (switch (f) { case __ClosureCtx_12071_Comboter.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071_Comboter.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071_Comboter.Ctx(_, _, __param): __param; }));
-    }
 
-    @:generated public static function __anon_27715(arg0: __ClosureCtx_12729, maxDist: Entity): Bool {
-        var var3: Float;
-        if (maxDist.get_pf() != null) {
-            if (maxDist == null) {
-                var3 = 99999.0;
-            } else {
-                var var20: Float;
-                var20 = (switch (arg0) { case __ClosureCtx_12729.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12729.Ctx(__param, _): __param; }).xr - (maxDist.cx + maxDist.xr);
-                var var36: Float;
-                var36 = (switch (arg0) { case __ClosureCtx_12729.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12729.Ctx(__param, _): __param; }).yr - 0.020833333333333332 * (switch (arg0) { case __ClosureCtx_12729.Ctx(__param, _): __param; }).hei - (maxDist.cy + maxDist.yr - 0.020833333333333332 * maxDist.hei);
-                var3 = var20 * var20 + var36 * var36;
-            }
-        } else {
-            return false;
-        }
-        return var3 <= cast((switch (arg0) { case __ClosureCtx_12729.Ctx(_, __param): __param; }), Float) * cast((switch (arg0) { case __ClosureCtx_12729.Ctx(_, __param): __param; }), Float);
-    }
 }

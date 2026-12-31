@@ -530,7 +530,4 @@ class AlchemicGun extends tool.weap.BaseBow {
 		this.gunCycle++;
 	}
 
-    public static function __anon_36311(byEnt: __ClosureCtx_23316, b: Bool): Void {
-        (switch (byEnt) { case __ClosureCtx_23316.Ctx(_, __param): __param; }).explode((switch (byEnt) { case __ClosureCtx_23316.Ctx(__param, _): __param; }), null);
-    }
 }

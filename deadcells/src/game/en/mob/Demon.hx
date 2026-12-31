@@ -15,10 +15,6 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-enum __ClosureCtx_12844 {
-    Ctx(arg0: en.mob.Demon, arg1: en.bu.FireBall);
-}
-
 class Demon extends en.Mob {
     public static var __eclids: Array<Int> = [47246, 32068, 38538];
     @:s public var isFlying: Bool;
@@ -1421,9 +1417,4 @@ class Demon extends en.Mob {
         return en.mob.Demon.__eclids;
     }
 
-    @:generated public static function __anon_27816(arg0: __ClosureCtx_12844, b: Entity, e: tool.atk.AttackData): Void {
-        if (e.isSuccess()) {
-            (switch (arg0) { case __ClosureCtx_12844.Ctx(__param, _): __param; })._level.fx.deflagration(((switch (arg0) { case __ClosureCtx_12844.Ctx(_, __param): __param; }).cx + (switch (arg0) { case __ClosureCtx_12844.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_12844.Ctx(_, __param): __param; }).cy + (switch (arg0) { case __ClosureCtx_12844.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_12844.Ctx(_, __param): __param; }).hei * 0.5, 26.400000000000002, 16777088, 16739328);
-        }
-    }
 }

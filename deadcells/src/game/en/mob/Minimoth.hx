@@ -520,11 +520,5 @@ class Minimoth extends en.Mob {
         return en.mob.Minimoth.__eclids;
     }
 
-    @:generated public static function __anon_28314(f: __ClosureCtx_12071): Void {
-        (switch (f) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
-    }
 
-    @:generated public static function __anon_28315(f: __ClosureCtx_12071): Void {
-        (switch (f) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
-    }
 }

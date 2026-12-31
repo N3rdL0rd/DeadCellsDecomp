@@ -358,15 +358,7 @@ class ATStatue extends Entity {
         return en.inter.ATStatue.__eclids;
     }
 
-    @:generated public static function __anon_23190(): Void {
-    }
 
-    @:generated public static function __anon_23192(): Void {
-    }
 
-    @:generated public static function __anon_23194(): Void {
-    }
 
-    @:generated public static function __anon_23195(): Void {
-    }
 }

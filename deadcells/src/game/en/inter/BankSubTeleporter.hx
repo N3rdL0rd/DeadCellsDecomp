@@ -62,6 +62,4 @@ class BankSubTeleporter extends en.inter.SubTeleporter {
         return en.inter.BankSubTeleporter.__eclids;
     }
 
-    @:generated public static function __anon_23292(): Void {
-    }
 }

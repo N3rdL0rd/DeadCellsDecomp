@@ -1,18 +1,6 @@
 // This file has been completely decompiled.
 package tool.mod;
 
-enum __ClosureCtx_17362 {
-    Ctx(arg0: Array<Dynamic>, arg1: Array<Dynamic>);
-}
-
-enum __ClosureCtx_22254 {
-    Ctx(arg0: haxe.ds.StringMap<Dynamic>, arg1: haxe.ds.StringMap<Dynamic>);
-}
-
-enum __ClosureCtx_7272 {
-    Ctx(arg0: Array<Dynamic>, arg1: Int);
-}
-
 class CDBManager {
     public static var instance: tool.mod.CDBManager;
 
@@ -461,92 +449,8 @@ class CDBManager {
         return res + 1;
     }
 
-    public static function __anon_35997(filesContent: __ClosureCtx_22254, fileTree: String, _subDirName: hxd.fmt.pak.FileSystem.PakEntry): Bool {
-        var key: String = (fileTree == "" ? "" : fileTree.substring(0, fileTree.length - 1));
-        if (!(switch (filesContent) { case __ClosureCtx_22254.Ctx(_, __param): __param; }).exists(key)) {
-            (switch (filesContent) { case __ClosureCtx_22254.Ctx(_, __param): __param; }).set(key, ([] : Array<String>));
-        }
-        ((switch (filesContent) { case __ClosureCtx_22254.Ctx(_, __param): __param; }).get(key) : Array<Dynamic>).push(_subDirName.name);
-        var var26: String = fileTree + _subDirName.name;
-        (switch (filesContent) { case __ClosureCtx_22254.Ctx(__param, _): __param; }).set(var26, { content: _subDirName.getBytes().toString(), additionalData: "" });
-        return true;
-    }
 
-    public static function __anon_36002(separatorList: __ClosureCtx_17362, bFound: tool.mod.CDBManager.CDBSeparator): Void {
-        while (true) {
-            var length2: Int = (switch (separatorList) { case __ClosureCtx_17362.Ctx(__param, _): __param; }).length;
-            if (length2 != 0) {
-                var i: Int = 0;
-                while (true) {
-                    var length3: Int;
-                    length3 = (switch (separatorList) { case __ClosureCtx_17362.Ctx(__param, _): __param; }).length;
-                    if (i >= length3) {
-                        break;
-                    }
-                    var id2: Int;
-                    id2 = (switch (separatorList) { case __ClosureCtx_17362.Ctx(__param, _): __param; })[i].id;
-                    if (id2 == bFound.id) {
-                        break;
-                    }
-                    i++;
-                }
-                var var19: Array<Dynamic> = (switch (separatorList) { case __ClosureCtx_17362.Ctx(_, __param): __param; });
-                var var21: Bool = i < (switch (separatorList) { case __ClosureCtx_17362.Ctx(__param, _): __param; }).length;
-                var19[0] = var21;
-                var var28: Bool = (switch (separatorList) { case __ClosureCtx_17362.Ctx(_, __param): __param; })[0];
-                if (var28) {
-                    var var31: Int;
-                    var31 = 0;
-                    while (true) {
-                        var length4: Int;
-                        length4 = (switch (separatorList) { case __ClosureCtx_17362.Ctx(__param, _): __param; }).length;
-                        if (var31 >= length4) {
-                            break;
-                        }
-                        var separator: tool.mod.CDBManager.CDBSeparator;
-                        separator = (switch (separatorList) { case __ClosureCtx_17362.Ctx(__param, _): __param; })[var31];
-                        var31++;
-                        if (bFound.id < separator.id) {
-                            separator.id += 1;
-                        }
-                    }
-                    bFound.id += 1;
-                }
-            }
-            var var49: Bool;
-            var49 = (switch (separatorList) { case __ClosureCtx_17362.Ctx(_, __param): __param; })[0];
-            if (var49 != true) {
-                break;
-            }
-        }
-    }
 
-    public static function __anon_36004(separatorList: __ClosureCtx_7272, invalidatedGroupID: String): Int {
-        var length2: Int = (switch (separatorList) { case __ClosureCtx_7272.Ctx(__param, _): __param; }).length;
-        if (length2 == 0 || invalidatedGroupID == "") {
-            return -1;
-        }
-        var i: Int = 0;
-        while (true) {
-            var length3: Int = (switch (separatorList) { case __ClosureCtx_7272.Ctx(__param, _): __param; }).length;
-            if (i >= length3) {
-                break;
-            }
-            var var9: tool.mod.CDBManager.CDBSeparator;
-            var9 = (switch (separatorList) { case __ClosureCtx_7272.Ctx(__param, _): __param; })[i];
-            if (var9.name == invalidatedGroupID) {
-                break;
-            }
-            i++;
-        }
-        var var19: tool.mod.CDBManager.CDBSeparator;
-        if (i < (switch (separatorList) { case __ClosureCtx_7272.Ctx(__param, _): __param; }).length) {
-            var19 = (switch (separatorList) { case __ClosureCtx_7272.Ctx(__param, _): __param; })[i];
-        } else {
-            return (switch (separatorList) { case __ClosureCtx_7272.Ctx(_, __param): __param; });
-        }
-        return var19.id;
-    }
 
     public static function __anon_36005(a: { var index: Int; var sorter: haxe.Int64; }, b: { var index: Int; var sorter: haxe.Int64; }): Int {
         if (a.sorter.high == b.sorter.high) {

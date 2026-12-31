@@ -407,75 +407,27 @@ class Gardener extends en.Interactive {
         return en.inter.Gardener.__eclids;
     }
 
-    @:generated public static function __anon_23911(): Void {
-    }
 
-    @:generated public static function __anon_23913(): Void {
-    }
 
-    @:generated public static function __anon_23915(): Void {
-    }
 
-    @:generated public static function __anon_23917(): Void {
-    }
 
-    @:generated public static function __anon_23919(): Void {
-    }
 
-    @:generated public static function __anon_23922(): Void {
-    }
 
-    @:generated public static function __anon_23924(): Void {
-    }
 
-    @:generated public static function __anon_23926(): Void {
-    }
 
-    @:generated public static function __anon_23929(): Void {
-    }
 
-    @:generated public static function __anon_23931(): Void {
-    }
 
-    @:generated public static function __anon_23933(): Void {
-    }
 
-    @:generated public static function __anon_23935(): Void {
-    }
 
-    @:generated public static function __anon_23936(): Void {
-    }
 
-    @:generated public static function __anon_23938(): Void {
-    }
 
-    @:generated public static function __anon_23940(): Void {
-    }
 
-    @:generated public static function __anon_23942(): Void {
-    }
 
-    @:generated public static function __anon_23944(): Void {
-    }
 
-    @:generated public static function __anon_23946(): Void {
-    }
 
-    @:generated public static function __anon_23948(): Void {
-    }
 
-    @:generated public static function __anon_23950(): Void {
-    }
 
-    @:generated public static function __anon_23952(): Void {
-    }
 
-    @:generated public static function __anon_23954(): Void {
-    }
 
-    @:generated public static function __anon_23956(): Void {
-    }
 
-    @:generated public static function __anon_23959(): Void {
-    }
 }

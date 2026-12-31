@@ -659,57 +659,7 @@ class Console extends h2d.Console {
         Main.ME.launchGame(LaunchMode.Debug(Main.ME.options.debug.resetUser == true, false, false), null, null);
     }
 
-    public static function __anon_36577(b: Int, t: Null<Int>, s: Null<Int>): Void {
-        if (pr.Game.ME == null) {
-            return;
-        }
-        var h: en.Hero = pr.Game.ME.hero;
-        h.inventory.removeAll("BrutalityUp");
-        var i: Int = 0;
-        var var10: Int = b - 1;
-        while (i < var10) {
-            i++;
-            h.inventory.add(tool.InventItem.fromItem("BrutalityUp", null));
-        }
-        if (s == null) {
-            s = b;
-        }
-        h.inventory.removeAll("SurvivalUp");
-        i = 0;
-        var var29: Int = cast(s, Int) - 1;
-        while (i < var29) {
-            i++;
-            h.inventory.add(tool.InventItem.fromItem("SurvivalUp", null));
-        }
-        if (t == null) {
-            t = b;
-        }
-        h.inventory.removeAll("TacticUp");
-        i = 0;
-        var var40: Int = cast(t, Int) - 1;
-        while (i < var40) {
-            i++;
-            h.inventory.add(tool.InventItem.fromItem("TacticUp", null));
-        }
-        h.computeTiers();
-        HUD.ME.setBrutalityTier(b);
-        HUD.ME.setTacticTier(cast(t, Int));
-        HUD.ME.setSurvivalTier(cast(s, Int));
-        h.onEquipedItemsChange();
-    }
 
-    public static function __anon_36579(arg0: __ClosureCtx_23782, maxLife: Int, best: Int, mid: Int): Void {
-        (switch (arg0) { case __ClosureCtx_23782.Ctx(__param, _): __param; }).log('T.$maxLife.$best.$mid (ups=${(maxLife + best + mid - 3)})', null);
-        var var70: String = "> B: avg~" + (Std.int(Const.scaleHeroLifeToTier((switch (arg0) { case __ClosureCtx_23782.Ctx(_, __param): __param; }), null, maxLife, best, mid) + Const.scaleHeroLifeToTier((switch (arg0) { case __ClosureCtx_23782.Ctx(_, __param): __param; }), null, maxLife, mid, best)) * 0.5) + " HP";
-        var color2: Int = (cast Data.tier.byId.get("Brutality") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
-        (switch (arg0) { case __ClosureCtx_23782.Ctx(__param, _): __param; }).log(var70, color2);
-        var var92: String = "> T: avg~" + (Std.int(Const.scaleHeroLifeToTier((switch (arg0) { case __ClosureCtx_23782.Ctx(_, __param): __param; }), null, best, maxLife, mid) + Const.scaleHeroLifeToTier((switch (arg0) { case __ClosureCtx_23782.Ctx(_, __param): __param; }), null, mid, maxLife, best)) * 0.5) + " HP";
-        var color3: Int = (cast Data.tier.byId.get("Tactic") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
-        (switch (arg0) { case __ClosureCtx_23782.Ctx(__param, _): __param; }).log(var92, color3);
-        var var119: String = "> S: avg~" + (Std.int(Const.scaleHeroLifeToTier((switch (arg0) { case __ClosureCtx_23782.Ctx(_, __param): __param; }), null, best, mid, maxLife) + Const.scaleHeroLifeToTier((switch (arg0) { case __ClosureCtx_23782.Ctx(_, __param): __param; }), null, mid, best, maxLife)) * 0.5) + " HP";
-        var color4: Int = (cast Data.tier.byId.get("Survival") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
-        (switch (arg0) { case __ClosureCtx_23782.Ctx(__param, _): __param; }).log(var119, color4);
-    }
 
     public static function __anon_36580(): Void {
         if (pr.Game.ME == null) {
@@ -741,16 +691,6 @@ class Console extends h2d.Console {
         h.set_targetable(!h._targetable);
     }
 
-    public static function __anon_36585(): Void {
-        for (p in Process.ALL) {
-            Sys.println('=> ${Std.string(p)} ${Std.string(Type.typeof(p))}');
-            if (Std.downcast(p, Confirmation) != null) {
-                p.destroyed = true;
-                Sys.println("Nuke " + Std.string(p));
-            }
-        }
-        Main.ME.transition(null, () -> new TitleScreen(null), true, null, null);
-    }
 
     public static function __anon_36587(): Void {
         if (Main.ME.user != null) {
@@ -758,55 +698,6 @@ class Console extends h2d.Console {
         }
     }
 
-    public static function __anon_36588(n: Int, t: Float): Void {
-        for (i in 0...n) {
-            var s: Float;
-            s = t + i * 0.1;
-            var name: String;
-            name = "testCooldown" + i;
-            var var16: pr.Game;
-            var16 = pr.Game.ME;
-            var hero2: en.Hero;
-            hero2 = var16.hero;
-            var heroCd: tool.Cooldown;
-            heroCd = var16.hero.cd;
-            var var30: Int;
-            var30 = -1639972864 | (i & 2097151);
-            var var32: pr.Game;
-            var32 = pr.Game.ME;
-            var hero3: en.Hero;
-            hero3 = var32.hero;
-            var heroCd2: tool.Cooldown;
-            heroCd2 = var32.hero.cd;
-            var baseFps2: Float;
-            baseFps2 = heroCd2.baseFps;
-            var var39: Float;
-            var39 = Math.ffloor(s * heroCd2.baseFps * 1000.0) / 1000.0;
-            var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
-            fastCheck2 = heroCd.fastCheck;
-            var get2: tool.Cooldown.ToolCdInst;
-            get2 = heroCd.fastCheck.get(var30);
-            if (get2 != null && var39 < get2.frames && false) {
-                continue;
-            }
-            if (var39 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    heroCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    heroCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var39;
-                } else {
-                    var cdInst: tool.Cooldown.ToolCdInst;
-                    cdInst = new tool.Cooldown.ToolCdInst(var30, var39);
-                    heroCd.fastCheck.set(var30, cdInst);
-                    heroCd.cdList.push(cdInst);
-                }
-            }
-        }
-    }
 
     public static function __anon_36589(n: String, s: Null<Float>, dur: Null<Int>): Void {
         if (pr.Game.ME == null) {

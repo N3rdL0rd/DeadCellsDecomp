@@ -1423,21 +1423,5 @@ class ForgeUnderground extends Process {
         this.cursor.alpha = 0.8 + var39;
     }
 
-    public static function __anon_36927(arg0: __ClosureCtx_23992, choiceReroll: hxd.Event): Void {
-        var currentIdx2: Int = (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).currentIdx;
-        if (currentIdx2 != (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).choices.indexOf((switch (arg0) { case __ClosureCtx_23992.Ctx(_, __param): __param; }), null)) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-        }
-        (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).currentIdx = (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).choices.indexOf((switch (arg0) { case __ClosureCtx_23992.Ctx(_, __param): __param; }), null);
-        (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).select(true, false);
-    }
 
-    public static function __anon_36933(arg0: __ClosureCtx_23992, choiceRefine: hxd.Event): Void {
-        var currentIdx2: Int = (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).currentIdx;
-        if (currentIdx2 != (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).choices.indexOf((switch (arg0) { case __ClosureCtx_23992.Ctx(_, __param): __param; }), null)) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-        }
-        (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).currentIdx = (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).choices.indexOf((switch (arg0) { case __ClosureCtx_23992.Ctx(_, __param): __param; }), null);
-        (switch (arg0) { case __ClosureCtx_23992.Ctx(__param, _): __param; }).select(true, false);
-    }
 }

@@ -328,15 +328,7 @@ class MobStatue extends Entity {
         return en.inter.MobStatue.__eclids;
     }
 
-    @:generated public static function __anon_24217(): Void {
-    }
 
-    @:generated public static function __anon_24219(): Void {
-    }
 
-    @:generated public static function __anon_24221(): Void {
-    }
 
-    @:generated public static function __anon_24222(): Void {
-    }
 }

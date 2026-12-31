@@ -4159,19 +4159,5 @@ class CollectorSpin extends Power {
         heroSignals.cleanSignal.remove(this.destroy);
     }
 
-    public static function __anon_33856(): { var i: Int; @:optional var max: Null<Int>; } {
-        var timeLeft: Float = pow.CollectorSpin.getTimeLeft();
-        var var2: Int;
-        if (timeLeft >= 0.0) {
-            var2 = Std.int(timeLeft);
-        } else {
-            var var8: Int = Std.int(timeLeft);
-            var2 = (timeLeft == var8 ? var8 : var8 - 1);
-        }
-        return { i: var2, max: null };
-    }
 
-    public static function __anon_33858(f: ((Int) -> Bool)): Bool {
-        return f(62);
-    }
 }

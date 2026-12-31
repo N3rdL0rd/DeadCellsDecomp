@@ -7783,7 +7783,4 @@ class StatsPanel extends Process {
         this.selection.alpha = 0.8 + var19;
     }
 
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
-        return cast(var0(), Float);
-    }
 }

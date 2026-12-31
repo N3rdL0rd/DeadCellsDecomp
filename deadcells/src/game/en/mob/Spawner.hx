@@ -6,10 +6,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 
-enum __ClosureCtx_14111 {
-    Ctx(arg0: en.Hero, arg1: en.mob.Spawner, arg2: tool.CPoint, arg3: Float, arg4: Int);
-}
-
 class Spawner extends en.Mob {
     public static var __eclids: Array<Int> = [44590, 32068, 38538];
     public var minPfWid: Int = 7;
@@ -556,14 +552,4 @@ class Spawner extends en.Mob {
         return en.mob.Spawner.__eclids;
     }
 
-    @:generated public static function __anon_28755(closest: __ClosureCtx_14111): Void {
-        var e: en.mob.Spawnling = new en.mob.Spawnling((switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; })._level, (switch (closest) { case __ClosureCtx_14111.Ctx(_, _, __param, _, _): __param; }).cx, (switch (closest) { case __ClosureCtx_14111.Ctx(_, _, __param, _, _): __param; }).cy, Std.int(((switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; }).brutalityTier + (switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; }).survivalTier + (switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; }).tacticTier) / 3.0), Std.int(((switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; }).brutalityTier + (switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; }).survivalTier + (switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; }).tacticTier) / 3.0));
-        e.init();
-        e.source = (switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; });
-        if ((switch (closest) { case __ClosureCtx_14111.Ctx(__param, _, _, _, _): __param; }) != null) {
-            e.addThreat((switch (closest) { case __ClosureCtx_14111.Ctx(__param, _, _, _, _): __param; }), 1.0);
-            e.lookAt((switch (closest) { case __ClosureCtx_14111.Ctx(__param, _, _, _, _): __param; }));
-        }
-        (switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; })._level.fx.slimeGround((switch (closest) { case __ClosureCtx_14111.Ctx(_, _, _, __param, _): __param; }), (switch (closest) { case __ClosureCtx_14111.Ctx(_, _, _, _, __param): __param; }), 16088594, 10634812, null);
-    }
 }

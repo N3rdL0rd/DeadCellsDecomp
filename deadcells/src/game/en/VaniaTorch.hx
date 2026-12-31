@@ -508,7 +508,4 @@ class VaniaTorch extends Entity {
         return en.VaniaTorch.__eclids;
     }
 
-    @:generated public static function __anon_21583(f: __ClosureCtx_8229): Void {
-        (switch (f) { case __ClosureCtx_8229.Ctx(__param, _, _, _): __param; })((switch (f) { case __ClosureCtx_8229.Ctx(_, __param, _, _): __param; }), (switch (f) { case __ClosureCtx_8229.Ctx(_, _, __param, _): __param; }), (switch (f) { case __ClosureCtx_8229.Ctx(_, _, _, __param): __param; }));
-    }
 }

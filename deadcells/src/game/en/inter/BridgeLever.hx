@@ -237,23 +237,9 @@ class BridgeLever extends en.Interactive {
         return BridgeLever.__eclids;
     }
 
-    @:generated public static function __anon_23383(): Void {
-    }
 
-    @:generated public static function __anon_23386(): Void {
-    }
 
-    @:generated public static function __anon_23389(): Void {
-    }
 
-    @:generated public static function __anon_23393(arg0: Viewport, var1: Dynamic): Void {
-        arg0.set_zoom(cast(var1, Float));
-    }
 
-    @:generated public static function __anon_23396(): Void {
-    }
 
-    @:generated public static function __anon_23401(arg0: Viewport, var1: Dynamic): Void {
-        arg0.set_zoom(cast(var1, Float));
-    }
 }

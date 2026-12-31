@@ -722,17 +722,5 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         return super.isActive() && 1.0 - this.cd._getRatio(721420288) < 0.8;
     }
 
-    public static function __anon_35992(arg0: en.Hero): Void {
-        if (arg0.cd.fastCheck.exists(377487360) && !arg0.cd.fastCheck.exists(494927872)) {
-            arg0._level.fx.tailLine(arg0, 44287, 0.6 * (0.1 + 0.9 * arg0.cd._getRatio(377487360)), 3.0, null);
-            return;
-        }
-    }
 
-    public static function __anon_35993(arg0: en.Hero): Void {
-        if (arg0.cd.fastCheck.exists(377487360) && !arg0.cd.fastCheck.exists(494927872)) {
-            arg0._level.fx.tailLine(arg0, 44287, 0.8 * (0.1 + 0.9 * arg0.cd._getRatio(377487360)), 3.0, null);
-            return;
-        }
-    }
 }

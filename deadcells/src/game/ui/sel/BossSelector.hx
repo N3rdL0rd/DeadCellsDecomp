@@ -16,10 +16,6 @@ import ui.ControlLabel;
 import ui.FlowBox;
 import ui.Text;
 
-enum __ClosureCtx_24732 {
-    Ctx(arg0: Array<Dynamic>, arg1: BossSelector);
-}
-
 class BossSelector extends GridSelector {
     public var separators: Array<HSprite>;
     public var toggleSwitch: Int;
@@ -691,19 +687,6 @@ class BossSelector extends GridSelector {
         return Lang.t.untranslated("");
     }
 
-    public static function __anon_37870(choosedBosses: __ClosureCtx_24732): Void {
-        (switch (choosedBosses) { case __ClosureCtx_24732.Ctx(_, __param): __param; }).close();
-        Audio.ME.stopMusic(cast 1);
-        (new UseBRDoor(pr.Game.ME.hero, (switch (choosedBosses) { case __ClosureCtx_24732.Ctx(_, __param): __param; }).parentDoor, __anon_37871)).onDisposeCb = function() {
-        Main.ME.writeSave();
-        tool.log.LogUtils.logInformation("Launch boss rush from door custom", cast { fileName: "src/ui/sel/BossSelector.hx", lineNumber: 389, className: "ui.sel.BossSelector", methodName: "confirm" });
-        Main.ME.launchGame(LaunchMode.NewBossRushGame(pr.Game.ME.data.cgData != null, tool.bossRush.BossRushModeLength.Short, tool.bossRush.BossRushModeDifficulty.Simple, cast (switch (choosedBosses) { case __ClosureCtx_24732.Ctx(__param, _): __param; })), null, null);
-    };
-    }
 
-    public static function __anon_37871(): Void {
-    }
 
-    public static function __anon_37873(): Void {
-    }
 }

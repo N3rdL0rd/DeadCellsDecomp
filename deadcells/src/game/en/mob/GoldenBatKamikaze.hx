@@ -89,11 +89,4 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
         return en.mob.GoldenBatKamikaze.__eclids;
     }
 
-    @:generated public static function __anon_27966(_arg: __ClosureCtx_13065, inf: Float): Void {
-        (switch (_arg) { case __ClosureCtx_13065.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
-        (switch (_arg) { case __ClosureCtx_13065.Ctx(_, _, __param): __param; })._level.viewport.shakeS(1.0, 1.0, 0.5);
-        en.mob.BatKamikazeTemplate.explode((switch (_arg) { case __ClosureCtx_13065.Ctx(_, _, __param): __param; }), (switch (_arg) { case __ClosureCtx_13065.Ctx(__param, _, _): __param; }));
-        (switch (_arg) { case __ClosureCtx_13065.Ctx(_, _, __param): __param; }).markAsSuicided();
-        (switch (_arg) { case __ClosureCtx_13065.Ctx(_, _, __param): __param; }).kill();
-    }
 }

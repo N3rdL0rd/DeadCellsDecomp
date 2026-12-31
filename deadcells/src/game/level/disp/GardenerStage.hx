@@ -785,10 +785,4 @@ class GardenerStage extends Cliff {
     public override function decorateLevel(): Void {
     }
 
-    public static function __anon_33011(a: Array<Float>, b: Array<Float>): Int {
-        if (a[1] < b[1]) {
-            return -1;
-        }
-        return (b[1] < a[1] ? 1 : 0);
-    }
 }

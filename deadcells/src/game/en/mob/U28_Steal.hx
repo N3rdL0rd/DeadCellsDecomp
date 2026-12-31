@@ -12,14 +12,6 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 
-enum __ClosureCtx_14288 {
-    Ctx(arg0: en.mob.U28_Steal, arg1: ((Float) -> Void));
-}
-
-enum __ClosureCtx_14290 {
-    Ctx(arg0: en.mob.U28_Steal, arg1: Rows.MobSkillRow);
-}
-
 class U28_Steal extends en.Mob {
     public static var __eclids: Array<Int> = [17725, 32068, 38538];
     public var jumpBack: OldSkill;
@@ -1185,16 +1177,5 @@ class U28_Steal extends en.Mob {
         return en.mob.U28_Steal.__eclids;
     }
 
-    @:generated public static function __anon_28865(arg0: __ClosureCtx_14288, teleJumpExec: Float): Void {
-        (switch (arg0) { case __ClosureCtx_14288.Ctx(__param, _): __param; }).cancelChain();
-        (switch (arg0) { case __ClosureCtx_14288.Ctx(__param, _): __param; }).spr.get_anim().play("teleportStart", null, null).stopOnLastFrame();
-        (switch (arg0) { case __ClosureCtx_14288.Ctx(_, __param): __param; })(teleJumpExec);
-    }
 
-    @:generated public static function __anon_28868(arg0: __ClosureCtx_14290, inf: Float): Void {
-        var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; }).cd;
-        cd2._setF(1744830464, (switch (arg0) { case __ClosureCtx_14290.Ctx(_, __param): __param; }).coolDown * (switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; }).cd.baseFps, false);
-        (switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; }).runSkl.playReleaseSfx(null, null);
-        (switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; })._level.fx.dispShockWave((switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; }).get_headX(), (switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; }).get_headY(), 24.0, cast 1, 0.15);
-    }
 }

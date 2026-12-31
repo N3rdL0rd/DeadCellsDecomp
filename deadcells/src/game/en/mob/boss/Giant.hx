@@ -25,22 +25,6 @@ enum __ClosureCtx_12071 {
     Ctx(arg0: ((Float, Float) -> Void), arg1: Float, arg2: Float);
 }
 
-enum __ClosureCtx_14883 {
-    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.boss.Giant);
-}
-
-enum __ClosureCtx_14905 {
-    Ctx(arg0: en.mob.boss.giant.Hand, arg1: Int, arg2: Float, arg3: en.mob.boss.Giant);
-}
-
-enum __ClosureCtx_14907 {
-    Ctx(arg0: HSprite, arg1: Int, arg2: Float, arg3: en.mob.boss.Giant);
-}
-
-enum __ClosureCtx_14909 {
-    Ctx(arg0: Bool, arg1: Int, arg2: HSprite, arg3: Array<Dynamic>, arg4: en.mob.boss.Giant);
-}
-
 class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public static var BREATHE_SPEED: Float = 0.04;
     @:generated public static var __eclids: Array<Int> = [3736, 44161, 32068, 38538];
@@ -1847,47 +1831,12 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return en.mob.boss.Giant.__eclids;
     }
 
-    @:generated public static function __anon_29550(inf: __ClosureCtx_14883, atk: Float): Void {
-        var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_14883.Ctx(_, _, __param): __param; }).cd;
-        var var5: Float = cast((switch (inf) { case __ClosureCtx_14883.Ctx(__param, _, _): __param; }).props.duration, Float);
-        var5 *= (switch (inf) { case __ClosureCtx_14883.Ctx(_, _, __param): __param; }).cd.baseFps;
-        cd2._setF(1077936128, var5, false);
-        (switch (inf) { case __ClosureCtx_14883.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
-        var e: Event = (switch (inf) { case __ClosureCtx_14883.Ctx(_, _, __param): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_giant_laser_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
-        e.holdWhile((switch (inf) { case __ClosureCtx_14883.Ctx(_, _, __param): __param; }).isLasering, true, 0.2, null);
-    }
 
-    @:generated public static function __anon_29555(f: __ClosureCtx_12071): Void {
-        (switch (f) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
-    }
 
-    @:generated public static function __anon_29556(f: __ClosureCtx_12071): Void {
-        (switch (f) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
-    }
 
-    @:generated public static function __anon_29565(hand: __ClosureCtx_14905): Void {
-        (switch (hand) { case __ClosureCtx_14905.Ctx(_, _, _, __param): __param; }).subColorBlink((switch (hand) { case __ClosureCtx_14905.Ctx(__param, _, _, _): __param; }).spr, (switch (hand) { case __ClosureCtx_14905.Ctx(_, __param, _, _): __param; }), 1.0, (switch (hand) { case __ClosureCtx_14905.Ctx(_, _, __param, _): __param; }));
-    }
 
-    @:generated public static function __anon_29566(hand: __ClosureCtx_14905): Void {
-        (switch (hand) { case __ClosureCtx_14905.Ctx(_, _, _, __param): __param; }).subColorBlink((switch (hand) { case __ClosureCtx_14905.Ctx(__param, _, _, _): __param; }).arm.bracelet, (switch (hand) { case __ClosureCtx_14905.Ctx(_, __param, _, _): __param; }), 1.0, (switch (hand) { case __ClosureCtx_14905.Ctx(_, _, __param, _): __param; }));
-    }
 
-    @:generated public static function __anon_29567(hand: __ClosureCtx_14905): Void {
-        (switch (hand) { case __ClosureCtx_14905.Ctx(_, _, _, __param): __param; }).subColorBlink((switch (hand) { case __ClosureCtx_14905.Ctx(__param, _, _, _): __param; }).arm.lower, (switch (hand) { case __ClosureCtx_14905.Ctx(_, __param, _, _): __param; }), 1.0, (switch (hand) { case __ClosureCtx_14905.Ctx(_, _, __param, _): __param; }));
-    }
 
-    @:generated public static function __anon_29568(hand: __ClosureCtx_14905): Void {
-        (switch (hand) { case __ClosureCtx_14905.Ctx(_, _, _, __param): __param; }).subColorBlink((switch (hand) { case __ClosureCtx_14905.Ctx(__param, _, _, _): __param; }).arm.upper, (switch (hand) { case __ClosureCtx_14905.Ctx(_, __param, _, _): __param; }), 1.0, (switch (hand) { case __ClosureCtx_14905.Ctx(_, _, __param, _): __param; }));
-    }
 
-    @:generated public static function __anon_29569(shoulder: __ClosureCtx_14907): Void {
-        (switch (shoulder) { case __ClosureCtx_14907.Ctx(_, _, _, __param): __param; }).subColorBlink((switch (shoulder) { case __ClosureCtx_14907.Ctx(__param, _, _, _): __param; }), (switch (shoulder) { case __ClosureCtx_14907.Ctx(_, __param, _, _): __param; }), 1.0, (switch (shoulder) { case __ClosureCtx_14907.Ctx(_, _, __param, _): __param; }));
-    }
 
-    @:generated public static function __anon_29570(right: __ClosureCtx_14909): Void {
-        (switch (right) { case __ClosureCtx_14909.Ctx(_, _, _, _, __param): __param; }).updateSlotsGfx((switch (right) { case __ClosureCtx_14909.Ctx(__param, _, _, _, _): __param; }), (switch (right) { case __ClosureCtx_14909.Ctx(_, __param, _, _, _): __param; }));
-        var pt: h2d.col.Point = (switch (right) { case __ClosureCtx_14909.Ctx(_, _, _, __param, _): __param; })[(switch (right) { case __ClosureCtx_14909.Ctx(_, __param, _, _, _): __param; }) - 1];
-        (switch (right) { case __ClosureCtx_14909.Ctx(_, _, _, _, __param): __param; }).fxSlot(pt, (switch (right) { case __ClosureCtx_14909.Ctx(_, _, __param, _, _): __param; }), 30, 1.0);
-    }
 }

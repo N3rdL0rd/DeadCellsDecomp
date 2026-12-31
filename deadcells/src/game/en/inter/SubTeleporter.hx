@@ -9,10 +9,6 @@ import ui.LightTip;
 import libs.Rand;
 import libs.data.GetText;
 
-enum __ClosureCtx_9503 {
-    Ctx(arg0: en.Hero, arg1: en.inter.SubTeleporter, arg2: { var isTeleporter: Bool; var pt: tool.CPoint; });
-}
-
 class SubTeleporter extends en.Interactive {
     public static var __eclids: Array<Int> = [46206, 47977, 38538];
     @:s public var targetRoomId: Int;
@@ -309,33 +305,5 @@ class SubTeleporter extends en.Interactive {
         return en.inter.SubTeleporter.__eclids;
     }
 
-    @:generated public static function __anon_23248(): Void {
-    }
 
-    @:generated public static function __anon_23250(by: __ClosureCtx_9503): Void {
-        if (!(switch (by) { case __ClosureCtx_9503.Ctx(_, _, __param): __param; }).isTeleporter) {
-            for (e in (cast pr.Level.inlineL41((switch (by) { case __ClosureCtx_9503.Ctx(_, __param, _): __param; })._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-                var var14: Float;
-                if (e == null) {
-                    var14 = 99999.0;
-                } else {
-                    var var27: Float;
-                    if (e == null) {
-                        var27 = 99999.0;
-                    } else {
-                        var var35: Float;
-                        var35 = (switch (by) { case __ClosureCtx_9503.Ctx(__param, _, _): __param; }).cx + (switch (by) { case __ClosureCtx_9503.Ctx(__param, _, _): __param; }).xr - (e.cx + e.xr);
-                        var var51: Float;
-                        var51 = (switch (by) { case __ClosureCtx_9503.Ctx(__param, _, _): __param; }).cy + (switch (by) { case __ClosureCtx_9503.Ctx(__param, _, _): __param; }).yr - 0.020833333333333332 * (switch (by) { case __ClosureCtx_9503.Ctx(__param, _, _): __param; }).hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
-                        var27 = var35 * var35 + var51 * var51;
-                    }
-                    var14 = Math.sqrt(var27);
-                }
-                if (var14 <= 8.0) {
-                    e.setAffectS(9, 2.0);
-                }
-            }
-            (switch (by) { case __ClosureCtx_9503.Ctx(__param, _, _): __param; }).setAffectS(28, 3.0);
-        }
-    }
 }

@@ -3,10 +3,6 @@ package tool.weap;
 
 import en.bu.BleedAxeBullet;
 
-enum __ClosureCtx_22738 {
-    Ctx(arg0: Rows.ItemRow2, arg1: en.Bullet, arg2: tool.weap.BleedAxeWeapon);
-}
-
 class BleedAxeWeapon extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
@@ -92,21 +88,4 @@ class BleedAxeWeapon extends tool.Cooldown.Weapon {
         return false;
     }
 
-    public static function __anon_36166(inf: __ClosureCtx_22738, b: Entity, this_: tool.atk.AttackData): Void {
-        if (this_.isSuccess()) {
-            var fx2: Fx = (switch (inf) { case __ClosureCtx_22738.Ctx(_, _, __param): __param; }).owner._level.fx;
-            var var27: Float = b.cx + b.xr;
-            var var11: Float = (switch (inf) { case __ClosureCtx_22738.Ctx(_, __param, _): __param; }).cy;
-            var11 += (switch (inf) { case __ClosureCtx_22738.Ctx(_, __param, _): __param; }).yr;
-            var11 *= 24.0;
-            var11 -= (switch (inf) { case __ClosureCtx_22738.Ctx(_, __param, _): __param; }).hei * 0.5;
-            fx2.bloodHitFree(var27 * 24.0, var11, (switch (inf) { case __ClosureCtx_22738.Ctx(_, __param, _): __param; }).dir);
-            b.bump((switch (inf) { case __ClosureCtx_22738.Ctx(_, __param, _): __param; }).dir * cast((switch (inf) { case __ClosureCtx_22738.Ctx(_, _, __param): __param; }).get_curSkillInf().props.bump, Float), 0.0, null);
-            b.setAffectS(8, cast((switch (inf) { case __ClosureCtx_22738.Ctx(_, _, __param): __param; }).get_curSkillInf().props.duration, Float) * b.getDiminishingFactor(23, 1, 5, null));
-            var propsDuration: Float = cast((switch (inf) { case __ClosureCtx_22738.Ctx(__param, _, _): __param; }).props.duration, Float);
-            var11 = Const.scaleHeroValueToTier((switch (inf) { case __ClosureCtx_22738.Ctx(__param, _, _): __param; }).props.dps, (switch (inf) { case __ClosureCtx_22738.Ctx(_, _, __param): __param; }).owner.getRelevantTierFor((switch (inf) { case __ClosureCtx_22738.Ctx(_, _, __param): __param; }).item));
-            var11 *= 1.0 + (switch (inf) { case __ClosureCtx_22738.Ctx(_, _, __param): __param; }).item.getDamageBonus();
-            b.setAffectS(89, propsDuration, var11, null);
-        }
-    }
 }

@@ -35,10 +35,6 @@ import shader.GradientMap;
 import shader.NormalMap;
 import shader.ReflectIgnored;
 
-enum __ClosureCtx_17552 {
-    Ctx(arg0: ParallaxGroup, arg1: Array<Dynamic>, arg2: Rows.LevelParallaxRow, arg3: LevelDisp);
-}
-
 class LevelDisp extends Process {
     public var lmap: LevelMap;
     public var level: pr.Level;
@@ -3276,22 +3272,9 @@ class LevelDisp extends Process {
         }
     }
 
-    public static function __anon_31534(p: __ClosureCtx_17552, tiles: Float, inf: Null<Float>, this_: Int): Void {
-        (switch (p) { case __ClosureCtx_17552.Ctx(__param, _, _, _): __param; }).vfill(cast (switch (p) { case __ClosureCtx_17552.Ctx(_, __param, _, _): __param; }), tiles, inf, null, null, (switch (p) { case __ClosureCtx_17552.Ctx(_, _, _, __param): __param; }).rng.random, null, 0.0, (switch (p) { case __ClosureCtx_17552.Ctx(_, _, __param, _): __param; }).fill.scrollY);
-    }
 
-    public static function __anon_31563(): Void {
-    }
 
-    public static function __anon_31565(): Void {
-    }
 
-    public static function __anon_31568(): Void {
-    }
 
-    public static function __anon_31571(): Void {
-    }
 
-    public static function __anon_31574(): Void {
-    }
 }

@@ -24,10 +24,6 @@ import light.Scatterer;
 import shader.GlowKey;
 import shader.LScatContrib;
 
-enum __ClosureCtx_18412 {
-    Ctx(arg0: Cavern, arg1: Array<Dynamic>, arg2: ParallaxLayer);
-}
-
 class Cavern extends BiomeDisp {
     public var biome: String;
     public var groundFoliageDeck: RandDeck;
@@ -819,15 +815,6 @@ class Cavern extends BiomeDisp {
         e.blendMode = h2d.BlendMode.Add;
     }
 
-    public static function __anon_32779(arg0: Cavern, __cx1: Array<Dynamic>, __cx2: ParallaxLayer, tilesA: ParallaxElement, l: Int): Void {
-        __cx2.vfill(cast __cx1, tilesA.px, tilesA.py, null, null, arg0.rng.random, null);
-    }
 
-    public static function __anon_32780(arg0: Cavern, __cx1: Array<Dynamic>, __cx2: ParallaxLayer, tilesB: ParallaxElement, l: Int): Void {
-        __cx2.vfill(cast __cx1, tilesB.px, tilesB.py, null, null, arg0.rng.random, null);
-    }
 
-    public static function __anon_32781(arg0: Cavern, __cx1: Array<Dynamic>, __cx2: ParallaxLayer, tilesC: ParallaxElement, l: Int): Void {
-        __cx2.vfill(cast __cx1, tilesC.px, tilesC.py, null, null, arg0.rng.random, null);
-    }
 }

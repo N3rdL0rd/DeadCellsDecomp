@@ -9,10 +9,6 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.misc.Bresenham;
 
-enum __ClosureCtx_12538 {
-    Ctx(arg0: Rows.MobSkillRow, arg1: en.mob.BootlegBowman);
-}
-
 class BootlegBowman extends en.mob.BootlegBase {
     @:generated public static var __eclids: Array<Int> = [14634, 16926, 32068, 38538];
 
@@ -795,96 +791,4 @@ class BootlegBowman extends en.mob.BootlegBase {
         return en.mob.BootlegBowman.__eclids;
     }
 
-    @:generated public static function __anon_27580(inf: __ClosureCtx_12538, this_: Float): Void {
-        (switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }).bowAtk.playReleaseSfx(null, null);
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }), (switch (inf) { case __ClosureCtx_12538.Ctx(__param, _): __param; }).power, null);
-        var bCx: Int;
-        a.onHit = function(this_: Entity, f: Entity) {
-        var fCd: tool.Cooldown = f.cd;
-        var bCx: Int = 1690304512 | ((switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }).__uid & 2097151);
-        fCd._setF(bCx, f.cd.baseFps, false);
-    };
-        var ang: Float = ((switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }).dir == 1 ? 0.0 : 3.14);
-        var var40: Int = ((switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }).elite ? 2 : 1);
-        for (i in 0...var40) {
-            var var41: Null<Float>;
-            var41 = 0.5;
-            if (var41 == null) {
-                var41 = 1.0;
-            }
-            var b: en.Bullet;
-            b = new en.Bullet((switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }), a, ang, var41, "smallArrow");
-            b.init();
-            bCx = b.cx;
-            var bCx2: Float;
-            bCx2 = b.cx;
-            var bXr: Float;
-            bXr = b.xr;
-            var var46: Float;
-            var46 = bCx2 + b.xr;
-            var bCy: Int;
-            bCy = b.cy;
-            var bCy2: Float;
-            bCy2 = b.cy;
-            var bYr: Float;
-            bYr = b.yr;
-            var var53: Float;
-            var53 = (bCy2 + b.yr) * 24.0;
-            var bHei: Float;
-            bHei = b.hei;
-            b.setPosPixel(var46 * 24.0, var53 - b.hei * 0.5 + i * 22);
-            var var60: en.mob.BootlegBowman;
-            var60 = (switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; });
-            var var30: pr.Level;
-            var30 = var60._level;
-            var fx2: Fx;
-            fx2 = var60._level.fx;
-            var bCx3: Int;
-            bCx3 = b.cx;
-            var bCx4: Float;
-            bCx4 = b.cx;
-            var bXr2: Float;
-            bXr2 = b.xr;
-            var var65: Float;
-            var65 = bCx4 + b.xr;
-            var bCy3: Int;
-            bCy3 = b.cy;
-            var bCy4: Float;
-            bCy4 = b.cy;
-            var bYr2: Float;
-            bYr2 = b.yr;
-            var var71: Float;
-            var71 = bCy4 + b.yr;
-            var bHei2: Float;
-            bHei2 = b.hei;
-            var var76: Float;
-            var76 = b.hei * 0.5;
-            var var78: en.mob.BootlegBowman;
-            var78 = (switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; });
-            var dir2: Int;
-            dir2 = var78.dir;
-            fx2.playAnimOld("shot", var65 * 24.0, var71 * 24.0 - var76, var78.dir, null, null, null);
-            b.maxDist = (cast 11) * 2.0 * 24.0;
-            b.tail = en.BulletTail.Line(16711680, 1.0, null);
-            b.sprScaleX = b.sprScaleY = 1.0;
-            b.canHit = (this_) -> !this_.cd.fastCheck.exists(1690304512 | ((switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }).__uid & 2097151));
-            var var92: en.mob.BootlegBowman;
-            var92 = (switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; });
-            var var93: pr.Level;
-            var93 = var92._level;
-            var fx3: Fx;
-            fx3 = var92._level.fx;
-            var shootX: Float;
-            shootX = (switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }).get_shootX();
-            var shootY: Float;
-            shootY = (switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }).get_shootY();
-            var bBdy: Float;
-            bBdy = b.bdy;
-            var var101: Float;
-            var101 = b.dy + b.bdy;
-            var bBdx: Float;
-            bBdx = b.bdx;
-            fx3.shoot(shootX, shootY, Math.atan2(var101, b.dx + b.bdx), 16711680);
-        }
-    }
 }

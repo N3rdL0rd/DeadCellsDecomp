@@ -15,10 +15,6 @@ import ui.UIBox;
 import ui.hud.Skill;
 import ui.icon.Icon;
 
-enum __ClosureCtx_23891 {
-    Ctx(arg0: CustomItemChooser, arg1: h2d.Drawable);
-}
-
 class CustomItemChooser extends Process {
     public var blackBG: HSprite;
     public var controller: tool.Controller.ControllerAccess;
@@ -6611,9 +6607,4 @@ class CustomItemChooser extends Process {
         this.selectionSG.alpha = var170;
     }
 
-    public static function __anon_36763(arg0: __ClosureCtx_23891): Void {
-        var pixelScale: Float = (switch (arg0) { case __ClosureCtx_23891.Ctx(__param, _): __param; }).get_pixelScale();
-        (switch (arg0) { case __ClosureCtx_23891.Ctx(_, __param): __param; }).scaleX = pixelScale;
-        (switch (arg0) { case __ClosureCtx_23891.Ctx(_, __param): __param; }).scaleY = pixelScale;
-    }
 }

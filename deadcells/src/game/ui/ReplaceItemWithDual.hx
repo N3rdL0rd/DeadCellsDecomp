@@ -1524,40 +1524,5 @@ class ReplaceItemWithDual extends Process {
         arrowRight2.y = this.niDesc.y + (this.niDesc.hei >> 1);
     }
 
-    public static function __anon_37456(arg0: __ClosureCtx_24252, circleLeft: Pkg_libs_Process): Void {
-        var var2: HSprite = (switch (arg0) { case __ClosureCtx_24252.Ctx(_, __param, _): __param; });
-        var2.alpha -= 0.075 * (switch (arg0) { case __ClosureCtx_24252.Ctx(__param, _, _): __param; }).tmod;
-        var var11: HSprite = (switch (arg0) { case __ClosureCtx_24252.Ctx(_, _, __param): __param; });
-        var11.alpha -= 0.075 * (switch (arg0) { case __ClosureCtx_24252.Ctx(__param, _, _): __param; }).tmod;
-        var var18: HSprite = (switch (arg0) { case __ClosureCtx_24252.Ctx(_, __param, _): __param; });
-        var var24: Float = var18.scaleX + 0.1 * (switch (arg0) { case __ClosureCtx_24252.Ctx(__param, _, _): __param; }).tmod;
-        var18.scaleX = var24;
-        var var25: HSprite = (switch (arg0) { case __ClosureCtx_24252.Ctx(_, __param, _): __param; });
-        var var31: Float = var25.scaleY + 0.1 * (switch (arg0) { case __ClosureCtx_24252.Ctx(__param, _, _): __param; }).tmod;
-        var25.scaleY = var31;
-        var var33: HSprite = (switch (arg0) { case __ClosureCtx_24252.Ctx(_, _, __param): __param; });
-        var var39: Float = var33.scaleX + 0.1 * (switch (arg0) { case __ClosureCtx_24252.Ctx(__param, _, _): __param; }).tmod;
-        var33.scaleX = var39;
-        var var41: HSprite = (switch (arg0) { case __ClosureCtx_24252.Ctx(_, _, __param): __param; });
-        var var47: Float = var41.scaleY + 0.1 * (switch (arg0) { case __ClosureCtx_24252.Ctx(__param, _, _): __param; }).tmod;
-        var41.scaleY = var47;
-        var alpha2: Float = (switch (arg0) { case __ClosureCtx_24252.Ctx(_, __param, _): __param; }).alpha;
-        if (!(0.0 >= alpha2)) {
-            var alpha3: Float = (switch (arg0) { case __ClosureCtx_24252.Ctx(_, _, __param): __param; }).alpha;
-            if (alpha3 <= 0.0) {
-                circleLeft.destroyed = true;
-            }
-        } else {
-            circleLeft.destroyed = true;
-        }
-    }
 
-    public static function __anon_37457(cp: __ClosureCtx_24242, circleLeft: Pkg_libs_Process): Void {
-        if ((switch (cp) { case __ClosureCtx_24242.Ctx(__param, _): __param; }) != null && (switch (cp) { case __ClosureCtx_24242.Ctx(__param, _): __param; }).parent != null) {
-            (switch (cp) { case __ClosureCtx_24242.Ctx(__param, _): __param; }).parent.removeChild((switch (cp) { case __ClosureCtx_24242.Ctx(__param, _): __param; }));
-        }
-        if ((switch (cp) { case __ClosureCtx_24242.Ctx(_, __param): __param; }) != null && (switch (cp) { case __ClosureCtx_24242.Ctx(_, __param): __param; }).parent != null) {
-            (switch (cp) { case __ClosureCtx_24242.Ctx(_, __param): __param; }).parent.removeChild((switch (cp) { case __ClosureCtx_24242.Ctx(_, __param): __param; }));
-        }
-    }
 }

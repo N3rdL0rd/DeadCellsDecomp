@@ -24,10 +24,6 @@ import libs.misc.Lib;
 import shader.Foggy;
 import shader.ReflectIgnored;
 
-enum __ClosureCtx_18616 {
-    Ctx(arg0: Int, arg1: Int, arg2: Int, arg3: Int, arg4: DookuCastle);
-}
-
 class DookuCastle extends BiomeDisp {
     public var maxParallaxY: Int;
     public var animatedPaintingsDeck: RandDeck;
@@ -1520,8 +1516,4 @@ class DookuCastle extends BiomeDisp {
         return group;
     }
 
-    public static function __anon_32992(xmin: __ClosureCtx_18616): { var xmax: Int; var xmin: Int; var ymax: Int; var ymin: Int; } {
-        (switch (xmin) { case __ClosureCtx_18616.Ctx(_, _, _, _, __param): __param; }).bigRoomsBounds.push({ xmin: (switch (xmin) { case __ClosureCtx_18616.Ctx(__param, _, _, _, _): __param; }), xmax: (switch (xmin) { case __ClosureCtx_18616.Ctx(_, __param, _, _, _): __param; }), ymin: (switch (xmin) { case __ClosureCtx_18616.Ctx(_, _, __param, _, _): __param; }), ymax: (switch (xmin) { case __ClosureCtx_18616.Ctx(_, _, _, __param, _): __param; }) });
-        return (switch (xmin) { case __ClosureCtx_18616.Ctx(_, _, _, _, __param): __param; }).bigRoomsBounds[(switch (xmin) { case __ClosureCtx_18616.Ctx(_, _, _, _, __param): __param; }).bigRoomsBounds.length - 1];
-    }
 }

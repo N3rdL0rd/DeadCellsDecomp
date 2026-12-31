@@ -4,10 +4,6 @@ package level;
 import libs.Rand;
 import libs.RandList;
 
-enum __ClosureCtx_17724 {
-    Ctx(arg0: tool.InventItem, arg1: Int, arg2: ItemGen);
-}
-
 class ItemGen {
     public var affixes: RandList;
     public var seed: Int;
@@ -254,13 +250,4 @@ class ItemGen {
         return true;
     }
 
-    public static function __anon_31626(i: tool.InventItem, __cx1: Int, __cx2: ItemGen, g: Rows.AffixRow): Bool {
-        if (g.group == __cx1 && i.canReceiveAffix(g.id)) {
-            if (__cx2.isScoringMode) {
-                return !cast(g.commonProps.notInScoring, Bool);
-            }
-            return true;
-        }
-        return false;
-    }
 }

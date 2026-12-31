@@ -780,40 +780,4 @@ class Mage360 extends en.Mob {
         return en.mob.Mage360.__eclids;
     }
 
-    @:generated public static function __anon_28230(shootAng: __ClosureCtx_13405, inf: Float): Void {
-        (switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, __param, _): __param; }).playReleaseSfx(null, null);
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, _, __param): __param; }), (switch (shootAng) { case __ClosureCtx_13405.Ctx(_, __param, _, _): __param; }).power, null);
-        var magicBall: en.bu.MagicBall = new en.bu.MagicBall((switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, _, __param): __param; }), a, cast((switch (shootAng) { case __ClosureCtx_13405.Ctx(__param, _, _, _): __param; })[0], Float), cast((switch (shootAng) { case __ClosureCtx_13405.Ctx(_, __param, _, _): __param; }).props.speed, Float), 7819992);
-        magicBall.init();
-        (switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, _, __param): __param; })._level.fx.playAnimOld("shot", (magicBall.cx + magicBall.xr) * 24.0, (magicBall.cy + magicBall.yr) * 24.0 - magicBall.hei * 0.5, (switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, _, __param): __param; }).dir, null, null, null);
-        magicBall.maxDist = (cast 11) * 1.5 * 24.0;
-        magicBall.tail = en.BulletTail.Line(7819992, 1.0, null);
-        var spr2: HSprite = magicBall.spr;
-        spr2.scaleX = 1.0;
-        spr2.scaleY = 1.0;
-        magicBall.ignoreWalls = true;
-        (switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, _, __param): __param; })._level.fx.shoot((switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, _, __param): __param; }).get_shootX(), (switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, _, __param): __param; }).get_shootY(), cast((switch (shootAng) { case __ClosureCtx_13405.Ctx(__param, _, _, _): __param; })[0], Float), 7819992);
-        var leftHandOrb2: HSpriteBE = (switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, _, __param): __param; }).leftHandOrb;
-        if (leftHandOrb2._animManager == null) {
-            leftHandOrb2._animManager = new AnimManager(leftHandOrb2);
-            if (leftHandOrb2.batch != null) {
-                leftHandOrb2.batch.hasUpdate = true;
-            }
-            if (leftHandOrb2.onAnimManAlloc != null) {
-                leftHandOrb2.onAnimManAlloc(leftHandOrb2._animManager);
-            }
-        }
-        leftHandOrb2._animManager.play("fxMagicOrb", null, null).loop(null);
-        var rightHandOrb2: HSpriteBE = (switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, _, __param): __param; }).rightHandOrb;
-        if (rightHandOrb2._animManager == null) {
-            rightHandOrb2._animManager = new AnimManager(rightHandOrb2);
-            if (rightHandOrb2.batch != null) {
-                rightHandOrb2.batch.hasUpdate = true;
-            }
-            if (rightHandOrb2.onAnimManAlloc != null) {
-                rightHandOrb2.onAnimManAlloc(rightHandOrb2._animManager);
-            }
-        }
-        rightHandOrb2._animManager.play("fxMagicOrb", null, null).loop(null);
-    }
 }

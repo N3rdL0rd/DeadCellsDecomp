@@ -8,10 +8,6 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-enum __ClosureCtx_22903 {
-    Ctx(arg0: ((en.Bullet, Float, ?Null<Int>) -> Void), arg1: en.Bullet);
-}
-
 class HydraSpell extends tool.Cooldown.Weapon {
     public var fxCircle: HSprite;
     public var lastFxCircle: HSprite;
@@ -184,19 +180,6 @@ class HydraSpell extends tool.Cooldown.Weapon {
         }
     }
 
-    public static function __anon_36196(f: __ClosureCtx_22903): Void {
-        var var2: ((en.Bullet, Float, ?Null<Int>) -> Void) = (switch (f) { case __ClosureCtx_22903.Ctx(__param, _): __param; });
-        var var3: en.Bullet = (switch (f) { case __ClosureCtx_22903.Ctx(_, __param): __param; });
-        var var5: Int = 13369344;
-        var var6: hl.Ref<Int> = new hl.Ref(var5);
-        var2(var3, 2.0, var5);
-    }
 
-    public static function __anon_36197(f: __ClosureCtx_22903): Void {
-        (switch (f) { case __ClosureCtx_22903.Ctx(__param, _): __param; })((switch (f) { case __ClosureCtx_22903.Ctx(_, __param): __param; }), 1.3);
-    }
 
-    public static function __anon_36198(f: __ClosureCtx_22903): Void {
-        (switch (f) { case __ClosureCtx_22903.Ctx(__param, _): __param; })((switch (f) { case __ClosureCtx_22903.Ctx(_, __param): __param; }), 1.0);
-    }
 }

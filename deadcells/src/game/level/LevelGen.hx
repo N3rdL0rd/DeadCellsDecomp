@@ -24,10 +24,6 @@ import level.gen.mapgenerator.DookuCastleMapGenerator;
 import level.gen.mapgenerator.TumulusMapGenerator;
 import libs.Rand;
 
-enum __ClosureCtx_17779 {
-    Ctx(arg0: Int, arg1: { var maps: Array<{ var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }>; var score: Int; var stack: Array<RoomNode>; var tplRepeat: Int; var valid: Bool; }, arg2: Array<Dynamic>);
-}
-
 class LevelGen {
     public static var GENMAP_TRY: Int = 5;
 
@@ -271,8 +267,6 @@ class LevelGen {
         return map;
     }
 
-    public static function __anon_31740(): Void {
-    }
 
 }
 

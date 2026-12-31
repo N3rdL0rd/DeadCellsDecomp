@@ -21,10 +21,6 @@ import ui.TierSelect.TierInfo as Pkg_ui_TierSelect_TierInfo;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import libs.Cooldown.__ClosureCtx_24360;
-enum __ClosureCtx_24352 {
-    Ctx(arg0: Int, arg1: Float, arg2: Array<Float>, arg3: Array<Int>, arg4: Array<Int>, arg5: Array<Float>, arg6: TierInfo);
-}
-
 class TierInfo {
     public var hero: en.Hero;
     public var wrapper: h2d.Layers;
@@ -2431,25 +2427,6 @@ class TierInfo {
         }
     }
 
-    public static function __anon_37607(baseLife: __ClosureCtx_24352, scaleFactor: Int, totalScale: Int, scaledLife: Int, lifeDelta: Int): Void {
-        var var25: Float = 100.0 * (Math.pow((switch (baseLife) { case __ClosureCtx_24352.Ctx(_, __param, _, _, _, _, _): __param; }), scaleFactor) - 1.0);
-        var var7: Int = Std.int((var25 > 0.0 ? var25 + 0.5 : (var25 < 0.0 ? var25 - 0.5 : 0.0)));
-        var var10: Array<Float> = (switch (baseLife) { case __ClosureCtx_24352.Ctx(_, _, __param, _, _, _, _): __param; });
-        var10[0] = var7;
-        var heroInventory: tool.Inventory = (switch (baseLife) { case __ClosureCtx_24352.Ctx(_, _, _, _, _, _, __param): __param; }).hero.inventory;
-        var var38: Int = (switch (baseLife) { case __ClosureCtx_24352.Ctx(_, _, _, _, _, _, __param): __param; }).get_brutTier() + totalScale;
-        var var41: Int = (switch (baseLife) { case __ClosureCtx_24352.Ctx(_, _, _, _, _, _, __param): __param; }).get_tactTier() + scaledLife;
-        var survTier: Int = (switch (baseLife) { case __ClosureCtx_24352.Ctx(_, _, _, _, _, _, __param): __param; }).get_survTier();
-        var scaleHeroLifeToTier2: Int = Const.scaleHeroLifeToTier(cast 100, heroInventory, var38, var41, survTier + lifeDelta);
-        var var19: Array<Int> = (switch (baseLife) { case __ClosureCtx_24352.Ctx(_, _, _, __param, _, _, _): __param; });
-        var19[0] = scaleHeroLifeToTier2;
-        var var49: Array<Int> = (switch (baseLife) { case __ClosureCtx_24352.Ctx(_, _, _, _, __param, _, _): __param; });
-        var49[0] = (switch (baseLife) { case __ClosureCtx_24352.Ctx(_, _, _, __param, _, _, _): __param; })[0] - (switch (baseLife) { case __ClosureCtx_24352.Ctx(__param, _, _, _, _, _, _): __param; });
-        var var75: Float = 100 * (switch (baseLife) { case __ClosureCtx_24352.Ctx(_, _, _, _, __param, _, _): __param; })[0] / (switch (baseLife) { case __ClosureCtx_24352.Ctx(__param, _, _, _, _, _, _): __param; });
-        var var80: Int = Std.int((var75 > 0.0 ? var75 + 0.5 : (var75 < 0.0 ? var75 - 0.5 : 0.0)));
-        var var81: Array<Float> = (switch (baseLife) { case __ClosureCtx_24352.Ctx(_, _, _, _, _, __param, _): __param; });
-        var81[0] = var80;
-    }
 }
 
 class TierSelect extends Process {
@@ -3591,104 +3568,4 @@ class TierSelect extends Process {
         }
     }
 
-    public static function __anon_37610(hasBr: __ClosureCtx_24360): Void {
-        var var17: String;
-        var var26: Bool;
-        (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).fTier.removeChildren();
-        var fTier3: h2d.Flow = (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).fTier;
-        var fTier2: h2d.Flow = (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).fTier;
-        var var42: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_windowWid") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-        if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_windowWid";
-        }
-        var var45: Float = var42 * (cast(v02, Float) * 0.01);
-        var iiKind: tool.InventItemKind = (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).ii.kind;
-        switch (iiKind) {
-            case Weapon(enumParam128):
-                var17 = enumParam128;
-            case Active(enumParam129):
-                var17 = enumParam129;
-            case Talisman(enumParam130):
-                var17 = enumParam130;
-            case BagItem(enumParam131):
-                var17 = enumParam131;
-            case __D_Passive:
-                var17 = null;
-            case Consumable(enumParam132):
-                var17 = enumParam132;
-            case PreciousLoot(enumParam133):
-                var17 = enumParam133;
-            case Meta(enumParam134):
-                var17 = enumParam134;
-            case Perk(enumParam135):
-                var17 = enumParam135;
-            case Skin(enumParam136):
-                var17 = enumParam136;
-            case Head(enumParam137):
-                var17 = enumParam137;
-            case Aspect(enumParam138):
-                var17 = enumParam138;
-            case BossRushStatueUnlock(enumParam139):
-                var17 = enumParam139;
-        }
-        var var24: String = "AnyUp";
-        if (var17 != "AnyUp") {
-            var iiKind2: tool.InventItemKind = (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).ii.kind;
-            switch (iiKind2) {
-                case Weapon(enumParam140):
-                    var24 = enumParam140;
-                case Active(enumParam141):
-                    var24 = enumParam141;
-                case Talisman(enumParam142):
-                    var24 = enumParam142;
-                case BagItem(enumParam143):
-                    var24 = enumParam143;
-                case __D_Passive:
-                    var24 = null;
-                case Consumable(enumParam144):
-                    var24 = enumParam144;
-                case PreciousLoot(enumParam145):
-                    var24 = enumParam145;
-                case Meta(enumParam146):
-                    var24 = enumParam146;
-                case Perk(enumParam147):
-                    var24 = enumParam147;
-                case Skin(enumParam148):
-                    var24 = enumParam148;
-                case Head(enumParam149):
-                    var24 = enumParam149;
-                case Aspect(enumParam150):
-                    var24 = enumParam150;
-                case BossRushStatueUnlock(enumParam151):
-                    var24 = enumParam151;
-            }
-            var26 = var24 == "QuarterUp";
-        } else {
-            var26 = true;
-        }
-        fTier3.set_minWidth(fTier2.set_maxWidth(Std.int(var45 * (var26 ? 1.0 : 0.6666666666666666))));
-        (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).fTier.set_horizontalSpacing(Std.int((switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).get_pixelScale() * 5.0));
-        (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).tiers = ([] : Array<Pkg_ui_TierSelect_TierInfo>);
-        if ((switch (hasBr) { case __ClosureCtx_24360.Ctx(__param, _, _, _): __param; })) {
-            var tiersWid: Int = (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).get_tiersWid();
-            var tiersHei: Int = (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).get_tiersHei();
-            var fromItem2: tool.InventItem = tool.InventItem.fromItem("BrutalityUp", null);
-            (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).addTier(tiersWid, tiersHei, fromItem2, "Brutality");
-        }
-        if ((switch (hasBr) { case __ClosureCtx_24360.Ctx(_, __param, _, _): __param; })) {
-            var tiersWid2: Int = (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).get_tiersWid();
-            var tiersHei2: Int = (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).get_tiersHei();
-            var fromItem3: tool.InventItem = tool.InventItem.fromItem("TacticUp", null);
-            (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).addTier(tiersWid2, tiersHei2, fromItem3, "Tactic");
-        }
-        if ((switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, __param, _): __param; })) {
-            var tiersWid3: Int = (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).get_tiersWid();
-            var tiersHei3: Int = (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).get_tiersHei();
-            var fromItem4: tool.InventItem = tool.InventItem.fromItem("SurvivalUp", null);
-            (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).addTier(tiersWid3, tiersHei3, fromItem4, "Survival");
-        }
-        (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).fTier.addChild((switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).selection);
-        (switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).fTier.getProperties((switch (hasBr) { case __ClosureCtx_24360.Ctx(_, _, _, __param): __param; }).selection).set_isAbsolute(true);
-    }
 }

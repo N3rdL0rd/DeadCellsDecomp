@@ -811,67 +811,22 @@ class Tailor extends en.inter.Npc {
         return en.inter.npc.Tailor.__eclids;
     }
 
-    @:generated public static function __anon_26309(): Void {
-    }
 
-    @:generated public static function __anon_26312(gc: __ClosureCtx_11443): Void {
-        (switch (gc) { case __ClosureCtx_11443.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_11443.Ctx(_, __param): __param; })._level.viewport.track((switch (gc) { case __ClosureCtx_11443.Ctx(_, __param): __param; }), null), 300, null);
-    }
 
-    @:generated public static function __anon_26314(gc: __ClosureCtx_11443): Void {
-        (switch (gc) { case __ClosureCtx_11443.Ctx(__param, _): __param; }).cm.__addParallel(function() {
-        var var10: String = GetText.inlineL113(Lang.t, "Et bah c'est pas trop tôt !", null);
-        (switch (gc) { case __ClosureCtx_11443.Ctx(_, __param): __param; }).say(var10, null, null, null);
-    }, 300, null);
-    }
 
-    @:generated public static function __anon_26316(): Void {
-    }
 
-    @:generated public static function __anon_26319(): Void {
-    }
 
-    @:generated public static function __anon_26322(): Void {
-    }
 
-    @:generated public static function __anon_26324(): Void {
-    }
 
-    @:generated public static function __anon_26328(): Void {
-    }
 
-    @:generated public static function __anon_26330(): Void {
-    }
 
-    @:generated public static function __anon_26334(): Void {
-    }
 
-    @:generated public static function __anon_26337(): Void {
-    }
 
-    @:generated public static function __anon_26343(): Void {
-    }
 
-    @:generated public static function __anon_26345(): Void {
-    }
 
-    @:generated public static function __anon_26350(hero: __ClosureCtx_11449): Void {
-        (switch (hero) { case __ClosureCtx_11449.Ctx(_, _, __param): __param; }).heroWalkUntil((switch (hero) { case __ClosureCtx_11449.Ctx(__param, _, _): __param; }), ((switch (hero) { case __ClosureCtx_11449.Ctx(_, __param, _): __param; }).cx - 3) * 24, 1, 2.0, null);
-    }
 
-    @:generated public static function __anon_26351(): Void {
-    }
 
-    @:generated public static function __anon_26355(): Void {
-    }
 
-    @:generated public static function __anon_26357(): Void {
-    }
 
-    @:generated public static function __anon_26359(): Void {
-    }
 
-    @:generated public static function __anon_26362(gc: GameCinematic): Void {
-        gc.destroyed = true;
-    }
 }

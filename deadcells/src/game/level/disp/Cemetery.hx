@@ -23,10 +23,6 @@ import shader.GradientHiLo;
 import shader.LScatContrib;
 import shader.NormalMap;
 
-enum __ClosureCtx_18419 {
-    Ctx(arg0: Array<Dynamic>, arg1: Int, arg2: Cemetery);
-}
-
 class Cemetery extends BiomeDisp {
     public var biome: String;
     public var cloudGroups: Array<ParallaxGroup>;
@@ -905,85 +901,4 @@ class Cemetery extends BiomeDisp {
         Assets.disposeAtlas(DynamicLoadAtlas.LevelCandle);
     }
 
-    public static function __anon_32797(outPlats: Array<Dynamic>, __cx1: Int, __cx2: Cemetery, horizonY: Float, this_: Float, fromDepth: Float): Void {
-        var __dcNs: Null<Bool> = null;
-        var highest: Int = __cx1 - 192;
-        var fxLevelFire: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelFire);
-        var var50: Int = 0;
-        while (true) {
-            var length2: Int = outPlats.length;
-            if (var50 >= length2) {
-                break;
-            }
-            var plat: DecoPlatform = outPlats[var50];
-            var50++;
-            var var9: Int = plat.cy;
-            if (plat.cy * 24 < highest) {
-                continue;
-            }
-            var rng2: Rand = __cx2.rng;
-            var seed2: Float = rng2.seed;
-            var var56: Float = (rng2.seed * 16807.0) % 2147483647.0;
-            rng2.seed = var56;
-            var9 = Std.int(var56);
-            var9 = var9 & 1073741823;
-            var9 = var9 % 10007;
-            var scrollX: Float = (this_ - horizonY) * (var9 / 10007.0) + horizonY;
-            var p: Parallax = __cx2.createParallax(Const.DP_BACKGROUND, scrollX, 1.0);
-            var rng3: Rand = __cx2.rng;
-            var platCx: Float = plat.cx;
-            var9 = plat.cx;
-            var var67: Float = plat.cx + plat.wid;
-            var seed3: Float = rng3.seed;
-            var var70: Float = (rng3.seed * 16807.0) % 2147483647.0;
-            rng3.seed = var70;
-            var9 = Std.int(var70);
-            var9 = var9 & 1073741823;
-            var9 = var9 % 10007;
-            var var78: Float = (platCx + var9 / 10007.0 * (var67 - platCx)) * 24.0;
-            var9 = plat.cy;
-            var9 = plat.cy + 1;
-            var9 *= 24;
-            var min2: Float = Math.min(var9, fromDepth);
-            var rng4: Rand = __cx2.rng;
-            var seed4: Float = rng4.seed;
-            var var87: Float = (rng4.seed * 16807.0) % 2147483647.0;
-            rng4.seed = var87;
-            var9 = Std.int(var87);
-            var9 = var9 & 1073741823;
-            var9 = var9 % 10007;
-            var var90: Float = var9 / 10007.0;
-            p.x = var78;
-            p.y = min2 - (2.0 + var90 * 6.0) * 24.0 * (1.0 - scrollX * scrollX);
-            if (fxLevelFire != null) {
-                var e: HSprite = new HSprite(fxLevelFire, "fxWillo/fxWillo");
-                if (p != null) {
-                    p.addChild(e);
-                }
-                var ePivot: SpritePivot = e.pivot;
-                ePivot.centerFactorX = 0.0;
-                ePivot.centerFactorY = 0.0;
-                ePivot.usingFactor = true;
-                ePivot.isUndefined = false;
-                if (__dcNs != null) {
-                    e.smooth = __dcNs;
-                }
-                e.get_anim().play("fxWillo/fxWillo", 99999, null);
-                var ePivot2: SpritePivot = e.pivot;
-                ePivot2.centerFactorX = 0.5;
-                ePivot2.centerFactorY = 1.0;
-                ePivot2.usingFactor = true;
-                ePivot2.isUndefined = false;
-                var var115: Float = scrollX * scrollX * scrollX;
-                e.scaleX = var115;
-                e.scaleY = var115;
-                e.get_anim().unsync();
-                var anim: AnimManager = e.get_anim();
-                if (!anim.destroyed && anim.stack.length > 0) {
-                    anim.stack[anim.stack.length - 1].speed = 0.5;
-                }
-                (cast e.addShader(new GradientHiLo(58845, 16777215, null)) : GradientHiLo);
-            }
-        }
-    }
 }

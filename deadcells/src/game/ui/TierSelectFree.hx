@@ -18,10 +18,6 @@ import ui.TierSelectFree.TierInfoFree as Pkg_ui_TierSelectFree_TierInfoFree;
 import ui.icon.Icon;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
-enum __ClosureCtx_24375 {
-    Ctx(arg0: Float, arg1: Array<Float>, arg2: Array<Int>, arg3: TierInfoFree);
-}
-
 class TierInfoFree extends TierInfo {
     public var tierSelectFree: Pkg_libs_Cooldown_TierSelectFree;
     public var statCountText: Text;
@@ -101,19 +97,6 @@ class TierInfoFree extends TierInfo {
         var arrowAlpha: Float = (selected ? 1.0 : 0.0);
     }
 
-    public static function __anon_37639(scaleFactor: __ClosureCtx_24375, totalScale: Int): Void {
-        var var20: Float = 100.0 * (Math.pow((switch (scaleFactor) { case __ClosureCtx_24375.Ctx(__param, _, _, _): __param; }), totalScale - 1) - 1.0);
-        var var26: Int = Std.int((var20 > 0.0 ? var20 + 0.5 : (var20 < 0.0 ? var20 - 0.5 : 0.0)));
-        var var8: Array<Float> = (switch (scaleFactor) { case __ClosureCtx_24375.Ctx(_, __param, _, _): __param; });
-        var8[0] = var26;
-        var heroInventory: tool.Inventory = (switch (scaleFactor) { case __ClosureCtx_24375.Ctx(_, _, _, __param): __param; }).hero.inventory;
-        var brutTier: Int = (switch (scaleFactor) { case __ClosureCtx_24375.Ctx(_, _, _, __param): __param; }).get_brutTier();
-        var tactTier: Int = (switch (scaleFactor) { case __ClosureCtx_24375.Ctx(_, _, _, __param): __param; }).get_tactTier();
-        var survTier: Int = (switch (scaleFactor) { case __ClosureCtx_24375.Ctx(_, _, _, __param): __param; }).get_survTier();
-        var scaleHeroLifeToTier2: Int = Const.scaleHeroLifeToTier(cast 100, heroInventory, brutTier, tactTier, survTier);
-        var var15: Array<Int> = (switch (scaleFactor) { case __ClosureCtx_24375.Ctx(_, _, __param, _): __param; });
-        var15[0] = scaleHeroLifeToTier2;
-    }
 }
 
 class TierSelectFree extends TierSelect {

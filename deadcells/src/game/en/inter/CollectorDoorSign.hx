@@ -61,15 +61,7 @@ class CollectorDoorSign extends en.Interactive {
         return en.inter.CollectorDoorSign.__eclids;
     }
 
-    @:generated public static function __anon_23555(): Void {
-    }
 
-    @:generated public static function __anon_23556(): Void {
-    }
 
-    @:generated public static function __anon_23560(): Void {
-    }
 
-    @:generated public static function __anon_23563(): Void {
-    }
 }

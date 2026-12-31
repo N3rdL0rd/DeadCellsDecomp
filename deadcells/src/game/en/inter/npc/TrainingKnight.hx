@@ -304,102 +304,36 @@ class TrainingKnight extends en.inter.Npc {
         return en.inter.npc.TrainingKnight.__eclids;
     }
 
-    @:generated public static function __anon_26415(): Void {
-    }
 
-    @:generated public static function __anon_26417(): Void {
-    }
 
-    @:generated public static function __anon_26418(): Void {
-    }
 
-    @:generated public static function __anon_26420(): Void {
-    }
 
-    @:generated public static function __anon_26422(): Void {
-    }
 
-    @:generated public static function __anon_26424(): Void {
-    }
 
-    @:generated public static function __anon_26426(): Void {
-    }
 
-    @:generated public static function __anon_26432(): Void {
-    }
 
-    @:generated public static function __anon_26434(): Void {
-    }
 
-    @:generated public static function __anon_26435(): Void {
-    }
 
-    @:generated public static function __anon_26437(): Void {
-    }
 
-    @:generated public static function __anon_26439(): Void {
-    }
 
-    @:generated public static function __anon_26441(): Void {
-    }
 
-    @:generated public static function __anon_26443(): Void {
-    }
 
-    @:generated public static function __anon_26449(): Void {
-    }
 
-    @:generated public static function __anon_26451(): Void {
-    }
 
-    @:generated public static function __anon_26452(): Void {
-    }
 
-    @:generated public static function __anon_26454(): Void {
-    }
 
-    @:generated public static function __anon_26456(): Void {
-    }
 
-    @:generated public static function __anon_26458(): Void {
-    }
 
-    @:generated public static function __anon_26460(): Void {
-    }
 
-    @:generated public static function __anon_26462(): Void {
-    }
 
-    @:generated public static function __anon_26464(): Void {
-    }
 
-    @:generated public static function __anon_26470(): Void {
-    }
 
-    @:generated public static function __anon_26472(): Void {
-    }
 
-    @:generated public static function __anon_26473(): Void {
-    }
 
-    @:generated public static function __anon_26475(): Void {
-    }
 
-    @:generated public static function __anon_26477(): Void {
-    }
 
-    @:generated public static function __anon_26479(): Void {
-    }
 
-    @:generated public static function __anon_26481(): Void {
-    }
 
-    @:generated public static function __anon_26483(): Void {
-    }
 
-    @:generated public static function __anon_26485(): Void {
-    }
 
-    @:generated public static function __anon_26487(): Void {
-    }
 }

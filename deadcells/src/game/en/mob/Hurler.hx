@@ -334,25 +334,4 @@ class Hurler extends en.Mob {
         return en.mob.Hurler.__eclids;
     }
 
-    @:generated public static function __anon_28094(arg0: __ClosureCtx_13225, inf: Float): Void {
-        var play2: AnimManager = (switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; }).spr.get_anim().play((switch (arg0) { case __ClosureCtx_13225.Ctx(_, __param): __param; }).execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast((switch (arg0) { case __ClosureCtx_13225.Ctx(_, __param): __param; }).execAnimSpd, Float);
-        }
-        var x: Int = (switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; }).dir * Math.round(cast((switch (arg0) { case __ClosureCtx_13225.Ctx(_, __param): __param; }).props.x, Float));
-        var barrel: en.inter.ExplosiveBarrel = new en.inter.ExplosiveBarrel((switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; })._level, x, (switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; }).cy - Math.round(cast((switch (arg0) { case __ClosureCtx_13225.Ctx(_, __param): __param; }).props.y, Float)), false, false);
-        barrel.init();
-        barrel.activate();
-        var var68: Int = ((switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; }).dir >= 0 ? 1 : -1);
-        if (barrel.onDirChange != null && barrel.dir != var68) {
-            barrel.onDirChange(var68);
-        }
-        @:bypassAccessor barrel.dir = var68;
-        barrel.bounce(true);
-        barrel.setAffectS(5, 0.1);
-        (switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; }).hurl.playReleaseSfx(null, null);
-        var barrelCd: tool.Cooldown = barrel.cd;
-        var var85: Int = 1925185536 | ((switch (arg0) { case __ClosureCtx_13225.Ctx(__param, _): __param; }).__uid & 2097151);
-        barrelCd._setF(var85, 99999.0 * barrel.cd.baseFps, false);
-    }
 }

@@ -27,10 +27,6 @@ import libs.tilemap.SplitMode;
 import shader.Foggy;
 import shader.GlowKey;
 
-enum __ClosureCtx_18943 {
-    Ctx(arg0: Rows.LevelParallaxRow, arg1: ParallaxEmitter, arg2: Float, arg3: Tumulus);
-}
-
 class Tumulus extends BiomeDisp {
     public var biome: String;
     public var glowShader: GlowKey;
@@ -1476,7 +1472,4 @@ class Tumulus extends BiomeDisp {
         }
     }
 
-    public static function __anon_33419(infos: Rows.LevelParallaxRow, __cx1: ParallaxEmitter, __cx2: Float, __cx3: Tumulus): Void {
-        __cx3.level.fx.godRays(__cx3.godrayLayerSb, __cx1, cast(infos.color, Int), __cx2);
-    }
 }

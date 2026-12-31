@@ -236,34 +236,4 @@ class BiomeSelector extends GridSelector {
         super.onValidate();
     }
 
-    public static function __anon_37857(a: { var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Rows.LevelRow2; var mobTier: Int; var name: String; var scrollUps: Int; }, b: { var bitmap: h2d.Bitmap; var gearLevel: Int; var id: String; var level: Rows.LevelRow2; var mobTier: Int; var name: String; var scrollUps: Int; }): Int {
-        var hasSeenA: Bool = pr.Game.ME.user.userStats.hasSeenLevel(a.id);
-        var hasSeenB: Bool = pr.Game.ME.user.userStats.hasSeenLevel(b.id);
-        if (!hasSeenB) {
-            return -1;
-        }
-        if (!hasSeenA) {
-            return 1;
-        }
-        var score: Int = 0;
-        if (b.level.mapDepth < a.level.mapDepth) {
-            score += 10;
-        }
-        if (a.level.mapDepth < b.level.mapDepth) {
-            score -= 10;
-        }
-        if (a.id == "SewerShort") {
-            score += 0;
-        }
-        var difficultyScoreA: Int = a.mobTier + a.scrollUps + a.gearLevel;
-        var difficultyScoreB: Int = b.mobTier + b.scrollUps + b.gearLevel;
-        if (difficultyScoreB < difficultyScoreA) {
-            score++;
-        } else {
-            if (difficultyScoreA < difficultyScoreB) {
-                score--;
-            }
-        }
-        return score;
-    }
 }

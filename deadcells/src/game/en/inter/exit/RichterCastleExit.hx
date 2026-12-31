@@ -4,10 +4,6 @@ package en.inter.exit;
 import cine.ExitLevelStairs;
 import libs.data.GetText;
 
-enum __ClosureCtx_11092 {
-    Ctx(arg0: Int, arg1: Bool);
-}
-
 class RichterCastleExit extends en.inter.exit.BgDoor {
     public static var __eclids: Array<Int> = [22698, 20446, 52268, 47977, 38538];
     public function new(lvl: pr.Level, x: Int, y: Int, destLevel: String, _destName: String, _destColor: Null<Int>, shouldServeAsTp: Null<Bool> = false) {
@@ -39,15 +35,4 @@ class RichterCastleExit extends en.inter.exit.BgDoor {
         return en.inter.exit.RichterCastleExit.__eclids;
     }
 
-    @:generated public static function __anon_25267(richterCells: __ClosureCtx_11092): Void {
-        Main.ME.launchGame(LaunchMode.LoadSave, null, null);
-        Main.ME.mainSignals.userLoaded.add(function() {
-        if ((switch (richterCells) { case __ClosureCtx_11092.Ctx(_, __param): __param; })) {
-            Main.ME.user.story.counters.set("richterCastleTpSword", 1);
-        }
-        Main.ME.user.story.counters.set("richterCastleComplete", 1);
-        var user2: User = Main.ME.user;
-        user2.deathCells += (switch (richterCells) { case __ClosureCtx_11092.Ctx(__param, _): __param; });
-    }, true, null, null);
-    }
 }

@@ -14,10 +14,6 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
 
-enum __ClosureCtx_14316 {
-    Ctx(arg0: haxe.ds.StringMap<Dynamic>, arg1: tool.skill.OldMobSkill, arg2: en.mob.U28_VacuumCleaner);
-}
-
 class U28_VacuumCleaner extends en.Mob {
     public static var __eclids: Array<Int> = [40139, 32068, 38538];
     @:s public var state: en.mob.VacuumState = en.mob.VacuumState.Small;
@@ -1587,19 +1583,4 @@ class U28_VacuumCleaner extends en.Mob {
         return en.mob.U28_VacuumCleaner.__eclids;
     }
 
-    @:generated public static function __anon_28898(fxs: __ClosureCtx_14316, atk: Float): Void {
-        var var3: Int = Type.enumIndex((switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).state);
-        switch (var3) {
-            case 0:
-                (switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; })._level.fx.playDynamicAtlasAnim((switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).sbFx, DynamicLoadAtlas.FxGoldGorger, (switch (fxs) { case __ClosureCtx_14316.Ctx(__param, _, _): __param; }).get("megaPunchSmall"), ((switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).cx + (switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).xr) * 24.0 + -(switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).dir, ((switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).cy + (switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).yr) * 24.0, -(switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).dir, false, 90, 1.0, (switch (fxs) { case __ClosureCtx_14316.Ctx(_, __param, _): __param; }).getCastSpeed());
-            case 1:
-                (switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; })._level.fx.playDynamicAtlasAnim((switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).sbFx, DynamicLoadAtlas.FxGoldGorger, (switch (fxs) { case __ClosureCtx_14316.Ctx(__param, _, _): __param; }).get("megaPunchMedium"), ((switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).cx + (switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).xr) * 24.0 + (switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).dir, ((switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).cy + (switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).yr) * 24.0, (switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).dir, false, 90, 1.0, (switch (fxs) { case __ClosureCtx_14316.Ctx(_, __param, _): __param; }).getCastSpeed());
-            case 2:
-                (switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; })._level.fx.playDynamicAtlasAnim((switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).sbFx, DynamicLoadAtlas.FxGoldGorger, (switch (fxs) { case __ClosureCtx_14316.Ctx(__param, _, _): __param; }).get("megaPunchBig"), ((switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).cx + (switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).xr) * 24.0 + (switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).dir, ((switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).cy + (switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).yr) * 24.0, (switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).dir, false, 90, 1.0, (switch (fxs) { case __ClosureCtx_14316.Ctx(_, __param, _): __param; }).getCastSpeed());
-        }
-        var state2: en.mob.VacuumState = (switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).state;
-        if (state2 != en.mob.VacuumState.Small) {
-            (switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).spr.get_anim().play("AtkA", null, null).loop(null).stopOnLastFrame();
-        }
-    }
 }

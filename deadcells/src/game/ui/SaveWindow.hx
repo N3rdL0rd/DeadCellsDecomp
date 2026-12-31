@@ -567,15 +567,4 @@ class SaveWindow extends h2d.Layers {
         fMeta.y = var965;
     }
 
-    public static function __anon_37516(save: __ClosureCtx_24281): Void {
-        (switch (save) { case __ClosureCtx_24281.Ctx(_, __param, _): __param; }).onMove = function(inter: hxd.Event) {
-        var indexOf2: Int = (switch (save) { case __ClosureCtx_24281.Ctx(__param, _, _): __param; }).saves.indexOf((switch (save) { case __ClosureCtx_24281.Ctx(_, _, __param): __param; }), null);
-        (switch (save) { case __ClosureCtx_24281.Ctx(__param, _, _): __param; }).select(indexOf2);
-    };
-        (switch (save) { case __ClosureCtx_24281.Ctx(_, __param, _): __param; }).onClick = function(inter: hxd.Event) {
-        var indexOf2: Int = (switch (save) { case __ClosureCtx_24281.Ctx(__param, _, _): __param; }).saves.indexOf((switch (save) { case __ClosureCtx_24281.Ctx(_, _, __param): __param; }), null);
-        (switch (save) { case __ClosureCtx_24281.Ctx(__param, _, _): __param; }).select(indexOf2);
-        (switch (save) { case __ClosureCtx_24281.Ctx(__param, _, _): __param; }).onValidate();
-    };
-    }
 }

@@ -3748,63 +3748,19 @@ class CustomGame extends Process {
         this.achievWarning.alpha = 0.85 + var29;
     }
 
-    public static function __anon_6724(var0: ((String, String) -> Int), var1: Dynamic, var2: Dynamic): Int {
-        var var3: String = (var1 == null ? null : Std.string(var1));
-        var var4: String = (var2 == null ? null : Std.string(var2));
-        return var0(var3, var4);
-    }
 
-    public static function __anon_36599(f: ((String) -> Void)): Void {
-        f("Brutality");
-    }
 
-    public static function __anon_36600(f: ((String) -> Void)): Void {
-        f("Tactic");
-    }
 
-    public static function __anon_36601(f: ((String) -> Void)): Void {
-        f("Survival");
-    }
 
-    public static function __anon_36602(f: ((Int) -> Void)): Void {
-        f(1);
-    }
 
-    public static function __anon_36603(f: ((Int) -> Void)): Void {
-        f(2);
-    }
 
-    public static function __anon_36604(f: ((Int) -> Void)): Void {
-        f(3);
-    }
 
-    public static function __anon_36605(f: ((Int) -> Void)): Void {
-        f(4);
-    }
 
-    public static function __anon_36606(f: ((Int) -> Void)): Void {
-        f(5);
-    }
 
-    public static function __anon_36607(f: ((Int) -> Void)): Void {
-        f(6);
-    }
 
-    public static function __anon_36608(f: ((Int) -> Void)): Void {
-        f(7);
-    }
 
-    public static function __anon_36609(f: ((Int) -> Void)): Void {
-        f(8);
-    }
 
-    public static function __anon_36610(f: ((Int) -> Void)): Void {
-        f(9);
-    }
 
-    public static function __anon_36611(f: ((Int) -> Void)): Void {
-        f(10);
-    }
 
     public static function __anon_36623(): Void {
     }
@@ -3812,13 +3768,6 @@ class CustomGame extends Process {
     public static function __anon_36635(): Void {
     }
 
-    public static function __anon_36636(arg0: __ClosureCtx_23812, i: Int): Float {
-        var cgDataPrctForge: Array<Float> = (switch (arg0) { case __ClosureCtx_23812.Ctx(__param, _): __param; }).cgData.prctForge;
-        var var12: Int = (switch (arg0) { case __ClosureCtx_23812.Ctx(_, __param): __param; }) - 1;
-        var var7: Float = (i == -1 ? i : i / 100.0);
-        cgDataPrctForge[var12] = var7;
-        return var7;
-    }
 
     public static function __anon_36641(): Void {
     }
@@ -3850,182 +3799,11 @@ class CustomGame extends Process {
     public static function __anon_36657(): Void {
     }
 
-    public static function __anon_36662(arg0: __ClosureCtx_23816, e: Bool): Void {
-        if (e) {
-            (switch (arg0) { case __ClosureCtx_23816.Ctx(__param, _): __param; }).cgData.enableGP((switch (arg0) { case __ClosureCtx_23816.Ctx(_, __param): __param; }));
-        } else {
-            (switch (arg0) { case __ClosureCtx_23816.Ctx(__param, _): __param; }).cgData.disableGP((switch (arg0) { case __ClosureCtx_23816.Ctx(_, __param): __param; }));
-        }
-    }
 
-    public static function __anon_36689(pr_: __ClosureCtx_23828): Void {
-        var controller2: tool.Controller.ControllerAccess = (switch (pr_) { case __ClosureCtx_23828.Ctx(_, _, __param): __param; }).controller;
-        var var101: Bool;
-        if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-            var parent2: tool.Controller = controller2.parent;
-            if (!parent2.padIsPressed(parent2.get_bindings().padA[20]) && !parent2.padIsPressed(parent2.get_bindings().padB[20]) && !parent2.padIsPressed(parent2.get_bindings().padC[20])) {
-                var var67: Int;
-                var67 = parent2.get_bindings().primary[20];
-                var var75: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var67 >= 0 ? hxd.Key.isPressed(var67) : false);
-                var var19: Bool;
-                if (!var75) {
-                    var var79: Int;
-                    var79 = parent2.get_bindings().secondary[20];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var79 >= 0) {
-                        var19 = hxd.Key.isPressed(var79);
-                    } else {
-                        var19 = false;
-                    }
-                } else {
-                    var19 = true;
-                }
-                if (!var19) {
-                    var var91: Int;
-                    var91 = parent2.get_bindings().third[20];
-                    var var21: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var91 >= 0 ? hxd.Key.isPressed(var91) : false);
-                    var101 = var21;
-                } else {
-                    var101 = true;
-                }
-            } else {
-                var101 = true;
-            }
-        } else {
-            var101 = false;
-        }
-        if (var101) {
-            var customPresetNameCache3: Array<Dynamic> = (switch (pr_) { case __ClosureCtx_23828.Ctx(_, _, __param): __param; }).customPresetNameCache;
-            var var108: Int = (cast((switch (pr_) { case __ClosureCtx_23828.Ctx(_, __param, _): __param; }), Int) : Int) - 1;
-            var cgDataCustomName: String = (switch (pr_) { case __ClosureCtx_23828.Ctx(_, _, __param): __param; }).cgData.customName;
-            customPresetNameCache3[var108] = cgDataCustomName;
-            (switch (pr_) { case __ClosureCtx_23828.Ctx(_, _, __param): __param; }).cgData.save((switch (pr_) { case __ClosureCtx_23828.Ctx(_, __param, _): __param; }));
-            (switch (pr_) { case __ClosureCtx_23828.Ctx(_, _, __param): __param; }).cgData.setPreset((switch (pr_) { case __ClosureCtx_23828.Ctx(__param, _, _): __param; }));
-            (switch (pr_) { case __ClosureCtx_23828.Ctx(_, _, __param): __param; }).redraw();
-            (switch (pr_) { case __ClosureCtx_23828.Ctx(_, _, __param): __param; }).flash();
-        } else {
-            var controller3: tool.Controller.ControllerAccess = (switch (pr_) { case __ClosureCtx_23828.Ctx(_, _, __param): __param; }).controller;
-            var var197: Bool;
-            if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                var parent3: tool.Controller;
-                parent3 = controller3.parent;
-                if (!parent3.padIsPressed(parent3.get_bindings().padA[21]) && !parent3.padIsPressed(parent3.get_bindings().padB[21]) && !parent3.padIsPressed(parent3.get_bindings().padC[21])) {
-                    var var160: Int;
-                    var160 = parent3.get_bindings().primary[21];
-                    var var170: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var160 >= 0 ? hxd.Key.isPressed(var160) : false);
-                    var var183: Bool;
-                    if (!var170) {
-                        var var174: Int;
-                        var174 = parent3.get_bindings().secondary[21];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var174 >= 0) {
-                            var183 = hxd.Key.isPressed(var174);
-                        } else {
-                            var183 = false;
-                        }
-                    } else {
-                        var183 = true;
-                    }
-                    if (!var183) {
-                        var var187: Int;
-                        var187 = parent3.get_bindings().third[21];
-                        var var28: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var187 >= 0 ? hxd.Key.isPressed(var187) : false);
-                        var197 = var28;
-                    } else {
-                        var197 = true;
-                    }
-                } else {
-                    var197 = true;
-                }
-            } else {
-                var197 = false;
-            }
-            if (var197) {
-                var var202: String;
-                var202 = GetText.inlineL113(Lang.t, "Quel nom pour cette présélection personnalisée ?", null);
-                var var207: String;
-                var207 = GetText.inlineL113(Lang.t, "Laissez le champ vide pour réinitialiser le nom.", null);
-                var ti: TextInput;
-                ti = new TextInput((switch (pr_) { case __ClosureCtx_23828.Ctx(_, _, __param): __param; }), var202, var207, (switch (pr_) { case __ClosureCtx_23828.Ctx(_, _, __param): __param; }).cgData.customName, function(slotCustom: String) {
-        (switch (pr_) { case __ClosureCtx_23828.Ctx(_, _, __param): __param; }).cgData.customName = slotCustom;
-        var customPresetNameCache2: Array<Dynamic> = (switch (pr_) { case __ClosureCtx_23828.Ctx(_, _, __param): __param; }).customPresetNameCache;
-        var var11: Int = (cast((switch (pr_) { case __ClosureCtx_23828.Ctx(_, __param, _): __param; }), Int) : Int) - 1;
-        customPresetNameCache2[var11] = slotCustom;
-        (switch (pr_) { case __ClosureCtx_23828.Ctx(_, _, __param): __param; }).cgData.save((switch (pr_) { case __ClosureCtx_23828.Ctx(_, __param, _): __param; }));
-    }, null, null, null);
-            }
-        }
-    }
 
-    public static function __anon_36698(userMetaValue: __ClosureCtx_23835, onUpdateValue: hxd.Event): Void {
-        var controller2: tool.Controller.ControllerAccess = (switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, _, _, _, __param): __param; }).controller;
-        if (controller2.parent.exclusiveId != controller2.id) {
-            return;
-        }
-        var indexOf2: Int = (switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, _, __param, _, _): __param; }).indexOf((switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, _, _, __param, _): __param; }), null);
-        if ((switch (userMetaValue) { case __ClosureCtx_23835.Ctx(__param, _, _, _, _, _, _): __param; }) >= indexOf2 && !(switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, _, _, _, __param): __param; }).waitingForSeed) {
-            var indexOf3: Int = (switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, _, __param, _, _): __param; }).indexOf((switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, _, _, __param, _): __param; }), null);
-            var var23: Array<Int> = (switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, __param, _, _, _): __param; });
-            var23[0] = indexOf3;
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-            var length2: Int = (switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, _, __param, _, _): __param; }).length;
-            for (i in 0...length2) {
-                if (i == 0) {
-                    (switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, _, __param, _, _): __param; })[i].alpha = ((switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, __param, _, _, _): __param; })[0] == 0 ? 1.0 : 0.25);
-                } else {
-                    (switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, _, __param, _, _): __param; })[i].alpha = ((switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, __param, _, _, _): __param; })[0] >= i ? 1.0 : 0.25);
-                }
-            }
-            (switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, __param, _, _, _, _, _): __param; })((switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, __param, _, _, _): __param; })[0]);
-            var indexOf4: Int = (switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, _, _, _, __param): __param; }).widgets.indexOf((switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, __param, _, _, _, _): __param; }), null);
-            (switch (userMetaValue) { case __ClosureCtx_23835.Ctx(_, _, _, _, _, _, __param): __param; }).select(indexOf4);
-            return;
-        }
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-    }
 
-    public static function __anon_36702(cgw: __ClosureCtx_23843, bmp: h2d.Object): Float {
-        return bmp.globalToLocal((switch (cgw) { case __ClosureCtx_23843.Ctx(__param, _): __param; }).localToGlobal(null)).y + (switch (cgw) { case __ClosureCtx_23843.Ctx(_, __param): __param; }).y;
-    }
 
-    public static function __anon_36709(min: __ClosureCtx_23859, max: hxd.Event): Void {
-        var var6: Bool = (switch (min) { case __ClosureCtx_23859.Ctx(_, _, _, _, _, __param): __param; })[0];
-        if (var6) {
-            var var27: Int = Std.int(max.relX / 50.0 * ((switch (min) { case __ClosureCtx_23859.Ctx(_, __param, _, _, _, _): __param; }) - (switch (min) { case __ClosureCtx_23859.Ctx(__param, _, _, _, _, _): __param; })) / (switch (min) { case __ClosureCtx_23859.Ctx(_, _, __param, _, _, _): __param; })) * (switch (min) { case __ClosureCtx_23859.Ctx(_, _, __param, _, _, _): __param; });
-            var var11: Array<Int> = (switch (min) { case __ClosureCtx_23859.Ctx(_, _, _, __param, _, _): __param; });
-            var11[0] = (switch (min) { case __ClosureCtx_23859.Ctx(__param, _, _, _, _, _): __param; }) + var27;
-            (switch (min) { case __ClosureCtx_23859.Ctx(_, _, _, _, __param, _): __param; })();
-        }
-    }
 
-    public static function __anon_36710(min: __ClosureCtx_23859, max: hxd.Event): Void {
-        var var25: Int = Std.int(max.relX / 50.0 * ((switch (min) { case __ClosureCtx_23859.Ctx(_, __param, _, _, _, _): __param; }) - (switch (min) { case __ClosureCtx_23859.Ctx(__param, _, _, _, _, _): __param; })) / (switch (min) { case __ClosureCtx_23859.Ctx(_, _, __param, _, _, _): __param; })) * (switch (min) { case __ClosureCtx_23859.Ctx(_, _, __param, _, _, _): __param; });
-        var var7: Array<Int> = (switch (min) { case __ClosureCtx_23859.Ctx(_, _, _, __param, _, _): __param; });
-        var7[0] = (switch (min) { case __ClosureCtx_23859.Ctx(__param, _, _, _, _, _): __param; }) + var25;
-        (switch (min) { case __ClosureCtx_23859.Ctx(_, _, _, _, __param, _): __param; })();
-        var var12: Array<Dynamic> = (switch (min) { case __ClosureCtx_23859.Ctx(_, _, _, _, _, __param): __param; });
-        var12[0] = true;
-    }
 
-    public static function __anon_36731(id: __ClosureCtx_23870): Void {
-        var pixelScale: Float = (switch (id) { case __ClosureCtx_23870.Ctx(_, _, _, __param): __param; }).get_pixelScale();
-        (switch (id) { case __ClosureCtx_23870.Ctx(_, _, __param, _): __param; }).scaleX = pixelScale;
-        (switch (id) { case __ClosureCtx_23870.Ctx(_, _, __param, _): __param; }).scaleY = pixelScale;
-        var var16: Bool = (switch (id) { case __ClosureCtx_23870.Ctx(_, _, _, __param): __param; }).cgData.itemIsLocked((switch (id) { case __ClosureCtx_23870.Ctx(__param, _, _, _): __param; })) && !(switch (id) { case __ClosureCtx_23870.Ctx(_, __param, _, _): __param; });
-        (switch (id) { case __ClosureCtx_23870.Ctx(_, _, __param, _): __param; }).alpha = (var16 ? 0.2 : 1.0);
-    }
 
-    public static function __anon_36732(cgw: __ClosureCtx_23873, nums: hxd.Event): Void {
-        var controller2: tool.Controller.ControllerAccess = (switch (cgw) { case __ClosureCtx_23873.Ctx(_, _, _, _, _, _, _, __param): __param; }).controller;
-        if (controller2.parent.exclusiveId != controller2.id) {
-            return;
-        }
-        (switch (cgw) { case __ClosureCtx_23873.Ctx(_, _, _, _, _, _, _, __param): __param; }).waitingForSeed = true;
-        var indexOf2: Int = (switch (cgw) { case __ClosureCtx_23873.Ctx(_, __param, _, _, _, _, _, _): __param; }).indexOf((switch (cgw) { case __ClosureCtx_23873.Ctx(_, _, _, _, _, _, __param, _): __param; }), null);
-        var var13: Array<Int> = (switch (cgw) { case __ClosureCtx_23873.Ctx(_, _, __param, _, _, _, _, _): __param; });
-        var13[0] = indexOf2;
-        var visible2: Bool = (switch (cgw) { case __ClosureCtx_23873.Ctx(_, _, _, __param, _, _, _, _): __param; }).set_visible(true);
-        var visible: Bool = (switch (cgw) { case __ClosureCtx_23873.Ctx(_, _, _, _, __param, _, _, _): __param; }).set_visible(visible2);
-        (switch (cgw) { case __ClosureCtx_23873.Ctx(_, _, _, _, _, __param, _, _): __param; }).set_visible(visible);
-        var indexOf3: Int = (switch (cgw) { case __ClosureCtx_23873.Ctx(_, _, _, _, _, _, _, __param): __param; }).widgets.indexOf((switch (cgw) { case __ClosureCtx_23873.Ctx(__param, _, _, _, _, _, _, _): __param; }), null);
-        (switch (cgw) { case __ClosureCtx_23873.Ctx(_, _, _, _, _, _, _, __param): __param; }).select(indexOf3);
-    }
 }

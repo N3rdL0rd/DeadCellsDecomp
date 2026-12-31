@@ -652,40 +652,7 @@ class CustomGameData implements hxbit.Serializable {
         return true;
     }
 
-    public static function __anon_6719(i: Rows.ItemRow2): Bool {
-        var var1: Array<{ var tag: String; }> = ([] : Array<{ var tag: String; }>);
-        for (var8 in i.tags) {
-            if (var8.tag != "DualWeaponBase" && var8.tag != "DualWeaponOffhand") {
-                continue;
-            }
-            var1.push(var8);
-        }
-        return var1.length > 0;
-    }
 
-    public static function __anon_6720(i: Rows.ItemRow2): Bool {
-        var var1: Array<{ var tag: String; }> = ([] : Array<{ var tag: String; }>);
-        for (var8 in i.tags) {
-            if (var8.tag == "DualWeaponBase") {
-                var1.push(var8);
-            }
-        }
-        return var1.length > 0;
-    }
 
-    public static function __anon_6721(i: Rows.ItemRow2): Bool {
-        var var1: Array<{ var tag: String; }> = ([] : Array<{ var tag: String; }>);
-        for (var8 in i.tags) {
-            if (var8.tag == "DualWeaponOffhand") {
-                var1.push(var8);
-            }
-        }
-        return var1.length > 0;
-    }
 
-    public static function __anon_6724(var0: ((String, String) -> Int), var1: Dynamic, var2: Dynamic): Int {
-        var var3: String = (var1 == null ? null : Std.string(var1));
-        var var4: String = (var2 == null ? null : Std.string(var2));
-        return var0(var3, var4);
-    }
 }

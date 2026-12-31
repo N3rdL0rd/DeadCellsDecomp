@@ -9,10 +9,6 @@ import steam.ugc.Item;
 import steam.ugc.Query;
 import steam.ugc.Query.Result;
 
-enum __ClosureCtx_5521 {
-    Ctx(arg0: GetText, arg1: Array<Dynamic>);
-}
-
 class Lang {
     public static var LANG: String = "??";
     public static var FONT_USED: String = "classic";
@@ -1691,23 +1687,4 @@ class Lang {
         return (a.id.toLowerCase() == b.id.toLowerCase() ? 0 : -1);
     }
 
-    public static function __anon_8338(t: __ClosureCtx_5521, __get: String): Void {
-        var inf: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = Lang.get(__get);
-        var data: haxe.io.Bytes;
-        if (inf.mo == null) {
-            data = hxd.Res.load("lang/main." + __get + ".mo").entry.getBytes();
-        } else {
-            data = sys.io.File.getBytes(inf.mo);
-        }
-        if (inf != null && inf.src != null) {
-            (switch (t) { case __ClosureCtx_5521.Ctx(_, __param): __param; })[0](inf.src);
-            if (data != null) {
-                (switch (t) { case __ClosureCtx_5521.Ctx(__param, _): __param; }).readNextMo(data);
-            }
-        } else {
-            if (data != null) {
-                (switch (t) { case __ClosureCtx_5521.Ctx(__param, _): __param; }).readMo(data);
-            }
-        }
-    }
 }

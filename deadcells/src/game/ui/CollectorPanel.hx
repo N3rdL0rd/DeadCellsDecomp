@@ -30,14 +30,6 @@ import ui.Text;
 import ui.UIBox;
 import ui.hud.Skill;
 
-enum __ClosureCtx_23726 {
-    Ctx(arg0: Int, arg1: Int, arg2: CollectorPanel);
-}
-
-enum __ClosureCtx_23733 {
-    Ctx(arg0: ListEntry, arg1: tool.ItemMetaManager.ItemProgress, arg2: Bool, arg3: Bar, arg4: h2d.Bitmap, arg5: CollectorPanel);
-}
-
 class CollectorPanel extends Process {
     public static var ME: CollectorPanel;
 
@@ -2402,102 +2394,8 @@ class CollectorPanel extends Process {
         }
     }
 
-    public static function __anon_36508(c0: __ClosureCtx_23726, c1: HParticle): Void {
-        c1.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.2 + Math.random() * 0.09999999999999998);
-        var var22: Float = 0.3 + Math.random() * 0.5;
-        c1.colorAnimS((switch (c0) { case __ClosureCtx_23726.Ctx(__param, _, _): __param; }), (switch (c0) { case __ClosureCtx_23726.Ctx(_, __param, _): __param; }), var22);
-        c1.alphaFlicker = 0.5;
-        var var27: Float = Math.random() * 0.020000000000000018;
-        c1.frictX = c1.frictY = 0.96 + var27;
-        c1.scaleX = (switch (c0) { case __ClosureCtx_23726.Ctx(_, _, __param): __param; }).get_pixelScale() * ((1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-        c1.scaleY = (switch (c0) { case __ClosureCtx_23726.Ctx(_, _, __param): __param; }).get_pixelScale() * ((1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-        c1.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-        c1.set_lifeS(0.3 + Math.random() * 0.2);
-    }
 
-    public static function __anon_36519(entry: __ClosureCtx_23733): Void {
-        var leftFlow2: h2d.Flow = (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, _, __param): __param; }).leftFlow;
-        var var4: Bar = (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, __param, _, _): __param; });
-        var var5: Float = (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, __param, _, _): __param; }).padX;
-        var5 += (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, __param, _, _): __param; }).innerWid * (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, __param, _, _): __param; }).primaryPos.to;
-        var t: h2d.col.Point = leftFlow2.globalToLocal(var4.localToGlobal(new h2d.col.Point(var5, (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, __param, _, _): __param; }).padY)));
-        for (i in 0...20) {
-            var assetsFxTile: tool.FxTileCache;
-            assetsFxTile = Assets.fxTile;
-            var var19: Array<Dynamic>;
-            var19 = assetsFxTile._fxDotWhite;
-            var var21: tool.FxTileCache.FxTile;
-            var21 = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
-            var tX: Float;
-            tX = t.x;
-            var tY: Float;
-            tY = t.y;
-            var var73: Bar;
-            var73 = (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, __param, _, _): __param; });
-            var innerHei2: Int;
-            innerHei2 = var73.innerHei;
-            var var78: Float;
-            var78 = tY + var73.innerHei / 20.0 * i;
-            var var81: Float;
-            var81 = Math.random() * 3.0;
-            var p: HParticle;
-            p = (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, _, __param): __param; }).fxPool.alloc((switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, _, __param): __param; }).fxSb, var21, tX, var78 + var81, false, null, null);
-            var get2: Int;
-            get2 = cast(Text.COLORS.get("CE"), Int);
-            var var90: Float;
-            var90 = 16777215 >>> 16;
-            var var41: Float;
-            var41 = (get2 >>> 16);
-            var var31: Float;
-            var31 = var90 + (var41 - var90) * 1.0;
-            p.r = Std.int((var90 + (var41 - var90) * 1.0 > 0.0 ? var31 + 0.5 : (var31 < 0.0 ? var31 - 0.5 : 0.0))) / 255.0;
-            var var108: Float;
-            var108 = 16777215 >>> 8 & 255;
-            var var43: Float;
-            var43 = (get2 >>> 8 & 255);
-            var var115: Float;
-            var115 = var108 + (var43 - var108) * 1.0;
-            p.g = Std.int((var108 + (var43 - var108) * 1.0 > 0.0 ? var115 + 0.5 : (var115 < 0.0 ? var115 - 0.5 : 0.0))) / 255.0;
-            var var127: Float;
-            var127 = 16777215 & 255;
-            var var45: Float;
-            var45 = (get2 & 255 : UInt);
-            var var132: Float;
-            var132 = var127 + (var45 - var127) * 1.0;
-            p.b = Std.int((var127 + (var45 - var127) * 1.0 > 0.0 ? var132 + 0.5 : (var132 < 0.0 ? var132 - 0.5 : 0.0))) / 255.0;
-            p.dx = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
-            p.dy = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
-            var var167: CollectorPanel;
-            var167 = (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, _, __param): __param; });
-            var pixelScale: (Void -> Float);
-            pixelScale = var167.get_pixelScale;
-            p.scaleX = p.scaleY = var167.get_pixelScale();
-            p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
-        }
-        if ((switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, __param, _): __param; }) != null && (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, __param, _): __param; }).parent != null) {
-            (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, __param, _): __param; }).parent.removeChild((switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, __param, _): __param; }));
-        }
-        if ((switch (entry) { case __ClosureCtx_23733.Ctx(_, _, __param, _, _, _): __param; })) {
-            (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, _, __param): __param; }).updateEntry((switch (entry) { case __ClosureCtx_23733.Ctx(_, __param, _, _, _, _): __param; }), (switch (entry) { case __ClosureCtx_23733.Ctx(__param, _, _, _, _, _): __param; }), true);
-            (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, _, __param): __param; }).onComplete((switch (entry) { case __ClosureCtx_23733.Ctx(_, __param, _, _, _, _): __param; }));
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/jingle_unlock_collector1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-        } else {
-            (switch (entry) { case __ClosureCtx_23733.Ctx(_, _, _, _, _, __param): __param; }).updateEntry((switch (entry) { case __ClosureCtx_23733.Ctx(_, __param, _, _, _, _): __param; }), (switch (entry) { case __ClosureCtx_23733.Ctx(__param, _, _, _, _, _): __param; }), false);
-        }
-    }
 
-    public static function __anon_36520(c0: __ClosureCtx_23726, c1: HParticle): Void {
-        c1.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.2 + Math.random() * 0.09999999999999998);
-        var var22: Float = 0.3 + Math.random() * 0.5;
-        c1.colorAnimS((switch (c0) { case __ClosureCtx_23726.Ctx(__param, _, _): __param; }), (switch (c0) { case __ClosureCtx_23726.Ctx(_, __param, _): __param; }), var22);
-        c1.alphaFlicker = 0.5;
-        var var27: Float = Math.random() * 0.020000000000000018;
-        c1.frictX = c1.frictY = 0.96 + var27;
-        c1.scaleX = (switch (c0) { case __ClosureCtx_23726.Ctx(_, _, __param): __param; }).get_pixelScale() * ((1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-        c1.scaleY = (switch (c0) { case __ClosureCtx_23726.Ctx(_, _, __param): __param; }).get_pixelScale() * ((1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-        c1.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-        c1.set_lifeS(0.3 + Math.random() * 0.2);
-    }
 
 }
 
@@ -3265,17 +3163,6 @@ class MetaList extends h2d.Flow {
         selCursor4.alpha = alpha2 + var89;
     }
 
-    public static function __anon_36529(a: tool.ItemMetaManager.ItemProgress, b: tool.ItemMetaManager.ItemProgress): Int {
-        var group2: Int = (cast Data.item.byId.get(a.itemId) : Rows.ItemRow2).group;
-        if (group2 == 9 && (cast Data.item.byId.get(b.itemId) : Rows.ItemRow2).group != 9) {
-            return -1;
-        }
-        var group3: Int = (cast Data.item.byId.get(a.itemId) : Rows.ItemRow2).group;
-        if (group3 != 9 && (cast Data.item.byId.get(b.itemId) : Rows.ItemRow2).group == 9) {
-            return 1;
-        }
-        return (cast Data.item.byId.get(a.itemId) : Rows.ItemRow2).group - (cast Data.item.byId.get(b.itemId) : Rows.ItemRow2).group;
-    }
 }
 
 @:native("ui._CollectorPanel.ListItem")

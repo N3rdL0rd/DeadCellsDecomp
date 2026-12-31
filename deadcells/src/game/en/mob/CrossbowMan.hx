@@ -1819,31 +1819,6 @@ class CrossbowMan extends en.Mob {
         return en.mob.CrossbowMan.__eclids;
     }
 
-    @:generated public static function __anon_27724(inf: __ClosureCtx_12740, atk: Float): Void {
-        (switch (inf) { case __ClosureCtx_12740.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (inf) { case __ClosureCtx_12740.Ctx(_, _, __param): __param; }), (switch (inf) { case __ClosureCtx_12740.Ctx(__param, _, _): __param; }).power, null);
-        var nbArrows: Int = ((switch (inf) { case __ClosureCtx_12740.Ctx(_, _, __param): __param; }).elite ? 2 : 1);
-        (switch (inf) { case __ClosureCtx_12740.Ctx(_, _, __param): __param; }).throwArrows(nbArrows, a);
-        var oldSkill: OldSkill = (switch (inf) { case __ClosureCtx_12740.Ctx(_, _, __param): __param; }).getOldSkill("ark2");
-        if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
-            throw "Not a OldMobSkill: " + "ark2";
-        }
-        var var29: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-        (switch (inf) { case __ClosureCtx_12740.Ctx(_, _, __param): __param; }).queueAttack(var29, false, null);
-    }
 
-    @:generated public static function __anon_27737(isCritical: __ClosureCtx_12757, b: Entity, this_: tool.atk.AttackData): Void {
-        if (!b.dontStopBullets) {
-            (switch (isCritical) { case __ClosureCtx_12757.Ctx(_, _, __param): __param; }).explode((switch (isCritical) { case __ClosureCtx_12757.Ctx(_, __param, _): __param; }), this_, b, (switch (isCritical) { case __ClosureCtx_12757.Ctx(__param, _, _): __param; }));
-        }
-    }
 
-    @:generated public static function __anon_27738(a: __ClosureCtx_12759, b: Bool): Void {
-        (switch (a) { case __ClosureCtx_12759.Ctx(_, _, __param): __param; }).explode((switch (a) { case __ClosureCtx_12759.Ctx(_, __param, _): __param; }), (switch (a) { case __ClosureCtx_12759.Ctx(__param, _, _): __param; }), null, null);
-        var life2: Int = (switch (a) { case __ClosureCtx_12759.Ctx(_, _, __param): __param; }).life;
-        if (life2 > 0 && !(switch (a) { case __ClosureCtx_12759.Ctx(_, _, __param): __param; }).destroyed && (switch (a) { case __ClosureCtx_12759.Ctx(_, _, __param): __param; }).cd != null) {
-            var cd2: tool.Cooldown = (switch (a) { case __ClosureCtx_12759.Ctx(_, _, __param): __param; }).cd;
-            cd2._setF(-2046820352, 0.3 * (switch (a) { case __ClosureCtx_12759.Ctx(_, _, __param): __param; }).cd.baseFps, false);
-        }
-    }
 }

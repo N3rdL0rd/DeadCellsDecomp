@@ -978,20 +978,6 @@ class ClusterGrenader extends en.Mob {
         return en.mob.ClusterGrenader.__eclids;
     }
 
-    @:generated public static function __anon_27683(tLocked: __ClosureCtx_12687, atk: Float): Void {
-        var var6: Bool = (switch (tLocked) { case __ClosureCtx_12687.Ctx(__param, _, _, _, _): __param; })[0];
-        if (!var6 && (switch (tLocked) { case __ClosureCtx_12687.Ctx(_, __param, _, _, _): __param; }).getTouchingAreaFor((switch (tLocked) { case __ClosureCtx_12687.Ctx(_, _, __param, _, _): __param; }).aTarget) != null) {
-            var aTargetCy: Int = (switch (tLocked) { case __ClosureCtx_12687.Ctx(_, _, __param, _, _): __param; }).aTarget.cy;
-            var var13: Array<Int> = (switch (tLocked) { case __ClosureCtx_12687.Ctx(_, _, _, __param, _): __param; });
-            var13[0] = (switch (tLocked) { case __ClosureCtx_12687.Ctx(_, _, __param, _, _): __param; }).aTarget.cx;
-            var var25: Array<Int> = (switch (tLocked) { case __ClosureCtx_12687.Ctx(_, _, _, _, __param): __param; });
-            var25[0] = aTargetCy;
-        }
-    }
 
-    @:generated public static function __anon_27685(atk: __ClosureCtx_12692): Void {
-        (switch (atk) { case __ClosureCtx_12692.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null).stopOnLastFrame();
-        (switch (atk) { case __ClosureCtx_12692.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
-    }
 
 }

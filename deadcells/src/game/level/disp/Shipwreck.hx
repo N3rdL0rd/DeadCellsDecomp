@@ -34,10 +34,6 @@ import shader.NormalMap;
 import shader.RedirectToDisplace;
 import shader.Reflected;
 
-enum __ClosureCtx_18831 {
-    Ctx(arg0: ((Float, Float, Float, Int, Bool) -> Void), arg1: Float, arg2: Float, arg3: Int, arg4: Bool);
-}
-
 enum __ClosureCtx_9109 {
     Ctx(arg0: ((Float, Float, Int) -> Void), arg1: Float, arg2: Float);
 }
@@ -2484,13 +2480,7 @@ class Shipwreck extends DynamicBiomeDisp {
         }
     }
 
-    public static function __anon_33290(f: ((Float, Float, Int) -> Void), __cx1: Float, __cx2: Float): Void {
-        f(__cx1, __cx2, 16731392);
-    }
 
-    public static function __anon_33292(f: __ClosureCtx_18831): Void {
-        (switch (f) { case __ClosureCtx_18831.Ctx(__param, _, _, _, _): __param; })((switch (f) { case __ClosureCtx_18831.Ctx(_, __param, _, _, _): __param; }), (switch (f) { case __ClosureCtx_18831.Ctx(_, _, __param, _, _): __param; }), 1.0, (switch (f) { case __ClosureCtx_18831.Ctx(_, _, _, __param, _): __param; }), (switch (f) { case __ClosureCtx_18831.Ctx(_, _, _, _, __param): __param; }));
-    }
 
     public static function __anon_33293(a: { var frames: Array<Int>; var height: Int; var width: Int; }, b: { var frames: Array<Int>; var height: Int; var width: Int; }): Int {
         var diff: Int = a.width * a.height - b.width * b.height;

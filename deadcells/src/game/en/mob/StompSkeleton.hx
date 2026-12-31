@@ -374,29 +374,6 @@ class StompSkeleton extends en.Mob {
         return en.mob.StompSkeleton.__eclids;
     }
 
-    @:generated public static function __anon_28797(arg0: __ClosureCtx_14183, inf: Float): Void {
-        (switch (arg0) { case __ClosureCtx_14183.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null);
-        var mvWalk: tool.mv.MobWalk = (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).get_mvWalk();
-        var aTarget2: Entity = (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).aTarget;
-        var var14: Int;
-        if (aTarget2 == null) {
-            var14 = (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).dir;
-        } else {
-            var var34: Float = (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).xr;
-            var14 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var34 * 24.0 ? -1 : 1);
-        }
-        var propsDistance: Float = cast((switch (arg0) { case __ClosureCtx_14183.Ctx(_, __param, _): __param; }).props.distance, Float);
-        mvWalk.hJump(-var14 * propsDistance, 0.5, 1.2, false);
-        var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).cd;
-        cd2._setF(562036736, 2.0 * (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).cd.baseFps, false);
-        (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; })._level.fx.landSmoke(((switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).yr) * 24.0, null);
-    }
 
-    @:generated public static function __anon_28798(f: __ClosureCtx_14185): Void {
-        (switch (f) { case __ClosureCtx_14185.Ctx(__param, _, _, _): __param; })((switch (f) { case __ClosureCtx_14185.Ctx(_, __param, _, _): __param; }), (switch (f) { case __ClosureCtx_14185.Ctx(_, _, __param, _): __param; }), (switch (f) { case __ClosureCtx_14185.Ctx(_, _, _, __param): __param; }));
-    }
 
-    @:generated public static function __anon_28799(f: __ClosureCtx_14185): Void {
-        (switch (f) { case __ClosureCtx_14185.Ctx(__param, _, _, _): __param; })((switch (f) { case __ClosureCtx_14185.Ctx(_, __param, _, _): __param; }), (switch (f) { case __ClosureCtx_14185.Ctx(_, _, __param, _): __param; }), (switch (f) { case __ClosureCtx_14185.Ctx(_, _, _, __param): __param; }));
-    }
 }

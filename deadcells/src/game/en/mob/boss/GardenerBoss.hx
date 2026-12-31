@@ -19,10 +19,6 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-enum __ClosureCtx_14867 {
-    Ctx(arg0: GameCinematic, arg1: en.mob.boss.GardenerBoss);
-}
-
 class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public static var actionDeck1: RandDeck;
     public static var actionDeck2: RandDeck;
@@ -4683,14 +4679,6 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:generated public static function __anon_29510(): Void {
     }
 
-    @:generated public static function __anon_29538(gc: __ClosureCtx_14867): Void {
-        (switch (gc) { case __ClosureCtx_14867.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; })._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
-    }
 
-    @:generated public static function __anon_29540(gc: __ClosureCtx_14867): Void {
-        (switch (gc) { case __ClosureCtx_14867.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_gardener_die.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
-    }
 
-    @:generated public static function __anon_29542(): Void {
-    }
 }

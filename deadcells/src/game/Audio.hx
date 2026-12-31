@@ -4,10 +4,6 @@ import libs.data.GetAudio;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-enum __ClosureCtx_4920 {
-    Ctx(arg0: Float, arg1: Audio);
-}
-
 class Audio extends Process {
     public static var ME: Audio;
     public static var a: GetAudio;

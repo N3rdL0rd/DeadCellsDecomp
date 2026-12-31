@@ -1760,30 +1760,7 @@ class HiddenTrigger extends en.Interactive {
         return en.inter.HiddenTrigger.__eclids;
     }
 
-    @:generated public static function __anon_24061(hero: __ClosureCtx_6328): Void {
-        var gc: GameCinematic = new GameCinematic();
-        gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; })._level.fx.attackAnnounce((switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; })), 0, null);
-        gc.cm.__add(() -> (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; }).lookAt((switch (hero) { case __ClosureCtx_6328.Ctx(_, __param): __param; })), 0, null);
-        gc.cm.__add(() -> (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; }).bumpAwayFrom((switch (hero) { case __ClosureCtx_6328.Ctx(_, __param): __param; }), 1.2, null), 0, null);
-        gc.cm.__add(function() {}, 1500, null);
-        gc.cm.__add(function() { (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; }).spr.get_anim().play("what", null, null).stopOnLastFrame(); }, 0, null);
-        gc.cm.__add(function() {}, 1000, null);
-        gc.cm.__add(() -> (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; }).spr.get_anim().stopWithStateAnims(), 0, null);
-        gc.cm.__add(function() {}, 300, null);
-        gc.cm.__add(function() {
-        var var4: User = ((switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; })._level == null ? null : (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; })._level.game.user);
-        var4.story.counters.set("cursedLevelDoorSurprise", 1);
-    }, 0, null);
-        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
-    }
 
-    @:generated public static function __anon_24065(): Void {
-    }
 
-    @:generated public static function __anon_24067(): Void {
-    }
 
-    @:generated public static function __anon_24069(): Void {
-    }
 }

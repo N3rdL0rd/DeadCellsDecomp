@@ -5,10 +5,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 
-enum __ClosureCtx_6601 {
-    Ctx(arg0: Float, arg1: Float);
-}
-
 class SliceSprite {
     public static function slice(e: Entity, sliceCount: Int = 1, depth: Null<Int>): Array<en.SlicePart> {
         if (e.spr == null) {
@@ -74,10 +70,4 @@ class SliceSprite {
         return slicedPart;
     }
 
-    public static function __anon_35079(randConst: __ClosureCtx_6601, randXMul: Int, y: Int): Bool {
-        var var6: Float = (switch (randConst) { case __ClosureCtx_6601.Ctx(_, __param): __param; });
-        var var7: Float = y * var6;
-        var var8: Float = (switch (randConst) { case __ClosureCtx_6601.Ctx(__param, _): __param; });
-        return randXMul <= var7 + var8;
-    }
 }

@@ -247,6 +247,4 @@ class TrainingDoor extends en.Interactive {
         return en.inter.TrainingDoor.__eclids;
     }
 
-    @:generated public static function __anon_24779(): Void {
-    }
 }

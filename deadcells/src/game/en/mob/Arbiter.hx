@@ -975,58 +975,8 @@ class Arbiter extends en.Mob {
         return en.mob.Arbiter.__eclids;
     }
 
-    @:generated public static function __anon_27331(shootId: __ClosureCtx_12192, baseAng: Float): Void {
-        (switch (shootId) { case __ClosureCtx_12192.Ctx(_, _, _, __param, _): __param; }).playReleaseSfx(null, null);
-        (switch (shootId) { case __ClosureCtx_12192.Ctx(_, _, _, _, __param): __param; }).shoot((switch (shootId) { case __ClosureCtx_12192.Ctx(_, _, __param, _, _): __param; }), cast((switch (shootId) { case __ClosureCtx_12192.Ctx(_, __param, _, _, _): __param; })[0], Float), cast((switch (shootId) { case __ClosureCtx_12192.Ctx(_, __param, _, _, _): __param; })[0], Float));
-        var var18: Array<Int> = (switch (shootId) { case __ClosureCtx_12192.Ctx(__param, _, _, _, _): __param; });
-        var var39: Int = var18[0] + 1;
-        var18[0] = var39;
-        var propsCount: Int = cast((switch (shootId) { case __ClosureCtx_12192.Ctx(_, _, _, _, __param): __param; }).getOldSkillInfos("shoot0").props.count, Int);
-        if (var39 < propsCount) {
-            var oldSkill: OldSkill = (switch (shootId) { case __ClosureCtx_12192.Ctx(_, _, _, _, __param): __param; }).getOldSkill("shoot1");
-            if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
-                throw "Not a OldMobSkill: " + "shoot1";
-            }
-            var var49: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-            (switch (shootId) { case __ClosureCtx_12192.Ctx(_, _, _, _, __param): __param; }).queueAttack(var49, false, null);
-        }
-    }
 
-    @:generated public static function __anon_27335(shootId: __ClosureCtx_12199, angDelta: Float): Void {
-        (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, _, _, __param): __param; }).playReleaseSfx(null, null);
-        (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, __param, _, _): __param; }).shoot((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, _, __param, _): __param; }), cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, __param, _, _, _): __param; })[0], Float), cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, __param, _, _, _): __param; })[0], Float) - (switch (shootId) { case __ClosureCtx_12199.Ctx(_, __param, _, _, _, _): __param; })[0]);
-        (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, __param, _, _): __param; }).shoot((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, _, __param, _): __param; }), cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, __param, _, _, _): __param; })[0], Float), cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, __param, _, _, _): __param; })[0], Float) + (switch (shootId) { case __ClosureCtx_12199.Ctx(_, __param, _, _, _, _): __param; })[0]);
-        var var21: Array<Int> = (switch (shootId) { case __ClosureCtx_12199.Ctx(__param, _, _, _, _, _): __param; });
-        var var71: Int = var21[0] + 1;
-        var21[0] = var71;
-        var propsCount: Int = cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, __param, _, _): __param; }).getOldSkillInfos("shoot0").props.count, Int);
-        if (var71 < propsCount) {
-            var oldSkill: OldSkill = (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, __param, _, _): __param; }).getOldSkill("shoot2");
-            if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
-                throw "Not a OldMobSkill: " + "shoot2";
-            }
-            var var81: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-            (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, __param, _, _): __param; }).queueAttack(var81, false, null);
-        }
-    }
 
-    @:generated public static function __anon_27338(shootId: __ClosureCtx_12199, angDelta: Float): Void {
-        (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, _, _, __param): __param; }).playReleaseSfx(null, null);
-        (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, __param, _, _): __param; }).shoot((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, _, __param, _): __param; }), cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, __param, _, _, _): __param; })[0], Float), cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, __param, _, _, _): __param; })[0], Float) - (switch (shootId) { case __ClosureCtx_12199.Ctx(_, __param, _, _, _, _): __param; })[0]);
-        (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, __param, _, _): __param; }).shoot((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, _, __param, _): __param; }), cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, __param, _, _, _): __param; })[0], Float), cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, __param, _, _, _): __param; })[0], Float) + (switch (shootId) { case __ClosureCtx_12199.Ctx(_, __param, _, _, _, _): __param; })[0]);
-        var var21: Array<Int> = (switch (shootId) { case __ClosureCtx_12199.Ctx(__param, _, _, _, _, _): __param; });
-        var var71: Int = var21[0] + 1;
-        var21[0] = var71;
-        var propsCount: Int = cast((switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, __param, _, _): __param; }).getOldSkillInfos("shoot0").props.count, Int);
-        if (var71 < propsCount) {
-            var oldSkill: OldSkill = (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, __param, _, _): __param; }).getOldSkill("shoot2");
-            if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
-                throw "Not a OldMobSkill: " + "shoot2";
-            }
-            var var81: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-            (switch (shootId) { case __ClosureCtx_12199.Ctx(_, _, _, __param, _, _): __param; }).queueAttack(var81, false, null);
-        }
-    }
 
     @:generated public static function __anon_27343(e: Entity, a: tool.atk.AttackData): Void {
         var eCd: tool.Cooldown = e.cd;

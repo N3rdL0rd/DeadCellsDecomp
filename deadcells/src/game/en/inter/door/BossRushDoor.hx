@@ -420,6 +420,4 @@ class BossRushDoor extends en.Interactive {
         return en.inter.door.BossRushDoor.__eclids;
     }
 
-    @:generated public static function __anon_25113(): Void {
-    }
 }

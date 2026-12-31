@@ -944,11 +944,5 @@ class AdeleScythe extends tool.Cooldown.Weapon {
         }
     }
 
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
-        return cast(var0(), Float);
-    }
 
-    public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
-        var0(var1);
-    }
 }

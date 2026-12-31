@@ -4644,9 +4644,6 @@ class PerkSelect extends Process {
         this.selection.alpha = 0.8 + var39;
     }
 
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
-        return cast(var0(), Float);
-    }
 
     public static function __anon_37307(a: Rows.ItemRow2, b: Rows.ItemRow2): Int {
         if (a.tier1 == "Brutality" && b.tier1 != "Brutality") {

@@ -2444,11 +2444,5 @@ class Lighthouse extends DynamicBiomeDisp {
         return var33 & 1 != 0;
     }
 
-    public static function __anon_33068(f: ((Bool) -> Void)): Void {
-        f(true);
-    }
 
-    public static function __anon_33069(f: ((Bool) -> Void)): Void {
-        f(false);
-    }
 }

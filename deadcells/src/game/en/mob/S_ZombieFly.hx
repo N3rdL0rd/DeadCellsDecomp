@@ -891,13 +891,4 @@ class S_ZombieFly extends en.Mob {
         return en.mob.S_ZombieFly.__eclids;
     }
 
-    @:generated public static function __anon_28608(atk: __ClosureCtx_13886): Void {
-        (switch (atk) { case __ClosureCtx_13886.Ctx(_, __param): __param; })._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", ((switch (atk) { case __ClosureCtx_13886.Ctx(_, __param): __param; }).cx + (switch (atk) { case __ClosureCtx_13886.Ctx(_, __param): __param; }).xr) * 24.0 + (switch (atk) { case __ClosureCtx_13886.Ctx(_, __param): __param; }).dir * 25, ((switch (atk) { case __ClosureCtx_13886.Ctx(_, __param): __param; }).cy + (switch (atk) { case __ClosureCtx_13886.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (atk) { case __ClosureCtx_13886.Ctx(_, __param): __param; }).hei * 0.5, (switch (atk) { case __ClosureCtx_13886.Ctx(_, __param): __param; }).dir, 0.35, null, null);
-        var anim: AnimManager = (switch (atk) { case __ClosureCtx_13886.Ctx(_, __param): __param; }).spr.get_anim();
-        anim.play("atk", null, null).loop(null);
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].playDuration = 9.0;
-        }
-        (switch (atk) { case __ClosureCtx_13886.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
-    }
 }

@@ -906,13 +906,4 @@ class TopClockTower extends BiomeDisp {
         Assets.disposeAtlas(DynamicLoadAtlas.LevelCandle);
     }
 
-    public static function __anon_33389(cloudBmp: h2d.Bitmap, __cx1: Array<Float>, __cx2: TopClockTower, cloudX: Process): Void {
-        var var14: Float = Math.cos(__cx2.ftime / 100.0);
-        cloudBmp.y = var14 * 10.0;
-        var var8: Array<Float> = __cx1;
-        var varrmw0: Float;
-        varrmw0 = var8[0];
-        var8[0] = varrmw0 + 0.4;
-        cloudBmp.tile.setPosition(Std.int(__cx1[0]), 0);
-    }
 }

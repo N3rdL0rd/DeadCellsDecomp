@@ -669,116 +669,28 @@ class ChallengeGuy extends en.inter.Npc {
         return en.inter.npc.ChallengeGuy.__eclids;
     }
 
-    @:generated public static function __anon_25410(gc: __ClosureCtx_11199): Void {
-        var tw2: Tweenie = (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha; }, function(this_: Dynamic): Void { (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).set_sprAlpha(cast(this_, Float)); }, null, 1.0, 100.0);
-        _tween.end(() -> (switch (gc) { case __ClosureCtx_11199.Ctx(__param, _): __param; }).cm.signal("twAlpha"));
-    }
 
-    @:generated public static function __anon_25414(): Void {
-    }
 
-    @:generated public static function __anon_25418(): Void {
-    }
 
-    @:generated public static function __anon_25419(gc: __ClosureCtx_11199): Void {
-        (switch (gc) { case __ClosureCtx_11199.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).closeAllSays(), 600, null);
-    }
 
-    @:generated public static function __anon_25422(): Void {
-    }
 
-    @:generated public static function __anon_25424(): Void {
-    }
 
-    @:generated public static function __anon_25426(): Void {
-    }
 
-    @:generated public static function __anon_25429(): Void {
-    }
 
-    @:generated public static function __anon_25431(gc: __ClosureCtx_11199): Void {
-        var tw2: Tweenie = (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        
-        
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, function(this_: Dynamic): Void { (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).set_sprAlpha(cast(this_, Float)); }, null, 0.0, 300.0);
-        _tween.end(() -> (switch (gc) { case __ClosureCtx_11199.Ctx(__param, _): __param; }).cm.signal("twAlpha"));
-    }
 
-    @:generated public static function __anon_25435(): Void {
-    }
 
-    @:generated public static function __anon_25436(hero: __ClosureCtx_9656): Void {
-        (switch (hero) { case __ClosureCtx_9656.Ctx(_, __param): __param; }).cm.__addParallel(() -> (switch (hero) { case __ClosureCtx_9656.Ctx(__param, _): __param; }).spr.get_anim().play("remain", null, null).loop(null), 300, null);
-    }
 
-    @:generated public static function __anon_25440(gc: __ClosureCtx_11199): Void {
-        var tw2: Tweenie = (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        
-        
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, function(this_: Dynamic): Void { (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).set_sprAlpha(cast(this_, Float)); }, null, 1.0, 300.0);
-        _tween.end(() -> (switch (gc) { case __ClosureCtx_11199.Ctx(__param, _): __param; }).cm.signal("twAlpha"));
-    }
 
-    @:generated public static function __anon_25444(): Void {
-    }
 
-    @:generated public static function __anon_25445(): Void {
-    }
 
-    @:generated public static function __anon_25450(): Void {
-    }
 
-    @:generated public static function __anon_25452(): Void {
-    }
 
-    @:generated public static function __anon_25454(): Void {
-    }
 
-    @:generated public static function __anon_25455(gc: __ClosureCtx_11199): Void {
-        var tw2: Tweenie = (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        
-        
 
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, function(this_: Dynamic): Void { (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).set_sprAlpha(cast(this_, Float)); }, null, 0.0, 300.0);
-        _tween.end(() -> (switch (gc) { case __ClosureCtx_11199.Ctx(__param, _): __param; }).cm.signal("twAlpha"));
-    }
 
-    @:generated public static function __anon_25459(): Void {
-    }
 
-    @:generated public static function __anon_25460(hero: __ClosureCtx_9656): Void {
-        (switch (hero) { case __ClosureCtx_9656.Ctx(_, __param): __param; }).cm.__addParallel(() -> (switch (hero) { case __ClosureCtx_9656.Ctx(__param, _): __param; }).spr.get_anim().play("remain", null, null).loop(null), 300, null);
-    }
 
-    @:generated public static function __anon_25464(gc: __ClosureCtx_11199): Void {
-        var tw2: Tweenie = (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).set_sprAlpha(cast(this_, Float));
-        var var7: ((Float) -> Void);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 300.0);
-        _tween.end(() -> (switch (gc) { case __ClosureCtx_11199.Ctx(__param, _): __param; }).cm.signal("twAlpha"));
-    }
 
-    @:generated public static function __anon_25468(): Void {
-    }
-
-    @:generated public static function __anon_25469(): Void {
-    }
-
-    @:generated public static function __anon_25475(): Void {
-    }
-
-    @:generated public static function __anon_25481(): Void {
-    }
 }

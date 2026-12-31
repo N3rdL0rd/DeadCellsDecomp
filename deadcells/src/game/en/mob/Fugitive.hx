@@ -11,10 +11,6 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 
-enum __ClosureCtx_13044 {
-    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Fugitive);
-}
-
 class Fugitive extends en.Mob {
     public static var __eclids: Array<Int> = [57687, 32068, 38538];
     @:s public var charged: Bool;
@@ -1101,32 +1097,4 @@ class Fugitive extends en.Mob {
         return en.mob.Fugitive.__eclids;
     }
 
-    @:generated public static function __anon_27954(inf: __ClosureCtx_13044): Void {
-        if ((switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).get_pf() == null) {
-            return;
-        }
-        var var5: ((Int, Int) -> Int) = ((switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).dir > 0 ? MLib.min : MLib.max);
-        var var47: Int = Std.int((switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).cx + cast((switch (inf) { case __ClosureCtx_13044.Ctx(__param, _, _): __param; }).props.distance, Float) * (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).dir);
-        var pf: Platform = (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).get_pf();
-        var var50: en.mob.Fugitive = (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; });
-        var dir2: Int = (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).dir;
-        var var51: Int = (dir2 == -1 ? pf.left : pf.left + pf.wid - 1);
-        var50.destX = var5(var47, var51);
-        var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).cd;
-        cd2._setF(134217728, 99999.0 * (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).cd.baseFps, false);
-        var loop2: AnimManager = (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).spr.get_anim().play((switch (inf) { case __ClosureCtx_13044.Ctx(__param, _, _): __param; }).execAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast((switch (inf) { case __ClosureCtx_13044.Ctx(__param, _, _): __param; }).execAnimSpd, Float);
-        }
-        (switch (inf) { case __ClosureCtx_13044.Ctx(_, __param, _): __param; }).playReleaseSfx(null, () -> (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).cd.fastCheck.exists(134217728), false, 0.0, null);
-        (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).delayer.addS(null, function() {
-        (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).move.goto((switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).destX, (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).cy);
-        (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).chargeFx.set_visible(true);
-        (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).chargeFx.get_anim().play("fxFugitiveCharge", null, null).loop(null);
-        var anim: AnimManager = (switch (inf) { case __ClosureCtx_13044.Ctx(_, _, __param): __param; }).chargeFx.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = 0.5;
-        }
-    }, cast((switch (inf) { case __ClosureCtx_13044.Ctx(__param, _, _): __param; }).props.delay, Float));
-    }
 }

@@ -6,14 +6,6 @@ import level.LevelTypes.SpotFlags;
 import level.Platform;
 import libs.heaps.slib.AnimManager;
 
-enum __ClosureCtx_22773 {
-    Ctx(arg0: Rows.StrikeRow, arg1: tool.Weapon.WeaponSkill, arg2: tool.weap.Club);
-}
-
-enum __ClosureCtx_22777 {
-    Ctx(arg0: tool.weap.Club, arg1: Int, arg2: Int);
-}
-
 class Club extends tool.Cooldown.Weapon {
     public var trueChargeF: Float;
     public var fullChargeAnnounceDone: Bool;
@@ -352,50 +344,6 @@ class Club extends tool.Cooldown.Weapon {
         }
     }
 
-    public static function __anon_36170(chainInf: __ClosureCtx_22773, skill: Float): Void {
-        var var2: tool.weap.Club = (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; });
-        var2.trueChargeF += (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, __param, _): __param; }).tmod * (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, __param, _): __param; }).getCastSpeed();
-        if ((switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).getFullChargeRatio() < 1.0) {
-            (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).owner._level.fx.chargeCircle((switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).owner.get_headX(), (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).owner.get_headY(), 20.0 * (1.0 - (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).getFullChargeRatio()), (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).getFullChargeRatio(), null);
-        } else {
-            if (!(switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).fullChargeAnnounceDone && (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).getFullChargeRatio() >= 1.1) {
-                (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).fullChargeAnnounceDone = true;
-                (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_club_charge_max.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
-                (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).setCritFeedback(null);
-            }
-        }
-        var sprGroupName: String = (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).owner.spr.groupName;
-        if (sprGroupName != (switch (chainInf) { case __ClosureCtx_22773.Ctx(__param, _, _): __param; }).animId) {
-            var sprGroupName2: String = (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).owner.spr.groupName;
-            var props2: Rows.StrikeRowProps = (switch (chainInf) { case __ClosureCtx_22773.Ctx(__param, _, _): __param; }).props;
-            if (sprGroupName2 != props2.altAnim) {
-                var play2: AnimManager;
-                play2 = (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).owner.spr.get_anim().play((switch (chainInf) { case __ClosureCtx_22773.Ctx(__param, _, _): __param; }).animId, null, null);
-                play2.play((switch (chainInf) { case __ClosureCtx_22773.Ctx(__param, _, _): __param; }).props.altAnim, 99999, true);
-                if (!play2.destroyed && play2.stack.length > 0) {
-                    play2.stack[play2.stack.length - 1].speed = cast((switch (chainInf) { case __ClosureCtx_22773.Ctx(__param, _, _): __param; }).animSpd, Float);
-                }
-                var preloadTime: Float;
-                preloadTime = (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).owner.spr.group.frames.length / 30.0 * cast((switch (chainInf) { case __ClosureCtx_22773.Ctx(__param, _, _): __param; }).animSpd, Float);
-                if (preloadTime < (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).getTrueElapsedChargeS()) {
-                    var loop2: AnimManager;
-                    loop2 = (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).owner.spr.get_anim().play((switch (chainInf) { case __ClosureCtx_22773.Ctx(__param, _, _): __param; }).props.altAnim, null, null).loop(null);
-                    if (!loop2.destroyed && loop2.stack.length > 0) {
-                        loop2.stack[loop2.stack.length - 1].speed = cast((switch (chainInf) { case __ClosureCtx_22773.Ctx(__param, _, _): __param; }).animSpd, Float);
-                    }
-                } else {
-                    (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).owner.spr.get_anim().setPlayRatio((switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).getTrueElapsedChargeS() / preloadTime);
-                }
-            }
-        }
-        (switch (chainInf) { case __ClosureCtx_22773.Ctx(_, _, __param): __param; }).setCycleLossCD();
-    }
 
-    public static function __anon_36172(arg0: __ClosureCtx_22777): Void {
-        (switch (arg0) { case __ClosureCtx_22777.Ctx(__param, _, _): __param; }).owner._level.fx.landSmoke((switch (arg0) { case __ClosureCtx_22777.Ctx(_, __param, _): __param; }), (switch (arg0) { case __ClosureCtx_22777.Ctx(_, _, __param): __param; }), 20);
-    }
 
-    public static function __anon_36173(arg0: __ClosureCtx_22777): Void {
-        (switch (arg0) { case __ClosureCtx_22777.Ctx(__param, _, _): __param; }).owner._level.fx.landSmoke((switch (arg0) { case __ClosureCtx_22777.Ctx(_, __param, _): __param; }), (switch (arg0) { case __ClosureCtx_22777.Ctx(_, _, __param): __param; }), 20);
-    }
 }

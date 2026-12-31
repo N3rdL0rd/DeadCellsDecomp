@@ -332,34 +332,4 @@ class Tombstone extends tool.Cooldown.Weapon {
         }
     }
 
-    public static function __anon_36288(chainInf: __ClosureCtx_23226, skill: Float): Void {
-        var propsFullCharge: Float = cast((switch (chainInf) { case __ClosureCtx_23226.Ctx(__param, _, _, _): __param; }).props.fullCharge, Float);
-        if (skill >= propsFullCharge) {
-            var var11: Bool = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, _, __param, _): __param; })[0];
-            if (!var11) {
-                var var14: Boot;
-                var14 = Boot.ME;
-                var chargeF2: Float;
-                chargeF2 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).chargeF;
-                var var27: Float = (chargeF2 > 0.0 ? (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).framesToSec((switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).chargeF) : 0.0);
-                var14.slowMo(var27, 0.7, null, null);
-                var owner2: en.Hero;
-                owner2 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, _, _, __param): __param; }).owner;
-                var ownerDir: Int;
-                ownerDir = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, _, _, __param): __param; }).owner.dir;
-                var propsSpeed: Float;
-                propsSpeed = cast((switch (chainInf) { case __ClosureCtx_23226.Ctx(__param, _, _, _): __param; }).props.speed, Float);
-                owner2.bump(ownerDir * propsSpeed, 0.0, null);
-                var owner3: en.Hero;
-                owner3 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, _, _, __param): __param; }).owner;
-                var chargeF3: Float;
-                chargeF3 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).chargeF;
-                var var48: Float = (chargeF3 > 0.0 ? (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).framesToSec((switch (chainInf) { case __ClosureCtx_23226.Ctx(_, __param, _, _): __param; }).chargeF) : 0.0);
-                owner3.setAffectS(4, var48);
-                var var50: Array<Dynamic>;
-                var50 = (switch (chainInf) { case __ClosureCtx_23226.Ctx(_, _, __param, _): __param; });
-                var50[0] = true;
-            }
-        }
-    }
 }

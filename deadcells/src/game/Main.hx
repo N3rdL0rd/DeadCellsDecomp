@@ -12,18 +12,6 @@ import libs.misc.Tweenie.Tween;
 import steam.Api;
 import ui.Loading;
 
-enum __ClosureCtx_5538 {
-    Ctx(arg0: ((LaunchMode) -> pr.Game), arg1: LaunchMode);
-}
-
-enum __ClosureCtx_5542 {
-    Ctx(arg0: LaunchMode, arg1: Null<Bool>, arg2: Null<Float>, arg3: Main);
-}
-
-enum __ClosureCtx_5554 {
-    Ctx(arg0: (Void -> Process), arg1: Main);
-}
-
 class Main extends Process {
     public static var ME: Main;
     public static var GAME_VERSION: Int = 35;
@@ -621,85 +609,8 @@ class Main extends Process {
         }
     }
 
-    public static function __anon_8359(mode: __ClosureCtx_5542): Process {
-        (switch (mode) { case __ClosureCtx_5542.Ctx(_, _, _, __param): __param; }).loadDailySeed(function() {
-        var var18: (Void -> pr.Game);
-        var canLaunch: Bool = (switch (mode) { case __ClosureCtx_5542.Ctx(_, _, _, __param): __param; }).dailyParam.validVersion;
-        var showWarning: Bool = false;
-        var dailyParam2: { var date: String; var index: Int; var runId: String; var seed: Int; var user: { var pos: Int; var run: Int; var score: Int; var state: Int; var time: Int; }; var validVersion: Bool; } = (switch (mode) { case __ClosureCtx_5542.Ctx(_, _, _, __param): __param; }).dailyParam;
-        if (dailyParam2.runId == null) {
-            canLaunch = true;
-            showWarning = !Main.saveScoreUnavailableWarningShown;
-        }
-        if (showWarning) {
-            Main.saveScoreUnavailableWarningShown = true;
-            (switch (mode) { case __ClosureCtx_5542.Ctx(_, _, _, __param): __param; }).transition(null, function(): Process {
-        var game: pr.Game = (switch (mode) { case __ClosureCtx_5542.Ctx(_, _, _, __param): __param; }).getGame((switch (mode) { case __ClosureCtx_5542.Ctx(__param, _, _, _): __param; }));
-        game.delayer.addS(null, function() {
-        game.pause();
-        game.hud.hide(null);
-        var mp: ModalPopUp = new ModalPopUp(true, null);
-        mp.text(GetText.inlineL113(Lang.t, "Avertissement", null), null, true);
-        mp.text(GetText.inlineL113(Lang.t, "Votre score ne pourra pas être enregistré, cette fonctionnalité nécessite d'être connecté sur ::platform::.", { _platform: tool.ServerApi.getPlatformName() }), null, true);
-        mp.onClose = function() {
-        game.hud.show(null);
-        game.resume();
-        };
-        }, 0.1);
-        return game;
-        }, (switch (mode) { case __ClosureCtx_5542.Ctx(_, __param, _, _): __param; }), (switch (mode) { case __ClosureCtx_5542.Ctx(_, _, __param, _): __param; }), null);
-        } else {
-            if (canLaunch) {
-                var18 = () -> __anon_8373(__ClosureCtx_5538.Ctx((switch (mode) { case __ClosureCtx_5542.Ctx(_, _, _, __param): __param; }).getGame, (switch (mode) { case __ClosureCtx_5542.Ctx(__param, _, _, _): __param; })));
-                (switch (mode) { case __ClosureCtx_5542.Ctx(_, _, _, __param): __param; }).transition(null, var18, (switch (mode) { case __ClosureCtx_5542.Ctx(_, __param, _, _): __param; }), (switch (mode) { case __ClosureCtx_5542.Ctx(_, _, __param, _): __param; }), null);
-            } else {
-                (switch (mode) { case __ClosureCtx_5542.Ctx(_, _, _, __param): __param; }).transition(null, __anon_8374, true, null, null);
-            }
-        }
-    }, () -> (switch (mode) { case __ClosureCtx_5542.Ctx(_, _, _, __param): __param; }).transition(null, __anon_8376, true, null, null));
-        return null;
-    }
 
-    public static function __anon_8373(f: __ClosureCtx_5538): pr.Game {
-        return (switch (f) { case __ClosureCtx_5538.Ctx(__param, _): __param; })((switch (f) { case __ClosureCtx_5538.Ctx(_, __param): __param; }));
-    }
 
-    public static function __anon_8374(): Process {
-        var mp: ModalPopUp = new ModalPopUp(true, null);
-        mp.text(GetText.inlineL113(Lang.t, "Échec", null), null, true);
-        mp.text(GetText.inlineL113(Lang.t, "Votre version n'est pas à jour. Veuillez mettre à jour le jeu, s'il vous plaît.", null), null, true);
-        return new TitleScreen(null);
-    }
 
-    public static function __anon_8376(): Process {
-        var mp: ModalPopUp = new ModalPopUp(true, null);
-        mp.text(GetText.inlineL113(Lang.t, "Échec", null), null, true);
-        mp.text(GetText.inlineL113(Lang.t, "Problème de connexion au serveur.\nVeuillez vérifier votre connexion internet.", null), null, true);
-        return new TitleScreen(null);
-    }
 
-    public static function __anon_8380(next: __ClosureCtx_5554): Void {
-        (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).curProcess.destroyed = true;
-        (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).curProcess = null;
-        (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).delayer.addF(null, function() {
-        
-        var var13: ((Float) -> Void);
-        if ((switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).prepareAssets) {
-            Assets.init();
-            (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).prepareAssets = false;
-        }
-        (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).curProcess = (switch (next) { case __ClosureCtx_5554.Ctx(__param, _): __param; })();
-        if ((switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).curProcess != null) {
-            (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).hideLoading();
-            var delay: Float = cast 1;
-            var tw2: Tweenie = (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).tw;
-            
-            
-            
-
-            var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).mask.alpha; }, function(this_: Dynamic): Void { (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).mask.alpha = cast(this_, Float); }, null, 0.0, TType.TEaseOut, delay * 1000.0);
-            _tween.end(() -> (switch (next) { case __ClosureCtx_5554.Ctx(_, __param): __param; }).mask.set_visible(false));
-        }
-    }, 1.0);
-    }
 }

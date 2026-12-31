@@ -650,10 +650,6 @@ class AsyncHttp {
     }
 }
 
-enum __ClosureCtx_19653 {
-    Ctx(arg0: AsyncHttp, arg1: String);
-}
-
 @:native("libs._AsyncHttp.AsyncHttpWorker")
 class AsyncHttpWorker {
     public var queue: haxe.ds.List<AsyncHttp>;
@@ -833,9 +829,4 @@ class AsyncHttpWorker {
         }
     }
 
-    public static function __anon_33623(req: __ClosureCtx_19653): Void {
-        if (!(switch (req) { case __ClosureCtx_19653.Ctx(__param, _): __param; }).cancelled) {
-            (switch (req) { case __ClosureCtx_19653.Ctx(__param, _): __param; }).onRedirect((switch (req) { case __ClosureCtx_19653.Ctx(_, __param): __param; }));
-        }
-    }
 }

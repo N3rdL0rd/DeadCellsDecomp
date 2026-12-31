@@ -14,10 +14,6 @@ import ui.Text;
 import ui.UIBox;
 import ui.icon.Icon;
 
-enum __ClosureCtx_23903 {
-    Ctx(arg0: CustomItemManager, arg1: Bool, arg2: h2d.Drawable, arg3: { var cx: Int; var cy: Int; var f: h2d.Flow; var id: String; var isLocked: Bool; });
-}
-
 class CustomItemManager extends Process {
     public var blackBG: HSprite;
     public var controller: tool.Controller.ControllerAccess;
@@ -723,17 +719,5 @@ class CustomItemManager extends Process {
         this.selectionSG.alpha = 0.8 + var19;
     }
 
-    public static function __anon_6724(var0: ((String, String) -> Int), var1: Dynamic, var2: Dynamic): Int {
-        var var3: String = (var1 == null ? null : Std.string(var1));
-        var var4: String = (var2 == null ? null : Std.string(var2));
-        return var0(var3, var4);
-    }
 
-    public static function __anon_36770(arg0: __ClosureCtx_23903): Void {
-        var pixelScale: Float = (switch (arg0) { case __ClosureCtx_23903.Ctx(__param, _, _, _): __param; }).get_pixelScale();
-        (switch (arg0) { case __ClosureCtx_23903.Ctx(_, _, __param, _): __param; }).scaleX = pixelScale;
-        (switch (arg0) { case __ClosureCtx_23903.Ctx(_, _, __param, _): __param; }).scaleY = pixelScale;
-        var var18: Bool = (switch (arg0) { case __ClosureCtx_23903.Ctx(__param, _, _, _): __param; }).cg.cgData.itemIsLocked((switch (arg0) { case __ClosureCtx_23903.Ctx(_, _, _, __param): __param; }).id) && !(switch (arg0) { case __ClosureCtx_23903.Ctx(_, __param, _, _): __param; });
-        (switch (arg0) { case __ClosureCtx_23903.Ctx(_, _, __param, _): __param; }).alpha = (var18 ? 0.2 : 1.0);
-    }
 }

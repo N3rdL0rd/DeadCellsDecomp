@@ -807,15 +807,7 @@ class AxeStatue extends en.Mob {
         return en.mob.AxeStatue.__eclids;
     }
 
-    @:generated public static function __anon_27376(): Void {
-    }
 
-    @:generated public static function __anon_27379(): Void {
-    }
 
-    @:generated public static function __anon_27382(): Void {
-    }
 
-    @:generated public static function __anon_27387(): Void {
-    }
 }

@@ -1096,6 +1096,4 @@ class BossRushNPC extends en.inter.Npc {
         return en.inter.npc.BossRushNPC.__eclids;
     }
 
-    @:generated public static function __anon_25394(): Void {
-    }
 }

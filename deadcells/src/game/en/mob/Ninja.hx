@@ -8,10 +8,6 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 
-enum __ClosureCtx_13563 {
-    Ctx(arg0: en.mob.Ninja, arg1: OldSkill);
-}
-
 class Ninja extends en.Mob {
     public static var __eclids: Array<Int> = [11511, 32068, 38538];
     @:s public var crawlX: Int;
@@ -865,28 +861,4 @@ class Ninja extends en.Mob {
         return en.mob.Ninja.__eclids;
     }
 
-    @:generated public static function __anon_28368(arg0: __ClosureCtx_13563, s: Float): Void {
-        (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; })._level.fx.entityTeleport(((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).hei * 0.5, ((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).teleportTo.cx + 0.5) * 24.0, ((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).teleportTo.cy + 0.5) * 24.0, 9711313);
-        var teleportToCx: Int = (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).teleportTo.cx;
-        var var66: Int;
-        if ((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).cx < teleportToCx) {
-            var66 = 1;
-        } else {
-            var teleportToCx2: Int = (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).teleportTo.cx;
-            if (teleportToCx2 < (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).cx) {
-                var66 = -1;
-            } else {
-                var66 = (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).dir;
-            }
-        }
-        var var74: Int = (var66 >= 0 ? 1 : -1);
-        if ((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).onDirChange != null && (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).dir != var74) {
-            (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).onDirChange(var74);
-        }
-        @:bypassAccessor (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).dir = var74;
-        (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).setPosCase((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).teleportTo.cx, (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).teleportTo.cy, null, null);
-        (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_tp.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).hei * 0.5, null, null, null);
-        (switch (arg0) { case __ClosureCtx_13563.Ctx(_, __param): __param; }).playReleaseSfx(null, null);
-        (switch (arg0) { case __ClosureCtx_13563.Ctx(__param, _): __param; }).interruptRunningEliteSkills();
-    }
 }

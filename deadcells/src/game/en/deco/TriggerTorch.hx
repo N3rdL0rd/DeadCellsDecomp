@@ -605,7 +605,4 @@ class TriggerTorch extends en.Deco {
         return en.deco.TriggerTorch.__eclids;
     }
 
-    @:generated public static function __anon_22619(f: __ClosureCtx_9109): Void {
-        (switch (f) { case __ClosureCtx_9109.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_9109.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_9109.Ctx(_, _, __param): __param; }), 16731392);
-    }
 }

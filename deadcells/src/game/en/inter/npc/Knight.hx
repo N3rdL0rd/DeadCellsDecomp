@@ -893,224 +893,75 @@ class Knight extends en.inter.Npc {
         return en.inter.npc.Knight.__eclids;
     }
 
-    @:generated public static function __anon_25761(): Void {
-    }
 
-    @:generated public static function __anon_25762(): Void {
-    }
 
-    @:generated public static function __anon_25764(): Void {
-    }
 
-    @:generated public static function __anon_25766(): Void {
-    }
 
-    @:generated public static function __anon_25768(): Void {
-    }
 
-    @:generated public static function __anon_25770(): Void {
-    }
 
-    @:generated public static function __anon_25772(): Void {
-    }
 
-    @:generated public static function __anon_25774(): Void {
-    }
 
-    @:generated public static function __anon_25776(): Void {
-    }
 
-    @:generated public static function __anon_25778(): Void {
-    }
 
-    @:generated public static function __anon_25780(): Void {
-    }
 
-    @:generated public static function __anon_25782(): Void {
-    }
 
-    @:generated public static function __anon_25785(): Void {
-    }
 
-    @:generated public static function __anon_25787(): Void {
-    }
 
-    @:generated public static function __anon_25789(): Void {
-    }
 
-    @:generated public static function __anon_25791(): Void {
-    }
 
-    @:generated public static function __anon_25793(): Void {
-    }
 
-    @:generated public static function __anon_25795(): Void {
-    }
 
-    @:generated public static function __anon_25797(): Void {
-    }
 
-    @:generated public static function __anon_25799(): Void {
-    }
 
-    @:generated public static function __anon_25801(arg0: __ClosureCtx_11316): Void {
-        var play2: AnimManager = (switch (arg0) { case __ClosureCtx_11316.Ctx(__param, _): __param; }).h.spr.get_anim().play("travolta", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.75;
-        }
-        play2.onEnd(() -> (switch (arg0) { case __ClosureCtx_11316.Ctx(_, __param): __param; }).cm.signal("anim"));
-    }
 
-    @:generated public static function __anon_25803(): Void {
-    }
 
-    @:generated public static function __anon_25808(): Void {
-    }
 
-    @:generated public static function __anon_25809(): Void {
-    }
 
-    @:generated public static function __anon_25811(): Void {
-    }
 
-    @:generated public static function __anon_25813(): Void {
-    }
 
-    @:generated public static function __anon_25815(): Void {
-    }
 
-    @:generated public static function __anon_25817(): Void {
-    }
 
-    @:generated public static function __anon_25819(): Void {
-    }
 
-    @:generated public static function __anon_25821(): Void {
-    }
 
-    @:generated public static function __anon_25823(): Void {
-    }
 
-    @:generated public static function __anon_25825(): Void {
-    }
 
-    @:generated public static function __anon_25828(): Void {
-    }
 
-    @:generated public static function __anon_25830(): Void {
-    }
 
-    @:generated public static function __anon_25832(): Void {
-    }
 
-    @:generated public static function __anon_25834(): Void {
-    }
 
-    @:generated public static function __anon_25836(): Void {
-    }
 
-    @:generated public static function __anon_25841(): Void {
-    }
 
-    @:generated public static function __anon_25842(): Void {
-    }
 
-    @:generated public static function __anon_25844(): Void {
-    }
 
-    @:generated public static function __anon_25846(): Void {
-    }
 
-    @:generated public static function __anon_25848(): Void {
-    }
 
-    @:generated public static function __anon_25849(): Void {
-    }
 
-    @:generated public static function __anon_25851(): Void {
-    }
 
-    @:generated public static function __anon_25853(): Void {
-    }
 
-    @:generated public static function __anon_25855(): Void {
-    }
 
-    @:generated public static function __anon_25857(): Void {
-    }
 
-    @:generated public static function __anon_25859(): Void {
-    }
 
-    @:generated public static function __anon_25861(): Void {
-    }
 
-    @:generated public static function __anon_25863(): Void {
-    }
 
-    @:generated public static function __anon_25865(): Void {
-    }
 
-    @:generated public static function __anon_25867(): Void {
-    }
 
-    @:generated public static function __anon_25869(): Void {
-    }
 
-    @:generated public static function __anon_25872(): Void {
-    }
 
-    @:generated public static function __anon_25877(): Void {
-    }
 
-    @:generated public static function __anon_25878(): Void {
-    }
 
-    @:generated public static function __anon_25880(): Void {
-    }
 
-    @:generated public static function __anon_25882(): Void {
-    }
 
-    @:generated public static function __anon_25885(): Void {
-    }
 
-    @:generated public static function __anon_25887(): Void {
-    }
 
-    @:generated public static function __anon_25889(): Void {
-    }
 
-    @:generated public static function __anon_25892(): Void {
-    }
 
-    @:generated public static function __anon_25894(): Void {
-    }
 
-    @:generated public static function __anon_25896(): Void {
-    }
 
-    @:generated public static function __anon_25898(): Void {
-    }
 
-    @:generated public static function __anon_25906(): Void {
-    }
 
-    @:generated public static function __anon_25908(): Void {
-    }
 
-    @:generated public static function __anon_25915(): Void {
-    }
 
-    @:generated public static function __anon_25916(): Void {
-    }
 
-    @:generated public static function __anon_25918(): Void {
-    }
 
-    @:generated public static function __anon_25920(): Void {
-    }
 
-    @:generated public static function __anon_25924(): Void {
-    }
 }

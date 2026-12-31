@@ -323,12 +323,6 @@ class FlaskGoggles extends en.Interactive {
         return en.inter.FlaskGoggles.__eclids;
     }
 
-    @:generated public static function __anon_23774(): Void {
-    }
 
-    @:generated public static function __anon_23775(): Void {
-    }
 
-    @:generated public static function __anon_23777(): Void {
-    }
 }

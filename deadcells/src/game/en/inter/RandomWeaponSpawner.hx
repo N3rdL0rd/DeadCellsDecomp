@@ -188,11 +188,5 @@ class RandomWeaponSpawner extends Entity {
         return en.inter.RandomWeaponSpawner.__eclids;
     }
 
-    @:generated public static function __anon_6276(var0: (Void -> Dynamic)): Float {
-        return cast(var0(), Float);
-    }
 
-    @:generated public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
-        var0(var1);
-    }
 }

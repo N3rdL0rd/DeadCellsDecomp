@@ -4878,98 +4878,11 @@ class Collector extends en.mob.Boss {
         return en.mob.boss.Collector.__eclids;
     }
 
-    @:generated public static function __anon_6276(var0: (Void -> Dynamic)): Float {
-        return cast(var0(), Float);
-    }
 
-    @:generated public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
-        var0(var1);
-    }
 
-    @:generated public static function __anon_29089(arg0: __ClosureCtx_14545, inf: Float): Void {
-        var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14545.Ctx(__param, _): __param; }).cd;
-        var var5: Float = cast((switch (arg0) { case __ClosureCtx_14545.Ctx(_, __param): __param; }).props.duration, Float) + 0.01;
-        var5 *= (switch (arg0) { case __ClosureCtx_14545.Ctx(__param, _): __param; }).cd.baseFps;
-        cd2._setF(25165824, var5, false);
-        var get3: tool.Cooldown.ToolCdInst = (switch (arg0) { case __ClosureCtx_14545.Ctx(__param, _): __param; }).cd.fastCheck.get(25165824);
-        var var50: en.mob.boss.Collector = (switch (arg0) { case __ClosureCtx_14545.Ctx(__param, _): __param; });
-        if (get3 == null) {
-            var5 = 0.0;
-        } else {
-            var5 = get3.frames;
-        }
-        var5 /= (switch (arg0) { case __ClosureCtx_14545.Ctx(__param, _): __param; }).cd.baseFps;
-        var50.setAffectS(6, var5);
-        var get4: tool.Cooldown.ToolCdInst = (switch (arg0) { case __ClosureCtx_14545.Ctx(__param, _): __param; }).cd.fastCheck.get(25165824);
-        var var60: en.mob.boss.Collector = (switch (arg0) { case __ClosureCtx_14545.Ctx(__param, _): __param; });
-        if (get4 == null) {
-            var5 = 0.0;
-        } else {
-            var5 = get4.frames;
-        }
-        var5 /= (switch (arg0) { case __ClosureCtx_14545.Ctx(__param, _): __param; }).cd.baseFps;
-        var5 += 0.2;
-        var60.lockAiS(var5);
-        (switch (arg0) { case __ClosureCtx_14545.Ctx(__param, _): __param; }).spinSkill.playReleaseSfx(1.0, () -> (switch (arg0) { case __ClosureCtx_14545.Ctx(__param, _): __param; }).cd.fastCheck.exists(25165824), true, 0.1, null);
-        (switch (arg0) { case __ClosureCtx_14545.Ctx(__param, _): __param; }).spr.get_anim().stopWithStateAnims();
-    }
 
-    @:generated public static function __anon_29118(arg0: __ClosureCtx_14543, eb: Float): Void {
-        var var5: en.mob.boss.collector.CollectorEnergyBall = (switch (arg0) { case __ClosureCtx_14543.Ctx(_, __param): __param; })[0];
-        (switch (arg0) { case __ClosureCtx_14543.Ctx(_, __param): __param; })[0].sprScaleY = eb;
-        var5.sprScaleX = eb;
-        var var22: Float = (switch (arg0) { case __ClosureCtx_14543.Ctx(__param, _): __param; }).get_headX() - 30.0 * (switch (arg0) { case __ClosureCtx_14543.Ctx(__param, _): __param; }).dir;
-        var var26: Float = (switch (arg0) { case __ClosureCtx_14543.Ctx(__param, _): __param; }).get_headY() - 72.0;
-        (switch (arg0) { case __ClosureCtx_14543.Ctx(_, __param): __param; })[0].setPosPixel(var22, var26);
-    }
 
-    @:generated public static function __anon_29137(isInCinem: __ClosureCtx_14560): Void {
-        if (!(switch (isInCinem) { case __ClosureCtx_14560.Ctx(__param, _): __param; })) {
-            (switch (isInCinem) { case __ClosureCtx_14560.Ctx(_, __param): __param; })._level.viewport.track((switch (isInCinem) { case __ClosureCtx_14560.Ctx(_, __param): __param; })._level.game.hero, false);
-        }
-        (switch (isInCinem) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).set_sprAlpha(1.0);
-        (switch (isInCinem) { case __ClosureCtx_14560.Ctx(_, __param): __param; })._level.game.hero.set_sprAlpha(1.0);
-    }
 
-    @:generated public static function __anon_29147(temp: __ClosureCtx_14560): Void {
-        var var1: en.mob.boss.Collector = (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; });
-        var var3: en.mob.boss.Collector = (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; });
-        var var26: Int = (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).maxLife - (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).life;
-        var var7: Null<Float> = ((switch (temp) { case __ClosureCtx_14560.Ctx(__param, _): __param; }) ? cast 5 : cast 2);
-        var1.powerHeal = new pow.Heal(var3, var26, var7, null);
-        (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_collector_potion_drink_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null).holdWhile(() -> (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).cd.fastCheck.exists(29360128), true, 0.25, null);
-        (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).powerHeal.onFinish = () -> (switch (temp) { case __ClosureCtx_14560.Ctx(_, __param): __param; }).endDrinkPhase();
-    }
 
-    @:generated public static function __anon_29153(mobs: __ClosureCtx_14574): Void {
-        var var5: String = (switch (mobs) { case __ClosureCtx_14574.Ctx(__param, _, _): __param; })[1];
-        var var8: pr.Level = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level;
-        var cx2: Int = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, _, __param): __param; }).cx;
-        var cy2: Int = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, _, __param): __param; }).cy;
-        var var13: LevelMap = ((switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level == null ? null : (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level.map);
-        var id2: String = var13.id;
-        var var15: User = ((switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level == null ? null : (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level.game.user);
-        var m: en.Mob = en.Mob.create(var5, var8, cx2, cy2, Cdb.getMobTier(id2, var15.br_numActivated()));
-        m.spr.alpha = m.set_sprAlpha(0.0);
-        m.lockAiS(1.0);
-        var tw2: Tweenie = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; }).tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return m.sprAlpha; }, function(_setV: Dynamic): Void { m.set_sprAlpha(cast(_setV, Float)); }, cast 0, 1.0, 250.0);
-        (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; }).unlockAi();
-    }
 
-    @:generated public static function __anon_29156(mobs: __ClosureCtx_14574): Void {
-        var var5: String = (switch (mobs) { case __ClosureCtx_14574.Ctx(__param, _, _): __param; })[2];
-        var var8: pr.Level = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level;
-        var cx2: Int = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, _, __param): __param; }).cx;
-        var cy2: Int = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, _, __param): __param; }).cy;
-        var var13: LevelMap = ((switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level == null ? null : (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level.map);
-        var id2: String = var13.id;
-        var var15: User = ((switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level == null ? null : (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; })._level.game.user);
-        var m: en.Mob = en.Mob.create(var5, var8, cx2, cy2, Cdb.getMobTier(id2, var15.br_numActivated()));
-        m.spr.alpha = m.set_sprAlpha(0.0);
-        m.lockAiS(1.0);
-        var tw2: Tweenie = (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; }).tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return m.sprAlpha; }, function(_setV: Dynamic): Void { m.set_sprAlpha(cast(_setV, Float)); }, cast 0, 1.0, 250.0);
-        (switch (mobs) { case __ClosureCtx_14574.Ctx(_, __param, _): __param; }).unlockAi();
-    }
 }

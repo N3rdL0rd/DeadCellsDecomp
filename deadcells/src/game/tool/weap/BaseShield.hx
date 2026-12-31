@@ -1850,50 +1850,5 @@ class BaseShield extends tool.Cooldown.Weapon {
         }
     }
 
-    public static function __anon_36148(partialPct: __ClosureCtx_22661, playedNonHeldParryAnim: Float): Void {
-        if ((switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).canBeHeld) {
-            (switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).onShieldHolding(playedNonHeldParryAnim);
-        }
-        if ((switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).canBeHeld && playedNonHeldParryAnim >= 1.0) {
-            (switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).executeAffixes();
-            (switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).owner.spr.get_anim().play((switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).holdAnimId, null, null).stopOnLastFrame();
-            (switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).owner.setAffectS(98, 0.3, (switch (partialPct) { case __ClosureCtx_22661.Ctx(__param, _, _): __param; }), null);
-            if ((switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).item.hasAffix("ShieldBulletAbsorb")) {
-                (switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).owner.setAffectS(99, 0.3, (cast Data.affix.byId.get("ShieldBulletAbsorb") : Rows.AffixRow).props.prct, null);
-            }
-        }
-        if (!(switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).canBeHeld && playedNonHeldParryAnim >= 0.5) {
-            (switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).executeAffixes();
-        }
-        if (!(switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).canBeHeld && playedNonHeldParryAnim >= 0.5) {
-            var var71: Bool = (switch (partialPct) { case __ClosureCtx_22661.Ctx(_, __param, _): __param; })[0];
-            if (!var71) {
-                var var73: Array<Dynamic>;
-                var73 = (switch (partialPct) { case __ClosureCtx_22661.Ctx(_, __param, _): __param; });
-                var73[0] = true;
-                var elapsedS: Float;
-                elapsedS = (pr.Game.ME.ftime - (switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).startTimeF) / 60.0;
-                var parryDurationS: Float;
-                parryDurationS = (switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).totalParryDurationS * (Main.ME.options.assistMode.easyParry ? 2 : 1) - elapsedS;
-                (switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).owner.spr.get_anim().stopWithStateAnims();
-                var play2: AnimManager;
-                play2 = (switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).owner.spr.get_anim().play((switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).parryAnimId, null, null);
-                var sprLib: SpriteLib;
-                sprLib = (switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).owner.spr.lib;
-                var parryAnimId2: String;
-                parryAnimId2 = (switch (partialPct) { case __ClosureCtx_22661.Ctx(_, _, __param): __param; }).parryAnimId;
-                var var37: LibGroup = (parryAnimId2 == null ? sprLib.currentGroup : sprLib.groups.get(parryAnimId2));
-                if (!play2.destroyed && play2.stack.length > 0) {
-                    play2.stack[play2.stack.length - 1].speed = var37.anim.length / (parryDurationS * 30.0);
-                }
-            }
-        }
-    }
 
-    public static function __anon_36151(arg0: __ClosureCtx_22664, onShortPress: Float): Void {
-        (switch (arg0) { case __ClosureCtx_22664.Ctx(_, __param): __param; })(onShortPress);
-        var permanentId: Int = (switch (arg0) { case __ClosureCtx_22664.Ctx(__param, _): __param; }).item.permanentId;
-        var ownerCd: tool.Cooldown = (switch (arg0) { case __ClosureCtx_22664.Ctx(__param, _): __param; }).owner.cd;
-        ownerCd._unsetK(1344274432);
-    }
 }

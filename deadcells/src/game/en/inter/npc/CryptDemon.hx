@@ -747,75 +747,27 @@ class CryptDemon extends en.inter.Npc {
         return en.inter.npc.CryptDemon.__eclids;
     }
 
-    @:generated public static function __anon_25503(): Void {
-    }
 
-    @:generated public static function __anon_25504(): Void {
-    }
 
-    @:generated public static function __anon_25506(): Void {
-    }
 
-    @:generated public static function __anon_25508(): Void {
-    }
 
-    @:generated public static function __anon_25511(): Void {
-    }
 
-    @:generated public static function __anon_25513(): Void {
-    }
 
-    @:generated public static function __anon_25515(): Void {
-    }
 
-    @:generated public static function __anon_25517(): Void {
-    }
 
-    @:generated public static function __anon_25519(): Void {
-    }
 
-    @:generated public static function __anon_25521(): Void {
-    }
 
-    @:generated public static function __anon_25523(): Void {
-    }
 
-    @:generated public static function __anon_25525(): Void {
-    }
 
-    @:generated public static function __anon_25527(): Void {
-    }
 
-    @:generated public static function __anon_25529(): Void {
-    }
 
-    @:generated public static function __anon_25532(): Void {
-    }
 
-    @:generated public static function __anon_25535(): Void {
-    }
 
-    @:generated public static function __anon_25537(): Void {
-    }
 
-    @:generated public static function __anon_25539(): Void {
-    }
 
-    @:generated public static function __anon_25541(): Void {
-    }
 
-    @:generated public static function __anon_25545(): Void {
-    }
 
-    @:generated public static function __anon_25547(): Void {
-    }
 
-    @:generated public static function __anon_25549(): Void {
-    }
 
-    @:generated public static function __anon_25552(): Void {
-    }
 
-    @:generated public static function __anon_25554(): Void {
-    }
 }

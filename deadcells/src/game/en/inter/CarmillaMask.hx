@@ -9,14 +9,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
-enum __ClosureCtx_9652 {
-    Ctx(arg0: SpriteLib, arg1: HSprite, arg2: en.inter.CarmillaMask);
-}
-
-enum __ClosureCtx_9654 {
-    Ctx(arg0: HSprite, arg1: en.inter.CarmillaMask);
-}
-
 enum __ClosureCtx_9656 {
     Ctx(arg0: en.Hero, arg1: GameCinematic);
 }
@@ -312,48 +304,13 @@ class CarmillaMask extends en.Interactive {
         return en.inter.CarmillaMask.__eclids;
     }
 
-    @:generated public static function __anon_23431(): Void {
-    }
 
-    @:generated public static function __anon_23433(): Void {
-    }
 
-    @:generated public static function __anon_23436(loreAtlas: __ClosureCtx_9652): Void {
-        (switch (loreAtlas) { case __ClosureCtx_9652.Ctx(_, __param, _): __param; }).get_anim().stack[0].onEnd = () -> (switch (loreAtlas) { case __ClosureCtx_9652.Ctx(_, _, __param): __param; }).startBloodLoop((switch (loreAtlas) { case __ClosureCtx_9652.Ctx(__param, _, _): __param; }));
-    }
 
-    @:generated public static function __anon_23438(blood: __ClosureCtx_9654): Void {
-        var var1: Float = ((switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).spr != null ? (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).spr.x : ((switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).cx + (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).xr) * 24.0);
-        var var20: Float = ((switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).spr != null ? (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).spr.y : ((switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).cy + (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).yr) * 24.0);
-        (switch (blood) { case __ClosureCtx_9654.Ctx(__param, _): __param; }).x = var1;
-        (switch (blood) { case __ClosureCtx_9654.Ctx(__param, _): __param; }).y = var20;
-    }
 
-    @:generated public static function __anon_23439(blood: __ClosureCtx_9654): Void {
-        (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; })._level.scroller.addChildAt((switch (blood) { case __ClosureCtx_9654.Ctx(__param, _): __param; }), Const.DP_ROOM_BACK_DECO);
-    }
 
-    @:generated public static function __anon_23441(): Void {
-    }
 
-    @:generated public static function __anon_23443(h: __ClosureCtx_9656): Void {
-        var play2: AnimManager = (switch (h) { case __ClosureCtx_9656.Ctx(__param, _): __param; }).spr.get_anim().play("idleHoulala", null, null);
-        var var15: Null<Int> = 2;
-        if (var15 == null) {
-            var15 = 1;
-        }
-        play2.play("houlala", var15, true);
-        play2.play("houlalaIdle", 1, true);
-        play2.onEnd(() -> (switch (h) { case __ClosureCtx_9656.Ctx(_, __param): __param; }).cm.signal("anim"));
-    }
 
-    @:generated public static function __anon_23447(): Void {
-    }
 
-    @:generated public static function __anon_23448(h: __ClosureCtx_9656): Void {
-        (switch (h) { case __ClosureCtx_9656.Ctx(__param, _): __param; }).spr.get_anim().play("lookAtHimself", null, null).onEnd(() -> (switch (h) { case __ClosureCtx_9656.Ctx(_, __param): __param; }).cm.signal("anim1"));
-    }
 
-    @:generated public static function __anon_23450(): Void {
-    }
 }

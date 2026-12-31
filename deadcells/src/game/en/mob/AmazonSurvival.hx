@@ -17,20 +17,8 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.misc.Bresenham;
 import libs.misc.Tweenie;
 
-enum __ClosureCtx_12067 {
-    Ctx(arg0: en.mob.AmazonSurvival, arg1: ((Rows.MobSkillRow, tool.skill.OldMobSkill, Bool, Entity) -> Void));
-}
-
 enum __ClosureCtx_12071 {
     Ctx(arg0: ((Float, Float) -> Void), arg1: Float, arg2: Float);
-}
-
-enum __ClosureCtx_12073 {
-    Ctx(arg0: en.mob.AmazonSurvival, arg1: ((Float, Float) -> Void));
-}
-
-enum __ClosureCtx_12091 {
-    Ctx(arg0: GameCinematic, arg1: en.mob.AmazonSurvival);
 }
 
 class AmazonSurvival extends en.mob.AmazonBase {
@@ -2005,195 +1993,9 @@ class AmazonSurvival extends en.mob.AmazonBase {
         return en.mob.AmazonSurvival.__eclids;
     }
 
-    @:generated public static function __anon_27106(arg0: __ClosureCtx_12067, onTouchEntityCC: Rows.MobSkillRow, inf: tool.skill.OldMobSkill, atk: Bool, cc2: Float): Void {
-        var anim: AnimManager = (switch (arg0) { case __ClosureCtx_12067.Ctx(__param, _): __param; }).spr.get_anim();
-        var currentFrame: Int;
-        if (!anim.destroyed && anim.stack.length > 0 || anim.spr.frame != anim.spr.totalFrames() - 1) {
-            if (!anim.destroyed && anim.stack.length > 0) {
-                currentFrame = anim.stack[0].animCursor;
-            } else {
-                currentFrame = 0;
-            }
-        } else {
-            currentFrame = anim.spr.totalFrames() - 1;
-        }
-        if (currentFrame >= Std.int(cast(onTouchEntityCC.props.delay, Float)) && !(switch (arg0) { case __ClosureCtx_12067.Ctx(__param, _): __param; }).ccTouched) {
-            var targets: Array<{ var x: Float; var y: Float; }> = ([] : Array<{ var x: Float; var y: Float; }>);
-            targets.push({ x: (switch (arg0) { case __ClosureCtx_12067.Ctx(__param, _): __param; }).get_ballLeftX(), y: (switch (arg0) { case __ClosureCtx_12067.Ctx(__param, _): __param; }).get_ballLeftY() });
-            if (atk) {
-                targets.push({ x: (switch (arg0) { case __ClosureCtx_12067.Ctx(__param, _): __param; }).get_ballRightX(), y: (switch (arg0) { case __ClosureCtx_12067.Ctx(__param, _): __param; }).get_ballRightY() });
-            }
-            for (target in targets) {
-                if ((switch (arg0) { case __ClosureCtx_12067.Ctx(__param, _): __param; }).ccTouched) {
-                    break;
-                }
-                var var76: en.mob.AmazonSurvival;
-                var76 = (switch (arg0) { case __ClosureCtx_12067.Ctx(__param, _): __param; });
-                var var28: pr.Level;
-                var28 = var76._level;
-                var targetHero: en.Hero;
-                targetHero = var76._level.game.hero;
-                if (!targetHero.canBeHitBy((switch (arg0) { case __ClosureCtx_12067.Ctx(__param, _): __param; }))) {
-                    break;
-                }
-                if (targetHero._team != (switch (arg0) { case __ClosureCtx_12067.Ctx(__param, _): __param; })._team) {
-                    if (targetHero.affects[3].length > 0) {
-                        break;
-                    }
-                    var targetX: Float;
-                    targetX = target.x;
-                    var targetY: Float;
-                    targetY = target.y;
-                    var var91: Float;
-                    var91 = (targetHero.cx + targetHero.xr) * 24.0;
-                    var var99: Float;
-                    var99 = (targetHero.cy + targetHero.yr) * 24.0 - targetHero.hei * 0.5;
-                    var var106: Float;
-                    var106 = Math.sqrt((var91 - targetX) * (var91 - targetX) + (var99 - targetY) * (var99 - targetY));
-                    if ((cast(onTouchEntityCC.props.range, Int) : Int) * 24 + targetHero.radius >= var106) {
-                        (switch (arg0) { case __ClosureCtx_12067.Ctx(_, __param): __param; })(onTouchEntityCC, inf, atk, targetHero);
-                    }
-                } else {
-                    break;
-                }
-            }
-        }
-        if (cc2 < 0.5 && atk) {
-            (switch (arg0) { case __ClosureCtx_12067.Ctx(__param, _): __param; })._level.fx.chargeCaster((switch (arg0) { case __ClosureCtx_12067.Ctx(__param, _): __param; }), cc2 * 2.0, 16612096, cast 3);
-        }
-    }
 
-    @:generated public static function __anon_27110(arg0: __ClosureCtx_12073, shockWaveHit: Rows.MobSkillRow, inf: tool.skill.OldMobSkill, atk: Bool, cc2: Float): Void {
-        inf.playReleaseSfx(null, null);
-        (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.viewport.shakeS(1.0, 1.0, 1.0);
-        var cx: Int;
-        (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.fx.radiusExplosion(((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).xr) * 24.0 + 60.0 * (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).dir, ((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).yr) * 24.0, 3.5, 16776960, 0.7);
-        var shockDir: Int = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).dir;
-        (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.fx.dispLine(((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).hei * 0.5, (shockDir == 1 ? 0.85 : 2.29), 96.0);
-        var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cd;
-        cd2._setF(-1696595968, 0.8 * (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cd.baseFps, false);
-        if (!atk) {
-            var bossRushModifiers2: { var enabled: Bool; var modifiersEnabled: Bool; } = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).bossRushModifiers;
-            if (bossRushModifiers2.enabled) {
-                var bossRushModifiers3: { var enabled: Bool; var modifiersEnabled: Bool; };
-                bossRushModifiers3 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).bossRushModifiers;
-                if (!bossRushModifiers3.modifiersEnabled) {
-                    return;
-                }
-            }
-            var cd3: tool.Cooldown = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cd;
-            cd3._setF(-1694498816, 0.1 * (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cd.baseFps, false);
-            return;
-        }
-        var frontDist: Int = Std.int(cast(shockWaveHit.props.distance, Float));
-        var frameOneShockWavesDist: Int = Std.int(cast(shockWaveHit.props.triggerDelay, Float));
-        var var34: Int = frontDist + 1;
-        var delay: Float;
-        for (d in 2...var34) {
-            var var170: en.mob.AmazonSurvival;
-            var170 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; });
-            var cx2: Int;
-            cx2 = var170.cx;
-            cx = var170.cx + d * shockDir;
-            var var39: LevelMap = ((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level == null ? null : (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.map);
-            var var175: en.mob.AmazonSurvival;
-            var175 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; });
-            var cy2: Int;
-            cy2 = var175.cy;
-            var var177: Int;
-            var177 = var175.cy + 1;
-            var var45: Bool;
-            if (var39.hasColl(cx, var177)) {
-                var var41: LevelMap = ((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level == null ? null : (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.map);
-                var cy3: Int;
-                cy3 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cy;
-                var45 = var41.hasColl(cx, cy3);
-            } else {
-                var45 = true;
-            }
-            if (var45) {
-                break;
-            }
-            delay = (d - frameOneShockWavesDist) * 0.05;
-            if (delay < 0.0) {
-                delay = 0.0;
-            }
-            var infDelayer: Delayer;
-            infDelayer = inf.delayer;
-            var var49: ((Float, Float) -> Void);
-            var49 = (switch (arg0) { case __ClosureCtx_12073.Ctx(_, __param): __param; });
-            var var216: Float;
-            var216 = cx;
-            var var221: en.mob.AmazonSurvival;
-            var221 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; });
-            var var222: pr.Level;
-            var222 = var221._level;
-            var map2: LevelMap;
-            map2 = var221._level.map;
-            var var224: en.mob.AmazonSurvival;
-            var224 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; });
-            var cy4: Int;
-            cy4 = var224.cy;
-            infDelayer.addS(null, () -> __anon_27111(__ClosureCtx_12071.Ctx(var49, (var216 + 0.5) * 24.0, (map2.getGroundY(cx, var224.cy) + 1) * 24)), delay);
-        }
-        var backDist: Int = Std.int(cast(shockWaveHit.props.distance, Float));
-        var var237: Int = backDist + 1;
-        for (d in 2...var237) {
-            var var238: en.mob.AmazonSurvival;
-            var238 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; });
-            var cx3: Int;
-            cx3 = var238.cx;
-            cx = var238.cx - d * shockDir;
-            var var243: LevelMap = ((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level == null ? null : (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.map);
-            var var246: en.mob.AmazonSurvival;
-            var246 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; });
-            var cy5: Int;
-            cy5 = var246.cy;
-            var var249: Int;
-            var249 = var246.cy + 1;
-            var var289: Bool;
-            if (var243.hasColl(cx, var249)) {
-                var var269: LevelMap = ((switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level == null ? null : (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; })._level.map);
-                var cy6: Int;
-                cy6 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; }).cy;
-                var289 = var269.hasColl(cx, cy6);
-            } else {
-                var289 = true;
-            }
-            if (var289) {
-                break;
-            }
-            delay = (d - frameOneShockWavesDist) * 0.05;
-            if (delay < 0.0) {
-                delay = 0.0;
-            }
-            var infDelayer2: Delayer;
-            infDelayer2 = inf.delayer;
-            var var295: ((Float, Float) -> Void);
-            var295 = (switch (arg0) { case __ClosureCtx_12073.Ctx(_, __param): __param; });
-            var var296: Float;
-            var296 = cx;
-            var var301: en.mob.AmazonSurvival;
-            var301 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; });
-            var var302: pr.Level;
-            var302 = var301._level;
-            var map3: LevelMap;
-            map3 = var301._level.map;
-            var var304: en.mob.AmazonSurvival;
-            var304 = (switch (arg0) { case __ClosureCtx_12073.Ctx(__param, _): __param; });
-            var cy7: Int;
-            cy7 = var304.cy;
-            infDelayer2.addS(null, () -> __anon_27112(__ClosureCtx_12071.Ctx(var295, (var296 + 0.5) * 24.0, (map3.getGroundY(cx, var304.cy) + 1) * 24)), delay);
-        }
-    }
 
-    @:generated public static function __anon_27111(f: __ClosureCtx_12071): Void {
-        (switch (f) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
-    }
 
-    @:generated public static function __anon_27112(f: __ClosureCtx_12071): Void {
-        (switch (f) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
-    }
 
     @:generated public static function __anon_27143(): Void {
     }
@@ -2210,35 +2012,17 @@ class AmazonSurvival extends en.mob.AmazonBase {
     @:generated public static function __anon_27165(): Void {
     }
 
-    @:generated public static function __anon_27172(arg0: Viewport, var1: Dynamic): Void {
-        arg0.set_zoom(cast(var1, Float));
-    }
 
-    @:generated public static function __anon_27178(gc: __ClosureCtx_12091): Void {
-        (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).spr.get_anim().play("death", null, null).onEnd(() -> (switch (gc) { case __ClosureCtx_12091.Ctx(__param, _): __param; }).cm.signal("deathAnim")).stopOnLastFrame();
-    }
 
     @:generated public static function __anon_27180(): Void {
     }
 
-    @:generated public static function __anon_27181(gc: __ClosureCtx_12091): Void {
-        (switch (gc) { case __ClosureCtx_12091.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; })._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
-    }
 
-    @:generated public static function __anon_27183(gc: __ClosureCtx_12091): Void {
-        (switch (gc) { case __ClosureCtx_12091.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
-    }
 
     @:generated public static function __anon_27187(): Void {
     }
 
-    @:generated public static function __anon_27188(gc: __ClosureCtx_12091): Void {
-        (switch (gc) { case __ClosureCtx_12091.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; })._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
-    }
 
-    @:generated public static function __anon_27190(gc: __ClosureCtx_12091): Void {
-        (switch (gc) { case __ClosureCtx_12091.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_12091.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
-    }
 
     @:generated public static function __anon_27192(): Void {
     }

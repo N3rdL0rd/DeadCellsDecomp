@@ -7,10 +7,6 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.misc.Bresenham;
 
-enum __ClosureCtx_13024 {
-    Ctx(arg0: Rows.MobSkillRow, arg1: en.mob.FlyingShooter);
-}
-
 class FlyingShooter extends en.Mob {
     public static var __eclids: Array<Int> = [9822, 32068, 38538];
     @:s public var targetPt: tool.FPoint;
@@ -365,51 +361,4 @@ class FlyingShooter extends en.Mob {
         return en.mob.FlyingShooter.__eclids;
     }
 
-    @:generated public static function __anon_27946(inf: __ClosureCtx_13024, this_: Float): Void {
-        var aTarget2: Entity = (switch (inf) { case __ClosureCtx_13024.Ctx(_, __param): __param; }).aTarget;
-        var a: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - (switch (inf) { case __ClosureCtx_13024.Ctx(_, __param): __param; }).get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - (switch (inf) { case __ClosureCtx_13024.Ctx(_, __param): __param; }).get_shootX()));
-        var dist: Int = 15;
-        var propsCount: Null<Int> = (switch (inf) { case __ClosureCtx_13024.Ctx(__param, _): __param; }).props.count;
-        for (i in 0...cast(propsCount, Int)) {
-            var var47: en.mob.FlyingShooter;
-            var47 = (switch (inf) { case __ClosureCtx_13024.Ctx(_, __param): __param; });
-            var var48: Rows.MobSkillRow;
-            var48 = (switch (inf) { case __ClosureCtx_13024.Ctx(__param, _): __param; });
-            var power3: Dynamic;
-            power3 = var48.power;
-            var atk: tool.atk.AttackData;
-            atk = tool.atk.AttackUtils.createFromMob(var47, var48.power, null);
-            var var52: Float;
-            var52 = -dist * 0.5;
-            var var55: Rows.MobSkillRow;
-            var55 = (switch (inf) { case __ClosureCtx_13024.Ctx(__param, _): __param; });
-            var props2: Rows.MobSkillRowProps;
-            props2 = var55.props;
-            var off: Float;
-            off = var52 + dist * i / ((cast(var55.props.count, Int) : Int) - 1);
-            var var61: Rows.MobSkillRow;
-            var61 = (switch (inf) { case __ClosureCtx_13024.Ctx(__param, _): __param; });
-            var props3: Rows.MobSkillRowProps;
-            props3 = var61.props;
-            var var20: Null<Float>;
-            var20 = var61.props.speed;
-            if (var20 == null) {
-                var20 = 1.0;
-            }
-            var b: en.Bullet;
-            b = new en.Bullet((switch (inf) { case __ClosureCtx_13024.Ctx(_, __param): __param; }), atk, a, var20, "smallArrow");
-            b.init();
-            b.offsetOrigin(Math.cos(a + 1.57) * off, Math.sin(a + 1.57) * off);
-            b.maxDist = (cast 11) * 1.5 * 24.0;
-            b.tail = en.BulletTail.Line(16722731, 0.7, null);
-            b.sprScaleX = b.sprScaleY = 0.75;
-            b.onBulletHit = function(this_: Entity, e: tool.atk.AttackData) {
-        if (e.isSuccess()) {
-            var var22: Float = ((switch (inf) { case __ClosureCtx_13024.Ctx(_, __param): __param; }).brutalityTier + (switch (inf) { case __ClosureCtx_13024.Ctx(_, __param): __param; }).survivalTier + (switch (inf) { case __ClosureCtx_13024.Ctx(_, __param): __param; }).tacticTier) / 3.0;
-            this_.setAffectS(90, cast((switch (inf) { case __ClosureCtx_13024.Ctx(__param, _): __param; }).props.duration, Float), Const.scaleMobValueToTier((switch (inf) { case __ClosureCtx_13024.Ctx(__param, _): __param; }).props.dps, Std.int(var22)), null);
-        }
-    };
-        }
-        (switch (inf) { case __ClosureCtx_13024.Ctx(_, __param): __param; })._level.fx.shoot((switch (inf) { case __ClosureCtx_13024.Ctx(_, __param): __param; }).get_shootX(), (switch (inf) { case __ClosureCtx_13024.Ctx(_, __param): __param; }).get_shootY(), a, 7819992);
-    }
 }

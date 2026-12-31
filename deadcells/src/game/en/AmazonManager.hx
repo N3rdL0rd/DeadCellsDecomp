@@ -1589,7 +1589,4 @@ class AmazonManager extends Entity {
 
     @:s public var smogGradientInBossFightMode: Bool = false;
 
-    @:generated public static function __anon_18400(f: __ClosureCtx_7437): Void {
-        (switch (f) { case __ClosureCtx_7437.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_7437.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_7437.Ctx(_, _, __param): __param; }));
-    }
 }

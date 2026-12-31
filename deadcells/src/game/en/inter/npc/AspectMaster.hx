@@ -231,33 +231,13 @@ class AspectMaster extends en.inter.Npc {
         return en.inter.npc.AspectMaster.__eclids;
     }
 
-    @:generated public static function __anon_25355(): Void {
-    }
 
-    @:generated public static function __anon_25357(): Void {
-    }
 
-    @:generated public static function __anon_25358(): Void {
-    }
 
-    @:generated public static function __anon_25360(): Void {
-    }
 
-    @:generated public static function __anon_25362(): Void {
-    }
 
-    @:generated public static function __anon_25364(): Void {
-    }
 
-    @:generated public static function __anon_25366(): Void {
-    }
 
-    @:generated public static function __anon_25368(): Void {
-    }
 
-    @:generated public static function __anon_25370(): Void {
-    }
 
-    @:generated public static function __anon_25372(): Void {
-    }
 }

@@ -454,9 +454,4 @@ class Morpher extends en.Mob {
         return en.mob.Morpher.__eclids;
     }
 
-    @:generated public static function __anon_28324(atk: __ClosureCtx_13511): Void {
-        (switch (atk) { case __ClosureCtx_13511.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null);
-        (switch (atk) { case __ClosureCtx_13511.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
-        (switch (atk) { case __ClosureCtx_13511.Ctx(_, __param): __param; })._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", ((switch (atk) { case __ClosureCtx_13511.Ctx(_, __param): __param; }).cx + (switch (atk) { case __ClosureCtx_13511.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (atk) { case __ClosureCtx_13511.Ctx(_, __param): __param; }).cy + (switch (atk) { case __ClosureCtx_13511.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (atk) { case __ClosureCtx_13511.Ctx(_, __param): __param; }).hei * 0.5, (switch (atk) { case __ClosureCtx_13511.Ctx(_, __param): __param; }).dir, 0.75, (switch (atk) { case __ClosureCtx_13511.Ctx(__param, _): __param; }).getCastSpeed(), null);
-    }
 }

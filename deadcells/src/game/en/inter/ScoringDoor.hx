@@ -859,100 +859,25 @@ class ScoringDoor extends en.Interactive {
         return en.inter.ScoringDoor.__eclids;
     }
 
-    @:generated public static function __anon_24439(): Void {
-    }
 
-    @:generated public static function __anon_24441(gc: __ClosureCtx_10467): Void {
-        (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.8, null, null), 300, null);
-    }
 
-    @:generated public static function __anon_24443(gc: __ClosureCtx_10467): Void {
-        (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.viewport.shakeS(0.0, 0.5, 0.25), 300, null);
-    }
 
-    @:generated public static function __anon_24445(by: __ClosureCtx_10465): Void {
-        (switch (by) { case __ClosureCtx_10465.Ctx(_, __param, _): __param; }).cm.__addParallel(() -> (switch (by) { case __ClosureCtx_10465.Ctx(_, _, __param): __param; })._level.fx.knockDoor(((switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).cx + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).xr) * 24.0 + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).dir * 20, ((switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).cy + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).yr) * 24.0 - 60.0, -(switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).dir), 300, null);
-    }
 
-    @:generated public static function __anon_24447(gc: __ClosureCtx_10467): Void {
-        (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.6, null, null), 550, null);
-    }
 
-    @:generated public static function __anon_24449(gc: __ClosureCtx_10467): Void {
-        (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.viewport.shakeS(0.0, 0.5, 0.25), 550, null);
-    }
 
-    @:generated public static function __anon_24451(by: __ClosureCtx_10465): Void {
-        (switch (by) { case __ClosureCtx_10465.Ctx(_, __param, _): __param; }).cm.__addParallel(() -> (switch (by) { case __ClosureCtx_10465.Ctx(_, _, __param): __param; })._level.fx.knockDoor(((switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).cx + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).xr) * 24.0 + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).dir * 20, ((switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).cy + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).yr) * 24.0 - 60.0, -(switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).dir), 550, null);
-    }
 
-    @:generated public static function __anon_24453(gc: __ClosureCtx_10467): Void {
-        (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.6, null, null), 800, null);
-    }
 
-    @:generated public static function __anon_24455(gc: __ClosureCtx_10467): Void {
-        (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.viewport.shakeS(0.0, 0.5, 0.25), 800, null);
-    }
 
-    @:generated public static function __anon_24457(by: __ClosureCtx_10465): Void {
-        (switch (by) { case __ClosureCtx_10465.Ctx(_, __param, _): __param; }).cm.__addParallel(() -> (switch (by) { case __ClosureCtx_10465.Ctx(_, _, __param): __param; })._level.fx.knockDoor(((switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).cx + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).xr) * 24.0 + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).dir * 20, ((switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).cy + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).yr) * 24.0 - 60.0, -(switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).dir), 800, null);
-    }
 
-    @:generated public static function __anon_24459(): Void {
-    }
 
-    @:generated public static function __anon_24471(): Void {
-    }
 
-    @:generated public static function __anon_24482(gc: __ClosureCtx_10467): Void {
-        var tw2: Tweenie = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).tw;
-        
-        
-        
-        
 
-        var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor.scaleX; }, function(this_: Dynamic) {
-        var leftDoor2: HSprite = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor;
-        leftDoor2.scaleX = cast(this_, Float);
-    }, null, 0.5, TType.TBurnOut, 500.0);
-        _tween.end(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.signal("endOpening"));
-    }
 
-    @:generated public static function __anon_24486(): Void {
-    }
 
-    @:generated public static function __anon_24488(): Void {
-    }
 
-    @:generated public static function __anon_24490(): Void {
-    }
 
-    @:generated public static function __anon_24493(): Void {
-    }
 
-    @:generated public static function __anon_24497(): Void {
-    }
 
-    @:generated public static function __anon_24499(): Void {
-    }
 
-    @:generated public static function __anon_24511(gc: __ClosureCtx_10467): Void {
-        var tw2: Tweenie = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).tw;
-        var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor.scaleX;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        
-        
 
-        var _tween: Tween = tw2.create_(var5, function(this_: Dynamic) {
-        var leftDoor2: HSprite = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor;
-        leftDoor2.scaleX = cast(this_, Float);
-    }, null, 1.0, TType.TBurnOut, 500.0);
-        _tween.end(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.signal("endOpening"));
-    }
-
-    @:generated public static function __anon_24515(): Void {
-    }
-
-    @:generated public static function __anon_24526(): Void {
-    }
 }

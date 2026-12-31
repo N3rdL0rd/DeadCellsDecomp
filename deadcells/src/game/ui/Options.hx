@@ -2045,142 +2045,25 @@ class Options extends OptionsBase {
     public static function __anon_37139(): Void {
     }
 
-    public static function __anon_37152(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsHoldToAttack: Bool = Main.ME.options.holdToAttack;
-        options2.holdToAttack = !optionsHoldToAttack;
-        return !optionsHoldToAttack;
-    }
 
-    public static function __anon_37153(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsHoldToJump: Bool = Main.ME.options.holdToJump;
-        options2.holdToJump = !optionsHoldToJump;
-        return !optionsHoldToJump;
-    }
 
-    public static function __anon_37154(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsPressToggleShield: Bool = Main.ME.options.pressToggleShield;
-        options2.pressToggleShield = !optionsPressToggleShield;
-        return !optionsPressToggleShield;
-    }
 
-    public static function __anon_37155(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsHoldToDodge: Bool = Main.ME.options.holdToDodge;
-        options2.holdToDodge = !optionsHoldToDodge;
-        return !optionsHoldToDodge;
-    }
 
-    public static function __anon_37156(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsStopDodgeOnCliff: Bool = Main.ME.options.stopDodgeOnCliff;
-        options2.stopDodgeOnCliff = !optionsStopDodgeOnCliff;
-        return !optionsStopDodgeOnCliff;
-    }
 
-    public static function __anon_37157(): Bool {
-        var optionsTimerPermanent: Int = Main.ME.options.timerPermanent;
-        if (optionsTimerPermanent != 0) {
-            Main.ME.options.timerPermanent = 0;
-        }
-        return Main.ME.options.timerPermanent == 0;
-    }
 
-    public static function __anon_37158(): Bool {
-        var optionsTimerPermanent: Int = Main.ME.options.timerPermanent;
-        if (optionsTimerPermanent != 1) {
-            Main.ME.options.timerPermanent = 1;
-        }
-        return Main.ME.options.timerPermanent == 1;
-    }
 
-    public static function __anon_37159(): Bool {
-        var optionsTimerPermanent: Int = Main.ME.options.timerPermanent;
-        if (optionsTimerPermanent != 2) {
-            Main.ME.options.timerPermanent = 2;
-        }
-        return Main.ME.options.timerPermanent == 2;
-    }
 
-    public static function __anon_37166(): Void {
-    }
 
-    public static function __anon_37167(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsControlTuto: Bool = Main.ME.options.controlTuto;
-        options2.controlTuto = !optionsControlTuto;
-        return !optionsControlTuto;
-    }
 
-    public static function __anon_37168(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsShowDodgeCd: Bool = Main.ME.options.showDodgeCd;
-        options2.showDodgeCd = !optionsShowDodgeCd;
-        return !optionsShowDodgeCd;
-    }
 
-    public static function __anon_37169(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsEnemyAnnounce: Bool = Main.ME.options.enemyAnnounce;
-        options2.enemyAnnounce = !optionsEnemyAnnounce;
-        return !optionsEnemyAnnounce;
-    }
 
-    public static function __anon_37170(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsOffScreenAnnounceOff: Bool = Main.ME.options.offScreenAnnounceOff;
-        options2.offScreenAnnounceOff = !optionsOffScreenAnnounceOff;
-        return !optionsOffScreenAnnounceOff;
-    }
 
-    public static function __anon_37172(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsDisableLoreRooms: Bool = Main.ME.options.disableLoreRooms;
-        options2.disableLoreRooms = !optionsDisableLoreRooms;
-        return !optionsDisableLoreRooms;
-    }
 
-    public static function __anon_37173(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsSkipCinematics: Bool = Main.ME.options.skipCinematics;
-        options2.skipCinematics = !optionsSkipCinematics;
-        return !optionsSkipCinematics;
-    }
 
-    public static function __anon_37174(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsDisableSlowMo: Bool = Main.ME.options.disableSlowMo;
-        options2.disableSlowMo = !optionsDisableSlowMo;
-        return !optionsDisableSlowMo;
-    }
 
-    public static function __anon_37175(): Bool {
-        Cloud.enable(!Cloud.isEnabledForApp());
-        tool.File.saveSteamCloudStatus();
-        if (tool.File.canTransfer()) {
-            if (Cloud.isEnabledForApp()) {
-                new Confirmation(null, GetText.inlineL113(Lang.t, "Souhaitez-vous transférer vos sauvegardes locales sur Steam Cloud ?\nAttention, si vous aviez déjà des sauvegardes sur Steam Cloud, elles seront définitivement perdues !", null), () -> tool.File.transferLocalToCloud(), __anon_37177, null, null, null);
-            } else {
-                new Confirmation(null, GetText.inlineL113(Lang.t, "Souhaitez-vous transférer vos sauvegardes Steam Cloud sur votre ordinateur ?\nAttention, si vous aviez déjà des sauvegarde locales, elles seront définitivement perdues !", null), () -> tool.File.transferCloudToLocal(), __anon_37179, null, null, null);
-            }
-        }
-        return Cloud.isEnabledForApp();
-    }
 
-    public static function __anon_37177(): Void {
-    }
 
-    public static function __anon_37179(): Void {
-    }
 
-    public static function __anon_37180(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsShowModsUI: Bool = Main.ME.options.showModsUI;
-        options2.showModsUI = !optionsShowModsUI;
-        return !optionsShowModsUI;
-    }
 
     public static function __anon_37183(): Bool {
         var options2: std.Options = Main.ME.options;
@@ -2203,11 +2086,6 @@ class Options extends OptionsBase {
         return Main.ME.options.synergyFeedback;
     }
 
-    public static function __anon_37186(arg0: __ClosureCtx_24168, available_fonts: Int): Void {
-        Main.ME.options.font = (switch (arg0) { case __ClosureCtx_24168.Ctx(_, __param): __param; })[available_fonts];
-        Lang.set(Lang.LANG);
-        (switch (arg0) { case __ClosureCtx_24168.Ctx(__param, _): __param; }).onResize();
-    }
 
     public static function __anon_37187(): Bool {
         var options2: std.Options = Main.ME.options;
@@ -2399,275 +2277,32 @@ class Options extends OptionsBase {
         Text.applyTierColors();
     }
 
-    public static function __anon_37237(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsMute: Bool = Main.ME.options.mute;
-        options2.mute = !optionsMute;
-        return !optionsMute;
-    }
 
-    public static function __anon_37242(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsPlayShopMusic: Bool = Main.ME.options.playShopMusic;
-        options2.playShopMusic = !optionsPlayShopMusic;
-        return !optionsPlayShopMusic;
-    }
 
-    public static function __anon_37243(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsPlayElevatorMusic: Bool = Main.ME.options.playElevatorMusic;
-        options2.playElevatorMusic = !optionsPlayElevatorMusic;
-        return !optionsPlayElevatorMusic;
-    }
 
-    public static function __anon_37247(k: String): Void {
-        var refresh: Bool = Main.ME.options.get_musicKind() != k;
-        Main.ME.options.set_musicKind(k);
-        if (TitleScreen.ME != null && TitleScreen.ME.titleScreenBg != null) {
-            TitleScreen.ME.refreshMusic(k);
-        }
-        if (refresh) {
-            tool.MusicManager.refreshMusic();
-        }
-    }
 
-    public static function __anon_37256(v: Int): Void {
-        Main.ME.options.sfxThresholdId = v;
-        switch (v) {
-            case 0:
-                Main.ME.options.sfxThreshold = -1;
-            case 1:
-                Main.ME.options.sfxThreshold = 12;
-            case 2:
-                Main.ME.options.sfxThreshold = 9;
-            case 3:
-                Main.ME.options.sfxThreshold = 6;
-        }
-    }
 
-    public static function __anon_37267(): Void {
-        var options2: std.Options = Main.ME.options;
-        var var4: FoodKind = FoodKind.Random;
-        options2.foodKind = (Reflect.field(haxe.rtti.Meta.getFields(FoodKind), Std.string(var4)) : Dynamic).opt[0];
-    }
 
-    public static function __anon_37268(): Void {
-        var options2: std.Options = Main.ME.options;
-        var var4: FoodKind = FoodKind.Carnivorous;
-        options2.foodKind = (Reflect.field(haxe.rtti.Meta.getFields(FoodKind), Std.string(var4)) : Dynamic).opt[0];
-    }
 
-    public static function __anon_37269(): Void {
-        var options2: std.Options = Main.ME.options;
-        var var4: FoodKind = FoodKind.Castlevanious;
-        options2.foodKind = (Reflect.field(haxe.rtti.Meta.getFields(FoodKind), Std.string(var4)) : Dynamic).opt[0];
-    }
 
-    public static function __anon_37270(): Void {
-        var options2: std.Options = Main.ME.options;
-        var var4: FoodKind = FoodKind.Vegetarian;
-        options2.foodKind = (Reflect.field(haxe.rtti.Meta.getFields(FoodKind), Std.string(var4)) : Dynamic).opt[0];
-    }
 
-    public static function __anon_37271(): Void {
-        var options2: std.Options = Main.ME.options;
-        var var4: FoodKind = FoodKind.Frugivore;
-        options2.foodKind = (Reflect.field(haxe.rtti.Meta.getFields(FoodKind), Std.string(var4)) : Dynamic).opt[0];
-    }
 
-    public static function __anon_37272(): Void {
-        var options2: std.Options = Main.ME.options;
-        var var4: FoodKind = FoodKind.Monstrous;
-        options2.foodKind = (Reflect.field(haxe.rtti.Meta.getFields(FoodKind), Std.string(var4)) : Dynamic).opt[0];
-    }
 
-    public static function __anon_37273(): Void {
-        var options2: std.Options = Main.ME.options;
-        var var4: FoodKind = FoodKind.Baguette;
-        options2.foodKind = (Reflect.field(haxe.rtti.Meta.getFields(FoodKind), Std.string(var4)) : Dynamic).opt[0];
-    }
 
-    public static function __anon_37274(): Void {
-        var options2: std.Options = Main.ME.options;
-        var var4: FoodKind = FoodKind.HalfLife;
-        options2.foodKind = (Reflect.field(haxe.rtti.Meta.getFields(FoodKind), Std.string(var4)) : Dynamic).opt[0];
-    }
 
-    public static function __anon_37275(): Void {
-        var options2: std.Options = Main.ME.options;
-        var var4: FoodKind = FoodKind.Cheese;
-        options2.foodKind = (Reflect.field(haxe.rtti.Meta.getFields(FoodKind), Std.string(var4)) : Dynamic).opt[0];
-    }
 
-    public static function __anon_37278(f: __ClosureCtx_24180, this_: String, text: String, idImg: String): Void {
-        var ow: OptionWidget = new OptionWidget((switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }), (switch (f) { case __ClosureCtx_24180.Ctx(__param, _): __param; }));
-        ow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        (switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }).widgets.push(ow);
-        var fbLogo: HSprite = new HSprite(Assets.ui, text);
-        if (ow != null) {
-            ow.addChild(fbLogo);
-        }
-        var fbLogoPivot: SpritePivot = fbLogo.pivot;
-        fbLogoPivot.centerFactorX = 0.0;
-        fbLogoPivot.centerFactorY = 0.0;
-        fbLogoPivot.usingFactor = true;
-        fbLogoPivot.isUndefined = false;
-        var zzSmooth2: Null<Bool> = null;
-        if (zzSmooth2 != null) {
-            fbLogo.smooth = zzSmooth2;
-        }
-        var pixelScale: Float = (switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }).get_pixelScale();
-        fbLogo.scaleX = pixelScale;
-        fbLogo.scaleY = pixelScale;
-        ow.set_paddingLeft(0);
-        var text1: Text = Assets.makeText(this_, null, true, ow);
-        ow.onValidate = () -> Main.openURL(idImg);
-        ow.getGlobalX = () -> (switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }).selection.parent.globalToLocal(text1.localToGlobal(null)).x;
-        ow.getGlobalY = () -> (switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }).selection.parent.globalToLocal(text1.localToGlobal(null)).y;
-        var selection2: HSprite = (switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }).selection;
-        var var36: h2d.col.IPoint;
-        if (!selection2.destroyed && selection2.lib != null && selection2.groupName != null && selection2.frameData != null) {
-            var frameData2: FrameData = selection2.frameData;
-            selection2.rawTile.setPosition(frameData2.x, frameData2.y);
-            selection2.rawTile.setSize(frameData2.wid, frameData2.hei);
-            var realX2: Float = frameData2.realX;
-            var realY2: Float = frameData2.realY;
-            var realWid2: Float = frameData2.realWid;
-            var realHei2: Float = frameData2.realHei;
-            var36 = new h2d.col.IPoint();
-            if (!selection2.pivot.isUndefined && !selection2.pivot.usingFactor) {
-                var36.x = -Std.int(selection2.pivot.coordX + realX2);
-                var36.y = -Std.int(selection2.pivot.coordY + realY2);
-            } else {
-                if (!selection2.pivot.isUndefined && selection2.pivot.usingFactor) {
-                    var36.x = -Std.int(realWid2 * selection2.pivot.centerFactorX + realX2);
-                    var36.y = -Std.int(realHei2 * selection2.pivot.centerFactorY + realY2);
-                }
-            }
-        } else {
-            var rawTileWidth: Float = selection2.rawTile.width;
-            var rawTileHeight: Float = selection2.rawTile.height;
-            var36 = new h2d.col.IPoint();
-            if (!selection2.pivot.isUndefined && !selection2.pivot.usingFactor) {
-                var36.x = -Std.int(selection2.pivot.coordX);
-                var36.y = -Std.int(selection2.pivot.coordY);
-            } else {
-                if (!selection2.pivot.isUndefined && selection2.pivot.usingFactor) {
-                    var36.x = -Std.int(rawTileWidth * selection2.pivot.centerFactorX);
-                    var36.y = -Std.int(rawTileHeight * selection2.pivot.centerFactorY);
-                }
-            }
-        }
-        selection2.rawTile.dx = var36.x;
-        selection2.rawTile.dy = var36.y;
-        var rawTileWidth2: Float = selection2.rawTile.width;
-        var var141: Int = Std.int((switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }).get_pixelScale() * rawTileWidth2);
-        ow.getProperties(text1).minWidth = var141;
-        ow.interactive.onClick = (__anon_37282).bind(f, _);
-        ow.interactive.onOver = (__lam0: hxd.Event) -> __anon_37283(__ClosureCtx_24182.Ctx((switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }), ow), __lam0);
-        var owInteractive: h2d.Interactive = ow.interactive;
-        owInteractive.x = 0.0;
-    }
 
-    public static function __anon_37282(e: __ClosureCtx_24180, f: hxd.Event): Void {
-        (switch (e) { case __ClosureCtx_24180.Ctx(_, __param): __param; }).onValidate();
-    }
 
-    public static function __anon_37283(arg0: __ClosureCtx_24182, ow: hxd.Event): Void {
-        if (!(switch (arg0) { case __ClosureCtx_24182.Ctx(__param, _): __param; }).cd.fastCheck.exists(285212672)) {
-            var indexOf2: Int = (switch (arg0) { case __ClosureCtx_24182.Ctx(__param, _): __param; }).widgets.indexOf((switch (arg0) { case __ClosureCtx_24182.Ctx(_, __param): __param; }), null);
-            (switch (arg0) { case __ClosureCtx_24182.Ctx(__param, _): __param; }).select(indexOf2, false);
-        }
-    }
 
-    public static function __anon_37289(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsTwitchNewVoteSystem: Bool = Main.ME.options.twitchNewVoteSystem;
-        options2.twitchNewVoteSystem = !optionsTwitchNewVoteSystem;
-        return !optionsTwitchNewVoteSystem;
-    }
 
-    public static function __anon_37290(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsTwitchChicken: Bool = Main.ME.options.twitchChicken;
-        options2.twitchChicken = !optionsTwitchChicken;
-        return !optionsTwitchChicken;
-    }
 
-    public static function __anon_37291(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsTwitchFreeChicken: Bool = Main.ME.options.twitchFreeChicken;
-        options2.twitchFreeChicken = !optionsTwitchFreeChicken;
-        return !optionsTwitchFreeChicken;
-    }
 
-    public static function __anon_37292(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsTwitchChickenSpeak: Bool = Main.ME.options.twitchChickenSpeak;
-        options2.twitchChickenSpeak = !optionsTwitchChickenSpeak;
-        return !optionsTwitchChickenSpeak;
-    }
 
-    public static function __anon_37293(): Void {
-        var current: en.tpet.CaptainChicken = en.tpet.CaptainChicken.getCurrent();
-        var u: String = (current == null ? null : current.userNick);
-        var twitch2: tool.TwitchIrc = pr.Game.ME.twitch;
-        var var18: String = GetText.inlineL113(Lang.t, "::user:: a été destitué du rôle de Poulet.", { _user: "@" + u });
-        var var20: String = (twitch2.mainChannel == null ? "__main" : twitch2.mainChannel);
-        twitch2.sendMessage(var20, var18);
-        pr.Game.ME.log.twitch(GetText.inlineL113(Lang.t, "::user::, vous avez été destitué de votre rôle de Poulet, un nouveau vote a été lancé.", { _user: "@" + u }), null, 16711680, Assets.getItem("Flask1"));
-        pr.Game.ME.banCurrentChicken();
-    }
 
-    public static function __anon_37294(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsTwitchBoss: Bool = Main.ME.options.twitchBoss;
-        options2.twitchBoss = !optionsTwitchBoss;
-        return !optionsTwitchBoss;
-    }
 
-    public static function __anon_37295(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsTwitchLevelsMods: Bool = Main.ME.options.twitchLevelsMods;
-        options2.twitchLevelsMods = !optionsTwitchLevelsMods;
-        return !optionsTwitchLevelsMods;
-    }
 
-    public static function __anon_37296(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsTwitchCommunityScroll: Bool = Main.ME.options.twitchCommunityScroll;
-        options2.twitchCommunityScroll = !optionsTwitchCommunityScroll;
-        return !optionsTwitchCommunityScroll;
-    }
 
-    public static function __anon_37297(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsTwitchChest: Bool = Main.ME.options.twitchChest;
-        options2.twitchChest = !optionsTwitchChest;
-        return !optionsTwitchChest;
-    }
 
-    public static function __anon_37298(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsTwitchSecretTip: Bool = Main.ME.options.twitchSecretTip;
-        options2.twitchSecretTip = !optionsTwitchSecretTip;
-        return !optionsTwitchSecretTip;
-    }
 
-    public static function __anon_37299(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsTwitchTalismanAffix: Bool = Main.ME.options.twitchTalismanAffix;
-        options2.twitchTalismanAffix = !optionsTwitchTalismanAffix;
-        return !optionsTwitchTalismanAffix;
-    }
 
-    public static function __anon_37302(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var out: Bool = !Main.ME.options.twitchUIIsOnRight;
-        options2.twitchUIIsOnRight = out;
-        if (pr.Game.ME != null && !pr.Game.ME.destroyed) {
-            pr.Game.ME.voteWinMan.onResize();
-        }
-        return out;
-    }
 }

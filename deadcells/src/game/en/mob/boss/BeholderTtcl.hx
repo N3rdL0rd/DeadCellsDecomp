@@ -12,10 +12,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.LifeBar;
 
-enum __ClosureCtx_14508 {
-    Ctx(arg0: Rows.MobSkillRow, arg1: en.mob.boss.BeholderTtcl);
-}
-
 class BeholderTtcl extends en.Mob {
     public static var __eclids: Array<Int> = [31357, 32068, 38538];
     @:s public var bldr: en.mob.boss.Beholder;
@@ -1191,62 +1187,4 @@ class BeholderTtcl extends en.Mob {
         return en.mob.boss.BeholderTtcl.__eclids;
     }
 
-    @:generated public static function __anon_29050(inf: __ClosureCtx_14508, this_: Float): Void {
-        @:bypassAccessor (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; })._isInGround = false;
-        if ((switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; })._isInGround) {
-            (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).removeAllAffects(23);
-            (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).removeAllAffects(8);
-            (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).removeAllAffects(15);
-            (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).setAffectS(5, 99999.0);
-            (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).removeAllAffects(88);
-        } else {
-            (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).setAffectResist(23, 0.0);
-            (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).setAffectResist(46, 0.0);
-            (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).setAffectResist(8, (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).resistStun);
-            (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).setAffectResist(15, (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).resistRoot);
-            (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).removeAllAffects(5);
-        }
-        (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).isStrokeAttk = true;
-        var tw2: Tweenie = (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).tw;
-        var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).sprScaleY; }, function(this_: Dynamic): Void { (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).sprScaleY = cast(this_, Float); }, null, 1.0, 50.0);
-        var lockAiAfter2: Float = (switch (inf) { case __ClosureCtx_14508.Ctx(__param, _): __param; }).lockAiAfter;
-        var bLevel2: Int = (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).bLevel;
-        var var92: Float;
-        switch (bLevel2) {
-            case 1:
-                var92 = 1.0;
-            case 2:
-                var92 = 0.75;
-            case 3:
-                var92 = 0.5;
-            default:
-                throw "this bLevel " + (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).bLevel + " is not handled";
-        }
-        (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).lockAiS(lockAiAfter2 * var92 + 0.5);
-        (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).hei = (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).heiC * 24;
-        (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).radius = (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).hei * 0.25;
-        (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; })._level.fx.tentacleOut(((switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).yr) * 24.0, 20.0);
-        var anim: AnimManager = (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).spr.get_anim();
-        anim.play("groundTentacleAtk" + (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).idLevel, null, null).loop(null);
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].playDuration = 30.0;
-        }
-        var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).cd;
-        var cd3: tool.Cooldown = (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).cd;
-        var lockAiAfter3: Float = (switch (inf) { case __ClosureCtx_14508.Ctx(__param, _): __param; }).lockAiAfter;
-        var bLevel3: Int = (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).bLevel;
-        var var158: Float;
-        switch (bLevel3) {
-            case 1:
-                var158 = 1.0;
-            case 2:
-                var158 = 0.75;
-            case 3:
-                var158 = 0.5;
-            default:
-                throw "this bLevel " + (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).bLevel + " is not handled";
-        }
-        cd2._setF(-1675624448, lockAiAfter3 * var158 * cd3.baseFps, false);
-        (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; })._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_beholder_tentaclepop.wav", hxd.res.Sound); }) : hxd.res.Sound), (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }), null, null, null);
-    }
 }

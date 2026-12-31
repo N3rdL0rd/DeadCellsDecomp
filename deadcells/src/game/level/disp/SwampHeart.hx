@@ -963,34 +963,4 @@ class SwampHeart extends BiomeDisp {
         insect.hbe.scaleX = (insect.dx > 0.0 ? -1.0 : 1.0);
     }
 
-    public static function __anon_33376(p: ParallaxGroup, __cx1: Array<Dynamic>, __cx2: Rows.LevelParallaxRow, __cx3: SwampHeart, tiles: Float, inf: Float, this_: Int): Void {
-        var vTiles: Array<h2d.Tile> = cast __cx1;
-        var props2: Rows.LevelParallaxRowProps = __cx2.props;
-        if (props2.vFillAngle != null) {
-            var var10: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(1);
-            var levelSlib: SpriteLib = __cx3.level.slib;
-            var var50: SwampHeart = __cx3;
-            var10[0] = levelSlib.getTile(var50.parallaxVFillName, this_, 0.0, 1.0, null);
-            vTiles = cast hl.types.ArrayObj.alloc(var10);
-        } else {
-            if (__cx3.parallaxVFillName != null) {
-                var var62: String;
-                var62 = '${__cx3.parallaxVFillName}_${this_}_Top';
-                var var63: SwampHeart;
-                var63 = __cx3;
-                var levelSlib2: SpriteLib;
-                levelSlib2 = __cx3.level.slib;
-                var var68: Array<h2d.Tile>;
-                var68 = ([] : Array<h2d.Tile>);
-                var var29: LibGroup = (var62 == null ? levelSlib2.currentGroup : levelSlib2.groups.get(var62));
-                for (var33 in var29.anim) {
-                    var68.push(var63.level.slib.getTile(var62, var33, 0.0, 1.0, null));
-                }
-                vTiles = cast var68;
-            }
-        }
-        var props3: Rows.LevelParallaxRowProps = __cx2.props;
-        var xOffset: Float = (props3.vFillAngle != null ? -__cx1[this_].height * Math.tan(cast(__cx2.props.vFillAngle, Float) * 0.01745329238) : 0.0);
-        p.vfill(vTiles, tiles, inf - __cx1[this_].height, p.bounds.yMin, null, __cx3.rng.random, null, xOffset);
-    }
 }

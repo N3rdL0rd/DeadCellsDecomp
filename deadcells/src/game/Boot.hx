@@ -13,18 +13,6 @@ import steam.Api;
 import ui.ControlIcon;
 import ui.Process as Pkg_ui_Process;
 
-enum __ClosureCtx_4939 {
-    Ctx(arg0: Float, arg1: TType, arg2: Boot);
-}
-
-enum __ClosureCtx_4943 {
-    Ctx(arg0: Float, arg1: Boot, arg2: (Void -> Void));
-}
-
-enum __ClosureCtx_4948 {
-    Ctx(arg0: Bool);
-}
-
 class Boot extends hxd.App {
     public static var ME: Boot;
     public static var isInForceRender: Bool = false;
@@ -378,14 +366,6 @@ class Boot extends hxd.App {
         }
     }
 
-    public static function __anon_6462(): Process {
-        for (p in Main.ME.children) {
-            if (Std.is(p, Pkg_ui_Process)) {
-                p.destroyed = true;
-            }
-        }
-        return new TitleScreen(null);
-    }
 
 
 

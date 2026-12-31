@@ -27,22 +27,6 @@ import light.LightedLayers;
 import light.PointLight;
 import shader.GlowKey;
 
-enum __ClosureCtx_18120 {
-    Ctx(arg0: Float, arg1: Float, arg2: LoreManager);
-}
-
-enum __ClosureCtx_18122 {
-    Ctx(arg0: Emitter, arg1: LoreManager, arg2: Int, arg3: Int, arg4: Null<Float>, arg5: Null<Float>);
-}
-
-enum __ClosureCtx_18144 {
-    Ctx(arg0: en.Hero, arg1: Null<Int>, arg2: LoreManager);
-}
-
-enum __ClosureCtx_18168 {
-    Ctx(arg0: en.Hero, arg1: LoreManager);
-}
-
 class LoreManager implements hxbit.Serializable {
     public var sprites: Array<HSprite>;
     public var emitters: Array<Emitter>;
@@ -1795,32 +1779,9 @@ class LoreManager implements hxbit.Serializable {
         }
     }
 
-    public static function __anon_32460(x: Float, __cx1: Float, __cx2: LoreManager): Void {
-        __cx2.get_fx().candleFire(x, __cx1);
-    }
 
-    public static function __anon_32461(e: Emitter, __cx1: LoreManager, __cx2: Int, __cx3: Int, __cx4: Null<Float>, __cx5: Null<Float>): Void {
-        var cd2: Cooldown = e.cd;
-        var var32: Float = 0.03 * e.cd.baseFps;
-        var var10: Bool;
-        if (cd2.fastCheck.exists(239075328)) {
-            var10 = true;
-        } else {
-            cd2._setCd(239075328, var32, false, null);
-            var10 = false;
-        }
-        if (!var10) {
-            __cx1.get_fx().cliffCuveBubble(e.x + cast(__cx4, Float), e.y + cast(__cx5, Float), __cx2, __cx3, true, __cx1.get_fx().bgAddSb, __cx1.get_fx().bgDisplaceSb);
-        }
-    }
 
-    public static function __anon_32462(x: Float, __cx1: Float, __cx2: LoreManager): Void {
-        __cx2.get_fx().groundFire(x, __cx1);
-    }
 
-    public static function __anon_32501(by: en.Hero, __cx1: Null<Int>, __cx2: LoreManager): Void {
-        __cx2.gc.heroWalkUntil(by, (cast(__cx1, Int) + 0.5) * 24.0, null, 2.0, null);
-    }
 
     public static function __anon_32502(): Void {
     }
@@ -1831,17 +1792,8 @@ class LoreManager implements hxbit.Serializable {
     public static function __anon_32517(): Void {
     }
 
-    public static function __anon_32533(by: en.Hero, __cx1: LoreManager): Void {
-        __cx1.gc.cm.__addParallel(() -> __cx1.get_fx().knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir), 600, null);
-    }
 
-    public static function __anon_32539(by: en.Hero, __cx1: LoreManager): Void {
-        __cx1.gc.cm.__addParallel(() -> __cx1.get_fx().knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir), 850, null);
-    }
 
-    public static function __anon_32545(f: ((String) -> Void)): Void {
-        f("pause");
-    }
 
     public static function __anon_32546(): Void {
     }

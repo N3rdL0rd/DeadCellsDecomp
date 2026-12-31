@@ -243,90 +243,32 @@ class Fisherfish extends en.inter.Npc {
         return en.inter.npc.Fisherfish.__eclids;
     }
 
-    @:generated public static function __anon_25583(): Void {
-    }
 
-    @:generated public static function __anon_25586(): Void {
-    }
 
-    @:generated public static function __anon_25587(): Void {
-    }
 
-    @:generated public static function __anon_25589(): Void {
-    }
 
-    @:generated public static function __anon_25592(): Void {
-    }
 
-    @:generated public static function __anon_25594(): Void {
-    }
 
-    @:generated public static function __anon_25596(): Void {
-    }
 
-    @:generated public static function __anon_25598(): Void {
-    }
 
-    @:generated public static function __anon_25600(): Void {
-    }
 
-    @:generated public static function __anon_25602(): Void {
-    }
 
-    @:generated public static function __anon_25605(): Void {
-    }
 
-    @:generated public static function __anon_25607(): Void {
-    }
 
-    @:generated public static function __anon_25609(): Void {
-    }
 
-    @:generated public static function __anon_25611(): Void {
-    }
 
-    @:generated public static function __anon_25613(): Void {
-    }
 
-    @:generated public static function __anon_25615(): Void {
-    }
 
-    @:generated public static function __anon_25617(): Void {
-    }
 
-    @:generated public static function __anon_25619(): Void {
-    }
 
-    @:generated public static function __anon_25621(): Void {
-    }
 
-    @:generated public static function __anon_25623(): Void {
-    }
 
-    @:generated public static function __anon_25625(): Void {
-    }
 
-    @:generated public static function __anon_25628(): Void {
-    }
 
-    @:generated public static function __anon_25631(): Void {
-    }
 
-    @:generated public static function __anon_25634(): Void {
-    }
 
-    @:generated public static function __anon_25636(): Void {
-    }
 
-    @:generated public static function __anon_25638(): Void {
-    }
 
-    @:generated public static function __anon_25640(): Void {
-    }
 
-    @:generated public static function __anon_25642(): Void {
-    }
 
-    @:generated public static function __anon_25644(): Void {
-    }
 }

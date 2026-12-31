@@ -11,14 +11,6 @@ import libs.heaps.slib.AnimManager.AnimInstance;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 
-enum __ClosureCtx_13100 {
-    Ctx(arg0: Array<Dynamic>, arg1: tool.skill.OldMobSkill, arg2: en.mob.Grenader, arg3: Array<Int>, arg4: Array<Int>);
-}
-
-enum __ClosureCtx_13105 {
-    Ctx(arg0: tool.skill.OldMobSkill, arg1: en.mob.Grenader);
-}
-
 class Grenader extends en.Mob {
     public static var __eclids: Array<Int> = [3218, 32068, 38538];
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
@@ -712,19 +704,5 @@ class Grenader extends en.Mob {
         return en.mob.Grenader.__eclids;
     }
 
-    @:generated public static function __anon_28002(tLocked: __ClosureCtx_13100, atk: Float): Void {
-        var var6: Bool = (switch (tLocked) { case __ClosureCtx_13100.Ctx(__param, _, _, _, _): __param; })[0];
-        if (!var6 && (switch (tLocked) { case __ClosureCtx_13100.Ctx(_, __param, _, _, _): __param; }).getTouchingAreaFor((switch (tLocked) { case __ClosureCtx_13100.Ctx(_, _, __param, _, _): __param; }).aTarget) != null) {
-            var aTargetCy: Int = (switch (tLocked) { case __ClosureCtx_13100.Ctx(_, _, __param, _, _): __param; }).aTarget.cy;
-            var var13: Array<Int> = (switch (tLocked) { case __ClosureCtx_13100.Ctx(_, _, _, __param, _): __param; });
-            var13[0] = (switch (tLocked) { case __ClosureCtx_13100.Ctx(_, _, __param, _, _): __param; }).aTarget.cx;
-            var var25: Array<Int> = (switch (tLocked) { case __ClosureCtx_13100.Ctx(_, _, _, _, __param): __param; });
-            var25[0] = aTargetCy;
-        }
-    }
 
-    @:generated public static function __anon_28004(atk: __ClosureCtx_13105): Void {
-        (switch (atk) { case __ClosureCtx_13105.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null);
-        (switch (atk) { case __ClosureCtx_13105.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
-    }
 }

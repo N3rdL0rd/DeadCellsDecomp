@@ -9,10 +9,6 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
-enum __ClosureCtx_23352 {
-    Ctx(arg0: en.Bullet, arg1: tool.weap.bow.ExplosiveCrossBow);
-}
-
 class ExplosiveCrossBow extends tool.weap.BaseBow {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
@@ -548,7 +544,4 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
         FlashLight.create(this.owner._level, this.get_shootX() + this.owner.dir * 30, this.get_shootY(), 33023, 48.0, 0.8, null, null);
     }
 
-    public static function __anon_36321(byEnt: __ClosureCtx_23352, b: Bool): Void {
-        (switch (byEnt) { case __ClosureCtx_23352.Ctx(_, __param): __param; }).explode((switch (byEnt) { case __ClosureCtx_23352.Ctx(__param, _): __param; }), null);
-    }
 }

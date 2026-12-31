@@ -498,41 +498,15 @@ class EndScoreMode extends Process {
         }
     }
 
-    public static function __anon_36832(): Void {
-    }
 
-    public static function __anon_36833(): Void {
-    }
 
-    public static function __anon_36838(): Void {
-    }
 
-    public static function __anon_36839(): Void {
-    }
 
-    public static function __anon_36844(): Void {
-    }
 
-    public static function __anon_36845(): Void {
-    }
 
-    public static function __anon_36850(): Void {
-    }
 
-    public static function __anon_36851(): Void {
-    }
 
-    public static function __anon_36853(): Void {
-    }
 
-    public static function __anon_36854(): Void {
-    }
 
-    public static function __anon_36859(): Void {
-    }
 
-    public static function __anon_36877(): Pkg_libs_Process {
-        Main.ME.writeSave();
-        return new TitleScreen(null);
-    }
 }

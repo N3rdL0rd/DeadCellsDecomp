@@ -163,47 +163,4 @@ class WreckingBallHero extends en.Bullet {
         return en.bu.WreckingBallHero.__eclids;
     }
 
-    @:generated public static function __anon_22284(s: __ClosureCtx_8858, sdx: Process): Void {
-        if ((switch (s) { case __ClosureCtx_8858.Ctx(__param, _, _, _, _, _): __param; }).destroyed) {
-            sdx.destroyed = true;
-        }
-        var var14: HSprite = (switch (s) { case __ClosureCtx_8858.Ctx(__param, _, _, _, _, _): __param; });
-        var var18: Float = var14.rotation + (switch (s) { case __ClosureCtx_8858.Ctx(_, _, _, __param, _, _): __param; })[0] * (switch (s) { case __ClosureCtx_8858.Ctx(_, _, _, _, _, __param): __param; }).get_tmod();
-        var14.rotation = var18;
-        var var20: HSprite = (switch (s) { case __ClosureCtx_8858.Ctx(__param, _, _, _, _, _): __param; });
-        var var32: Float = var20.x + (switch (s) { case __ClosureCtx_8858.Ctx(_, __param, _, _, _, _): __param; })[0] * (switch (s) { case __ClosureCtx_8858.Ctx(_, _, _, _, _, __param): __param; }).get_tmod();
-        var20.x = var32;
-        var var34: HSprite = (switch (s) { case __ClosureCtx_8858.Ctx(__param, _, _, _, _, _): __param; });
-        var var46: Float = var34.y + (switch (s) { case __ClosureCtx_8858.Ctx(_, _, __param, _, _, _): __param; })[0] * (switch (s) { case __ClosureCtx_8858.Ctx(_, _, _, _, _, __param): __param; }).get_tmod();
-        var34.y = var46;
-        var var48: Array<Float> = (switch (s) { case __ClosureCtx_8858.Ctx(_, _, __param, _, _, _): __param; });
-        var var54: Float = var48[0];
-        var var56: en.bu.WreckingBallHero = (switch (s) { case __ClosureCtx_8858.Ctx(_, _, _, _, _, __param): __param; });
-        var48[0] = var54 + 0.4 * var56.get_tmod();
-        var var60: Array<Float> = (switch (s) { case __ClosureCtx_8858.Ctx(_, __param, _, _, _, _): __param; });
-        var var66: Float = var60[0];
-        var tmod: Float = (switch (s) { case __ClosureCtx_8858.Ctx(_, _, _, _, _, __param): __param; }).get_tmod();
-        var60[0] = var66 * Math.pow(0.99, tmod);
-        var var72: Array<Float> = (switch (s) { case __ClosureCtx_8858.Ctx(_, _, __param, _, _, _): __param; });
-        var var78: Float = var72[0];
-        var tmod2: Float = (switch (s) { case __ClosureCtx_8858.Ctx(_, _, _, _, _, __param): __param; }).get_tmod();
-        var72[0] = var78 * Math.pow(0.98, tmod2);
-        var var84: Array<Float> = (switch (s) { case __ClosureCtx_8858.Ctx(_, _, _, __param, _, _): __param; });
-        var var90: Float = var84[0];
-        var tmod3: Float = (switch (s) { case __ClosureCtx_8858.Ctx(_, _, _, _, _, __param): __param; }).get_tmod();
-        var84[0] = var90 * Math.pow(0.95, tmod3);
-        var var96: Array<Float> = (switch (s) { case __ClosureCtx_8858.Ctx(_, _, _, _, __param, _): __param; });
-        var var102: Float = var96[0];
-        var var103: en.bu.WreckingBallHero = (switch (s) { case __ClosureCtx_8858.Ctx(_, _, _, _, _, __param): __param; });
-        var96[0] = var102 - var103.get_tmod();
-        var var109: Float = (switch (s) { case __ClosureCtx_8858.Ctx(_, _, _, _, __param, _): __param; })[0];
-        if (var109 <= 0.0) {
-            var var114: HSprite = (switch (s) { case __ClosureCtx_8858.Ctx(__param, _, _, _, _, _): __param; });
-            var114.alpha -= 0.03;
-            var alpha2: Float = (switch (s) { case __ClosureCtx_8858.Ctx(__param, _, _, _, _, _): __param; }).alpha;
-            if (alpha2 <= 0.0) {
-                sdx.destroyed = true;
-            }
-        }
-    }
 }

@@ -96,27 +96,11 @@ class TentacleNote extends en.Interactive {
         return en.inter.TentacleNote.__eclids;
     }
 
-    @:generated public static function __anon_24687(): Void {
-    }
 
-    @:generated public static function __anon_24688(): Void {
-    }
 
-    @:generated public static function __anon_24693(): Void {
-    }
 
-    @:generated public static function __anon_24695(): Void {
-    }
 
-    @:generated public static function __anon_24697(): Void {
-    }
 
-    @:generated public static function __anon_24699(): Void {
-    }
 
-    @:generated public static function __anon_24701(): Void {
-    }
 
-    @:generated public static function __anon_24703(): Void {
-    }
 }

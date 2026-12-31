@@ -19,10 +19,6 @@ import light.Scatterer;
 import shader.GlowKey;
 import shader.LScatContrib;
 
-enum __ClosureCtx_18747 {
-    Ctx(arg0: ParallaxGroup, arg1: Array<Dynamic>, arg2: PrisonRoof);
-}
-
 class PrisonRoof extends BiomeDisp {
     public var horizonY: Array<Int>;
     public var horizonMean: Float;
@@ -1382,7 +1378,4 @@ class PrisonRoof extends BiomeDisp {
         }
     }
 
-    public static function __anon_33144(p: ParallaxGroup, __cx1: Array<Dynamic>, __cx2: PrisonRoof, botTiles: Float, this_: Float, x: Int): Void {
-        p.vfill(cast __cx1, botTiles, this_, null, null, __cx2.rng.random, null);
-    }
 }

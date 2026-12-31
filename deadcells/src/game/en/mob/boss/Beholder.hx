@@ -23,26 +23,6 @@ import libs.misc.Tweenie.Tween;
 import shader.DirLighted;
 import shader.NormalMap;
 
-enum __ClosureCtx_14458 {
-    Ctx(arg0: en.mob.boss.Beholder, arg1: Int, arg2: Int);
-}
-
-enum __ClosureCtx_14472 {
-    Ctx(arg0: Array<Float>, arg1: Array<Float>, arg2: en.mob.boss.Beholder);
-}
-
-enum __ClosureCtx_14474 {
-    Ctx(arg0: Array<Float>, arg1: Array<Float>, arg2: Rows.MobSkillRow, arg3: en.mob.boss.Beholder);
-}
-
-enum __ClosureCtx_14478 {
-    Ctx(arg0: en.mob.boss.Beholder, arg1: Int);
-}
-
-enum __ClosureCtx_14480 {
-    Ctx(arg0: en.mob.boss.Beholder, arg1: Rows.MobSkillRow);
-}
-
 class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:generated public static var __eclids: Array<Int> = [63454, 44161, 32068, 38538];
 
@@ -2621,87 +2601,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return en.mob.boss.Beholder.__eclids;
     }
 
-    @:generated public static function __anon_28993(arg0: __ClosureCtx_14458): Void {
-        var eye2: HSprite = (switch (arg0) { case __ClosureCtx_14458.Ctx(__param, _, _): __param; }).eye;
-        var var42: Int = ((switch (arg0) { case __ClosureCtx_14458.Ctx(_, _, __param): __param; }) == (switch (arg0) { case __ClosureCtx_14458.Ctx(_, __param, _): __param; }) - 1 ? 0 : ((switch (arg0) { case __ClosureCtx_14458.Ctx(_, _, __param): __param; }) : Int) % 3);
-                eye2.set(null, null, var42);
-        if (((switch (arg0) { case __ClosureCtx_14458.Ctx(_, _, __param): __param; }) : Int) % 3 == 0) {
-            (switch (arg0) { case __ClosureCtx_14458.Ctx(__param, _, _): __param; })._level.fx.dispShockWave(((switch (arg0) { case __ClosureCtx_14458.Ctx(__param, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_14458.Ctx(__param, _, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_14458.Ctx(__param, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_14458.Ctx(__param, _, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_14458.Ctx(__param, _, _): __param; }).hei * 0.5, (switch (arg0) { case __ClosureCtx_14458.Ctx(__param, _, _): __param; }).radius, null, null);
-        }
-        var rseed2: Rand = (switch (arg0) { case __ClosureCtx_14458.Ctx(__param, _, _): __param; }).rseed;
-        var var135: Float = (rseed2.seed * 16807.0) % 2147483647.0;
-        rseed2.seed = var135;
-        var ang: Float = ((Std.int(var135) & 1073741823) : Int) % 10007 / 10007.0 * 6.28;
-        if ((switch (arg0) { case __ClosureCtx_14458.Ctx(_, _, __param): __param; }) == (switch (arg0) { case __ClosureCtx_14458.Ctx(_, __param, _): __param; }) - 1) {
-            (switch (arg0) { case __ClosureCtx_14458.Ctx(__param, _, _): __param; }).isScreaming = false;
-            var eye3: HSprite = (switch (arg0) { case __ClosureCtx_14458.Ctx(__param, _, _): __param; }).eye;
-            eye3.x = 0.0;
-            eye3.y = 0.0;
-        } else {
-            var eye4: HSprite = (switch (arg0) { case __ClosureCtx_14458.Ctx(__param, _, _): __param; }).eye;
-            var var161: Float = Math.cos(ang) * 7.0;
-            var var163: Float = Math.sin(ang) * 7.0;
-            eye4.x = var161;
-            eye4.y = var163;
-        }
-    }
 
-    @:generated public static function __anon_29005(destX: __ClosureCtx_14472, destY: Float): Void {
-        var ang: Float = Math.atan2((switch (destX) { case __ClosureCtx_14472.Ctx(_, __param, _): __param; })[0] - (((switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).cy + (switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).yr) * 24.0 - (switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).hei * 0.5), (switch (destX) { case __ClosureCtx_14472.Ctx(__param, _, _): __param; })[0] - ((switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).cx + (switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).xr) * 24.0);
-        var cd2: tool.Cooldown = (switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).cd;
-        var var15: Bool;
-        if (cd2.fastCheck.exists(-1652555776)) {
-            var15 = true;
-        } else {
-            cd2._setF(-1652555776, 1.0, false);
-            var15 = false;
-        }
-        if (!var15) {
-            (switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; })._level.fx.chargeDashBeholder((switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }), destY, (switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).radius * 2.0, 16711680);
-            var var95: Float = ((switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).cx + (switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).xr) * 24.0;
-            var var107: Float = ((switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).cy + (switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).yr) * 24.0 - (switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).hei * 0.5;
-            (switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; })._level.fx.linePreview(((switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).cx + (switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).xr) * 24.0, ((switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).cy + (switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).yr) * 24.0 - (switch (destX) { case __ClosureCtx_14472.Ctx(_, _, __param): __param; }).hei * 0.5, ang, Math.sqrt((var95 - (switch (destX) { case __ClosureCtx_14472.Ctx(__param, _, _): __param; })[0]) * (var95 - (switch (destX) { case __ClosureCtx_14472.Ctx(__param, _, _): __param; })[0]) + (var107 - (switch (destX) { case __ClosureCtx_14472.Ctx(_, __param, _): __param; })[0]) * (var107 - (switch (destX) { case __ClosureCtx_14472.Ctx(_, __param, _): __param; })[0])), 0.2, 16711680, null);
-        }
-    }
 
-    @:generated public static function __anon_29006(destX: __ClosureCtx_14474, destY: Float): Void {
-        (switch (destX) { case __ClosureCtx_14474.Ctx(_, _, _, __param): __param; }).hasSpikesOut = true;
-        var spr2: HSprite = (switch (destX) { case __ClosureCtx_14474.Ctx(_, _, _, __param): __param; }).spr;
-                spr2.set(null, "body");
-        (switch (destX) { case __ClosureCtx_14474.Ctx(_, _, _, __param): __param; }).dashTo((switch (destX) { case __ClosureCtx_14474.Ctx(__param, _, _, _): __param; })[0], (switch (destX) { case __ClosureCtx_14474.Ctx(_, __param, _, _): __param; })[0], 1.0, function() {
-        (switch (destX) { case __ClosureCtx_14474.Ctx(_, _, _, __param): __param; }).endDash(false);
-        (switch (destX) { case __ClosureCtx_14474.Ctx(_, _, _, __param): __param; }).lockAiS((switch (destX) { case __ClosureCtx_14474.Ctx(_, _, __param, _): __param; }).lockAiAfter);
-        (switch (destX) { case __ClosureCtx_14474.Ctx(_, _, _, __param): __param; }).setGlobalCD();
-    });
-        (switch (destX) { case __ClosureCtx_14474.Ctx(_, _, _, __param): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_beholder_charge1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
-    }
 
-    @:generated public static function __anon_29013(arg0: __ClosureCtx_14478, numTime: Float): Void {
-        (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).move.stop();
-        (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).lastSkillUsed = (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).megaShootSpikesAtk;
-        var eye2: HSprite = (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).eye;
-        eye2.x = 0.0;
-        eye2.y = 0.0;
-        (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; })._level.viewport.goTo((switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).initialX, (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).initialY, null);
-        var viewport2: Viewport = (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; })._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 0.5, null, 500.0).update(viewport2.updateSizes);
-        (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).isAttacking = true;
-        var eye3: HSprite = (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).eye;
-                eye3.set(null, null, 2);
-        (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).curNumShootSpikes = (switch (arg0) { case __ClosureCtx_14478.Ctx(_, __param): __param; });
-        (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).megaShootSpikesAtk.playChargeSfx(null, null);
-        var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).cd;
-        cd2._setF(-1671430144, 0.05 * (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).cd.baseFps, false);
-        var cd3: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).cd;
-        cd3._setF(-1669332992, 3.5 * (switch (arg0) { case __ClosureCtx_14478.Ctx(__param, _): __param; }).cd.baseFps, false);
-    }
 
-    @:generated public static function __anon_29018(arg0: __ClosureCtx_14480, inf: Float): Void {
-        var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14480.Ctx(__param, _): __param; }).cd;
-        cd2._setF(-1654652928, cast((switch (arg0) { case __ClosureCtx_14480.Ctx(_, __param): __param; }).props.duration, Float) * (switch (arg0) { case __ClosureCtx_14480.Ctx(__param, _): __param; }).cd.baseFps, false);
-        (switch (arg0) { case __ClosureCtx_14480.Ctx(__param, _): __param; }).shockAtk.playReleaseSfx(null, null);
-    }
 }
 
 private class Anchor {

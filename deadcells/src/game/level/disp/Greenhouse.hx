@@ -28,10 +28,6 @@ import shader.GlowKey;
 import shader.LScatContrib;
 import shader.Reflected;
 
-enum __ClosureCtx_18660 {
-    Ctx(arg0: haxe.ds.StringMap<Dynamic>, arg1: Float, arg2: Float, arg3: ((String) -> String), arg4: Greenhouse);
-}
-
 class Greenhouse extends DynamicBiomeDisp {
     public var fogs: Array<h2d.Bitmap>;
     public var glowShader: GlowKey;
@@ -1326,96 +1322,5 @@ class Greenhouse extends DynamicBiomeDisp {
         super.updateAmbianceBlends();
     }
 
-    public static function __anon_33037(groupName: String): String {
-        if (groupName.indexOf("_alpha", null) == groupName.length - 6) {
-            return groupName.substring(0, groupName.length - 6);
-        }
-        if (groupName.indexOf("_BG", null) == groupName.length - 3) {
-            return groupName.substring(0, groupName.length - 3);
-        }
-        return groupName;
-    }
 
-    public static function __anon_33038(groups: haxe.ds.StringMap<Dynamic>, __cx1: Float, __cx2: Float, __cx3: ((String) -> String), __cx4: Greenhouse, rx: String): RandDeck {
-        var ret: RandDeck = new RandDeck(__cx4.rng.random);
-        var groupLoaded: Array<String> = ([] : Array<String>);
-        var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
-        while (k.hasNext()) {
-            var k1: String = k.next();
-            var indexOf2: Int;
-            indexOf2 = k1.indexOf(rx, null);
-            var var21: Bool;
-            if (indexOf2 == 0) {
-                var var16: String = __cx3(k1);
-                k1 = var16;
-                var21 = groupLoaded.indexOf(var16, null) == -1;
-            } else {
-                var21 = false;
-            }
-            if (var21) {
-                var maxFrames: Int = 0;
-                if (groups.exists(k1)) {
-                    var framesLength4: Int;
-                    framesLength4 = (groups.get(k1) : LibGroup).frames.length;
-                    var var25: Int = (framesLength4 < maxFrames ? maxFrames : framesLength4);
-                    maxFrames = var25;
-                }
-                if (groups.exists(k1 + "_alpha")) {
-                    var framesLength5: Int;
-                    framesLength5 = (groups.get(k1 + "_alpha") : LibGroup).frames.length;
-                    var var63: Int = (framesLength5 < maxFrames ? maxFrames : framesLength5);
-                    maxFrames = var63;
-                }
-                if (groups.exists(k1 + "_BG")) {
-                    var framesLength6: Int;
-                    framesLength6 = (groups.get(k1 + "_BG") : LibGroup).frames.length;
-                    var var75: Int = (framesLength6 < maxFrames ? maxFrames : framesLength6);
-                    maxFrames = var75;
-                }
-                for (i in 0...maxFrames) {
-                    var d: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; };
-                    d = { foreground: null, alpha: null, background: null };
-                    if (groups.exists(k1)) {
-                        var framesLength: Int;
-                        framesLength = (groups.get(k1) : LibGroup).frames.length;
-                        if (i < framesLength) {
-                            var var31: FrameData;
-                            var31 = (groups.get(k1) : LibGroup).frames[i];
-                            if (var31 != null) {
-                                d.foreground = __cx4.level.slib.getTile(k1, i, __cx1, __cx2, null);
-                            }
-                        }
-                    }
-                    if (groups.exists(k1 + "_alpha")) {
-                        var framesLength2: Int;
-                        framesLength2 = (groups.get(k1 + "_alpha") : LibGroup).frames.length;
-                        if (i < framesLength2) {
-                            var var111: FrameData;
-                            var111 = (groups.get(k1 + "_alpha") : LibGroup).frames[i];
-                            if (var111 != null) {
-                                d.alpha = __cx4.level.slib.getTile(k1 + "_alpha", i, __cx1, __cx2, null);
-                            }
-                        }
-                    }
-                    if (groups.exists(k1 + "_BG")) {
-                        var framesLength3: Int;
-                        framesLength3 = (groups.get(k1 + "_BG") : LibGroup).frames.length;
-                        if (i < framesLength3) {
-                            var var140: FrameData;
-                            var140 = (groups.get(k1 + "_BG") : LibGroup).frames[i];
-                            if (var140 != null) {
-                                d.background = __cx4.level.slib.getTile(k1 + "_BG", i, __cx1, __cx2, null);
-                            }
-                        }
-                    }
-                    if (d.foreground == null && d.alpha == null && d.background == null) {
-                        continue;
-                    }
-                    ret.push(cast d);
-                }
-            }
-        }
-        ret.shuffle();
-        return ret;
-    }
 }

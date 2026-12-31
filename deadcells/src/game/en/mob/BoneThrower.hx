@@ -783,15 +783,4 @@ class BoneThrower extends en.Mob {
         return en.mob.BoneThrower.__eclids;
     }
 
-    @:generated public static function __anon_27569(tLocked: __ClosureCtx_12511, atk: Float): Void {
-        var var6: Bool = (switch (tLocked) { case __ClosureCtx_12511.Ctx(__param, _, _, _, _): __param; })[0];
-        if (!var6 && (switch (tLocked) { case __ClosureCtx_12511.Ctx(_, __param, _, _, _): __param; }).getTouchingAreaFor((switch (tLocked) { case __ClosureCtx_12511.Ctx(_, _, __param, _, _): __param; }).aTarget) != null) {
-            var var23: Int = Std.int((switch (tLocked) { case __ClosureCtx_12511.Ctx(_, _, __param, _, _): __param; }).aTarget.get_headX() / 24.0);
-            var var29: Int = Std.int((switch (tLocked) { case __ClosureCtx_12511.Ctx(_, _, __param, _, _): __param; }).aTarget.get_headY() / 24.0) + 1;
-            var var17: Array<Int> = (switch (tLocked) { case __ClosureCtx_12511.Ctx(_, _, _, __param, _): __param; });
-            var17[0] = var23;
-            var var33: Array<Int> = (switch (tLocked) { case __ClosureCtx_12511.Ctx(_, _, _, _, __param): __param; });
-            var33[0] = var29;
-        }
-    }
 }

@@ -7,10 +7,6 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
-enum __ClosureCtx_23332 {
-    Ctx(arg0: tool.atk.AttackData, arg1: en.Bullet);
-}
-
 class CloseCombatBow extends tool.weap.BaseBow {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
@@ -57,11 +53,4 @@ class CloseCombatBow extends tool.weap.BaseBow {
         FlashLight.create(this.owner._level, super.get_shootX(), super.get_shootY(), b.getTailColor(), 48.0, 0.8, null, null);
     }
 
-    public static function __anon_36315(e: __ClosureCtx_23332, a: Entity, atk: tool.atk.AttackData): Void {
-        if ((switch (e) { case __ClosureCtx_23332.Ctx(_, __param): __param; }).getElapsedDistRatio() <= 0.35) {
-            (switch (e) { case __ClosureCtx_23332.Ctx(__param, _): __param; }).addTag(2);
-        } else {
-            (switch (e) { case __ClosureCtx_23332.Ctx(__param, _): __param; }).removeTag(2);
-        }
-    }
 }

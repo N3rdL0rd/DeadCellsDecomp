@@ -2610,19 +2610,4 @@ class Earthquaker extends en.Mob {
         return en.mob.Earthquaker.__eclids;
     }
 
-    @:generated public static function __anon_27856(inf: __ClosureCtx_12902, atk: Float): Void {
-        (switch (inf) { case __ClosureCtx_12902.Ctx(_, __param, _): __param; }).playHitSfx(null, null);
-        var var9: en.mob.Earthquaker = (switch (inf) { case __ClosureCtx_12902.Ctx(_, _, __param): __param; });
-        var var26: Float = (switch (inf) { case __ClosureCtx_12902.Ctx(_, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_12902.Ctx(_, _, __param): __param; }).xr;
-        var var31: Int = (switch (inf) { case __ClosureCtx_12902.Ctx(_, _, __param): __param; }).dir * 24;
-        var var16: Rows.MobSkillRow = (switch (inf) { case __ClosureCtx_12902.Ctx(__param, _, _): __param; });
-        var9.legHitAt(var26 * 24.0 + var31 * var16.radius * 0.5, ((switch (inf) { case __ClosureCtx_12902.Ctx(_, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_12902.Ctx(_, _, __param): __param; }).yr) * 24.0, true);
-        var oldSkill: OldSkill = (switch (inf) { case __ClosureCtx_12902.Ctx(_, _, __param): __param; }).getOldSkill("cc2");
-        if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
-            throw "Not a OldMobSkill: " + "cc2";
-        }
-        var var51: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-        (switch (inf) { case __ClosureCtx_12902.Ctx(_, _, __param): __param; }).queueAttack(var51, false, null);
-        (switch (inf) { case __ClosureCtx_12902.Ctx(_, _, __param): __param; })._level.viewport.shakeS(0.2, 0.5, 1.0);
-    }
 }

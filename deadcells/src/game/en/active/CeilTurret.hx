@@ -9,10 +9,6 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
 
-enum __ClosureCtx_8264 {
-    Ctx(arg0: Array<Dynamic>, arg1: haxe.ds.IntMap<Dynamic>, arg2: en.active.CeilTurret);
-}
-
 class CeilTurret extends en.active.Turret {
     @:generated public static var __eclids: Array<Int> = [56728, 41031, 30318, 38538];
 
@@ -1072,27 +1068,4 @@ class CeilTurret extends en.active.Turret {
         return en.active.CeilTurret.__eclids;
     }
 
-    @:generated public static function __anon_21598(pts: __ClosureCtx_8264, marks: Int, this_: Int): Void {
-        var var4: LevelMap = ((switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level == null ? null : (switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level.map);
-        var var38: Bool;
-        if (var4.hasColl(marks, this_)) {
-            if ((switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level != null) {
-                var map2: LevelMap;
-                map2 = (switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level.map;
-            }
-            var coordId2: Int = Const.coordId(marks, this_);
-            var38 = !(switch (pts) { case __ClosureCtx_8264.Ctx(_, __param, _): __param; }).exists(coordId2);
-        } else {
-            var38 = false;
-        }
-        if (var38) {
-            if ((switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level != null) {
-                var map3: LevelMap;
-                map3 = (switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level.map;
-            }
-            var coordId3: Int = Const.coordId(marks, this_);
-            (switch (pts) { case __ClosureCtx_8264.Ctx(_, __param, _): __param; }).set(coordId3, true);
-            (switch (pts) { case __ClosureCtx_8264.Ctx(__param, _, _): __param; }).push(new tool.CPoint(marks, this_));
-        }
-    }
 }

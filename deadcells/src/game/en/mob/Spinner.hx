@@ -651,32 +651,4 @@ class Spinner extends en.Mob {
         return en.mob.Spinner.__eclids;
     }
 
-    @:generated public static function __anon_28789(inf: __ClosureCtx_14171, atk: Float): Void {
-        var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd;
-        var var5: Float = cast((switch (inf) { case __ClosureCtx_14171.Ctx(__param, _, _): __param; }).props.duration, Float) + 0.01;
-        var5 *= (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd.baseFps;
-        cd2._setF(-2088763392, var5, false);
-        var get3: tool.Cooldown.ToolCdInst = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd.fastCheck.get(-2088763392);
-        var var52: en.mob.Spinner = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; });
-        if (get3 == null) {
-            var5 = 0.0;
-        } else {
-            var5 = get3.frames;
-        }
-        var5 /= (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd.baseFps;
-        var52.setAffectS(6, var5);
-        (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).spr.get_anim().play("atk", null, null).loop(null);
-        var get4: tool.Cooldown.ToolCdInst = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd.fastCheck.get(-2088763392);
-        var var67: en.mob.Spinner = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; });
-        if (get4 == null) {
-            var5 = 0.0;
-        } else {
-            var5 = get4.frames;
-        }
-        var5 /= (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd.baseFps;
-        var5 += 0.2;
-        var67.lockAiS(var5);
-        (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).spinning = true;
-        (switch (inf) { case __ClosureCtx_14171.Ctx(_, __param, _): __param; }).playReleaseSfx(1.0, (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).isSpinning, false, 0.5, null);
-    }
 }

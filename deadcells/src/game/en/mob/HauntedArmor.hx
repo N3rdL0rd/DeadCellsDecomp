@@ -12,10 +12,6 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-enum __ClosureCtx_13172 {
-    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.HauntedArmor);
-}
-
 class HauntedArmor extends en.Mob {
     public static var __eclids: Array<Int> = [62075, 32068, 38538];
     public var canWakeUp: Bool;
@@ -1390,8 +1386,4 @@ class HauntedArmor extends en.Mob {
         return en.mob.HauntedArmor.__eclids;
     }
 
-    @:generated public static function __anon_28044(_arg: __ClosureCtx_13172, ccInf: Float): Void {
-        (switch (_arg) { case __ClosureCtx_13172.Ctx(_, _, __param): __param; }).spr.get_anim().play((switch (_arg) { case __ClosureCtx_13172.Ctx(__param, _, _): __param; }).execAnim, null, null);
-        (switch (_arg) { case __ClosureCtx_13172.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
-    }
 }

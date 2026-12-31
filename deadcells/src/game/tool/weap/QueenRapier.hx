@@ -621,7 +621,4 @@ class QueenRapier extends tool.Cooldown.Weapon {
     }, cast(this.itemInf.props.duration, Float));
     }
 
-    public static function __anon_36242(f: __ClosureCtx_23041): Void {
-        (switch (f) { case __ClosureCtx_23041.Ctx(__param, _, _, _, _): __param; })((switch (f) { case __ClosureCtx_23041.Ctx(_, __param, _, _, _): __param; }), (switch (f) { case __ClosureCtx_23041.Ctx(_, _, __param, _, _): __param; }), (switch (f) { case __ClosureCtx_23041.Ctx(_, _, _, __param, _): __param; }), (switch (f) { case __ClosureCtx_23041.Ctx(_, _, _, _, __param): __param; }));
-    }
 }

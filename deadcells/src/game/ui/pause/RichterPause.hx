@@ -1058,15 +1058,6 @@ class RichterPause extends Pause {
     public static function __anon_37827(): Void {
     }
 
-    public static function __anon_37831(arg0: RichterPause): Void {
-        Main.ME.writeSave();
-        if (pr.Game.ME.isScoring()) {
-            var ef: Int = 0 | 2;
-            tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, __anon_37832);
-        }
-        arg0.destroyed = true;
-        Main.ME.transition(null, () -> new TitleScreen(null), true, null, null);
-    }
 
     public static function __anon_37832(_arg: tool.Result): Void {
     }

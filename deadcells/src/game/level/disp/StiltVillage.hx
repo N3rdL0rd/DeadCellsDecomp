@@ -771,6 +771,4 @@ class StiltVillage extends BiomeDisp {
         }
     }
 
-    public static function __anon_33326(e: ParallaxElement, i: Int): Void {
-    }
 }

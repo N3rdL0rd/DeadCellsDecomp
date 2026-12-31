@@ -10,10 +10,6 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
 
-enum __ClosureCtx_7697 {
-    Ctx(arg0: en.Grenade, arg1: Rows.AffixRow);
-}
-
 class RollingBomb extends en.Grenade {
     public static var __eclids: Array<Int> = [63613, 27931, 38538];
     public var reflectLight: HSprite;
@@ -522,18 +518,5 @@ class RollingBomb extends en.Grenade {
         return en.gr.RollingBomb.__eclids;
     }
 
-    @:generated public static function __anon_22987(arg0: __ClosureCtx_7697, inf: Int, var2: Int): Void {
-        if ((switch (arg0) { case __ClosureCtx_7697.Ctx(__param, _): __param; }).sightCheckCase(inf, var2, false, null)) {
-            (switch (arg0) { case __ClosureCtx_7697.Ctx(__param, _): __param; })._level.addAreaAffectS(inf, var2, cast((switch (arg0) { case __ClosureCtx_7697.Ctx(_, __param): __param; }).props.aoeDuration, Float), 94, cast((switch (arg0) { case __ClosureCtx_7697.Ctx(_, __param): __param; }).props.aoeDuration, Float), 0.0, null);
-        }
-    }
 
-    @:generated public static function __anon_22988(arg0: __ClosureCtx_7697, inf: Int, var2: Int): Void {
-        if ((switch (arg0) { case __ClosureCtx_7697.Ctx(__param, _): __param; }).sightCheckCase(inf, var2, false, null)) {
-            var var10: pr.Level = (switch (arg0) { case __ClosureCtx_7697.Ctx(__param, _): __param; })._level;
-            var var25: Float = 0.7 + Math.random() * 0.5;
-            var var34: Float = ((switch (arg0) { case __ClosureCtx_7697.Ctx(__param, _): __param; }).brutalityTier + (switch (arg0) { case __ClosureCtx_7697.Ctx(__param, _): __param; }).survivalTier + (switch (arg0) { case __ClosureCtx_7697.Ctx(__param, _): __param; }).tacticTier) / 3.0;
-            var10.addAreaAffectS(inf, var2, var25 * cast((switch (arg0) { case __ClosureCtx_7697.Ctx(_, __param): __param; }).props.aoeDuration, Float), 90, cast((switch (arg0) { case __ClosureCtx_7697.Ctx(_, __param): __param; }).props.duration, Float), Const.scaleHeroValueToTier((switch (arg0) { case __ClosureCtx_7697.Ctx(_, __param): __param; }).props.dps, Std.int(var34)) * (switch (arg0) { case __ClosureCtx_7697.Ctx(__param, _): __param; }).dmgMul, null);
-        }
-    }
 }

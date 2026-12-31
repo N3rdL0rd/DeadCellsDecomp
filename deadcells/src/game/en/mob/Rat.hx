@@ -764,18 +764,4 @@ class Rat extends en.Mob {
         return en.mob.Rat.__eclids;
     }
 
-    @:generated public static function __anon_28458(inf: __ClosureCtx_13706, atk: Float): Void {
-        var p: HParticle = (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; })._level.fx.playEnmAnim("ratAtk/fxRatAtk", ((switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).xr) * 24.0 + (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).dir * cast((switch (inf) { case __ClosureCtx_13706.Ctx(__param, _, _): __param; }).props.x, Float), ((switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).yr) * 24.0 + cast((switch (inf) { case __ClosureCtx_13706.Ctx(__param, _, _): __param; }).props.y, Float), (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).dir, 1.0, (switch (inf) { case __ClosureCtx_13706.Ctx(_, __param, _): __param; }).getCastSpeed(), null);
-        p.rotation = Math.PI / 4.0 * -(switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).dir;
-        var play2: AnimManager = (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).spr.get_anim().play((switch (inf) { case __ClosureCtx_13706.Ctx(__param, _, _): __param; }).execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast((switch (inf) { case __ClosureCtx_13706.Ctx(__param, _, _): __param; }).execAnimSpd, Float);
-        }
-        if (!(switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).moveBlocked()) {
-            (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).get_mvWalk().hJump((switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).dir * (switch (inf) { case __ClosureCtx_13706.Ctx(__param, _, _): __param; }).radius, 0.75, 1.0, false);
-        }
-        var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).cd;
-        cd2._setF(1226833920, (switch (inf) { case __ClosureCtx_13706.Ctx(_, _, __param): __param; }).cd.baseFps, false);
-        (switch (inf) { case __ClosureCtx_13706.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
-    }
 }

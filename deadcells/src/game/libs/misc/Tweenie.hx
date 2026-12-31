@@ -292,89 +292,20 @@ class Tween {
         return v;
     }
 
-    public static function __anon_33652(step: Float): Float {
-        var var6: Float = 1.0 - step;
-        return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 1.33 + 3.0 * (step * step) * (1.0 - step) * 1.33 + step * step * step * 0.0;
-    }
 
-    public static function __anon_33653(step: Float): Float {
-        var var6: Float = 1.0 - step;
-        return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.0 + 3.0 * (step * step) * (1.0 - step) * 2.25 + step * step * step * 0.0;
-    }
 
-    public static function __anon_33654(step: Float): Float {
-        var var6: Float = 1.0 - step;
-        return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 2.25 + 3.0 * (step * step) * (1.0 - step) * 0.0 + step * step * step * 0.0;
-    }
 
-    public static function __anon_33655(step: Float): Float {
-        var var6: Float = 1.0 - step;
-        return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.0 + 3.0 * (step * step) * (1.0 - step) + step * step * step;
-    }
 
-    public static function __anon_33656(step: Float): Float {
-        var var6: Float = 1.0 - step;
-        return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.0 + 3.0 * (step * step) * (1.0 - step) * 0.5 + step * step * step;
-    }
 
-    public static function __anon_33657(step: Float): Float {
-        var var6: Float = 1.0 - step;
-        return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.5 + 3.0 * (step * step) * (1.0 - step) + step * step * step;
-    }
 
-    public static function __anon_33658(step: Float): Float {
-        var var6: Float = 1.0 - step;
-        return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) + 3.0 * (step * step) * (1.0 - step) * 0.0 + step * step * step;
-    }
 
-    public static function __anon_33659(step: Float): Float {
-        var var6: Float = 1.0 - step;
-        return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) + 3.0 * (step * step) * (1.0 - step) + step * step * step;
-    }
 
-    public static function __anon_33660(step: Float): Float {
-        var var6: Float = 1.0 - step;
-        return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.0 + 3.0 * (step * step) * (1.0 - step) * 0.0 + step * step * step;
-    }
 
-    public static function __anon_33661(step: Float): Float {
-        var var6: Float = 1.0 - step;
-        return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 2.5 + 3.0 * (step * step) * (1.0 - step) * -1.5 + step * step * step;
-    }
 
-    public static function __anon_33663(step: Float): Float {
-        var var6: Float = 1.0 - step;
-        return var6 * var6 * var6 * 0.5 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 1.22 + 3.0 * (step * step) * (1.0 - step) * 1.25 + step * step * step * 0.0;
-    }
 
-    public static function __anon_33664(step: Float): Float {
-        var var6: Float = 1.0 - step;
-        return var6 * var6 * var6 * 0.5 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 1.22 + 3.0 * (step * step) * (1.0 - step) * 1.25 + step * step * step * 0.0;
-    }
 
-    public static function __anon_33665(step: Float): Float {
-        var var6: Float = 1.0 - step;
-        return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 2.0 + 3.0 * (step * step) * (1.0 - step) * 2.79 + step * step * step;
-    }
 
-    public static function __anon_33666(step: Float): Float {
-        var var6: Float = 1.0 - step;
-        return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * 0.7 + 3.0 * (step * step) * (1.0 - step) * 1.5 + step * step * step;
-    }
 
-    public static function __anon_33667(step: Float): Float {
-        var var6: Float = 1.0 - step;
-        return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * -0.5 + 3.0 * (step * step) * (1.0 - step) * 0.7 + step * step * step;
-    }
 
-    public static function __anon_33668(step: Float): Float {
-        var var6: Float = 1.0 - step;
-        return var6 * var6 * var6 * 0.0 + 3.0 * step * ((1.0 - step) * (1.0 - step)) * -0.62 + 3.0 * (step * step) * (1.0 - step) + step * step * step * 1.59;
-    }
 
-    public static function __anon_33669(step: Float): Float {
-        var s: Float = 1.70158;
-        step = step / 1.0 - 1.0;
-        return step * step * ((s + 1.0) * step + s) + 1.0;
-    }
 }

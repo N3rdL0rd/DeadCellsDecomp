@@ -6,10 +6,6 @@ import level.LevelTypes.SpotFlags;
 import level.Platform;
 import libs.Delayer;
 
-enum __ClosureCtx_23003 {
-    Ctx(arg0: ((Entity, Int, Null<Int>, ?Null<Bool>) -> Void), arg1: Entity, arg2: Int);
-}
-
 class NunchuckPan extends tool.Cooldown.Weapon {
     public var oneCrit: Bool;
     public var areaBis: Array<tool.Area>;
@@ -914,35 +910,11 @@ class NunchuckPan extends tool.Cooldown.Weapon {
         }
     }
 
-    public static function __anon_36233(f: __ClosureCtx_23003): Void {
-        (switch (f) { case __ClosureCtx_23003.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_23003.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_23003.Ctx(_, _, __param): __param; }), 0);
-    }
 
-    public static function __anon_36234(f: __ClosureCtx_23003): Void {
-        (switch (f) { case __ClosureCtx_23003.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_23003.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_23003.Ctx(_, _, __param): __param; }), 1);
-    }
 
-    public static function __anon_36235(f: __ClosureCtx_23003): Void {
-        (switch (f) { case __ClosureCtx_23003.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_23003.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_23003.Ctx(_, _, __param): __param; }), 2);
-    }
 
-    public static function __anon_36236(f: __ClosureCtx_23003): Void {
-        (switch (f) { case __ClosureCtx_23003.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_23003.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_23003.Ctx(_, _, __param): __param; }), 0);
-    }
 
-    public static function __anon_36237(f: __ClosureCtx_23003): Void {
-        (switch (f) { case __ClosureCtx_23003.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_23003.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_23003.Ctx(_, _, __param): __param; }), 1);
-    }
 
-    public static function __anon_36238(f: __ClosureCtx_23003): Void {
-        (switch (f) { case __ClosureCtx_23003.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_23003.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_23003.Ctx(_, _, __param): __param; }), 2);
-    }
 
-    public static function __anon_36239(f: __ClosureCtx_23003): Void {
-        (switch (f) { case __ClosureCtx_23003.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_23003.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_23003.Ctx(_, _, __param): __param; }), 0);
-    }
 
-    public static function __anon_36240(f: __ClosureCtx_23003): Void {
-        (switch (f) { case __ClosureCtx_23003.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_23003.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_23003.Ctx(_, _, __param): __param; }), null);
-    }
 }

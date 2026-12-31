@@ -124,26 +124,4 @@ class BonePillar extends en.Mob {
         return en.mob.BonePillar.__eclids;
     }
 
-    @:generated public static function __anon_27558(inf: __ClosureCtx_12498, this_: Float): Void {
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }), (switch (inf) { case __ClosureCtx_12498.Ctx(__param, _): __param; }).power, null);
-        a.onHit = function(this_: Entity, f: Entity) {
-        var fCd: tool.Cooldown = f.cd;
-        var var20: Int = 1690304512 | ((switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).__uid & 2097151);
-        fCd._setF(var20, f.cd.baseFps, false);
-    };
-        var atkDir2: Int = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).atkDir;
-        var ang: Float = (atkDir2 == 1 ? 0.0 : Math.PI);
-        var atkDir3: Int = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).atkDir;
-        var startX: Float = (atkDir3 == (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).dir ? (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).get_frontShootX() : (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).get_backShootX());
-        var atkDir4: Int = (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).atkDir;
-        var startY: Float = (atkDir4 == (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).dir ? (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).get_frontShootY() : (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).get_backShootY());
-        var b: en.bu.FireBall = new en.bu.FireBall((switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }), a, ang, 0.5);
-        b.init();
-        b.initOrigin(startX, startY);
-        b.maxDist = (cast 11) * 2.0 * 24.0;
-        b.tail = en.BulletTail.Line(16711680, 1.0, null);
-        b.sprScaleX = b.sprScaleY = 0.5;
-        b.canHit = (this_) -> !this_.cd.fastCheck.exists(1690304512 | ((switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; }).__uid & 2097151));
-        (switch (inf) { case __ClosureCtx_12498.Ctx(_, __param): __param; })._level.fx.shoot(startX, startY, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
-    }
 }
