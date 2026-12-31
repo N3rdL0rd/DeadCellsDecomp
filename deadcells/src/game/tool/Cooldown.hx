@@ -150,10 +150,6 @@ import en.Active;
     }
 }
 
-enum __ClosureCtx_11708 {
-    Ctx(arg0: ((HSprite, NormalMap) -> Void), arg1: HSprite, arg2: NormalMap);
-}
-
 private class CdInst implements hxbit.Serializable {
     @:s public var k: Int;
     @:s public var frames: Float;
@@ -1160,14 +1156,6 @@ class TwitchVote implements hxbit.Serializable {
     }
 }
 
-enum __ClosureCtx_21758 {
-    Ctx(arg0: ((tool.Weapon.WeaponSkill, Rows.StrikeRow) -> Void), arg1: tool.Weapon.WeaponSkill, arg2: Rows.StrikeRow);
-}
-
-enum __ClosureCtx_21762 {
-    Ctx(arg0: ((tool.Weapon.WeaponSkill, Float) -> Void), arg1: tool.Weapon.WeaponSkill);
-}
-
 class Weapon {
     public static var WEAPON_GLOW_KEY: Int = 255;
 
@@ -1273,15 +1261,9 @@ class Weapon {
             var s: tool.Weapon.WeaponSkill;
             s = new tool.Weapon.WeaponSkill(this, ("w_" + enumParam + "_" + num), owner, this._executeImpl);
             s.useWeaponSkillInfos(cinf);
-            var ctx: __ClosureCtx_21758;
-            ctx = __ClosureCtx_21758.Ctx(this.dynOnAttackAnim, s, cinf);
-            s.dynOnAttackAnim = (() -> (switch (ctx) { case __ClosureCtx_21758.Ctx(__param, _, _): __param; })((switch (ctx) { case __ClosureCtx_21758.Ctx(_, __param, _): __param; }), (switch (ctx) { case __ClosureCtx_21758.Ctx(_, _, __param): __param; })));
-            var ctx2: __ClosureCtx_21758;
-            ctx2 = __ClosureCtx_21758.Ctx(this.dynOnFxFrame, s, cinf);
-            s.dynOnFxFrame = (() -> (switch (ctx2) { case __ClosureCtx_21758.Ctx(__param, _, _): __param; })((switch (ctx2) { case __ClosureCtx_21758.Ctx(_, __param, _): __param; }), (switch (ctx2) { case __ClosureCtx_21758.Ctx(_, _, __param): __param; })));
-            var ctx3: __ClosureCtx_21762;
-            ctx3 = __ClosureCtx_21762.Ctx(this.dynOnInterrupt, s);
-            s.dynOnInterrupt = ((s) -> (switch (ctx3) { case __ClosureCtx_21762.Ctx(__param, _): __param; })((switch (ctx3) { case __ClosureCtx_21762.Ctx(_, __param): __param; }), s));
+            s.dynOnAttackAnim = this.dynOnAttackAnim.bind(s, cinf);
+            s.dynOnFxFrame = this.dynOnFxFrame.bind(s, cinf);
+            s.dynOnInterrupt = this.dynOnInterrupt.bind(s, _);
             this.skills.push(s);
             this.initSkill(idx, cinf, s);
             idx++;

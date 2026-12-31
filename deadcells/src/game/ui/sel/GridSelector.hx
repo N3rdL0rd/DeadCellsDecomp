@@ -13,7 +13,6 @@ import ui.UIBox;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import ui.HUD;
-import libs.Cooldown.__ClosureCtx_24654;
 
 class GridSelector extends Process {
     public var controller: tool.Controller.ControllerAccess;

@@ -44,8 +44,6 @@ import steam.Api;
 import libs.Cooldown;
 import Viewport;
 import libs.Cooldown.CdInst;
-import libs.Cooldown.__ClosureCtx_17685;
-import libs.Cooldown.__ClosureCtx_17690;
 import libs.heaps.Emitter;
 
 class MarkerRect {

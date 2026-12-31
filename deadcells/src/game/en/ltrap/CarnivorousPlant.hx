@@ -13,7 +13,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.DirLighted;
 import shader.NormalMap;
-import tool.Cooldown.__ClosureCtx_11708;
 
 class CarnivorousPlant extends en.LevelTrap {
     public static var __eclids: Array<Int> = [4550, 41441, 38538];
@@ -97,9 +96,7 @@ class CarnivorousPlant extends en.LevelTrap {
             this.nrmShader = new NormalMap(nrmTex);
             (cast spr.addShader(this.nrmShader) : NormalMap);
             if (spr.lib.pages.length > 1) {
-                spr.onFrameChange = () -> (function(f: __ClosureCtx_11708): Void {
-                    (switch (f) { case __ClosureCtx_11708.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_11708.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_11708.Ctx(_, _, __param): __param; }));
-                })(__ClosureCtx_11708.Ctx(this.syncNormalTextureFor, spr, this.nrmShader));
+                spr.onFrameChange = () -> this.syncNormalTextureFor(spr, this.nrmShader);
                 spr.onFrameChange();
             }
         }

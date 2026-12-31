@@ -20,7 +20,6 @@ import ui.hud.Count;
 import ui.hud.Skill;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
-import libs.Cooldown.__ClosureCtx_23992;
 
 class ForgeUnderground extends Process {
     public var controller: tool.Controller.ControllerAccess;

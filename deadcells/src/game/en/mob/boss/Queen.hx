@@ -36,10 +36,6 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-enum __ClosureCtx_12071_Queen {
-    Ctx(arg0: ((Float, Float) -> Void), arg1: Float, arg2: Float);
-}
-
 class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:generated public static var __eclids: Array<Int> = [53828, 44161, 32068, 38538];
 

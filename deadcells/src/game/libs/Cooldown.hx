@@ -200,23 +200,3 @@ class CdInst {
     }
 }
 
-enum __ClosureCtx_24654 {
-    Ctx(arg0: { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; }, arg1: GridSelector);
-}
-
-enum __ClosureCtx_23992 {
-    Ctx(arg0: ForgeUnderground, arg1: { var canBeUsed: (Void -> Bool); var cb: (Void -> Void); var f: FlowBox; var isDisabled: Bool; var onSelect: (Void -> Void); });
-}
-
-enum __ClosureCtx_23668 {
-    Ctx(arg0: { var h: Float; var l: Float; var s: Float; }, arg1: (Void -> Void));
-}
-
-enum __ClosureCtx_17685 {
-    Ctx(arg0: Int, arg1: Array<Dynamic>, arg2: { var entry: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }; var px: Int; }, arg3: BiomeDisp);
-}
-
-enum __ClosureCtx_17690 {
-    Ctx(arg0: RandDeck, arg1: h2d.col.Point, arg2: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }, arg3: BiomeDisp);
-}
-

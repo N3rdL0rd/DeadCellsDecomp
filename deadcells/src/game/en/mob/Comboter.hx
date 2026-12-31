@@ -10,10 +10,6 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 
-enum __ClosureCtx_12071_Comboter {
-    Ctx(arg0: ((Float, Float) -> Void), arg1: Float, arg2: Float);
-}
-
 class Comboter extends en.Mob {
     public static var __eclids: Array<Int> = [42697, 32068, 38538];
 
