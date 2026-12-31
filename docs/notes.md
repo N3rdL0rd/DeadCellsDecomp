@@ -43,17 +43,29 @@ The build targets Haxe 4.0.5. `tools/setup_haxe405_libs.sh` installs the compile
 | `spine-hx` | [jeremyfa/spine-hx](https://github.com/jeremyfa/spine-hx), patched | 3.6.1 (`25c2b73`) |
 | `castle` (`cdb`) | [motion-twin/castle](https://github.com/motion-twin/castle), patched | `413858b` |
 | `hlsteam` | [motion-twin/hlsteam](https://github.com/motion-twin/hlsteam), patched | `e9b9a8c` |
+| `hlchroma` (Windows) | [motion-twin/hlchroma](https://github.com/motion-twin/hlchroma) | `f84c592` |
+| `hldiscord` (Windows) | [motion-twin/hldiscord](https://github.com/motion-twin/hldiscord) | `3bbd1f9` |
 
 The game's copy of `spine-hx` differs from the 3.6.1 release in its JSON reader (curve, slot name and skin formats) and a few method bodies; `patches/spine-hx-haxe405.patch` carries those changes.
 
 `libs/GitVersion.hx` in the game source records the `heaps`, `format`, `hxbit`, `castle` and `hlsteam` versions.
 
-`libs`, `tiled` and the spine Heaps binding (`spine/SpineSprite`, `SpineAnimation`, `HeapsTextureLoader`, `HeapsSkeletonFileHandle`) have no matching public library, so their source is in `deadcells/src/game`.
+`tiled` and the spine Heaps binding (`spine/SpineSprite`, `SpineAnimation`, `HeapsTextureLoader`, `HeapsSkeletonFileHandle`) have no matching public library, so their source is in `deadcells/src/game`.
 
 The game code is kept in its pre-macro form: `@:s` fields for hxbit, HXSL blocks for shaders. `deadcells/src/support/GameSetup.hx` keeps every game class under dead code elimination and grants the access to private library members that inlined library code needs.
 
-### Library-specific notes
+### Motion Twin's `libs` package
 
-- `libs.Process`, `libs.Cooldown`, `libs.Delayer`, `libs.RandDeck`, `libs.RandList`, and `libs.RandMap` correspond to deepnightLibs content, but Dead Cells uses the `libs.*` package instead of deepnightLibs' `dn.*` namespace. Keep them under `deadcells/src/game/libs`; use deepnightLibs as a reference for decompiling them.
-- `libs/signals/{Signal,Signal1,Signal2,BaseSignal}` do not match `msignal`, `signals`, or deepnightLibs. Treat them as bespoke Motion Twin code.
-- `tiled/{TmxGroupLayer,TmxLayerIterator,TmxBaseObject}` do not match the common Haxe Tiled libraries.
+Dead Cells has its own copy of Motion Twin's `mt` helper library under the `libs.*` package. Many of its classes were later published in [deepnightLibs](https://github.com/deepnight/deepnightLibs) (`dn.*`, MIT licence). Those files are the upstream source with the package renamed and the game's differences applied, and keep upstream formatting and comments. Each one names its upstream file in its header.
+
+| Game files | Upstream |
+| --- | --- |
+| `Process`, `Cooldown`, `Delayer`, `Rand`, `RandList`, `RandDeck`, `MLib` | deepnightLibs `484944f` and `9aa62b1` (`RandDeck`) |
+| `misc/{Bresenham,Cinematic,Color,Lib,Tweenie}` | deepnightLibs `484944f` |
+| `data/GetText` | deepnightLibs `d92054b` |
+| `heaps/HParticle` (with `Emitter`), `heaps/slib/` | deepnightLibs `484944f` |
+| `gx/MathEx` | [motion-twin/WebGamesArchives](https://github.com/motion-twin/WebGamesArchives) `libs-haxe3/mt` (CC BY-NC-SA 4.0) |
+
+To change one of these files, edit the upstream code in place and check the build with `tools/check.py`.
+
+The rest of `libs` has no matching public source: `AsyncHttp`, `GitVersion`, `HttpError`, `RandMap`, `StdUtils`, `VarSecure`, `data/{GetAudio,SoundType}`, `graph`, `signals`, `tilemap`, `misc` helpers not listed above, and the Heaps helpers in `heaps/` not listed above. `heaps/GamePad` and `signals` share names with classes in Motion Twin's archives, but their code differs. `tiled/` does not match the common Haxe Tiled libraries.
