@@ -11,6 +11,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 
 class Necromant extends en.Mob {
     public static var __eclids: Array<Int> = [47958, 32068, 38538];
+
     public var reviveSkill: OldSkill;
     public var reviveSkillInf: Rows.MobSkillRow;
     public var nbRevive: Int = 0;
@@ -577,8 +578,4 @@ class Necromant extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Necromant.__eclids;
     }
-
-
-
-
 }

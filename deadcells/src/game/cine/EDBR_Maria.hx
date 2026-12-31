@@ -16,6 +16,7 @@ import libs.Cooldown.CdInst;
 import libs.Cooldown.__ClosureCtx_6248;
 import libs.Cooldown.__ClosureCtx_6250;
 import libs.Cooldown.__ClosureCtx_6252;
+
 class EDBR_Maria extends EnterDookuBRCineBase {
     public function new(parent: cine.EnterDookuBossRoom) {
         super(parent);
@@ -47,44 +48,32 @@ class EDBR_Maria extends EnterDookuBRCineBase {
         return;
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 1000, null);
             this.cm.__add(function(): Void {
-
         var var43: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var cd2: Cooldown = curLevelViewport.cd;
         cd2._setCd(226492416, 3.0 * curLevelViewport.cd.baseFps, false, null);
-
         }, 0, null);
             this.cm.__add(function(): Void {
-
         h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);
-
         }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 0, "start");
             this.cm.__add(function(): Void {
         h.say(GetText.inlineL113(Lang.t, "DLCP_DOOKU_MARIA_INTRO_1 || DIE MONSTER", null), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 0, "");
             this.cm.__add(function(): Void {
         h.closeSay();
     }, 0, null);
             this.cm.__add(function(): Void {
-
         var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroDrinking", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd;
         }
         play2.onEnd(() -> this.cm.signal("next"));
-
         }, 0, null);
             this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
@@ -92,8 +81,6 @@ class EDBR_Maria extends EnterDookuBRCineBase {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_dracula_drink.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 2700, null);
             this.cm.__add(function(): Void {
         var audioTmp2 = pr.Game.ME.curLevel.lAudio;
@@ -101,8 +88,6 @@ class EDBR_Maria extends EnterDookuBRCineBase {
         audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/rtc_dracula_break_glass.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 0, "next");
             this.cm.__add(function() {
         var loop2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroMadLoop", null, null).loop(null);
@@ -111,13 +96,11 @@ class EDBR_Maria extends EnterDookuBRCineBase {
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-
         var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroGetup", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = fakeDooku.animSpd;
         }
         play2.onEnd(() -> this.cm.signal("next1"));
-
         }, 0, null);
             this.cm.__add(function(): Void {
         var audioTmp3 = pr.Game.ME.curLevel.lAudio;
@@ -125,8 +108,6 @@ class EDBR_Maria extends EnterDookuBRCineBase {
         audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/rtc_dracula_stand_up.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 0, "next1");
             this.cm.__add(function() {
         var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroStandingLoop", null, null);
@@ -153,8 +134,6 @@ class EDBR_Maria extends EnterDookuBRCineBase {
         audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/cine/rtc_dracula_teleport.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 2500, null);
             if (boss._infos == null) {
                 boss._infos = Data.mob.byId.get(boss.type);
@@ -182,8 +161,6 @@ class EDBR_Maria extends EnterDookuBRCineBase {
         pr.Game.ME.curLevel.fx.playDookuAnim(dooku.sbDookuFx, "fxDookuTPRevert", (boss.cx + boss.xr) * 24.0, (boss.cy + boss.yr) * 24.0, boss.dir, false, 1.0, cast 1);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 700, null);
             this.cm.__add(function(): Void {
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, 400.0);
@@ -198,16 +175,12 @@ class EDBR_Maria extends EnterDookuBRCineBase {
         boss.spr.set_visible(true);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 1500, null);
             this.cm.__add(function() {
         var var10: String = GetText.inlineL113(Lang.t, "DLCP_DOOKU_MARIA_INTRO_2 || After tp text ", null);
         boss.say(var10, 0, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 0, "");
             this.cm.__add(function(): Void {
         parent.killCine(this);
@@ -224,21 +197,4 @@ class EDBR_Maria extends EnterDookuBRCineBase {
         var var6: Null<Int> = (userStory.counters.exists("hasSeenDookuMariaCine") ? userStory.counters.get("hasSeenDookuMariaCine") : 0);
         return var6 == 1;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -10,6 +10,7 @@ import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.__ClosureCtx_23391;
 import tool.Cooldown.__ClosureCtx_23393;
 import tool.Cooldown.__ClosureCtx_23398;
+
 class HeavyBow extends tool.weap.BaseBow {
     public var touchGroundSfx: hxd.res.Sound;
     public var bulletSprite: HSprite;
@@ -403,8 +404,4 @@ class HeavyBow extends tool.weap.BaseBow {
             this.bulletSprite = null;
         }
     }
-
-
-
-
 }

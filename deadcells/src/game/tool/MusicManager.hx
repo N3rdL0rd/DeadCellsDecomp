@@ -4,7 +4,6 @@ package tool;
 import steam.Api;
 
 class MusicManager {
-
     public static var defaultFolder: String;
 
     public static function get_defaultFolder(): String {
@@ -132,5 +131,4 @@ class MusicManager {
             tool.MusicManager.get(musicName, folder).getData();
         }
     }
-
 }

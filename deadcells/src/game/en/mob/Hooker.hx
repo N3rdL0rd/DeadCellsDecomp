@@ -9,6 +9,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 
 class Hooker extends en.Mob {
     public static var __eclids: Array<Int> = [6722, 32068, 38538];
+
     public var chain: tool.HookChain;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
@@ -321,5 +322,4 @@ class Hooker extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Hooker.__eclids;
     }
-
 }

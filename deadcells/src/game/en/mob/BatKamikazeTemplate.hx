@@ -3,6 +3,7 @@ package en.mob;
 
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
+
 class BatKamikazeTemplate extends en.mob.Bat {
     public static function explode(source: Entity, inf: Rows.MobSkillRow): Void {
         var pickFlag0: Bool = false;

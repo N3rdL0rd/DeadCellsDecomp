@@ -5,9 +5,7 @@ import libs.data.GetText;
 import steam.Api;
 
 class DLC {
-
     public static var installMask: Int = 0;
-
     public static var installMaskCacheDirty: Bool = false;
 
     public static function getSteamId(id: tool.DLCId): Int {
@@ -175,5 +173,4 @@ class DLC {
         var inf: Rows.MobRow = Data.mob.byId.get(k);
         return tool.DLC.cdbIsPressHidden(cast inf);
     }
-
 }

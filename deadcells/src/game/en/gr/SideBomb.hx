@@ -4,6 +4,7 @@ package en.gr;
 import level.LevelMap;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class SideBomb extends en.gr.GrenadeSkill {
     @:generated public static var __eclids: Array<Int> = [2952, 27854, 27931, 38538];
 

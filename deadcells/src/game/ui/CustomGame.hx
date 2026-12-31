@@ -37,6 +37,7 @@ import libs.Cooldown.__ClosureCtx_23843;
 import libs.Cooldown.__ClosureCtx_23859;
 import libs.Cooldown.__ClosureCtx_23870;
 import libs.Cooldown.__ClosureCtx_23873;
+
 class CGWidget extends h2d.Flow {
     public var cg: Pkg_libs_Cooldown_CustomGame;
     public var isEnable: Bool;
@@ -1924,7 +1925,6 @@ class CustomGame extends Process {
                 bmp.groupName = var3;
             }
             if (!bmp.destroyed && bmp.lib != null && bmp.groupName != null) {
-
                 var lib3: libs.heaps.slib.AnimManager.SpriteLib = bmp.lib;
                 var groupName2: String = bmp.groupName;
                 var var54: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
@@ -2326,7 +2326,6 @@ class CustomGame extends Process {
                 bmp.groupName = var6;
             }
             if (!bmp.destroyed && bmp.lib != null && bmp.groupName != null) {
-
                 var lib3: libs.heaps.slib.AnimManager.SpriteLib = bmp.lib;
                 var groupName2: String = bmp.groupName;
                 var var54: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
@@ -2857,7 +2856,6 @@ class CustomGame extends Process {
                 bmp.groupName = var3;
             }
             if (!bmp.destroyed && bmp.lib != null && bmp.groupName != null) {
-
                 var lib3: libs.heaps.slib.AnimManager.SpriteLib = bmp.lib;
                 var groupName2: String = bmp.groupName;
                 var var54: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
@@ -3759,39 +3757,4 @@ class CustomGame extends Process {
         var var29: Float = 0.15 * Math.sin(this.ftime * 0.15);
         this.achievWarning.alpha = 0.85 + var29;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

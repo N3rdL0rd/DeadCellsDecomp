@@ -13,6 +13,7 @@ import ui.Text;
 import ui.UIBox;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class LineSelector extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var offsetX: Int;
@@ -187,45 +188,21 @@ class LineSelector extends Process {
 
     public function showContent(): Void {
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.leftArrow.alpha; }, function(_setV: Dynamic): Void { this.leftArrow.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
         var tw3: Tweenie = this.tw;
-        
-        
-        
-        
 
         _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.rightArrow.alpha; }, function(_setV: Dynamic): Void { this.rightArrow.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
         var tw4: Tweenie = this.tw;
-        
-        
-        
-        
 
         _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.currentText.alpha; }, function(_setV: Dynamic): Void { this.currentText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
         var tw5: Tweenie = this.tw;
-        
-        
-        
-        
 
         _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.nameText.alpha; }, function(_setV: Dynamic): Void { this.nameText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
         var tw6: Tweenie = this.tw;
-        
-        
-        
-        
 
         _tween = Tweenie.inlineL357(tw6, function(): Dynamic { return this.descText.alpha; }, function(_setV: Dynamic): Void { this.descText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
         var tw7: Tweenie = this.tw;
-        
-        
-        
-        
 
         _tween = Tweenie.inlineL357(tw7, function(): Dynamic { return this.wrapperSkin.alpha; }, function(_setV: Dynamic): Void { this.wrapperSkin.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
         this.onResize();

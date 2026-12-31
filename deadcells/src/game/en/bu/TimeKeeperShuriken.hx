@@ -6,8 +6,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class TimeKeeperShuriken extends en.Bullet {
     public static var __eclids: Array<Int> = [12895, 1428, 38538];
+
     public var be: en.mob.boss.TimeKeeper;
     public var angRotation: Float = 0.0;
     public var ang: Float;
@@ -133,5 +135,4 @@ class TimeKeeperShuriken extends en.Bullet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.TimeKeeperShuriken.__eclids;
     }
-
 }

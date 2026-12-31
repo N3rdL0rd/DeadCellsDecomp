@@ -3,6 +3,7 @@ package en.bu;
 
 import level.LevelMap;
 import libs.heaps.slib.HSprite;
+
 class AnchorAmmo extends Entity {
     @:generated public static var __eclids: Array<Int> = [5181, 38538];
 

@@ -49,6 +49,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     })();
     public static var str_fatalFallDmg: String = "fatalFallDmg";
     public static var __eclids: Array<Int> = [38538];
+
     public var spr: HSprite;
     public var gameplayLabel: Text;
     public var lastSay: Saying;
@@ -94,6 +95,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     @:extern inline function set_invisibilityAlpha(v: Float): Float {
         return this.invisibilityAlpha = (v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v));
     }
+
     @:s public var frict: Float;
     @:s public var tempFrict: Float;
     @:s public var bumpFrict: Float;
@@ -109,6 +111,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         return this.dir = v;
     }
+
     @:s public var hei: Float;
     @:s public var radius: Float;
     @:s public var useRectHitbox: Bool;
@@ -186,6 +189,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public var onDieDone: Bool = false;
     public var lastSprX: Float = 0.0;
     public var lastSprY: Float = 0.0;
+
     public function new(lvl: pr.Level, x: Int, y: Int) {
         this.setPosCase(x, y, null, null);
         this.set_level(lvl);
@@ -5811,7 +5815,4 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public function getEntityCLIDS(): Array<Int> {
         return Entity.__eclids;
     }
-
-
-
 }

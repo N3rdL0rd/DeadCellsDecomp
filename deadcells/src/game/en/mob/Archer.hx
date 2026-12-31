@@ -8,8 +8,10 @@ import level.Platform;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import tool.Cooldown.__ClosureCtx_12219;
+
 class Archer extends en.Mob {
     public static var __eclids: Array<Int> = [57532, 32068, 38538];
+
     public var swap: OldSkill;
     public var dodge: OldSkill;
 
@@ -918,5 +920,4 @@ class Archer extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Archer.__eclids;
     }
-
 }

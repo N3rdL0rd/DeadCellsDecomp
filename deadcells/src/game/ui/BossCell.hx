@@ -9,6 +9,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class BossCell extends Pkg_libs_Process {
     public var hasShineFx: Bool;
     public var inTube: Bool;

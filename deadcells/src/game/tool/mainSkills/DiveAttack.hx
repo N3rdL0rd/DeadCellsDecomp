@@ -11,6 +11,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 
 class DiveAttack extends tool.Cooldown.HeroMainSkill {
     public static var DEFAULT_HEIGHT_IGNORED: Int = 2;
+
     public var heightIgnored: Int;
     public var sfxEnabled: Bool = true;
 
@@ -1506,5 +1507,4 @@ class DiveAttack extends tool.Cooldown.HeroMainSkill {
     public function isDiving(): Bool {
         return this.hero.affects[11].length > 0;
     }
-
 }

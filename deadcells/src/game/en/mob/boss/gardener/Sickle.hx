@@ -6,8 +6,10 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import shader.GlowKey;
+
 class Sickle extends en.Bullet {
     public static var __eclids: Array<Int> = [57926, 1428, 38538];
+
     public var from: en.mob.boss.GardenerBoss;
     public var inf: Rows.MobSkillRow;
     public var sickleHitBox: tool.Area;

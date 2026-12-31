@@ -117,15 +117,11 @@ class SpawnTheBeast extends Entity {
         @:bypassAccessor arg0Boss.dir = rtBatchDir;
     }, 0, null);
         gc.cm.__add(function(): Void {
-
-
         }, 2000, null);
         gc.cm.__add(function(): Void {
         this._level.viewport.track(this.boss, false);
     }, 0, null);
         gc.cm.__add(function(): Void {
-
-
         }, 1000, null);
         gc.cm.__add(function(): Void {
         hero.removeAllAffects(8);
@@ -138,8 +134,6 @@ class SpawnTheBeast extends Entity {
         heroCd._unsetK(65011712);
     }, 0, null);
         gc.cm.__add(function(): Void {
-
-
         }, 500, null);
         gc.cm.__add(function() {
         var rtBatchDir = -1;
@@ -149,8 +143,6 @@ class SpawnTheBeast extends Entity {
         @:bypassAccessor hero.dir = rtBatchDir;
     }, 0, null);
         gc.cm.__add(function(): Void {
-
-
         }, 500, null);
         gc.cm.__add(function() {
         var rtBatchDir = 1;
@@ -160,15 +152,11 @@ class SpawnTheBeast extends Entity {
         @:bypassAccessor hero.dir = rtBatchDir;
     }, 0, null);
         gc.cm.__add(function(): Void {
-
-
         }, 500, null);
         gc.cm.__add(function(): Void {
         hero.spr.get_anim().play("what", 1, null);
     }, 0, null);
         gc.cm.__add(function(): Void {
-
-
         }, 500, null);
         gc.cm.__add(function(): Void {
         this.boss.sprite.anim.blendMode = h2d.BlendMode.Alpha;
@@ -185,15 +173,11 @@ class SpawnTheBeast extends Entity {
         this.boss.sprite.setVisible(true);
     }, 0, null);
         gc.cm.__add(function(): Void {
-
-
         }, 1700, null);
         gc.cm.__add(function(): Void {
         hero.spr.get_anim().play("idleThink", null, null).play("think", 99999, true);
     }, 0, null);
         gc.cm.__add(function(): Void {
-
-
         }, 2400, null);
         gc.cm.__add(function(): Void {
         this.boss.sprite.anim.blendMode = h2d.BlendMode.None;
@@ -222,9 +206,7 @@ class SpawnTheBeast extends Entity {
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
         tw2.create_(function():Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-
         }, null, 0.76, null, 150.0).update(viewport2.updateSizes);
     }, 0, null);
         gc.cm.__add(function() {
@@ -241,8 +223,6 @@ class SpawnTheBeast extends Entity {
         play2.play("crouch", 99999, true);
     }, 0, null);
         gc.cm.__add(function(): Void {
-
-
         }, 1550, null);
         gc.cm.__add(function(): Void {
         this.boss.lookAt(hero);
@@ -251,11 +231,9 @@ class SpawnTheBeast extends Entity {
         this._level.viewport.track(this.boss, false);
     }, 0, null);
         gc.cm.__add(function(): Void {
-
         var var8: ((Float) -> Void);
         var tw2: Tweenie = this._level.tw;
         var _tween:Tween = tw2.create_(function():Dynamic { return nameBossTxt.alpha; }, function(this_:Dynamic) { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 300.0);
-
         }, 0, null);
         var boss5: en.mob.boss.DookuBeast = this.boss;
         if (boss5._infos == null) {
@@ -295,15 +273,11 @@ class SpawnTheBeast extends Entity {
         hero.spr.get_anim().stopWithStateAnims();
     }, 0, null);
         gc.cm.__add(function(): Void {
-
-
         }, 2100, null);
         gc.cm.__add(function(): Void {
         this.boss.head.visible = true;
     }, 0, null);
         gc.cm.__add(function(): Void {
-
-
         }, 1000, null);
         var boss3: en.mob.boss.DookuBeast = this.boss;
         var var309: Room;
@@ -392,12 +366,10 @@ class SpawnTheBeast extends Entity {
             }
         }
         gc.cm.__add(function(): Void {
-
         var var8: ((Float) -> Void);
         var tw2: Tweenie = this._level.tw;
         var _tween:Tween = tw2.create_(function():Dynamic { return nameBossTxt.alpha; }, function(this_:Dynamic) { nameBossTxt.alpha = cast(this_, Float); }, null, 0.0, null, 600.0);
         _tween.end(nameBossTxt.remove);
-
         }, 0, null);
         gc.cm.__add(function(): Void {
         this._level.viewport.track(hero, false);
@@ -456,20 +428,6 @@ class SpawnTheBeast extends Entity {
     public override function getEntityCLIDS(): Array<Int> {
         return SpawnTheBeast.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 class FakeKillDooku extends GameCinematic {
@@ -496,12 +454,6 @@ class FakeKillDooku extends GameCinematic {
             if (instant) {
                 HUD.ME.hide(null);
                 tw2 = this.tw;
-                
-
-                
-                
-
-                
 
                 _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return spawnCine.mask.alpha; }, function(_setV: Dynamic): Void { spawnCine.mask.alpha = cast(_setV, Float); }, cast 0, 1.0, cast 0);
                 spawnCine.spawn(hero, this);
@@ -547,27 +499,15 @@ class FakeKillDooku extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeS(3.0, 3.0, 99999.0);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 500, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
                 this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return spawnCine.mask.alpha; }, function(this_: Dynamic): Void { spawnCine.mask.alpha = cast(this_, Float); }, cast 0, 1.0, cast 1000);
-    
         }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 2500, null);
                 this.cm.__add(function(): Void {
         spawnCine.spawn(hero, this);
@@ -598,8 +538,4 @@ class FakeKillDooku extends GameCinematic {
             pr.Game.ME.curLevel.fx.fallingRocks(this.manager.roomMiddle.cx * 24, this.manager.roomMiddle.cy * 24, 0.1);
         }
     }
-
-
-
-
 }

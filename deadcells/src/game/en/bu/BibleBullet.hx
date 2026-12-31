@@ -7,8 +7,10 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.HSpriteBatch;
+
 class BibleBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [14259, 1428, 38538];
+
     public var itemInf: Rows.ItemRow2;
     public var rotSpeed: Float;
     public var distance: Float;

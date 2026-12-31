@@ -40,6 +40,7 @@ class Controller {
             ca.onActPressed(act, isKey);
         }
     }
+
     public var pressTimers: Array<Float>;
     public var framePresses: Array<Int>;
     public var needRelease: Array<Bool>;
@@ -524,7 +525,6 @@ class Controller {
                 }
                 if (this.pressTimers[act] != -1.0) {
                     if (this.framePresses[act] < 0) {
-
                         if (Sys.time() - this.pressTimers[act] <= tool.Controller.SHORT_PRESS) {
                             this.hasAnyPress = true;
                             this.framePresses[act] = 1;
@@ -541,7 +541,6 @@ class Controller {
             gamepad.triggerDeadzone = cast(this.triggerDeadzone, Float);
         }
     }
-
 
     extern public inline function keyIsDown(key: Int): Bool {
         return (this.mode & tool.Controller.ENABLE_KEY == 0 || key < 0 ? false : hxd.Key.isDown(key));
@@ -819,4 +818,3 @@ class ControllerAccess {
         return !this.isInputLocked() && this.parent.framePresses[act] == 2;
     }
 }
-

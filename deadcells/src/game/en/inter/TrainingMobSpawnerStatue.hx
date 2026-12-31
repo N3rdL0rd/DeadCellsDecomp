@@ -13,6 +13,7 @@ import ui.sel.TrainingMobSelector;
 
 class TrainingMobSpawnerStatue extends en.Interactive {
     public static var __eclids: Array<Int> = [33156, 47977, 38538];
+
     public var trainingMobs: Array<Rows.MobRow> = ([] : Array<Rows.MobRow>);
     public var selectedMob: String;
     public var spawnedMob: en.Mob;
@@ -258,5 +259,4 @@ class TrainingMobSpawnerStatue extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.TrainingMobSpawnerStatue.__eclids;
     }
-
 }

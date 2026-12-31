@@ -13,8 +13,10 @@ import libs.heaps.slib.HSpriteBE;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.__ClosureCtx_13405;
+
 class Mage360 extends en.Mob {
     public static var __eclids: Array<Int> = [58131, 32068, 38538];
+
     public var dodge: OldSkill;
     public var leftHandOrb: HSpriteBE;
     public var rightHandOrb: HSpriteBE;
@@ -779,5 +781,4 @@ class Mage360 extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Mage360.__eclids;
     }
-
 }

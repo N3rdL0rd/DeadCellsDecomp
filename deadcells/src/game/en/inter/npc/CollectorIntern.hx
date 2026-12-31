@@ -7,8 +7,10 @@ import libs.RandDeck;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
+
 class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
     public static var __eclids: Array<Int> = [56033, 19243, 151, 47977, 38538];
+
     public var isFocused: Bool = false;
     public var headFlip: Bool = false;
 
@@ -132,5 +134,4 @@ class CollectorIntern extends en.inter.npc.CollectorPanelNpc {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.CollectorIntern.__eclids;
     }
-
 }

@@ -8,6 +8,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 import ui.LifeBar;
+
 class Eye extends en.Mob {
     public static function create(giant: en.mob.boss.Giant, damageTier: Int, lifeTier: Int): en.mob.boss.giant.Eye {
         var e: en.mob.boss.giant.Eye = new en.mob.boss.giant.Eye(giant, damageTier, lifeTier);
@@ -16,6 +17,7 @@ class Eye extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [35089, 32068, 38538];
+
     @:s public var giant: en.mob.boss.Giant;
     @:s public var poppedOut: Bool;
     @:s public var stableTime: Float;
@@ -349,5 +351,4 @@ class Eye extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.giant.Eye.__eclids;
     }
-
 }

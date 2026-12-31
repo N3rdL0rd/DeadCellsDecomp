@@ -11,6 +11,7 @@ import level.ZDoorType;
 import level.struct.Greenhouse.GreenhouseData as Pkg_level_struct_Greenhouse_GreenhouseData;
 import libs.Rand;
 import libs.RandList;
+
 class GreenhouseData {
     public var maze: tool.Labyrinth;
     public var height: Int;
@@ -762,5 +763,4 @@ class Greenhouse extends level.LevelStruct {
         n.addZChild(start, clue);
         return n;
     }
-
 }

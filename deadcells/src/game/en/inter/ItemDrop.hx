@@ -17,6 +17,7 @@ import ui.icon.Icon;
 
 class ItemDrop extends en.Interactive {
     public static var __eclids: Array<Int> = [21201, 47977, 38538];
+
     @:s public var deinterlaceBumpStrength: Float = 0.25;
     @:s public var item: tool.InventItem;
     @:s public var isNew: Bool;
@@ -3207,5 +3208,4 @@ class ItemDrop extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ItemDrop.__eclids;
     }
-
 }

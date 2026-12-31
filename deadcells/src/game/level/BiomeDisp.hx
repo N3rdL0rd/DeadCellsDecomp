@@ -54,6 +54,7 @@ import libs.Cooldown.__ClosureCtx_17678;
 import libs.Cooldown.__ClosureCtx_17685;
 import libs.Cooldown.__ClosureCtx_17690;
 import libs.heaps.Emitter;
+
 class MarkerRect {
     public var cy: Int;
     public var xmin: Int;
@@ -202,7 +203,6 @@ class BiomeDisp extends LevelDisp {
         this.floorWallJunkDeck.shuffle();
         this.wallJunkDeck.shuffle();
     }
-
 
     public function fillStampDecks(): Void {
         this.floorStampDecks = SizedTileDecks.fromGroup(this.level.slib, "floorStamp", 0.0, 0.0, this.rng.random);
@@ -1467,7 +1467,6 @@ class BiomeDisp extends LevelDisp {
             }
         }
     }
-
 
     public function isValidForPlants(cx: Int, cy: Int): Bool {
         var lmap2: LevelMap = this.lmap;
@@ -5773,16 +5772,4 @@ class BiomeDisp extends LevelDisp {
 
     public function onAddWallJunk(deckEntry: { var id: Int; var name: String; var once: Bool; var tile: h2d.Tile; }, px: Float, py: Float, xmin: Int, xmax: Int, ymin: Int, ymax: Int): Void {
     }
-
-
-
-
-
-
-
-
-
-
-
-
 }

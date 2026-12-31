@@ -4,6 +4,7 @@ package en.inter.npc;
 import level.Room;
 import libs.RandDeck;
 import libs.data.GetText;
+
 class ScoringGuy extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [38640, 151, 47977, 38538];
 
@@ -122,20 +123,4 @@ class ScoringGuy extends en.inter.Npc {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.ScoringGuy.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

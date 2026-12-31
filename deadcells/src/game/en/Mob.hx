@@ -134,6 +134,7 @@ class Mob extends Entity {
     public var darknessReductionOnKill: Float;
     public var wetStatusDuration: Float;
     public var isHitAddInfection: Bool;
+
     public dynamic function onBodyPartCreated(bodyParts: Array<en.BodyPart>): Void {
     }
 
@@ -1455,7 +1456,6 @@ class Mob extends Entity {
         } else {
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(343932928, s * this.cd.baseFps, false);
-
         }
     }
 
@@ -1561,7 +1561,6 @@ class Mob extends Entity {
         this.refreshIcons();
         this.initSkills();
     }
-
 
     public function turnIntoPokebombElite(): en.Mob {
         if (this._infos == null) {
@@ -4328,7 +4327,6 @@ class Mob extends Entity {
         this.queuedOldSkill = { a: a, reqTargetInArea: requiresTargetInArea, data: data };
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(327155712, this.cd.baseFps, false);
-
     }
 
     public function resetQueuedOldSkill(): Void {
@@ -7738,7 +7736,6 @@ class Mob extends Entity {
         }
     }
 
-
     public override function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
         if (super.hasReceivedAffix("DoubleStack") && (x == 90 || x == 88 || x == 89 || x == 128 || x == 119)) {
             super.removeAllReceivedAffix("DoubleStack");
@@ -7848,7 +7845,6 @@ class Mob extends Entity {
         }
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(62914560, this.cd.baseFps, false);
-
     }
 
     public function interruptSkills(): Void {
@@ -11188,48 +11184,19 @@ class Mob extends Entity {
         super.destroy();
     }
 
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.Mob.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 class MobThreat implements hxbit.Serializable {
     @:s public var e: Entity;
     @:s public var score: Float;
     @:s public var max: Float;
+
     public function new(e: Entity, score: Float, max: Float) {
         this.e = e;
         this.score = score;
         this.max = max;
     }
-
 }

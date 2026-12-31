@@ -792,5 +792,4 @@ class BackBlink extends Power {
         var loaderTmp1 = hxd.Res.get_loader();
         audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/active/active_phaser.wav", hxd.res.Sound) : hxd.res.Sound), (o.cx + o.xr) * 24.0, (o.cy + o.yr) * 24.0 - o.hei * 0.5, 0.8, null, null);
     }
-
 }

@@ -11,6 +11,7 @@ import ui.hud.Skill;
 
 class CollectorSpin extends Power {
     public static var icons: Array<tool.CPoint> = [new tool.CPoint(24, 4), new tool.CPoint(25, 4), new tool.CPoint(26, 4), new tool.CPoint(24, 5), new tool.CPoint(25, 5), new tool.CPoint(26, 5), new tool.CPoint(27, 5)];
+
     public static function getCellsNeeded(): Int {
         var inf: Rows.ItemRow2 = Data.item.byId.get("CollectorSpin");
         if (pow.CollectorSpin.getTierDamage() >= cast(inf.props.uses, Int)) {
@@ -4158,6 +4159,4 @@ class CollectorSpin extends Power {
         heroSignals.weaponButtonPressedSignal.remove(this.destroy);
         heroSignals.cleanSignal.remove(this.destroy);
     }
-
-
 }

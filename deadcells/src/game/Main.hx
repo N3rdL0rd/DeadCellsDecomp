@@ -31,6 +31,7 @@ class Main extends Process {
     public var mainSignals: tool.signals.MainSignals;
     public var waitToSave: Bool;
     public var waitToExit: Int;
+
     public dynamic function onNextLoad(game: pr.Game): Void {
     }
 
@@ -608,9 +609,4 @@ class Main extends Process {
             return false;
         }
     }
-
-
-
-
-
 }

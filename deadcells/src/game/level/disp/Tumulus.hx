@@ -1471,5 +1471,4 @@ class Tumulus extends BiomeDisp {
             }
         }
     }
-
 }

@@ -5,6 +5,7 @@ import level.LevelMap;
 import libs.misc.Bresenham;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class FireBomb extends en.gr.GrenadeSkill {
     @:generated public static var __eclids: Array<Int> = [56335, 27854, 27931, 38538];
 

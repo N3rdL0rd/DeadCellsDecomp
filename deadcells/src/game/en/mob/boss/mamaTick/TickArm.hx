@@ -6,13 +6,16 @@ import level.LevelDisp;
 import level.disp.SwampHeart;
 import libs.heaps.HParticle;
 import shader.GlowKey;
+
 class TickArm implements hxbit.Serializable implements spine.AnimationState.AnimationStateListener {
     public static var _atks: std.Array<String>;
+
     @:s public var rx: Float;
     @:s public var ry: Float;
     @:s public var mama: en.mob.boss.MamaTick;
     public var anim: spine.SpineAnimation;
     public var glowShader: GlowKey;
+
     public function new(mama: en.mob.boss.MamaTick, rx: Float, ry: Float, isBack: Bool = false) {
         this.mama = mama;
         this.rx = rx;
@@ -126,5 +129,4 @@ class TickArm implements hxbit.Serializable implements spine.AnimationState.Anim
                 this.anim.set_visible(false);
         }
     }
-
 }

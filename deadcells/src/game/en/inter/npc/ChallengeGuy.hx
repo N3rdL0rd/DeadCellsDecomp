@@ -16,6 +16,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import tool.Cooldown.__ClosureCtx_9656;
 import tool.Cooldown.__ClosureCtx_11199;
+
 class ChallengeGuy extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [33630, 151, 47977, 38538];
 
@@ -96,9 +97,7 @@ class ChallengeGuy extends en.inter.Npc {
         gc.cm.__add(() -> this._level.fx.attackAnnounce(by), 0, null);
         gc.cm.__add(function(): Void {
             var tw2: Tweenie = this.tw;
-        
-        
-        
+
             tw2.create_(function(): Dynamic { return this.sprAlpha; }, function(this_: Dynamic): Void { this.set_sprAlpha(cast(this_, Float)); }, null, 0.0, null, 300.0).end(() -> gc.cm.signal("twAlpha"));
         }, 0, null);
         gc.cm.__add(function() {}, 0, "twAlpha");
@@ -109,9 +108,7 @@ class ChallengeGuy extends en.inter.Npc {
         gc.cm.__add(() -> this.lookAt(by), 0, null);
         gc.cm.__add(function(): Void {
             var tw2: Tweenie = this.tw;
-        
-        
-        
+
             tw2.create_(function(): Dynamic { return this.sprAlpha; }, function(this_: Dynamic): Void { this.set_sprAlpha(cast(this_, Float)); }, null, 1.0, null, 300.0).end(() -> gc.cm.signal("twAlpha"));
         }, 0, null);
         gc.cm.__add(function() {}, 0, "twAlpha");
@@ -127,9 +124,7 @@ class ChallengeGuy extends en.inter.Npc {
         gc.cm.__add(function() {}, 1000, null);
         gc.cm.__add(function(): Void {
             var tw2: Tweenie = this.tw;
-        
-        
-        
+
             tw2.create_(function(): Dynamic { return this.sprAlpha; }, function(this_: Dynamic): Void { this.set_sprAlpha(cast(this_, Float)); }, null, 0.0, null, 300.0).end(() -> gc.cm.signal("twAlpha"));
         }, 0, null);
         gc.cm.__add(function() {}, 0, "twAlpha");
@@ -153,11 +148,7 @@ class ChallengeGuy extends en.inter.Npc {
         gc.cm.__add(function() { by.spr.get_anim().play("what", null, null); }, 0, null);
         gc.cm.__add(() -> this.say(GetText.inlineL113(Lang.t, "Bonne chance... NYAH AH AH AH AH AH AH", null), 12589080, null, null), 0, null);
         gc.cm.__add(function(): Void {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.sprAlpha; }, function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); }, null, 0.0, null, 500.0);
     }, 0, null);
@@ -668,29 +659,4 @@ class ChallengeGuy extends en.inter.Npc {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.ChallengeGuy.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

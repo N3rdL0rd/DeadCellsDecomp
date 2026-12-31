@@ -3,6 +3,7 @@ package en.inter;
 
 class FallToLevelTrigger extends en.Interactive {
     public static var __eclids: Array<Int> = [46443, 47977, 38538];
+
     @:s public var used: Bool;
     @:s public var r: { var h: Float; var w: Float; var x: Float; var y: Float; };
     @:s public var levelId: String;
@@ -54,5 +55,4 @@ class FallToLevelTrigger extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.FallToLevelTrigger.__eclids;
     }
-
 }

@@ -10,8 +10,6 @@ import libs.misc.Tweenie.Tween;
 import ui.LogManager;
 import ui.icon.Icon;
 
-
-
 class TwitchUpItemFound extends GameCinematic {
     public var icon: Icon;
 
@@ -64,8 +62,6 @@ class TwitchUpItemFound extends GameCinematic {
         this.heroWalkUntilEntity(hero, e, 26.400000000000002, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "walk");
         this.cm.__add(function() {
         var play2: AnimManager = hero.spr.get_anim().play("idleCastA", null, null);
@@ -76,37 +72,23 @@ class TwitchUpItemFound extends GameCinematic {
     }, 0, null);
         if (!fromShrine) {
             this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.x = cast(this_, Float);
     }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, TType.TEaseIn, 250.0);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(ih_cap: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.y = cast(ih_cap, Float);
     }, null, (hero.cy + hero.yr) * 24.0 - 25.0 - ih * 0.5, TType.TEaseIn, 100.0);
-    
         }, 0, null);
         }
         this.cm.__add(function(): Void {
-
-    
         }, 320, null);
         if (fromShrine) {
             this.cm.__add(function(): Void {
@@ -118,8 +100,6 @@ class TwitchUpItemFound extends GameCinematic {
     }, 0, null);
         }
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function() {
         var var14: String;
@@ -280,8 +260,6 @@ class TwitchUpItemFound extends GameCinematic {
         this.icon.set_visible(false);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.bumpDir(hero.dir, cast 2);
@@ -290,8 +268,6 @@ class TwitchUpItemFound extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeS(0.5, 0.5, 0.1);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
         HUD.ME.show(null);
@@ -300,8 +276,6 @@ class TwitchUpItemFound extends GameCinematic {
         this.hideBars(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 250, null);
         this.cm.__add(function(): Void {
         hero.applyItemPickEffect(e, item);
@@ -312,8 +286,6 @@ class TwitchUpItemFound extends GameCinematic {
     }, 0, null);
         }
         this.cm.__add(function(): Void {
-
-    
         }, 150, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -328,15 +300,4 @@ class TwitchUpItemFound extends GameCinematic {
         }
         this.icon = null;
     }
-
-
-
-
-
-
-
-
-
-
-
 }

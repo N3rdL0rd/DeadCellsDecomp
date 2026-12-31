@@ -23,6 +23,7 @@ import libs.tilemap.SplitMode;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.AnimInstance;
 import libs.heaps.slib.AnimManager.SpriteLib;
+
 class Bank extends BiomeDisp {
     public var darkSprites: Array<h2d.Graphics>;
     public var candleLights: HSpriteBatch;

@@ -7,6 +7,7 @@ import ui.hud.Skill;
 
 class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSkillsManager {
     public static var MAX_HEARTS: Int = 30;
+
     @:s public var hearts(default, set): Int = 0;
 
     public function new(h: en.Hero) {
@@ -163,5 +164,4 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
     public function hudSetHearts(value: Int, max: Int, animated: Bool = true): Void {
         HUD.ME.heartCounter.setCount(value, (value < max ? 16777215 : 16567808), animated);
     }
-
 }

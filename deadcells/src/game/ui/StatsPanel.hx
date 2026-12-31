@@ -21,6 +21,7 @@ import ui.UIBox;
 import ui.hud.Skill;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class StatsPanel extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var fb: FlowBox;
@@ -7506,10 +7507,6 @@ class StatsPanel extends Process {
         }
         this.gt.alpha = (this.fContent.y < 0.0 ? 1.0 : 0.0);
         this.gb.alpha = ((this.fContent.y + this.fContent.get_outerHeight()) > this.contentMask.height ? 1.0 : 0.0);
-        
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
@@ -7742,20 +7739,8 @@ class StatsPanel extends Process {
             var var1567: Bool = controller12.isPressed(16);
             if (var1567) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
-                
-
-                
-                
-
-                
 
                 this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
-                
-
-                
-                
-
-                
 
                 this.tw.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
@@ -7782,5 +7767,4 @@ class StatsPanel extends Process {
         var var19: Float = 0.2 * Math.cos(var15 * cast(v02, Float));
         this.selection.alpha = 0.8 + var19;
     }
-
 }

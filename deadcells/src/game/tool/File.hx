@@ -244,5 +244,4 @@ class File {
         }
         return hxd.File.exists(tool.File.PATH + "/" + file);
     }
-
 }

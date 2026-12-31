@@ -24,12 +24,9 @@ class BrokenElevator extends GameCinematic {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_purple_garden_elevator_stop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
     }, 0, null);
     }
-
 }

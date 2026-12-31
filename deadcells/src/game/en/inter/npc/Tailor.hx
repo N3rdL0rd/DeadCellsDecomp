@@ -12,6 +12,7 @@ import tool.Cooldown.__ClosureCtx_11443;
 import tool.Cooldown.__ClosureCtx_11449;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class Tailor extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [21542, 151, 47977, 38538];
 
@@ -810,23 +811,4 @@ class Tailor extends en.inter.Npc {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.Tailor.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -15,8 +15,10 @@ import ui.hud.MiniMap;
 import ui.icon.Icon;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class RunicShrine extends en.Interactive {
     public static var __eclids: Array<Int> = [29284, 47977, 38538];
+
     @:s public var item: tool.InventItem;
     @:s public var floatCpt: Float;
     @:s public var neededRunes: Int;
@@ -1248,5 +1250,4 @@ class RunicShrine extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.RunicShrine.__eclids;
     }
-
 }

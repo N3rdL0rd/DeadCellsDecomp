@@ -4,8 +4,10 @@ package en.inter.exit;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import shader.NormalMap;
+
 class LighthouseExitDoor extends en.inter.exit.RockDoor {
     public static var __eclids: Array<Int> = [16205, 11313, 52268, 47977, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int, destLevel: String, _destName: String, _destColor: Null<Int>, shouldServeAsTp: Null<Bool> = false) {
         super(lvl, x, y, destLevel, _destName, _destColor, shouldServeAsTp, null);
         this.locked = false;

@@ -7,8 +7,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class GardenerSeed extends en.Interactive {
     public static var __eclids: Array<Int> = [14796, 47977, 38538];
+
     public var coll: en.mob.boss.GardenerBoss;
     public var inf: Rows.MobSkillRow;
     public var inWall: Bool;
@@ -156,5 +158,4 @@ class GardenerSeed extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.gardener.GardenerSeed.__eclids;
     }
-
 }

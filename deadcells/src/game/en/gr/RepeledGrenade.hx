@@ -6,8 +6,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class RepeledGrenade extends en.Grenade {
     public static var __eclids: Array<Int> = [30567, 27931, 38538];
+
     @:s public var item: tool.InventItem;
 
     public function new(h: en.Hero, g: en.Grenade, i: tool.InventItem, tier: Int) {

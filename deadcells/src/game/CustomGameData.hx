@@ -48,6 +48,7 @@ class CustomGameData implements hxbit.Serializable {
     @:s public var randomHead: Bool = false;
     @:s public var randomHeadEveryLevel: Bool = false;
     @:s public var headsLocked: Array<String>;
+
     public function new() {
     }
 
@@ -651,8 +652,4 @@ class CustomGameData implements hxbit.Serializable {
         }
         return true;
     }
-
-
-
-
 }

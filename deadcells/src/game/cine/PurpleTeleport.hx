@@ -5,7 +5,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import light.TopFx;
 
-
 class PurpleTeleport extends GameCinematic {
     public var mask: h2d.Bitmap;
     public var container: TopFx;
@@ -26,8 +25,6 @@ class PurpleTeleport extends GameCinematic {
         this.heroWalkUntil(hero, (from.cx + from.xr) * 24.0, hero.dir, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
@@ -50,46 +47,28 @@ class PurpleTeleport extends GameCinematic {
         hero.cancelVelocities();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.purpleTeleportLightBeam((hero.cx + hero.xr) * 24.0, 16777215, 60, 0.3, cast 1, 0.3);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 300, null);
         this.cm.__add(function(): Void {
         hero.spr.blendMode = h2d.BlendMode.Add;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return hero.sprAlpha; }, function(this_: Dynamic): Void { hero.set_sprAlpha(cast(this_, Float)); }, null, 0.0, null, 1000.0);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1300, null);
         this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, cast 1000);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
         this.cm.__add(function(): Void {
         onComplete();
@@ -115,10 +94,4 @@ class PurpleTeleport extends GameCinematic {
         var mask5: h2d.Bitmap = this.mask;
         mask5.y = pr.Game.ME.curLevel.viewport.y - this.mask.scaleY * 0.5;
     }
-
-
-
-
-
-
 }

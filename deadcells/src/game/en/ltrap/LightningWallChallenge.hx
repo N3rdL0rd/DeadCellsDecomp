@@ -9,6 +9,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
+
 class LightningWallChallenge extends en.ltrap.LightningWall {
     @:generated public static var __eclids: Array<Int> = [717, 27514, 41441, 38538];
 

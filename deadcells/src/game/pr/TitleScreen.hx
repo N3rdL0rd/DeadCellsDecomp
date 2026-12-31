@@ -31,6 +31,7 @@ import ui.UpdatePopUp;
 import ui.SaveChoice;
 import ui.LeaderboardPanel;
 import ui.CustomGame;
+
 class TitleScreen extends Pkg_ui_Process {
     public static var ME: TitleScreen;
 
@@ -170,13 +171,9 @@ class TitleScreen extends Pkg_ui_Process {
         } else {
             if (wasEnabled == false && cloudEnabled && tool.File.canTransfer()) {
                 new Confirmation(null, GetText.inlineL113(Lang.t, "Steam Cloud est maintenant activé, mais votre précédente sauvegarde a été effectuée en local.\nSouhaitez-vous continuer avec Steam Cloud ?", null), function(): Void {
-
         tool.File.saveSteamCloudStatus();
         new Confirmation(null, GetText.inlineL113(Lang.t, "Souhaitez-vous transférer vos sauvegardes locales sur Steam Cloud ?\nAttention, si vous aviez déjà des sauvegardes sur Steam Cloud, elles seront définitivement perdues !", null), function(): Void { tool.File.transferLocalToCloud(); }, function(): Void {
-
-    
         }, null, null, null);
-    
         }, () -> Cloud.enable(false), null, null, null);
             }
         }
@@ -244,7 +241,6 @@ class TitleScreen extends Pkg_ui_Process {
                 var5 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var5 = tool.DLC.installMask & 16 != 0;
-        
         }
         if (!var5 && bgType == 1) {
             bgType = 0;
@@ -516,8 +512,6 @@ class TitleScreen extends Pkg_ui_Process {
             this.addMenu(GetText.inlineL113(Lang.t, "Défi Quotidien", null), () -> this.close(() -> Main.ME.launchGame(LaunchMode.NewScoringGame, false, 0.8)), help, scoreEnabled);
         } else {
             this.addMenu(GetText.inlineL113(Lang.t, "Sauvegarde inaccessible", null), function(): Void {
-
-    
         }, GetText.inlineL113(Lang.t, "Cette sauvegarde nécessite une version plus récente du jeu.", null), null);
         }
         if (this.menuItems.length > 0) {
@@ -650,8 +644,6 @@ class TitleScreen extends Pkg_ui_Process {
     public function confirmNewGame(custom: Bool): Void {
         var var4: (Void -> Void) = this.startNewGame.bind(custom);
         new Confirmation(this, ((GetText.inlineL113(Lang.t, "Abandonner la partie en cours ?", null) : LocaleString).add(Lang.t.untranslated("\n\n")) : LocaleString).add(GetText.inlineL113(Lang.t, "(La progression auprès du Collecteur et les Runes seront conservés)", null)), var4, function(): Void {
-
-    
         }, null, null, null);
     }
 
@@ -764,11 +756,6 @@ class TitleScreen extends Pkg_ui_Process {
         var scale: Float = this.sizeFactorX;
         var d: Int = 2000;
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.sizeFactorX; }, function(_setV: Dynamic): Void { this.sizeFactorX = cast(_setV, Float); }, scale, scale * 1.1, TType.TEaseOut, (d : Float));
         _tween.update(function(): Void {
@@ -894,11 +881,6 @@ class TitleScreen extends Pkg_ui_Process {
         var tw3: Tweenie = this.tw;
         var wrapperX: Float = this.wrapper.x;
         var var71: Float = this.get_pixelScale() * 45.0;
-        
-        
-        
-        
-        
 
         _tween = tw3.create_(function(): Dynamic { return this.wrapper.x; }, function(_setV: Dynamic) {
         var arg0Wrapper: h2d.Object = this.wrapper;
@@ -908,11 +890,6 @@ class TitleScreen extends Pkg_ui_Process {
         var tw4: Tweenie = this.tw;
         var wrapperY: Float = this.wrapper.y;
         var var88: Float = this.get_pixelScale() * 25.0;
-        
-        
-        
-        
-        
 
         tw4.create_(function(): Dynamic { return this.wrapper.y; }, function(_setV: Dynamic) {
         var arg0Wrapper: h2d.Object = this.wrapper;
@@ -977,29 +954,14 @@ class TitleScreen extends Pkg_ui_Process {
         @:bypassAccessor mask.y = this.wrapper.y;
         mask.blendMode = h2d.BlendMode.Add;
         var tw5: Tweenie = this.tw;
-        
-        
-        
-        
-        
 
         _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return mask.alpha; }, function(_setV: Dynamic): Void { mask.alpha = cast(_setV, Float); }, 0.7, 0.0, (d : Float));
         d = 600;
         var tw6: Tweenie = this.tw;
-        
-        
-        
-        
-        
 
         Tweenie.inlineL357(tw6, function(): Dynamic { return this.logo.alpha; }, function(_setV: Dynamic): Void { this.logo.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
         if (this.news != null) {
             var tw7: Tweenie = this.tw;
-            
-            
-            
-            
-            
 
             _tween = Tweenie.inlineL357(tw7, function(): Dynamic {
         var arg0News: NewsPanel = this.news;
@@ -1016,32 +978,15 @@ class TitleScreen extends Pkg_ui_Process {
         }
         if (this.updateBtn != null) {
             var tw8: Tweenie = this.tw;
-            
-            
-            
-            
-            
 
             _tween = Tweenie.inlineL357(tw8, function(): Dynamic { return this.updateBtn.alpha; }, function(_setV: Dynamic): Void { this.updateBtn.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
         }
         var tw9: Tweenie = this.tw;
-        
-        
-        
-        
-        
 
         _tween = Tweenie.inlineL357(tw9, function(): Dynamic { return this.selection.alpha; }, function(_setV: Dynamic): Void { this.selection.alpha = cast(_setV, Float); }, null, 0.0, d * 0.5);
         for (e in this.menuItems) {
             var tw10: Tweenie;
             tw10 = this.tw;
-            
-
-            
-            
-            
-
-            
 
             _tween = Tweenie.inlineL357(tw10, function(): Dynamic { return e.t.alpha; }, function(_setV: Dynamic): Void { e.t.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
         }
@@ -1049,19 +994,9 @@ class TitleScreen extends Pkg_ui_Process {
             this.leaderboard.set_visible(false);
         }
         var tw11: Tweenie = this.tw;
-        
-        
-        
-        
-        
 
         _tween = Tweenie.inlineL357(tw11, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
         var tw12: Tweenie = this.tw;
-        
-        
-        
-        
-        
 
         _tween = Tweenie.inlineL357(tw12, function(): Dynamic { return this.help.alpha; }, function(_setV: Dynamic): Void { this.help.alpha = cast(_setV, Float); }, null, 0.0, (d : Float));
         this.delayer.addS("end", cb, 0.3);
@@ -1752,9 +1687,4 @@ class TitleScreen extends Pkg_ui_Process {
         var var383: Float = 0.15 * Math.sin(this.ftime * 0.15);
         this.padWarning.alpha = 0.85 + var383;
     }
-
-
-
-
-
 }

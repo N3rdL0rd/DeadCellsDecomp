@@ -4,6 +4,7 @@ package tool.weap.dual;
 import ui.HUD;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class OffHandRanged extends tool.weap.BaseBow {
     public function new(owner: en.Hero, item: tool.InventItem) {
         super(owner, item);

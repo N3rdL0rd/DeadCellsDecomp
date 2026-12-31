@@ -7,6 +7,7 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import shader.ColorMap;
+
 class HeroDeadCorpse extends Entity {
     @:generated public static var __eclids: Array<Int> = [22705, 38538];
 

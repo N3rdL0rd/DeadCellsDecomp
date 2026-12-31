@@ -36,6 +36,7 @@ import libs.Cooldown.CdInst;
 import libs.Cooldown.__ClosureCtx_18919;
 import level.BiomeDisp;
 import libs.heaps.Emitter;
+
 class SwampHeart extends BiomeDisp {
     public var water: h2d.col.Bounds;
     public var horizonY: Float;
@@ -461,7 +462,6 @@ class SwampHeart extends BiomeDisp {
                     var70 = tool.DLC.installMask & 8 != 0;
                 case Purple:
                     var70 = tool.DLC.installMask & 16 != 0;
-            
             }
             if (!var70) {
                 this.delayer.addS(null, function() {
@@ -491,7 +491,6 @@ class SwampHeart extends BiomeDisp {
                 var2 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var2 = tool.DLC.installMask & 16 != 0;
-        
         }
         if (!var2) {
             this.spawnPirates();
@@ -962,5 +961,4 @@ class SwampHeart extends BiomeDisp {
         insectHbe.y = y + hei * rand;
         insect.hbe.scaleX = (insect.dx > 0.0 ? -1.0 : 1.0);
     }
-
 }

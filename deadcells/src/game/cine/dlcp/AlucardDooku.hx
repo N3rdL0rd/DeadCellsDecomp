@@ -22,8 +22,6 @@ class AlucardDooku extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.lookAt(npc);
@@ -32,43 +30,31 @@ class AlucardDooku extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(npc, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 100, null);
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_DOOKU_CINE_1", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_DOOKU_CINE_2", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_DOOKU_CINE_3", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_DOOKU_CINE_4", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_DOOKU_CINE_5", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         if (!user.itemMeta.hasRevealedItem("Alucard") && !user.itemMeta.hasUnlockedItem("Alucard")) {
             this.cm.__add(function(): Void {
@@ -98,11 +84,4 @@ class AlucardDooku extends GameCinematic {
             pr.Game.ME.curLevel.viewport.track(this.hero, false);
         }
     }
-
-
-
-
-
-
-
 }

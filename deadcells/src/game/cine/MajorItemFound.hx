@@ -9,6 +9,7 @@ import ui.icon.Icon;
 import libs.Cooldown;
 import libs.Cooldown.__ClosureCtx_6751;
 import libs.Cooldown.CdInst;
+
 class MajorItemFound extends GameCinematic {
     public var icon: Icon;
     public var iconYr: Float;
@@ -60,8 +61,6 @@ class MajorItemFound extends GameCinematic {
         this.heroWalkUntilEntity(hero, e, cast 48, 2.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "walk");
         this.cm.__add(function(): Void {
         var audioTmp1 = Audio.ME;
@@ -76,37 +75,23 @@ class MajorItemFound extends GameCinematic {
         play2.stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.x = cast(this_, Float);
     }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 35, null, 1200.0);
         _tween.end(this.cm.signal.bind((null : Dynamic)));
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.y = cast(this_, Float);
     }, null, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, null, 800.0);
-    
         }, 0, null);
         this.cm.__add(function() {
         var var40: CdInst;
@@ -144,31 +129,19 @@ class MajorItemFound extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
-
-    
         }, 300, null);
         this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.x = cast(this_, Float);
     }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 200.0);
         _tween.end(this.cm.signal.bind((null : Dynamic)));
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         hero.spr.get_anim().unsuspend();
@@ -192,43 +165,27 @@ class MajorItemFound extends GameCinematic {
         hero.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.x = cast(this_, Float);
     }, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, (hero.cx + hero.xr) * 24.0, null, 300.0);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.y = cast(this_, Float);
     }, null, hero.get_headY() - 20.0, null, 450.0);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 600, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.majorItemShine(this.icon.x, this.icon.y - this.icon.tile.height * 0.5, 2596568);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("secretPortal", null, null);
@@ -239,8 +196,6 @@ class MajorItemFound extends GameCinematic {
         arg0Cd._setCd(192937984, 99999.0 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 750, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().suspend();
@@ -249,11 +204,8 @@ class MajorItemFound extends GameCinematic {
         pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
-
         var var1: Null<Float> = 0.5;
         var var3: Null<Float> = 0.3;
         if (var3 == null) {
@@ -263,7 +215,6 @@ class MajorItemFound extends GameCinematic {
             var1 = 0.35;
         }
         pr.Game.ME.curLevel.fx.customMask(4105418, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y - this.icon.tile.height * 0.5, 4105418);
@@ -272,15 +223,11 @@ class MajorItemFound extends GameCinematic {
         this.icon.set_visible(false);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
         hero.setHeadMode(tool.HeadMode.Electric(905458, 2981185), 1.2, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1400, null);
         this.cm.__add(function(): Void {
         hero.applyItemPickEffect(e, item);
@@ -297,12 +244,8 @@ class MajorItemFound extends GameCinematic {
         hero.spr.get_anim().stopWithStateAnims();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 400, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
         e.destroy();
@@ -329,27 +272,4 @@ class MajorItemFound extends GameCinematic {
         }
         this.icon = null;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -6,6 +6,7 @@ import level.LevelTypes.SpotFlags;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
+
 class ShieldPylon extends en.Interactive {
     public static function countFor(e: Entity): Int {
         if (e.life <= 0 || e.destroyed) {
@@ -20,6 +21,7 @@ class ShieldPylon extends en.Interactive {
         }
         return n;
     }
+
     public static var __eclids: Array<Int> = [55878, 47977, 38538];
 
     @:s public var shieldTarget: Entity;

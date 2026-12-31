@@ -9,6 +9,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.Weapon;
+
 class ThrowingAxeEntity extends Entity {
     @:generated public static var __eclids: Array<Int> = [37622, 38538];
 

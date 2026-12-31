@@ -50,6 +50,7 @@ class HeroHead implements hxbit.Serializable {
     @:s public var headModes: Array<{ var duration: Float; var id: Int; var mode: tool.HeadMode; }> = new Array();
     @:s public var cineHeadMode: tool.HeadMode;
     public var fromUI: Bool = false;
+
     public function new() {
         this.eyeDir = 0.0;
     }
@@ -2031,7 +2032,4 @@ class HeroHead implements hxbit.Serializable {
             rtParticleValue117.set_lifeS(rnd(0.01, 0.05));
         }
     }
-
-
-
 }

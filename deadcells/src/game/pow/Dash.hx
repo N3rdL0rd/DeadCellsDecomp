@@ -7,6 +7,7 @@ import level.Platform;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class Dash extends Power {
     public var isDashing: Bool = false;
     public var startCY: Int = 0;
@@ -1741,5 +1742,4 @@ class Dash extends Power {
             }
         }
     }
-
 }

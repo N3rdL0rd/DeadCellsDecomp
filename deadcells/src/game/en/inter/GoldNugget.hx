@@ -8,8 +8,10 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class GoldNugget extends en.Interactive {
     public static var __eclids: Array<Int> = [52155, 47977, 38538];
+
     @:s public var value: Int;
     public var shards: Array<HSprite>;
     public var dmgSounds: Array<hxd.res.Sound>;
@@ -349,5 +351,4 @@ class GoldNugget extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.GoldNugget.__eclids;
     }
-
 }

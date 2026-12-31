@@ -390,7 +390,4 @@ class FireBall extends tool.Cooldown.Weapon {
             }
         }
     }
-
-
-
 }

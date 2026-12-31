@@ -5,12 +5,14 @@ import level.LevelMap;
 import ui.ScoreTip;
 import libs.heaps.slib.SpritePivot;
 import ui.icon.Icon;
+
 class ComboMultDrop extends en.Loot {
     public static function create(lvl: pr.Level, x: Int, y: Int): en.loot.ComboMultDrop {
         var e: en.loot.ComboMultDrop = new en.loot.ComboMultDrop(lvl, x, y);
         e.init();
         return e;
     }
+
     public static var __eclids: Array<Int> = [46918, 35645, 38538];
 
     public var col: Int = 895743;
@@ -112,5 +114,4 @@ class ComboMultDrop extends en.Loot {
     public override function getEntityCLIDS(): Array<Int> {
         return en.loot.ComboMultDrop.__eclids;
     }
-
 }

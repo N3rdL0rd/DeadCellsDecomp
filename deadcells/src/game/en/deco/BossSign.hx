@@ -5,6 +5,7 @@ import libs.heaps.slib.HSprite;
 
 class BossSign extends en.Deco {
     public static var __eclids: Array<Int> = [47274, 56110, 38538];
+
     @:s public var direction: Direction;
 
     public function new(lvl: pr.Level, x: Int, y: Int, direction: Direction) {
@@ -48,5 +49,4 @@ class BossSign extends en.Deco {
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.BossSign.__eclids;
     }
-
 }

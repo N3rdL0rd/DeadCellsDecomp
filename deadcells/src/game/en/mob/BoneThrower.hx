@@ -10,8 +10,10 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import tool.Cooldown.__ClosureCtx_12511;
+
 class BoneThrower extends en.Mob {
     public static var __eclids: Array<Int> = [20121, 32068, 38538];
+
     public var fleeDir: Int = 1;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
@@ -782,5 +784,4 @@ class BoneThrower extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.BoneThrower.__eclids;
     }
-
 }

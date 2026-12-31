@@ -31,6 +31,7 @@ import pr.TitleScreen;
 import libs.Cooldown.CdInst;
 import ui.Options;
 import ui.Confirmation;
+
 class DefaultPause extends Pause {
     public var bg: BG;
     public var title: Text;
@@ -79,8 +80,10 @@ class DefaultPause extends Pause {
     public var tw2: Tween;
     public var controller: tool.Controller.ControllerAccess;
     public var locked: Bool;
+
     public dynamic function uponClosing(): Void {
     }
+
     public var showHUDonClose: Bool;
     public var shouldClose: Bool;
 
@@ -3023,7 +3026,6 @@ class DefaultPause extends Pause {
             var amuletWid: Int = this.amulet.wid;
             var skillBackpack4: Skill = this.skillBackpack;
 
-
             var rpIcon: Float = Skill.ICONBG_SIZE + (skillBackpack4.mainBg == null ? 0 : 2);
             var rpSize = skillBackpack4.get_pixelScale() * rpIcon;
             rpTextA.set_minWidth(rpTextB.set_maxWidth(amuletWid - Std.int(rpSize)));
@@ -3724,6 +3726,4 @@ class DefaultPause extends Pause {
         var var19: Float = 0.2 * Math.cos(var15 * cast(v02, Float));
         this.selection.alpha = 0.8 + var19;
     }
-
-
 }

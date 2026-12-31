@@ -14,8 +14,10 @@ import libs.misc.Tweenie.Tween;
 import shader.DirLighted;
 import shader.NormalMap;
 import tool.Cooldown.__ClosureCtx_11708;
+
 class CarnivorousPlant extends en.LevelTrap {
     public static var __eclids: Array<Int> = [4550, 41441, 38538];
+
     @:s public var tClose: Float;
     @:s public var tOpen: Float;
     public var hitArea: tool.Area;
@@ -1526,5 +1528,4 @@ class CarnivorousPlant extends en.LevelTrap {
     public override function getEntityCLIDS(): Array<Int> {
         return en.ltrap.CarnivorousPlant.__eclids;
     }
-
 }

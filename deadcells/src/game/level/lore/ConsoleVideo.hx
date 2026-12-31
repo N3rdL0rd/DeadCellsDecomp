@@ -3,6 +3,7 @@ package level.lore;
 
 import level.LoreManager;
 import level.Room;
+
 class ConsoleVideo extends LoreManager {
     public var _pt: tool.CPoint;
     public var treasure: en.inter.TreasureChest;

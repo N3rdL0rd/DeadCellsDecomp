@@ -7,6 +7,7 @@ import libs.data.GetText.LocaleString;
 
 class InventItem implements hxbit.Serializable {
     public static var DEFAULT_TIER_IF_NULL: Int = 1;
+
     public static function fromItem(k: String, iLevel: Null<Int>): tool.InventItem {
         var ik: tool.InventItemKind = null;
         var inf: Rows.ItemRow2 = Data.item.byId.get(k);
@@ -426,10 +427,12 @@ class InventItem implements hxbit.Serializable {
         }
         return this.ammo = var190;
     }
+
     @:s public var permanentId: Int;
     @:s public var altItem: tool.InventItem;
     @:s public var overridedMoneyValue: Null<Int>;
     public var _itemData: Rows.ItemRow2;
+
     public dynamic function getCountdown(): { var i: Int; @:optional var max: Null<Int>; } {
         return null;
     }
@@ -12022,5 +12025,4 @@ Main.ME.user.itemMeta.getRecycleCount();
         }
         return c;
     }
-
 }

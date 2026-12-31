@@ -3,6 +3,7 @@ package en;
 
 class Caltrop extends en.CaltropBase {
     public static var __eclids: Array<Int> = [62480, 34166, 38538];
+
     @:s public var birth: Int;
 
     public function new(hero: en.Hero, cx: Int, cy: Int, dmg: Dynamic, thawDur: Float, thawVal: Int) {
@@ -24,5 +25,4 @@ class Caltrop extends en.CaltropBase {
     public override function getEntityCLIDS(): Array<Int> {
         return en.Caltrop.__eclids;
     }
-
 }

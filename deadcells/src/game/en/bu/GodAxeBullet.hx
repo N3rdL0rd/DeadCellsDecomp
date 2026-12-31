@@ -12,6 +12,7 @@ import libs.heaps.slib.SpritePivot;
 
 class GodAxeBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [62817, 1428, 38538];
+
     public var rot: Float;
     @:s public var rotDir: Int;
     public var weapon: tool.weap.GodAxeWeapon;

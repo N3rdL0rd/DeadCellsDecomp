@@ -5,9 +5,12 @@ import level.LevelMap;
 import ui.LightTip;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
+
 class KingsHandBomb extends en.Interactive {
     public static var __eclids: Array<Int> = [46930, 47977, 38538];
+
     public var inf: Rows.MobSkillRow;
+
     public dynamic function onBombLand(): Void {
     }
 

@@ -20,15 +20,11 @@ class UnlockCustomBRDoor extends GameCinematic {
         }
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(door, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.3, 0.6);
@@ -37,8 +33,6 @@ class UnlockCustomBRDoor extends GameCinematic {
         door.open();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);
@@ -50,7 +44,4 @@ class UnlockCustomBRDoor extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
     }
-
-
-
 }

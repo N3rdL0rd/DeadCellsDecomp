@@ -13,6 +13,7 @@ import libs.heaps.slib.SpritePivot;
 
 class Fugitive extends en.Mob {
     public static var __eclids: Array<Int> = [57687, 32068, 38538];
+
     @:s public var charged: Bool;
     @:s public var destX: Int;
     @:s public var friend: en.mob.Fugitive;
@@ -566,8 +567,7 @@ class Fugitive extends en.Mob {
         super.initSkills();
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("charge");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        
-        
+
         this.chargeHit = new tool.Area(((cast(inf.props.range, Int) : Int) * 24), (cast(inf.props.height, Float) * 24.0));
         this.chargeHit.setRelativePos(this, cast(inf.props.range, Int) * 0.5 * 24.0, 0.0);
         this.charged = false;
@@ -1096,5 +1096,4 @@ class Fugitive extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Fugitive.__eclids;
     }
-
 }

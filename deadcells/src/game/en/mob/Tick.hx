@@ -8,6 +8,7 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
+
 class Tick extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Tick {
         var e: en.mob.Tick = new en.mob.Tick(lvl, x, y, dmgTier, lifeTier);
@@ -16,6 +17,7 @@ class Tick extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [10536, 32068, 38538];
+
     @:s public var nextShot: Float;
     @:s public var shotRatio: Float;
     @:s public var sprYOffset: Float;
@@ -236,7 +238,6 @@ class Tick extends en.Mob {
     };
         }
     }
-
 
     public override function onLand(floors: Float): Void {
         super.onLand(floors);
@@ -488,5 +489,4 @@ class Tick extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Tick.__eclids;
     }
-
 }

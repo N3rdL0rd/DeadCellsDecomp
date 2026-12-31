@@ -11,8 +11,10 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class TriggerTrap extends en.LevelTrap {
     public static var __eclids: Array<Int> = [11224, 41441, 38538];
+
     @:s public var ang: Float;
     @:s public var bRadius: Float;
     @:s public var isTemplateFlipped: Bool;
@@ -396,10 +398,6 @@ class TriggerTrap extends en.LevelTrap {
         if (!this.hit) {
             var dir: Int = (this.isFromRightSide() ? -1 : 1);
             var tw2: Tweenie = this.tw;
-            
-            
-            
-            
 
             var _tween: Tween = tw2.create_(function(): Dynamic { return this.globalAlpha; }, function(_setV: Dynamic): Void { this.globalAlpha = cast(_setV, Float); }, null, 0.0, TType.TBurn, 0.5 * 1000.0);
             var twAlpha: Tween = _tween;
@@ -470,5 +468,4 @@ class TriggerTrap extends en.LevelTrap {
     public override function getEntityCLIDS(): Array<Int> {
         return en.ltrap.TriggerTrap.__eclids;
     }
-
 }

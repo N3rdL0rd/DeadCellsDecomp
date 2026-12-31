@@ -11,6 +11,7 @@ class Crusher extends en.Active {
         e.init();
         return e;
     }
+
     public static var __eclids: Array<Int> = [63447, 30318, 38538];
 
     @:s public var maxUses: Int;
@@ -859,5 +860,4 @@ class Crusher extends en.Active {
     public override function getEntityCLIDS(): Array<Int> {
         return en.active.Crusher.__eclids;
     }
-
 }

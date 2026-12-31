@@ -9,6 +9,7 @@ import tool.Cooldown.__ClosureCtx_22661;
 import tool.Cooldown.__ClosureCtx_22664;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class BaseShield extends tool.Cooldown.Weapon {
     public var holdAnimId: String;
     public var parryAnimId: String;
@@ -115,7 +116,7 @@ class BaseShield extends tool.Cooldown.Weapon {
         var playedNonHeldParryAnim: Bool = false;
         s.dynOnChargeStart = () -> {
         var var50: Float;
-    
+
         assistModeMultiplier = (Main.ME.options.assistMode.easyParry ? 2 : 1);
         playedNonHeldParryAnim = false;
         this.startTimeF = pr.Game.ME.ftime;
@@ -188,7 +189,6 @@ class BaseShield extends tool.Cooldown.Weapon {
             this.owner.removeAllAffects(98);
             this.owner.removeAllAffects(99);
             this.owner.spr.get_anim().stopWithStateAnims();
-
         }
     };
         s.dynOnChargeComplete = () -> {
@@ -1849,6 +1849,4 @@ class BaseShield extends tool.Cooldown.Weapon {
             }
         }
     }
-
-
 }

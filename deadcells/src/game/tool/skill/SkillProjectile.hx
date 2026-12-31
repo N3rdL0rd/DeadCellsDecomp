@@ -98,5 +98,4 @@ class SkillProjectile extends tool.skill.SkillEvent {
         bullet.init();
         return bullet;
     }
-
 }

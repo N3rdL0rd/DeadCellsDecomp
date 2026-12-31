@@ -32,6 +32,7 @@ class BootlegRandom {
         var reveal: Bool = !preventReveal && shouldWake;
         return createFunc(level_, cx, cy, dmgTier, lifeTier, reveal);
     }
+
     public static function chooseVariant(historySize: Null<Int> = 5): en.mob.Variant {
         var variantList: RandList = new RandList(null, cast null);
         var var26: Array<en.mob.Variant> = ([] : Array<en.mob.Variant>);

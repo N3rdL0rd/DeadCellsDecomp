@@ -8,6 +8,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class Dodge extends tool.Cooldown.HeroMainSkill {
     public var dodgeHold: Bool = false;
 
@@ -844,5 +845,4 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
             this.perfectDodge(attack);
         }
     }
-
 }

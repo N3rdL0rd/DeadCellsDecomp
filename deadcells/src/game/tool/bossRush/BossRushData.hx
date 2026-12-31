@@ -5,6 +5,7 @@ import steam.Api;
 
 class BossRushData implements hxbit.Serializable {
     public static var CUSTOM_BR_IDX: Int = 4;
+
     @:s public var unlockedGameMode: Array<{ var idx: Int; var unlock: Bool; }>;
     @:s public var newGameMode: Null<Int>;
     @:s public var unlockCustomMode: Bool;
@@ -24,6 +25,7 @@ class BossRushData implements hxbit.Serializable {
     @:s public var topUnlock: Array<{ var idx: Int; var unlock: Bool; }>;
     @:s public var weaponUnlock: Array<{ var idx: Int; var unlock: Bool; }>;
     @:s public var materialUnlock: Array<{ var idx: Int; var unlock: Bool; }>;
+
     public function new() {
         this.unlockedGameMode = ([] : Array<{ var idx: Int; var unlock: Bool; }>);
         this.unlockedGameMode.push({ idx: 0, unlock: true });
@@ -289,5 +291,4 @@ class BossRushData implements hxbit.Serializable {
             hero.pickBlueprint("VictoriusBeheaded");
         }
     }
-
 }

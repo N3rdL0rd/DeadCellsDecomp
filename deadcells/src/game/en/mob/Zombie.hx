@@ -6,6 +6,7 @@ import libs.heaps.HParticle;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
+
 class Zombie extends en.Mob {
     public static function preloadGfx(): SpriteLib {
         return Assets.lib.get("atlas/zombie.atlas");
@@ -26,6 +27,7 @@ class Zombie extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [49444, 32068, 38538];
+
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/zombie.atlas");

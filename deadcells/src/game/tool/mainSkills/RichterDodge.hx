@@ -9,6 +9,7 @@ import shader.ColorBlend;
 import shader.ColorMap;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class RichterDodge extends tool.mainSkills.Dodge {
     @:s public var dodgeLock: Bool = false;
 
@@ -468,5 +469,4 @@ class RichterDodge extends tool.mainSkills.Dodge {
     public override function canBreakTiles(): Bool {
         return super.isActive();
     }
-
 }

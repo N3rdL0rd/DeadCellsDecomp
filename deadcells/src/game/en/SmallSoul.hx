@@ -9,6 +9,7 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.misc.Color;
 import libs.misc.Lib;
 import shader.GlowKey;
+
 class SmallSoul extends Entity {
     @:generated public static var __eclids: Array<Int> = [64574, 38538];
 

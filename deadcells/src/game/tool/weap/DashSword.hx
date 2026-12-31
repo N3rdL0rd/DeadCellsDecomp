@@ -3,6 +3,7 @@ package tool.weap;
 
 import level.Platform;
 import libs.heaps.slib.AnimManager;
+
 class DashSword extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);

@@ -10,6 +10,7 @@ import libs.heaps.slib.SpritePivot;
 
 class MagicMissile extends en.Bullet {
     public static var __eclids: Array<Int> = [49471, 1428, 38538];
+
     public var color: Int;
     @:s public var hasLight: Bool = true;
     @:s public var hasSound: Bool = true;

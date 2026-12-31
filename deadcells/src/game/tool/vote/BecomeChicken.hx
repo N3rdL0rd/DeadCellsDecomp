@@ -72,5 +72,4 @@ class BecomeChicken extends tool.Cooldown.TwitchVote {
             pr.Game.ME.hero.mainSkillsManager.updateHealingTimers();
         }
     }
-
 }

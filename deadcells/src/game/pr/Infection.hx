@@ -4,6 +4,7 @@ package pr;
 import libs.Process;
 import libs.RandDeck;
 import libs.StdUtils.ArrayStd;
+
 class Infection extends Process {
     public var game: pr.Game;
     public var infectionTier: Int;

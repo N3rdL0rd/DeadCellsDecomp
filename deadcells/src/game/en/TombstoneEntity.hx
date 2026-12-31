@@ -7,6 +7,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
+
 class TombstoneEntity extends Entity {
     @:generated public static var __eclids: Array<Int> = [16736, 38538];
 

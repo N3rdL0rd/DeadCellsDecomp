@@ -7,6 +7,7 @@ import libs.heaps.slib.HSprite;
 
 class TimedShooter extends en.LevelTrap {
     public static var __eclids: Array<Int> = [16128, 41441, 38538];
+
     @:s public var ang: Float;
     @:s public var tickS: Float;
     @:s public var offsetF: Float;
@@ -167,5 +168,4 @@ class TimedShooter extends en.LevelTrap {
     public override function getEntityCLIDS(): Array<Int> {
         return en.ltrap.TimedShooter.__eclids;
     }
-
 }

@@ -40,14 +40,13 @@ class PopText extends Process {
         var textY: Float = this.text.y;
         var var72: Float = (25 + Std.random(11)) * this.get_pixelScale();
         var toY: Float = textY - Std.int(var72);
-        
+
         _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.text.y; }, function(_setV: Dynamic) {
         var arg0Text: Text = this.text;
         arg0Text.y = cast(_setV, Float);
     }, null, toY, 200.0);
         var tw4: Tweenie = this.tw;
-        
-        
+
         _tween = tw4.create_(function(): Dynamic { return this.text.alpha; }, function(_setV: Dynamic): Void { this.text.alpha = cast(_setV, Float); }, cast 1, 0.0, null, cast 500);
         _tween.delayMs(1200 + str.length * 50);
         _tween.end(this.destroy);

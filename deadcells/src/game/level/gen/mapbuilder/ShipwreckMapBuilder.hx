@@ -14,7 +14,6 @@ class ShipwreckMapBuilder extends MapBuilder {
     }
 
     public override function fillRoomCollisions(rn: RoomNode, dat: LevelMap, inRoomCells: Array<Bool>): Void {
-
         super.fillRoomCollisions(rn, dat, inRoomCells);
         for (marker in rn.template.markers) {
             if (marker.kind == "BreakableOneWay") {

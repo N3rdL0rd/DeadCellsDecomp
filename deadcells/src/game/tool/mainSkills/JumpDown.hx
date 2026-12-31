@@ -4,6 +4,7 @@ package tool.mainSkills;
 import level.LevelMap;
 import ui.LightTip;
 import libs.data.GetText;
+
 class JumpDown extends tool.Cooldown.HeroMainSkill {
     public var holdNormalJumpLock: Float;
     public var blackboard: tool.mainSkills.blackboards.JumpBlackBoard;

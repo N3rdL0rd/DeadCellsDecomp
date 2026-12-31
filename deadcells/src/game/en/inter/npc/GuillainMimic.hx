@@ -4,6 +4,7 @@ package en.inter.npc;
 import level.Room;
 import libs.RandDeck;
 import libs.data.GetText;
+
 class GuillainMimic extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [53229, 151, 47977, 38538];
 

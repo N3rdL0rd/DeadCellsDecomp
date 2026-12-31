@@ -10,36 +10,26 @@ class BloodFountainTrigger extends GameCinematic {
         this.heroWalkUntil(hero, (fountain.cx + fountain.xr) * 24.0 - fountain.radius, 1, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "walk");
         this.cm.__add(function(): Void {
         hero.lookAt(fountain);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("remain", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         hero.say(Lang.t.get("DLCP_LORE_PG_FOUNTAIN_1", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         hero.closeSay();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().stopWithoutStateAnims(null, null);
@@ -48,8 +38,6 @@ class BloodFountainTrigger extends GameCinematic {
         this.heroWalkUntil(hero, (fountain.cx + fountain.xr) * 24.0 + fountain.radius, 1, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "walk");
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.attackAnnounce(hero);
@@ -66,29 +54,21 @@ class BloodFountainTrigger extends GameCinematic {
         hero.bump(0.1, -0.1, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1000, null);
         this.cm.__add(function(): Void {
         hero.lookAt(fountain);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("remain", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1000, null);
         this.cm.__add(function(): Void {
         hero.say(Lang.t.get("...", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         hero.closeSay();
@@ -97,8 +77,6 @@ class BloodFountainTrigger extends GameCinematic {
         hero.say(Lang.t.get("DLCP_LORE_PG_FOUNTAIN_2", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         hero.closeSay();
@@ -107,22 +85,16 @@ class BloodFountainTrigger extends GameCinematic {
         hero.say(Lang.t.get("DLCP_LORE_PG_FOUNTAIN_3", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         hero.closeSay();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         this.heroPlayAnim(hero, "what");
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "heroAnim");
         this.cm.__add(() -> {
         var var1: Int;
@@ -150,18 +122,4 @@ class BloodFountainTrigger extends GameCinematic {
         return;
     };
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

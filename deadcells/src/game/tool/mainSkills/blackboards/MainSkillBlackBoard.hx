@@ -12,5 +12,4 @@ class MainSkillBlackBoard implements hxbit.Serializable {
     public function get_game(): pr.Game {
         return Main.ME.user.game;
     }
-
 }

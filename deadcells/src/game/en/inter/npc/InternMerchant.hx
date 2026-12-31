@@ -3,6 +3,7 @@ package en.inter.npc;
 
 import level.Room;
 import libs.data.GetText;
+
 class InternMerchant extends en.inter.Npc {
     public static var alter: Bool = true;
     @:generated public static var __eclids: Array<Int> = [8600, 151, 47977, 38538];

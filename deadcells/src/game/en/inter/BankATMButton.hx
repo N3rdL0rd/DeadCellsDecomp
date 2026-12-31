@@ -10,8 +10,10 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import ui.Text;
+
 class BankATMButton extends en.Interactive {
     public static var __eclids: Array<Int> = [1036, 47977, 38538];
+
     @:s public var baseMoneyValue: Int;
     @:s public var useLeft: Int;
     public var borrowSound: hxd.res.Sound;
@@ -206,5 +208,4 @@ class BankATMButton extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.BankATMButton.__eclids;
     }
-
 }

@@ -7,6 +7,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class GroundPart extends Entity {
     @:generated public static var __eclids: Array<Int> = [45246, 38538];
 

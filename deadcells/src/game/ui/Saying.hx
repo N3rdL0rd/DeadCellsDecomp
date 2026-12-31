@@ -9,6 +9,7 @@ import ui.Text;
 import ui.UIBox;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class Saying extends Process {
     public static var ALL: Array<Saying> = [];
 

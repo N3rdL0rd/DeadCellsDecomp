@@ -14,6 +14,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.DefLighted;
 import shader.NormalMap;
+
 class ConditionalZDoor extends en.inter.ZDoor {
     @:generated public static var __eclids: Array<Int> = [54209, 3929, 47977, 38538];
 
@@ -208,11 +209,7 @@ class ConditionalZDoor extends en.inter.ZDoor {
         arg0HsDoor.scaleX = cast(_setV, Float);
     }, null, 0.2 * (this.isArrival ? -1 : 1), TType.TEaseIn, 400.0);
         _tween.end(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.hsDoor.scaleX; }, function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;

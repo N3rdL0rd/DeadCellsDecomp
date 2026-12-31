@@ -444,7 +444,6 @@ class ErrorHandler {
         };
         hxd.System.reportError = report;
     }
-
 }
 
 @:native("tool._ErrorHandler.CustomHttp")

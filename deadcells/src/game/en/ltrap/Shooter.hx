@@ -4,8 +4,10 @@ package en.ltrap;
 import tool.skill.OldSkill;
 import level.LevelMap;
 import libs.heaps.slib.HSprite;
+
 class Shooter extends en.LevelTrap {
     public static var __eclids: Array<Int> = [16132, 41441, 38538];
+
     @:s public var shootAng: Float;
     public var sk: OldSkill;
     @:s public var coolDown: Float;
@@ -147,5 +149,4 @@ class Shooter extends en.LevelTrap {
     public override function getEntityCLIDS(): Array<Int> {
         return en.ltrap.Shooter.__eclids;
     }
-
 }

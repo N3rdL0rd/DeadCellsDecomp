@@ -20,6 +20,7 @@ class SoreLooser extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [8735, 32068, 38538];
+
     public var runFx: HSprite;
     public var teleJump: tool.skill.mobSkill.TeleJump;
     @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
@@ -573,5 +574,4 @@ class SoreLooser extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.SoreLooser.__eclids;
     }
-
 }

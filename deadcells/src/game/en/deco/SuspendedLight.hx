@@ -8,6 +8,7 @@ import light.PointLight;
 
 class SuspendedLight extends en.deco.SuspendedCage {
     public static var __eclids: Array<Int> = [43312, 8152, 23585, 56110, 38538];
+
     public var m_LightKind: String;
     public var m_Light: PointLight;
     public var m_Point: h2d.col.Point;

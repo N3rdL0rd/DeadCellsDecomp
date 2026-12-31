@@ -6,8 +6,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import ui.Text;
 import ui.UpgradeCell;
+
 class CureMachine extends en.Interactive {
     public static var __eclids: Array<Int> = [53044, 47977, 38538];
+
     public var cells: Array<{ var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; }> = ([] : Array<{ var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; }>);
     public var cellsContainer: h2d.Mask;
     public var back: HSprite;
@@ -423,5 +425,4 @@ class CureMachine extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.CureMachine.__eclids;
     }
-
 }

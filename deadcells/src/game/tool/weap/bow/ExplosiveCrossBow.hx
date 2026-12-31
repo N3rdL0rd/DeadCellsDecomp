@@ -543,5 +543,4 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
         this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, b.getTailColor());
         FlashLight.create(this.owner._level, this.get_shootX() + this.owner.dir * 30, this.get_shootY(), 33023, 48.0, 0.8, null, null);
     }
-
 }

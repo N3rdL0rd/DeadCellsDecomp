@@ -235,5 +235,4 @@ class BiomeSelector extends GridSelector {
         }
         super.onValidate();
     }
-
 }

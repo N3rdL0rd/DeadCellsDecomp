@@ -16,6 +16,7 @@ class WormZombie extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [1243, 32068, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "WormZombie", dmgTier, lifeTier);
         this.hei = 48.0;

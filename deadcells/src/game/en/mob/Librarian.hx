@@ -22,6 +22,7 @@ class Librarian extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [13049, 32068, 38538];
+
     @:s public var dest: tool.FPoint;
     public var flyOverPf: Platform;
     public var isUsingLasers: Bool;
@@ -182,7 +183,7 @@ class Librarian extends en.Mob {
         this.laserBeamSkill.dynOnExecute = (this_) -> {
         var cdInst: tool.Cooldown.ToolCdInst;
         var o: tool.Team.TeamIterator;
-    
+
         var var93: Float;
         var relativeTo2: Entity;
         var var122: Float;
@@ -213,8 +214,7 @@ class Librarian extends en.Mob {
         var var456: Float;
         var relativeTo15: Entity;
         var relativeTo16: Entity;
-    
-    
+
         var var536: Float;
         var relativeTo17: Entity;
         var var566: Float;
@@ -1343,5 +1343,4 @@ class Librarian extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Librarian.__eclids;
     }
-
 }

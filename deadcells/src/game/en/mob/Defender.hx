@@ -12,6 +12,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 
 class Defender extends en.Mob {
     public static var __eclids: Array<Int> = [8471, 32068, 38538];
+
     public var shieldInfos: Rows.MobSkillRow;
     public var runInfos: Rows.MobSkillRow;
     @:s public var protege: en.Mob;
@@ -2173,5 +2174,4 @@ class Defender extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Defender.__eclids;
     }
-
 }

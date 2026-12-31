@@ -6,6 +6,7 @@ import libs.data.GetText;
 import libs.heaps.slib.AnimManager;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class CollectorFlask extends tool.mainSkills.Heal {
     public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
         super(hero, game, skillInfos);

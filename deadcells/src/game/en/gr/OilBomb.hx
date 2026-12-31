@@ -4,6 +4,7 @@ package en.gr;
 import libs.misc.Bresenham;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class OilBomb extends en.gr.GrenadeSkill {
     @:generated public static var __eclids: Array<Int> = [58061, 27854, 27931, 38538];
 

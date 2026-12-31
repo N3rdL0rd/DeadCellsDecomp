@@ -13,6 +13,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
+
 class DeathMage extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.DeathMage {
         var e: en.mob.DeathMage = new en.mob.DeathMage(lvl, x, y, dmgTier, lifeTier);
@@ -21,6 +22,7 @@ class DeathMage extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [64883, 32068, 38538];
+
     public var atk: tool.skill.OldMobSkill;
     public var book: HSprite;
     public var dodge: OldSkill;
@@ -1195,5 +1197,4 @@ class DeathMage extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.DeathMage.__eclids;
     }
-
 }

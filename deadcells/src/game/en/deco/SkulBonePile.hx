@@ -9,6 +9,7 @@ import libs.heaps.slib.SpritePivot;
 
 class SkulBonePile extends en.Deco {
     public static var __eclids: Array<Int> = [54953, 56110, 38538];
+
     @:s public var crumbled: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
@@ -49,5 +50,4 @@ class SkulBonePile extends en.Deco {
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.SkulBonePile.__eclids;
     }
-
 }

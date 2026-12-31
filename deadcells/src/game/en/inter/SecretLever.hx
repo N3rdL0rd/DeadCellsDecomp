@@ -8,8 +8,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 import shader.Outline;
+
 class SecretLever extends en.Interactive {
     public static var __eclids: Array<Int> = [48324, 47977, 38538];
+
     @:s public var portal: en.inter.Portal;
     @:s public var isUsed: Bool;
     public var runeScale: Float = 1.0;
@@ -320,5 +322,4 @@ class SecretLever extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.SecretLever.__eclids;
     }
-
 }

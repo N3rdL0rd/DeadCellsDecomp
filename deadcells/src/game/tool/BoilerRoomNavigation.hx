@@ -197,5 +197,4 @@ class BoilerRoomNavigation extends Process {
             this.pathRequestQueue.shift();
         }
     }
-
 }

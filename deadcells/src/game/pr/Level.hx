@@ -98,10 +98,10 @@ import steam.Api;
 import ui.Process as Pkg_ui_Process;
 import ui.hud.MiniMap;
 
-
 @entitiesByClassUsed(40423, 26113, 63942, 35936, 43084, 62401, 40893, 6950, 14796, 6565, 40219, 17578, 40487, 53828, 50208, 65130, 34100, 35699, 24919, 31357, 13045, 28900, 40139, 17725, 55332, 36422, 43653, 8361, 13170, 8735, 8914, 15555, 42996, 60101, 53100, 29468, 43454, 59993, 39194, 23316, 33887, 11511, 47958, 35982, 16616, 13726, 64573, 46303, 31246, 62075, 35335, 57687, 12691, 47246, 7928, 44161, 25270, 34558, 14634, 33982, 36676, 18300, 12619, 34212, 41524, 20797, 52880, 17814, 38651, 31269, 56619, 38199, 4391, 22462, 16132, 19444, 29422, 5471, 4550, 58390, 60887, 60619, 48490, 59846, 50608, 63310, 38784, 21542, 8961, 24790, 40569, 47065, 19054, 54831, 40602, 37380, 51661, 60421, 32011, 29730, 20446, 24519, 44218, 64804, 13827, 19859, 12534, 63440, 64105, 30847, 28307, 9227, 54511, 3929, 35915, 35400, 34542, 5789, 33156, 18328, 51492, 7136, 56485, 1386, 11020, 46206, 29558, 32699, 26073, 65409, 55878, 48324, 3848, 23651, 63211, 4310, 35861, 45184, 43511, 31900, 56343, 151, 52764, 43886, 14369, 46930, 21201, 56468, 37908, 60264, 56837, 9440, 47407, 35390, 776, 51275, 6498, 53571, 63654, 30924, 24137, 47871, 9101, 53044, 27191, 53248, 22099, 32866, 28006, 55333, 35093, 1036, 10295, 51765, 27854, 21430, 42100, 44356, 63924, 31092, 54953, 36249, 33199, 8566, 23410, 12895, 23388, 37167, 14325, 3370, 940, 39940, 41031, 44837, 58953, 56728, 584, 16736, 39158, 52045, 6106, 48197, 25094, 11059, 32068, 37352, 35645, 41441, 47977, 17969, 60929, 45246, 27931, 8781, 40955, 15413, 23126, 19478, 51893, 36999, 31366, 62480, 1428, 26020, 30318, 38538) class Level extends Process implements hxbit.Serializable {
     public static var ENTITIES_CLIDS: Array<Int>;
     public static var cirColBufferMaxCount: Int = 1024;
+
     @:s public var map: LevelMap;
     @:s public var game: pr.Game;
     public var qTree: tool.quadTree.QuadTree;
@@ -170,13 +170,16 @@ import ui.hud.MiniMap;
     public var freezeIdCooldown: Int = 0;
     public var newViewportRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; } = null;
     @:s public var isCursed: Bool = false;
+
     public dynamic function onMusicInitialized(): Void {
     }
+
     public var isBlur: Bool = false;
     public var listCurrentQuadElements: Array<Entity> = ([] : Array<Entity>);
     public var oldMouseX: Float;
     public var oldMouseY: Float;
     public var debugPath: tool.Path = null;
+
     public function new(game: pr.Game, map: LevelMap, from: pr.Level, isSecret: Bool, isSubLevel: Bool = false, cineTrans: cine.LevelTransition) {
         this.game = game;
         this.entities = ([] : Array<Entity>);
@@ -600,7 +603,6 @@ import ui.hud.MiniMap;
                     var134 = tool.DLC.installMask & 8 != 0;
                 case Purple:
                     var134 = tool.DLC.installMask & 16 != 0;
-            
             }
         } else {
             var134 = false;
@@ -3308,9 +3310,7 @@ import ui.hud.MiniMap;
             var var65: Int = 612368384 | (this.freezeIdCooldown & 4194303);
             var var67: Float = duration * this.cd.baseFps;
             var var28: (Void -> Void) = function(): Void {
-
         applyFreeze(false, 0.0, animate, var19);
-    
         };
             var var71: Float = Math.ffloor(var67 * 1000.0) / 1000.0;
             var var31: CdInst = cd2._getCdObject(var65);
@@ -6417,12 +6417,7 @@ import ui.hud.MiniMap;
         }
     }
 
-
-
     @:extern public static inline function inlineL41(v0: haxe.ds.IntMap<Dynamic>, v1: Int): Dynamic {
         return v0.get(v1);
     }
-
-
-
 }

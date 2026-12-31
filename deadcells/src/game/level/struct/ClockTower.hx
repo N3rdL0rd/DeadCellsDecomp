@@ -5,6 +5,7 @@ import level.LinkConstraint;
 import level.MerchantType;
 import level.RoomNode;
 import libs.Rand;
+
 class ClockTower extends level.LevelStruct {
     public var importants: Array<String>;
     public var crosses: Array<RoomNode>;

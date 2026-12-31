@@ -16,6 +16,7 @@ class Heart extends en.Loot {
         e.init();
         return e;
     }
+
     public static var __eclids: Array<Int> = [35536, 35645, 38538];
 
     public var big: Bool = false;
@@ -543,5 +544,4 @@ class Heart extends en.Loot {
     public override function getEntityCLIDS(): Array<Int> {
         return en.loot.Heart.__eclids;
     }
-
 }

@@ -2,6 +2,7 @@
 package tool.weap;
 
 import level.Platform;
+
 class GiantKiller extends tool.Cooldown.Weapon {
     public var godSlayerBuff: Float;
 

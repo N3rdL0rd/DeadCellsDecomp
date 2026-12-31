@@ -1048,12 +1048,4 @@ class Medusa extends en.mob.Boss {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Medusa.__eclids;
     }
-
-
-
-
-
-
-
-
 }

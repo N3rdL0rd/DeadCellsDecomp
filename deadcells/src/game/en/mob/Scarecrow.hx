@@ -7,6 +7,7 @@ import libs.heaps.slib.HSprite;
 import ui.Text;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class Scarecrow extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Scarecrow {
         var e: en.mob.Scarecrow = new en.mob.Scarecrow(lvl, x, y, dmgTier, lifeTier);
@@ -15,6 +16,7 @@ class Scarecrow extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [17484, 32068, 38538];
+
     @:s public var da: Float = 0.0;
     @:s public var firstHit: Float = -1.0;
     @:s public var lastHit: Float = -1.0;
@@ -322,5 +324,4 @@ class Scarecrow extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Scarecrow.__eclids;
     }
-
 }

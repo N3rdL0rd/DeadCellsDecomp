@@ -8,6 +8,7 @@ class TmxXmlParser {
     public static function parseRes(tmxRes: hxd.res.Resource, objectTypes: haxe.ds.StringMap<haxe.ds.StringMap<String>>): tiled.Tmx {
         return tiled.TmxXmlParser.parseTmx(tmxRes.entry.getBytes(), "res" + "/" + tmxRes.entry.get_path(), objectTypes);
     }
+
     public static function parseTmx(tmxBytes: haxe.io.Bytes, tmxPath: String, objectTypes: haxe.ds.StringMap<haxe.ds.StringMap<String>>): tiled.Tmx {
         var tmx: tiled.Tmx = new tiled.Tmx();
         tmx.objectTypes = objectTypes;
@@ -626,6 +627,4 @@ class TmxXmlParser {
         }
         return group;
     }
-
-
 }

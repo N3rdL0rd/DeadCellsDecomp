@@ -52,6 +52,7 @@ class ChromaEffectList {
         WindowsNative.setLinkedEffect(ChromaEffectList.fallbackLinkEffect);
         WindowsNative.setKeypadEffect(ChromaEffectList.fallbackKeypadEffect);
     }
+
     public static var hitEffect: ChromaBlinkEffect;
     public static var healEffect: ChromaBlinkEffect;
     public static var cellCollectEffect: ChromaBlinkEffect;

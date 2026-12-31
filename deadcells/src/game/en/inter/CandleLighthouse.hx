@@ -4,8 +4,10 @@ package en.inter;
 import level.LevelMap;
 import cine.EnterLighthouse;
 import libs.heaps.slib.HSprite;
+
 class CandleLighthouse extends en.Interactive {
     public static var __eclids: Array<Int> = [41079, 47977, 38538];
+
     @:s public var hasBeenActivated: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
@@ -81,5 +83,4 @@ class CandleLighthouse extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.CandleLighthouse.__eclids;
     }
-
 }

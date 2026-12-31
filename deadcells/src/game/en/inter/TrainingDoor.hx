@@ -13,8 +13,10 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.DefLighted;
 import shader.NormalMap;
+
 class TrainingDoor extends en.Interactive {
     public static var __eclids: Array<Int> = [18328, 47977, 38538];
+
     public var hsFront: HSprite;
     public var hsDoor: HSprite;
     public var hsDarkDoor: HSprite;
@@ -210,11 +212,7 @@ class TrainingDoor extends en.Interactive {
         arg0HsDoor.scaleX = cast(_setV, Float);
     }, null, 0.2, TType.TEaseIn, 400.0);
         _tween.end(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.hsDoor.scaleX; }, function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;
@@ -246,5 +244,4 @@ class TrainingDoor extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.TrainingDoor.__eclids;
     }
-
 }

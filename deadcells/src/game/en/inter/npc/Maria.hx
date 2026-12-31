@@ -5,6 +5,7 @@ import level.Room;
 import libs.Rand;
 import libs.RandDeck;
 import libs.data.GetText;
+
 class Maria extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [19054, 151, 47977, 38538];
 
@@ -220,10 +221,4 @@ class Maria extends en.inter.Npc {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.Maria.__eclids;
     }
-
-
-
-
-
-
 }

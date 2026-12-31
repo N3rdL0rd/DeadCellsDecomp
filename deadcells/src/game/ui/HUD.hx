@@ -32,6 +32,7 @@ import libs.Cooldown.CdInst;
 import libs.Cooldown.__ClosureCtx_24049;
 import libs.Cooldown.__ClosureCtx_24051;
 import ui.hud.LifeBar;
+
 class HUD extends Process {
     public static var ME: HUD;
 
@@ -507,7 +508,6 @@ class HUD extends Process {
                             var var220: String;
                             var220 = (cast(anchoredDeltaT, Float) >= 0.0 ? "+ " : "- ");
 
-
                             var sprTime2: String;
                             sprTime2 = Lang.sprTime(Math.abs(cast(anchoredDeltaT, Float)), true, false);
                             tTimeDelta.set_text(var220 + sprTime2);
@@ -617,8 +617,6 @@ class HUD extends Process {
         if (cast(instant, Bool)) {
             this.alpha = 0.0;
         } else {
-            
-            
             var _tween: Tween = this.tw.create_(function(): Dynamic { return cast this.alpha; }, function(_setV: Dynamic) { this.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, 250.0);
         }
     }
@@ -626,10 +624,9 @@ class HUD extends Process {
     public function hideRight(instant: Null<Bool> = false): Void {
         this.tw.completeAll();
         var getter2: (Void -> Dynamic) = () -> cast this.rightFlow.alpha;
-        
+
         var _tween: Tween = this.tw.create_(getter2, function(_setV: Dynamic) { this.rightFlow.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25) * 1000.0);
-        
-        
+
         _tween = this.tw.create_(function(): Dynamic { return cast this.topRightFlow.alpha; }, function(_setV: Dynamic) { this.topRightFlow.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25) * 1000.0);
     }
 
@@ -762,17 +759,12 @@ class HUD extends Process {
             this.topRightFlow.alpha = 0.0;
             this.perkStock.alpha = 0.0;
         } else {
-            
-            
             var _tween: Tween = this.tw.create_(function(): Dynamic { return cast this.rightFlow.alpha; }, function(_setV: Dynamic) { this.rightFlow.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, 250.0);
-            
-            
+
             _tween = this.tw.create_(function(): Dynamic { return cast this.topRightFlow.alpha; }, function(_setV: Dynamic) { this.topRightFlow.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, 250.0);
-            
-            
+
             _tween = this.tw.create_(function(): Dynamic { return cast this.perkStock.alpha; }, function(_setV: Dynamic) { this.perkStock.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, 250.0);
-            
-            
+
             _tween = this.tw.create_(function(): Dynamic { return cast this.aspectStock.alpha; }, function(_setV: Dynamic) { this.aspectStock.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseOut, 250.0);
         }
     }
@@ -806,7 +798,7 @@ class HUD extends Process {
         var setter10: ((Dynamic) -> Void) = function(_setV: Dynamic) { this.rightFlow.alpha = cast(_setV, Float); };
         var _tween: Tween = this.tw.create_(getter10, setter10,  null, this.get_maxAlpha(), TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25) * 1000.0);
         var getter11: (Void -> Dynamic) = () -> cast this.topRightFlow.alpha;
-        
+
         _tween = this.tw.create_(getter11, function(_setV: Dynamic) { this.topRightFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha(), TType.TEaseOut, (cast(instant, Bool) ? 0.0 : 0.25) * 1000.0);
     }
 
@@ -820,14 +812,11 @@ class HUD extends Process {
             var getter12: (Void -> Dynamic) = () -> cast this.perkStock.alpha;
             var setter12: ((Dynamic) -> Void) = function(_setV: Dynamic) { this.perkStock.alpha = cast(_setV, Float); };
             var _tween: Tween = this.tw.create_(getter12, setter12,  null, this.get_maxAlpha(), TType.TEaseIn, 250.0);
-            
-            
+
             _tween = this.tw.create_(function(): Dynamic { return cast this.rightFlow.alpha; }, function(_setV: Dynamic) { this.rightFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha(), TType.TEaseIn, 250.0);
-            
-            
+
             _tween = this.tw.create_(function(): Dynamic { return cast this.topRightFlow.alpha; }, function(_setV: Dynamic) { this.topRightFlow.alpha = cast(_setV, Float); }, null, this.get_maxAlpha(), TType.TEaseIn, 250.0);
-            
-            
+
             _tween = this.tw.create_(function(): Dynamic { return cast this.aspectStock.alpha; }, function(_setV: Dynamic) { this.aspectStock.alpha = cast(_setV, Float); }, null, this.get_maxAlpha(), TType.TEaseIn, 250.0);
         }
     }
@@ -2664,6 +2653,4 @@ class HUD extends Process {
     public override dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale * this.get_hudSize();
     }
-
-
 }

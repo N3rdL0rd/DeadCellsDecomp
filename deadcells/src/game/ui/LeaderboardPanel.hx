@@ -14,6 +14,7 @@ import ui.UIBox;
 import libs.Cooldown;
 import pr.TitleScreen;
 import libs.Cooldown.CdInst;
+
 class LeaderboardPanel extends Process {
     public var ts: TitleScreen;
     public var mainFlow: FlowBox;

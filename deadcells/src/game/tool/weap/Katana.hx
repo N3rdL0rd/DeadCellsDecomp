@@ -913,7 +913,4 @@ class Katana extends tool.Cooldown.Weapon {
         this.owner.heroSignals.attackReceivedSignal.remove(this.onOwnerAttackResultReceived);
         this.mobsToHit = ([] : Array<en.Mob>);
     }
-
-
-
 }

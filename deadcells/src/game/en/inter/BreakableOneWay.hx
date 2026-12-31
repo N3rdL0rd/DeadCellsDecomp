@@ -12,6 +12,7 @@ import shader.NormalMap;
 
 class BreakableOneWay extends en.Interactive {
     public static var __eclids: Array<Int> = [22099, 47977, 38538];
+
     @:s public var cwid: Int;
     @:s public var chei: Int;
     public var cornerSprite: HSprite;
@@ -304,5 +305,4 @@ class BreakableOneWay extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.BreakableOneWay.__eclids;
     }
-
 }

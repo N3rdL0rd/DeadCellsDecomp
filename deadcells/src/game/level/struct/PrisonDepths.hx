@@ -58,7 +58,6 @@ class PrisonDepths extends CursedLevel {
                 var11 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var11 = tool.DLC.installMask & 16 != 0;
-        
         }
         if (var11 && hasFlag) {
             var addBefore2: RoomNode = super.createCross(null).addBefore(null, "exit");

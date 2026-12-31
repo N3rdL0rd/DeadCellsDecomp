@@ -4,6 +4,7 @@ package en.mob;
 import libs.heaps.slib.HSprite;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class ScreamerSword extends Entity {
     @:generated public static var __eclids: Array<Int> = [49729, 38538];
 

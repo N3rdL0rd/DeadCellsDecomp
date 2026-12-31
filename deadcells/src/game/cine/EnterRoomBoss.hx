@@ -8,9 +8,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
 
-
-
-
 class EnterRoomBoss extends GameCinematic {
     public var boss: en.mob.Boss;
 
@@ -73,30 +70,19 @@ class EnterRoomBoss extends GameCinematic {
     }, 0, null);
             }
             this.cm.__add(function(): Void {
-
-    
         }, 500, null);
             this.cm.__add(function() {
-        
         var viewport2: Viewport = this.boss._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        
-        
-        
-        
 
         tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-    
         }, null, 1.3, null, 300.0).update(viewport2.updateSizes);
     }, 0, null);
             if (skipCine) {
                 for (e2 in bossDoors) {
                     this.cm.__add(function(): Void {
         e2.closeAndLock(function(): Void {
-
-    
         });
     }, 0, null);
                 }
@@ -109,7 +95,6 @@ class EnterRoomBoss extends GameCinematic {
                 if (bossDoors.length > 0) {
                     for (var51 in bossDoors) {
                         this.cm.__add(function(): Void {
-
         var51.closeAndLock(function() {
         if (var51.isMain) {
             pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
@@ -117,36 +102,22 @@ class EnterRoomBoss extends GameCinematic {
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
         }
     });
-    
         }, 0, null);
                     }
                     this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
                 }
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.boss, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 500, null);
                 this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, 400.0);
-    
         }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 500, null);
                 this.cm.__add(function() {
         var arg0Boss: en.mob.Boss = this.boss;
@@ -156,16 +127,12 @@ class EnterRoomBoss extends GameCinematic {
     }, 0, null);
                 if (game.isScoring()) {
                     this.cm.__add(function(): Void {
-
-    
         }, 500, null);
                     this.cm.__add(function(): Void {
         this.triggerEliteScoring();
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
                 for (var52 in forceFields) {
                     this.cm.__add(function(): Void {
@@ -173,25 +140,16 @@ class EnterRoomBoss extends GameCinematic {
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {
-
-    
         }, 500, null);
             }
             this.cm.__add(function(): Void {
         hero.lookAt(this.boss);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = game.tw;
-        
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); }, null, 0.0, 600.0);
         _tween.end(nameBossTxt.remove);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, false);
@@ -206,18 +164,11 @@ class EnterRoomBoss extends GameCinematic {
         this.boss.unlockAi();
     }, 0, null);
             this.cm.__add(function() {
-        
         var viewport2: Viewport = this.boss._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        
-        
-        
-        
 
         tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-    
         }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -236,17 +187,4 @@ class EnterRoomBoss extends GameCinematic {
             }
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

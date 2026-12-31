@@ -15,6 +15,7 @@ import libs.Cooldown;
 import libs.Cooldown.__ClosureCtx_20564;
 import libs.Cooldown.__ClosureCtx_8229;
 import libs.Cooldown.CdInst;
+
 class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     public var gameOverVersion: Bool;
     public var sb_fxSmoke: HSpriteBatch;
@@ -1663,7 +1664,6 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         var dx: Float = dir * (5.0 + (Math.random() * 2.0)) * spd;
         var dy: Float = -(dx < 0.0 ? -dx : dx) * vy * (0.9 + Math.random() * 0.20000000000000007) * spd;
         this.createChildProcess(function(e_p: Process): Void {
-
         var var2: HSprite = e;
         var var32: Float = var2.x + spdMul * dx * (0.9 + 0.1 * Math.cos(this.ftime * 0.03)) * this.tmod;
         var2.x = var32;
@@ -1680,7 +1680,6 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         if (x2 <= -20.0) {
             e_p.destroyed = true;
         }
-    
         }, function(p: Process) {
         if (e != null && e.parent != null) {
             e.parent.removeChild(e);
@@ -2350,7 +2349,4 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             p.set_lifeS(1.0 + Math.random() * 2.0);
         }
     }
-
-
-
 }

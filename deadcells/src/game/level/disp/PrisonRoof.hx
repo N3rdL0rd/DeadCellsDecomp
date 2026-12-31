@@ -1377,5 +1377,4 @@ class PrisonRoof extends BiomeDisp {
             be.visible = !(vp.x + (vp.wid >> 1) + (cast 100) < var18) && !(var18 + be.t.width < vp.x - (vp.wid >> 1) - (cast 100)) && !(vp.y + (vp.hei >> 1) + (cast 100) < var22) && !(var22 + be.t.height < vp.y - (vp.hei >> 1) - (cast 100));
         }
     }
-
 }

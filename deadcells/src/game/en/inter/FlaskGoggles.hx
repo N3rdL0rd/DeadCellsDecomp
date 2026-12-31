@@ -13,6 +13,7 @@ import ui.FlaskGogglesUI;
 
 class FlaskGoggles extends en.Interactive {
     public static var __eclids: Array<Int> = [42140, 47977, 38538];
+
     @:s public var isActivated: Bool;
     public var price: Int = 1;
     public var camSpeed: Float = 5.0;
@@ -202,7 +203,6 @@ class FlaskGoggles extends en.Interactive {
         }
     }
 
-
     public override function canBeActivated(by: en.Hero): Bool {
         if (super.canBeActivated(by)) {
             return !this.isActivated;
@@ -322,7 +322,4 @@ class FlaskGoggles extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.FlaskGoggles.__eclids;
     }
-
-
-
 }

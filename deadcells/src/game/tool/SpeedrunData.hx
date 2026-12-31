@@ -9,6 +9,7 @@ class SpeedrunData implements hxbit.Serializable {
     @:s public var runLevelDelta: Array<{ var id: String; var t: Float; }>;
     @:s public var bestRunTime: Array<{ var bc: Int; var t: Float; }>;
     @:s public var previousLevelTime: Float;
+
     public function new() {
         this.reset();
     }
@@ -207,5 +208,4 @@ class SpeedrunData implements hxbit.Serializable {
         }
         return null;
     }
-
 }

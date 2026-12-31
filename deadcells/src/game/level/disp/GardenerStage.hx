@@ -712,12 +712,6 @@ class GardenerStage extends Cliff {
                     var levelTw: Tweenie;
                     levelTw = this.level.tw;
 
-
-
-
-
-
-
                     var _tween: Tween;
                     _tween = levelTw.create_(function(): Dynamic { return e.rotation; }, function(_setV: Dynamic): Void { e.rotation = cast(_setV, Float); }, null, Math.PI / 2.75 * (-1 + Std.random(3)), TType.TElasticEnd, 400.0);
                 }
@@ -784,5 +778,4 @@ class GardenerStage extends Cliff {
 
     public override function decorateLevel(): Void {
     }
-
 }

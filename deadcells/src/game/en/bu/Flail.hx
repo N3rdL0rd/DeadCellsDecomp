@@ -4,6 +4,7 @@ package en.bu;
 import level.LevelMap;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
+
 class Flail extends Entity {
     @:generated public static var __eclids: Array<Int> = [940, 38538];
 

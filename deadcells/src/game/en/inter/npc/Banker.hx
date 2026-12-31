@@ -5,6 +5,7 @@ import level.Room;
 import libs.Rand;
 import libs.RandDeck;
 import libs.data.GetText;
+
 class Banker extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [37380, 151, 47977, 38538];
 

@@ -3,6 +3,7 @@ package tool.weap.dual;
 
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class SnakeSwordBase extends tool.Cooldown.Weapon {
     public var isFirstWeapon: Bool;
 

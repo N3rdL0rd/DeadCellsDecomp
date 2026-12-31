@@ -2,11 +2,8 @@
 package tool.log;
 
 class LogUtils {
-
     public static var registeredOutputs: haxe.ds.StringMap<Class<Dynamic>> = new haxe.ds.StringMap();
-
     public static var outputs: haxe.ds.StringMap<Dynamic>;
-
     public static var minSeverity: tool.log.Severity;
 
     public static function init(outputData: { var minSeverity: String; var outputsData: Array<{ var configData: Dynamic; var kind: String; }>; }): Void {
@@ -111,5 +108,4 @@ class LogUtils {
             ],
         };
     }
-
 }

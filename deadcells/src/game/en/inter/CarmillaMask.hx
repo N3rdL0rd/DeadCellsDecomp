@@ -15,6 +15,7 @@ enum __ClosureCtx_9656 {
 
 class CarmillaMask extends en.Interactive {
     public static var __eclids: Array<Int> = [12763, 47977, 38538];
+
     @:s public var activated: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
@@ -303,14 +304,4 @@ class CarmillaMask extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.CarmillaMask.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
 }

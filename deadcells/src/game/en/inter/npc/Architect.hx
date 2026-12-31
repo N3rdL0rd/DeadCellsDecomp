@@ -7,6 +7,7 @@ import level.LevelTypes.SpotFlags;
 import level.Room;
 import libs.RandDeck;
 import ui.sel.BossRushStatueSelector;
+
 class Architect extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [53231, 151, 47977, 38538];
 

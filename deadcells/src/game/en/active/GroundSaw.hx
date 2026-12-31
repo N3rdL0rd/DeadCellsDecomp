@@ -13,6 +13,7 @@ class GroundSaw extends en.Active {
         e.init();
         return e;
     }
+
     public static var __eclids: Array<Int> = [44837, 30318, 38538];
 
     @:s public var saws: Array<{ var dr: Float; var s: Float; var x: Float; }> = ([] : Array<{ var dr: Float; var s: Float; var x: Float; }>);
@@ -657,5 +658,4 @@ class GroundSaw extends en.Active {
     public override function getEntityCLIDS(): Array<Int> {
         return en.active.GroundSaw.__eclids;
     }
-
 }

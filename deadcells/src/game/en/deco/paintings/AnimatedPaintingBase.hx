@@ -3,6 +3,7 @@ package en.deco.paintings;
 
 class AnimatedPaintingBase extends en.Deco {
     public static var __eclids: Array<Int> = [19924, 56110, 38538];
+
     @:s public var speed: Float;
     @:s public var group: String;
     @:s public var hasNorm: Bool;
@@ -27,5 +28,4 @@ class AnimatedPaintingBase extends en.Deco {
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.paintings.AnimatedPaintingBase.__eclids;
     }
-
 }

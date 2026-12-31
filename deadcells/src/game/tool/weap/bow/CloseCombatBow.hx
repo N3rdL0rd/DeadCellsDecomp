@@ -52,5 +52,4 @@ class CloseCombatBow extends tool.weap.BaseBow {
         this.owner._level.fx.shoot(super.get_shootX(), super.get_shootY(), ang, b.getTailColor());
         FlashLight.create(this.owner._level, super.get_shootX(), super.get_shootY(), b.getTailColor(), 48.0, 0.8, null, null);
     }
-
 }

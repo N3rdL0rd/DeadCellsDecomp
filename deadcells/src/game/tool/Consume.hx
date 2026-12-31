@@ -10,6 +10,7 @@ import shader.Consume as Pkg_shader_Consume;
 import libs.heaps.HParticle;
 import libs.heaps.HParticle.HParticleList;
 import libs.heaps.HParticle.ParticlePool;
+
 class Consume {
     public var root: h2d.Object;
     public var parts: ParticlePool;
@@ -166,8 +167,4 @@ class Consume {
             p.set_delayS(var108 * spreadDuration);
         }
     }
-
-
-
-
 }

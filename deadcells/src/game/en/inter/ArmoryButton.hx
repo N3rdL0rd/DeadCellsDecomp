@@ -17,6 +17,7 @@ import libs.misc.Tweenie.Tween;
 
 class ArmoryButton extends en.Interactive {
     public static var __eclids: Array<Int> = [10295, 47977, 38538];
+
     @:s public var isActivated: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
@@ -77,15 +78,10 @@ class ArmoryButton extends en.Interactive {
                     itemDelayer = item.delayer;
                     var var173: (Void -> Void);
                     var173 = function() {
-        
-        
         var from: Float = (item.cy + item.yr) * 24.0 - item.hei * 0.5;
         var to: Float = from - 192.0;
         var t: Float = 0.0;
         var itemTw: Tweenie = item.tw;
-        
-        
-        
 
         var _tween: Tween = itemTw.create_(function(): Dynamic { return t; }, function(_setV: Dynamic): Void { t = cast(_setV, Float); }, null, 1.0, TType.TEaseOut, 700.0);
         var tw: Tween = _tween;
@@ -106,5 +102,4 @@ class ArmoryButton extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ArmoryButton.__eclids;
     }
-
 }

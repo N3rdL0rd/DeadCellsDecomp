@@ -10,8 +10,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class TrainingArmoryButton extends en.Interactive {
     public static var __eclids: Array<Int> = [6096, 47977, 38538];
+
     public var isActivated: Bool;
     public var linkedSpawners: Array<en.inter.RandomWeaponSpawner> = ([] : Array<en.inter.RandomWeaponSpawner>);
     public var hasLinkedSpawners: Bool = false;
@@ -94,5 +96,4 @@ class TrainingArmoryButton extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.TrainingArmoryButton.__eclids;
     }
-
 }

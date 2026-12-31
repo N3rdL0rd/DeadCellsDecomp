@@ -12,6 +12,7 @@ import Power;
 import tool.Cooldown.__ClosureCtx_22037;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
     public var collectorSpinSpeedMul: Float;
     public var leechBuffSpeedMul: Float;
@@ -867,7 +868,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                         leftDeadZone2 = heroController.leftDeadZone;
                         if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
                             var parent3: tool.Controller = heroController.parent;
-                            
+
                             var var615: Int = parent3.get_bindings().primary[shared12];
                             var var624: Bool = (parent3.mode & tool.Controller.ENABLE_KEY == 0 || var615 < 0 ? false : hxd.Key.isDown(var615));
                             var var103: Bool;
@@ -896,7 +897,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                                 var613 = -1.0 * var598;
                             } else {
                                 var parent2: tool.Controller = heroController.parent;
-                                
+
                                 var var680: Int = parent2.get_bindings().primary[shared10];
                                 var var690: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var680 < 0 ? false : hxd.Key.isDown(var680));
                                 var var105: Bool;
@@ -1460,5 +1461,4 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             hero2.refreshIcons();
         }
     }
-
 }

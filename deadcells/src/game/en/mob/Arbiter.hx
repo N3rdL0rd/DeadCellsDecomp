@@ -11,8 +11,10 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import tool.Cooldown.__ClosureCtx_12192;
 import tool.Cooldown.__ClosureCtx_12199;
+
 class Arbiter extends en.Mob {
     public static var __eclids: Array<Int> = [41524, 32068, 38538];
+
     public var dodge: OldSkill;
     @:s public var distAngMax: Float = 0.2617916666666667;
     @:s public var vShootDir: Int = 0;
@@ -202,7 +204,7 @@ class Arbiter extends en.Mob {
         }
         baseAng = var21;
         var aTarget3: Entity = this.aTarget;
-    
+
         baseDir = (aTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1));
         shootId = 0;
         atk.playChargeSfx(null, null);
@@ -977,8 +979,4 @@ class Arbiter extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Arbiter.__eclids;
     }
-
-
-
-
 }

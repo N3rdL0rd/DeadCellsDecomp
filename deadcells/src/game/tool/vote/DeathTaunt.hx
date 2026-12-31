@@ -59,5 +59,4 @@ class DeathTaunt extends tool.Cooldown.TwitchVote {
         var w: { var c: Int; var s: String; } = this.words.get(v.cmdId);
         pr.Game.ME.log.twitchTaunt(m.displayName, w.s, w.c);
     }
-
 }

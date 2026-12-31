@@ -6,8 +6,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class RotatingBall extends en.LevelTrap {
     public static var __eclids: Array<Int> = [21092, 41441, 38538];
+
     @:s public var ang: Float;
     @:s public var angOffset: Float;
     @:s public var bRadius: Float;
@@ -548,5 +550,4 @@ class RotatingBall extends en.LevelTrap {
     public override function getEntityCLIDS(): Array<Int> {
         return en.ltrap.RotatingBall.__eclids;
     }
-
 }

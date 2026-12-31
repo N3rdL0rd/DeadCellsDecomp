@@ -3,6 +3,7 @@ package tool.weap;
 
 import level.LevelMap;
 import libs.data.GetText;
+
 class Freeze extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);

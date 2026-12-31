@@ -8,8 +8,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class BreakableProp extends en.Interactive {
     public static var __eclids: Array<Int> = [38950, 47977, 38538];
+
     @:s public var value: Int;
 
     public function new(lvl: pr.Level, x: Int, y: Int, v: Int) {
@@ -157,5 +159,4 @@ class BreakableProp extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.BreakableProp.__eclids;
     }
-
 }

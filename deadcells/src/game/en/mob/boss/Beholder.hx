@@ -2600,11 +2600,6 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.Beholder.__eclids;
     }
-
-
-
-
-
 }
 
 private class Anchor {

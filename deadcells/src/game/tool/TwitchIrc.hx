@@ -418,5 +418,4 @@ class TwitchIrc {
         this.close();
         this.reconnect = Sys.time() + 2.0 * Math.pow(1.5, this.failure);
     }
-
 }

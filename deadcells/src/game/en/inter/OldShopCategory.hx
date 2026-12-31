@@ -11,6 +11,7 @@ import ui.Tooltip;
 
 class OldShopCategory extends en.Interactive {
     public static var __eclids: Array<Int> = [56343, 47977, 38538];
+
     public var icon: h2d.Bitmap;
     @:s public var oldCat: Null<Int>;
 
@@ -721,5 +722,4 @@ class OldShopCategory extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.OldShopCategory.__eclids;
     }
-
 }

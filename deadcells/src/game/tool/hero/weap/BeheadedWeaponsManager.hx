@@ -7,6 +7,7 @@ import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
     public var heldChargeBackpackWeapon: tool.Cooldown.Weapon;
     public var backpackRollParryArea: tool.Area;
@@ -1218,5 +1219,4 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
             }
         }
     }
-
 }

@@ -86,5 +86,4 @@ class DookuInteractionProjectileWave extends en.dookuInteractions.DookuInteracti
             } : Void -> Void), cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.delay, Float) * i);
         }
     }
-
 }

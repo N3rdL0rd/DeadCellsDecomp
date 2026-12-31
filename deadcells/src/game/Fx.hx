@@ -37066,8 +37066,6 @@ class Fx extends Process {
             var viewport8: Viewport = this.viewport;
             var rpHeight: Float = this.viewport.hei;
 
-
-
             p = pool3.alloc(spawnWind, var26, var141, viewport8.realY - viewport8.hei * 0.5 - Math.random() * rpHeight * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), null);
             p.rotation = 1.2560000000000002;
             var rspawnDustRatio426: Float = 1.0;
@@ -52712,22 +52710,4 @@ class Fx extends Process {
         }
         return p;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

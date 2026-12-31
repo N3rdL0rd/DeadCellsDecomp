@@ -19,7 +19,6 @@ class NewsPanel extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var focused: Bool;
 
-
     public function new(p: Pkg_libs_Process) {
         this.timeFocused = 0.0;
         super(p);

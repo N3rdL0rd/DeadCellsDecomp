@@ -5,6 +5,7 @@ import level.LevelMap;
 import level.Platform;
 import libs.heaps.HParticle;
 import libs.heaps.slib.AnimManager;
+
 class Trident extends tool.Cooldown.Weapon {
     public var hasBegunCharge: Bool;
     public var isDoingCharge: Bool;
@@ -476,7 +477,6 @@ class Trident extends tool.Cooldown.Weapon {
                         }
                     }
                 }
-
             }
         } else {
             var137 = false;

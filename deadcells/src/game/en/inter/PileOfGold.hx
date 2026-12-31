@@ -11,6 +11,7 @@ import libs.heaps.slib.SpritePivot;
 
 class PileOfGold extends en.Interactive {
     public static var __eclids: Array<Int> = [43511, 47977, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
         this.frict = 0.7;

@@ -65,5 +65,4 @@ class ComboMult extends Power {
         new ScoreTip(h, null, null, true);
         this.owner._level.lAudio.playEvent(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_dmgup.wav", hxd.res.Sound); }), null, null, null);
     }
-
 }

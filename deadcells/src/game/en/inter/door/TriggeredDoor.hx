@@ -12,6 +12,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class TriggeredDoor extends en.inter.Door {
     @:generated public static var __eclids: Array<Int> = [64804, 30924, 47977, 38538];
 

@@ -18,6 +18,7 @@ import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import ui.HUD;
 import libs.Cooldown.__ClosureCtx_24504;
+
 class State {
     public var maxLife: Float;
     public var life: Float;
@@ -45,9 +46,11 @@ class LifeBar extends h2d.Object {
     public var stateFade: Float;
     public var freezed: Bool;
     public var buffFlow: h2d.Flow;
+
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
+
     public var lowLife: Bool;
     public var bg: h2d.ScaleGrid;
     public var border: h2d.ScaleGrid;
@@ -1153,5 +1156,4 @@ class LifeBar extends h2d.Object {
         fInfection2.x = sbX;
         fInfection2.y = var221;
     }
-
 }

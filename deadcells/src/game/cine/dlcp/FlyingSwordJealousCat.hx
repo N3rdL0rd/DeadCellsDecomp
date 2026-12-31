@@ -26,8 +26,6 @@ class FlyingSwordJealousCat extends GameCinematic {
         cat.lookAt(sword);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 200, null);
         this.cm.__add(function(): Void {
         this.catTp();
@@ -38,15 +36,11 @@ class FlyingSwordJealousCat extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "targetReached");
         this.cm.__add(function(): Void {
         sword.lockAiS(99999.0);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("what", null, null).stopOnLastFrame();
@@ -55,29 +49,21 @@ class FlyingSwordJealousCat extends GameCinematic {
         this.hero.lookAt(cat);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.catCharge();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 100, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.attackAnnounce(sword);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 400, null);
         this.cm.__add(function(): Void {
         this.catAttack();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 200, null);
         this.cm.__add(function(): Void {
         sword.depop();
@@ -114,8 +100,6 @@ class FlyingSwordJealousCat extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1500, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().stopWithStateAnims();
@@ -124,12 +108,8 @@ class FlyingSwordJealousCat extends GameCinematic {
         this.heroWalkUntil(this.hero, (cat.cx + cat.xr) * 24.0 - this.hero.dir * 0.8 * 24.0, this.hero.dir, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "walk");
         this.cm.__add(function(): Void {
-
-
         }, 300, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("Petting", null, null).loop(null);
@@ -143,8 +123,6 @@ class FlyingSwordJealousCat extends GameCinematic {
         audioTmp1.playEvent(loaderTmp1.loadCache("sfx/weapon/purpleDLC_cat_pet.wav", hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 3000, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().stopWithStateAnims();
@@ -189,15 +167,4 @@ class FlyingSwordJealousCat extends GameCinematic {
         super.onDispose();
         pr.Game.ME.curLevel.viewport.track(this.hero, false);
     }
-
-
-
-
-
-
-
-
-
-
-
 }

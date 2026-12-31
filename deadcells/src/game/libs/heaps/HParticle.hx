@@ -764,7 +764,6 @@ class HParticleNode {
     }
 }
 
-
 @:native("libs.heaps._HParticle.HParticleList")
 class HParticleList {
     public var head: HParticleNode;

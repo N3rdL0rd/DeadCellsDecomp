@@ -11,10 +11,12 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.misc.Lib;
 import shader.GlowKey;
 import tool.Cooldown.__ClosureCtx_12902;
+
 class Earthquaker extends en.Mob {
     public static var FOOT_GROUND_F0: Int = 10;
     public static var FOOT_GROUND_F1: Int = 35;
     public static var __eclids: Array<Int> = [37815, 32068, 38538];
+
     @:s public var fallCxs: Array<Int>;
     @:s public var fallCy: Int;
     public var lastFrame: Int = -1;
@@ -191,7 +193,6 @@ class Earthquaker extends en.Mob {
             }
         }
     }
-
 
     public override function initSkills(): Void {
         super.initSkills();
@@ -2609,5 +2610,4 @@ class Earthquaker extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Earthquaker.__eclids;
     }
-
 }

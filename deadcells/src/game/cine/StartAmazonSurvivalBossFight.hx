@@ -15,6 +15,7 @@ import ui.Text;
 import tool.Cooldown.__ClosureCtx_6270;
 import tool.Cooldown.__ClosureCtx_6328;
 import tool.Cooldown.__ClosureCtx_6916;
+
 class StartAmazonSurvivalBossFight extends GameCinematic {
     public var manager: en.AmazonManager;
     public var servante: en.mob.AmazonSurvival;
@@ -126,21 +127,15 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         HUD.ME.hide(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 600, null);
         this.cm.__add(function() {
         var viewport2: Viewport = this.servante._level.viewport;
         viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-    
         }, null, 1.3, null, 300.0).update(viewport2.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var _tween: Tween = this.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
-    
         }, 0, null);
         var var366: Bool;
         if (bossDoors.length > 0) {
@@ -157,14 +152,12 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
                 servante14 = this.servante;
                 if (var373 == (servante14._level == null ? null : ((servante14._level == null ? null : servante14._level.map)).getRoomAt(servante14.cx, servante14.cy))) {
                     this.cm.__add(function(): Void {
-
         e1.closeAndLock(function() {
         if (e1.isMain) {
             hero.lookAt(e1);
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
         }
     });
-    
         }, 0, null);
                 }
             }
@@ -200,8 +193,6 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         pr.Game.ME.curLevel.lAudio.playEventAt(this.tpSpellSound, (arg0Servante.cx + arg0Servante.xr) * 24.0, (arg0Servante2.cy + arg0Servante2.yr) * 24.0 - arg0Servante2.hei * 0.5, null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 750, null);
         } else {
             if (Std.downcast(hero._level.lDisp, Lighthouse) != null) {
@@ -212,9 +203,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
             this.cm.__add(function() {
         var viewport2: Viewport = hero._level.viewport;
         viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-    
         }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -222,8 +211,6 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
     }, 0, null);
         }
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
@@ -241,8 +228,6 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.servante.spr.get_anim().play("atkE", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function() {
         var arg0Servante: en.mob.AmazonSurvival = this.servante;
@@ -263,20 +248,14 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeS(1.0, 1.0, 0.5);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 450, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.servante, false);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
-
         (game.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); }, null, 0.0, null, 600.0)).end(nameBossTxt.remove);
-    
         }, 0, null);
         if (this.servante != null) {
             this.cm.__add(function(): Void {
@@ -323,9 +302,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.cm.__add(function() {
         var viewport2: Viewport = hero._level.viewport;
         viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-    
         }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -338,16 +315,4 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
     }
-
-
-
-
-
-
-
-
-
-
-
-
 }

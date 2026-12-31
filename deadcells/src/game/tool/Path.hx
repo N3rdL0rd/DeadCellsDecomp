@@ -5,6 +5,7 @@ class Path implements hxbit.Serializable {
     @:s public var length: Int;
     @:s public var data: haxe.ds.Vector<tool.CPoint>;
     @:s public var offset: Int;
+
     public function new() {
         this.length = this.offset = 0;
         var var4: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
@@ -43,5 +44,4 @@ class Path implements hxbit.Serializable {
             this.offset += this.data.length - end;
         }
     }
-
 }

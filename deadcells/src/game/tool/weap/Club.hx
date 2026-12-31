@@ -343,7 +343,4 @@ class Club extends tool.Cooldown.Weapon {
             }
         }
     }
-
-
-
 }

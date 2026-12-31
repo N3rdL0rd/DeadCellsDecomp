@@ -6,8 +6,10 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
+
 class GreenhouseFountain extends en.Deco {
     public static var __eclids: Array<Int> = [1039, 56110, 38538];
+
     public var cont: h2d.Object;
     public var water: h2d.Bitmap;
     public var smallWater: h2d.Bitmap;
@@ -154,5 +156,4 @@ class GreenhouseFountain extends en.Deco {
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.GreenhouseFountain.__eclids;
     }
-
 }

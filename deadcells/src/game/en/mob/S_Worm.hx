@@ -15,6 +15,7 @@ class S_Worm extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [29468, 32068, 38538];
+
     @:s public var scaleDist: Float = 0.0;
     @:s public var oldDir: Int;
     public var volte: Float;
@@ -673,5 +674,4 @@ class S_Worm extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.S_Worm.__eclids;
     }
-
 }

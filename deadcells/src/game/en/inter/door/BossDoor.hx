@@ -6,6 +6,7 @@ import libs.data.GetText;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
+
 class BossDoor extends en.inter.Door {
     @:generated public static var __eclids: Array<Int> = [30847, 30924, 47977, 38538];
 

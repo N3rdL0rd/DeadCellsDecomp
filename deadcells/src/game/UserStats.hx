@@ -1,27 +1,28 @@
 // This file has been completely decompiled.
 import achievements.EAchievement;
+
 class MonsterStat implements hxbit.Serializable {
     @:s public var id: String;
     @:s public var killed: Int;
     @:s public var killedBy: Int;
     @:s public var elites: Int;
+
     public function new(id: String, killed: Int, killedBy: Int, elites: Int) {
         this.id = id;
         this.killed = killed;
         this.killedBy = killedBy;
         this.elites = elites;
     }
-
 }
 
 class BiomeStat implements hxbit.Serializable {
     @:s public var id: String;
     @:s public var reached: Int;
+
     public function new(id: String, reached: Int) {
         this.id = id;
         this.reached = reached;
     }
-
 }
 
 class UserStats implements hxbit.Serializable {
@@ -65,6 +66,7 @@ class UserStats implements hxbit.Serializable {
     @:s public var speedrunData: tool.SpeedrunData;
     @:s public var incentivizedBiomesStats: Map<CdbKey, Float>;
     @:s public var statsDataVersion: Int;
+
     public function new() {
         this.set_runs(0);
         this.set_runsCompleted(0);
@@ -581,5 +583,4 @@ class UserStats implements hxbit.Serializable {
             Achievements.setAchievement(EAchievement.FEAT_ENDGAME_NOKILL_MUSHROOM_BOI);
         }
     }
-
 }

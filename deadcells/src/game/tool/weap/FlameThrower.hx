@@ -7,6 +7,7 @@ import light.PointLight;
 import shader.PointLight as Pkg_shader_PointLight;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class FlameThrower extends tool.Cooldown.Weapon {
     public var l: PointLight;
     public var firing: Bool = false;

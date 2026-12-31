@@ -4,8 +4,10 @@ package en.deco;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import level.Room;
+
 class PrisonFountain extends en.Deco {
     public static var __eclids: Array<Int> = [43515, 56110, 38538];
+
     public var waters: Array<{ var bmp: h2d.Bitmap; var off: Float; var spd: Float; }>;
     @:s public var waterSurfaceY: Float;
 
@@ -157,5 +159,4 @@ class PrisonFountain extends en.Deco {
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.PrisonFountain.__eclids;
     }
-
 }

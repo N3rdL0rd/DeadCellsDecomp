@@ -4,6 +4,7 @@ package pow;
 import libs.heaps.slib.AnimManager;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class LeechBuff extends PassivePower {
     @:s public var color: Int = 11281982;
 
@@ -473,5 +474,4 @@ class LeechBuff extends PassivePower {
         (cast this.owner : en.Hero).heroSignals.attackDealtSignal.remove(this.onOwnerAttackResultDealt);
         super.kill(onActive);
     }
-
 }

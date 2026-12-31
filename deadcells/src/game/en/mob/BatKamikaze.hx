@@ -4,8 +4,10 @@ package en.mob;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import tool.Cooldown.__ClosureCtx_12341;
+
 class BatKamikaze extends en.mob.BatKamikazeTemplate {
     public static var __eclids: Array<Int> = [63499, 12619, 7586, 32068, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "BatKamikaze", dmgTier, lifeTier);
         this.offAng = Math.random() * 6.28;
@@ -885,5 +887,4 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.BatKamikaze.__eclids;
     }
-
 }

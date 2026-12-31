@@ -12,6 +12,7 @@ import shader.GradientHiLo;
 
 class TrainingTierChooser extends en.Interactive {
     public static var __eclids: Array<Int> = [28610, 47977, 38538];
+
     public var brutalitySprite: HSprite;
     public var tacticSprite: HSprite;
     public var survivalSprite: HSprite;

@@ -8,6 +8,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
 import tool.Cooldown.__ClosureCtx_7693;
+
 class Grenade extends Entity {
     @:generated public static var __eclids: Array<Int> = [27931, 38538];
 

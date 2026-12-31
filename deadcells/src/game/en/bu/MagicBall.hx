@@ -6,8 +6,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class MagicBall extends en.Bullet {
     public static var __eclids: Array<Int> = [14325, 1428, 38538];
+
     @:s public var color: Int;
 
     public function new(from: Entity, atk: tool.atk.AttackData, ang: Float, spd: Float, c: Int) {

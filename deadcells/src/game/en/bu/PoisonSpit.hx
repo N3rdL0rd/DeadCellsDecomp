@@ -6,8 +6,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class PoisonSpit extends en.Bullet {
     public static var __eclids: Array<Int> = [48860, 1428, 38538];
+
     @:s public var mainColor: Int = 7503382;
     @:s public var tailColor: Int = 3329342;
     @:s public var secondaryColor: Int = 10662943;

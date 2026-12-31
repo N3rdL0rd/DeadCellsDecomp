@@ -3,8 +3,10 @@ package en.inter;
 
 import level.LevelMap;
 import libs.heaps.slib.HSprite;
+
 class ExplosiveBarrel extends en.Interactive {
     public static var __eclids: Array<Int> = [51275, 47977, 38538];
+
     @:s public var activated: Bool;
     @:s public var bouncing: Bool;
     @:s public var elapsedTime: Float;
@@ -791,5 +793,4 @@ class ExplosiveBarrel extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ExplosiveBarrel.__eclids;
     }
-
 }

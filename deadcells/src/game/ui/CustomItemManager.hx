@@ -718,6 +718,4 @@ class CustomItemManager extends Process {
         var var19: Float = 0.2 * Math.cos(var15 * cast(v02, Float));
         this.selectionSG.alpha = 0.8 + var19;
     }
-
-
 }

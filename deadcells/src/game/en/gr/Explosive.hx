@@ -3,6 +3,7 @@ package en.gr;
 
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class Explosive extends en.gr.GrenadeSkill {
     @:generated public static var __eclids: Array<Int> = [59922, 27854, 27931, 38538];
 

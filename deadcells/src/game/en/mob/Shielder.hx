@@ -15,6 +15,7 @@ class Shielder extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [39426, 32068, 38538];
+
     @:s public var da: Float = 0.0;
     public var addHS: HSprite;
     public var shieldingSomeone: Bool;
@@ -215,5 +216,4 @@ class Shielder extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Shielder.__eclids;
     }
-
 }

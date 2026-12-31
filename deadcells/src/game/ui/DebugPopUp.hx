@@ -10,6 +10,7 @@ import ui.Window.Wrapper;
 import ui.WindowElement;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class DebugPopUp extends Window {
     public static var ALL: Array<DebugPopUp> = [];
 

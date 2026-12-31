@@ -4,6 +4,7 @@ package en;
 import level.LevelMap;
 import libs.heaps.slib.HSprite;
 import tool.Cooldown.Weapon;
+
 class Rod extends Entity {
     @:generated public static var __eclids: Array<Int> = [19023, 38538];
 

@@ -12,6 +12,7 @@ class TierBar extends h2d.Object {
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
+
     public var brutalityTier: Tier;
     public var tacticTier: Tier;
     public var survivalTier: Tier;
@@ -77,9 +78,7 @@ class TierBar extends h2d.Object {
 
     public override function getBoundsRec(relativeTo: h2d.Object, out: h2d.col.Bounds, forSize: Bool): Void {
         super.syncPos();
-        
-        
-        
+
         super.addBounds(relativeTo, out, 0.0, 0.0, (Std.int(Math.round(this.widAsk * this.get_pixelScale()) * 3 + Std.int(2.0 * this.get_pixelScale()) * 2)), Std.int((Std.int(this.heiAsk * this.get_pixelScale())) + (Std.int(0.0 * this.get_pixelScale()) * 2)));
     }
 }

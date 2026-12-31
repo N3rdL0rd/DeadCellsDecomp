@@ -15,7 +15,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
 
-
 class EnterGiantRoom extends GameCinematic {
     public var boss: en.mob.boss.Giant;
     public var nameBossTxt: Text;
@@ -75,7 +74,6 @@ class EnterGiantRoom extends GameCinematic {
                 bossSpr.set(null, "leftHeadSide", 0, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
@@ -84,14 +82,11 @@ class EnterGiantRoom extends GameCinematic {
         var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); };
         var10 = var9;
         tw2.create_(var8, var10, null, 1.3, null, 300.0).update(curLevelViewport.updateSizes);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.heroWalkUntil(hero, this.boss.combatZoneCXMid * 24, null, (null : (Void -> Void)));
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1250, null);
                 this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
@@ -102,8 +97,6 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "walk");
                 this.cm.__add(function(): Void {
         this.boss.leftHand.cineStomp();
@@ -112,15 +105,11 @@ class EnterGiantRoom extends GameCinematic {
                     for (e2 in bossDoors) {
                         this.cm.__add(function(): Void {
         e2.closeAndLock(function(): Void {
-
-
         });
     }, 0, null);
                     }
                 }
                 this.cm.__add(function(): Void {
-
-
         }, 50, null);
                 this.cm.__add(function(): Void {
         this.boss.setLeftFloorState(false);
@@ -138,22 +127,16 @@ class EnterGiantRoom extends GameCinematic {
         hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         hero.lookAt(this.boss.leftHand);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         hero.spr.get_anim().play("rise", null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1000, null);
                 this.cm.__add(function(): Void {
         var audioTmp2 = pr.Game.ME.curLevel.lAudio;
@@ -164,8 +147,6 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 250, null);
                 this.cm.__add(function(): Void {
         hero.lookAt(this.boss.rightHand);
@@ -177,8 +158,6 @@ class EnterGiantRoom extends GameCinematic {
         return;
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 750, null);
                 this.cm.__add(function(): Void {
         hero.bump(((this.boss.combatZoneCXMin + 4.5) * 24.0 - (hero.cx + hero.xr) * 24.0) / 24.0 * 0.2, -0.4, true);
@@ -192,15 +171,11 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.rightHand.cineStomp();
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 50, null);
                 this.cm.__add(function(): Void {
         this.boss.setRightFloorState(false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         var audioTmp3 = pr.Game.ME.curLevel.lAudio;
@@ -214,15 +189,11 @@ class EnterGiantRoom extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 2.0);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1000, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.boss, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1000, null);
                 this.cm.__add(function() {
         var boss3: ((Float) -> Void);
@@ -234,8 +205,6 @@ class EnterGiantRoom extends GameCinematic {
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, boss3, null, 1.0, 400.0);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
@@ -253,16 +222,12 @@ class EnterGiantRoom extends GameCinematic {
         var var7: (Void -> Dynamic) = function(): Dynamic { return viewport2.zoom; };
         var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-
         };
         var10 = var9;
         tw2.create_(var8, var10, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 2000, null);
                 for (e1 in forceFields) {
                     this.cm.__add(function(): Void {
@@ -270,11 +235,8 @@ class EnterGiantRoom extends GameCinematic {
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
-
         var var7: ((Float) -> Void);
         var tw2: Tweenie = game.tw;
         var var4: (Void -> Dynamic) = function(): Dynamic { return this.nameBossTxt.alpha; };
@@ -283,11 +245,8 @@ class EnterGiantRoom extends GameCinematic {
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
         _tween.end(this.nameBossTxt.remove);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         this.boss.setHeadOffset(-19.200000000000003, 28.799999999999997, null, null);
@@ -298,8 +257,6 @@ class EnterGiantRoom extends GameCinematic {
         return;
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function() {
         var pivot2: SpritePivot;
@@ -315,8 +272,6 @@ class EnterGiantRoom extends GameCinematic {
         audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 100, null);
                 this.cm.__add(function() {
         var pivot2: SpritePivot;
@@ -327,8 +282,6 @@ class EnterGiantRoom extends GameCinematic {
                 bossSpr.set(null, "leftHeadSide", 0, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 100, null);
                 this.cm.__add(function() {
         var pivot2: SpritePivot;
@@ -344,8 +297,6 @@ class EnterGiantRoom extends GameCinematic {
         audioTmp5.playEvent((cast loaderTmp5.loadCache("sfx/cine/rtc_giant_sniff.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 100, null);
                 this.cm.__add(function() {
         var pivot2: SpritePivot;
@@ -356,15 +307,11 @@ class EnterGiantRoom extends GameCinematic {
                 bossSpr.set(null, "leftHeadSide", 0, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1000, null);
                 this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Vous... Ici ?", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.boss.closeSay();
@@ -373,22 +320,16 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.setHeadOffset(0.0, 0.0, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 300, null);
                 this.cm.__add(function(): Void {
         hero.spr.get_anim().play("yes", null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 800, null);
                 this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Le Mal-être vous a bien changé !", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.boss.closeSay();
@@ -419,22 +360,16 @@ class EnterGiantRoom extends GameCinematic {
         var _tween: Tween = arg0Tw.create_(var4, boss3, null, Math.PI * 2.0 * 6.0, TType.TEaseOut, 2000.0);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 2500, null);
                 this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Ah ça oui !", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.boss.closeSay();
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 100, null);
                 this.cm.__add(function() {
         var pivot2: SpritePivot;
@@ -448,15 +383,11 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.setHeadOffset(-19.200000000000003, 28.799999999999997, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "À la hauteur de votre insolence !", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.boss.closeSay();
@@ -473,50 +404,36 @@ class EnterGiantRoom extends GameCinematic {
                 bossSpr.set(null, "leftHeadSide", 0, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Celle qui aura mené le Royaume à sa perte", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.boss.closeSay();
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 100, null);
                 this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Malgrès toutes mes mises en garde...", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.1, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 200, null);
                 this.cm.__add(function(): Void {
         this.boss.rightHand.cineStomp();
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 100, null);
                 this.cm.__add(function(): Void {
         this.boss.closeSay();
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 2000, null);
                 this.cm.__add(function() {
         var pivot2: SpritePivot;
@@ -530,22 +447,16 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.setHeadOffset(0.0, 36.0, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Il n'y a plus l'ombre d'un espoir à présent...", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.boss.closeSay();
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.2, null);
@@ -554,8 +465,6 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.2, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         this.boss.leftHand.cineStomp();
@@ -567,8 +476,6 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.setHeadOffset(0.0, 0.0, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 100, null);
                 this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "MOUREZ!!!", null), null, null, null);
@@ -587,7 +494,6 @@ class EnterGiantRoom extends GameCinematic {
                 bossSpr.set(null, "angry", 0, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
         var var1: Null<Float> = 0.5;
         var var3: Null<Float> = 0.2;
         if (var3 == null) {
@@ -597,14 +503,11 @@ class EnterGiantRoom extends GameCinematic {
             var1 = 0.35;
         }
         pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
         Audio.ME.overrideMusic(tool.MusicManager.get("giant_loop", null), tool.MusicManager.get("giant_intro", null), null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 2000, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, false);
@@ -653,7 +556,6 @@ class EnterGiantRoom extends GameCinematic {
                 bossSpr.set(null, "leftHeadSide", 0, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
@@ -662,14 +564,11 @@ class EnterGiantRoom extends GameCinematic {
         var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); };
         var10 = var9;
         tw2.create_(var8, var10, null, 1.3, null, 300.0).update(curLevelViewport.updateSizes);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.heroWalkUntil(hero, this.boss.combatZoneCXMid * 24, null, (null : (Void -> Void)));
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1250, null);
                 this.cm.__add(function(): Void {
         var audioTmp8 = pr.Game.ME.curLevel.lAudio;
@@ -680,8 +579,6 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.leftHand.moveTo(this.boss.leftHand.get_idleX() - 48.0, (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "walk");
                 this.cm.__add(function(): Void {
         this.boss.leftHand.cineStomp();
@@ -694,15 +591,11 @@ class EnterGiantRoom extends GameCinematic {
                         var710++;
                         this.cm.__add(function(): Void {
         var50.closeAndLock(function(): Void {
-
-
         });
     }, 0, null);
                     }
                 }
                 this.cm.__add(function(): Void {
-
-
         }, 50, null);
                 this.cm.__add(function(): Void {
         this.boss.setLeftFloorState(false);
@@ -720,22 +613,16 @@ class EnterGiantRoom extends GameCinematic {
         hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         hero.lookAt(this.boss.leftHand);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         hero.spr.get_anim().play("rise", null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1000, null);
                 this.cm.__add(function(): Void {
         var audioTmp9 = pr.Game.ME.curLevel.lAudio;
@@ -746,8 +633,6 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.rightHand.moveTo(this.boss.rightHand.get_idleX() + 48.0, (this.boss.rightHand.giant.combatZoneCYMax - 1 + 1) * 24 - 72.0, 0.25, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 250, null);
                 this.cm.__add(function(): Void {
         hero.lookAt(this.boss.rightHand);
@@ -759,8 +644,6 @@ class EnterGiantRoom extends GameCinematic {
         return;
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 750, null);
                 this.cm.__add(function(): Void {
         hero.bump(((this.boss.combatZoneCXMin + 4.5) * 24.0 - (hero.cx + hero.xr) * 24.0) / 24.0 * 0.2, -0.4, true);
@@ -774,15 +657,11 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.rightHand.cineStomp();
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 50, null);
                 this.cm.__add(function(): Void {
         this.boss.setRightFloorState(false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         var audioTmp10 = pr.Game.ME.curLevel.lAudio;
@@ -796,15 +675,11 @@ class EnterGiantRoom extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 2.0);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1000, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.boss, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1000, null);
                 this.cm.__add(function() {
         var boss3: ((Float) -> Void);
@@ -816,8 +691,6 @@ class EnterGiantRoom extends GameCinematic {
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, boss3, null, 1.0, 400.0);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
@@ -835,16 +708,12 @@ class EnterGiantRoom extends GameCinematic {
         var var7: (Void -> Dynamic) = function(): Dynamic { return viewport2.zoom; };
         var var8: (Void -> Float) = (var7 == null ? null : () -> cast(var7(), Float));
         var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-
         };
         var10 = var9;
         tw2.create_(var8, var10, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 2000, null);
                 var var861: Int;
                 var861 = 0;
@@ -857,11 +726,8 @@ class EnterGiantRoom extends GameCinematic {
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
-
         var var7: ((Float) -> Void);
         var tw2: Tweenie = game.tw;
         var var4: (Void -> Dynamic) = function(): Dynamic { return this.nameBossTxt.alpha; };
@@ -870,18 +736,13 @@ class EnterGiantRoom extends GameCinematic {
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
         _tween.end(this.nameBossTxt.remove);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         Audio.ME.overrideMusic(tool.MusicManager.get("giant_loop", null), tool.MusicManager.get("giant_intro", null), null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, false);
@@ -932,8 +793,6 @@ class EnterGiantRoom extends GameCinematic {
                 e = bossDoors[var48];
                 var48++;
                 e.closeAndLock(function(): Void {
-
-
         });
             }
         }
@@ -959,9 +818,7 @@ class EnterGiantRoom extends GameCinematic {
             var36 = null;
         } else {
             var36 = function(): Float {
-
         return cast((var35)(), Float);
-
         };
         }
         var var37: ((Dynamic) -> Void) = function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); };
@@ -969,9 +826,7 @@ class EnterGiantRoom extends GameCinematic {
             var38 = null;
         } else {
             var38 = function(var1: Float): Void {
-
         (var37)(var1);
-
         };
         }
         tw2.create_(var36, var38, null, 1.0, null, 500.0).update(viewport2.updateSizes);
@@ -982,80 +837,7 @@ class EnterGiantRoom extends GameCinematic {
         return;
     };
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
-
 
 class UseChallengeZDoor extends GameCinematic {
     public function new(hero: en.Hero, door: en.inter.zdoor.ChallengeZDoor, willOpen: Bool, onComplete: (Void -> Void)) {
@@ -1066,8 +848,6 @@ class UseChallengeZDoor extends GameCinematic {
         this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0 - 30.0, 1, (null : (Void -> Void)));
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 0, "");
             this.cm.__add(function() {
         var play2: AnimManager = hero.spr.get_anim().play("kickChest", null, null);
@@ -1076,8 +856,6 @@ class UseChallengeZDoor extends GameCinematic {
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 416, null);
             this.cm.__add(function(): Void {
         hero._level.viewport.shakeS(0.75, 0.0, 0.5);
@@ -1102,8 +880,6 @@ class UseChallengeZDoor extends GameCinematic {
         hero.bump(-hero.dir * 0.3, -0.15, true);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 50, null);
             this.cm.__add(function(): Void {
         onComplete();
@@ -1118,15 +894,11 @@ class UseChallengeZDoor extends GameCinematic {
         this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0 - 24.0, 1, (null : (Void -> Void)));
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "");
                 this.cm.__add(function(): Void {
         hero.spr.get_anim().play("kickChest", null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 625, null);
                 this.cm.__add(function(): Void {
         hero._level.viewport.shakeS(0.75, 0.0, 0.5);
@@ -1158,16 +930,12 @@ class UseChallengeZDoor extends GameCinematic {
     }, 200, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 300, null);
             }
             this.cm.__add(function(): Void {
         this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0, hero.dir, (null : (Void -> Void)));
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 0, "");
             this.cm.__add(function(): Void {
         hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
@@ -1179,31 +947,18 @@ class UseChallengeZDoor extends GameCinematic {
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 100, null);
             this.cm.__add(function(): Void {
-
-
         var tw2: Tweenie = this.tw;
 
-
-
-
-
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return hero.sprAlpha; }, function(this_: Dynamic): Void { hero.set_sprAlpha(cast(this_, Float)); }, cast 1, 0.0, cast 200);
-
         }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 100, null);
             this.cm.__add(function(): Void {
         hero.heroHead.cineHeadMode = tool.HeadMode.None;
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 100, null);
             this.cm.__add(function(): Void {
         onComplete();
@@ -1213,17 +968,4 @@ class UseChallengeZDoor extends GameCinematic {
     }, 0, null);
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

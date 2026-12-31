@@ -7,6 +7,7 @@ import level.LevelTypes.SpotFlags;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class Wings extends Power {
     public var targetCy: Int;
     public var isHovering: Bool = true;
@@ -2503,5 +2504,4 @@ class Wings extends Power {
         heroSignals.attackDealtSignal.remove(this.onOwnerAttackDealt);
         heroSignals.diveAttackLandSignal.remove(this.onOwnerDiveAttackLand);
     }
-
 }

@@ -249,7 +249,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         return super.getJumpingSpot();
     }
 
-
     public function getDangerousMobs(): Array<en.Mob> {
         var ret: Array<en.Mob> = ([] : Array<en.Mob>);
         var e: en.Mob;

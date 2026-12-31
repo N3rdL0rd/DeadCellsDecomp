@@ -9,6 +9,7 @@ class BatDasherPurple extends en.mob.BatDasher {
     }
 
     public static var __eclids: Array<Int> = [35169, 34212, 7586, 32068, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, dmgTier, lifeTier);
     }

@@ -9,11 +9,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.icon.Icon;
 
-
-
-
-
-
 class TierItemFoundScoring extends GameCinematic {
     public var icon: Icon;
 
@@ -120,8 +115,6 @@ class TierItemFoundScoring extends GameCinematic {
         this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 0, "walk");
             this.cm.__add(function() {
         var play2: AnimManager = hero.spr.get_anim().play("throw", null, null);
@@ -155,13 +148,9 @@ class TierItemFoundScoring extends GameCinematic {
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-
         this.cm.__addParallel(() -> (cast (e) : en.inter.UpgradeShrine).breakIt(), 100, null);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 100, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.bumpDir(hero.dir, cast 2);
@@ -170,50 +159,30 @@ class TierItemFoundScoring extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeS(0.5, 0.5, 0.1);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.x = cast(this_, Float);
     }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, TType.TEaseIn, 60.0);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(ih_cap: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.y = cast(ih_cap, Float);
     }, null, (hero.cy + hero.yr) * 24.0 - 10.0 - ih * 0.5, TType.TEaseIn, 60.0);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.rotation; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.rotation = cast(this_, Float);
     }, hero.dir * 0.6, hero.dir * 0.3, TType.TEaseIn, 150.0);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 125, null);
             this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
@@ -221,9 +190,7 @@ class TierItemFoundScoring extends GameCinematic {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/inter/pick_power.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
         pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, c, 0.7);
-    
         }, 0, null);
         } else {
             this.cm.__add(function(): Void {
@@ -233,8 +200,6 @@ class TierItemFoundScoring extends GameCinematic {
         this.heroWalkUntilEntity(hero, e, 26.400000000000002, 2.0, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 0, "walk");
             this.cm.__add(function() {
         var play2: AnimManager = hero.spr.get_anim().play("rise", null, null);
@@ -243,46 +208,28 @@ class TierItemFoundScoring extends GameCinematic {
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.x = cast(this_, Float);
     }, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 250.0);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(ih_cap: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.y = cast(ih_cap, Float);
     }, (hero.cy + hero.yr) * 24.0 + 9.0 - ih * 0.5, (hero.cy + hero.yr) * 24.0 - 20.0 - ih * 0.5, TType.TEaseIn, 250.0);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.rotation; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.rotation = cast(this_, Float);
     }, hero.dir * 0.6, hero.dir * 0.3, TType.TEaseIn, 250.0);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
         var audioTmp2 = pr.Game.ME.curLevel.lAudio;
@@ -290,9 +237,7 @@ class TierItemFoundScoring extends GameCinematic {
         audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/hero/jump.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.majorItemCharge((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0, c, 0.7), 400, null);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
@@ -300,8 +245,6 @@ class TierItemFoundScoring extends GameCinematic {
         }, 400, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         }
         this.cm.__add(function() {
@@ -330,7 +273,6 @@ class TierItemFoundScoring extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function(): Void {
-
         this.cm.__addParallel(function() {
         var var35: Float;
         var var44: Int;
@@ -357,42 +299,25 @@ class TierItemFoundScoring extends GameCinematic {
             }
         }
     }, 100, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.x = cast(this_, Float);
     }, null, (hero.cx + hero.xr) * 24.0, TType.TEaseIn, 100.0);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(ih_cap: Dynamic) {
         var icon2: Icon = this.icon;
         icon2.y = cast(ih_cap, Float);
     }, null, (hero.cy + hero.yr) * 24.0 - hero.hei - 16.0 - ih * 0.5, TType.TEaseIn, 100.0);
-    
         }, 0, null);
         this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.icon.rotation; }, function(_setV: Dynamic) {
         var arg0Icon: Icon = this.icon;
@@ -407,34 +332,22 @@ class TierItemFoundScoring extends GameCinematic {
         play2.stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 150, null);
         this.cm.__add(function(): Void {
-
         pr.Game.ME.curLevel.fx.majorItemShine(this.icon.x, this.icon.y, c);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
-
         pr.Game.ME.curLevel.fx.majorItemPick(this.icon.x, this.icon.y, c);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
         hero.setHeadMode(tool.HeadMode.Electric(c, c), 0.7, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         this.icon.set_visible(false);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 50, null);
         this.cm.__add(function(): Void {
         HUD.ME.show(null);
@@ -443,8 +356,6 @@ class TierItemFoundScoring extends GameCinematic {
         this.hideBars(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 50, null);
         this.cm.__add(function(): Void {
         hero.applyItemPickEffect(e, item);
@@ -455,8 +366,6 @@ class TierItemFoundScoring extends GameCinematic {
     }, 0, null);
         }
         this.cm.__add(function(): Void {
-
-    
         }, 25, null);
         this.cm.__add(() -> {
         var play2: AnimManager = hero.spr.get_anim().play("carryItem", null, null);
@@ -468,8 +377,6 @@ class TierItemFoundScoring extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "anim");
         this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -484,31 +391,4 @@ class TierItemFoundScoring extends GameCinematic {
         }
         this.icon = null;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

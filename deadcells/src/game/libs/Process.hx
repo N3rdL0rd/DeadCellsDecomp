@@ -278,7 +278,7 @@ class Process {
 
     public dynamic function onUpdateCb(): Void {
     }
+
     public dynamic function onDisposeCb(): Void {
     }
-
 }

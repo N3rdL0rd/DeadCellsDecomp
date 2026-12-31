@@ -4,6 +4,7 @@ package pow;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class BulletKiller extends Power {
     @:s public var c: Int = 3058129;
 
@@ -354,5 +355,4 @@ class BulletKiller extends Power {
             }
         }
     }
-
 }

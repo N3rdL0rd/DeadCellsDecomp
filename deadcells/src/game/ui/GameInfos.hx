@@ -1011,5 +1011,4 @@ class GameInfos extends Process {
             }
         }
     }
-
 }

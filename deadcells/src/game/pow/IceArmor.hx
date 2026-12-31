@@ -7,6 +7,7 @@ import libs.misc.Bresenham;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class IceArmor extends Power {
     @:s public var aff: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
 
@@ -363,5 +364,4 @@ class IceArmor extends Power {
             (cast this.owner : en.Hero).startCooldownForItem(this.item, null);
         }
     }
-
 }

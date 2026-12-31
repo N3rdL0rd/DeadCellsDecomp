@@ -416,9 +416,4 @@ class ParallaxGroup extends h2d.TileGroup {
             addParallax(addedParallax.ti, addedParallax.space);
         }
     }
-
-
-
-
-
 }

@@ -6,6 +6,7 @@ class Power implements hxbit.Serializable {
     @:s public var destroyed: Bool = false;
     @:s public var item: tool.InventItem;
     @:s public var accu: Float;
+
     public function new(owner: Entity, item: tool.InventItem) {
         owner._level.registerPower(this);
         this.accu = 0.0;
@@ -123,5 +124,4 @@ class Power implements hxbit.Serializable {
     public function framesToSec(v: Float): Float {
         return v / hxd.Timer.wantedFPS;
     }
-
 }

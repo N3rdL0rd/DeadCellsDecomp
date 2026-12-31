@@ -16,6 +16,7 @@ import ui.Process;
 import ui.SynergyUIHandler;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class ReplaceSingleItem extends Process {
     public static var tArrow: Float = 1.0;
 
@@ -157,21 +158,12 @@ class ReplaceSingleItem extends Process {
         stageHei = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb2.y -= stageHei;
         this.fControlLabel.alpha = 0.0;
-        
-        
-        
-        
 
         var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        
-        
-        
-        
-
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
     }
@@ -186,10 +178,6 @@ class ReplaceSingleItem extends Process {
         var var85: Int = (this.fb.get_innerHeight() >> 1) - Std.int(this.get_pixelScale() * m);
         var var88: Int = this.fb.get_innerHeight() >> 1;
         var var92: Float = this.get_pixelScale() * m;
-        
-        
-        
-        
 
         var var34: Null<Float> = (var85 : Float);
         var var35: Int = Std.int(var92);
@@ -199,10 +187,6 @@ class ReplaceSingleItem extends Process {
         arg0ArrowLeft.y = cast(_setV, Float);
     }, var34, var88 + var35, var36, ReplaceSingleItem.tArrow * 1000.0);
         var tw3: Tweenie = this.tw;
-        
-        
-        
-        
 
         _tween = tw3.create_(function(): Dynamic { return this.arrowLeft.alpha; }, function(_setV: Dynamic): Void { this.arrowLeft.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TLinear, ReplaceSingleItem.tArrow * 1000.0);
     }
@@ -510,22 +494,8 @@ class ReplaceSingleItem extends Process {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     this.cd._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
                     SynergyUIHandler.resetIncludedAndExcluded();
-                    
-
-                    
-                    
-                    
-
-                    
 
                     this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
-                    
-
-                    
-                    
-                    
-
-                    
 
                     this.tw.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
         var arg0Fb: FlowBox = this.fb;

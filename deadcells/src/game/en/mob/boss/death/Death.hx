@@ -26,6 +26,7 @@ import tool.Cooldown.__ClosureCtx_15290;
 import tool.Cooldown.__ClosureCtx_15292;
 import tool.Cooldown.__ClosureCtx_15294;
 import tool.Cooldown.__ClosureCtx_15302;
+
 class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     @:generated public static var __eclids: Array<Int> = [7758, 44161, 32068, 38538];
 
@@ -2605,25 +2606,4 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.death.Death.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

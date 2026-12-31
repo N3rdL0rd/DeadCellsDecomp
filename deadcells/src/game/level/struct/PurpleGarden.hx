@@ -6,6 +6,7 @@ import level.MerchantType;
 import level.RoomFlag;
 import level.RoomNode;
 import libs.Rand;
+
 class PurpleGarden extends level.LevelStruct {
     public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
         super(user, level_, rng);

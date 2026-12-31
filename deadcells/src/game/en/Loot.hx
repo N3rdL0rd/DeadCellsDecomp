@@ -9,6 +9,7 @@ import libs.heaps.slib.SpritePivot;
 import steam.Api;
 import en.loot.HealDrop;
 import en.loot.Ammo;
+
 class Loot extends Entity {
     public static function create(lk: LootType, lvl: pr.Level, cx: Int, cy: Int): en.Loot {
         var v: Int;
@@ -123,6 +124,7 @@ class Loot extends Entity {
                 return null;
         }
     }
+
     @:s public var floating(default, set): Bool;
 
     @:extern inline function set_floating(v: Bool): Bool {
@@ -135,6 +137,7 @@ class Loot extends Entity {
         }
         return this.floating = v;
     }
+
     @:s public var lifeTimer: Float;
     @:s public var magnetDist: Float;
     @:s public var pickDist: Float;

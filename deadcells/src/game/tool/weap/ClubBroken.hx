@@ -7,6 +7,7 @@ import libs.gx.MathEx;
 import libs.heaps.HParticle;
 import libs.misc.Color;
 import libs.misc.Lib;
+
 class ClubBroken extends tool.Cooldown.Weapon {
     public var woodRechargeFXDone: Bool;
 

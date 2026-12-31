@@ -8,6 +8,7 @@ import libs.heaps.slib.SpritePivot;
 
 class ExitToDookuTrigger extends en.Interactive {
     public static var __eclids: Array<Int> = [29064, 47977, 38538];
+
     @:s public var used: Bool;
     @:s public var r: { var h: Float; var w: Float; var x: Float; var y: Float; };
     public var sprites: Array<HSprite>;
@@ -274,5 +275,4 @@ class ExitToDookuTrigger extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ExitToDookuTrigger.__eclids;
     }
-
 }

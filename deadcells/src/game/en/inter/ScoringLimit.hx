@@ -7,6 +7,7 @@ import libs.heaps.slib.SpritePivot;
 
 class ScoringLimit extends en.Interactive {
     public static var __eclids: Array<Int> = [63100, 47977, 38538];
+
     @:s public var cWid: Int;
     @:s public var cHei: Int;
     public var arSpr: Array<HSprite>;
@@ -85,5 +86,4 @@ class ScoringLimit extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ScoringLimit.__eclids;
     }
-
 }

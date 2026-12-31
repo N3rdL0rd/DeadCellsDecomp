@@ -6,9 +6,6 @@ import level.LevelMap;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-
-
-
 class SecretExitOpening extends GameCinematic {
     public function new(hero: en.Hero, lever: en.inter.SecretLever, portal: en.inter.Portal) {
         super();
@@ -21,16 +18,12 @@ class SecretExitOpening extends GameCinematic {
         hero.lookAt(lever);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         tw2.create_((function():Dynamic { return curLevelViewport.zoom; }:Void->Dynamic), (function(v:Dynamic):Void { curLevelViewport.set_zoom(cast(v,Float)); }:Dynamic->Void), null, 1.5, null, 500.0).update(curLevelViewport.updateSizes);
-
         }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 100, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("secretPortal", null, null).stopOnLastFrame();
@@ -41,13 +34,9 @@ class SecretExitOpening extends GameCinematic {
         audioTmp1.playUIEvent((cast loaderTmp1.loadCache("sfx/cine/rune_summon.wav", hxd.res.Sound) : hxd.res.Sound), null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0), 750, null);
-
         }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1170, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.secretLeverGround((lever.cx + lever.xr) * 24.0, (lever.cy + lever.yr) * 24.0, c, 0.6);
@@ -59,11 +48,9 @@ class SecretExitOpening extends GameCinematic {
         lever.runeShake = 1.0;
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_((function():Dynamic { return lever.runeScale; }:Void->Dynamic), (function(v:Dynamic):Void { lever.runeScale = cast(v, Float); }:Dynamic->Void), 1.2, 2.0, null, cast 600);
-
         }, 0, null);
         var i: Int = 0;
         while (i < 20) {
@@ -73,8 +60,6 @@ class SecretExitOpening extends GameCinematic {
     }, 0, null);
         }
         this.cm.__add(function(): Void {
-
-
         }, 600, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.7, 1.0);
@@ -104,20 +89,14 @@ class SecretExitOpening extends GameCinematic {
         FlashLight.create(pr.Game.ME.curLevel, (lever.cx + lever.xr) * 24.0, (lever.cy + lever.yr) * 24.0 - 30.0, 33023, 144.0, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.lightningBolt((lever.cx + lever.xr) * 24.0, (lever.cy + lever.yr) * 24.0 - 96.0, (portal.cx + portal.xr) * 24.0, (portal.cy + portal.yr) * 24.0 - portal.hei * 0.5, Math.random() * 15.0 * (Std.random(2) * 2 - 1), c, 12526114, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.viewport.track(portal, null), 150, null);
-
         }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 100, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.portalStart((portal.cx + portal.xr) * 24.0, (portal.cy + portal.yr) * 24.0 - portal.hei * 0.5, c, oc);
@@ -126,8 +105,6 @@ class SecretExitOpening extends GameCinematic {
         portal.lightVisible = true;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1000, null);
         this.cm.__add(() -> {
         var var2: Null<Float> = 0.25;
@@ -188,8 +165,6 @@ class SecretExitOpening extends GameCinematic {
     }, 0, null);
         }
         this.cm.__add(function(): Void {
-
-
         }, 100, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("rise", null, null);
@@ -201,16 +176,12 @@ class SecretExitOpening extends GameCinematic {
         lever.destroy();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1000, null);
         this.cm.__add(function(): Void {
-
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         tw2.create_((function():Dynamic { return curLevelViewport.zoom; }:Void->Dynamic), (function(v:Dynamic):Void { curLevelViewport.set_zoom(cast(v,Float)); }:Dynamic->Void), null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
-
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);
@@ -219,19 +190,4 @@ class SecretExitOpening extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

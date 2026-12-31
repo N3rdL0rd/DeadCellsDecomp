@@ -4,6 +4,7 @@ package tool.weap;
 import level.LevelMap;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
+
 class BarrelLauncher extends tool.weap.BaseBow {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);

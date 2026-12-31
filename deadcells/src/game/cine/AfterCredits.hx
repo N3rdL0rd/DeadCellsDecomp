@@ -45,7 +45,6 @@ class AfterCredits extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         }, 3000, null);
         this.cm.__add(function(): Void {
         pile.shakeForS(0.3);
@@ -56,7 +55,6 @@ class AfterCredits extends GameCinematic {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/intro_slime_move3.wav", hxd.res.Sound) : hxd.res.Sound), 0.2, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         }, 2000, null);
         this.cm.__add(function(): Void {
         pile.shakeForS(0.6);
@@ -70,23 +68,17 @@ class AfterCredits extends GameCinematic {
         pr.Game.ME.curLevel.fx.thronePileStone(pile.hole.x, pile.hole.y, pile.rockColor, 5, 0.3);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         }, 600, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(pile, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        
-        
-        
 
         tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.3, null, 2500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
         this.cm.__add(function(): Void {
-
         }, 3000, null);
         this.cm.__add(function(): Void {
         pile.shakeForS(1.5);
@@ -100,7 +92,6 @@ class AfterCredits extends GameCinematic {
         pr.Game.ME.curLevel.fx.thronePileStone(pile.hole.x, pile.hole.y, pile.rockColor, 15, 0.4);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         }, 3000, null);
         this.cm.__add(function(): Void {
         pile.shakeForS(2.0);
@@ -114,7 +105,6 @@ class AfterCredits extends GameCinematic {
         pr.Game.ME.curLevel.fx.thronePileStone(pile.hole.x, pile.hole.y, pile.rockColor, 25, 1.0);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         }, 1000, null);
         this.cm.__add(function(): Void {
         pile.explode();
@@ -176,12 +166,8 @@ class AfterCredits extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.hom, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        
-        
-        
 
         tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
         }, 0, null);
@@ -201,17 +187,4 @@ class AfterCredits extends GameCinematic {
     public override function update(): Void {
         super.update();
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

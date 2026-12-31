@@ -7,7 +7,6 @@ import steam.Api;
 
 class ServerApi {
     public static var HOST: String = "https://dead-cells.com";
-
     public static var SECRET: String = "5V8u6eLUxWBgaljwVZ9rWNmCZ05X8wXh";
 
     public static function getPlatform(): tool.UserPlatform {
@@ -15,7 +14,6 @@ class ServerApi {
     }
 
     public static var pfId: String = null;
-
     public static var pfName: String = null;
 
     public static function getPfUser(onResult: ((String, String) -> Void)): Void {
@@ -215,8 +213,4 @@ class ServerApi {
         }
         tool.ServerApi.request("/stats/collect", params, false, (r) -> {});
     }
-
-
-
 }
-

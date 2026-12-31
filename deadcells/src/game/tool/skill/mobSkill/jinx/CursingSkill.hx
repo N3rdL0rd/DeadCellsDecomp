@@ -3,6 +3,7 @@ package tool.skill.mobSkill.jinx;
 
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class CursingSkill extends tool.skill.MobSkill {
     public function new(id: String, ownerMob: en.Mob, autoGetInf: Bool = true) {
         super(id, ownerMob, autoGetInf);

@@ -11,8 +11,6 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-
-
 class ExitToAdele extends GameCinematic {
     public var blackScreen: h2d.Bitmap;
     public var hero: en.Hero;
@@ -51,13 +49,9 @@ class ExitToAdele extends GameCinematic {
     }, 0, null);
         }
         this.cm.__add(function(): Void {
-
         this.heroWalkUntil(hero, (exit.cx + exit.xr) * 24.0 - 192.0, exit.dir, cast 99999, () -> this.cm.signal(null));
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         var rtMotion19Target = pr.Game.ME.curLevel.lAudio;
@@ -74,15 +68,11 @@ class ExitToAdele extends GameCinematic {
         pr.Game.ME.curLevel.fx.attackAnnounce(hero);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         chain.active = true;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(() -> {
         var var8: Int = (-exit.dir >= 0 ? 1 : -1);
@@ -93,8 +83,6 @@ class ExitToAdele extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function() {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -106,8 +94,6 @@ class ExitToAdele extends GameCinematic {
         rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/env/purpleDLC_DeathChain_Grab.wav", hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "heroCaught");
         this.cm.__add(function(): Void {
         hero.setDepth(Const.DP_FOREGROUND);
@@ -116,8 +102,6 @@ class ExitToAdele extends GameCinematic {
         hero.spr.get_anim().play("Choke", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
         this.cm.__add(function(): Void {
         hero.collisionMode = CollisionMode.None;
@@ -126,41 +110,26 @@ class ExitToAdele extends GameCinematic {
         diveSkill.prepare();
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var rtMotion20Target = pr.Game.ME.curLevel.lAudio;
         var rtMotion20Loader = hxd.Res.get_loader();
         rtMotion20Target.playEventOn(rtMotion20Loader.loadCache("sfx/env/purpleDLC_DeathChain_LoopChain.wav", hxd.res.Sound), chain, null, null, null).holdWhile(() -> sfxChainLoop, true, 0.1, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         sfxShakeLoop = false;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
-        
-        
-        
-        
-
         this.tw.create_(function(): Dynamic { return this.blackScreen.alpha; }, function(_setV: Dynamic): Void { this.blackScreen.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseIn, 500.0).end(() -> this.cm.signal("fadeToBlack"));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "fadeToBlack");
         this.cm.__add(function(): Void {
         sfxChainLoop = false;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.resetHeroBeforeTransition();
@@ -347,16 +316,4 @@ class ExitToAdele extends GameCinematic {
         tool.log.LogUtils.logError("Dive Attack skill data not found", cast { fileName: "src/cine/ExitToAdele.hx", lineNumber: 113, className: "cine.ExitToAdele", methodName: "getDiveAttackData" });
         return null;
     }
-
-
-
-
-
-
-
-
-
-
-
-
 }

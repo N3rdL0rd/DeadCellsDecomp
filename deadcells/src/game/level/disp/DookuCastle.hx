@@ -1515,5 +1515,4 @@ class DookuCastle extends BiomeDisp {
         }
         return group;
     }
-
 }

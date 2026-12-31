@@ -357,5 +357,4 @@ class DookuCastle extends level.LevelStruct {
         var parent: RoomNode = parents.pop();
         super.createNode(null, lore.room, null, null).addAfter(parent, null);
     }
-
 }

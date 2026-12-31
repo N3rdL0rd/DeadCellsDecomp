@@ -7,6 +7,7 @@ import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class Decoy extends en.Mob {
     public static function create(owner: Entity, g: en.Grenade, i: tool.InventItem): en.mob.Decoy {
         var e: en.mob.Decoy = new en.mob.Decoy(owner, g, i);
@@ -15,6 +16,7 @@ class Decoy extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [7928, 32068, 38538];
+
     @:s public var da: Float = 0.0;
     @:s public var talkId: Int;
     @:s public var item: tool.InventItem;
@@ -1858,5 +1860,4 @@ class Decoy extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Decoy.__eclids;
     }
-
 }

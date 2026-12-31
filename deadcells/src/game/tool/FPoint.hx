@@ -4,6 +4,7 @@ package tool;
 class FPoint implements hxbit.Serializable {
     @:s public var x: Float;
     @:s public var y: Float;
+
     public function new(x: Float, y: Float) {
         this.x = x;
         this.y = y;
@@ -29,5 +30,4 @@ class FPoint implements hxbit.Serializable {
     public function dot(other: tool.FPoint): Float {
         return this.x * other.x + this.y * other.y;
     }
-
 }

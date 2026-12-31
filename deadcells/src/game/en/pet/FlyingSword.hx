@@ -15,6 +15,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 
 class FlyingSword extends en.Pet {
     public static var __eclids: Array<Int> = [43084, 48197, 38538];
+
     @:s public var fxColor: Int;
     public var onFront: Bool;
     public var move: tool.mv.MvFly;
@@ -3676,6 +3677,4 @@ class FlyingSword extends en.Pet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.pet.FlyingSword.__eclids;
     }
-
-
 }

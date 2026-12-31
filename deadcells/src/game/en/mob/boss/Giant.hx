@@ -1285,13 +1285,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     viewport2 = this._level.viewport;
                     var tw2: Tweenie;
                     tw2 = viewport2.tw;
-                    
-
-                    
-                    
-                    
-
-                    
 
                     tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
                 }
@@ -1558,7 +1551,6 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.set_lifeS(0.05 + Math.random() * 0.05);
         }
     }
-
 
     public function updateSlotsGfx(right: Bool, level_: Int): Void { if (right) {
 		if (this.rightSuperCharges == 0) {
@@ -1830,13 +1822,4 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.Giant.__eclids;
     }
-
-
-
-
-
-
-
-
-
 }

@@ -43,6 +43,7 @@ class LoreManager implements hxbit.Serializable {
     public var hero: en.Hero;
     public var gc: GameCinematic;
     public var oldDebug: Bool = false;
+
     public function new(l: pr.Level, r: Room) {
         this.r = r;
         this.level = l;
@@ -1208,7 +1209,7 @@ class LoreManager implements hxbit.Serializable {
 
     public function onCustomEvent(id: String, e: en.inter.Examinable): Void {
         var h: en.Hero = pr.Game.ME.hero;
-        
+
         var var77: ((Float) -> Void);
         var _tween: Tween;
         var bp: en.loot.Blueprint;
@@ -1318,9 +1319,6 @@ class LoreManager implements hxbit.Serializable {
                 this.get_fx().customMask(15715583, cast(var363, Float), 0.04, cast(var365, Float), cast(var365, Float) * 1.5, null);
                 FlashLight.create(h._level, e.cx * 24, ((e.cy + e.yr) * 24.0 - e.hei * 0.5) * 24.0, 11403519, 288.0, cast 2, 0.5, null);
                 var gcTw: Tweenie = this.gc.tw;
-                
-                
-                
 
                 _tween = Tweenie.inlineL357(gcTw, function(): Dynamic { return glows[1].alpha; }, function(_setV: Dynamic): Void { glows[1].alpha = cast(_setV, Float); }, null, 0.0, cast 1000);
                 this.level.lDisp.addDecoLight(e.cx * 24 + 1, e.cy * 24 - 2.5, "SkulLightPurple");
@@ -1426,12 +1424,6 @@ class LoreManager implements hxbit.Serializable {
                 for (altar in var825) {
                     altar.playSound = false;
                     altar.startPulse(1.0, 1.0, 0.0, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), 15.0, 1.8);
-                    
-
-                    
-                    
-
-                    
 
                     _tween = this.gc.tw.create_(function(): Dynamic { return this.level.scroller.glitchAmount; }, function(_setV: Dynamic): Void { this.level.scroller.glitchAmount = cast(_setV, Float); }, cast 0, 1.0, TType.TLoop, 1500.0);
                     var var857: Null<Float>;
@@ -1782,15 +1774,4 @@ class LoreManager implements hxbit.Serializable {
             }
         }
     }
-
-
-
-
-
-
-
-
-
-
-
 }

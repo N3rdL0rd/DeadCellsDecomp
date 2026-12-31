@@ -2,6 +2,7 @@
 package en;
 
 import tool.Cooldown.Weapon;
+
 class DiverseDeckLightningBall extends Entity {
     @:generated public static var __eclids: Array<Int> = [16202, 38538];
 

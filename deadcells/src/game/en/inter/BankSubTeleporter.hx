@@ -61,5 +61,4 @@ class BankSubTeleporter extends en.inter.SubTeleporter {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.BankSubTeleporter.__eclids;
     }
-
 }

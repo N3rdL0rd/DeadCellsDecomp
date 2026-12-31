@@ -24,7 +24,6 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
     public var rawTile: h2d.Tile;
     public var lastPage: Int;
     public var syncOnlyIfVisible: Bool;
-
     @:extern public var animAllocated: Bool;
     public var anim(get, never): AnimManager;
 

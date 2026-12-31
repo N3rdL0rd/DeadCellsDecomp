@@ -7,6 +7,7 @@ import libs.data.GetText;
 
 class PiggyBank extends en.Interactive {
     public static var __eclids: Array<Int> = [31900, 47977, 38538];
+
     @:s public var kid: en.inter.npc.PiggyBankKid = null;
     @:s public var goldGaveByHero: Int = 0;
     public var maxGold: Int = 5;
@@ -141,5 +142,4 @@ class PiggyBank extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.PiggyBank.__eclids;
     }
-
 }

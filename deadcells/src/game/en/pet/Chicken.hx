@@ -7,8 +7,10 @@ import level.LevelTypes.SpotFlags;
 import level.Platform;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class Chicken extends en.Pet {
     public static var __eclids: Array<Int> = [23224, 48197, 38538];
+
     @:s public var color: Int = 2415519;
     @:s public var tx: Float;
     @:s public var ty: Float;
@@ -3644,5 +3646,4 @@ class Chicken extends en.Pet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.pet.Chicken.__eclids;
     }
-
 }

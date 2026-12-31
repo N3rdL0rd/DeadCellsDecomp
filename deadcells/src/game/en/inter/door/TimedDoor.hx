@@ -15,6 +15,7 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class TimedDoor extends en.inter.Door {
     @:generated public static var __eclids: Array<Int> = [8743, 30924, 47977, 38538];
 
@@ -248,12 +249,6 @@ class TimedDoor extends en.inter.Door {
                 if (!this.cd._hasSetF(796917760, 99999.0 * this.cd.baseFps, false)) {
                     var tw2: Tweenie;
                     tw2 = this.tw;
-
-
-
-
-
-
 
                     var _tween: Tween;
                     _tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, 0.1, 0.0, TType.TLinear, cast 200);

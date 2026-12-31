@@ -8,8 +8,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class BouncingStoneBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [19422, 1428, 38538];
+
     public var pickupWidth: Float;
     public var colCount: Int;
     public var mainColor: Int = 16777215;
@@ -541,5 +543,4 @@ class BouncingStoneBullet extends en.Bullet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.BouncingStoneBullet.__eclids;
     }
-
 }

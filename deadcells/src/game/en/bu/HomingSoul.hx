@@ -2,6 +2,7 @@
 package en.bu;
 class HomingSoul extends en.Bullet {
     public static var __eclids: Array<Int> = [3370, 1428, 38538];
+
     @:s public var target: Entity;
     @:s public var speed: Float;
     @:s public var ang: Float;

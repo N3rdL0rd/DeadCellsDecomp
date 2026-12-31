@@ -3,6 +3,7 @@ package en.mob;
 
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
+
 class HauntedArmorAxe extends Entity {
     @:generated public static var __eclids: Array<Int> = [34484, 38538];
 

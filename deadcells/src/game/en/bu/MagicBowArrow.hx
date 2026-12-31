@@ -3,10 +3,12 @@ package en.bu;
 
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
+
 class MagicBowArrow extends en.Bullet {
     public static function mod(a: Float, n: Float): Float {
         return a - Math.floor(a / n) * n;
     }
+
     public static var __eclids: Array<Int> = [11010, 1428, 38538];
 
     @:s public var target: Entity;

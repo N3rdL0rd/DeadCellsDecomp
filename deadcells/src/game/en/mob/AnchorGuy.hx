@@ -9,8 +9,10 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import tool.Cooldown.__ClosureCtx_12165;
+
 class AnchorGuy extends en.Mob {
     public static var __eclids: Array<Int> = [20797, 32068, 38538];
+
     public var anchorTargetCX: Int = 0;
     public var anchorTargetCY: Int = 0;
     public var hasAnchorTarget: Bool;
@@ -1293,6 +1295,4 @@ class AnchorGuy extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.AnchorGuy.__eclids;
     }
-
-
 }

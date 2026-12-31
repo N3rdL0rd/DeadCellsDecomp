@@ -4,6 +4,7 @@ package cine;
 import libs.Cooldown;
 import libs.Cooldown.__ClosureCtx_6581;
 import libs.Cooldown.CdInst;
+
 class GotoClockTower extends GameCinematic {
     public var hero: en.Hero;
 
@@ -21,18 +22,12 @@ class GotoClockTower extends GameCinematic {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/inter/clock_bell2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, cast 1, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.attackAnnounce(hero), 300, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
         this.cm.__addParallel(function(): Void { hero.spr.get_anim().play("what", null, null); }, 600, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         var portal_: en.inter.Portal = new en.inter.Portal(hero._level, hero.cx, hero.cy, null, false);
@@ -54,8 +49,6 @@ class GotoClockTower extends GameCinematic {
         portal[0].lightVisible = true;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1100, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("travolta", null, null);
@@ -64,8 +57,6 @@ class GotoClockTower extends GameCinematic {
         portal[0].show();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 800, null);
         this.cm.__add(function() {
         var var40: CdInst;
@@ -76,8 +67,6 @@ class GotoClockTower extends GameCinematic {
         hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 800, null);
         this.cm.__add(function(): Void {
         portal[0].close();
@@ -86,8 +75,6 @@ class GotoClockTower extends GameCinematic {
         pr.Game.ME.curLevel.fx.portalEnd((portal[0].cx + portal[0].xr) * 24.0, (portal[0].cy + portal[0].yr) * 24.0 - portal[0].hei * 0.5, 8450041);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -105,11 +92,4 @@ class GotoClockTower extends GameCinematic {
             this.hero.set_sprAlpha(this.cd._getRatio(503316480));
         }
     }
-
-
-
-
-
-
-
 }

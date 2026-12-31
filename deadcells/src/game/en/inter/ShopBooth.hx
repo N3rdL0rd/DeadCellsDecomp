@@ -11,8 +11,10 @@ import ui.Tooltip;
 import ui.icon.Icon;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class ShopBooth extends en.Interactive {
     public static var __eclids: Array<Int> = [65409, 47977, 38538];
+
     @:s public var item: tool.InventItem;
     @:s public var price: Int;
     @:s public var mimicManager: en.ShopMimicManager;
@@ -644,5 +646,4 @@ class ShopBooth extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ShopBooth.__eclids;
     }
-
 }

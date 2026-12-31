@@ -9,6 +9,7 @@ import libs.data.GetText;
 
 class Collector extends en.inter.npc.CollectorPanelNpc {
     public static var __eclids: Array<Int> = [54831, 19243, 151, 47977, 38538];
+
     public var isFocused: Bool = false;
 
     public function new(lvl: pr.Level, r: Room) {
@@ -93,5 +94,4 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.Collector.__eclids;
     }
-
 }

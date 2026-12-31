@@ -10,11 +10,13 @@ class Atlas {
     public static var CACHE_ANIMS: Array<Array<Int>> = [];
     public static var LOADING_TICK_FUN: (Void -> Void);
     public static var MULTI_ATLAS: Array<String> = [];
+
     public static function ltick(): Void {
         if (Atlas.LOADING_TICK_FUN != null) {
             Atlas.LOADING_TICK_FUN();
         }
     }
+
     public static var reloading: haxe.ds.StringMap<Dynamic> = new haxe.ds.StringMap();
 
     public static function load(atlasPath: String, onReload: (Void -> Void), notZeroBaseds: Array<String>, properties: Array<String>): SpriteLib {
@@ -227,5 +229,4 @@ class Atlas {
         }
         return false;
     }
-
 }

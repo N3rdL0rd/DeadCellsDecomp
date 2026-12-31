@@ -2,6 +2,7 @@
 package en.deco;
 class FireAreaEmitter extends en.Deco {
     public static var __eclids: Array<Int> = [22709, 56110, 38538];
+
     @:s public var width: Int;
     @:s public var blue: Bool;
 
@@ -53,5 +54,4 @@ class FireAreaEmitter extends en.Deco {
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.FireAreaEmitter.__eclids;
     }
-
 }

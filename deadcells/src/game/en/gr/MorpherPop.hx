@@ -3,6 +3,7 @@ package en.gr;
 
 class MorpherPop extends en.Grenade {
     public static var __eclids: Array<Int> = [19281, 27931, 38538];
+
     public function new(e: Entity, t: Float) {
         super(e, t);
     }

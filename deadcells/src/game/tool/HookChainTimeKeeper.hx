@@ -809,5 +809,4 @@ class HookChainTimeKeeper extends Process {
         circleDebug22.x = ownerShootXHook2;
         circleDebug22.y = ownerShootYHook2;
     }
-
 }

@@ -12,6 +12,7 @@ import libs.heaps.slib.SpritePivot;
 
 class BloodFountain extends en.Interactive {
     public static var __eclids: Array<Int> = [46755, 47977, 38538];
+
     @:s public var bloodFlowActive: Bool;
     public var bloodFlow: HSprite;
 
@@ -198,5 +199,4 @@ class BloodFountain extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.BloodFountain.__eclids;
     }
-
 }

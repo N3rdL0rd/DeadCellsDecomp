@@ -336,6 +336,4 @@ class AlucardShield extends tool.weap.BaseShield {
             }
         }
     }
-
-
 }

@@ -16,6 +16,7 @@ import level.ZDoorType;
 
 class Room implements hxbit.Serializable {
     public static var sanctuaryTypes: Array<String> = ["Shop", "TubeEntrance", "SpecialPauseGameTime"];
+
     @:s public var id: Int;
     @:s public var rType: String;
     @:s public var rGroup: Int;
@@ -47,6 +48,7 @@ class Room implements hxbit.Serializable {
     @:s public var merchant: MerchantData;
     @:s public var genData: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
     public var platforms: Array<Platform> = ([] : Array<Platform>);
+
     public function new(map: LevelMap, id: Int, templateId: String, type: String, group: Int) {
         this.map = map;
         this.rTemplate = templateId;
@@ -281,5 +283,4 @@ class Room implements hxbit.Serializable {
     public function addPlatform(pf: Platform): Void {
         this.platforms.push(pf);
     }
-
 }

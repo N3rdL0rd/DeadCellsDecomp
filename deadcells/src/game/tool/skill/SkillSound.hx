@@ -2,6 +2,7 @@
 package tool.skill;
 
 import level.LevelAudio.Event;
+
 class SkillSound extends tool.skill.SkillEvent {
     public var sound: hxd.res.Sound;
     public var path: String;

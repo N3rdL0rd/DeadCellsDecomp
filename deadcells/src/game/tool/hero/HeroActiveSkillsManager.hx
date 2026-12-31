@@ -14,6 +14,7 @@ import ui.hud.Skill;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class HeroActiveSkill implements hxbit.Serializable {
     @:s public var posId: Int;
     @:s public var entities: Array<en.Active>;
@@ -25,6 +26,7 @@ class HeroActiveSkill implements hxbit.Serializable {
     public var cdPerUseF: Float;
     public var oldCdF: Float;
     public var hasMultipleUses: Bool;
+
     public function new(p: Int) {
         this.posId = p;
         this.entities = ([] : Array<en.Active>);
@@ -160,7 +162,6 @@ class HeroActiveSkill implements hxbit.Serializable {
             this.skill.startCooldown(overrideS);
         }
     }
-
 }
 
 class HeroActiveSkillsManager extends tool.HeroManager {
@@ -1075,5 +1076,4 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         }
         return false;
     }
-
 }

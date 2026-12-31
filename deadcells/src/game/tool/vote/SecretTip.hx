@@ -2,9 +2,11 @@
 package tool.vote;
 
 import libs.data.GetText;
+
 class SecretTip extends tool.Cooldown.TwitchVote {
     public static var USER_LOCK_S: Int = 10;
     public static var GC_S: Int = 10;
+
     public static function onSecretFound(): Void {
         if (pr.Game.ME == null || pr.Game.ME.destroyed) {
             return;
@@ -84,5 +86,4 @@ class SecretTip extends tool.Cooldown.TwitchVote {
             }
         }
     }
-
 }

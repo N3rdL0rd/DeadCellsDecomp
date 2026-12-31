@@ -79,7 +79,6 @@ class PrisonStart extends level.LevelStruct {
                 var119 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var119 = tool.DLC.installMask & 16 != 0;
-        
         }
         if (var119 && cast(this.user.story.getNpcProgress(NpcId.Knight), Int) > 1) {
             var id3: RoomNode = super.getId("exitCross");

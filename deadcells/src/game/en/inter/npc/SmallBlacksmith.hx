@@ -9,6 +9,7 @@ import ui.ForgeUnderground;
 import ui.LightTip;
 import libs.RandDeck;
 import libs.data.GetText;
+
 class SmallBlacksmith extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [24690, 151, 47977, 38538];
 

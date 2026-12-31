@@ -13,9 +13,11 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Color;
 import light.DarknessRemover as Pkg_light_DarknessRemover;
 import shader.GlowKey;
+
 class DarknessRemover extends en.Interactive {
     public static var LOW_LIFE: Float = 0.2;
     public static var __eclids: Array<Int> = [47871, 47977, 38538];
+
     public var deferred: Pkg_light_DarknessRemover;
     public var holes: Array<{ var dr: Float; var s: HSprite; var scale: Float; }>;
     public var specular: HSprite;
@@ -1076,5 +1078,4 @@ class DarknessRemover extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.DarknessRemover.__eclids;
     }
-
 }

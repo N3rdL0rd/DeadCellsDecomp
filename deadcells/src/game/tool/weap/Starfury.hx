@@ -4,6 +4,7 @@ package tool.weap;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import level.Platform;
+
 class Starfury extends tool.Cooldown.Weapon {
     public var hitEntities: Array<Entity>;
 

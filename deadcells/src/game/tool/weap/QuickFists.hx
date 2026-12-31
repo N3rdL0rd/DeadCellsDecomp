@@ -7,6 +7,7 @@ import level.Platform;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.AnimInstance;
+
 class QuickFists extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);

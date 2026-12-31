@@ -25,6 +25,7 @@ import tool.Cooldown.__ClosureCtx_12125;
 import tool.Cooldown.__ClosureCtx_12139;
 import tool.Cooldown.__ClosureCtx_12151;
 import tool.Cooldown.__ClosureCtx_6337;
+
 class AmazonTactic extends en.mob.AmazonBase {
     @:generated public static var __eclids: Array<Int> = [52880, 31269, 32068, 38538];
 
@@ -2798,7 +2799,6 @@ class AmazonTactic extends en.mob.AmazonBase {
             return;
         }
 
-
         var var300: Bool;
         if (this.aTarget != null && this.cd.fastCheck.exists(73400320) && !this.bossRoomJumpAway) {
             var aTarget2: Entity = this.aTarget;
@@ -3283,24 +3283,4 @@ class AmazonTactic extends en.mob.AmazonBase {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.AmazonTactic.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

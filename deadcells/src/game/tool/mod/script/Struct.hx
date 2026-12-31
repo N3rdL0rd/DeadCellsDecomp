@@ -8,7 +8,6 @@ import libs.Rand;
 import libs.misc.Lib;
 
 class Struct {
-
     public static function p_Init(_levelStruct: level.LevelStruct): Void {
         tool.mod.script.Struct.p_LevelStruct = _levelStruct;
         var structP_OnHeroChangeExitRoomID: Int = tool.mod.script.Struct.p_OnHeroChangeExitRoomID;
@@ -330,11 +329,7 @@ class Struct {
     }
 
     public static var p_allRooms: Array<tool.mod.script.RoomNode> = [];
-
     public static var p_LevelStruct: level.LevelStruct;
-
     public static var p_OnHeroChangeExitRoomID: Int = -1;
-
     public static var p_OnHeroDiesID: Int = -1;
-
 }

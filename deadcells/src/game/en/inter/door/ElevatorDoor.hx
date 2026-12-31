@@ -4,6 +4,7 @@ package en.inter.door;
 import level.LevelMap;
 import ui.LightTip;
 import libs.data.GetText;
+
 class ElevatorDoor extends en.inter.Door {
     @:generated public static var __eclids: Array<Int> = [12534, 30924, 47977, 38538];
 

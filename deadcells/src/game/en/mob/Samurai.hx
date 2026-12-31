@@ -9,6 +9,7 @@ import libs.MLib;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
+
 class Samurai extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Samurai {
         var e: en.mob.Samurai = new en.mob.Samurai(lvl, x, y, dmgTier, lifeTier);
@@ -17,6 +18,7 @@ class Samurai extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [18133, 32068, 38538];
+
     public var stanceInf: Rows.MobSkillRow;
     public var isSlashing: Bool;
     @:s public var bulletProtec: en.Bullet;
@@ -720,5 +722,4 @@ class Samurai extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Samurai.__eclids;
     }
-
 }

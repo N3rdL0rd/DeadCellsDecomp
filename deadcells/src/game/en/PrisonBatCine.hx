@@ -4,6 +4,7 @@ package en;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.misc.Color;
+
 class PrisonBatCine extends Entity {
     @:generated public static var __eclids: Array<Int> = [20967, 38538];
 

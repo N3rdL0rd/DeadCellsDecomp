@@ -18,8 +18,10 @@ import tool.Cooldown.__ClosureCtx_13301;
 import tool.Cooldown.__ClosureCtx_13308;
 import tool.Cooldown.__ClosureCtx_13310;
 import tool.Cooldown.__ClosureCtx_13317;
+
 class KunaiMaster extends en.Mob {
     public static var __eclids: Array<Int> = [46303, 32068, 38538];
+
     public var swapSkill: OldSkill;
     public var fleeRange: Int;
     public var fleeSkill: OldSkill;
@@ -1132,9 +1134,4 @@ class KunaiMaster extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.KunaiMaster.__eclids;
     }
-
-
-
-
-
 }

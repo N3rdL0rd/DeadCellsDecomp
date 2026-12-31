@@ -11,6 +11,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import ui.Text;
 import ui.Tooltip;
+
 class MoneyDoor extends en.inter.Door {
     @:generated public static var __eclids: Array<Int> = [15741, 30924, 47977, 38538];
 

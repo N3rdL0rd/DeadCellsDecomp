@@ -4,6 +4,7 @@ package pow;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class TimeDistorsion extends Power {
     public var endSfxLaunched: Bool = false;
 
@@ -219,5 +220,4 @@ class TimeDistorsion extends Power {
             }
         }
     }
-
 }

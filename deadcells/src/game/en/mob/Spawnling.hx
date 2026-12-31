@@ -5,8 +5,10 @@ import level.LevelMap;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import tool.Cooldown.__ClosureCtx_14119;
+
 class Spawnling extends en.Mob {
     public static var __eclids: Array<Int> = [13170, 32068, 38538];
+
     @:s public var arrived: Bool = false;
     @:s public var source: en.mob.Spawner;
     @:s public var oldDir: Int = 0;
@@ -187,5 +189,4 @@ class Spawnling extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Spawnling.__eclids;
     }
-
 }

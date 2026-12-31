@@ -2,7 +2,6 @@
 package tool;
 
 class HeadCheckHelper {
-
     public static function checkUnlocked(itemKind: String): Bool {
         var var1: User = (pr.Game.ME == null ? null : pr.Game.ME.user);
         if (var1 == null) {
@@ -117,7 +116,6 @@ class HeadCheckHelper {
     }
 
     public static var flawlessHeadFlagName: String = "flawlessAllBosses";
-
     public static var bossOrderArray: Array<String> = ["Behemoth", "Beholder", "MamaTick", "TimeKeeper", "GardenerBoss", "Giant", "KingsHand", "AmazonBrutal", "Queen"];
 
     public static function getBossFlawlessFlagIndex(boss: String): Int {
@@ -367,5 +365,4 @@ class HeadCheckHelper {
         }
         return true;
     }
-
 }

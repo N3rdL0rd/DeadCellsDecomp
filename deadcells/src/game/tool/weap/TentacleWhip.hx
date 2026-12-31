@@ -1224,9 +1224,4 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             super.setCritFeedback(t + cast(super.get_curSkillInf().props.duration, Float));
         }
     }
-
-
-
-
-
 }

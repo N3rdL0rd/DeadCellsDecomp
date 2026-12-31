@@ -89,5 +89,4 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
             pr.Game.ME.nextTwitchGameplayMod = e;
         }
     }
-
 }

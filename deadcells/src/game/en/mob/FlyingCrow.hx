@@ -4,9 +4,11 @@ package en.mob;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
+
 class FlyingCrow extends en.Mob {
     public static var flyingMagnitude: Float = 0.05;
     public static var flyingSpeedFactor: Float = 0.1;
+
     public static function create(level_: pr.Level, cx: Int, cy: Int, dmgTier: Int, lifeTier: Int, dx: Float, hero: en.Hero, crowManager: en.CrowManager): en.mob.FlyingCrow {
         var e: en.mob.FlyingCrow = new en.mob.FlyingCrow(level_, cx, cy, dmgTier, lifeTier, dx, hero, crowManager);
         e.init();
@@ -14,6 +16,7 @@ class FlyingCrow extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [50959, 32068, 38538];
+
     public var hero: en.Hero;
     public var crowManager: en.CrowManager;
     @:s public var syncGroup: Float;
@@ -228,5 +231,4 @@ class FlyingCrow extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.FlyingCrow.__eclids;
     }
-
 }

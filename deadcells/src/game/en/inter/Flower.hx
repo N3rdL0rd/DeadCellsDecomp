@@ -9,8 +9,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class Flower extends en.Interactive {
     public static var __eclids: Array<Int> = [57154, 47977, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
         this.xr = 0.2 + Math.random() * 0.6000000000000001;

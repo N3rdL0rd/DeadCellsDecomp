@@ -13,6 +13,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import light.PointLight;
 import ui.Text;
+
 class RiskOfRainRoom extends LoreManager {
     public var tw: Tweenie;
     public var golemLightSpr: HSprite;

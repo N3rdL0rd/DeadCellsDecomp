@@ -3,6 +3,7 @@ package en.inter;
 
 class RandomBowSpawner extends en.inter.RandomWeaponSpawner {
     public static var __eclids: Array<Int> = [44941, 63211, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int, tier: String, seed: Int, delayF: Int) {
         super(lvl, x, y, tier, seed, delayF);
     }

@@ -35,6 +35,7 @@ class Lava extends en.LevelTrap {
             }
         }
     }
+
     public static function adjustLavaBounds(map: LevelMap, lavas: Array<{ var e: en.ltrap.Lava; var rect: tool.CRect; }>): Void {
         lavas.sort((a, b) -> -Reflect.compare(a.rect.cy, b.rect.cy));
         for (a in lavas) {
@@ -545,5 +546,4 @@ class Lava extends en.LevelTrap {
     public override function getEntityCLIDS(): Array<Int> {
         return en.ltrap.Lava.__eclids;
     }
-
 }

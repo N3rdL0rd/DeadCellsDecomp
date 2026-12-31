@@ -18,6 +18,7 @@ class Harpy extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [35335, 32068, 38538];
+
     @:s public var attach: tool.FPoint;
     @:s public var wander: tool.FPoint;
     public var flee: OldSkill;
@@ -971,7 +972,6 @@ class Harpy extends en.Mob {
         return;
     }
 
-
     public function stopCharge(): Void {
         if (!this.charging) {
             return;
@@ -1300,5 +1300,4 @@ class Harpy extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Harpy.__eclids;
     }
-
 }

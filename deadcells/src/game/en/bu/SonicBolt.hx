@@ -10,6 +10,7 @@ import libs.heaps.slib.SpritePivot;
 
 class SonicBolt extends en.Bullet {
     public static var __eclids: Array<Int> = [11041, 1428, 38538];
+
     @:s public var hasLight: Bool = true;
     @:s public var shouldCrit: Bool = false;
     public var color: Int;

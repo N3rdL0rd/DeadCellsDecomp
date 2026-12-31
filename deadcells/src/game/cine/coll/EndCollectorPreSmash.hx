@@ -4,7 +4,6 @@ package cine.coll;
 import ui.LightTip;
 import cine.coll.SmashCinem;
 
-
 class EndCollectorPreSmash extends GameCinematic {
     public var hero: en.Hero;
     public var collector: en.mob.Boss;
@@ -33,25 +32,17 @@ class EndCollectorPreSmash extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo((collector.cx + collector.xr) * 24.0, (collector.cy + collector.yr) * 24.0 - collector.hei * 0.5, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         collector.spr.get_anim().play("lethalHit", null, null).onEnd(() -> this.cm.signal("anim"));
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "anim");
         this.cm.__add(function(): Void {
-
-    
         }, 250, null);
         this.cm.__add(function() {
         var get2: String = Lang.t.get("Vous...", null);
         collector.say(get2, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -61,8 +52,6 @@ class EndCollectorPreSmash extends GameCinematic {
         this.walkUntil(this.hero, (collector.cx + collector.xr) * 24.0 + 24 * ((hero2.cx + hero2.xr) * 24.0 > (collector.cx + collector.xr) * 24.0 ? 1 : -1) * 2, null, 0.15, true, 4.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
         this.cm.__add(function(): Void {
         reduceCollectorHei();
@@ -72,8 +61,6 @@ class EndCollectorPreSmash extends GameCinematic {
         collector.say(get2, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "next");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -83,8 +70,6 @@ class EndCollectorPreSmash extends GameCinematic {
         collector.say(get2, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "next");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -94,8 +79,6 @@ class EndCollectorPreSmash extends GameCinematic {
         collector.say(get2, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -104,16 +87,12 @@ class EndCollectorPreSmash extends GameCinematic {
         this.hero.spr.get_anim().play("remain", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function() {
         var get2: String = Lang.t.get("Le sauver...d'un couillon comme vous !!!", null);
         collector.say(get2, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -122,16 +101,12 @@ class EndCollectorPreSmash extends GameCinematic {
         this.hero.spr.get_anim().play("fuckOff", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function() {
         var get2: String = Lang.t.get("Nous sommes tellement foutus, ah ah ah...", null);
         collector.say(get2, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -143,12 +118,8 @@ class EndCollectorPreSmash extends GameCinematic {
         lt.setDelayS(1.5);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         lt.hide();
@@ -162,18 +133,4 @@ class EndCollectorPreSmash extends GameCinematic {
         return;
     };
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

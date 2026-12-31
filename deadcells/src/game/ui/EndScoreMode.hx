@@ -17,6 +17,7 @@ import ui.Text;
 import libs.Cooldown;
 import pr.TitleScreen;
 import libs.Cooldown.CdInst;
+
 class EndScoreMode extends Process {
     public var fb: FlowBox;
     public var titleText: Text;
@@ -296,13 +297,6 @@ class EndScoreMode extends Process {
                 rankText1 = Assets.makeText(t1, null, false, this.fb);
                 var tw2: Tweenie;
                 tw2 = this.tw;
-                
-
-                
-                
-                
-
-                
 
                 _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return rankText1.alpha; }, function(_setV: Dynamic): Void { rankText1.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
             }
@@ -311,13 +305,6 @@ class EndScoreMode extends Process {
                 rankText11 = Assets.makeText(t2, null, true, this.fb);
                 var tw3: Tweenie;
                 tw3 = this.tw;
-                
-
-                
-                
-                
-
-                
 
                 _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return rankText11.alpha; }, function(_setV: Dynamic): Void { rankText11.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
             }
@@ -497,16 +484,4 @@ class EndScoreMode extends Process {
             }
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
 }

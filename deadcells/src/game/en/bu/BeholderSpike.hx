@@ -6,6 +6,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 
 class BeholderSpike extends en.Bullet {
     public static var __eclids: Array<Int> = [39940, 1428, 38538];
+
     public function new(from: Entity, atk: tool.atk.AttackData, ang: Float) {
         super(from, atk, ang, 0.5, null);
         this.pierceCount += 999;

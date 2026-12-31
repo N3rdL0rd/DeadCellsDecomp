@@ -3,8 +3,10 @@ package en.gr;
 
 import level.LevelMap;
 import libs.misc.Bresenham;
+
 class ChickenGrenade extends en.Grenade {
     public static var __eclids: Array<Int> = [64977, 27931, 38538];
+
     public var parentItem: tool.InventItem;
     public var parentHero: en.Hero;
 

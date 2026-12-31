@@ -11,12 +11,14 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class RootTrap extends en.Active {
     public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.RootTrap {
         var e: en.active.RootTrap = new en.active.RootTrap(h, cx, cy, i);
         e.init();
         return e;
     }
+
     public static var __eclids: Array<Int> = [37695, 30318, 38538];
 
     @:s public var victim: en.Mob;
@@ -780,5 +782,4 @@ class RootTrap extends en.Active {
     public override function getEntityCLIDS(): Array<Int> {
         return en.active.RootTrap.__eclids;
     }
-
 }

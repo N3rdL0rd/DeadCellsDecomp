@@ -10,6 +10,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 
 class Ninja extends en.Mob {
     public static var __eclids: Array<Int> = [11511, 32068, 38538];
+
     @:s public var crawlX: Int;
     public var teleportTo: tool.CPoint;
 
@@ -378,7 +379,6 @@ class Ninja extends en.Mob {
         return;
     };
     }
-
 
     public function cancelCrawl(): Void {
         this.crawlX = -1;
@@ -837,7 +837,6 @@ class Ninja extends en.Mob {
         return;
     }
 
-
     public override function fixedUpdate(): Void {
         if (this.crawlX >= 0) {
             this.bdx = this.bdy = 0.0;
@@ -860,5 +859,4 @@ class Ninja extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Ninja.__eclids;
     }
-
 }

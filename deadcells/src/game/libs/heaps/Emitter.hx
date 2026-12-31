@@ -4,6 +4,7 @@ package libs.heaps;
 import libs.Delayer;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class Emitter {
     public var id: String;
     public var x: Float;
@@ -151,6 +152,7 @@ class Emitter {
 
     public dynamic function onActivate(): Void {
     }
+
     public dynamic function onDeactivate(): Void {
     }
 
@@ -159,5 +161,4 @@ class Emitter {
 
     public dynamic function onDispose(): Void {
     }
-
 }

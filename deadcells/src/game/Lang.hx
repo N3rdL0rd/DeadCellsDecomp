@@ -1684,6 +1684,4 @@ class Lang {
                 return "Undefined font";
         }
     }
-
-
 }

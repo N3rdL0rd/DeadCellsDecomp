@@ -6,8 +6,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class BlobbySpit extends en.Bullet {
     public static var __eclids: Array<Int> = [55061, 1428, 38538];
+
     public var trailColor1: Int;
     public var trailColor2: Int;
     public var rotation: Float = 0.0;
@@ -185,5 +187,4 @@ class BlobbySpit extends en.Bullet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.BlobbySpit.__eclids;
     }
-
 }

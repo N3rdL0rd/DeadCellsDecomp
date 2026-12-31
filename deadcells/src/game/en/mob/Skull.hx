@@ -14,6 +14,7 @@ class Skull extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [46437, 32068, 38538];
+
     public var wallSkill: Rows.MobSkillRow;
     public var ceilY: Float = -1.0;
     public var groundY: Float = -1.0;
@@ -280,5 +281,4 @@ class Skull extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Skull.__eclids;
     }
-
 }

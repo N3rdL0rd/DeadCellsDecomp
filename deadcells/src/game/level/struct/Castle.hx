@@ -224,6 +224,4 @@ class Castle extends level.LevelStruct {
         }
         super.createNode(null, "RoseKeyReward", null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
     }
-
-
 }

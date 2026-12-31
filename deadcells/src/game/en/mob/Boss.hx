@@ -15,6 +15,7 @@ class Boss extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [44161, 32068, 38538];
+
     @:s public var bossLevel: Int;
     public var levelUpSteps: Array<{ var cond: (Void -> Bool); var curLB: Int; var lifeStep: Float; }>;
     @:s public var offsetCamX: Int;
@@ -371,5 +372,4 @@ class Boss extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Boss.__eclids;
     }
-
 }

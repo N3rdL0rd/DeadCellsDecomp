@@ -2,8 +2,10 @@
 package en.inter;
 
 import cine.ExitToQueen;
+
 class ExitToQueenTrigger extends en.Interactive {
     public static var __eclids: Array<Int> = [8263, 47977, 38538];
+
     @:s public var used: Bool;
     @:s public var r: { var h: Float; var w: Float; var x: Float; var y: Float; };
     @:s public var levelId: String;
@@ -67,5 +69,4 @@ class ExitToQueenTrigger extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ExitToQueenTrigger.__eclids;
     }
-
 }

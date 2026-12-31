@@ -11,6 +11,7 @@ import libs.heaps.slib.SpritePivot;
 
 class ThrownRock extends en.Bullet {
     public static var __eclids: Array<Int> = [48911, 1428, 38538];
+
     public var rot: Float;
     @:s public var rotDir: Int;
 

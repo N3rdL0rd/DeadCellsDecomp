@@ -2,6 +2,7 @@
 package en;
 
 import libs.heaps.HParticle;
+
 class DookuGroundPillar extends Entity {
     @:generated public static var __eclids: Array<Int> = [10643, 38538];
 

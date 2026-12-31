@@ -3,6 +3,7 @@ package en.gr;
 
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class Magnet extends en.gr.GrenadeSkill {
     @:generated public static var __eclids: Array<Int> = [48693, 27854, 27931, 38538];
 

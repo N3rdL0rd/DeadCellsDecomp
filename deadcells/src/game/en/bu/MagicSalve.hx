@@ -10,6 +10,7 @@ import libs.heaps.slib.SpritePivot;
 
 class MagicSalve extends en.Bullet {
     public static var __eclids: Array<Int> = [18619, 1428, 38538];
+
     @:s public var colorIn: Int;
     @:s public var colorOut: Int;
     @:s public var hasSound: Bool = true;
@@ -70,5 +71,4 @@ class MagicSalve extends en.Bullet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.MagicSalve.__eclids;
     }
-
 }

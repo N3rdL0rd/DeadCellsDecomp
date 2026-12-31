@@ -6,8 +6,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class EnemyPoisonGrenade extends en.Grenade {
     public static var __eclids: Array<Int> = [21430, 27931, 38538];
+
     public var r: Float = 0.0;
     public var rSec: Float = 0.0;
     public var sec: HSprite;
@@ -127,5 +129,4 @@ class EnemyPoisonGrenade extends en.Grenade {
     public override function getEntityCLIDS(): Array<Int> {
         return en.gr.EnemyPoisonGrenade.__eclids;
     }
-
 }

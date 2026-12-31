@@ -12,8 +12,10 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.GlowKey;
 import shader.Stone;
+
 class AxeStatue extends en.Mob {
     public static var __eclids: Array<Int> = [22484, 32068, 38538];
+
     @:s public var isAwake: Bool;
     public var awakeningDistance: Float = 3.0;
     public var antichamber: en.inter.zdoor.TumulusAntichamberZDoor;
@@ -806,8 +808,4 @@ class AxeStatue extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.AxeStatue.__eclids;
     }
-
-
-
-
 }

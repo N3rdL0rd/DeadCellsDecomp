@@ -104,7 +104,6 @@ class Cemetery extends level.LevelStruct {
                 var39 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var39 = tool.DLC.installMask & 16 != 0;
-        
         }
         var canAccessCliff: Bool;
         if (var39) {

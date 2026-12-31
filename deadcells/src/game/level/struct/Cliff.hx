@@ -7,6 +7,7 @@ import level.RoomFlag;
 import level.RoomNode;
 import level.ZDoorType;
 import libs.Rand;
+
 class Cliff extends level.LevelStruct {
     public var branches: Array<{ var end: String; var start: String; }>;
     public var mainPath: Array<RoomNode>;

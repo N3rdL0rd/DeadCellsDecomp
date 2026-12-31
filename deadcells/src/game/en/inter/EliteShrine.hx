@@ -11,8 +11,10 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class EliteShrine extends en.Interactive {
     public static var __eclids: Array<Int> = [53571, 47977, 38538];
+
     @:s public var used: Bool;
     @:s public var lMob: Pkg_level_LevelTypes_Mob;
     public var sprAdd: HSprite;
@@ -164,8 +166,7 @@ class EliteShrine extends en.Interactive {
         var r: Room;
         var var66: String;
         var overrideMusic: Bool;
-        
-        
+
         this.used = true;
         if (!this._level.game.isScoring() || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType != "Boss") {
             var audioRecv = Audio.ME;
@@ -191,9 +192,6 @@ class EliteShrine extends en.Interactive {
         this._level.viewport.shakeS(0.3, 0.3, 1.6);
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16711680, 360.0, cast 4, cast 3, null);
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.sprAdd.alpha; }, function(_setV: Dynamic): Void { this.sprAdd.alpha = cast(_setV, Float); }, null, 0.0, TType.TZigZag, 1600.0);
         var t: Tween = _tween;
@@ -1084,5 +1082,4 @@ class EliteShrine extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.EliteShrine.__eclids;
     }
-
 }

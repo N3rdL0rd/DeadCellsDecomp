@@ -4,6 +4,7 @@ package tool;
 class AutoMove implements hxbit.Serializable {
     @:s public var speed: Float = 1.0;
     @:s public var parent: Entity;
+
     public function new(entity: Entity) {
         this.parent = entity;
         this.init();
@@ -39,5 +40,4 @@ class AutoMove implements hxbit.Serializable {
 
     public function init(): Void {
     }
-
 }

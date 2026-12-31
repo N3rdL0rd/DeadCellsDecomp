@@ -10,6 +10,7 @@ import libs.heaps.slib.SpritePivot;
 
 class Saw extends en.Bullet {
     public static var __eclids: Array<Int> = [36044, 1428, 38538];
+
     public var rot: Float;
     public var lightPow: Float;
 

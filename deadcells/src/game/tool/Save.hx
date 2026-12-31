@@ -5,19 +5,12 @@ import libs.GitVersion;
 import steam.Api;
 
 class Save {
-
     public static var HSIGN: Int = 298757598;
-
     public static var MIN_BUILD_DATE_COMPAT: String = "2017-04-02";
-
     public static var GAMEDATA_MIN_BUILD_DATE_COMPAT: String = "2017-10-15";
-
     public static var DEBUG_MAGIC_BUILD_DATE: String = "2017-99-00";
-
     public static var NUM_SLOTS: Int = 7;
-
     public static var CURRENT_FORMAT: Int = 1;
-
     public static var HAS_SLOT_WITH_HOMUNCULUS: Null<Bool> = null;
 
     public static function isDataChunk(flag: tool.SaveContent): Bool {
@@ -612,5 +605,4 @@ class Save {
         }
         return null;
     }
-
 }

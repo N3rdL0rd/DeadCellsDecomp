@@ -9,8 +9,10 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import tool.Cooldown.__ClosureCtx_14200;
+
 class Stomper extends en.Mob {
     public static var __eclids: Array<Int> = [36422, 32068, 38538];
+
     @:s public var stomp: tool.CPoint;
     @:s public var stompTcx: Int;
     public var jumpInf: Rows.MobSkillRow;
@@ -1017,7 +1019,4 @@ class Stomper extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Stomper.__eclids;
     }
-
-
-
 }

@@ -686,7 +686,4 @@ class BossSelector extends GridSelector {
     public override function getTitleText(): String {
         return Lang.t.untranslated("");
     }
-
-
-
 }

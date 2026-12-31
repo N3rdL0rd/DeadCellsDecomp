@@ -9,8 +9,10 @@ import libs.data.GetText.LocaleString;
 import ui.icon.Icon;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class LockedDoorButton extends en.Interactive {
     public static var __eclids: Array<Int> = [46440, 47977, 38538];
+
     @:s public var door: en.inter.door.LockedDoor;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, door: en.inter.door.LockedDoor) {
@@ -108,7 +110,6 @@ class LockedDoorButton extends en.Interactive {
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
-
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
@@ -460,5 +461,4 @@ class LockedDoorButton extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.door.LockedDoorButton.__eclids;
     }
-
 }

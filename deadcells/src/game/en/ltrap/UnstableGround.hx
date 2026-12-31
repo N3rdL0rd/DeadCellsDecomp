@@ -7,8 +7,10 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class UnstableGround extends en.LevelTrap {
     public static var __eclids: Array<Int> = [20588, 41441, 38538];
+
     @:s public var beforeOpenS: Float;
     @:s public var openedDurationS: Float;
     @:s public var ready: Bool;
@@ -363,5 +365,4 @@ class UnstableGround extends en.LevelTrap {
     public override function getEntityCLIDS(): Array<Int> {
         return en.ltrap.UnstableGround.__eclids;
     }
-
 }

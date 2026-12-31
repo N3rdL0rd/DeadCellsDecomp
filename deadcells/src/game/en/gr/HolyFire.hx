@@ -4,6 +4,7 @@ package en.gr;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class HolyFire extends Entity {
     @:generated public static var __eclids: Array<Int> = [50492, 38538];
 

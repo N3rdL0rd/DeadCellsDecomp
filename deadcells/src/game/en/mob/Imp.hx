@@ -15,6 +15,7 @@ class Imp extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [31246, 32068, 38538];
+
     @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     public var teleJump: tool.skill.mobSkill.TeleJump;
 
@@ -399,5 +400,4 @@ class Imp extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Imp.__eclids;
     }
-
 }

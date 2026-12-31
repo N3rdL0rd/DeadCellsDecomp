@@ -13,6 +13,7 @@ import libs.misc.Bresenham;
 
 class Runner extends en.Mob {
     public static var __eclids: Array<Int> = [42414, 32068, 38538];
+
     @:s public var tcx: Int;
     @:s public var tcy: Int;
     public var pfHistory: Array<Platform>;
@@ -614,7 +615,6 @@ class Runner extends en.Mob {
         }
     }
 
-
     public function walkToTarget(): Void {
         if (super.get_pf() == this.aTarget.get_pf()) {
             var aTarget3: Entity = this.aTarget;
@@ -663,6 +663,4 @@ class Runner extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Runner.__eclids;
     }
-
-
 }

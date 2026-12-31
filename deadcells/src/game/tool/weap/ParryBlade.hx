@@ -4,6 +4,7 @@ package tool.weap;
 import level.Platform;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class ParryBlade extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);

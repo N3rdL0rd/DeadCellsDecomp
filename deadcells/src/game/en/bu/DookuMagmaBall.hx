@@ -6,6 +6,7 @@ import libs.misc.Tweenie.Tween;
 
 class DookuMagmaBall extends en.Bullet {
     public static var __eclids: Array<Int> = [42578, 1428, 38538];
+
     @:s public var color: Int;
     @:s public var baseSpd: Float;
     public var speedTween: Tween;

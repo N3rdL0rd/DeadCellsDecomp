@@ -825,7 +825,6 @@ class AncientTemple extends BiomeDisp {
                 fx.frame = rpFrame;
             }
             if (!fx.destroyed && fx.groupName != null && changed) {
-
                 var lib3: libs.heaps.slib.AnimManager.SpriteLib = fx.lib;
                 var groupName2: String = fx.groupName;
                 var var61: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));

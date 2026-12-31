@@ -6,6 +6,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class CrossBow extends tool.weap.BaseBow {
     public var angs: Array<Float>;
     public var hookSent: Bool;

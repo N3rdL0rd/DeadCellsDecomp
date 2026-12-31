@@ -12,8 +12,10 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import tool.Cooldown.__ClosureCtx_13678;
 import tool.Cooldown.__ClosureCtx_13686;
+
 class Rampager extends en.Mob {
     public static var __eclids: Array<Int> = [23316, 32068, 38538];
+
     @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     public var atkCount: Int;
     public var jumpBackSkl: tool.skill.OldMobSkill;
@@ -1083,6 +1085,4 @@ class Rampager extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Rampager.__eclids;
     }
-
-
 }

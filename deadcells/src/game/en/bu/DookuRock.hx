@@ -8,8 +8,10 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class DookuRock extends en.Bullet {
     public static var __eclids: Array<Int> = [57876, 1428, 38538];
+
     @:s public var rotationSpeed: Float = 0.0;
 
     public function new(from: Entity, atk: tool.atk.AttackData) {
@@ -107,5 +109,4 @@ class DookuRock extends en.Bullet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.DookuRock.__eclids;
     }
-
 }

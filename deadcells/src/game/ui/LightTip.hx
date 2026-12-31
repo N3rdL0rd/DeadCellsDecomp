@@ -7,6 +7,7 @@ import ui.Process;
 import ui.Text;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class LightTip extends Process {
     public static var ALL: Array<LightTip> = [];
 

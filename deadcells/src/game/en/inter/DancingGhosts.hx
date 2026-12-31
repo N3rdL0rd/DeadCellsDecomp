@@ -11,6 +11,7 @@ import libs.misc.Tweenie.Tween;
 
 class DancingGhosts extends en.Interactive {
     public static var __eclids: Array<Int> = [4251, 47977, 38538];
+
     public var hero: en.Hero;
     public var yOffsetToRoomCenter: Float = 72.0;
     public var yOffset: Float = 48.0;
@@ -79,11 +80,6 @@ class DancingGhosts extends en.Interactive {
         gc.cm.__add(function() { by.spr.get_anim().play("sit", null, null).stopOnLastFrame(); }, 0, null);
         gc.cm.__add(function() {}, 2000, null);
         gc.cm.__add(function(): Void {
-        
-        
-        
-        
-
         this.tw.create_(function(): Dynamic { return (this.cy + this.yr) * 24.0; }, function(_setV: Dynamic): Void { var rtValue: Float = cast(_setV, Float); this.setPosPixel((this.cx + this.xr) * 24.0, rtValue); }, null, this.baseY - this.yOffsetToRoomCenter, TType.TEase, cast 3000);
     }, 0, null);
         gc.cm.__add(() -> this._level.fx.surprise(by, null), 0, null);
@@ -112,14 +108,4 @@ class DancingGhosts extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.DancingGhosts.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
 }

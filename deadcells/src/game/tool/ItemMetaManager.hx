@@ -8,6 +8,7 @@ class ItemMetaManager implements hxbit.Serializable {
     @:s public var itemProgress: Array<tool.ItemMetaManager.ItemProgress>;
     @:s public var permanentItems: Array<String>;
     @:s public var forgeInvestedCells: haxe.ds.IntMap<Int>;
+
     public function new(user: User) {
         this._user = user;
         this.itemProgress = new Array();
@@ -1173,7 +1174,6 @@ class ItemMetaManager implements hxbit.Serializable {
         }
         return 0;
     }
-
 }
 
 class ItemProgress implements hxbit.Serializable {
@@ -1181,6 +1181,7 @@ class ItemProgress implements hxbit.Serializable {
     @:s public var investedCells: Int;
     @:s public var isNew: Bool;
     @:s public var unlocked: Bool;
+
     public function new(i: String) {
         this.itemId = i;
         this.investedCells = 0;
@@ -1199,5 +1200,4 @@ class ItemProgress implements hxbit.Serializable {
         }
         return false;
     }
-
 }

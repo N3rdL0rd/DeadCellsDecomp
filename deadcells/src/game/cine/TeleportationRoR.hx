@@ -4,6 +4,7 @@ package cine;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import ui.HUD;
+
 class TeleportationRoR extends GameCinematic {
     public var hero: en.Hero;
     public var to: Entity;

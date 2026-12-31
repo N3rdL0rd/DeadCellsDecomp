@@ -10,6 +10,7 @@ import libs.heaps.slib.AnimManager;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class Taunt extends Power {
     public static var VOLTEDIVIDER: Float = 4.0;
     public static var SPEEDMULTIPLIER: Float = 1.5;
@@ -17,6 +18,7 @@ class Taunt extends Power {
     public static var CASTSPEEDMULT: Float = 1.5;
     public static var COOLDOWNSPEEDMULT: Float = 2.0;
     public static var DMGMULT: Float = 0.5;
+
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);
         var owner2: en.Hero = (cast this.owner : en.Hero);

@@ -12,6 +12,7 @@ import libs.misc.Bresenham;
 import tool.Cooldown.__ClosureCtx_23316;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class AlchemicGun extends tool.weap.BaseBow {
     public var gunCycle: Int;
 
@@ -529,5 +530,4 @@ class AlchemicGun extends tool.weap.BaseBow {
 		FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), 33023, 48.0, 0.8, null, null);
 		this.gunCycle++;
 	}
-
 }

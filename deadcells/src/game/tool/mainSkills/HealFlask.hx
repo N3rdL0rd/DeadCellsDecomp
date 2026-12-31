@@ -6,8 +6,10 @@ import libs.data.GetText;
 import libs.heaps.slib.AnimManager;
 import libs.misc.Color;
 import UserStats;
+
 class HealFlask extends tool.mainSkills.Heal {
     public static var FLASK_GLOW_KEY: Int = 255;
+
     public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
         super(hero, game, skillInfos);
     }

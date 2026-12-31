@@ -399,12 +399,6 @@ class WorkshopManager {
         var s: String = this.read(prompt + " (yes/no): ", (def == null ? "" : (cast(def, Bool) ? "yes" : "no")), (s) -> s.toLowerCase() == "yes" || s.toLowerCase() == "no");
         return s.toLowerCase() == "yes";
     }
-
-
-
-
-
-
 }
 
 class Mod {
@@ -718,5 +712,4 @@ class LangMod {
             return false;
         }
     }
-
 }

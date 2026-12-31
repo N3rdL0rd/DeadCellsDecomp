@@ -3,6 +3,7 @@ package tool.weap.dual;
 
 import level.LevelMap;
 import level.Platform;
+
 class TickScytheRight extends tool.weap.dual.TickScythe {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);

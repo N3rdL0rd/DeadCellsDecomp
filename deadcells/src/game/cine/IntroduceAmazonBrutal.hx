@@ -8,6 +8,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
 import tool.Cooldown.__ClosureCtx_6680;
+
 class IntroduceAmazonBrutal extends GameCinematic {
     public var servante: en.mob.AmazonBrutal;
     public var hero: en.Hero;
@@ -53,24 +54,16 @@ class IntroduceAmazonBrutal extends GameCinematic {
         this.servante.spr.get_anim().play("sit", null, null).loop(null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 500, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.servante, false);
     }, 0, null);
             this.cm.__add(function() {
-        
         var viewport2: Viewport = this.servante._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        
-        
-        
 
         tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-    
         }, null, 1.3, null, 300.0).update(viewport2.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -80,19 +73,11 @@ class IntroduceAmazonBrutal extends GameCinematic {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, 400.0);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
             this.cm.__add(function(): Void {
         this.servante.spr.get_anim().play("introduction", null, null);
@@ -107,25 +92,17 @@ class IntroduceAmazonBrutal extends GameCinematic {
         this.servante.scream();
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 500, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, false);
     }, 0, null);
             this.cm.__add(function() {
-        
         var tw2: Tweenie = pr.Game.ME.tw;
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); }, null, 0.0, 600.0);
         _tween.end(nameBossTxt.remove);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 500, null);
             this.cm.__add(function(): Void {
         this.hero.lookAt(this.servante);
@@ -156,17 +133,11 @@ class IntroduceAmazonBrutal extends GameCinematic {
         this.servante.unlockAi();
     }, 0, null);
             this.cm.__add(function() {
-        
         var viewport2: Viewport = this.hero._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        
-        
-        
 
         tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-    
         }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -179,11 +150,4 @@ class IntroduceAmazonBrutal extends GameCinematic {
             this.destroyed = true;
         }
     }
-
-
-
-
-
-
-
 }

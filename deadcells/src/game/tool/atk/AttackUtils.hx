@@ -2,7 +2,6 @@
 package tool.atk;
 
 class AttackUtils {
-
     public static function createFromEntity(source: Entity, baseDmg: Dynamic): tool.atk.AttackData {
         var a: tool.atk.AttackData = tool.atk.AttackData._create(source, baseDmg, null);
         return a;
@@ -379,5 +378,4 @@ class AttackUtils {
         }
         atkTarget.postHitResultUpdate(atk);
     }
-
 }

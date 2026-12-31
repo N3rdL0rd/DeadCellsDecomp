@@ -1148,5 +1148,4 @@ class GiantWhistle extends Power {
             this.fail();
         }
     }
-
 }

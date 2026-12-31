@@ -11,6 +11,7 @@ import libs.heaps.slib.SpritePivot;
 
 class Harpoon extends en.Interactive {
     public static var __eclids: Array<Int> = [6581, 47977, 38538];
+
     @:s public var isActivated: Bool;
     @:s public var target: en.Mob;
     @:s public var door: en.inter.door.TriggeredDoor;
@@ -55,11 +56,11 @@ class Harpoon extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.Harpoon.__eclids;
     }
-
 }
 
 class HarpoonBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [29989, 1428, 38538];
+
     public function new(from: Entity, target: Entity, door: en.inter.door.TriggeredDoor) {
         var dx: Float = (target.cx + target.xr) * 24.0 - (from.cx + from.xr) * 24.0;
         var dy: Float = (target.cy + target.yr) * 24.0 - target.hei * 0.5 - ((from.cy + from.yr) * 24.0 - from.hei * 0.5);

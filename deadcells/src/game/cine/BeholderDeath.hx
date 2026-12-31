@@ -33,46 +33,33 @@ class BeholderDeath extends GameCinematic {
         b._level.scroller.decalAlpha = 0.15;
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.eyeRolling(0);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 150, null);
         this.cm.__add(function(): Void {
         this.eyeRolling(1);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 150, null);
         this.cm.__add(function(): Void {
         this.eyeRolling(2);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 150, null);
         this.cm.__add(function(): Void {
         this.eyeRolling(3);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 150, null);
         this.cm.__add(function(): Void {
         this.eyeRolling(4);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 150, null);
         this.cm.__add(function(): Void {
-
         var var1: Null<Float> = 0.5;
         var var3: Null<Float> = 0.05;
         if (var3 == null) {
@@ -82,7 +69,6 @@ class BeholderDeath extends GameCinematic {
             var1 = 0.35;
         }
         pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
@@ -99,74 +85,53 @@ class BeholderDeath extends GameCinematic {
         this.eyeRolling(0);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
         this.eyeRolling(1);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
         this.eyeRolling(2);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
         this.eyeRolling(3);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
         this.eyeRolling(4);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
         this.eyeRolling(5);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
         this.eyeRolling(6);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
         this.eyeRolling(7);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
         this.eyeRolling(8);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
         this.eyeRolling(9);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
-
         var var1: Null<Float> = 0.5;
         var var3: Null<Float> = 0.05;
         if (var3 == null) {
@@ -176,7 +141,6 @@ class BeholderDeath extends GameCinematic {
             var1 = 0.35;
         }
         pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         var audioTmp2 = pr.Game.ME.curLevel.lAudio;
@@ -197,12 +161,9 @@ class BeholderDeath extends GameCinematic {
         this.eyeRolling(i);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 50, null);
         }
         this.cm.__add(function(): Void {
-
         var var1: Null<Float> = 0.5;
         var var3: Null<Float> = 0.05;
         if (var3 == null) {
@@ -212,7 +173,6 @@ class BeholderDeath extends GameCinematic {
             var1 = 0.35;
         }
         pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         var audioTmp3 = pr.Game.ME.curLevel.lAudio;
@@ -233,23 +193,17 @@ class BeholderDeath extends GameCinematic {
         this.eyeRolling(i1);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 30, null);
         }
         this.cm.__add(function(): Void {
         this.bodyExplosion();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 50, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.customMask(16777215, 1.0, 0.15, 0.1, 0.5, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
         var audioTmp4 = pr.Game.ME.curLevel.lAudio;
@@ -263,8 +217,6 @@ class BeholderDeath extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeS(0.5, 2.0, 2.0);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
         b.kill();
@@ -273,8 +225,6 @@ class BeholderDeath extends GameCinematic {
         b._level.scroller.decalAlpha = 0.0;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(pr.Game.ME.hero, null);
@@ -320,88 +270,54 @@ class BeholderDeath extends GameCinematic {
         return (arg0B.sprScaleX + arg0B.sprScaleY) * 0.5;
     };
         var var7: (Void -> Float) = (var6 == null ? null : () -> cast(var6(), Float));
-        
-        
 
         var _tween: Tween = tw2.create_(var7, function(_setV: Dynamic) {
         var arg0B: en.mob.boss.Beholder = this.b;
         arg0B.sprScaleX = arg0B.sprScaleY = cast(_setV, Float);
     }, null, 2.0, TType.TBurnOut, 200.0);
         var tw3: Tweenie = this.tw;
-        
-        
-        
-        
 
         _tween = tw3.create_(function(): Dynamic { return this.b.cont.scaleX; }, function(_setV: Dynamic) {
         var bCont: h2d.Layers = this.b.cont;
         bCont.scaleX = cast(_setV, Float);
     }, null, 2.5, TType.TBurnOut, 200.0);
         var tw4: Tweenie = this.tw;
-        
-        
-        
-        
 
         _tween = tw4.create_(function(): Dynamic { return this.b.cont.scaleY; }, function(_setV: Dynamic) {
         var bCont: h2d.Layers = this.b.cont;
         bCont.scaleY = cast(_setV, Float);
     }, null, 2.5, TType.TBurnOut, 200.0);
         var tw5: Tweenie = this.tw;
-        
-        
-        
-        
 
         _tween = tw5.create_(function(): Dynamic { return this.b.contEye.x; }, function(_setV: Dynamic) {
         var bContEye: h2d.Object = this.b.contEye;
         bContEye.x = cast(_setV, Float);
     }, null, 20.0, TType.TBurnOut, 200.0);
         var tw6: Tweenie = this.tw;
-        
-        
-        
-        
 
         _tween = tw6.create_(function(): Dynamic { return this.b.contEye.y; }, function(_setV: Dynamic) {
         var bContEye: h2d.Object = this.b.contEye;
         bContEye.y = cast(_setV, Float);
     }, null, -20.0, TType.TBurnOut, 200.0);
         var tw7: Tweenie = this.tw;
-        
-        
-        
-        
 
         _tween = tw7.create_(function(): Dynamic { return this.b.eye.x; }, function(_setV: Dynamic) {
         var bEye: HSprite = this.b.eye;
         bEye.x = cast(_setV, Float);
     }, null, 10.0, TType.TBurnOut, 200.0);
         var tw8: Tweenie = this.tw;
-        
-        
-        
-        
 
         _tween = tw8.create_(function(): Dynamic { return this.b.eye.y; }, function(_setV: Dynamic) {
         var bEye: HSprite = this.b.eye;
         bEye.y = cast(_setV, Float);
     }, null, -10.0, TType.TBurnOut, 200.0);
         var tw9: Tweenie = this.tw;
-        
-        
-        
-        
 
         _tween = tw9.create_(function(): Dynamic { return this.b.contMandible.scaleX; }, function(_setV: Dynamic) {
         var bContMandible: h2d.Layers = this.b.contMandible;
         bContMandible.scaleX = cast(_setV, Float);
     }, null, 2.0, TType.TBurnOut, 200.0);
         var tw10: Tweenie = this.tw;
-        
-        
-        
-        
 
         _tween = tw10.create_(function(): Dynamic { return this.b.contMandible.scaleY; }, function(_setV: Dynamic) {
         var bContMandible: h2d.Layers = this.b.contMandible;
@@ -463,32 +379,4 @@ class BeholderDeath extends GameCinematic {
             this.b._level.scroller.decalC.y = var40 * this.multGhost;
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

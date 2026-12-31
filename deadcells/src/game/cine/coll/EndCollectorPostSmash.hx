@@ -19,6 +19,7 @@ import libs.Cooldown;
 import Viewport;
 import libs.Cooldown.CdInst;
 import cine.Credits;
+
 class EndCollectorPostSmash extends GameCinematic {
     public var hero: en.Hero;
     public var deadHero: HSprite;
@@ -138,12 +139,10 @@ class EndCollectorPostSmash extends GameCinematic {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_collector_dissolve_loop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(() -> !this.destroyed, true, function(chan: hxd.snd.Channel): Void { chan.set_volume(chan.volume + (this.dissolutionLevel / 100.0 - chan.volume) * 0.05); });
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
         tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.3, null, cast 1000).update(curLevelViewport.updateSizes);
-
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
@@ -152,8 +151,6 @@ class EndCollectorPostSmash extends GameCinematic {
         this.hero.spr.get_anim().playCustomSequence("kickChest", 19, 34, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 2000, null);
         this.cm.__add(function(): Void {
         this.hero.say(GetText.inlineL113(Lang.t, "C'est enfin terminé... Quel gâchis !", null), null, null, null);
@@ -162,12 +159,8 @@ class EndCollectorPostSmash extends GameCinematic {
         this.hero.spr.get_anim().play("what", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1000, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -180,22 +173,16 @@ class EndCollectorPostSmash extends GameCinematic {
         this.walkUntil(this.hero, (arg0Hero.cx + arg0Hero.xr) * 24.0 + 120 * -this.hero.dir, null, 0.15, true, 2.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "walk");
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         this.hero.say(GetText.inlineL113(Lang.t, "Le remède...", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -207,8 +194,6 @@ class EndCollectorPostSmash extends GameCinematic {
         this.dissolutionLevel = 5;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 2500, null);
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -217,8 +202,6 @@ class EndCollectorPostSmash extends GameCinematic {
         this.hero.say(GetText.inlineL113(Lang.t, "On dirait qu'il fonctionne.", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         this.dissolutionLevel = 10;
@@ -227,14 +210,11 @@ class EndCollectorPostSmash extends GameCinematic {
         this.hero.say(GetText.inlineL113(Lang.t, "Ma peau... Je suis en train de me consumer... Serait-ce la fin de ma malédiction ?", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var var49: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var var6: Null<Float> = 0.2;
@@ -244,7 +224,6 @@ class EndCollectorPostSmash extends GameCinematic {
         curLevelViewport.customSlowSpeed = cast(var6, Float);
         var cd2: Cooldown = curLevelViewport.cd;
         cd2._setCd(159383552, 3.0 * curLevelViewport.cd.baseFps, false, null);
-
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x + this.hero.dir * 30, pr.Game.ME.curLevel.viewport.y - 60.0, null);
@@ -267,25 +246,19 @@ class EndCollectorPostSmash extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-
         var var9: ((Float) -> Void);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return this.rayOfLight.alpha; }, function(_setV: Dynamic): Void { (this).rayOfLight.alpha = cast(_setV, Float); }, null, 0.75, null, cast 1000);
-
         }, 350, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-
         var var9: ((Float) -> Void);
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return this.blackBg.alpha; }, function(_setV: Dynamic): Void { (this).blackBg.alpha = cast(_setV, Float); }, null, 1.0, null, cast 1000);
-
         }, 350, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1500, null);
         this.cm.__add(function(): Void {
         this.dissolutionLevel = 25;
@@ -294,8 +267,6 @@ class EndCollectorPostSmash extends GameCinematic {
         this.hero.say(GetText.inlineL113(Lang.t, "Ce Royaume est peut-être perdu à jamais... mais au moins, je vais enfin trouver la paix.", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -335,7 +306,6 @@ class EndCollectorPostSmash extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-
         var homunculus: en.Homunculus = new en.Homunculus(pr.Game.ME.curLevel, (this).hero.cx, (this).hero.cy, true, false, null);
         homunculus.init();
         (this).hom = homunculus;
@@ -348,19 +318,14 @@ class EndCollectorPostSmash extends GameCinematic {
             arg0Hom.onDirChange(var35);
         }
         @:bypassAccessor arg0Hom.dir = var35;
-
         }, 500, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1500, null);
         this.cm.__add(function(): Void {
         this.hero.say(GetText.inlineL113(Lang.t, "Adieu !", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1500, null);
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -369,15 +334,11 @@ class EndCollectorPostSmash extends GameCinematic {
         this.dissolutionLevel = 0;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 3000, null);
         this.cm.__add(function(): Void {
         this.hom.say(GetText.inlineL113(Lang.t, "...", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hom, null);
@@ -399,8 +360,6 @@ class EndCollectorPostSmash extends GameCinematic {
         Audio.ME.stopMusic(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -411,15 +370,12 @@ class EndCollectorPostSmash extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = (this).tw;
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { (this).endMask.alpha = cast(_setV, Float); }, null, 1.0, null, cast 3000);
-
         }, 500, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var var49: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var var6: Null<Float> = 0.1;
@@ -429,14 +385,11 @@ class EndCollectorPostSmash extends GameCinematic {
         curLevelViewport.customSlowSpeed = cast(var6, Float);
         var cd2: Cooldown = curLevelViewport.cd;
         cd2._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
-
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x - 500.0, pr.Game.ME.curLevel.viewport.y - 500.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 4000, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -525,28 +478,4 @@ class EndCollectorPostSmash extends GameCinematic {
             this.consumeFx.update(this.tmod);
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

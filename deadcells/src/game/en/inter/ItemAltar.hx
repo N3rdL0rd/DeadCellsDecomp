@@ -17,8 +17,10 @@ import ui.hud.MiniMap;
 import ui.icon.Icon;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class ItemAltar extends en.Interactive {
     public static var __eclids: Array<Int> = [56468, 47977, 38538];
+
     @:s public var item: tool.InventItem;
     @:s public var isEnabled: Bool;
     public var icon: Icon;
@@ -1244,5 +1246,4 @@ class ItemAltar extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ItemAltar.__eclids;
     }
-
 }

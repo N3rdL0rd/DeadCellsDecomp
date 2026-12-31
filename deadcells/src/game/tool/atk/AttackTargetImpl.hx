@@ -3,6 +3,7 @@ package tool.atk;
 
 import libs.misc.Bresenham;
 import tool.Cooldown.__ClosureCtx_21884;
+
 class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
     public var parent: T;
 
@@ -1091,5 +1092,4 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
 
     public function onAffectChange(x: Int, isActive: Bool): Void {
     }
-
 }

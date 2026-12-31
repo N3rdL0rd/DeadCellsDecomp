@@ -1584,16 +1584,4 @@ class AmazonBrutal extends en.mob.AmazonBase {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.AmazonBrutal.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
 }

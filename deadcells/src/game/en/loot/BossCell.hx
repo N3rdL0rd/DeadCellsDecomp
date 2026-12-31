@@ -13,6 +13,7 @@ import libs.misc.Bresenham;
 
 class BossCell extends en.Loot {
     public static var __eclids: Array<Int> = [13790, 35645, 38538];
+
     @:s public var item: tool.InventItem;
     public var c: Pkg_libs_Cooldown_BossCell;
 
@@ -596,5 +597,4 @@ class BossCell extends en.Loot {
     public override function getEntityCLIDS(): Array<Int> {
         return en.loot.BossCell.__eclids;
     }
-
 }

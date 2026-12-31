@@ -5,6 +5,7 @@ import tool.skill.OldSkill;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import level.Room;
+
 class OldMobSkill extends OldSkill {
     public var infos: Rows.MobSkillRow;
     public var areas: Array<tool.Area>;
@@ -3971,5 +3972,4 @@ class OldMobSkill extends OldSkill {
         }
         return var6 != var11;
     }
-
 }

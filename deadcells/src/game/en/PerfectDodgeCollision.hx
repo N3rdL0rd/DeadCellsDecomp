@@ -52,7 +52,6 @@ class PerfectDodgeCollision extends Entity {
         this.attackData = attackData;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(742391808, 1.0, false);
-
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {

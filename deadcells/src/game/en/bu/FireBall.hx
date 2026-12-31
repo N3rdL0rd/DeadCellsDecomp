@@ -5,8 +5,10 @@ import level.LevelAudio;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import libs.misc.Bresenham;
+
 class FireBall extends en.Bullet {
     public static var __eclids: Array<Int> = [64847, 1428, 38538];
+
     public var legAffixRadius: Int;
     public var legAffixMult: Float;
     public var legDmgMult: Float = 1.0;
@@ -311,5 +313,4 @@ var var284: Bool;
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.FireBall.__eclids;
     }
-
 }

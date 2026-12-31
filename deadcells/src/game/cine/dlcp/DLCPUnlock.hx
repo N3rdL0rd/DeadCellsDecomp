@@ -4,6 +4,7 @@ package cine.dlcp;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class DLCPUnlock extends GameCinematic {
     public var hero: en.Hero;
 
@@ -24,8 +25,6 @@ class DLCPUnlock extends GameCinematic {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
@@ -36,7 +35,6 @@ class DLCPUnlock extends GameCinematic {
         heroCd._setF(1033895936, 4.0 * this.hero.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var var0: pr.Game = pr.Game.ME;
         var var4: Null<Int> = 0;
         if (var4 == null) {
@@ -65,7 +63,6 @@ class DLCPUnlock extends GameCinematic {
             outlineColor3.z = (var62 & 255) / 255.0;
             outlineColor3.w = (var62 >>> 24) / 255.0;
         }
-    
         }, 0, null);
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
@@ -78,7 +75,6 @@ class DLCPUnlock extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var var1: Null<Float> = 0.15;
         var var3: Null<Float> = 0.5;
         if (var3 == null) {
@@ -88,7 +84,6 @@ class DLCPUnlock extends GameCinematic {
             var1 = 0.35;
         }
         pr.Game.ME.curLevel.fx.customMask(16777215, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.purpleSmokeExplosion((h.cx + h.xr) * 24.0 + pr.Game.ME.curLevel.viewport.wid * 0.5 + 100.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5 + 30.0, 14706278, -1);
@@ -99,13 +94,9 @@ class DLCPUnlock extends GameCinematic {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/env/purpleDLC_batsIntro.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         pr.Game.ME.curLevel.tw.create_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.lightFactor; }, function(v: Dynamic): Void { pr.Game.ME.curLevel.scroller.lightFactor = cast(v, Float); }, cast 1, 0.3, TType.TBurnIn, 300.0);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         for (i in 0...50) {
             this.cm.__add(function(): Void {
@@ -116,16 +107,11 @@ class DLCPUnlock extends GameCinematic {
     }, 0, null);
         }
         this.cm.__add(function(): Void {
-
-    
         }, 3000, null);
         this.cm.__add(function(): Void {
-
         pr.Game.ME.curLevel.tw.create_(function(): Dynamic { return pr.Game.ME.curLevel.scroller.lightFactor; }, function(v: Dynamic): Void { pr.Game.ME.curLevel.scroller.lightFactor = cast(v, Float); }, 0.3, 1.0, TType.TBurnIn, 300.0);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
         var var0: pr.Game = pr.Game.ME;
         var var4: Null<Int> = 0;
         if (var4 == null) {
@@ -154,7 +140,6 @@ class DLCPUnlock extends GameCinematic {
             outlineColor3.z = (var63 & 255) / 255.0;
             outlineColor3.w = (var63 >>> 24) / 255.0;
         }
-    
         }, 0, null);
         this.cm.__add(function() {
         var heroCd: tool.Cooldown = this.hero.cd;
@@ -164,8 +149,6 @@ class DLCPUnlock extends GameCinematic {
         this.hero.spr.get_anim().play("rise", null, null).onEnd(() -> this.cm.signal("next"));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "next");
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
@@ -175,8 +158,6 @@ class DLCPUnlock extends GameCinematic {
         @:bypassAccessor arg0Hero.dir = -1;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
@@ -186,8 +167,6 @@ class DLCPUnlock extends GameCinematic {
         @:bypassAccessor arg0Hero.dir = 1;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.scroller.lightFactor = 1.0;
@@ -196,8 +175,6 @@ class DLCPUnlock extends GameCinematic {
         this.hero.spr.get_anim().play("what", null, null).onEnd(() -> this.cm.signal("next1"));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "next1");
         this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -210,18 +187,4 @@ class DLCPUnlock extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.hero, false);
         pr.Game.ME.user.story.counters.set("DLCPUnlockCineDone", 1);
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -4,6 +4,7 @@ package tool.weap;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import libs.heaps.slib.AnimManager;
+
 class KingScepter extends tool.Cooldown.Weapon {
     public var dashingF: Float;
     public var spinning: Bool;

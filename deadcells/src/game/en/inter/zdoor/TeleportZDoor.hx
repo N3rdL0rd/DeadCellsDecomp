@@ -8,6 +8,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.RedirectToDisplace;
+
 class TeleportZDoor extends en.inter.ZDoor {
     @:generated public static var __eclids: Array<Int> = [59846, 3929, 47977, 38538];
 

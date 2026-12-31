@@ -18,6 +18,7 @@ import ui.Text;
 import ui.UIBox;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class UpdatePopUp extends Process {
     public var blackBG: HSprite;
     public var fb: FlowBox;
@@ -187,10 +188,6 @@ class UpdatePopUp extends Process {
         this.onResize();
         var fb3: FlowBox = this.fb;
         setBoxY(fb3, fb3.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
-        
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
@@ -198,10 +195,6 @@ class UpdatePopUp extends Process {
     }, null, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), 200.0);
         var leftCorner2: HSprite = this.leftCorner;
         setSprY(leftCorner2, leftCorner2.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
-        
-        
-        
-        
 
         _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.leftCorner.y; }, function(_setV: Dynamic) {
         var arg0LeftCorner: HSprite = this.leftCorner;
@@ -209,10 +202,6 @@ class UpdatePopUp extends Process {
     }, null, this.leftCorner.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), 200.0);
         var rightCornerTop2: HSprite = this.rightCornerTop;
         setSprY(rightCornerTop2, rightCornerTop2.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
-        
-        
-        
-        
 
         _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.rightCornerTop.y; }, function(_setV: Dynamic) {
         var arg0RightCornerTop: HSprite = this.rightCornerTop;
@@ -220,10 +209,6 @@ class UpdatePopUp extends Process {
     }, null, this.rightCornerTop.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), 200.0);
         var rightCornerBot2: HSprite = this.rightCornerBot;
         setSprY(rightCornerBot2, rightCornerBot2.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
-        
-        
-        
-        
 
         _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.rightCornerBot.y; }, function(_setV: Dynamic) {
         var arg0RightCornerBot: HSprite = this.rightCornerBot;
@@ -231,12 +216,6 @@ class UpdatePopUp extends Process {
     }, null, this.rightCornerBot.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), 200.0);
         for (spr in this.rightMidSprites) {
             setSprY(spr, spr.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
-            
-
-            
-            
-
-            
 
             _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return spr.y; }, function(_setV: Dynamic) {
         spr.y = cast(_setV, Float);

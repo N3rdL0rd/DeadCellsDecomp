@@ -16,6 +16,7 @@ import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import libs.Cooldown.__ClosureCtx_5987;
 import libs.Cooldown.__ClosureCtx_5995;
+
 class Section extends h2d.Flow {
     public static var BIG_SPACER_SIZE: Int = 10;
     public static var SMALL_SPACER_SIZE: Int = 3;
@@ -227,10 +228,8 @@ class Credits extends GameCinematic {
         var customHeadItem1: String = "StaphyHead";
         if ((pr.Game.ME.hero.inventory.hasItem("SpawnLilStaphy") || pr.Game.ME.hero.inventory.hasItem("LilStaphyStab")) && tool.HeadCheckHelper.unlockHead(customHeadItem1)) {
             this.delayer.addS(null, function(): Void {
-
         var input1721 = (customHeadItem1);
         pr.Game.ME.log.head(input1721);
-    
         }, t);
             t += 2;
         }
@@ -238,10 +237,8 @@ class Credits extends GameCinematic {
         var hero3: en.Hero = pr.Game.ME.hero;
         if ((hero3.affects[32].length > 0 || hero3.hasWeaponEquipped("EvilSword") || hero3.hasWeaponEquippedInBackpack("EvilSword")) && tool.HeadCheckHelper.unlockHead(customHeadItem2)) {
             this.delayer.addS(null, function(): Void {
-
         var input2153 = (customHeadItem2);
         pr.Game.ME.log.head(input2153);
-    
         }, t);
             t += 2;
         }
@@ -427,11 +424,9 @@ class Credits extends GameCinematic {
         this.roleDeck.shuffle();
         pr.Game.ME.cd._setCd(583008256, 99999.0 * pr.Game.ME.cd.baseFps, false, null);
         this.onDisposeCb = () -> this.checkForSpeedrun(function(): Void {
-
         pr.Game.ME.user.endMainGame();
         Main.ME.writeSave();
         Main.ME.launchGame(LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode), true, 0.2);
-    
         });
     }
 
@@ -702,19 +697,10 @@ class Credits extends GameCinematic {
         this.cont.addChild(s);
         this.activeSections.push(s);
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return s.alpha; }, function(_setV: Dynamic): Void { s.alpha = cast(_setV, Float); }, cast 0, 1.0, Credits.FADE_TIME * 1000.0);
         this.delayer.addS(null, function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return s.alpha; }, function(this_: Dynamic): Void { s.alpha = cast(this_, Float); }, cast 1, 0.0, Credits.FADE_TIME * 1000.0);
         _tween.end(function() {
@@ -729,7 +715,6 @@ class Credits extends GameCinematic {
             this.waitAndStop = true;
         }
     });
-    
         }, Credits.FADE_TIME + Credits.KEEP_TIME);
         this.lastFadeSection = s;
         this.onResize();
@@ -886,10 +871,4 @@ class Credits extends GameCinematic {
         }
         return s;
     }
-
-
-
-
-
-
 }

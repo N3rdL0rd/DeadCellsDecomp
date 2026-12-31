@@ -3,8 +3,10 @@ package en.ltrap;
 
 import tool.skill.OldSkill;
 import libs.heaps.slib.HSprite;
+
 class BulletBomb extends en.LevelTrap {
     public static var __eclids: Array<Int> = [17203, 41441, 38538];
+
     public var shootSkill: OldSkill;
     @:s public var scount: Int = 0;
     @:s public var baseAng: Float = 0.0;
@@ -167,5 +169,4 @@ class BulletBomb extends en.LevelTrap {
     public override function getEntityCLIDS(): Array<Int> {
         return en.ltrap.BulletBomb.__eclids;
     }
-
 }

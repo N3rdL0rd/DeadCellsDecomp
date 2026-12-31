@@ -8,6 +8,7 @@ class MemoryManagerExtender {
         }
         return 0;
     }
+
     public static function getTextureMemoryUsed(mem: h3d.impl.MemoryManager): Int {
         var usedMemory: Int = 0;
         for (texture in mem.textures) {
@@ -15,5 +16,4 @@ class MemoryManagerExtender {
         }
         return usedMemory;
     }
-
 }

@@ -21,6 +21,7 @@ import ui.LightTip;
 import libs.heaps.GamePad;
 import libs.misc.TType;
 import ui.SummaryBossRuneEffect;
+
 class ToolTipBossRune extends Pkg_ui_Process {
     public var sbr: en.inter.SwitchBossRune;
     public var fb: FlowBox;
@@ -42,10 +43,6 @@ class ToolTipBossRune extends Pkg_ui_Process {
         var tw3: Tweenie = this.tw;
         var fbY: Float = this.fb.y;
         var var71: Float = this.get_pixelScale() * 20.0;
-        
-        
-        
-        
 
         _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
@@ -95,12 +92,6 @@ class ToolTipBossRune extends Pkg_ui_Process {
             if (add != null) {
                 var sbrTw: Tweenie;
                 sbrTw = this.sbr.tw;
-                
-
-                
-                
-
-                
 
                 _tween = sbrTw.create_(function(): Dynamic { return this.oldFb.x; }, function(_setV: Dynamic) {
         var arg0OldFb: FlowBox = this.oldFb;
@@ -432,10 +423,6 @@ class ToolTipBossRune extends Pkg_ui_Process {
             var var907: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             fb5.x = x2 - var907 * (cast(add, Bool) ? 1 : -1);
             var sbrTw2: Tweenie = this.sbr.tw;
-            
-            
-            
-            
 
             _tween = sbrTw2.create_(function(): Dynamic { return this.fb.x; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
@@ -462,6 +449,7 @@ class ToolTipBossRune extends Pkg_ui_Process {
 
 class SwitchBossRune extends en.Interactive {
     public static var __eclids: Array<Int> = [11020, 47977, 38538];
+
     public var controller: tool.Controller.ControllerAccess;
     public var isActivated: Bool = false;
     public var needToDropStick: Bool = true;
@@ -676,21 +664,9 @@ class SwitchBossRune extends en.Interactive {
                     var cTw2: Tweenie;
                     cTw2 = c.tw;
 
-
-
-
-
-
-
                     var _tween = cTw2.create_(function(): Dynamic { return data.speedY; }, function(_setV: Dynamic): Void { data.speedY = cast(_setV, Float); }, cast 6, 10.0, TType.TBurnIn, (duration * 1000 : Float));
                     var cTw3: Tweenie;
                     cTw3 = c.tw;
-
-
-
-
-
-
 
                     var _tween = cTw3.create_(function(): Dynamic { return data.varY; }, function(_setV: Dynamic): Void { data.varY = cast(_setV, Float); }, cast 5, 1.0, null, (duration * 1000 : Float));
                 }
@@ -705,12 +681,6 @@ class SwitchBossRune extends en.Interactive {
                 }
                 var cTw4: Tweenie;
                 cTw4 = c.tw;
-
-
-
-
-
-
 
                 var t = cTw4.create_(function(): Dynamic { return c.root.x; }, function(_setV: Dynamic) {
         var cRoot: h2d.Layers = c.root;
@@ -973,10 +943,6 @@ class SwitchBossRune extends en.Interactive {
         if (var59) {
             var summary2: SummaryBossRuneEffect = this.summary;
             var parentProcessTw: Tweenie = summary2.parentProcess.tw;
-            
-            
-            
-            
 
             parentProcessTw.create_(function(): Dynamic { return summary2.alpha; }, function(var1: Dynamic): Void { summary2.alpha = cast(var1, Float); }, null, 0.0, null, 200.0).onEnd = summary2.destroy;
             this.summary = null;
@@ -1039,5 +1005,4 @@ class SwitchBossRune extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.SwitchBossRune.__eclids;
     }
-
 }

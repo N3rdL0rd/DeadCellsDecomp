@@ -43,6 +43,7 @@ class LevelMap implements hxbit.Serializable {
     public var cellToRoom: Array<Int>;
     public var initDone: Bool = false;
     public var blurredCols: Array<Float>;
+
     public function new(user: User, ldat: Rows.LevelRow2, wid: Int, hei: Int) {
         this.set_infos(ldat);
         var lootInf: Rows.LevelRow2 = (cast this.infos);
@@ -2903,6 +2904,7 @@ class LevelMap implements hxbit.Serializable {
         }
         return true;
     }
+
     public inline function hasCollMask(cx: Int, cy: Int, mask: Int): Bool {
         if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
             return this.collisions[cx + cy * this.wid] & mask != 0;

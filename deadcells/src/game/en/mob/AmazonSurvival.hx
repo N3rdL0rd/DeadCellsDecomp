@@ -672,7 +672,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             }
             var frontDist: Int = Std.int(cast(rtInf.props.distance, Float));
             var frameOneShockWavesDist: Int = Std.int(cast(rtInf.props.triggerDelay, Float));
-        
+
             var delay: Float;
             for (d in 2...(frontDist + 1)) {
                 cx = this.cx + d * shockDir;
@@ -700,7 +700,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 rtDelayer.addS(null, rtWave.bind(rtWaveX,rtWaveY), delay);
             }
             var backDist: Int = Std.int(cast(rtInf.props.distance, Float));
-        
+
             for (d in 2...(backDist + 1)) {
                 cx = this.cx - d * shockDir;
                 var var243: LevelMap = (this._level == null ? null : this._level.map);
@@ -2000,24 +2000,6 @@ class AmazonSurvival extends en.mob.AmazonBase {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.AmazonSurvival.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 class AmazonSurvivalChain extends tool.Chain {

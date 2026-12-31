@@ -5,6 +5,7 @@ import level.LevelMap;
 import ui.HUD;
 import ui.LightTip;
 import libs.data.GetText;
+
 class TwitchDoor extends en.inter.Door {
     @:generated public static var __eclids: Array<Int> = [30160, 30924, 47977, 38538];
 

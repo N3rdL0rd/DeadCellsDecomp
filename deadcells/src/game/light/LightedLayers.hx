@@ -1363,7 +1363,6 @@ class LightedLayers extends h2d.Layers {
         }
         this.depthBuffer = null;
     }
-
 }
 
 class DeferredSprite extends h2d.Object {

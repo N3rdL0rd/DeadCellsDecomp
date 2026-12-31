@@ -2,6 +2,7 @@
 package en.deco.paintings;
 
 import libs.heaps.slib.AnimManager;
+
 class RandomLoopPainting extends en.deco.paintings.AnimatedPaintingBase {
     @:generated public static var __eclids: Array<Int> = [46756, 19924, 56110, 38538];
 

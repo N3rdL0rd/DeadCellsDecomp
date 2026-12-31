@@ -3,6 +3,7 @@ package en.bu;
 
 import level.LevelMap;
 import libs.heaps.slib.HSprite;
+
 class JavelinAmmo extends Entity {
     @:generated public static var __eclids: Array<Int> = [5231, 38538];
 

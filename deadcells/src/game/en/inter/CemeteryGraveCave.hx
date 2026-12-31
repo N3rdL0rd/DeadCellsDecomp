@@ -18,8 +18,10 @@ import tool.Cooldown.__ClosureCtx_9701;
 import tool.Cooldown.__ClosureCtx_9705;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class CemeteryGraveCave extends en.Interactive {
     public static var __eclids: Array<Int> = [40502, 47977, 38538];
+
     public var glow: GlowKey;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
@@ -395,25 +397,4 @@ class CemeteryGraveCave extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.CemeteryGraveCave.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

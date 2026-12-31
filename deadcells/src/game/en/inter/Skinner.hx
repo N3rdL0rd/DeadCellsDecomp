@@ -9,8 +9,10 @@ import Viewport;
 import libs.Cooldown.CdInst;
 import ui.HUD;
 import ui.LightTip;
+
 class Skinner extends en.Interactive {
     public static var __eclids: Array<Int> = [29558, 47977, 38538];
+
     public function new(lvl: pr.Level, cx: Int, cy: Int) {
         super(lvl, cx, cy);
         this.xr = 0.5;
@@ -83,6 +85,4 @@ class Skinner extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return Skinner.__eclids;
     }
-
-
 }

@@ -72,8 +72,6 @@ class FlashLight {
         return e;
     }
 
-
-
     public function dispose(): Void {
         var light2: PointLight = this.light;
         if (light2 != null && light2.parent != null) {

@@ -41,7 +41,6 @@ class TopClockTower extends level.LevelStruct {
                 var10 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var10 = tool.DLC.installMask & 16 != 0;
-        
         }
         if (var10 && cast(this.user.story.getNpcProgress(NpcId.AlucardNpc), Int) > 2) {
             if (!tool.utils.GameUtils.haveVisitedBiome("DookuCastle")) {
@@ -90,7 +89,6 @@ class TopClockTower extends level.LevelStruct {
                 var2 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var2 = tool.DLC.installMask & 16 != 0;
-        
         }
         if (var2 && cast(this.user.story.getNpcProgress(NpcId.AlucardNpc), Int) >= 3) {
             var userStory: tool.StoryManager = this.user.story;

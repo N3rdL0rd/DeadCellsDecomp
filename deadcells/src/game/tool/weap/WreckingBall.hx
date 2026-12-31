@@ -6,6 +6,7 @@ import level.LevelMap;
 import libs.heaps.slib.AnimManager;
 import tool.Cooldown.__ClosureCtx_23283;
 import tool.Cooldown.__ClosureCtx_23287;
+
 class WreckingBall extends tool.Cooldown.Weapon {
     public var chain: tool.Chain;
     public var touchGroundSfx: hxd.res.Sound;
@@ -545,6 +546,4 @@ class WreckingBall extends tool.Cooldown.Weapon {
             }
         }
     }
-
-
 }

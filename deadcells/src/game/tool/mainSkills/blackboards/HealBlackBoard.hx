@@ -16,5 +16,4 @@ class HealBlackBoard extends tool.mainSkills.blackboards.MainSkillBlackBoard {
         }
         return super.get_user().itemMeta.getHealingsCount();
     }
-
 }

@@ -16,6 +16,7 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
     public var targetOuterColor: Int = 2529687;
     public var colorLerpSpeed: Float = 3.0;
     public var glowPower: Float = 1.0;
+
     public function new(dooku: en.mob.boss.DookuBeast, rx: Float, ry: Float) {
         this.dooku = dooku;
         this.rx = rx;
@@ -131,5 +132,4 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
     public function complete(entry: spine.AnimationState.TrackEntry): Void {
         this.dooku.onAnimEnd(entry.animation.name);
     }
-
 }

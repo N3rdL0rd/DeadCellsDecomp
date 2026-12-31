@@ -356,12 +356,4 @@ class AssistMode extends OptionsBase {
         this.initControlLabel();
         super.onResize();
     }
-
-
-
-
-
-
-
-
 }

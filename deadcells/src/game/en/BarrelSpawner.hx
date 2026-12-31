@@ -517,7 +517,6 @@ class BarrelSpawner extends Entity {
         return false;
     }
 
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.BarrelSpawner.__eclids;
     }

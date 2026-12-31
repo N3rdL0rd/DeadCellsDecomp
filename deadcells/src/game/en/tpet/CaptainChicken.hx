@@ -7,6 +7,7 @@ import level.LevelTypes.SpotFlags;
 import level.Platform;
 import level.Room;
 import libs.RandDeck;
+
 class CaptainChicken extends en.TwitchPet {
     public static function getCurrent(): en.tpet.CaptainChicken {
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
@@ -21,6 +22,7 @@ class CaptainChicken extends en.TwitchPet {
         }
         return null;
     }
+
     public static var __eclids: Array<Int> = [26113, 584, 38538];
 
     @:s public var color: Int = 2415519;
@@ -1035,5 +1037,4 @@ class CaptainChicken extends en.TwitchPet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.tpet.CaptainChicken.__eclids;
     }
-
 }

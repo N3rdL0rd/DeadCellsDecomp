@@ -11,6 +11,7 @@ import libs.data.SoundType;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
+
 class DoomBringer extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.DoomBringer {
         var e: en.mob.DoomBringer = new en.mob.DoomBringer(lvl, x, y, dmgTier, lifeTier);
@@ -19,6 +20,7 @@ class DoomBringer extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [45169, 32068, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "DoomBringer", dmgTier, lifeTier);
         this.radius = 15.600000000000001;

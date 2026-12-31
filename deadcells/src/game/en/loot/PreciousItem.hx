@@ -12,6 +12,7 @@ class PreciousItem extends en.Loot {
         e.init();
         return e;
     }
+
     public static var __eclids: Array<Int> = [16024, 35645, 38538];
 
     @:s public var item: tool.InventItem;
@@ -211,5 +212,4 @@ class PreciousItem extends en.Loot {
     public override function getEntityCLIDS(): Array<Int> {
         return en.loot.PreciousItem.__eclids;
     }
-
 }

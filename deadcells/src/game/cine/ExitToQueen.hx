@@ -32,22 +32,14 @@ class ExitToQueen extends GameCinematic {
     }, 0, null);
         }
         this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.blackScreen.alpha; }, function(_setV: Dynamic): Void { this.blackScreen.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseIn, 500.0);
         _tween.end(() -> this.cm.signal("fadeToBlack"));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "fadeToBlack");
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         if (to != null) {
             this.cm.__add(function(): Void {
@@ -64,6 +56,4 @@ class ExitToQueen extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
     }
-
-
 }

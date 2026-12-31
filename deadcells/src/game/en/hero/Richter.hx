@@ -12,12 +12,14 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import shader.ColorBlend;
 import shader.ColorMap;
 import UserStats;
+
 class Richter extends en.Hero {
     public static function create(game: pr.Game): en.hero.Richter {
         var e: en.hero.Richter = new en.hero.Richter(game);
         e.init();
         return e;
     }
+
     public static var __eclids: Array<Int> = [47917, 60929, 38538];
 
     public var wasRunning: Bool = false;
@@ -646,5 +648,4 @@ class Richter extends en.Hero {
     public override function getEntityCLIDS(): Array<Int> {
         return en.hero.Richter.__eclids;
     }
-
 }

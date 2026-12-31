@@ -2,6 +2,7 @@
 package en;
 
 import shader.NormalMap;
+
 class SuspendedWeight extends Entity {
     @:generated public static var __eclids: Array<Int> = [39158, 38538];
 

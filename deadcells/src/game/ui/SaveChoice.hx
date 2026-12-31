@@ -18,6 +18,7 @@ import ui.UIBox;
 import libs.Cooldown;
 import pr.TitleScreen;
 import libs.Cooldown.CdInst;
+
 class SaveChoice extends Process {
     public var ts: TitleScreen;
     public var controller: tool.Controller.ControllerAccess;
@@ -205,21 +206,13 @@ class SaveChoice extends Process {
         fb3.y = y2 - var196;
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function(): Void {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
@@ -286,12 +279,6 @@ class SaveChoice extends Process {
                 if (v02 == null) {
                     throw "Castle - GUI : there is no float value for " + layoutKey;
                 }
-                
-
-                
-                
-
-                
 
                 var _tween: Tween;
                 _tween = tw2.create_(function(): Dynamic { return this.sliderScroller.x; }, function(_setV: Dynamic) {
@@ -306,12 +293,6 @@ class SaveChoice extends Process {
                 if (v03 == null) {
                     throw "Castle - GUI : there is no float value for " + layoutKey;
                 }
-                
-
-                
-                
-
-                
 
                 _tween = tw3.create_(function(): Dynamic { return this.fSave.x; }, function(_setV: Dynamic) {
         var arg0FSave: h2d.Flow = this.fSave;

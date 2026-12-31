@@ -21,8 +21,6 @@ class TentacleDLC3Cine extends GameCinematic {
         this.allowAutoSkipOption = var16 == 1;
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         this.hero.dx = 0.0;
@@ -31,15 +29,11 @@ class TentacleDLC3Cine extends GameCinematic {
         this.heroWalkUntil(this.hero, (this.tentacle.spot + 5) * 24, -1, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("idle", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
@@ -56,8 +50,6 @@ class TentacleDLC3Cine extends GameCinematic {
         audioTmp1.playEventOn((cast loaderTmp1.loadCache("sfx/npc/npc_fisherman_tentacle_loop.wav", hxd.res.Sound) : hxd.res.Sound), this.tentacle, null, null, null).holdWhile(() -> this.tentacle.dx > 0.0, true, 0.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
@@ -73,8 +65,6 @@ class TentacleDLC3Cine extends GameCinematic {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 400, null);
         this.cm.__add(function(): Void {
         this.tentacle.spr.get_anim().play("hey", null, null);
@@ -85,8 +75,6 @@ class TentacleDLC3Cine extends GameCinematic {
         audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/npc/npc_fisherman_tentacle_move1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.tentacle.spr.get_anim().play("give", null, null);
@@ -97,8 +85,6 @@ class TentacleDLC3Cine extends GameCinematic {
         audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/npc/npc_fisherman_tentacle_move2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         if (this.note != null) {
             this.cm.__add(function(): Void {
@@ -117,8 +103,6 @@ class TentacleDLC3Cine extends GameCinematic {
         this.itemsGiven = true;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
         this.tentacle.spr.get_anim().play("leave", null, null).stopOnLastFrame();
@@ -129,8 +113,6 @@ class TentacleDLC3Cine extends GameCinematic {
         audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/npc/npc_fisherman_tentacle_move3.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().stopWithStateAnims();
@@ -171,13 +153,4 @@ class TentacleDLC3Cine extends GameCinematic {
         e.dx = this.tentacle.dir * 0.2;
         e.dy = -0.2;
     }
-
-
-
-
-
-
-
-
-
 }

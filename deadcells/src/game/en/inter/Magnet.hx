@@ -6,6 +6,7 @@ import level.LevelMap;
 
 class Magnet extends en.Interactive {
     public static var __eclids: Array<Int> = [12610, 47977, 38538];
+
     public var infos: Rows.ItemRow2;
     @:s public var item: tool.InventItem;
 

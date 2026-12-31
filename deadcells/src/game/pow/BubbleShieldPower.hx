@@ -10,6 +10,7 @@ import libs.misc.Lib;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class BubbleShieldPower extends Power {
     public static function createCounterBullet(owner: en.Hero, item: tool.InventItem, sourceAtk: tool.atk.AttackData, cBullet: en.Bullet): en.Bullet {
         var var4: Array<Float> = [80.0];
@@ -87,7 +88,6 @@ class BubbleShieldPower extends Power {
         b.pierceCount += 1;
         return b;
     }
-
 
     public var repelGrenadeArea: tool.Area;
     public var parriedSomething: Bool;

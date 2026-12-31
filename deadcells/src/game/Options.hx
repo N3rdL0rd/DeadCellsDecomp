@@ -1987,8 +1987,6 @@ class Options {
                 return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
         }
     }
-
-
 }
 
 class SfxPrioPreset {

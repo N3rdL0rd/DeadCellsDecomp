@@ -8,8 +8,10 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import tool.Cooldown.__ClosureCtx_12672;
+
 class CastleKnight extends en.Mob {
     public static var __eclids: Array<Int> = [41659, 32068, 38538];
+
     public var hitArea: tool.Area;
     public var detectArea: tool.Area;
     @:s public var spin: Float;
@@ -2604,5 +2606,4 @@ class CastleKnight extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.CastleKnight.__eclids;
     }
-
 }

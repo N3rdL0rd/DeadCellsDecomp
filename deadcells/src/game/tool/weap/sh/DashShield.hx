@@ -4,6 +4,7 @@ package tool.weap.sh;
 import level.LevelAudio;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
+
 class DashShield extends tool.weap.BaseShield {
     public var dashingF: Float;
     public var frontArea: tool.Area;

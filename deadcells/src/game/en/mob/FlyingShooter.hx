@@ -9,6 +9,7 @@ import libs.misc.Bresenham;
 
 class FlyingShooter extends en.Mob {
     public static var __eclids: Array<Int> = [9822, 32068, 38538];
+
     @:s public var targetPt: tool.FPoint;
     @:s public var speed: Float;
     @:s public var wSpeed: Float;
@@ -134,7 +135,6 @@ class FlyingShooter extends en.Mob {
                 this._level.fx.shoot(this.get_shootX(), this.get_shootY(), a, 7819992);
         };
     }
-
 
     public override function inDetectArea(e: Entity): Bool {
         var var2: Float;
@@ -352,7 +352,6 @@ class FlyingShooter extends en.Mob {
         }
     }
 
-
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
     }
@@ -360,5 +359,4 @@ class FlyingShooter extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.FlyingShooter.__eclids;
     }
-
 }

@@ -3,8 +3,10 @@ package en.inter.npc;
 
 import level.Room;
 import libs.data.GetText;
+
 class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
     public static var __eclids: Array<Int> = [63310, 15177, 151, 47977, 38538];
+
     public function new(lvl: pr.Level, r: Room) {
         super(lvl, r, true);
         super.autoPlace(r, "trainingKnightBoss", -1);
@@ -127,18 +129,4 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.TrainingKnightBoss.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

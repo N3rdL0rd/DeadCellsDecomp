@@ -17,9 +17,11 @@ import shader.NormalMap;
 import ui.LogManager;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class TwitchChest extends en.Interactive {
     public static var DMG_PER_VOTE: Int = 8;
     public static var __eclids: Array<Int> = [34542, 47977, 38538];
+
     @:s public var isOpen: Bool = false;
     @:s public var items: Array<tool.InventItem>;
     public var rockFront: HSprite;
@@ -944,5 +946,4 @@ class TwitchChest extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.TwitchChest.__eclids;
     }
-
 }

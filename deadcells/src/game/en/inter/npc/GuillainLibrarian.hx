@@ -4,6 +4,7 @@ package en.inter.npc;
 import level.Room;
 import libs.RandDeck;
 import libs.data.GetText;
+
 class GuillainLibrarian extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [12315, 151, 47977, 38538];
 

@@ -963,7 +963,7 @@ class TeleJumpData implements hxbit.Serializable {
     @:s public var jumpTo: tool.FPoint;
     @:s public var jumpRatio: Float;
     @:s public var jumpSpeed: Float;
+
     public function new() {
     }
-
 }

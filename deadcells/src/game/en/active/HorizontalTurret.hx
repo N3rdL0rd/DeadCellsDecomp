@@ -6,6 +6,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class HorizontalTurret extends en.active.Turret {
     @:generated public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.HorizontalTurret {
         var e: en.active.HorizontalTurret = new en.active.HorizontalTurret(h, cx, cy, i);

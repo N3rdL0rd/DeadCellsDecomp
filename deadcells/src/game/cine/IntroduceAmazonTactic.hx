@@ -9,6 +9,7 @@ import libs.misc.Tweenie.Tween;
 import ui.Text;
 import tool.Cooldown.__ClosureCtx_6270;
 import tool.Cooldown.__ClosureCtx_6690;
+
 class IntroduceAmazonTactic extends GameCinematic {
     public var servante: en.mob.AmazonTactic;
     public var hero: en.Hero;
@@ -55,40 +56,24 @@ class IntroduceAmazonTactic extends GameCinematic {
         this.servante.spr.get_anim().play("wait", null, null).loop(null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 500, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.servante, false);
     }, 0, null);
             this.cm.__add(function() {
-        
         var viewport2: Viewport = this.servante._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        
-        
-        
 
         tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-    
         }, null, 1.3, null, 300.0).update(viewport2.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, 400.0);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
             this.cm.__add(function(): Void {
         this.servante.spr.get_anim().play("introduction", null, null);
@@ -106,23 +91,15 @@ class IntroduceAmazonTactic extends GameCinematic {
         this.servante.scream();
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
             this.cm.__add(function(): Void {
         this.hero.lookAt(this.servante);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = game.tw;
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); }, null, 0.0, 600.0);
         _tween.end(nameBossTxt.remove);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, false);
@@ -151,17 +128,11 @@ class IntroduceAmazonTactic extends GameCinematic {
         servanteCd._setF(1040187392, 2.0 * this.servante.cd.baseFps, false);
     }, 0, null);
             this.cm.__add(function() {
-        
         var viewport2: Viewport = this.hero._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        
-        
-        
 
         tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-    
         }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -174,11 +145,4 @@ class IntroduceAmazonTactic extends GameCinematic {
             this.destroyed = true;
         }
     }
-
-
-
-
-
-
-
 }

@@ -13,8 +13,10 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
 import shader.NormalMap;
+
 class VineLadder extends en.Interactive {
     public static var __eclids: Array<Int> = [35400, 47977, 38538];
+
     @:s public var used: Bool = false;
     public var parts: Array<HSprite>;
     @:s public var ladderHei: Int = 0;
@@ -827,5 +829,4 @@ class VineLadder extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.VineLadder.__eclids;
     }
-
 }

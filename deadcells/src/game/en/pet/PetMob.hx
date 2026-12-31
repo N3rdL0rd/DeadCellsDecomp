@@ -21,6 +21,7 @@ class PetMob extends en.Mob {
         }
         return null;
     }
+
     public static function findAll(e: Entity, i: tool.InventItem): Array<en.pet.PetMob> {
         if (e.life <= 0 || e.destroyed) {
             return null;
@@ -143,7 +144,6 @@ class PetMob extends en.Mob {
         }
         return null;
     }
-
 
     public override function initSkills(): Void {
         super.initSkills();
@@ -1075,5 +1075,4 @@ class PetMob extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.pet.PetMob.__eclids;
     }
-
 }

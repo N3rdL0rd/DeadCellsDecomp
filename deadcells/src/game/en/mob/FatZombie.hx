@@ -13,8 +13,10 @@ import libs.misc.Tweenie.Tween;
 import tool.Cooldown.__ClosureCtx_12972;
 import tool.Cooldown.__ClosureCtx_12976;
 import tool.Cooldown.__ClosureCtx_12979;
+
 class FatZombie extends en.Mob {
     public static var __eclids: Array<Int> = [45202, 32068, 38538];
+
     @:s public var atkFrames: Array<Int>;
     @:s public var jumping: Bool;
     public var jumpX: Float;
@@ -940,9 +942,4 @@ class FatZombie extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.FatZombie.__eclids;
     }
-
-
-
-
-
 }

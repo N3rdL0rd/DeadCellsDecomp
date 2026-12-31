@@ -16,6 +16,7 @@ import libs.misc.Bresenham;
 
 class Bomber extends en.Mob {
     public static var __eclids: Array<Int> = [33982, 32068, 38538];
+
     public var diveSkill: tool.skill.OldMobSkill;
     public var diveSkillInfos: Rows.MobSkillRow;
     public var diveSkillArea: tool.Area;
@@ -2598,9 +2599,4 @@ class Bomber extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Bomber.__eclids;
     }
-
-
-
-
-
 }

@@ -276,7 +276,6 @@ class Boot extends hxd.App {
         }
     }
 
-
     public function cancelSlowMo(): Void {
         this.speed = 1.0;
         this.delayer.cancelById("slowMo");
@@ -365,10 +364,4 @@ class Boot extends hxd.App {
         hxd.System.setLoop(realLoop);
         Boot.isInForceRender = false;
     }
-
-
-
-
-
-
 }

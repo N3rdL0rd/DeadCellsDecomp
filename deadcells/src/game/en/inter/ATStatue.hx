@@ -12,6 +12,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.NormalMap;
 import shader.Stone;
+
 class ATStatue extends Entity {
     @:generated public static var __eclids: Array<Int> = [51765, 38538];
 
@@ -357,8 +358,4 @@ class ATStatue extends Entity {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ATStatue.__eclids;
     }
-
-
-
-
 }

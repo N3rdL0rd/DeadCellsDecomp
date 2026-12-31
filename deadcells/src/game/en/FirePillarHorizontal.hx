@@ -5,6 +5,7 @@ import libs.heaps.HParticle;
 
 class FirePillarHorizontal extends en.FirePillar {
     public static var __eclids: Array<Int> = [12570, 19840, 38538];
+
     public var leftLoadFx: HParticle;
     public var rightLoadFx: HParticle;
     public var leftPillarFx: HParticle;

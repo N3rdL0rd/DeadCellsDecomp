@@ -16,6 +16,7 @@ import shader.GlowKey;
 
 class ZDoor extends en.Interactive {
     public static var __eclids: Array<Int> = [3929, 47977, 38538];
+
     @:s public var destMap: LevelMap;
     @:s public var linkId: Int;
     public var arrow: HSprite;
@@ -828,5 +829,4 @@ class ZDoor extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ZDoor.__eclids;
     }
-
 }

@@ -5,6 +5,7 @@ import level.Room;
 import libs.RandDeck;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
+
 class TrainingKnight extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [15177, 151, 47977, 38538];
 
@@ -303,37 +304,4 @@ class TrainingKnight extends en.inter.Npc {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.TrainingKnight.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

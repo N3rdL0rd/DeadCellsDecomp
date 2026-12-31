@@ -64,5 +64,4 @@ class ThrowingAxeWeapon extends tool.Cooldown.Weapon {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         tool.atk.AttackUtils.hit(atk, e);
     }
-
 }

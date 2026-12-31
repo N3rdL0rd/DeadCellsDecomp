@@ -38,5 +38,4 @@ class MobWalk extends tool.mv.MvWalk {
     public override function onStep(): Void {
         this.mob.onHorizontalStep();
     }
-
 }

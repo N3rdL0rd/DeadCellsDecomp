@@ -14,6 +14,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.GlowKey;
 import shader.NormalMap;
+
 class BgDoor extends en.inter.Exit {
     @:generated public static var __eclids: Array<Int> = [20446, 52268, 47977, 38538];
 

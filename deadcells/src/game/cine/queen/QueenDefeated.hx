@@ -4,8 +4,6 @@ package cine.queen;
 import level.LevelMap;
 import libs.data.GetText;
 
-
-
 class QueenDefeated extends GameCinematic {
     public var hero: en.Hero;
     public var queen: en.mob.boss.Queen;
@@ -34,9 +32,7 @@ class QueenDefeated extends GameCinematic {
         }
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-
         queen.spr.get_anim().play("idleDeathLoop", null, null).onEnd(() -> this.cm.signal("anim")).play("deathLoop", 99999, true);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
@@ -45,37 +41,22 @@ class QueenDefeated extends GameCinematic {
         this.cm.__addParallel(function(): Void {
             pr.Game.ME.curLevel.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (queen.cx + queen.xr) * 24.0, (queen.cy + queen.yr) * 24.0 - queen.hei * 0.5, null, null, null);
         }, 1600, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "anim");
         this.cm.__add(function(): Void {
-
         queen.say(dialogEnd, null, null, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 3000, null);
         this.cm.__add(function(): Void {
         queen.closeSay();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
     }, 0, null);
         this.onDisposeCb = _onEnd;
     }
-
-
-
-
-
-
 }

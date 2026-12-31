@@ -15,6 +15,7 @@ import light.LightedLayers;
 import tool.Cooldown.__ClosureCtx_23041;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class QueenRapier extends tool.Cooldown.Weapon {
     public var sbGroupQueenRapierFx: SpriteBatchGroup;
     public var currentFxScroller: LightedLayers;
@@ -620,5 +621,4 @@ class QueenRapier extends tool.Cooldown.Weapon {
         return;
     }, cast(this.itemInf.props.duration, Float));
     }
-
 }

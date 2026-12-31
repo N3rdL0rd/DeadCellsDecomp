@@ -19,6 +19,7 @@ class AdeleScytheGhost extends en.Mob {
         e.init();
         return e;
     }
+
     public static var __eclids: Array<Int> = [62401, 32068, 38538];
 
     public var charge: tool.skill.OldMobSkill;
@@ -440,7 +441,6 @@ class AdeleScytheGhost extends en.Mob {
     };
         this.charge.dynOnChargeComplete = function(): Void { this.explosion.prepare(null); };
         this.charge.dynOnInterrupt = function(r: Float) {
-        
         var var22: ((Float) -> Void);
         if (this.destroyed) {
             return;
@@ -456,10 +456,6 @@ class AdeleScytheGhost extends en.Mob {
         this.frict = 0.3;
         this.hasGravity = false;
         if (this.tw != null && this.spr != null && this.teleportInf != null) {
-            
-            
-            
-
             var _tween: Tween = this.tw.create_(function(): Dynamic { return this.spr.alpha; }, function(_setV: Dynamic): Void { this.spr.alpha = cast(_setV, Float); }, null, 0.0, null, this.teleportInf.charge * 1000.0);
         }
         this.interruptSkills();
@@ -2547,5 +2543,4 @@ class AdeleScytheGhost extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.pet.AdeleScytheGhost.__eclids;
     }
-
 }

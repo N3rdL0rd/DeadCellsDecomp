@@ -5,6 +5,7 @@ import libs.heaps.slib.HSprite;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class SoulOrb extends Entity {
     @:generated public static var __eclids: Array<Int> = [23627, 38538];
 

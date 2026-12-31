@@ -20,6 +20,7 @@ import ui.LogManager;
 class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     public static var FLASK_GLOW_KEY: Int = 255;
     public static var FFOOFF_GLOW_KEY: Int = 16711935;
+
     public static function create(lvl: pr.Level, x: Int, y: Int, k: String, dmgTier: Int, lifeTier: Int, revealImmediatly: Bool): en.mob.AmazonBase {
         var e: en.mob.AmazonBase = new en.mob.AmazonBase(lvl, x, y, k, dmgTier, lifeTier, revealImmediatly);
         e.init();
@@ -27,6 +28,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public static var __eclids: Array<Int> = [31269, 32068, 38538];
+
     @:s public var tpAwayFromHeroBool: Bool = false;
     @:s public var manager: en.AmazonManager;
     @:s public var teleportTo: tool.CPoint;
@@ -614,20 +616,12 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             this.manager.afterImageAmazon.alpha = cast(_setV, Float);
         }, null, 0.0, TType.TLinear, 200.0);
         var managerTw2: Tweenie = this.manager.tw;
-        
-        
-        
-        
 
         _tween = managerTw2.create_(function(): Dynamic { return this.manager.afterImageAmazon.x; }, function(_setV: Dynamic) {
         var managerAfterImageAmazon: HSprite = this.manager.afterImageAmazon;
         managerAfterImageAmazon.x = cast(_setV, Float);
     }, null, this.manager.afterImageAmazon.x + 60.0 * dir, TType.TEaseOut, 200.0);
         var managerTw3: Tweenie = this.manager.tw;
-        
-        
-        
-        
 
         _tween = managerTw3.create_(function(): Dynamic { return this.manager.afterImageAmazon.y; }, function(_setV: Dynamic) {
         var managerAfterImageAmazon: HSprite = this.manager.afterImageAmazon;
@@ -1392,5 +1386,4 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.AmazonBase.__eclids;
     }
-
 }

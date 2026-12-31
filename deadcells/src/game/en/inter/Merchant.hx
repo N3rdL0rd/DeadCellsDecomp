@@ -11,8 +11,10 @@ import libs.data.GetText;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
+
 class Merchant extends en.Interactive {
     public static var __eclids: Array<Int> = [43886, 47977, 38538];
+
     @:s public var type: MerchantType;
     public var headFlip: Bool = false;
     @:s public var panFire: en.inter.MerchantPan;
@@ -1179,5 +1181,4 @@ class Merchant extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.Merchant.__eclids;
     }
-
 }

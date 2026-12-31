@@ -16,6 +16,7 @@ import libs.Cooldown.__ClosureCtx_6297;
 import libs.Cooldown.__ClosureCtx_6303;
 import libs.Cooldown.CdInst;
 import ui.HUD;
+
 class EnterLighthouse extends GameCinematic {
     public var servanteSurvival: en.mob.AmazonSurvival;
     public var servanteTactic: en.mob.AmazonTactic;
@@ -72,39 +73,23 @@ class EnterLighthouse extends GameCinematic {
         HUD.ME.hide(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-        
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        
-        
-        
 
         curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.2, null, 300.0).update(curLevelViewport.updateSizes);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 150, null);
         this.cm.__add(function() {
-        
         var viewport2: Viewport = hero._level.viewport;
-        
-        
-        
 
         viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-    
         }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(lustre, false);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 450, null);
         for (e in (cast pr.Game.ME.curLevel.entitiesByClass.get(30847) : Array<en.inter.door.BossDoor>)) {
             this.cm.__add(function(): Void {
@@ -124,54 +109,29 @@ class EnterLighthouse extends GameCinematic {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.servanteSurvival);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 260, null);
         this.cm.__add(function(): Void {
-
-        
-        
-        
-        
-
         var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
         var spr2: HSprite = lustre.spr;
         spr2.rotation = cast(x_cap, Float);
     }, null, -0.7, TType.TBurnIn, 700.0);
         x[0] = _tween;
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
         x[0].onEnd = function() {
-        
-        
-        
-        
-
         var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
         var spr2: HSprite = lustre.spr;
         spr2.rotation = cast(x_cap, Float);
         }, null, 0.3, TType.TBurnIn, 1100.0);
         x[0] = _tween;
         x[0].onEnd = function() {
-        
-        
-        
-        
-
         var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
         var spr2: HSprite = lustre.spr;
         spr2.rotation = cast(x_cap, Float);
         }, null, -0.15, TType.TBurnIn, 700.0);
         x[0] = _tween;
         x[0].onEnd = function() {
-        
-        
         lustre.enableAllPhysics();
-        
-        
-        
 
         var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
         var spr2: HSprite = lustre.spr;
@@ -180,11 +140,8 @@ class EnterLighthouse extends GameCinematic {
         };
         };
     };
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1865, null);
         this.cm.__add(function(): Void {
         hero.setPosCase(this.entranceRoom.x + playerFinalPos.cx, this.entranceRoom.y + playerFinalPos.cy, null, null);
@@ -199,8 +156,6 @@ class EnterLighthouse extends GameCinematic {
         this.servanteSurvival.spr.get_anim().play("introduction", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
         this.servanteSurvival.didIntroduce = true;
@@ -209,62 +164,33 @@ class EnterLighthouse extends GameCinematic {
         this.servanteSurvival.lookAt(hero);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-        
-        
-        
-        
-
         var _tween: Tween = this.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
-    
         }, 0, null);
         this.cm.__add(function() {
         var var40: CdInst;
         this.cd._setCd(528482304, 5.0 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function() {
-        
-        
-        
-        
-
         var _tween: Tween = this.tw.create_(function(): Dynamic { return this.manager.fireAmbientChannel.volume; }, function(_setV: Dynamic): Void { this.manager.fireAmbientChannel.set_volume(cast(_setV, Float)); }, null, 1.0, null, cast 1000);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 2500, null);
         this.cm.__add(function(): Void {
         this.servanteSurvival.scream();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.manager.fireStarted = true;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-        
-        
-        
-        
-
         (game.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); }, null, 0.0, null, 600.0)).end(nameBossTxt.remove);
-    
         }, 0, null);
         this.cm.__add(function() {
-        
         var viewport2: Viewport = hero._level.viewport;
-        
-        
-        
 
         viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-    
         }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -350,18 +276,4 @@ class EnterLighthouse extends GameCinematic {
             }
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

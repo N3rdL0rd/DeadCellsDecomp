@@ -446,15 +446,12 @@ class MiniMap extends Process {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var26 = new h2d.col.IPoint();
-            
+
             if (line3.pivot.isUsingCoord()) {
-                
                 @:bypassAccessor var26.x = -Std.int(line3.pivot.coordX + realX2);
                 @:bypassAccessor var26.y = -Std.int(line3.pivot.coordY + realY2);
             } else {
-                
                 if (line3.pivot.isUsingFactor()) {
-                    
                     @:bypassAccessor var26.x = -Std.int(realWid2 * line3.pivot.centerFactorX + realX2);
                     @:bypassAccessor var26.y = -Std.int(realHei2 * line3.pivot.centerFactorY + realY2);
                 }
@@ -463,7 +460,7 @@ class MiniMap extends Process {
             var rawTileWidth: Float = line3.rawTile.width;
             var rawTileHeight: Float = line3.rawTile.height;
             var26 = new h2d.col.IPoint();
-            
+
             if (line3.pivot.isUsingCoord()) {
                 @:bypassAccessor var26.x = -Std.int(line3.pivot.coordX);
                 @:bypassAccessor var26.y = -Std.int(line3.pivot.coordY);
@@ -538,7 +535,7 @@ class MiniMap extends Process {
             var zzSmooth3: Null<Bool> = null;
             var zzParent3: h2d.Object = null;
             var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-            
+
             if (zzParent3 != null) {
                 zzParent3.addChild(hSprite);
             }

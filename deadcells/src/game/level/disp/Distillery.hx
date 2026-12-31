@@ -32,6 +32,7 @@ import libs.Cooldown.__ClosureCtx_18536;
 import libs.Cooldown.__ClosureCtx_9109;
 import level.BiomeDisp;
 import libs.heaps.Emitter;
+
 class Distillery extends BiomeDisp {
     public var glowShader: GlowKey;
     public var bgGlowShader: GlowKey;
@@ -1227,13 +1228,4 @@ class Distillery extends BiomeDisp {
         super.onDispose();
         Assets.disposeAtlas(DynamicLoadAtlas.LevelCandle);
     }
-
-
-
-
-
-
-
-
-
 }

@@ -6,8 +6,6 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-
-
 class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
     public var hero: en.Hero;
 
@@ -31,8 +29,6 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.lookAt(npc);
@@ -41,42 +37,30 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(npc, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 100, null);
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_NO_DOOR_CINE_1", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_NO_DOOR_CINE_2", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_CLOCK_NO_DOOR_CINE_3", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
-
         var play2: AnimManager = npc.spr.get_anim().play("alucardMorphBat", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.4;
         }
         play2.onEnd(() -> this.cm.signal("next"));
-
         }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "next");
         this.cm.__add(function() {
         var loop2: AnimManager = npc.spr.get_anim().play("alucardBatFly", null, null).loop(null);
@@ -91,39 +75,25 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
         @:bypassAccessor npc.dir = 1;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 100, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-
-
-
 
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return (npc.cx + npc.xr) * 24.0; }, function(basePosX_cap: Dynamic) {
         var curLevelTw: Float = cast(basePosX_cap, Float);
         npc.setPosPixel(curLevelTw, (npc.cy + npc.yr) * 24.0);
     }, basePosX, (npc.cx + npc.xr) * 24.0 + 700.0, TType.TBurnIn, 6500.0);
-
         }, 0, null);
         this.cm.__add(function(): Void {
-
-
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-
-
-
 
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return (npc.cy + npc.yr) * 24.0; }, function(basePosY_cap: Dynamic) {
         var curLevelTw: Float = cast(basePosY_cap, Float);
         npc.setPosPixel((npc.cx + npc.xr) * 24.0, curLevelTw);
     }, basePosY, (npc.cy + npc.yr) * 24.0 - 500.0, TType.TBurnIn, 6500.0);
-
         }, 0, null);
         this.cm.__add(function(): Void {
         npc.setDepth(Const.DP_FOREGROUND);
@@ -132,15 +102,11 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
         this.closeAllSays();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("what", null, null).onEnd(() -> this.cm.signal("next1"));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "next1");
         this.cm.__add(function(): Void {
         story.counters.set("alucardInClockTowerWithoutDoor", 1);
@@ -159,18 +125,4 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
             pr.Game.ME.curLevel.viewport.track(this.hero, false);
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -14,6 +14,7 @@ import ui.Text;
 import ui.UIBox;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class TextInput extends Process {
     public static var MAX_LENGTH: Int = 20;
 
@@ -163,7 +164,7 @@ class TextInput extends Process {
         var audio: Audio = Audio.ME;
         audio.playUIEvent(this.validSfx, null);
         var onValidate2 = this.onValidate;
-        
+
         onValidate2((this.textInput.text.length > 0 ? this.textInput.text : null));
         this.close();
     }

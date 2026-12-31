@@ -11,8 +11,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class Throne extends en.Interactive {
     public static var __eclids: Array<Int> = [7136, 47977, 38538];
+
     public var fireSpots: Array<tool.CPoint>;
     public var glow: HSprite;
     @:s public var isEndingState: Bool = false;
@@ -136,7 +138,6 @@ class Throne extends en.Interactive {
         super.setGlitch(false);
         super.removeAllAffects(28);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-            
             e.bump((e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * 0.9, -0.1, null);
             e.setAffectS(8, 1.0);
             e.spr.get_anim().stopWithStateAnims();
@@ -361,5 +362,4 @@ class Throne extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.Throne.__eclids;
     }
-
 }

@@ -12,8 +12,10 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import level.LevelAudio.Event;
+
 class PurpleElevatorButton extends en.Interactive {
     public static var __eclids: Array<Int> = [5048, 47977, 38538];
+
     @:s public var isActivated(default, set): Bool = false;
     public var elevatorTarget: en.inter.elevator.PurpleElevator;
 
@@ -121,5 +123,4 @@ class PurpleElevatorButton extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return PurpleElevatorButton.__eclids;
     }
-
 }

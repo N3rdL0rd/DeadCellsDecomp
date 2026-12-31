@@ -3,6 +3,7 @@ package tool.weap.dual;
 
 import level.LevelMap;
 import level.Platform;
+
 class LanternMelee extends tool.Cooldown.Weapon {
     public var markedEnemies: Array<Entity>;
 

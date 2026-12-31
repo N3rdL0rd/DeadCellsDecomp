@@ -15,6 +15,7 @@ class GoldOre extends en.Loot {
         e.init();
         return e;
     }
+
     public static var __eclids: Array<Int> = [19532, 35645, 38538];
 
     @:s public var value: Int;
@@ -105,5 +106,4 @@ class GoldOre extends en.Loot {
     public override function getEntityCLIDS(): Array<Int> {
         return en.loot.GoldOre.__eclids;
     }
-
 }

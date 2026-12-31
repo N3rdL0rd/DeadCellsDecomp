@@ -170,20 +170,12 @@ class ScoringInfo extends Process {
             this.destroyed = true;
         } else {
             var tw2: Tweenie = this.tw;
-            
-            
-            
-            
 
             var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.root.y; }, function(_setV: Dynamic) {
         var arg0Root: h2d.Layers = this.root;
         arg0Root.y = cast(_setV, Float);
     }, null, this.root.y - 20.0, cast 1000);
             var tw3: Tweenie = this.tw;
-            
-            
-            
-            
 
             _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, null, 0.0, cast 1000);
             _tween.end(this.destroy);
@@ -208,13 +200,6 @@ class ScoringInfo extends Process {
                 wrapperX = this.wrapper.x;
                 var bounds: h2d.col.Bounds;
                 bounds = this.leftPart.getBounds(null, null);
-                
-
-                
-                
-                
-
-                
 
                 _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.wrapper.x; }, function(_setV: Dynamic) {
         var arg0Wrapper: h2d.Object = this.wrapper;
@@ -239,13 +224,6 @@ class ScoringInfo extends Process {
                 wrapperX2 = this.wrapper.x;
                 var bounds2: h2d.col.Bounds;
                 bounds2 = this.leftPart.getBounds(null, null);
-                
-
-                
-                
-                
-
-                
 
                 _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.wrapper.x; }, function(_setV: Dynamic) {
         var arg0Wrapper: h2d.Object = this.wrapper;

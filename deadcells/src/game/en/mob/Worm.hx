@@ -12,8 +12,10 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.__ClosureCtx_14377;
+
 class Worm extends en.Mob {
     public static var __eclids: Array<Int> = [18959, 32068, 38538];
+
     @:s public var oldDir: Int;
     public var volte: Float;
     public var crawl: Float = 0.0;
@@ -1133,5 +1135,4 @@ class Worm extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Worm.__eclids;
     }
-
 }

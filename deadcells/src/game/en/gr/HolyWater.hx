@@ -14,6 +14,7 @@ import level.Platform;
 import libs.heaps.slib.AnimManager;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class HolyRain extends Entity {
     @:generated public static var __eclids: Array<Int> = [47622, 38538];
 
@@ -85,7 +86,7 @@ class HolyRain extends Entity {
 
     public override function init(): Void {
         var var9: String;
-        
+
         var var38: ((Float) -> Void);
         super.init();
         var item3: tool.InventItem = this.item;
@@ -130,9 +131,6 @@ class HolyRain extends Entity {
             var parent3: Entity = this.parent;
             this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos((parent2.cx + parent2.xr) * 24.0, (parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5 - 192.0);
             var tw2: Tweenie = this._level.tw;
-            
-            
-            
 
             var _tween: Tween = tw2.create_(function(): Dynamic { return this._level.scroller.lightningAmount; }, function(_setV: Dynamic): Void { this._level.scroller.lightningAmount = cast(_setV, Float); }, cast 1, 0.0, TType.TEaseIn, 1000.0);
         }
@@ -856,5 +854,4 @@ class HolyWater extends en.gr.GrenadeSkill {
         }
     });
     }
-
 }

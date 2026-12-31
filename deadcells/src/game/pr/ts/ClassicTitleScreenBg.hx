@@ -14,6 +14,7 @@ import libs.Cooldown.__ClosureCtx_20547;
 import libs.Cooldown.__ClosureCtx_20550;
 import libs.Cooldown.__ClosureCtx_20553;
 import libs.Cooldown.CdInst;
+
 class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
     public var boat: HSprite;
     public var reflection: HSprite;
@@ -568,7 +569,6 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         var dx: Float = dir * (5.0 + (Math.random() * 2.0)) * spd;
         var dy: Float = -(dx < 0.0 ? -dx : dx) * vy * (0.9 + Math.random() * 0.20000000000000007) * spd;
         super.createChildProcess(function(e_p: Process): Void {
-
         var var25: h2d.col.IPoint;
         var var33: Bool;
         var var2: HSprite = e;
@@ -631,7 +631,6 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         if (var33) {
             e_p.destroyed = true;
         }
-    
         }, function(p: Process) {
         if (e != null && e.parent != null) {
             e.parent.removeChild(e);
@@ -1292,7 +1291,4 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             this.dustParticlesFX(16740671, 1.0, 16033814, 0.7);
         }
     }
-
-
-
 }

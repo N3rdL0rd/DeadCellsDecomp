@@ -4,6 +4,7 @@ package en.gr;
 import libs.data.GetText;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class Pokebomb extends en.gr.GrenadeSkill {
     @:generated public static var __eclids: Array<Int> = [37682, 27854, 27931, 38538];
 

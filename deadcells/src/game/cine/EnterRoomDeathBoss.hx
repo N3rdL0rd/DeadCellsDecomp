@@ -14,11 +14,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
 
-
-
-
-
-
 class EnterRoomDeathBoss extends GameCinematic {
     public function new(hero: en.Hero) {
         super();
@@ -135,8 +130,6 @@ class EnterRoomDeathBoss extends GameCinematic {
         HUD.ME.hide(null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 500, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(moveDestX * 24, moveDestY * 24, null);
@@ -144,7 +137,6 @@ class EnterRoomDeathBoss extends GameCinematic {
             if (bossDoors.length > 0) {
                 for (e2 in bossDoors) {
                     this.cm.__add(function(): Void {
-
         e2.closeAndLock(function() {
         if (e2.isMain) {
             pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
@@ -152,13 +144,10 @@ class EnterRoomDeathBoss extends GameCinematic {
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
         }
     });
-    
         }, 0, null);
                 }
             }
             this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
             this.cm.__add(() -> {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -170,29 +159,19 @@ class EnterRoomDeathBoss extends GameCinematic {
         shadowSprBack.set_visible(true);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-        
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return shadowSprBack.x; }, function(this_: Dynamic) {
         shadowSprBack.x = cast(this_, Float);
     }, null, curLevelViewport.realX - curLevelViewport.wid * 0.5 - 240.0, 600.0);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 300, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(0.7, 0.7, 1.0);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
             this.cm.__add(function() {
         if (shadowSprBack != null && shadowSprBack.parent != null) {
@@ -209,29 +188,19 @@ class EnterRoomDeathBoss extends GameCinematic {
         shadowSprFront.set_visible(true);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-        
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return shadowSprFront.x; }, function(this_: Dynamic) {
         shadowSprFront.x = cast(this_, Float);
     }, null, curLevelViewport.realX + curLevelViewport.wid * 0.5 + 240.0, 750.0);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 300, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(1.5, 1.5, 0.7);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
             this.cm.__add(function() {
         if (shadowSprFront != null && shadowSprFront.parent != null) {
@@ -239,13 +208,11 @@ class EnterRoomDeathBoss extends GameCinematic {
         }
     }, 0, null);
             this.cm.__add(function(): Void {
-
         boss.get_mvFly().onTargetReached = function() {
         boss.setPosPixel(moveDestX * 24, (boss.cy + boss.yr) * 24.0);
         boss.resetMove();
         this.cm.signal("targetReached");
     };
-    
         }, 0, null);
             this.cm.__add(function(): Void {
         boss.move.goto(moveDestX, boss.cy);
@@ -257,26 +224,16 @@ class EnterRoomDeathBoss extends GameCinematic {
         boss.spr.get_anim().play("walk", null, null).loop(null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 0, "targetReached");
             this.cm.__add(function(): Void {
-
-    
         }, 100, null);
             this.cm.__add(function(): Void {
         boss.spr.get_anim().play("taunt_start", null, null).play("taunt_loop", 99999, true);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, 400.0);
-    
         }, 0, null);
             if (boss._infos == null) {
                 boss._infos = Data.mob.byId.get(boss.type);
@@ -295,21 +252,15 @@ class EnterRoomDeathBoss extends GameCinematic {
     }, 0, null);
             }
             this.cm.__add(function(): Void {
-
-    
         }, 500, null);
             if (game.isScoring()) {
                 this.cm.__add(function(): Void {
-
-    
         }, 500, null);
                 this.cm.__add(function(): Void {
         this.triggerEliteScoring();
     }, 0, null);
             }
             this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
             for (e1 in forceFields) {
                 this.cm.__add(function(): Void {
@@ -317,8 +268,6 @@ class EnterRoomDeathBoss extends GameCinematic {
     }, 0, null);
             }
             this.cm.__add(function(): Void {
-
-    
         }, 500, null);
             this.cm.__add(function(): Void {
         hero.lookAt(boss);
@@ -327,16 +276,10 @@ class EnterRoomDeathBoss extends GameCinematic {
         boss.spr.get_anim().stopWithStateAnims();
     }, 0, null);
             this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = game.tw;
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return nameBossTxt.alpha; }, function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); }, null, 0.0, 600.0);
         _tween.end(nameBossTxt.remove);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, false);
@@ -351,16 +294,10 @@ class EnterRoomDeathBoss extends GameCinematic {
         boss.unlockAi();
     }, 0, null);
             this.cm.__add(function() {
-        
         var viewport2: Viewport = boss._level.viewport;
-        
-        
-        
 
         viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-    
         }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -379,23 +316,4 @@ class EnterRoomDeathBoss extends GameCinematic {
             }
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

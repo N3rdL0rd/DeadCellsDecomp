@@ -7,6 +7,7 @@ import level.Platform;
 import libs.data.GetText;
 import libs.heaps.GamePad;
 import libs.heaps.slib.AnimManager;
+
 class DodgeRoll extends tool.mainSkills.Dodge {
     public var stopDodgeOnCliff: Bool = false;
     @:s public var dodgeCancelCpt: Float = 0.0;
@@ -721,6 +722,4 @@ class DodgeRoll extends tool.mainSkills.Dodge {
     public override function canBreakTiles(): Bool {
         return super.isActive() && 1.0 - this.cd._getRatio(721420288) < 0.8;
     }
-
-
 }

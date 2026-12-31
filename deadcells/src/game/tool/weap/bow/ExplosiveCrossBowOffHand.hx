@@ -2,6 +2,7 @@
 package tool.weap.bow;
 
 import level.Platform;
+
 class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);

@@ -7,8 +7,10 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import tool.Cooldown.__ClosureCtx_14171;
+
 class Spinner extends en.Mob {
     public static var __eclids: Array<Int> = [52410, 32068, 38538];
+
     public var hitArea: tool.Area;
     @:s public var spin: Float;
     public var spinning: Bool;
@@ -650,5 +652,4 @@ class Spinner extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Spinner.__eclids;
     }
-
 }

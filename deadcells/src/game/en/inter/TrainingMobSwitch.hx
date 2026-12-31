@@ -13,6 +13,7 @@ import libs.heaps.slib.SpritePivot;
 
 class TrainingMobSwitch extends en.Interactive {
     public static var __eclids: Array<Int> = [43840, 47977, 38538];
+
     @:s public var isActivated: Bool;
     public var hasLinkedSpawners: Bool = false;
     public var linkedSpawners: Array<en.inter.TrainingMobSpawnerStatue> = ([] : Array<en.inter.TrainingMobSpawnerStatue>);
@@ -100,5 +101,4 @@ class TrainingMobSwitch extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.TrainingMobSwitch.__eclids;
     }
-
 }

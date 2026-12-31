@@ -6,6 +6,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class PreciseBow extends tool.weap.BaseBow {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);

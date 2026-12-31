@@ -11,8 +11,10 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import tool.Cooldown.__ClosureCtx_10465;
 import tool.Cooldown.__ClosureCtx_10467;
+
 class ScoringDoor extends en.Interactive {
     public static var __eclids: Array<Int> = [50700, 47977, 38538];
+
     public var glowDoor: HSprite;
     public var leftTriangle: HSprite;
     public var rightTriangle: HSprite;
@@ -401,10 +403,6 @@ class ScoringDoor extends en.Interactive {
     }, 0, null);
             gc.cm.__add(function(): Void {
             var tw2: Tweenie = this.tw;
-        
-        
-        
-        
 
             var _tween: Tween = tw2.create_(function(): Dynamic { return this.leftDoor.scaleX; }, function(this_: Dynamic) {
             var leftDoor2: HSprite = this.leftDoor;
@@ -858,26 +856,4 @@ class ScoringDoor extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ScoringDoor.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

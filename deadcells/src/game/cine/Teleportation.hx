@@ -155,6 +155,4 @@ class Teleportation extends GameCinematic {
         this.destroyed = true;
         return true;
     }
-
-
 }

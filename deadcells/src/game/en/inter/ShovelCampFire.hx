@@ -13,6 +13,7 @@ import shader.GradientHiLo;
 
 class ShovelCampFire extends en.Interactive {
     public static var __eclids: Array<Int> = [61907, 47977, 38538];
+
     @:s public var activated: Bool = false;
     public var fire: HSprite;
     public var fireSfx: hxd.snd.Channel;
@@ -217,5 +218,4 @@ class ShovelCampFire extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ShovelCampFire.__eclids;
     }
-
 }

@@ -127,7 +127,6 @@ class Ossuary extends level.LevelStruct {
                 var249 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var249 = tool.DLC.installMask & 16 != 0;
-        
         }
         if (var249 && cast(story.getNpcProgress(NpcId.AlucardNpc), Int) >= 2) {
             var parentNode: RoomNode = super.getId("mainExit").parent;

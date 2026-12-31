@@ -7,6 +7,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class DookuHead extends Entity {
     @:generated public static var __eclids: Array<Int> = [48347, 38538];
 

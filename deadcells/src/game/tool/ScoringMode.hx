@@ -8,6 +8,7 @@ import libs.Cooldown;
 import ui.ModalPopUp;
 import libs.Cooldown.CdInst;
 import ui.EndScoreMode;
+
 class ScoringMode {
     public var game: pr.Game;
     public var exploScore: VarSecure;

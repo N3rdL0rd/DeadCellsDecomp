@@ -8,8 +8,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class CollectorBomb extends en.Grenade {
     public static var __eclids: Array<Int> = [17578, 27931, 38538];
+
     public var glow: HSprite;
     @:s public var collector: en.mob.boss.Collector;
     @:s public var distGround: Float;
@@ -533,5 +535,4 @@ class CollectorBomb extends en.Grenade {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.collector.CollectorBomb.__eclids;
     }
-
 }

@@ -16,6 +16,7 @@ enum __ClosureCtx_9109 {
 
 class TriggerTorch extends en.Deco {
     public static var __eclids: Array<Int> = [53202, 56110, 38538];
+
     @:s public var activated: Bool = false;
     @:s public var haveBack: Bool = false;
     public var audioChannel: hxd.snd.Channel;
@@ -604,5 +605,4 @@ class TriggerTorch extends en.Deco {
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.TriggerTorch.__eclids;
     }
-
 }

@@ -7,6 +7,7 @@ import libs.heaps.slib.HSpriteBE;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.NormalMap;
+
 class RoofJail extends en.deco.Pendulum {
     @:generated public static var __eclids: Array<Int> = [9654, 23585, 56110, 38538];
 

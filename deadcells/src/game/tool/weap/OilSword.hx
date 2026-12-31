@@ -2,6 +2,7 @@
 package tool.weap;
 
 import level.Platform;
+
 class OilSword extends tool.Cooldown.Weapon {
     public var wasHot: Bool;
 

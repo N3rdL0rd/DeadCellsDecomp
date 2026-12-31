@@ -5,8 +5,10 @@ import level.LevelMap;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
+
 class LavaGiant extends en.LevelTrap {
     public static var __eclids: Array<Int> = [9836, 41441, 38538];
+
     @:s public var cwid: Int;
     @:s public var chei: Int;
     @:s public var overflowTarget: Int;
@@ -306,5 +308,4 @@ class LavaGiant extends en.LevelTrap {
     public override function getEntityCLIDS(): Array<Int> {
         return en.ltrap.LavaGiant.__eclids;
     }
-
 }

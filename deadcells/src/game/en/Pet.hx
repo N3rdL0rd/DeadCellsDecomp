@@ -7,6 +7,7 @@ import ui.LightTip;
 import libs.data.GetText;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import tool.Cooldown.Weapon;
+
 class Pet extends Entity {
     public static function find(e: Entity, i: tool.InventItem): en.Pet {
         if (e.life <= 0 || e.destroyed) {
@@ -20,6 +21,7 @@ class Pet extends Entity {
         }
         return null;
     }
+
     public static function tryToBuff(e: Entity, i: tool.InventItem): Null<Bool> {
         var pe: en.Pet = en.Pet.find(e, i);
         if (pe == null) {
@@ -158,7 +160,6 @@ class Pet extends Entity {
         if (this.cd != null) {
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(486539264, sec * this.cd.baseFps, false);
-
         }
     }
 

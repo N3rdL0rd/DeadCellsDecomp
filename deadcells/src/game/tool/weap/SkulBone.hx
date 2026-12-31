@@ -3,6 +3,7 @@ package tool.weap;
 
 import level.Platform;
 import libs.heaps.slib.AnimManager;
+
 class SkulBone extends tool.Cooldown.Weapon {
     public var secondAttackHit: Bool;
     public var curWhirlwindAttackCounter: Int;
@@ -288,6 +289,4 @@ class SkulBone extends tool.Cooldown.Weapon {
         curSkill.chargeMaxF += secToFrames2;
         curSkill.chargeF += secToFrames2;
     }
-
-
 }

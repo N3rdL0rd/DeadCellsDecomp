@@ -22,6 +22,7 @@ import ui.hud.Skill;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import libs.Cooldown.__ClosureCtx_23992;
+
 class ForgeUnderground extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var fb: FlowBox;
@@ -164,28 +165,15 @@ class ForgeUnderground extends Process {
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
 
-
-
-
-
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-
-
-
         var arg0Tw: Tweenie = this.tw;
-
-
-
 
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fCount.alpha; }, function(_setV: Dynamic): Void { this.fCount.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
         var arg0Tw2: Tweenie = this.tw;
-
-
-
 
         _tween = Tweenie.inlineL357(arg0Tw2, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
@@ -1018,7 +1006,6 @@ class ForgeUnderground extends Process {
         var properties: h2d.Flow.FlowProperties = this.fb.getProperties(this.subText);
         properties.paddingTop = this.fb.getProperties(this.subText).paddingBottom = var264;
         {
-
             var line3: HSprite = this.line;
             var fbMinWidth: Null<Int> = this.fb.minWidth;
 
@@ -1366,28 +1353,10 @@ class ForgeUnderground extends Process {
             var var1835: Bool = controller13.isPressed(16);
             if (var1835) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
-                
-
-                
-                
-
-                
 
                 this.tw.create_(function(): Dynamic { return this.fCount.alpha; }, function(var1: Dynamic): Void { this.fCount.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
-                
-
-                
-                
-
-                
 
                 this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
-                
-
-                
-                
-
-                
 
                 this.tw.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
@@ -1422,6 +1391,4 @@ class ForgeUnderground extends Process {
         var var39: Float = 0.2 * Math.cos(var33 * cast(v02, Float));
         this.cursor.alpha = 0.8 + var39;
     }
-
-
 }

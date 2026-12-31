@@ -95,5 +95,4 @@ class OpenChest extends tool.Cooldown.TwitchVote {
         }
         super.dispose();
     }
-
 }

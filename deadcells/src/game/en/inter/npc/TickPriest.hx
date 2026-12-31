@@ -6,6 +6,7 @@ import level.LevelTypes.Marker;
 import level.Room;
 import libs.RandDeck;
 import libs.data.GetText;
+
 class TickPriest extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [38784, 151, 47977, 38538];
 

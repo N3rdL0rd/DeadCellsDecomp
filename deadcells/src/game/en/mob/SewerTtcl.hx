@@ -91,7 +91,6 @@ class SewerTtcl extends en.Mob {
         return new tool.CPoint(cx, cy);
     }
 
-
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.SewerTtcl {
         var e: en.mob.SewerTtcl = new en.mob.SewerTtcl(lvl, x, y, dmgTier, lifeTier);
         e.init();
@@ -139,6 +138,7 @@ class SewerTtcl extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [42996, 32068, 38538];
+
     public function set_isInGround(v: Bool): Bool {
         var _tween: Tween;
         if (v) {
@@ -586,13 +586,6 @@ class SewerTtcl extends en.Mob {
                     this.fxSweepVisible = true;
                     var tw2: Tweenie;
                     tw2 = this.tw;
-                    
-
-                    
-                    
-                    
-
-                    
 
                     tw2.create_(function(): Dynamic { return this.fxSweep.alpha; }, function(var1: Dynamic): Void { this.fxSweep.alpha = cast(var1, Float); }, null, 0.5, null, 200.0);
                 }
@@ -601,13 +594,6 @@ class SewerTtcl extends en.Mob {
                     this.fxSweepVisible = false;
                     var tw3: Tweenie;
                     tw3 = this.tw;
-                    
-
-                    
-                    
-                    
-
-                    
 
                     tw3.create_(function(): Dynamic { return this.fxSweep.alpha; }, function(var1: Dynamic): Void { this.fxSweep.alpha = cast(var1, Float); }, null, 0.0, null, 200.0);
                 }
@@ -757,7 +743,6 @@ class SewerTtcl extends en.Mob {
         this.sprScaleY = (this.isInGround ? 0.0 : 0.75);
         return this.bLevel;
     }
-
 
     public function getSpeedAnim(): Float {
         var bLevel2: Int = this.bLevel;
@@ -915,5 +900,4 @@ class SewerTtcl extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.SewerTtcl.__eclids;
     }
-
 }

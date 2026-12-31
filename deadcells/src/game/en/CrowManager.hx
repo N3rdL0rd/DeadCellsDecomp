@@ -3,6 +3,7 @@ package en;
 
 import level.Platform;
 import level.Room;
+
 class CrowManager extends Entity {
     public static var xSpawnPadding: Int = 150;
     public static var ySpawnPadding: Int = 150;

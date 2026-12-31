@@ -47,6 +47,7 @@ import libs.Cooldown;
 import Viewport;
 import libs.Cooldown.CdInst;
 import libs.heaps.Emitter;
+
 class Lighthouse extends DynamicBiomeDisp {
     public var waterBounds: h2d.col.Bounds;
     public var reflectY: Float;
@@ -951,19 +952,11 @@ class Lighthouse extends DynamicBiomeDisp {
         this.smogGradientStarted = true;
         this.smogGradientSB.alpha = 0.0;
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-        
+
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.smogGradientSB.alpha; }, function(_setV: Dynamic): Void { this.smogGradientSB.alpha = cast(_setV, Float); }, null, this.smogGradientMaxAlpha * (this.manager.smogGradientInBossFightMode ? this.smogGradiengBossRoomAlpha : 1.0), TType.TEaseIn, 1500.0);
         this.smogGradientFrontSB.alpha = 0.0;
         var tw3: Tweenie = this.tw;
-        
-        
-        
-        
-        
+
         _tween = tw3.create_(function(): Dynamic { return this.smogGradientFrontSB.alpha; }, function(_setV: Dynamic): Void { this.smogGradientFrontSB.alpha = cast(_setV, Float); }, null, this.smogGradientFrontMaxAlpha, TType.TEaseIn, 1500.0);
     }
 
@@ -2287,12 +2280,6 @@ class Lighthouse extends DynamicBiomeDisp {
                     var levelTw: Tweenie;
                     levelTw = this.level.tw;
 
-
-
-
-
-
-
                     var _tween: Tween;
                     _tween = levelTw.create_(function(): Dynamic { return e.rotation; }, function(_setV: Dynamic): Void { e.rotation = cast(_setV, Float); }, null, Math.PI / 2.75 * (-1 + Std.random(3)), TType.TElasticEnd, 400.0);
                 }
@@ -2443,6 +2430,4 @@ class Lighthouse extends DynamicBiomeDisp {
         }
         return var33 & 1 != 0;
     }
-
-
 }

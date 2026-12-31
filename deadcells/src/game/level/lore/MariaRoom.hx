@@ -4,6 +4,7 @@ package level.lore;
 import level.LoreManager;
 import level.Room;
 import libs.heaps.slib.HSprite;
+
 class MariaRoom extends LoreManager {
     @:s public var catExam: en.inter.Examinable;
 
@@ -59,5 +60,4 @@ class MariaRoom extends LoreManager {
             }
         }
     }
-
 }

@@ -4,7 +4,6 @@ package cine.dlcp;
 import ui.Pointer;
 import libs.heaps.slib.AnimManager;
 
-
 class EncounterAlucard extends GameCinematic {
     public var hero: en.Hero;
 
@@ -25,14 +24,10 @@ class EncounterAlucard extends GameCinematic {
         this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var hero2: en.Hero = this.hero;
         this.heroWalkUntil(this.hero, npc.cx * 24, cast((npc == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)), Int), (null : (Void -> Void)));
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
@@ -43,27 +38,21 @@ class EncounterAlucard extends GameCinematic {
             this.hero.lookAt(npc);
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 600, null);
         this.cm.__add(function(): Void {
         this.heroPlayAnim(this.hero, "knocking");
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "heroAnim");
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(npc, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var play2: AnimManager = npc.coffin.spr.get_anim().play("ukood_coffin", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.5;
         }
         play2.onEnd(() -> this.cm.signal("next"));
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
@@ -81,12 +70,8 @@ class EncounterAlucard extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeS(1.0, 1.0, 0.2);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "next");
         this.cm.__add(function(): Void {
-
-    
         }, 600, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().stopWithStateAnims();
@@ -95,34 +80,25 @@ class EncounterAlucard extends GameCinematic {
         npc.spr.get_anim().play("alucardWake", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 800, null);
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_1", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
         this.closeAllSays();
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var play2: AnimManager = npc.spr.get_anim().play("alucardCoffinTPStart", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.25;
         }
         play2.onEnd(() -> this.cm.signal("next1"));
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
         var var4: Int;
         var hero2: en.Hero = this.hero;
         if (hero2 == null) {
@@ -136,14 +112,11 @@ class EncounterAlucard extends GameCinematic {
             npc.onDirChange(var22);
         }
         @:bypassAccessor npc.dir = var22;
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         npc.cy += 3;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "next1");
         this.cm.__add(function(): Void {
         var audioTmp2 = pr.Game.ME.curLevel.lAudio;
@@ -151,13 +124,11 @@ class EncounterAlucard extends GameCinematic {
         audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/rtc_alucard_coffin_close.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var play2: AnimManager = npc.spr.get_anim().play("alucardCoffinTP", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.4;
         }
         play2.onEnd(() -> this.cm.signal("next2"));
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 0.1);
@@ -166,8 +137,6 @@ class EncounterAlucard extends GameCinematic {
         pr.Game.ME.curLevel.fx.landHeavy((npc.cx + npc.xr) * 24.0, (npc.cy + npc.yr) * 24.0, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "next2");
         this.cm.__add(function(): Void {
         npc.spr.get_anim().stopWithStateAnims();
@@ -179,43 +148,31 @@ class EncounterAlucard extends GameCinematic {
         npc.coffin.startDisappearing();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 4500, null);
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_2", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_3", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_4", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_5", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_INTRO_CINE_6", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         var audioTmp3 = pr.Game.ME.curLevel.lAudio;
@@ -253,25 +210,4 @@ class EncounterAlucard extends GameCinematic {
             pr.Game.ME.curLevel.viewport.track(this.hero, false);
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

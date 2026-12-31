@@ -4,6 +4,7 @@ package level.lore;
 import level.LoreManager;
 import level.Room;
 import critter.Rat;
+
 class CellMap1 extends LoreManager {
     public var _pile: tool.CPoint;
 

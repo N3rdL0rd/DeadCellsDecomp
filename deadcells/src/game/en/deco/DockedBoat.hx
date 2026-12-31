@@ -5,6 +5,7 @@ import shader.Reflected;
 
 class DockedBoat extends en.Deco {
     public static var __eclids: Array<Int> = [54204, 56110, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int, xr: Float, yr: Float) {
         super(lvl, x, y);
         this.xr = xr;

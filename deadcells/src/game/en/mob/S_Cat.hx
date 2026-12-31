@@ -14,6 +14,7 @@ import tool.Cooldown.__ClosureCtx_13761;
 import tool.Cooldown.__ClosureCtx_13763;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class S_Cat extends en.pet.PetMob {
     public static var heroHasCatAttached: Bool;
     @:generated public static var __eclids: Array<Int> = [39194, 35936, 32068, 38538];
@@ -2753,9 +2754,4 @@ class S_Cat extends en.pet.PetMob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.S_Cat.__eclids;
     }
-
-
-
-
-
 }

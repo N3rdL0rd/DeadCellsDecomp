@@ -5,8 +5,10 @@ import level.MerchantType;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import light.PointLight;
 import shader.GlowKey;
+
 class ShopStall extends en.Deco {
     public static var __eclids: Array<Int> = [3732, 56110, 38538];
+
     @:s public var type: MerchantType;
     public var lights: Array<tool.EntityLight>;
     public var lightFlickers: Array<Null<Bool>>;
@@ -162,5 +164,4 @@ class ShopStall extends en.Deco {
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.ShopStall.__eclids;
     }
-
 }

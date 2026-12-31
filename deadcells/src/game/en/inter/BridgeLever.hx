@@ -16,8 +16,10 @@ import libs.Cooldown;
 import Viewport;
 import libs.Cooldown.CdInst;
 import ui.LightTip;
+
 class BridgeLever extends en.Interactive {
     public static var __eclids: Array<Int> = [53248, 47977, 38538];
+
     @:s public var bridge: en.inter.PurpleBridge;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int) {
@@ -236,10 +238,4 @@ class BridgeLever extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return BridgeLever.__eclids;
     }
-
-
-
-
-
-
 }

@@ -17,8 +17,6 @@ class FlyingSwordJealous extends GameCinematic {
         this.hero.spr.get_anim().play("what", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
@@ -30,8 +28,6 @@ class FlyingSwordJealous extends GameCinematic {
         this.hero.spr.get_anim().play("interact", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 800, null);
         this.cm.__add(function(): Void {
         this.hero.lookAt(sword);
@@ -43,8 +39,6 @@ class FlyingSwordJealous extends GameCinematic {
         this.hero.spr.get_anim().stopWithStateAnims();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 800, null);
         this.cm.__add(function(): Void {
         this.hero.lookAt(sword);
@@ -53,8 +47,6 @@ class FlyingSwordJealous extends GameCinematic {
         this.hero.spr.get_anim().play("what", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1300, null);
         this.cm.__add(function(): Void {
         this.hero.lookAt(sword);
@@ -63,8 +55,6 @@ class FlyingSwordJealous extends GameCinematic {
         this.hero.spr.get_anim().play("what", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 700, null);
         this.cm.__add(function(): Void {
         this.hero.lookAt(sword);
@@ -88,9 +78,4 @@ class FlyingSwordJealous extends GameCinematic {
         super.onDispose();
         pr.Game.ME.curLevel.viewport.track(this.hero, false);
     }
-
-
-
-
-
 }

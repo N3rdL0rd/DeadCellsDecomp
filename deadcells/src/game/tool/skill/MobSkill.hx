@@ -4,6 +4,7 @@ package tool.skill;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import level.Room;
+
 class MobSkill extends tool.skill.Skill {
     public var infos: { var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; @:optional var name: String; @:optional var speed: Null<Float>; }; var fx: Array<Rows.MobNewSkillFxRow>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobSkillRowProps; var sfx: Array<Rows.MobRowNewSkillSfx>; var triggerFlags: Int; };
     public var index: Int;
@@ -699,5 +700,4 @@ class MobSkill extends tool.skill.Skill {
         }
         return var6 != var11;
     }
-
 }

@@ -10,6 +10,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class Ammo extends en.Loot {
     public static function dropFromEntity(e: Entity, n: Null<Int> = 9999, immediateGrab: Null<Bool> = false): Bool {
         var bSnappedEnt: Entity;
@@ -40,6 +41,7 @@ class Ammo extends en.Loot {
         }
         return any;
     }
+
     public static function countOnEntity(e: Entity): Int {
         var n: Int = 0;
         for (b in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {

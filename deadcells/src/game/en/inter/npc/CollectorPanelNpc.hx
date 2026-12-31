@@ -8,6 +8,7 @@ import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import ui.CollectorPanel;
+
 class CollectorPanelNpc extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [19243, 151, 47977, 38538];
 

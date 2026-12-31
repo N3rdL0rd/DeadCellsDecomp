@@ -9,6 +9,7 @@ import libs.heaps.slib.SpritePivot;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import Critter;
+
 class Rat extends Critter {
     public var spd: Float;
     public var foe: Entity;

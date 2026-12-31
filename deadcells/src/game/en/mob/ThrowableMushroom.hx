@@ -8,6 +8,7 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import ui.LifeBar;
+
 class NunchuckThrowableMushroom extends en.mob.ThrowableMushroom {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.ThrowableMushroom.NunchuckThrowableMushroom {
         var e: en.mob.ThrowableMushroom.NunchuckThrowableMushroom = new en.mob.ThrowableMushroom.NunchuckThrowableMushroom(lvl, x, y, dmgTier, lifeTier);
@@ -62,6 +63,7 @@ class ThrowableMushroom extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [55332, 32068, 38538];
+
     public var hidingSkill: tool.skill.OldMobSkill;
     public var hidingSkillInf: Rows.MobSkillRow;
     public var chargingSkill: tool.skill.OldMobSkill;
@@ -2116,5 +2118,4 @@ class ThrowableMushroom extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.ThrowableMushroom.__eclids;
     }
-
 }

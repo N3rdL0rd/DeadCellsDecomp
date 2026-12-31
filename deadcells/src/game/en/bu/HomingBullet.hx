@@ -2,8 +2,10 @@
 package en.bu;
 
 import libs.heaps.slib.HSprite;
+
 class HomingBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [7948, 1428, 38538];
+
     @:s public var target: Entity;
     @:s public var speed: Float;
     @:s public var ang: Float;
@@ -79,5 +81,4 @@ class HomingBullet extends en.Bullet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.HomingBullet.__eclids;
     }
-
 }

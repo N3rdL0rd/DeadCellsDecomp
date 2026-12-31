@@ -14,6 +14,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 
 class U28_Steal extends en.Mob {
     public static var __eclids: Array<Int> = [17725, 32068, 38538];
+
     public var jumpBack: OldSkill;
     public var jumpIn: OldSkill;
     public var runSkl: tool.skill.OldMobSkill;
@@ -1176,6 +1177,4 @@ class U28_Steal extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.U28_Steal.__eclids;
     }
-
-
 }

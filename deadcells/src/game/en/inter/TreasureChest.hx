@@ -22,8 +22,10 @@ import shader.NormalMap;
 import tool.Cooldown.Weapon;
 import en.Active;
 import UserStats;
+
 class TreasureChest extends en.Interactive {
     public static var __eclids: Array<Int> = [5789, 47977, 38538];
+
     @:s public var isOpen: Bool = false;
     @:s public var contents: Array<tool.InventItem>;
     @:s public var mobContent: Array<String>;
@@ -1971,12 +1973,6 @@ class TreasureChest extends en.Interactive {
                 var tw3: Tweenie;
                 tw3 = viewport3.tw;
 
-
-
-
-
-
-
                 tw3.create_(function(): Dynamic { return viewport3.zoom; }, function(var1: Dynamic): Void { viewport3.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(viewport3.updateSizes);
                 this.isFocused = false;
             }
@@ -1986,5 +1982,4 @@ class TreasureChest extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.TreasureChest.__eclids;
     }
-
 }

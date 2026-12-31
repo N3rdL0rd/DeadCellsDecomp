@@ -366,7 +366,6 @@ class QueenArena extends BiomeDisp {
         var GRID: Int;
         var fx: Fx;
 
-
         var p: HParticle;
         var i1: Int;
         var x: Float;
@@ -556,7 +555,6 @@ class QueenArena extends BiomeDisp {
                     p.a = rnd(0.4, 0.7);
                     p.playAnimAndKill(fxCommon, id, rnd(0.5, 1.5));
                     var var288: Float = i1 * rnd(0.5, 0.5);
-
 
                     var var291: Float = var288 * p.fps;
                     var var293: Float = (var291 < 0.0 ? 0.0 : var291);

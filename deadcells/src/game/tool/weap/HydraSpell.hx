@@ -179,7 +179,4 @@ class HydraSpell extends tool.Cooldown.Weapon {
             });
         }
     }
-
-
-
 }

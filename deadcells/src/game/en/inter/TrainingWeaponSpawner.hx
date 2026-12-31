@@ -14,6 +14,7 @@ import ui.sel.FreeWeaponSelector;
 class TrainingWeaponSpawner extends en.Interactive {
     public static var lootGen: level.LootGen;
     public static var __eclids: Array<Int> = [25963, 47977, 38538];
+
     public var isActivated: Bool;
     public var spawnHeight: Int;
     public var tier: String;
@@ -170,5 +171,4 @@ class TrainingWeaponSpawner extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.TrainingWeaponSpawner.__eclids;
     }
-
 }

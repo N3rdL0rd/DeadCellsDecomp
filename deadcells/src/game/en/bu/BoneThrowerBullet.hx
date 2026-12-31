@@ -6,8 +6,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class BoneThrowerBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [35092, 1428, 38538];
+
     public function new(from: Entity, atk: tool.atk.AttackData, ang: Float, spd: Float) {
         super(from, atk, ang, spd, null);
         this.radius = 12.0;

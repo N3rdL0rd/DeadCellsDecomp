@@ -453,10 +453,6 @@ class CDBManager {
         }
         return res + 1;
     }
-
-
-
-
 }
 
 class CDBSeparator {

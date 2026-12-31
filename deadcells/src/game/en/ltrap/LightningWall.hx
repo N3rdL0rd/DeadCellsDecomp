@@ -13,6 +13,7 @@ import shader.GlowKey;
 
 class LightningWall extends en.LevelTrap {
     public static var __eclids: Array<Int> = [27514, 41441, 38538];
+
     @:s public var isVertical: Bool;
     @:s public var rot: Int;
     @:s public var len: Int;
@@ -740,5 +741,4 @@ class LightningWall extends en.LevelTrap {
 
     public dynamic function onRotSet(lastRot: Int): Void {
     }
-
 }

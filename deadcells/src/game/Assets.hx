@@ -16,65 +16,35 @@ import ui.hud.LevelLogos;
 
 class Assets {
     public static var font12: h2d.Font;
-
     public static var font18: h2d.Font;
-
     public static var font27: h2d.Font;
-
     public static var fontOnlyNum16: h2d.Font;
-
     public static var buttonFont: h2d.Font;
-
     public static var fx: SpriteLib;
-
     public static var fxTile: tool.FxTileCache;
-
     public static var fxEnemy: SpriteLib;
-
     public static var fxWeapon: SpriteLib;
-
     public static var fxDisplace: SpriteLib;
-
     public static var gameElements: SpriteLib;
-
     public static var ui: SpriteLib;
-
     public static var loading: SpriteLib;
-
     public static var achievements: SpriteLib;
-
     public static var common: SpriteLib;
-
     public static var currentLevelCommonLoaded: Null<Int> = null;
-
     public static var dynamicAtlasByAtlasId: haxe.ds.EnumValueMap<Dynamic,SpriteLib>;
-
     public static var lib: AssetsLibManager;
-
     public static var truelleIcons: h2d.Tile;
-
     public static var itemIcons: h2d.Tile;
-
     public static var passiveIcons: h2d.Tile;
-
     public static var mobIcons: h2d.Tile;
-
     public static var skillIcons: h2d.Tile;
-
     public static var infectionIcons: h2d.Tile;
-
     public static var levelLogos: LevelLogos;
-
     public static var animationTracks: haxe.ds.StringMap<haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>>;
-
     public static var shaderQueue: Array<hxsl.RuntimeShader>;
-
     public static var initDone: Bool = false;
-
     public static var AVAILABLE_FONTS: Array<String> = ["latin", "schinese", "tchinese", "greek", "cyrillic", "korean", "japanese", "thai"];
-
     public static var FONT_LANGS_CHARS: String = "nsraeucovmскиทยългаνικньñüiçtpâêEgFDIРTБΕSУїRăčšPlhkйλурη日ά한국体中本어简文語繁體ไ";
-
     public static var PRELOAD_SUB_MUSICS: Array<String> = ["shop_loop_food", "shop_loop_forge", "shop_loop1", "dc_eliteloops"];
 
     public static function preInit(): Void {
@@ -449,13 +419,9 @@ class Assets {
     }
 
     public static var fontConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; };
-
     public static var schineseCharset: hxd.Charset.SimplifiedChineseCharset = new hxd.Charset.SimplifiedChineseCharset();
-
     public static var tchineseCharset: hxd.Charset.TraditionalChineseCharset = new hxd.Charset.TraditionalChineseCharset();
-
     public static var japaneseCharset: hxd.Charset.JapaneseCharset = new hxd.Charset.JapaneseCharset();
-
     public static var koreanCharset: hxd.Charset.KoreanCharset = new hxd.Charset.KoreanCharset();
 
     public static function initFont(chars: String, font: String): Void {
@@ -988,7 +954,6 @@ class Assets {
         }
         return name;
     }
-
 
     public static function getSprMob(id: String, glow: Bool = true): HSprite {
         var spr: HSprite = null;
@@ -3893,7 +3858,6 @@ class Assets {
         }
         return false;
     }
-
 }
 
 class AssetsLibManager {

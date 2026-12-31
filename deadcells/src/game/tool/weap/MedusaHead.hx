@@ -6,6 +6,7 @@ import level.LevelMap;
 import libs.heaps.slib.AnimManager;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class MedusaHead extends tool.Cooldown.Weapon {
     public var spawnedBullet: MedusaHeadBullet;
 

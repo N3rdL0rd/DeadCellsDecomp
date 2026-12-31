@@ -38,6 +38,4 @@ class SocketFunctionMapping {
 
     public function onError(rawData: String, error: String): Void {
     }
-
-
 }

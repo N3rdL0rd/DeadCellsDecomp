@@ -4,6 +4,7 @@ package en.inter.elevator;
 import ui.LightTip;
 import libs.data.GetText;
 import level.LevelAudio.Event;
+
 class SimpleElevator extends en.inter.Elevator {
     @:generated public static var __eclids: Array<Int> = [51935, 63654, 47977, 38538];
 

@@ -7,6 +7,7 @@ import libs.heaps.slib.AnimManager;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class GardenerSicklesPower extends Power {
     @:s public var leftSickle: en.bu.GardenerSickleBullet;
     @:s public var rightSickle: en.bu.GardenerSickleBullet;
@@ -276,5 +277,4 @@ class GardenerSicklesPower extends Power {
             }
         }
     }
-
 }

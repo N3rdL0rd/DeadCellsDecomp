@@ -6,6 +6,7 @@ import libs.heaps.slib.SpritePivot;
 
 class CarmillaPainting extends en.deco.paintings.LoopPainting {
     public static var __eclids: Array<Int> = [42164, 33972, 19924, 56110, 38538];
+
     public var eyeLeft: en.deco.paintings.CarmillaPainting.CarmillaEye;
     public var eyeRight: en.deco.paintings.CarmillaPainting.CarmillaEye;
 

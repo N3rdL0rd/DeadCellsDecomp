@@ -17,6 +17,7 @@ import libs.misc.Tweenie.Tween;
 
 class Pulley extends en.LevelTrap {
     public static var __eclids: Array<Int> = [29422, 41441, 38538];
+
     @:s public var ang: Float;
     @:s public var bRadius: Float;
     @:s public var heightChainLeft: Float;
@@ -1690,7 +1691,6 @@ class Pulley extends en.LevelTrap {
     public override function getEntityCLIDS(): Array<Int> {
         return en.ltrap.Pulley.__eclids;
     }
-
 }
 
 class PulleyChain extends tool.Chain {

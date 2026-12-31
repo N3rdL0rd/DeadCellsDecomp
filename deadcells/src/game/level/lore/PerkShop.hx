@@ -10,6 +10,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import UserStats;
+
 class PerkShop extends LoreManager {
     public var _pile: tool.CPoint;
     @:s public var size: Int;
@@ -102,5 +103,4 @@ class PerkShop extends LoreManager {
             }
         }
     }
-
 }

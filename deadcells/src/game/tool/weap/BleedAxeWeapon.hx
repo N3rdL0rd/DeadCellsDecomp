@@ -87,5 +87,4 @@ class BleedAxeWeapon extends tool.Cooldown.Weapon {
         FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), cast(c, Int), 48.0, 0.8, null, null);
         return false;
     }
-
 }

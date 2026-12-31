@@ -7,6 +7,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.NormalMap;
+
 class HangedDeadBody extends en.deco.Pendulum {
     public static var tingleSounds: Array<hxd.res.Sound>;
     @:generated public static var __eclids: Array<Int> = [37727, 23585, 56110, 38538];

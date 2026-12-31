@@ -10,6 +10,7 @@ import libs.data.GetText;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
+
 class RichterNpc extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [40569, 151, 47977, 38538];
 

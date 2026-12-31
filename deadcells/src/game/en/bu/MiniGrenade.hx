@@ -8,8 +8,10 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import level.LevelAudio.Event;
+
 class MiniGrenade extends en.Bullet {
     public static var __eclids: Array<Int> = [31131, 1428, 38538];
+
     public var r: Float = 0.0;
     public var weaponItem: tool.InventItem;
     public var maxBounces: Int = 0;

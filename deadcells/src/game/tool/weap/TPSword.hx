@@ -422,8 +422,7 @@ class TPSword extends tool.Cooldown.Weapon {
         var var384: Float;
         var relativeTo15: Entity;
         var relativeTo16: Entity;
-    
-    
+
         var var464: Float;
         var relativeTo17: Entity;
         var var494: Float;
@@ -465,8 +464,7 @@ class TPSword extends tool.Cooldown.Weapon {
         var var1017: Float;
         var relativeTo36: Entity;
         var relativeTo37: Entity;
-    
-    
+
         var var1099: Float;
         var relativeTo38: Entity;
         var var1129: Float;
@@ -850,7 +848,7 @@ class TPSword extends tool.Cooldown.Weapon {
             return true;
         }
     });
-        
+
             th.scoreDistance(this.tpArea.widPx / 24.0);
             var rtIndex = 0;
             th.currents.sort((var0: { var e: Entity; var out: Bool; var score: Float; }, var1: { var e: Entity; var out: Bool; var score: Float; }) -> -Reflect.compare(var0.score, var1.score));

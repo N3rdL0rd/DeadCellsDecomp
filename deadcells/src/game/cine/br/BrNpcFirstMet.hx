@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 package cine.br;
 
-
 class BrNpcFirstMet extends GameCinematic {
     public function new(npc: en.inter.npc.BossRushNPC, hero: en.Hero) {
         super();
@@ -24,52 +23,36 @@ class BrNpcFirstMet extends GameCinematic {
         this.heroWalkUntil(hero, (npc.cx + npc.xr) * 24.0 - npc.dir * 4 * 24, npc.dir, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("U31_BOSSRUSH_NPC_TALK_MET_1 || Dialog boss rush NPC first encounter in Prison", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("U31_BOSSRUSH_NPC_TALK_MET_2 || Dialog boss rush NPC first encounter in Prison", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("U31_BOSSRUSH_NPC_TALK_MET_3 || Dialog boss rush NPC first encounter in Prison", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("U31_BOSSRUSH_NPC_TALK_MET_4 || Dialog boss rush NPC first encounter in Prison", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("U31_BOSSRUSH_NPC_TALK_MET_5 || Dialog boss rush NPC first encounter in Prison", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
-
         hero.spr.get_anim().play("yes", null, null).onEnd(() -> this.cm.signal("anim"));
-
         }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "anim");
         this.cm.__add(function(): Void {
         hero.spr.get_anim().stopWithStateAnims();
@@ -87,12 +70,4 @@ class BrNpcFirstMet extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
     }
-
-
-
-
-
-
-
-
 }

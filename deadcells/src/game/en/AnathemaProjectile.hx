@@ -7,6 +7,7 @@ import libs.data.GetAudio;
 import libs.data.SoundType;
 import libs.heaps.slib.HSprite;
 import tool.Cooldown.Weapon;
+
 class AnathemaProjectile extends Entity {
     @:generated public static var __eclids: Array<Int> = [25512, 38538];
 

@@ -15,6 +15,7 @@ import libs.misc.Tweenie.Tween;
 
 class Blobby extends en.Mob {
     public static var __eclids: Array<Int> = [2953, 32068, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "Blobby", dmgTier, lifeTier);
         this.hei = 48.0;
@@ -1443,10 +1444,4 @@ if (var33.collisions[caseX + var31 * var33.wid] & 8 != 0) {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Blobby.__eclids;
     }
-
-
-
-
-
-
 }

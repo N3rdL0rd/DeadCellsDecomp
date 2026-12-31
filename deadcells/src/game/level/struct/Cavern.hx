@@ -5,6 +5,7 @@ import level.MerchantType;
 import level.RoomFlag;
 import level.RoomNode;
 import libs.Rand;
+
 class Cavern extends level.LevelStruct {
     public var branches: Array<String>;
     public var endNode: RoomNode;

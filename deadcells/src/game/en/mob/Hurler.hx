@@ -11,8 +11,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
 import tool.Cooldown.__ClosureCtx_13225;
+
 class Hurler extends en.Mob {
     public static var __eclids: Array<Int> = [47957, 32068, 38538];
+
     public var jumpBack: tool.skill.OldMobSkill;
     public var hurl: tool.skill.OldMobSkill;
     public var barrelSpr: HSprite;
@@ -333,5 +335,4 @@ class Hurler extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Hurler.__eclids;
     }
-
 }

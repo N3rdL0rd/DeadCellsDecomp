@@ -121,6 +121,7 @@ import libs.Rand;
 import libs.RandList;
 import libs.StdUtils.ArrayStd;
 import libs.misc.Lib;
+
 class LevelStruct {
     public var user: User;
     public var lInfos: Rows.LevelRow2;

@@ -8,6 +8,7 @@ import libs.heaps.slib.SpritePivot;
 
 class Spawner extends en.Mob {
     public static var __eclids: Array<Int> = [44590, 32068, 38538];
+
     public var minPfWid: Int = 7;
     public var range: Int = 14;
     public var dr: Float = 0.0;
@@ -551,5 +552,4 @@ class Spawner extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Spawner.__eclids;
     }
-
 }

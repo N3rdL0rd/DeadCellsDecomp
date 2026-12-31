@@ -11,41 +11,27 @@ class BRChestOpening extends GameCinematic {
         hero.lookAt(chest);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
 
-
-
-
         tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.5, null, 500.0).update(curLevelViewport.updateSizes);
-
         }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 100, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(chest, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 100, null);
         this.cm.__add(function(): Void {
         this.heroWalkUntil(hero, (chest.cx + chest.xr) * 24.0 - 38.0, 1, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "walk");
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("kickChest", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 600, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.footKick(hero);
@@ -62,20 +48,12 @@ class BRChestOpening extends GameCinematic {
         chest.open(hero);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1000, null);
         this.cm.__add(function(): Void {
-
-
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
 
-
-
-
         tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
-
         }, 0, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().stopWithStateAnims();
@@ -90,13 +68,4 @@ class BRChestOpening extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
     }
-
-
-
-
-
-
-
-
-
 }

@@ -14,8 +14,10 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.__ClosureCtx_13126;
+
 class Hammer extends en.Mob {
     public static var __eclids: Array<Int> = [38483, 32068, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "Hammer", dmgTier, lifeTier);
         this.hei = 84.0;
@@ -1568,5 +1570,4 @@ class Hammer extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Hammer.__eclids;
     }
-
 }

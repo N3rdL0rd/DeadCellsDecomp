@@ -9,6 +9,7 @@ import libs.heaps.slib.SpritePivot;
 
 class TerrariaSoulsEaterCorpse extends en.Deco {
     public static var __eclids: Array<Int> = [31092, 56110, 38538];
+
     @:s public var swordOut: Bool = false;
     public var friendAtlas: SpriteLib;
 
@@ -43,5 +44,4 @@ class TerrariaSoulsEaterCorpse extends en.Deco {
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.TerrariaSoulsEaterCorpse.__eclids;
     }
-
 }

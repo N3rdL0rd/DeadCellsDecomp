@@ -26,8 +26,10 @@ import tool.Cooldown.__ClosureCtx_12428;
 import tool.Cooldown.__ClosureCtx_12432;
 import tool.Cooldown.__ClosureCtx_12436;
 import tool.Cooldown.__ClosureCtx_12441;
+
 class BoilerRoom extends en.Mob {
     public static var __eclids: Array<Int> = [36676, 32068, 38538];
+
     public var areaVertUp: tool.Area;
     public var areaVertBot: tool.Area;
     public var tentacles: Array<en.mob.AnimatedPaw>;
@@ -5126,18 +5128,4 @@ class BoilerRoom extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.BoilerRoom.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

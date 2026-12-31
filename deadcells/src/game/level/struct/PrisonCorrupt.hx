@@ -51,7 +51,6 @@ class PrisonCorrupt extends CursedLevel {
                 var6 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var6 = tool.DLC.installMask & 16 != 0;
-        
         }
         if (var6 && cast(story.getNpcProgress(NpcId.AlucardNpc), Int) >= 2) {
             var addBefore2: RoomNode = super.createCross(null).addBefore(null, "exit");

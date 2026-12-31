@@ -29,6 +29,7 @@ class Skill extends h2d.Layers {
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
+
     public var mainBg: UIBox;
     public var iconBgShader: RGBReplace;
     public var iconBg: HSprite;

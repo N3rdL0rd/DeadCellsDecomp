@@ -12,8 +12,10 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.RedirectToDisplace;
+
 class Portal extends en.Interactive {
     public static var __eclids: Array<Int> = [45184, 47977, 38538];
+
     @:s public var destMap: LevelMap;
     @:s public var isExit: Bool;
     @:s public var lightVisible: Bool;
@@ -379,5 +381,4 @@ class Portal extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.Portal.__eclids;
     }
-
 }

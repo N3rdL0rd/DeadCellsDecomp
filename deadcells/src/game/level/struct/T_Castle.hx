@@ -76,7 +76,6 @@ class T_Castle extends Transition {
                 var100 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var100 = tool.DLC.installMask & 16 != 0;
-        
         }
         if (var100) {
             this.createZDoorToShipwreck().addBefore(super.getId("exit"), null);

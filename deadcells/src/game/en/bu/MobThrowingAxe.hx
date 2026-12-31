@@ -13,6 +13,7 @@ import libs.heaps.slib.SpritePivot;
 
 class MobThrowingAxe extends en.Bullet {
     public static var __eclids: Array<Int> = [55674, 1428, 38538];
+
     public var rot: Float;
     @:s public var rotDir: Int;
     @:s public var accel: Float;

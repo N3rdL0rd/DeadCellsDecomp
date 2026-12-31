@@ -9,6 +9,7 @@ import libs.misc.Tweenie.Tween;
 import ui.FlowBox;
 import ui.Process;
 import ui.UIBox;
+
 class VoteWindowManager extends Process {
     public function new(p: Pkg_libs_Process) {
         super(p);
@@ -123,8 +124,7 @@ class VoteWindowManager extends Process {
         } else {
             var44 = Std.int(this.get_pixelScale());
         }
-        
-        
+
         var _tween: Tween = tw2.create_(function(): Dynamic { return cast this.root.y; }, function(_setV: Dynamic) {
             var arg0Root: h2d.Layers = this.root;
             arg0Root.y = cast(_setV, Float);

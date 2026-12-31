@@ -8,8 +8,10 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import light.Visibility.Wall;
 import shader.GlowKey;
+
 class BreakableWall extends en.Interactive {
     public static var __eclids: Array<Int> = [13251, 47977, 38538];
+
     @:s public var cwid: Int;
     @:s public var chei: Int;
     public var root: h2d.Object;
@@ -360,5 +362,4 @@ class BreakableWall extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.BreakableWall.__eclids;
     }
-
 }

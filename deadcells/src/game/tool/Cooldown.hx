@@ -29,12 +29,15 @@ import ui.UIBox;
 import ui.hud.Skill;
 
 import en.Active;
+
 @indexes("BackPack_Shield_Active", "bumpDown", "avoidLookTowardHero", "oilExp", "textPop", "inWater", "elecStun", "longGlobalShield", "resistNotif", "dealNoDamage", "superCharged", "laserBeam", "spinning", "smallDash", "drink", "tired", "lungeAttack", "defensiveStance", "pfReset", "onGroundRecent", "stopIntengible", "inCombat", "tempDeath", "popError", "keepOpen", "destroy", "ai", "lockCtrlSkill", "taunted", "aggrTeleportArrivalOnion", "eSpecialAtkLock", "land", "circCollIgnore", "contactHit", "rotorRunning", "teleJumping", "rotorHit", "aoeShockRunning", "aoeShockFx", "eliteAoeShockHit", "groundShockRunning", "groundShockFx", "eliteGroundShockHit", "fireflyCheck", "lockAi", "eCageLock", "eCageRunning", "eCageCharging", "eliteCloneInit", "disableEliteSkill", "eliteAnnounce", "threatAdded", "infectionGracePeriod", "eTeleportLock", "shieldPylonCheck", "shieldPylonLock", "eHorizLock", "eHorizRunning", "eHorizCharging", "eHorizHit", "poping", "slow", "oscillationLock", "alive", "charging", "switchDecide", "turboLock", "jump", "hellStomping", "stomping", "shine", "fixedCD", "checkSisters", "nextIsDash", "dashPhaseInterrupt", "introWait", "voteRunning", "introTween", "isArriving", "goIn", "goOut", "fury", "hitOverlap", "ctrlLockSkill", "death", "headSnakesCooldown", "waitTime", "ignoreLastStablePt", "goToScythe", "dashingToScythe", "noYumiGrab", "accountedInMobCount", "headLaser", "targetHeadLaser", "onHeroHeadLaser", "running", "open", "hiding", "rampage", "recoilDecay", "distortDecay", "invisDisp", "globalShieldFx", "necromancySparkleFx", "forcedInvisibility", "invisiblityEnd", "walking", "noRepeatSay", "keepSaying", "talking", "buffed", "pickOnTouchLock", "disableHidden", "isBeingDestroyed", "perkCooldown", "duration", "checkEternalHunger", "LeechBuffEnd", "notificationCD", "tierChangedAnounceCD", "autoTransformItem", "cooldownBeforeTransform", "ctrlLock", "casting", "risingImmunity", "rising", "fatalFalling", "fatalFallDmg", "landBraking", "inDeepWater", "dmgPop", "poisonHeal", "poisonHitTick", "bleedHitTick", "superBleedHitTick", "fireFx", "fireHitTick", "shockFx", "shockHitTick", "noSuperConductor", "noSuperConductorOnFirstTick", "electricityFx", "electricityHitTick", "rootBombTick", "permanentPoisonTick", "fWaterFx", "coldDmgHitTick", "oilFx", "wetFx", "powerFx", "moveUpdate", "leavePf", "aggrTeleportCheck", "aggrTeleportLock", "malaiseSpawnedMob", "eliteTeleportCheck", "resetQueue", "globalSkillCD", "rootRecoil", "inWall", "inWallTolerance", "inWallFix", "tempDeathRevive", "cineEliteAtkInterrupt", "delayedReveal", "importantTracking", "aoeApply", "fireInWater", "DDTouch", "imAChickenNow", "recentDmgPop", "critFeedback", "headMode", "gRepel", "tailLock", "recentlyThrown", "gTimer", "pickLock", "upArrowAffix", "blockDone", "tail", "backArrowAffix", "frontArrowAffix", "GlobalShieldOnUse", "shieldOnUseCooldown", "earlyComboWeaponLock", "earlyComboWeapon", "atkCycleLoss", "refusal", "runeUpdate", "shineTip", "delayGrav", "hit", "bounceOnce", "decay", "canUpdate", "wfx", "shake", "excited", "smoke", "softCapSuspended", "rollHit", "fx", "useLocked", "sawSecretRecently", "forcedInit", "first", "initDone", "recent", "expireOnce", "arrayGC", "radiusFx", "offFx", "helperFx", "autoTurn", "recentDarknessReduce", "patch", "moneyShine", "waterFxLock", "landedOnce", "leechBounce", "cblink", "unstuck", "deinterlace", "comboGold", "evolving", "landFx", "pickSound", "aoeCheck", "lightning", "activeSkillFailed", "arrowSalveAffix", "aiLocked", "targetChk", "tpToHero", "tJumpLock", "tailDelay", "slowFx", "eliteCageFx", "eliteFx", "linkFxTick", "risingFx", "riseFx", "tempDeathFx", "forceTelejump", "globalShieldHitTick", "blockedFx", "forceExistence", "greet", "doorCheck", "unlockedSomething", "flyTeleport", "globalCD", "initPopSpikeBall", "spawnMob", "disableCameraTracking", "emptyLittleTank", "jumpLock", "tubeFx", "groundShockFxBig", "groundShockFxSmall", "drop", "randomSteamCD", "randomSteam", "steamCureMachine", "crouching", "alliesShootLock", "fleeing", "smokeLand", "pokeAnnounce", "recentHeroWeaponHit", "recentGrenadeHit", "recentHeroCC", "recentHeroCCNotShield", "doorStuned", "bloodHitFx", "bleedFx", "imminentAtk", "bleedSfx", "poisonSfx", "fireSfx", "fleeFx", "recentContact", "handHooked", "rolling", "onion", "repos", "shield", "shieldTick", "lost", "auraFx", "fxAura", "bubbleFx", "lockCheck", "merchantMimicTransformation", "wait", "giveMoney", "initDelay", "colorUpdate", "upgradeFx", "tooExpensive", "startAutopick", "autopickStarted", "resetTpItems", "idleAnim", "idleAnimOn", "used", "updateMasterAttach", "wander", "friendlyFlee", "sideSwitch", "goBackIn", "isScreaming", "forceStop", "disable", "screamerSwordTick", "triggerLock", "suicide", "recentKill", "suicided", "damnedVigor", "bloodThirstLock", "shieldOnKillcd", "push", "cadaverExp", "curseEndSound", "resurrectDelay", "ressurectDelayAfterBurst", "beforeSoulLoadFx", "atkLock", "linkFx", "trackParent", "delayedMorph", "announceMorphOnce", "life", "postFall", "postDisable", "speak", "soundWaveFx", "soundWaveFxUpdate", "preventDeath", "walkBounceJumping", "sicklesWait", "mainSkillLock", "active", "cooldown", "diveAttackOrJumpDownDoubleTap", "diveHit", "diveAttackOrJumpDownHeldLock", "diveAttackOrJumpDownHeld", "wasOnGround", "climbLock", "perfectDodge", "playPerfectDodgeFX", "apply", "anticipateDodge", "bombDodge", "waitMove", "appearing", "scytheCombo", "scytheComboHit", "initPos", "bsadDeleteScytheFx", "bsauDeleteScytheFx", "shootingSouls", "suddenDeath", "isFakingDeath", "isTrainingRespawning", "noUpdate", "lifeFeedback", "NoLauncherAchievement", "killedMushroomBoi", "drifting", "cantControlMob", "interactionCooldown", "waitToMove", "cycle", "pullBombInitialGrab", "PullBombBlink", "openPF", "close", "dookuNextPhaseInstant", "firstLock", "reincarnate", "hDrip", "recentScarfPush", "recentStart", "autoUse", "noTip", "ignoreFatalFalls", "refuseChatMessage", "chickenHealReq", "exponentialWait", "parallelNewSubscriber", "newSubscriber", "still", "tingle", "tingleSound", "respawn", "shouldFatalFallTpHigher", "flying", "fxBlood", #if deadcells_windows "flies", "chickenJumpOffScreen", "startOffToOn", "fadePulse" #else "chickenJumpOffScreen", "startOffToOn", "fadePulse", "flies" #end, "wormShake", "droneFlicker", "openShining", "dropBlueprint", "dropContent", "dropMob", "priceUpdate", "lightFlicker", "oreShine", "delayedHatch", "gibDrop", "spawn", "dance", "chatted", "autoChat", "cured", "shaking", "metOnce", "dropLoot", "lockControl", "part", "twitchIconBlink", "portalFx", "keepTalking", "closeOnce", "using", "triggered", "spamLimit", "openShineFx", "itemFloat", "announce", "rumble", "shineFx", "pushed", "light", "triggerCD", "ballHit", "broken", "bloodTail", "pfClose", "pfOpen", "closePF", "overlapElevator", "onElevator", "stopPaws", "movingCD", "winkingCD", "evolved", "hitSomething", "wallFx", "ignore", "snapMaintain", "magicSwitch", "warnFx", "readyFx", "shoot", "lavaFx", "newBomb", "triggerOnce", "warn", "aboutOnce", "changeChainFrame", "lWallHit", "cyclePreview", "previewWallFx", "chargeFx", "startCyclePreview", "bloodTail0", "blood0", "bloodTail1", "blood1", "blood", "check", "spout", "colFx", "homHit", "heroHit", "speech", "cineStarted", "hasChatted", "talked", "lockUI", "headFxTick", "particleTick", "headFlash", "headTailFx", "taunt", "ignoreVignette", "kill", "dashTrail", "prepareTeleJump", "deactivated", "tpAway", "tpAwayFromHero", "noChaseTpAway", "tickAmazonSwitch", "waitForNextAmazonAttack", "tickAmazonSwitchdeactivated", "tpInsideRoom", "tpInsideBossRoom", "teleport", "queenDeathProtection", "furyCooldown", "cineStomp", "lock", "delayedTrigger", "fxTrigger", "swiping", "laserVise", "doubleStomping", "shooting", "prepareDoubleStomp", "bulletHell", "track", "airControlAvail", "airControlBlocker", "wingsJump", "wingHit", "quickDown", "wingsDodgeFx", "ammoTip", "suspendAutoAim", "grenadeAffix", "autoAmmoRefillLock", "autoAmmoRefillTick", "hitBatDlcp", "talk", "done", "lockedFx", "autoOpen", "whfx", "shower", "noZDoor", "interactionRetryCd", "isClone", "risingEliteFx", "retryCooldown", "cineRotation", "chainWobble", "straighten", "bridgeMoveStart", "sparksFx", "fireStart", "startOnToOff", "CrowSpawningCD", "FlyingCrowHit", "dripLeft", "dripRight", "glow", "pileShake", "comingBack", "isInControl", "dashing", "reincarnateComeBack", "holdJumpLock", "shieldFx", "fire", "giftTalk", "use", "dropKey", "convulse", "gag", "curse", "afraidFx", "topShake", "topShaking", "jumpX", "lastCatReact", "clawFury", "chargingClawFury", "canChainAtkB", "noAttach", "jumpToParent", "catClawCd", "chickPicking", "delayedDir", "gravityLock", "chickPickLock", "atkCheck", "jumping", "jumpOnion", "dirLocked", "moveLock", "jumpThroughUp", "backpackHitCD", "dodgeOnion", "tentacleWhipPulling", "dodgeInMob", "reduceInfection", "quickHealShieldCd", "flaskError", "callHeal", "healTip", "wallGrabLock", "wallClimbMomentum", "wallRunOnionSkin", "noDodgeCancel", "noVolte", "perfectDodgeTick", "noCombatCD", "quickSwordCombo", "recentRevengeHit", "rapierParryCrit", "bowAutoFire", "bowMaintain", "lightningWeapon", "lightningStun", "fireThrowTick", "flameThrowAffix", "fireThrowFx", "fireThrowLight", "perfectHalberdHitDelay", "perfectHalberdRecentHit", "tickScytheHitRight", "tickScytheHitLeft", "crowbarCrit", "customWoodClubAutoTransform", "goldDaggerCrit", "spinHit", "snakeSwordCycle", "snakeSwordCritTime", "lifeSpan", "punchlineCD", "petDie", "noTalking", "teleporting", "specialAtk", "tentacleWhipPunching", "hotOilSword", "touchGround", "noCharge", "chargedByAdeleScytheGhost", "noContactExplosion", "waitTrigger", "attackSpeedCombo", "pressToggleShield$permanentId", "alucardShieldCrit", "shieldLockPenalty", "swapCrit", "flyingPageFx", "resetChain", "WiggleChainHit", "retrieved", "stay", "lifeTime", "hit_", "laserGlaiveFreeze", "onionS", "dashHit", "cliffClimbing", "spinFx", "SeismicDiveAttack", "StompInProgress", "PreparingSeismicStomp", "stompProgress", "stompHit", "fxOnionSkinFalling", "queenRapierStrike", "hitByWreckingBallDirectStrike", "weaponLock", "detachEntity", "handHookDragDelay", "lifeLimit", "capturedByQueen", "queenDying", "throwingCardsDeath", "lockTridentCharge", "unlockTridentChargeLoad", "lockTridentChargeTurn", "tridentBump", "tridentHitFx", "disabledTracking", "pureNailCooldown", "placedTombstone", "hover", "tombstoneDoomed", "glasDamage", "checkTombstoneStatuses", "tombstoneGroundImpactCamShake", "onionSkinFall", "naturalEase", "lanternHitMarked", "lockAppearance", "magicSalveRecentTarget", "rapidFireDeadZone", "lockHoldToAttack", "atkCycleLossShared", "parryBladeCrit", "canPunch", "hitFromTentaclePunching", "shockwave", "beheHammerNova", "tick", "recentFrostBlast", "FireVacuumTick", "recentThunderParry", "thunderShieldZap", "thunderShieldZapZone", "holdShieldTick", "holdShieldHit", "holdShieldOnce", "holdShieldCharging", "holdShieldHitSfx", "holdShieldFx", "refillLock", "holdShieldWarn", "22", "greedShield", "rampartBubble", "beforeWarnEndRampartBubble", "warnEndRampartBubble", "warnEndRampartBubbleTick", "dashShieldHit", "warriorShieldRecentMelee", "iceGrenLock", "instantReturn", "blink", "axeRoot", "obstacle", "recentComeBack", "executeFromBackpack", "repeaterRootFx", "trail", "explosiveXboxMeleeHit", "crossBowCrit", "preciseBowFx", "sweetSpotFx", "dashSwordCrit", "rapierRollCrit", "retiarusCaltrops", "spearForceCrit", "spearDeathReset", "godSlayerBuff", "despawnCD", "explode", "friendlyHardyBumped", "sacrifice", "eyeShine", "dancing", "forceRunAnim", "repelGrenades", "shieldFxTick", "blinkPhase", "hDripTick", "subscriberFx", "subscriberOnion", "speedOnion", "wallOnion", "heroTakeDamage", "appliedDamnedVigor", "consummation", "combatRun", "lastHitStun", "fxConsume", "dropCell", "dying", "dyingMove", "soulShot", "screaming", "initAnim", "keyDropped", "wtfACat", "noWtf", "waitForSprChange", "headPreview", "justChangeSpr", "fxTick", "magmaTouchDamage", "justRespawned", "pfSpawned", "alterTick", "dead", "lerpingGlowColor", "init", "throwingRock", "fireBall", "pickNewTarget", "screenFlight", "feedback", "attachPlayerToHand", "otStalactite", "touchDamage", "dookuHeadLaserFx", "laserDamage", "laserWarn", "throwFireBall", "grabHealTick", "dBatVolleyTouched", "doFallingRocks", "fallingRocks", "intengibleAffect", "dookuNextPhase", "startShake", "combatTaunt", "VKTaunt", "catTaunt", "heroBatTaunt", "noTouch", "stepIdle", "onionSkin", "arrowHit", "unlockAnim", "medusaLook", "lookShockwave", "ignore${e.id}", "rushing", "sRushing", "triedTelejump", "rushHit", "repeled", "wokeUp", "angLock", "fxHit", "skillHooked", "postCharge", "chargeHit", "runAway", "fxSmoke", "jumpAtk", "turbo", "wanderPt", "batBlink", "walkBouncePrepare", "jumpingAway", "parryFx", "wakePfMobs", "run", "HitGoldPile", "noBounce", "noCollide", "createMushroom", "notReadyBounce", "endShuriken", "circleShuriken", "levelUpRadius", "stopLU", "frontEnd", "healing", "ot", "recentContactBy", "shuriken", "beatenLightning", "suspension", "disappear", "recentContactByBS", "willDisappear", "radiusDmg", "popBSOnPlayer", "popBSRandom", "otRadiusSword", "fxberserkDashSpark", "tickLightning", "healingFx", "waterFx", "craycrayEyes", "hitSocket", "blinkSocket", "ViewportTrack", "tailPoison", "harvest", "MamaTickHarvest", "dontBlink", "changeSideFx", "impaleCharge", "impaleCharge2", "spikeHit", "blazeArmor", "delayedKill", "onBlazeArmor", "beheNova", "screamBump", "dotBlazeArmor", "fxBlaze", "parrying", "chargePause", "stompRaising", "stompFlash", "shieldChargeFx", "chargingRootResist", "grenFx", "fxStones", "flashbang", "stayOut", "bombLand", "rotate", "waitFx", "warnCircle", "disableShoot", "fshield", "sparks", "outFx", "blinkWarn", "sidePf", "zoneRecal", "bossCharge", "locateTip", "draggedByAnchor", "canAttack", "autoDestroy", "invulnerability", "checkRevive", "fxTorchSoulTick", "walkFx", "walkSound", "loop", "eyeFx", "finishedDash", "noVictimSeek", "grabLimit", "atk", "snakeTeleportAttack", "slashHit", "hurlerBarrel", "activeBlink", "instableFX", "countdown", "hiddenSmoke", "ratWalk", "turnAround", "swapLock", "dashFx", "blocking", "smokeFx", "blockedRecently", "oneBodySlamSFX", "dripFx", "manualFx", "jumpOver", "chargeAtk", "carnivorousPlantHit", "carnivorousPlantBump", "delayClosing", "noParentCheck", "sickleTimeLimit", "disabled", "spawnSpiker", "smog", "cantInterruptSkill", "hoeEnd", "forkStuck", "comeBackCeiling", "atkSickleA", "loadSickle", "endAirSickle", "shovelDelay", "shovelUp", "addLigament", "isHittableTimer", "throwSpores", "isAngryIntroAnimEnd", "attackPitchFork", "loadWateringCan", "wateringCan", "shovelAppear", "shovelAtk", "sporeAtk", "endLanding", "shovelDisappear", "shovelMiddleDisappear", "turnBackLookAtHero", "isAngryLoopEnd", "fallFloorFromLigament", "shovelEndAppear", "jumpLoad", "burrying", "dig", "burriedRun", "loadJumpSickle", "airSickle", "jumpSickle", "prepareAirSickle", "loadAirSickle", "dezoom", "wateringAnticipation", "rootSpiked", "step", "shovelAppear2", "charge", "chargeAsap", "cancelHide", "jumpBack", "toIdle", "dodgedCharge", "endStroke", "dirtSpout", "endSweeping", "chargeLaserBeam", "tickLaser", "giantNova", "delayedRocks", "spikeBlink", "blockedBlink", "tailFx", "dmg", "groundFx", "emitShield", "coolDown", "allowJump3", "dodging", "queueOnLand", "dodgeFx", "jumpFx", "defending", "turnAnnounce", "freeBomb", "noSparks", "offDir", "deinterlaceBat", "wakeLock", "allowCharge2", "allowCharge3", "switching", "keepDir", "backDash", "autoChange", "targetLock", "recentHit", "bite", "fxLightning", "skullWallHit", "blinking", "bookShaking", "fxBookRune", "bookLocked", "orbFx", "blinkOnion", "mainOnion", "shootLock", "shootStart", "grenadeWarn", "deathGiftHit", "flee", "swap", "shocking", "glowChanged", "sflash", "shockDmg", "fxShock", "ark", "opportunity", "crawlLock", "avoiding", "blockTeleport", "wantToFlee", "teleportCheck", "wasTriggered", "attacking", "atkTick", "slash2Hit", "sawHero", "pop", "wallKill", "stepJump", "fxTailLine", "countered", "warmUp", "idling", "recentShieldHit", "landed", "heavyJumpHit", "randIdleLock", "heavyStompHit", "recentPylonHit", "lighTick", "otDashing", "melee", "noDamageFromOtherArrow", "shootTick", "recentAtkLock", "airShootLock", "targetTracking", "alliesFlightLock", "demonHoverTime", "stunOnTouch", "landTracking", "shootTracking", "flyToShoot", "dirUpdate", "swapping", "swapFx", "prepare", "jumpingAttack", "backpackHoldedRangedExecute", "fxHeadPopCrowbar", "recentBackpackRoll", "BackPack_Melee_Active", "backpackRollMeleeHitCheck", "collectorSpinning", "cast", "preventCatch", "justSplitted", "heroTouch", "tWall", "tCeil", "tGround", "dmgAura", "destructionByQueen", "failedBlink", "orbAlive", "unlock", "dashedRight", "dashedLeft", "calling", "setArmor", "chargingCollectorSpin", "detonate", "ingulgenceHit", "rightBow", "leftBow", "hitAgain", "bat", "lightningRod", "answer", "answerEcho", "enableGravityBack", "dashedThrough", "backDashedThrough", "fxOnionSkin", "fxTornado", "groundDirt", "waitForShark", "sharknado", "tickRepel", "pause", "orbStun", "poisonAffixAdd", "bleedAffixAdd", "fireAffixAdd", "shareDmgFx", "rootTrapBuffLimit", "bowMarkLimit", "mainFx", "owlTarget", "owlTargetId", "avoidSameTarget", "picking", "firing", "teslaCoilHit", "teslaCoilRandomBoltFX", "teslaCoilCircleBoltFX", "CrusherThawTick", "shakeX", "shakeY", "firingFx", "bounds", "floatLimit", "recentShoot", "depleted", "bump", "endAnim", "holyDot", "fxHolyFire", "ballFx", "magnetFx", "fxBackDashDir", "longPressAnim", "longPress", "longPressed", "autoHit", "activeSkill", "skillWarn", "manualRemoval", "ladderLock", "climbTurbo", "climbPush", "forceLadderSnap", "nearRecently", "delayGrowHitbox", "rallyEffectMaintain", "wallMaintain", "wallGravity", "wallPush", "climbSound", "hopUp", "fireDodge", "fireFeet", "perkAmmoPlantedDamageTick", "upTilt", "downTilt", "aspectToxinLoverHeal", "bloodDrop", "invisCounterTick", "AdeleScytheShieldFx", "grenadeRepel", "lightAoeAffix", "bloodThirstTick", "darknessHit", "runStart", "spinnedThrough", "endBlink", "infectFx", "stuck", "renderOnce", "notif", "ignoreShieldBuff", "shieldHeal", "cdrCritLimit", "leechAffix", "leechBuffCd", "P_CDR_Locked_CD", "bleedPerkLimit", "firstHitDealtAlready", "infectIncLimit", "suddenDeathComboProtection", "handSmokeFx", "noThrowDmgOnce", "fatalFallRepop", "marioBump", "blinked", "behindDoor", "outOfBossRoomWait", "justTpInsideBossRoom", "ArrivalOnion", "stompAttack", "hitDiveServant", "drinkPotion", "noReset", "fleeDuringChase", "potionDesyncTime", "endOfBossFightTpEnd", "fireRestart", "nextSkill", "wantCcAttack", "nextIsDashFromHeroAir", "wallLandCd", "hitFromFire", "restStart", "rest", "waitTp", "telejump", "dashModePhase", "attackSwitch", "noStateAnim", "waitBeforeDistAttack", "checkMissedCc", "pullbackEnd", "hitBallServante", "customFx", "firstBounce", "fxTail", "hitLimit", "bTail", "hitWall", "offGround", "levelUp", "megaSpikesShoot", "megaSpikesShootTtclWaitTime", "tickDirtSpout", "globalAttackCD", "moveAI", "spikesShoot", "fxAnchor", "spikesIn", "shock", "dashAtkFx", "shootSpikesAtkFx", "ttclBRCooldown", "beholderDashHit", "slime", "blindEyeSearch", "testCooldown", "hasTarget", "opening", "stalactitePopped", "chargeBulletGrid_", "fxEye", "giantLava", "screamShake", "screemWave", "spoke", "eyePoppedOut", "chargeSuper_", "giantSwipe", "giantStomp", "swipingShake", "otGiant", "swipingFx", "chargingSuperShake", "shootGridShake", "tick_", "spark", "playUpFx", "elevatorHit", "fireWallTick", "fxFireWall", "popSpikeBall", "endPopSpikeBall", "collectorSpikeBallHit", "bigStompSkillChargeFx", "firstDash", "smallDashAttack", "collectorSmallDashHit", "collectorChargeLaserBeam", "lockAnim", "waitBeforeGoUp", "fxSwitchPhase", "cdEnergyBall", "backToFight", "spinTick", "spawnBomb", "diving", "landSquash", "diveFx", "jetpackFx", "jetpackSmoke", "maintainUndercover", "isTrackingForDive", "flightLock", "bomberDiveHit", "stepMoving", "mobHit", "lungeAttackCanHit", "queenDashAttackHit", "captureSmokeFxTick", "delayBreach", "sayFallLine", "dangerBlink", "removeRoot", "jumpOnionSkin", "defensiveStanceEnd", "fatalFallDeath", "cancelJump", "noHeadFx", "jumpOnionSkinTick", "handSmokeFxTick", "tip", "itemChk", "doubleJump", "dive", "hopLock", "victimChk", "maintainRoot", "miscEntChk", "chainFx", "timerUp") class Cooldown implements hxbit.Serializable {
     public static var INDEXES: Array<String>;
+
     @:s public var cdList: Array<CdInst>;
     @:s public var baseFps: Float;
     public var onComplete: ((String, Int) -> Void);
     public var fastCheck: haxe.ds.IntMap<CdInst>;
+
     public function new(fps: Float, onComplete: ((String, Int) -> Void)) {
         this.cdList = new Array();
         this.baseFps = fps;
@@ -147,48 +150,13 @@ import en.Active;
     }
 }
 
-
 enum __ClosureCtx_13065 {
     Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.GoldenBatKamikaze);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 enum __ClosureCtx_11316 {
     Ctx(arg0: en.inter.npc.Knight, arg1: GameCinematic);
 }
-
-
-
-
-
 
 enum __ClosureCtx_13756 {
     Ctx(arg0: en.mob.S_Cat, arg1: Rows.MobSkillRow);
@@ -202,50 +170,17 @@ enum __ClosureCtx_13763 {
     Ctx(arg0: en.mob.S_Cat, arg1: Array<Float>, arg2: Array<Float>);
 }
 
-
 enum __ClosureCtx_12341 {
     Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.BatKamikaze);
 }
-
-
 
 enum __ClosureCtx_14119 {
     Ctx(arg0: tool.skill.OldMobSkill, arg1: en.mob.Spawnling);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 enum __ClosureCtx_9656 {
     Ctx(arg0: en.Hero, arg1: GameCinematic);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 enum __ClosureCtx_6719 {
     Ctx(arg0: en.Hero, arg1: cine.LevelTransition);
@@ -263,13 +198,6 @@ enum __ClosureCtx_6732 {
     Ctx(arg0: cine.LevelTransition, arg1: en.Hero, arg2: Bool, arg3: Array<Dynamic>);
 }
 
-
-
-
-
-
-
-
 enum __ClosureCtx_5950 {
     Ctx(arg0: hxd.res.Sound, arg1: cine.CliffEntranceDiscreetDoor);
 }
@@ -277,7 +205,6 @@ enum __ClosureCtx_5950 {
 enum __ClosureCtx_5953 {
     Ctx(arg0: en.Hero, arg1: cine.CliffEntranceDiscreetDoor);
 }
-
 
 enum __ClosureCtx_6005 {
     Ctx(arg0: en.Hero, arg1: en.inter.CursedChest, arg2: cine.CursedTreasureOpening);
@@ -287,11 +214,9 @@ enum __ClosureCtx_6008 {
     Ctx(arg0: en.inter.CursedChest, arg1: cine.CursedTreasureOpening);
 }
 
-
 enum __ClosureCtx_6839 {
     Ctx(arg0: en.Hero, arg1: en.inter.RedTeleporter, arg2: Int, arg3: cine.RedTeleportation);
 }
-
 
 enum __ClosureCtx_6844 {
     Ctx(arg0: en.Hero, arg1: tool.CPoint, arg2: Int);
@@ -301,66 +226,25 @@ enum __ClosureCtx_6970 {
     Ctx(arg0: en.Hero, arg1: Entity, arg2: cine.SubTeleportation);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 enum __ClosureCtx_14185 {
     Ctx(arg0: ((Float, Float, Dynamic) -> Void), arg1: Float, arg2: Float, arg3: Dynamic);
 }
-
 
 enum __ClosureCtx_12672 {
     Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.CastleKnight);
 }
 
-
-
 enum __ClosureCtx_12648 {
     Ctx(arg0: tool.skill.OldMobSkill, arg1: en.mob.Fly);
 }
-
-
-
-
-
-
-
-
 
 enum __ClosureCtx_12637 {
     Ctx(arg0: tool.atk.AttackData, arg1: en.mob.Bull);
 }
 
-
 enum __ClosureCtx_12902 {
     Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Earthquaker);
 }
-
 
 enum __ClosureCtx_12944 {
     Ctx(arg0: en.mob.Enforcer, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill);
@@ -370,47 +254,25 @@ enum __ClosureCtx_12948 {
     Ctx(arg0: Bool, arg1: en.mob.Enforcer, arg2: Rows.MobSkillRow);
 }
 
-
 enum __ClosureCtx_13886 {
     Ctx(arg0: tool.skill.OldMobSkill, arg1: en.mob.S_ZombieFly);
 }
-
-
 
 enum __ClosureCtx_13225 {
     Ctx(arg0: en.mob.Hurler, arg1: Rows.MobSkillRow);
 }
 
-
 enum __ClosureCtx_13367 {
     Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.LeapingDuelyst);
 }
-
 
 enum __ClosureCtx_13460 {
     Ctx(arg0: OldSkill, arg1: Rows.MobSkillRow, arg2: en.mob.Merman);
 }
 
-
-
-
 enum __ClosureCtx_14200 {
     Ctx(arg0: Array<Int>, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill, arg3: en.mob.Stomper);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 enum __ClosureCtx_11391 {
     Ctx(arg0: GameCinematic, arg1: en.inter.npc.SewerCreature);
@@ -424,71 +286,25 @@ enum __ClosureCtx_11401 {
     Ctx(arg0: en.inter.npc.SewerCreature, arg1: GameCinematic);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 enum __ClosureCtx_11708 {
     Ctx(arg0: ((HSprite, NormalMap) -> Void), arg1: HSprite, arg2: NormalMap);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 enum __ClosureCtx_13405 {
     Ctx(arg0: Array<Dynamic>, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill, arg3: en.mob.Mage360);
 }
 
-
-
 enum __ClosureCtx_12219 {
     Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Archer);
 }
-
-
 
 enum __ClosureCtx_12511 {
     Ctx(arg0: Array<Dynamic>, arg1: tool.skill.OldMobSkill, arg2: en.mob.BoneThrower, arg3: Array<Int>, arg4: Array<Int>);
 }
 
-
 enum __ClosureCtx_12588 {
     Ctx(arg0: en.mob.BootlegSwordsman, arg1: Rows.MobSkillRow);
 }
-
-
 
 enum __ClosureCtx_12687 {
     Ctx(arg0: Array<Dynamic>, arg1: tool.skill.OldMobSkill, arg2: en.mob.ClusterGrenader, arg3: Array<Int>, arg4: Array<Int>);
@@ -497,7 +313,6 @@ enum __ClosureCtx_12687 {
 enum __ClosureCtx_12692 {
     Ctx(arg0: tool.skill.OldMobSkill, arg1: en.mob.ClusterGrenader);
 }
-
 
 enum __ClosureCtx_12740 {
     Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.CrossbowMan);
@@ -511,14 +326,9 @@ enum __ClosureCtx_12759 {
     Ctx(arg0: tool.atk.AttackData, arg1: en.Bullet, arg2: en.mob.CrossbowMan);
 }
 
-
-
-
 enum __ClosureCtx_13126 {
     Ctx(arg0: Rows.MobSkillRow, arg1: en.mob.Hammer);
 }
-
-
 
 enum __ClosureCtx_13678 {
     Ctx(arg0: en.mob.Rampager, arg1: ((Float) -> Void));
@@ -528,28 +338,17 @@ enum __ClosureCtx_13686 {
     Ctx(arg0: String, arg1: Rows.MobSkillRow, arg2: en.mob.Rampager);
 }
 
-
-
-
 enum __ClosureCtx_13706 {
     Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Rat);
 }
-
 
 enum __ClosureCtx_14183 {
     Ctx(arg0: en.mob.StompSkeleton, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill);
 }
 
-
 enum __ClosureCtx_14377 {
     Ctx(arg0: tool.skill.OldMobSkill, arg1: en.mob.Worm);
 }
-
-
-
-
-
-
 
 enum __ClosureCtx_11443 {
     Ctx(arg0: GameCinematic, arg1: en.inter.npc.Tailor);
@@ -559,53 +358,9 @@ enum __ClosureCtx_11449 {
     Ctx(arg0: en.Hero, arg1: en.inter.npc.Tailor, arg2: GameCinematic);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 enum __ClosureCtx_11276 {
     Ctx(arg0: en.inter.npc.GlitchedKnight, arg1: GameCinematic);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 enum __ClosureCtx_12192 {
     Ctx(arg0: Array<Int>, arg1: Array<Dynamic>, arg2: Rows.MobSkillRow, arg3: tool.skill.OldMobSkill, arg4: en.mob.Arbiter);
@@ -615,13 +370,9 @@ enum __ClosureCtx_12199 {
     Ctx(arg0: Array<Int>, arg1: Array<Float>, arg2: Array<Dynamic>, arg3: en.mob.Arbiter, arg4: Rows.MobSkillRow, arg5: tool.skill.OldMobSkill);
 }
 
-
-
 enum __ClosureCtx_12498 {
     Ctx(arg0: Rows.MobSkillRow, arg1: en.mob.BonePillar);
 }
-
-
 
 enum __ClosureCtx_12972 {
     Ctx(arg0: en.mob.FatZombie, arg1: Array<Float>, arg2: Array<Float>, arg3: Array<Float>, arg4: Rows.MobSkillRow, arg5: tool.skill.OldMobSkill);
@@ -635,9 +386,6 @@ enum __ClosureCtx_12979 {
     Ctx(arg0: en.mob.FatZombie, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill, arg3: Array<Int>);
 }
 
-
-
-
 enum __ClosureCtx_13472 {
     Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Mimic);
 }
@@ -646,16 +394,13 @@ enum __ClosureCtx_13483 {
     Ctx(arg0: Float, arg1: Float, arg2: HParticle, arg3: en.mob.Mimic);
 }
 
-
 enum __ClosureCtx_12071 {
     Ctx(arg0: ((Float, Float) -> Void), arg1: Float, arg2: Float);
 }
 
-
 enum __ClosureCtx_13777 {
     Ctx(arg0: tool.skill.OldMobSkill, arg1: en.mob.S_Fly);
 }
-
 
 enum __ClosureCtx_13935 {
     Ctx(arg0: tool.skill.OldMobSkill, arg1: en.mob.Scorpio);
@@ -665,22 +410,13 @@ enum __ClosureCtx_13941 {
     Ctx(arg0: en.mob.Scorpio, arg1: Rows.MobSkillRow, arg2: tool.atk.AttackData);
 }
 
-
 enum __ClosureCtx_14046 {
     Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Shocker);
 }
 
-
-
-
-
-
-
-
 enum __ClosureCtx_6680 {
     Ctx(arg0: Text, arg1: cine.IntroduceAmazonBrutal);
 }
-
 
 enum __ClosureCtx_6270 {
     Ctx(arg0: pr.Game, arg1: Text);
@@ -690,37 +426,9 @@ enum __ClosureCtx_6690 {
     Ctx(arg0: Text, arg1: cine.IntroduceAmazonTactic);
 }
 
-
-
 enum __ClosureCtx_6897 {
     Ctx(arg0: HSprite, arg1: cine.StaphyRoomCine);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 enum __ClosureCtx_14132 {
     Ctx(arg0: Rows.MobSkillRow, arg1: hxd.res.Sound, arg2: en.mob.SpikedSatyr);
@@ -738,15 +446,9 @@ enum __ClosureCtx_14142 {
     Ctx(arg0: en.mob.SpikedSatyr, arg1: OldSkill);
 }
 
-
 enum __ClosureCtx_14171 {
     Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Spinner);
 }
-
-
-
-
-
 
 enum __ClosureCtx_6328 {
     Ctx(arg0: en.Hero, arg1: en.inter.door.BossDoor);
@@ -756,7 +458,6 @@ enum __ClosureCtx_6916 {
     Ctx(arg0: Text, arg1: cine.StartAmazonSurvivalBossFight);
 }
 
-
 enum __ClosureCtx_6931 {
     Ctx(arg0: en.Hero, arg1: en.mob.AmazonBase, arg2: Marker);
 }
@@ -765,66 +466,21 @@ enum __ClosureCtx_6937 {
     Ctx(arg0: en.mob.AmazonBase, arg1: cine.StartAmazonTacticBossFight);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 enum __ClosureCtx_23316 {
     Ctx(arg0: en.Bullet, arg1: tool.weap.bow.AlchemicGun);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 enum __ClosureCtx_20234 {
     Ctx(arg0: tool.FPoint, arg1: tool.Area, arg2: Null<Float>, arg3: pow.LightningRod);
 }
 
-
-
 enum __ClosureCtx_23226 {
     Ctx(arg0: Rows.StrikeRow, arg1: tool.Weapon.WeaponSkill, arg2: Array<Dynamic>, arg3: tool.weap.Tombstone);
 }
 
-
-
-
-
-
-
-
-
 enum __ClosureCtx_11199 {
     Ctx(arg0: GameCinematic, arg1: en.inter.npc.ChallengeGuy);
 }
-
-
-
-
-
-
 
 enum __ClosureCtx_23391 {
     Ctx(arg0: en.Bullet, arg1: Array<Dynamic>, arg2: tool.weap.bow.HeavyBow);
@@ -838,39 +494,30 @@ enum __ClosureCtx_23398 {
     Ctx(arg0: Array<Dynamic>, arg1: ((Entity, ?Null<Bool>) -> Void));
 }
 
-
-
-
-
 enum __ClosureCtx_23041 {
     Ctx(arg0: ((Entity, Float, Float, Float) -> Void), arg1: Entity, arg2: Float, arg3: Float, arg4: Float);
 }
-
 
 private class CdInst implements hxbit.Serializable {
     @:s public var k: Int;
     @:s public var frames: Float;
     @:s public var initial: Float;
     public var subIndexBits: Int = 21;
+
     public function new(k: Int, f: Float) {
         this.k = k;
         this.frames = f;
         this.initial = f;
     }
-
 }
-
-
 
 enum __ClosureCtx_7693 {
     Ctx(arg0: HSprite, arg1: Array<Float>, arg2: Array<Float>, arg3: Array<Float>, arg4: Float, arg5: Float, arg6: Array<Float>, arg7: en.Grenade);
 }
 
-
 enum __ClosureCtx_7437 {
     Ctx(arg0: ((Int, Int) -> Void), arg1: Int, arg2: Int);
 }
-
 
 enum __ClosureCtx_14427 {
     Ctx(arg0: GameCinematic, arg1: en.mob.boss.Behemoth);
@@ -880,12 +527,9 @@ enum __ClosureCtx_14435 {
     Ctx(arg0: en.mob.boss.Behemoth, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill);
 }
 
-
-
 enum __ClosureCtx_12165 {
     Ctx(arg0: Rows.MobSkillRow, arg1: en.mob.AnchorGuy);
 }
-
 
 enum __ClosureCtx_13299 {
     Ctx(arg0: Rows.MobSkillRow, arg1: Array<Float>, arg2: Array<Dynamic>, arg3: en.mob.KunaiMaster);
@@ -907,29 +551,9 @@ enum __ClosureCtx_13317 {
     Ctx(arg0: Rows.MobSkillRow, arg1: tool.atk.AttackData, arg2: en.mob.KunaiMaster);
 }
 
-
-
-
 enum __ClosureCtx_6425 {
     Ctx(arg0: en.Hero, arg1: en.inter.exit.FisherBarqueExit, arg2: cine.ExitLevelBarque);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 enum __ClosureCtx_23283 {
     Ctx(arg0: Rows.StrikeRow, arg1: tool.Weapon.WeaponSkill, arg2: tool.Area, arg3: Array<Dynamic>, arg4: tool.weap.WreckingBall);
@@ -939,19 +563,9 @@ enum __ClosureCtx_23287 {
     Ctx(arg0: tool.weap.WreckingBall, arg1: Array<Dynamic>, arg2: Array<Dynamic>, arg3: Array<Dynamic>);
 }
 
-
-
-
-
-
-
-
-
-
 enum __ClosureCtx_22037 {
     Ctx(arg0: Int, arg1: tool.InventItem, arg2: Rows.ItemRow2, arg3: en.gr.GrenadeSkill, arg4: tool.hero.activeSkills.BeheadedActiveSkillsManager);
 }
-
 
 enum __ClosureCtx_9687 {
     Ctx(arg0: en.Hero, arg1: GameCinematic, arg2: Float);
@@ -972,11 +586,6 @@ enum __ClosureCtx_9701 {
 enum __ClosureCtx_9705 {
     Ctx(arg0: Array<Float>, arg1: Array<Dynamic>, arg2: Array<Dynamic>, arg3: en.inter.CemeteryGraveCave);
 }
-
-
-
-
-
 
 enum __ClosureCtx_12410 {
     Ctx(arg0: Rows.MobSkillRow, arg1: OldSkill, arg2: Array<Dynamic>, arg3: en.mob.BoilerRoom);
@@ -1014,8 +623,6 @@ enum __ClosureCtx_12441 {
     Ctx(arg0: en.mob.BoilerRoom, arg1: tool.skill.OldMobSkill);
 }
 
-
-
 enum __ClosureCtx_10273 {
     Ctx(arg0: en.inter.MonsterDoor, arg1: Emitter);
 }
@@ -1024,14 +631,9 @@ enum __ClosureCtx_5315 {
     Ctx(arg0: Fx, arg1: Emitter);
 }
 
-
-
 enum __ClosureCtx_8229 {
     Ctx(arg0: ((Float, Float, Int) -> Void), arg1: Float, arg2: Float, arg3: Int);
 }
-
-
-
 
 enum __ClosureCtx_22661 {
     Ctx(arg0: Float, arg1: Array<Dynamic>, arg2: tool.weap.BaseShield);
@@ -1041,18 +643,9 @@ enum __ClosureCtx_22664 {
     Ctx(arg0: tool.weap.BaseShield, arg1: ((Float) -> Void));
 }
 
-
-
 enum __ClosureCtx_13511 {
     Ctx(arg0: tool.skill.OldMobSkill, arg1: en.mob.Morpher);
 }
-
-
-
-
-
-
-
 
 class HeroMainSkill implements hxbit.Serializable {
     public static function create(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow): tool.Cooldown.HeroMainSkill {
@@ -1094,6 +687,7 @@ class HeroMainSkill implements hxbit.Serializable {
     @:s public var cd: tool.Cooldown;
     @:s public var duration: Float = 1.0;
     @:s public var cooldown: Float = 1.0;
+
     public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
         this.hero = hero;
         this.skillInfos = skillInfos;
@@ -1332,18 +926,11 @@ class HeroMainSkill implements hxbit.Serializable {
 
     public function onOwnerDeath(): Void {
     }
-
 }
-
-
-
-
 
 enum __ClosureCtx_8858 {
     Ctx(arg0: HSprite, arg1: Array<Float>, arg2: Array<Float>, arg3: Array<Float>, arg4: Array<Float>, arg5: en.bu.WreckingBallHero);
 }
-
-
 
 enum __ClosureCtx_7500 {
     Ctx(arg0: HSprite, arg1: Float, arg2: Float, arg3: Array<Float>, arg4: Array<Float>, arg5: en.Bullet);
@@ -1352,17 +939,6 @@ enum __ClosureCtx_7500 {
 enum __ClosureCtx_7503 {
     Ctx(arg0: HSprite, arg1: Array<Float>, arg2: Array<Float>, arg3: Array<Float>, arg4: Array<Float>, arg5: en.Bullet);
 }
-
-
-
-
-
-
-
-
-
-
-
 
 enum __ClosureCtx_12108 {
     Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.AmazonTactic);
@@ -1388,7 +964,6 @@ enum __ClosureCtx_6337 {
     Ctx(arg0: Int, arg1: Int);
 }
 
-
 enum __ClosureCtx_10465 {
     Ctx(arg0: en.Hero, arg1: GameCinematic, arg2: en.inter.ScoringDoor);
 }
@@ -1397,11 +972,9 @@ enum __ClosureCtx_10467 {
     Ctx(arg0: GameCinematic, arg1: en.inter.ScoringDoor);
 }
 
-
-
-
 class TwitchVote implements hxbit.Serializable {
     public static var uniqIDGlobal: Int = 0;
+
     @:s public var uniqID: Int;
     @:s public var dt: Float;
     @:s public var destroyed: Bool = false;
@@ -1432,6 +1005,7 @@ class TwitchVote implements hxbit.Serializable {
     @:s public var isClosing: Bool;
     public var lastDebug: Bool = false;
     public var oldTime: Float;
+
     public function new() {
         this.uniqID = tool.Cooldown.TwitchVote.uniqIDGlobal++;
         this.visible = true;
@@ -2108,12 +1682,7 @@ class TwitchVote implements hxbit.Serializable {
             this.onDelayedVoteInit();
         }
     }
-
 }
-
-
-
-
 
 enum __ClosureCtx_21758 {
     Ctx(arg0: ((tool.Weapon.WeaponSkill, Rows.StrikeRow) -> Void), arg1: tool.Weapon.WeaponSkill, arg2: Rows.StrikeRow);
@@ -7611,8 +7180,6 @@ class Weapon {
 
     public function onOwnerCooldownEnd(k: String, idx: Int): Void {
     }
-
-
 }
 
 enum __ClosureCtx_5920 {
@@ -7623,12 +7190,9 @@ enum __ClosureCtx_5924 {
     Ctx(arg0: en.loot.BossCell, arg1: cine.BossCellFound);
 }
 
-
-
 enum __ClosureCtx_23782 {
     Ctx(arg0: ui.Console, arg1: Int);
 }
-
 
 enum __ClosureCtx_6477 {
     Ctx(arg0: Int, arg1: cine.FakeHeroDeath);
@@ -7637,8 +7201,6 @@ enum __ClosureCtx_6477 {
 enum __ClosureCtx_6484 {
     Ctx(arg0: Float, arg1: Float, arg2: cine.FakeHeroDeath, arg3: (Void -> Void));
 }
-
-
 
 enum __ClosureCtx_14543 {
     Ctx(arg0: en.mob.boss.Collector, arg1: Array<Dynamic>);
@@ -7655,7 +7217,6 @@ enum __ClosureCtx_14560 {
 enum __ClosureCtx_14574 {
     Ctx(arg0: Array<Dynamic>, arg1: en.mob.boss.Collector, arg2: en.deco.CollectorAddDoor);
 }
-
 
 enum __ClosureCtx_15270 {
     Ctx(arg0: Rows.MobSkillRow, arg1: en.mob.boss.death.Death);
@@ -7685,35 +7246,17 @@ enum __ClosureCtx_15302 {
     Ctx(arg0: en.mob.boss.death.Death, arg1: GameCinematic);
 }
 
-
-
 enum __ClosureCtx_15468 {
     Ctx(arg0: en.mob.boss.giant.HandBase, arg1: Int, arg2: Float, arg3: Rows.MobSkillRow, arg4: tool.skill.OldMobSkill);
 }
-
-
-
-
 
 enum __ClosureCtx_21884 {
     Ctx(arg0: tool.atk.AttackData, arg1: Rows.AffixRow, arg2: Dynamic);
 }
 
-
-
-
 enum __ClosureCtx_23431 {
     Ctx(arg0: Array<Dynamic>, arg1: Bool, arg2: tool.atk.AttackData, arg3: tool.weap.bow.MultiCrossBowOffHand);
 }
-
-
-
-
-
-
-
-
-
 
 enum __ClosureCtx_6412 {
     Ctx(arg0: en.Hero, arg1: Entity, arg2: tool.CPoint, arg3: Int, arg4: cine.EntranceTeleportation);
@@ -7726,8 +7269,6 @@ enum __ClosureCtx_6417 {
 enum __ClosureCtx_6419 {
     Ctx(arg0: cine.EntranceTeleportation, arg1: (Void -> Void));
 }
-
-
 
 class ScarfSegment {
     public var manager: tool.ScarfSegment.ScarfManager;

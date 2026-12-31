@@ -51,6 +51,7 @@ class Homunculus extends Entity {
             }
         }
     }
+
     @:s public var forCinematic: Bool;
     @:s public var attachedToHero: Bool;
     @:s public var frameWalkSpd: Float = 0.0;

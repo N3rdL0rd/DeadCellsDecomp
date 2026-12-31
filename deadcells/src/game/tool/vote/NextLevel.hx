@@ -97,5 +97,4 @@ class NextLevel extends tool.Cooldown.TwitchVote {
 
     public override function renderTime(): Void {
     }
-
 }

@@ -10,8 +10,10 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
 import level.LevelAudio.Event;
+
 class Torch extends en.Bullet {
     public static var __eclids: Array<Int> = [29846, 1428, 38538];
+
     public var r: Float = 0.0;
     public var sec: HSprite;
     public var weaponItem: tool.InventItem;

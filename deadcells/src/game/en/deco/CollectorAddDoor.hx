@@ -7,8 +7,10 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.DefLighted;
 import shader.NormalMap;
+
 class CollectorAddDoor extends en.Deco {
     public static var __eclids: Array<Int> = [33199, 56110, 38538];
+
     public var hsFront: HSprite;
     public var hsDarkDoor: HSprite;
     @:s public var isOpen: Bool;
@@ -125,11 +127,6 @@ class CollectorAddDoor extends en.Deco {
 
     public function close(): Void {
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.offY; }, function(_setV: Dynamic): Void { this.offY = cast(_setV, Float); }, null, 0.0, 500.0);
         var audioRecv = this._level.lAudio;
@@ -155,5 +152,4 @@ class CollectorAddDoor extends en.Deco {
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.CollectorAddDoor.__eclids;
     }
-
 }

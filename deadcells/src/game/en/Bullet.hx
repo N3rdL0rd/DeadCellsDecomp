@@ -13,6 +13,7 @@ import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.__ClosureCtx_7500;
 import tool.Cooldown.__ClosureCtx_7503;
 import tool.Cooldown.Weapon;
+
 class Bullet extends Entity {
     @:generated public static var __eclids: Array<Int> = [1428, 38538];
 
@@ -1990,7 +1991,6 @@ if (t <= 0.0) {
     }
 
     public var hitSound: hxd.res.Sound = null;
-
     public var blockSound: hxd.res.Sound = null;
 
     public dynamic function onReachMaxDist(): Void {

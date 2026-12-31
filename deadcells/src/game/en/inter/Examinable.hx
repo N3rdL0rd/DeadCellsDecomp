@@ -8,8 +8,10 @@ import ui.LightTip;
 import ui.Saying;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
+
 class Examinable extends en.Interactive {
     public static var __eclids: Array<Int> = [6498, 47977, 38538];
+
     @:s public var customId: String;
     @:s public var tipLabel: String;
     @:s public var loreMan: LoreManager;
@@ -978,5 +980,4 @@ class Examinable extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.Examinable.__eclids;
     }
-
 }

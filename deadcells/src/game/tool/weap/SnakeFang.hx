@@ -65,7 +65,7 @@ class SnakeFang extends tool.Cooldown.Weapon {
         }
         var shortRangeOpponents: Array<Entity> = ([] : Array<Entity>);
         var var462: Float;
-    
+
         for (var31 in var25.toArray()) {
             var var33: tool.Area = (rtThis.areas != null ? rtThis.areas[rtThis.get_cycle()] : null);
             var var108: Bool;
@@ -352,8 +352,7 @@ class SnakeFang extends tool.Cooldown.Weapon {
         var var382: Float;
         var relativeTo15: Entity;
         var relativeTo16: Entity;
-    
-    
+
         var var462: Float;
         var relativeTo17: Entity;
         var var492: Float;
@@ -548,7 +547,7 @@ class SnakeFang extends tool.Cooldown.Weapon {
             return false;
         }
     });
-        
+
             th.scoreDistance(this.tpArea.widPx / 24.0);
             var rtIndex = 0;
             th.currents.sort((var0: { var e: Entity; var out: Bool; var score: Float; }, var1: { var e: Entity; var out: Bool; var score: Float; }) -> -Reflect.compare(var0.score, var1.score));

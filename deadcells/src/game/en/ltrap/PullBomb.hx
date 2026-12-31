@@ -5,8 +5,10 @@ import tool.skill.OldSkill;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import libs.heaps.slib.HSprite;
+
 class PullBomb extends en.LevelTrap {
     public static var __eclids: Array<Int> = [49418, 41441, 38538];
+
     public var skill: OldSkill;
     @:s public var warnLevel: Float = 0.0;
 
@@ -693,5 +695,4 @@ class PullBomb extends en.LevelTrap {
     public override function getEntityCLIDS(): Array<Int> {
         return en.ltrap.PullBomb.__eclids;
     }
-
 }

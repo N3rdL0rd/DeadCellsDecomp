@@ -743,5 +743,4 @@ class HookChain extends Process {
         var var1028: Null<Float> = (this.cd.fastCheck.exists(637534208) && !this.cd.fastCheck.exists(633339904) || this.hooked != null ? cast 1 : null);
         this.tensionOverride = var1028;
     }
-
 }

@@ -5,6 +5,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
     public var ddLightningBalls: Array<en.DiverseDeckLightningBall> = ([] : Array<en.DiverseDeckLightningBall>);
     public var endLightningCount: Int = 0;
@@ -476,5 +477,4 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
     public override function onDispose(): Void {
         (cast this.owner : en.Hero).heroSignals.skillActivatedSignal.remove(this.onSkillActivated);
     }
-
 }

@@ -9,8 +9,10 @@ import level.Room;
 import ui.LightTip;
 import libs.data.GetText;
 import libs.heaps.slib.AnimManager.SpriteLib;
+
 class Npc extends en.Interactive {
     public static var __eclids: Array<Int> = [151, 47977, 38538];
+
     public var h: en.Hero;
     @:s public var progress: Int;
     @:s public var npcId: NpcId;
@@ -1007,5 +1009,4 @@ class Npc extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.Npc.__eclids;
     }
-
 }

@@ -44,6 +44,7 @@ import libs.Cooldown.CdInst;
 import libs.Cooldown.__ClosureCtx_18895;
 import level.BiomeDisp;
 import libs.heaps.Emitter;
+
 class Zone {
     public var left: Int;
     public var right: Int;
@@ -670,7 +671,6 @@ class Swamp extends BiomeDisp {
                     var70 = tool.DLC.installMask & 8 != 0;
                 case Purple:
                     var70 = tool.DLC.installMask & 16 != 0;
-            
             }
             if (!var70) {
                 var delayer2: Delayer;
@@ -703,7 +703,6 @@ class Swamp extends BiomeDisp {
                 var2 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var2 = tool.DLC.installMask & 16 != 0;
-        
         }
         if (!var2) {
             this.spawnPirates();
@@ -1779,5 +1778,4 @@ class Swamp extends BiomeDisp {
         insectHbe.y = var63 + viewportHei * var69;
         insect.hbe.scaleX = (insect.dx > 0.0 ? -1.0 : 1.0);
     }
-
 }

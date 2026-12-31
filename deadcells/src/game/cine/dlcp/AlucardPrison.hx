@@ -1,7 +1,6 @@
 // This file has been completely decompiled.
 package cine.dlcp;
 
-
 class AlucardPrison extends GameCinematic {
     public var hero: en.Hero;
 
@@ -17,18 +16,14 @@ class AlucardPrison extends GameCinematic {
         pr.Game.ME.curLevel.fx.attackAnnounce(npc);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var hero2: en.Hero = this.hero;
         npc.headFlip = cast((hero2 == null ? npc.dir : ((npc.cx + npc.xr) * 24.0 > (hero2.cx + hero2.xr) * 24.0 ? -1 : 1)), Int) != npc.dir;
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         var hero2: en.Hero = this.hero;
         this.heroWalkUntil(this.hero, (npc.cx + 3 * -npc.dir) * 24, cast((npc == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (npc.cx + npc.xr) * 24.0 ? -1 : 1)), Int), (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.lookAt(npc);
@@ -37,43 +32,31 @@ class AlucardPrison extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(npc, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_PRISON_CINE_1", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_PRISON_CINE_2", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_PRISON_CINE_3", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_PRISON_CINE_4", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_PRISON_CINE_5", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, null);
@@ -95,12 +78,4 @@ class AlucardPrison extends GameCinematic {
             pr.Game.ME.curLevel.viewport.track(this.hero, false);
         }
     }
-
-
-
-
-
-
-
-
 }

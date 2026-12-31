@@ -8,6 +8,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class ClusterBombSub extends en.gr.GrenadeSkill {
     @:generated public static var __eclids: Array<Int> = [52826, 27854, 27931, 38538];
 

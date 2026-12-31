@@ -7,8 +7,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class RockPile extends en.Interactive {
     public static var __eclids: Array<Int> = [3848, 47977, 38538];
+
     public var blocks: Array<{ var dx: Float; var dy: Float; var e: HSprite; var fixed: Bool; var onGround: Bool; var x: Float; var y: Float; }>;
     public var rockColor: Int = 3237767;
     public var hole: tool.FPoint;
@@ -234,5 +236,4 @@ class RockPile extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.RockPile.__eclids;
     }
-
 }

@@ -9,8 +9,10 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import tool.Cooldown.__ClosureCtx_13777;
+
 class S_Fly extends en.Mob {
     public static var __eclids: Array<Int> = [59993, 32068, 38538];
+
     @:s public var attach: tool.FPoint;
     @:s public var wander: tool.FPoint;
     public var flee: OldSkill;
@@ -743,5 +745,4 @@ class S_Fly extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.S_Fly.__eclids;
     }
-
 }

@@ -5,6 +5,7 @@ import level.LevelMap;
 import libs.misc.Bresenham;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class Ice extends en.gr.GrenadeSkill {
     @:generated public static var __eclids: Array<Int> = [31958, 27854, 27931, 38538];
 

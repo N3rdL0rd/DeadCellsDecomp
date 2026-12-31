@@ -247,5 +247,4 @@ class HeroMainSkillsManager extends tool.HeroManager {
             healSkill.updateHealingTimers();
         }
     }
-
 }

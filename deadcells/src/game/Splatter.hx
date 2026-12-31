@@ -7,6 +7,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class Splatter {
     public static var GRID: haxe.ds.IntMap<Splatter> = new haxe.ds.IntMap();
 
@@ -534,12 +535,6 @@ class Splatter {
         var cd2: Cooldown = this.cd;
         cd2._setCd(4194304, (2.0 + Math.random() * 2.0) * cd2.baseFps, false, null);
     }
-
-
-
-
-
-
 
     public function dispose(): Void {
         if (Splatter.GRID.get(this.gridId) == this) {

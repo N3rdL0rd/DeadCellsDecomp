@@ -6,9 +6,11 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class BigBell extends en.Interactive {
     public static var MAX_BALL_ANG: Float = 0.34;
     public static var __eclids: Array<Int> = [55333, 47977, 38538];
+
     @:s public var bellId: Int;
     @:s public var bellActive: Bool;
     public var ball: HSprite;
@@ -305,5 +307,4 @@ class BigBell extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.BigBell.__eclids;
     }
-
 }

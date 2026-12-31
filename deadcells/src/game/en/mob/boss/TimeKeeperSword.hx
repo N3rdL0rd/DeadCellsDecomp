@@ -6,6 +6,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class TimeKeeperSword extends Entity {
     @:generated public static var __eclids: Array<Int> = [40487, 38538];
 

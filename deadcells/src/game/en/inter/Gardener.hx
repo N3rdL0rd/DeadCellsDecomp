@@ -4,8 +4,10 @@ package en.inter;
 import ui.HUD;
 import ui.LightTip;
 import libs.data.GetText;
+
 class Gardener extends en.Interactive {
     public static var __eclids: Array<Int> = [47793, 47977, 38538];
+
     @:s public var hasBeenActivated: Bool = false;
     @:s public var isGone: Bool;
 
@@ -406,28 +408,4 @@ class Gardener extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.Gardener.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

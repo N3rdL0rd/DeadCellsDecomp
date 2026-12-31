@@ -10,6 +10,7 @@ class Team implements hxbit.Serializable {
     public var opponentMobsIterator: tool.Team.TeamMobIterator;
     public var asMobs: Array<en.Mob>;
     public var teamSignals: tool.signals.TeamSignals;
+
     public function new() {
         this.members = ([] : Array<Entity>);
         this.init();
@@ -83,7 +84,6 @@ class Team implements hxbit.Serializable {
             }
         }
     }
-
 }
 
 class TeamIterator {

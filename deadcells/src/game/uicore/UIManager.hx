@@ -4,6 +4,7 @@ package uicore;
 import libs.Process;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class UIManager extends Process {
     public static var ME: UIManager;
 

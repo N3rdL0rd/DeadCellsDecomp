@@ -12,10 +12,12 @@ import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
 import tool.Cooldown.__ClosureCtx_14185;
 import tool.Cooldown.__ClosureCtx_15468;
+
 class ShootGridPattern implements hxbit.Serializable {
     @:s public var grid: Array<Bool>;
     @:s public var wid: Int;
     @:s public var hei: Int;
+
     public function new(grid: Array<Int>, wid: Int, hei: Int) {
         var var7 = [];
         for (i in 0...grid.length) {
@@ -32,11 +34,11 @@ class ShootGridPattern implements hxbit.Serializable {
         }
         return (cast this.grid : Array<Bool>)[y * this.wid + x];
     }
-
 }
 
 class HandBase extends en.Mob {
     public static var __eclids: Array<Int> = [44164, 32068, 38538];
+
     @:s public var right: Bool;
     @:s public var giant: en.mob.boss.Giant;
     @:s public var forceClosed: Bool;
@@ -1243,7 +1245,4 @@ class HandBase extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.giant.HandBase.__eclids;
     }
-
-
-
 }

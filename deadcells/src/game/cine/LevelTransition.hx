@@ -12,6 +12,7 @@ import tool.Cooldown.__ClosureCtx_6719;
 import tool.Cooldown.__ClosureCtx_6722;
 import tool.Cooldown.__ClosureCtx_6728;
 import tool.Cooldown.__ClosureCtx_6732;
+
 class LevelTransition extends GameCinematic {
     public var mainId: String;
     public var map: LevelMap;
@@ -403,23 +404,4 @@ class LevelTransition extends GameCinematic {
     public function entranceJump(startCx: Int, startCy: Int, exit: en.inter.Exit): Void {
         this.jump = { startCx: startCx, startCy: startCy, exit: exit, delay: 2 };
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

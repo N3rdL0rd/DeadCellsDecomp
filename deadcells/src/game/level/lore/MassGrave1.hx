@@ -5,6 +5,7 @@ import level.LoreManager;
 import level.Room;
 import critter.Crow;
 import critter.Rat;
+
 class MassGrave1 extends LoreManager {
     public var _pile: tool.CPoint;
 

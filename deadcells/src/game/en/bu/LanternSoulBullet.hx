@@ -5,6 +5,7 @@ import level.LevelAudio;
 
 class LanternSoulBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [2958, 1428, 38538];
+
     public var soul: en.SmallSoul;
     public var colorTail: Int;
     public var colorLight: Int;

@@ -2,6 +2,7 @@
 package en.mob;
 
 import libs.heaps.slib.AnimManager.SpriteLib;
+
 class AnimatedPaw {
     public var paw: en.mob.Paw;
     public var anchoredPoint: tool.FPoint;

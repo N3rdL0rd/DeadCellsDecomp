@@ -2768,5 +2768,4 @@ class S_LilStaphy extends en.pet.PetMob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.S_LilStaphy.__eclids;
     }
-
 }

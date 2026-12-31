@@ -6,8 +6,10 @@ import ui.LightTip;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
+
 class HomonFountain extends en.Interactive {
     public static var __eclids: Array<Int> = [37908, 47977, 38538];
+
     public var glow: HSprite;
     public var flowers: HSprite;
     public var homonTip: LightTip;

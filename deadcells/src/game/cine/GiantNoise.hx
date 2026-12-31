@@ -18,8 +18,6 @@ class GiantNoise extends GameCinematic {
         curLevelLAudio.playEventAt(loadCache2, (arg0Hero.cx + arg0Hero.xr) * 24.0 + 48.0, (arg0Hero2.cy + arg0Hero2.yr) * 24.0 - arg0Hero2.hei * 0.5, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
@@ -38,7 +36,6 @@ class GiantNoise extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var var1: Null<Float> = 0.15;
         var var4: Null<Float> = cast 2;
         if (var4 == null) {
@@ -48,21 +45,16 @@ class GiantNoise extends GameCinematic {
             var1 = 0.35;
         }
         pr.Game.ME.curLevel.fx.customMask(15031087, cast(var1, Float), 0.04, cast(var4, Float), cast(var4, Float) * 1.5, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.monsterDoorSmokeExplosion((h.cx + h.xr) * 24.0 + pr.Game.ME.curLevel.viewport.wid * 0.5 + 60.0, (h.cy + h.yr) * 24.0 - h.hei * 0.5 + 30.0, 96.0, 13219221, -1);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("rise", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -74,8 +66,4 @@ class GiantNoise extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.hero, false);
         pr.Game.ME.user.story.counters.set("heardGiantNoise", 1);
     }
-
-
-
-
 }

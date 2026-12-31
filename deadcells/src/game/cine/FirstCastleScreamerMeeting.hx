@@ -6,6 +6,7 @@ import level.Room;
 import libs.data.GetText;
 import libs.misc.Tweenie;
 import ui.LogManager;
+
 class FirstCastleScreamerMeeting extends GameCinematic {
     public var mob: en.mob.Screamer;
     public var levelsDone: Array<pr.Level>;
@@ -49,87 +50,55 @@ class FirstCastleScreamerMeeting extends GameCinematic {
         this.mob.lookAt(h);
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.attackAnnounce(h);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.mob, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 600, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.mob);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 300, null);
         this.cm.__add(function() {
         var arg0Mob: en.mob.Screamer = this.mob;
         this.walkUntil(this.mob, (arg0Mob.cx + arg0Mob.xr) * 24.0 + 48.0, null, 0.35, false, 2.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "walk");
         this.cm.__add(function(): Void {
-
-    
         }, 300, null);
         this.cm.__add(function(): Void {
-
-        
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        
-        
-        
 
         tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.25, null, 200.0).update(curLevelViewport.updateSizes);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
         this.mob.spr.get_anim().play("atkA", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 150, null);
         this.cm.__add(function(): Void {
         this.mob.us.breakIt();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
-
-        
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
-        
-        
-        
 
         tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 300, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -186,18 +155,4 @@ class FirstCastleScreamerMeeting extends GameCinematic {
         this.levelsDone.push(le);
         return this.getScreamerWithScroll(this.getLevelUndone());
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

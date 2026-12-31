@@ -5,6 +5,7 @@ import level.LevelAudio;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class FaceFlask extends Power {
     public function new(o: Entity, i: tool.InventItem) {
         var var7;

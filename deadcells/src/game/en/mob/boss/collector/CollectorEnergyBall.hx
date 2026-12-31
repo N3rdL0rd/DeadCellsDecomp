@@ -4,6 +4,7 @@ package en.mob.boss.collector;
 import level.LevelMap;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
+
 class CollectorEnergyBall extends Entity {
     @:generated public static var __eclids: Array<Int> = [48156, 38538];
 

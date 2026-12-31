@@ -12,9 +12,9 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class Viewport extends Process implements hxbit.Serializable {
     public static var NATIVE_WIDTH: Int = 683;
-
     public static var NATIVE_HEIGHT: Int = 400;
 
     public static function damp(a: Float, b: Float, rate: Float, tmod: Float): Float {
@@ -55,6 +55,7 @@ class Viewport extends Process implements hxbit.Serializable {
     public var shakeY: Float = 0.0;
     public var bmpFocus: HSprite;
     public var padding: Int = 72;
+
     public function new(lvl: pr.Level) {
         this.level = lvl;
         this.x = this.y = 0.0;
@@ -67,7 +68,6 @@ class Viewport extends Process implements hxbit.Serializable {
         this.tiltDistY = 108.0;
         super(lvl);
     }
-
 
     public function set_zoom(v: Float): Float {
         this.zoom = v;
@@ -3667,5 +3667,4 @@ class Viewport extends Process implements hxbit.Serializable {
         }
         this.realY = var90;
     }
-
 }

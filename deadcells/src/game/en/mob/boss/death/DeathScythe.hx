@@ -6,6 +6,7 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
+
 class DeathScythe extends Entity {
     @:generated public static var __eclids: Array<Int> = [45691, 38538];
 

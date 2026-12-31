@@ -8,8 +8,10 @@ import libs.data.GetText;
 import ui.Position;
 import ui.Text;
 import ui.Tooltip;
+
 class ShopReroll extends en.Interactive {
     public static var __eclids: Array<Int> = [32699, 47977, 38538];
+
     @:s public var cat: String;
     @:s public var oldCat: Null<Int>;
     @:s public var boothX: Int;
@@ -651,5 +653,4 @@ class ShopReroll extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ShopReroll.__eclids;
     }
-
 }

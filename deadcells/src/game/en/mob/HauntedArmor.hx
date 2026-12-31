@@ -14,6 +14,7 @@ import libs.misc.Tweenie.Tween;
 
 class HauntedArmor extends en.Mob {
     public static var __eclids: Array<Int> = [62075, 32068, 38538];
+
     public var canWakeUp: Bool;
     public var awaken: Bool;
     public var throwInf: Rows.MobSkillRow;
@@ -1385,5 +1386,4 @@ class HauntedArmor extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.HauntedArmor.__eclids;
     }
-
 }

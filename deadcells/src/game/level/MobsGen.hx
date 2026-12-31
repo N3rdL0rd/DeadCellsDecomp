@@ -12,6 +12,7 @@ import level.MobsGen.MobGenInfos as Pkg_level_MobsGen_MobGenInfos;
 import level.MobsGen.MobPlatform as Pkg_level_MobsGen_MobPlatform;
 import libs.Rand;
 import libs.misc.Lib;
+
 class MobPlatform extends Platform {
     public var room: Room;
     public var mobs: Array<MobGenInfos>;
@@ -1469,6 +1470,4 @@ class MobsGen {
         }
         return n;
     }
-
-
 }

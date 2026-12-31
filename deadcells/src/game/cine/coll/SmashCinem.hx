@@ -11,6 +11,7 @@ import libs.misc.Tweenie.Tween;
 import ui.ControlLabel;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class SmashCinem extends KeyframesCinematic {
     public var startMask: h2d.Graphics;
     public var endMask: h2d.Graphics;

@@ -8,10 +8,12 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import tool.Cooldown.__ClosureCtx_14185;
 import tool.Cooldown.__ClosureCtx_14183;
+
 class StompSkeleton extends en.Mob {
     public static var N_CONSECUTIVE_STOMPS: Int = 6;
     public static var STOMP_LEN: Float = 62.4;
     public static var __eclids: Array<Int> = [16423, 32068, 38538];
+
     @:s public var moveTargetX: Float;
     @:s public var moveTargetY: Float;
     @:s public var moveTargetTime: Float;
@@ -373,7 +375,4 @@ class StompSkeleton extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.StompSkeleton.__eclids;
     }
-
-
-
 }

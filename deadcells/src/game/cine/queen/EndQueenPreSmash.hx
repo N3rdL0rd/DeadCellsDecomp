@@ -22,8 +22,6 @@ class EndQueenPreSmash extends GameCinematic {
         this.walkUntil(this.hero, (arg0Queen.cx + arg0Queen.xr) * 24.0 + 24 * this.queen.dir * 2, null, 0.15, true, 2.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "walk");
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
@@ -43,12 +41,8 @@ class EndQueenPreSmash extends GameCinematic {
         lt.setDelayS(1.5);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         lt.hide();
@@ -63,7 +57,4 @@ class EndQueenPreSmash extends GameCinematic {
         this.queen.kill();
     };
     }
-
-
-
 }

@@ -8,8 +8,10 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class EnemyGrenadeWorm extends en.Grenade {
     public static var __eclids: Array<Int> = [26129, 27931, 38538];
+
     public function new(from: Entity, timerS: Null<Float> = 3.0) {
         super(from, timerS);
     }

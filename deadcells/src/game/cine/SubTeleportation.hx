@@ -5,6 +5,7 @@ import level.LevelMap;
 import libs.heaps.slib.AnimManager;
 import tool.Cooldown.__ClosureCtx_6844;
 import tool.Cooldown.__ClosureCtx_6970;
+
 class SubTeleportation extends GameCinematic {
     public function new(hero: en.Hero, teleporter: Entity, t: tool.CPoint, targetIsTeleporter: Bool, onComplete: (Void -> Void), onEnd: (Void -> Void)) {
         super();
@@ -45,13 +46,9 @@ class SubTeleportation extends GameCinematic {
         }
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-
         this.heroWalkUntil(hero, (teleporter.cx + teleporter.xr) * 24.0 + 15 * cast((hero == null ? teleporter.dir : ((teleporter.cx + teleporter.xr) * 24.0 > (hero.cx + hero.xr) * 24.0 ? -1 : 1)), Int), cast((teleporter == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (teleporter.cx + teleporter.xr) * 24.0 ? -1 : 1)), Int), () -> this.cm.signal(null));
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
@@ -59,8 +56,6 @@ class SubTeleportation extends GameCinematic {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rune_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.stopTracking();
@@ -72,8 +67,6 @@ class SubTeleportation extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.ToolCdInst;
@@ -97,9 +90,7 @@ class SubTeleportation extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-
         hero.setPosCase(t.cx + xOff, t.cy, null, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         hero.onTeleportation();
@@ -126,15 +117,11 @@ class SubTeleportation extends GameCinematic {
     }, 0, null);
         }
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().stopWithoutStateAnims("secretPortal", 23);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 150, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().unsuspend();
@@ -146,8 +133,6 @@ class SubTeleportation extends GameCinematic {
         hero.disableRepellingForS(1.0, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 50, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -158,12 +143,4 @@ class SubTeleportation extends GameCinematic {
     }, 0, null);
         }
     }
-
-
-
-
-
-
-
-
 }

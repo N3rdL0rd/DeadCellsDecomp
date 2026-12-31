@@ -22,43 +22,31 @@ class BrNpcFirstRun extends GameCinematic {
         this.heroWalkUntil(hero, (npc.cx + npc.xr) * 24.0 - npc.dir * 4 * 24, npc.dir, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("U31_BOSSRUSH_NPC_TALK_FIRST_RUN_1 || Dialog boss rush NPC first run encounter", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("U31_BOSSRUSH_NPC_TALK_FIRST_RUN_2 || Dialog boss rush NPC first run encounter", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("U31_BOSSRUSH_NPC_TALK_FIRST_RUN_3 || Dialog boss rush NPC first run encounter", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("U31_BOSSRUSH_NPC_TALK_FIRST_RUN_4 || Dialog boss rush NPC first run encounter", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("U31_BOSSRUSH_NPC_TALK_FIRST_RUN_5 || Dialog boss rush NPC first run encounter", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.closeSay();
@@ -73,10 +61,4 @@ class BrNpcFirstRun extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
     }
-
-
-
-
-
-
 }

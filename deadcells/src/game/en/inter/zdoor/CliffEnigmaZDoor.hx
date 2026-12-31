@@ -8,8 +8,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import shader.DefLighted;
 import shader.NormalMap;
+
 class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
     public static var __eclids: Array<Int> = [50608, 62601, 3929, 47977, 38538];
+
     @:s public var runes: en.inter.zdoor.CliffRuneCombo;
     @:s public var correctFound: Bool;
     public var hsRune1: HSprite;
@@ -235,5 +237,4 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.zdoor.CliffEnigmaZDoor.__eclids;
     }
-
 }

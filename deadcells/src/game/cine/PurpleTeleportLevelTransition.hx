@@ -6,7 +6,6 @@ import libs.Process;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-
 class PurpleTeleportLevelTransition extends cine.LevelTransition {
     public var mask: h2d.Bitmap;
 
@@ -67,31 +66,16 @@ class PurpleTeleportLevelTransition extends cine.LevelTransition {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/env/reverse_room_use_2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
         this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return hero.sprAlpha; }, function(this_: Dynamic): Void { hero.set_sprAlpha(cast(this_, Float)); }, null, 1.0, 1000.0);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
     }, 0, null);
     }
-
-
-
-
-
 }

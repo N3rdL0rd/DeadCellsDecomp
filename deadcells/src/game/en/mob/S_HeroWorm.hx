@@ -15,6 +15,7 @@ class S_HeroWorm extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [43454, 32068, 38538];
+
     @:s public var tcx: Int;
     @:s public var tcy: Int;
     @:s public var ratSpeed: Float;
@@ -421,5 +422,4 @@ var306;
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.S_HeroWorm.__eclids;
     }
-
 }

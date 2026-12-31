@@ -12,6 +12,7 @@ import libs.misc.Bresenham;
 
 class RollingBomb extends en.Grenade {
     public static var __eclids: Array<Int> = [63613, 27931, 38538];
+
     public var reflectLight: HSprite;
     public var triggerDelay: Float;
     public var isFromHero: Bool;
@@ -517,6 +518,4 @@ class RollingBomb extends en.Grenade {
     public override function getEntityCLIDS(): Array<Int> {
         return en.gr.RollingBomb.__eclids;
     }
-
-
 }

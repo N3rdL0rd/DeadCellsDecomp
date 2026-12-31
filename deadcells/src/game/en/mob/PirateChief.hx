@@ -9,6 +9,7 @@ import level.Platform;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
+
 class PirateChief extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.PirateChief {
         var e: en.mob.PirateChief = new en.mob.PirateChief(lvl, x, y, dmgTier, lifeTier);
@@ -17,6 +18,7 @@ class PirateChief extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [59545, 32068, 38538];
+
     public var hitArea: tool.Area;
     @:s public var maxHitCounts: Int = 0;
     @:s public var hitCounts: Null<Int>;
@@ -3882,5 +3884,4 @@ class PirateChief extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.PirateChief.__eclids;
     }
-
 }

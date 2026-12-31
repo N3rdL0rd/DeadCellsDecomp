@@ -17,8 +17,10 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import steam.Api;
+
 class Exit extends en.Interactive {
     public static var __eclids: Array<Int> = [52268, 47977, 38538];
+
     @:s public var destLevel: String;
     @:s public var destName: String;
     public var destColor: Null<Int>;
@@ -641,5 +643,4 @@ class Exit extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.Exit.__eclids;
     }
-
 }

@@ -9,6 +9,7 @@ import libs.heaps.HParticle;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
+
 class KingsFinger extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.KingsFinger {
         var e: en.mob.KingsFinger = new en.mob.KingsFinger(lvl, x, y, dmgTier, lifeTier);
@@ -17,6 +18,7 @@ class KingsFinger extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [6347, 32068, 38538];
+
     @:s public var stompStart: Float = -1.0;
     @:s public var stompRight: Float = -1.0;
     @:s public var stompLeft: Float = -1.0;
@@ -709,7 +711,6 @@ class KingsFinger extends en.Mob {
         }
     }
 
-
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
         switch (k) {
             case "dodgedCharge":
@@ -737,5 +738,4 @@ class KingsFinger extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.KingsFinger.__eclids;
     }
-
 }

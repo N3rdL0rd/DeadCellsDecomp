@@ -9,6 +9,7 @@ import libs.heaps.slib.HSprite;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import shader.GradientHiLo;
+
 class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuInteraction {
     public var possibleMobs: Array<en.Mob>;
 

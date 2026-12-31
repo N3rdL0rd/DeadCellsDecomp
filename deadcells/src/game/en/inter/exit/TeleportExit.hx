@@ -7,6 +7,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.RedirectToDisplace;
+
 class TeleportExit extends en.inter.Exit {
     @:generated public static var __eclids: Array<Int> = [32011, 52268, 47977, 38538];
 

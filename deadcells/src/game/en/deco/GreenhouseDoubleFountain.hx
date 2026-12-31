@@ -7,8 +7,10 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
+
 class GreenhouseDoubleFountain extends en.Deco {
     public static var __eclids: Array<Int> = [1779, 56110, 38538];
+
     public var waterfalls: Array<{ var cont: h2d.Object; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; }>;
     public var lines: Array<Array<Int>> = [[20, 189, 109]];
 
@@ -386,5 +388,4 @@ class GreenhouseDoubleFountain extends en.Deco {
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.GreenhouseDoubleFountain.__eclids;
     }
-
 }

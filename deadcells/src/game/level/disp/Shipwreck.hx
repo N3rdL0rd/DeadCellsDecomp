@@ -2485,8 +2485,4 @@ class Shipwreck extends DynamicBiomeDisp {
             dioramaDarkness2.set_visible(var66);
         }
     }
-
-
-
-
 }

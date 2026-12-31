@@ -6,6 +6,7 @@ import libs.data.GetText;
 
 class RichterCastleExit extends en.inter.exit.BgDoor {
     public static var __eclids: Array<Int> = [22698, 20446, 52268, 47977, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int, destLevel: String, _destName: String, _destColor: Null<Int>, shouldServeAsTp: Null<Bool> = false) {
         super(lvl, x, y, destLevel, _destName, _destColor, shouldServeAsTp);
     }
@@ -34,5 +35,4 @@ class RichterCastleExit extends en.inter.exit.BgDoor {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.exit.RichterCastleExit.__eclids;
     }
-
 }

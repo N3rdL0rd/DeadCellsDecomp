@@ -4,6 +4,7 @@ package pow;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class CellBonus extends Power {
     @:s public var col: Int = 2094517;
 
@@ -132,5 +133,4 @@ class CellBonus extends Power {
             this.owner._level.fx.cellBonusAura(this.owner, this.col);
         }
     }
-
 }

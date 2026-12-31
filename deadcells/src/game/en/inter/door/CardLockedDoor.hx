@@ -3,8 +3,10 @@ package en.inter.door;
 
 import level.LevelMap;
 import ui.HUD;
+
 class CardLockedDoor extends en.inter.door.LockedDoor {
     public static var __eclids: Array<Int> = [63440, 13827, 30924, 47977, 38538];
+
     @:s public var heroHasCard: Bool;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, key: String, customId: String) {
@@ -71,5 +73,4 @@ class CardLockedDoor extends en.inter.door.LockedDoor {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.door.CardLockedDoor.__eclids;
     }
-
 }

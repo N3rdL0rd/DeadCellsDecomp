@@ -8,6 +8,7 @@ import libs.gx.MathEx;
 import libs.heaps.HParticle;
 import libs.misc.Color;
 import libs.misc.Lib;
+
 class Hitbox extends Entity {
     @:generated public static var __eclids: Array<Int> = [41882, 38538];
 
@@ -51,6 +52,7 @@ class Hitbox extends Entity {
 
 class NecromantForceField extends en.Interactive {
     public static var __eclids: Array<Int> = [41301, 47977, 38538];
+
     @:s public var closed: Bool;
     @:s public var cHei: Int;
     @:s public var hitbox: en.inter.NecromantForceField.Hitbox;
@@ -602,5 +604,4 @@ class NecromantForceField extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.NecromantForceField.__eclids;
     }
-
 }

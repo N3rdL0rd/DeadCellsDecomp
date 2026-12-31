@@ -4,12 +4,14 @@ package en.active;
 import light.PointLight;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class Turret extends en.Active {
     public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.Turret {
         var e: en.active.Turret = new en.active.Turret(h, cx, cy, i);
         e.init();
         return e;
     }
+
     public static var __eclids: Array<Int> = [41031, 30318, 38538];
 
     @:s public var shootCdS: Float;
@@ -121,5 +123,4 @@ class Turret extends en.Active {
     public override function getEntityCLIDS(): Array<Int> {
         return en.active.Turret.__eclids;
     }
-
 }

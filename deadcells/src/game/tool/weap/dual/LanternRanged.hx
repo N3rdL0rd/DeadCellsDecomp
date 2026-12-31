@@ -5,6 +5,7 @@ import level.Platform;
 import libs.heaps.slib.AnimManager;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class LanternRanged extends tool.weap.BaseBow {
     public var recentPos: tool.FPoint;
     public var souls: Array<en.SmallSoul>;

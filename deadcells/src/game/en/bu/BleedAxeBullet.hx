@@ -10,8 +10,10 @@ import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
 import level.LevelAudio;
 import level.LevelAudio.Event;
+
 class BleedAxeBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [32330, 1428, 38538];
+
     public var rot: Float;
     @:s public var rotDir: Int;
     public var retinas: Array<HSprite>;

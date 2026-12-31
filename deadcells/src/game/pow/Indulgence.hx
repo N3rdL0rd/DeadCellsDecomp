@@ -1151,5 +1151,4 @@ class Indulgence extends Power {
                 this.execute();
         }
     }
-
 }

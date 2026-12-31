@@ -5,8 +5,10 @@ import level.LevelMap;
 import level.Room;
 import ui.HUD;
 import libs.data.GetText;
+
 class ForceField extends en.Interactive {
     public static var __eclids: Array<Int> = [47407, 47977, 38538];
+
     @:s public var closed: Bool;
     @:s public var cHei: Int;
 
@@ -191,5 +193,4 @@ class ForceField extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ForceField.__eclids;
     }
-
 }

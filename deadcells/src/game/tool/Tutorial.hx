@@ -5,6 +5,7 @@ class Tutorial implements hxbit.Serializable {
     @:s public var dones: haxe.ds.StringMap<Bool>;
     public var current: String;
     public var lastT: Float = 0.0;
+
     public function new() {
         this.reset();
     }
@@ -55,5 +56,4 @@ class Tutorial implements hxbit.Serializable {
         }
         return false;
     }
-
 }

@@ -8,6 +8,7 @@ import libs.Rand;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class RandomWeaponSpawner extends Entity {
     public static var QUALITY_LEVEL_COUNT: Int = 3;
     public static var lootGen: level.LootGen;
@@ -183,10 +184,7 @@ class RandomWeaponSpawner extends Entity {
         }
     }
 
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.RandomWeaponSpawner.__eclids;
     }
-
-
 }

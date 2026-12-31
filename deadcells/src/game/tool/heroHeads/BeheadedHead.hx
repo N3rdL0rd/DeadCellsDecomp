@@ -10,6 +10,7 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Color;
 import libs.misc.Lib;
+
 class BeheadedHead extends tool.HeroHead {
     public var deal: HSprite;
 

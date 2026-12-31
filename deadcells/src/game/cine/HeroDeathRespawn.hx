@@ -9,6 +9,7 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import light.TopFx;
+
 class HeroDeathRespawn extends GameCinematic {
     public var containerBack: TopFx;
     public var containerFront: TopFx;
@@ -116,11 +117,7 @@ class HeroDeathRespawn extends GameCinematic {
         Audio.ME.stopMusic(cast 2);
         this.cm.__beginNewQueue();
         this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.maskBack.alpha; }, function(_setV: Dynamic): Void { this.maskBack.alpha = cast(_setV, Float); }, cast 0, 0.6, null, 500.0);
     }, 0, null);
@@ -147,33 +144,19 @@ class HeroDeathRespawn extends GameCinematic {
         this.corpse.startLethalFall();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "corpseStabilized");
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.maskFront.alpha; }, function(_setV: Dynamic): Void { this.maskFront.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 300.0);
         _tween.end(this.respawn);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 600, null);
         this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.maskFront.alpha; }, function(_setV: Dynamic): Void { this.maskFront.alpha = cast(_setV, Float); }, cast 1, 0.0, null, 300.0);
         _tween.end(this.destroy);
@@ -286,7 +269,4 @@ class HeroDeathRespawn extends GameCinematic {
         var maskFront5: h2d.Bitmap = this.maskFront;
         maskFront5.y = pr.Game.ME.curLevel.viewport.y - this.maskFront.scaleY * 0.5;
     }
-
-
-
 }

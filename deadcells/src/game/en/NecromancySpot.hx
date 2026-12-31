@@ -8,6 +8,7 @@ import libs.misc.Color;
 import libs.misc.Lib;
 import en.loot.HealDrop;
 import en.loot.Ammo;
+
 class NecromancySpot extends Entity implements en.interfaces.INecromancable {
     @:generated public static var __eclids: Array<Int> = [11059, 38538];
 

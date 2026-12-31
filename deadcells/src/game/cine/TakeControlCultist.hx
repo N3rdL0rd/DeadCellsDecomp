@@ -8,7 +8,6 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-
 class TakeControlCultist extends GameCinematic {
     public var hero: en.Hero;
     public var blackScreen: h2d.Bitmap;
@@ -80,13 +79,9 @@ class TakeControlCultist extends GameCinematic {
         body.set_targetable(false);
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-
         this.walkUntil(hom, (deadCultist.cx + deadCultist.xr) * 24.0 + deadCultist.dir * 25, -deadCultist.dir, 0.21, false, () -> this.cm.signal("move"));
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "move");
         this.cm.__add(function(): Void {
         hom.cancelVelocities();
@@ -95,11 +90,7 @@ class TakeControlCultist extends GameCinematic {
         hom.disableAllPhysics();
     }, 0, null);
         this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.blackScreen.alpha; }, function(_setV: Dynamic): Void { this.blackScreen.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseIn, 500.0);
         _tween.end(() -> this.cm.signal("fadeToBlack"));
@@ -110,18 +101,12 @@ class TakeControlCultist extends GameCinematic {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/intro_slime_penetration.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "fadeToBlack");
         this.cm.__add(function(): Void {
         doSwap();
     }, 0, null);
         this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.blackScreen.alpha; }, function(_setV: Dynamic): Void { this.blackScreen.alpha = cast(_setV, Float); }, cast 1, 0.0, TType.TEaseIn, 500.0);
     }, 0, null);
@@ -132,15 +117,11 @@ class TakeControlCultist extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("lookAtHimself", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.user.itemMeta.revealItem("Cultist", true);
@@ -152,8 +133,6 @@ class TakeControlCultist extends GameCinematic {
         hero.say(Lang.t.get("\"Jolie robe !\"", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -170,10 +149,4 @@ class TakeControlCultist extends GameCinematic {
             }
         }
     }
-
-
-
-
-
-
 }

@@ -4745,5 +4745,4 @@ class NewItemDesc extends h2d.Layers {
             }
         }
     }
-
 }

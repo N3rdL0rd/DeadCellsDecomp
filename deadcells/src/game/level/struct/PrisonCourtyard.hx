@@ -76,7 +76,6 @@ class PrisonCourtyard extends level.LevelStruct {
                 var34 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var34 = tool.DLC.installMask & 16 != 0;
-        
         }
         if (var34 && hasFlag) {
             var f: RoomNode = super.createExit("T_Swamp", null, null, null).branchBetween("cliff", "eRoof", null, null);

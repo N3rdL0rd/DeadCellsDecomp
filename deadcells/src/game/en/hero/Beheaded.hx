@@ -9,12 +9,14 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class Beheaded extends en.Hero {
     public static function create(game: pr.Game): en.hero.Beheaded {
         var e: en.hero.Beheaded = new en.hero.Beheaded(game);
         e.init();
         return e;
     }
+
     public static var __eclids: Array<Int> = [65095, 60929, 38538];
 
     public var debuffedFlyingSwords: Array<en.pet.FlyingSword> = ([] : Array<en.pet.FlyingSword>);
@@ -688,5 +690,4 @@ class Beheaded extends en.Hero {
     public override function getEntityCLIDS(): Array<Int> {
         return en.hero.Beheaded.__eclids;
     }
-
 }

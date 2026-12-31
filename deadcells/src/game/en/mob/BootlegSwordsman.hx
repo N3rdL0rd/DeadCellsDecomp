@@ -8,6 +8,7 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import tool.Cooldown.__ClosureCtx_12588;
+
 class BootlegSwordsman extends en.mob.BootlegBase {
     @:generated public static var __eclids: Array<Int> = [25270, 16926, 32068, 38538];
 
@@ -234,5 +235,4 @@ class BootlegSwordsman extends en.mob.BootlegBase {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.BootlegSwordsman.__eclids;
     }
-
 }

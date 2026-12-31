@@ -36,13 +36,11 @@ import ui.LogManager;
 import ui.RewardPopup;
 import ui.ScoringInfo;
 
-
-
-
 class Game extends Process implements hxbit.Serializable {
     public static var ME: pr.Game;
     public static var KONAMI_CODE: Array<Int> = [10, 10, 12, 12, 11, 13, 11, 13, 1, 0];
     public static var KEYBOARD_KONAMI_CODE: Array<Int> = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+
     public var gameSignals: tool.signals.GameSignals;
     public var user: User;
     @:s public var data: tool.GameData;
@@ -94,6 +92,7 @@ class Game extends Process implements hxbit.Serializable {
     public var lastVoteUpdate: Array<Dynamic> = [];
     public var lastChickenUpdate: String = "";
     public var lastBossUpdate: String = "";
+
     public function new(u: User, dat: tool.GameData) {
         this.user = u;
         this.user.game = this;
@@ -501,7 +500,6 @@ class Game extends Process implements hxbit.Serializable {
             }
         } catch (var1:Dynamic) {
         }
-    
         });
     }
 
@@ -2823,7 +2821,6 @@ class Game extends Process implements hxbit.Serializable {
                 var2 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var2 = tool.DLC.installMask & 16 != 0;
-        
         }
         if (var2) {
             var data2: tool.GameData = this.data;
@@ -2923,8 +2920,6 @@ class Game extends Process implements hxbit.Serializable {
         super.onDispose();
         hxd.Window.getInstance().removeEventTarget(this.onEvent);
         this.controller.onActPressed = function(act: Int, isKey: Bool): Void {
-
-    
         };
         Native.n34076_set_relative_mouse_mode(false);
         while (this.twitchVotes.length > 0) {
@@ -3743,9 +3738,4 @@ class Game extends Process implements hxbit.Serializable {
             var8.cellsEarned += v;
         }
     }
-
-
-
-
-
 }

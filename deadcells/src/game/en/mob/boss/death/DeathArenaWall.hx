@@ -229,12 +229,6 @@ class DeathArenaWall extends en.inter.ForceField {
             spr1.y -= 480 - pixelOffset;
             var tw2: Tweenie;
             tw2 = this.tw;
-            
-
-            
-            
-
-            
 
             var _tween: Tween;
             _tween = tw2.create_(function(): Dynamic { return spr1.y; }, function(_setV: Dynamic): Void {
@@ -258,5 +252,4 @@ class DeathArenaWall extends en.inter.ForceField {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.death.DeathArenaWall.__eclids;
     }
-
 }

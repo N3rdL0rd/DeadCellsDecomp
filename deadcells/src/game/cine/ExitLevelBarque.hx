@@ -7,6 +7,7 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import tool.Cooldown.__ClosureCtx_6425;
+
 class ExitLevelBarque extends GameCinematic {
     public var hero: en.Hero;
     public var barque: en.inter.exit.FisherBarqueExit;
@@ -35,13 +36,9 @@ class ExitLevelBarque extends GameCinematic {
         hero._level.viewport.track(barqueExit, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         this.heroWalkUntil(hero, (barqueExit.cx + barqueExit.xr) * 24.0 + barqueExit.dir * 2 * 24, -barqueExit.dir, () -> this.cm.signal(null));
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         hero.setDepth(Const.DP_FOREGROUND_BG);
@@ -53,8 +50,6 @@ class ExitLevelBarque extends GameCinematic {
         this.heroJumpDown(hero);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         hero.cancelVelocities();
@@ -89,8 +84,6 @@ class ExitLevelBarque extends GameCinematic {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/fisherman_boat_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 3500, null);
         this.cm.__add(function(): Void {
         this.resetHeroBeforeTransition();
@@ -138,8 +131,4 @@ class ExitLevelBarque extends GameCinematic {
         this.hero.frict = 0.3;
         this.hero.setDepth(Const.DP_ROOM_MAIN_HERO);
     }
-
-
-
-
 }

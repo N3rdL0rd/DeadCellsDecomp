@@ -13,8 +13,10 @@ import tool.Cooldown.__ClosureCtx_14132;
 import tool.Cooldown.__ClosureCtx_14137;
 import tool.Cooldown.__ClosureCtx_14140;
 import tool.Cooldown.__ClosureCtx_14142;
+
 class SpikedSatyr extends en.Mob {
     public static var __eclids: Array<Int> = [8361, 32068, 38538];
+
     public var spin: HSprite;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
@@ -882,9 +884,4 @@ class SpikedSatyr extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.SpikedSatyr.__eclids;
     }
-
-
-
-
-
 }

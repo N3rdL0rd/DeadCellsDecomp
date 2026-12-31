@@ -2,6 +2,7 @@
 package en.dookuInteractions;
 
 import libs.data.GetText;
+
 class DookuInteractionCurseFood extends en.dookuInteractions.DookuInteraction {
     public var possibleFoods: Array<en.inter.ItemDrop>;
     public var food: en.inter.ItemDrop;

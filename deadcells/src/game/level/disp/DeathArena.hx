@@ -14,6 +14,7 @@ import libs.Cooldown;
 import Viewport;
 import libs.Cooldown.CdInst;
 import level.BiomeDisp;
+
 class DeathArena extends BiomeDisp {
     public var glowFx: { var inf: Rows.LevelParallaxRow; var parallax: Parallax; var sprites: Array<HSprite>; };
     public var fogFx: { var inf: Rows.LevelParallaxRow; var parallax: Parallax; var sprites: Array<HSprite>; };

@@ -6,6 +6,7 @@ import libs.Process;
 
 class ChallengeManager extends Process implements hxbit.Serializable {
     @:s public var lvl: pr.Level;
+
     public function new(lvl: pr.Level) {
         super(lvl);
         this.lvl = lvl;
@@ -54,5 +55,4 @@ class ChallengeManager extends Process implements hxbit.Serializable {
             return;
         }
     }
-
 }

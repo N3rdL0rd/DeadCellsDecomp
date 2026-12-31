@@ -266,8 +266,6 @@ class LevelGen {
         map = mapBuilder.afterLevelMapInitProcess(map);
         return map;
     }
-
-
 }
 
 class SeedErrorException {

@@ -5,6 +5,7 @@ import level.LevelMap;
 import level.MerchantType;
 import level.Room;
 import tool.Cooldown.Weapon;
+
 class ShopMimicManager extends Entity {
     @:generated public static var __eclids: Array<Int> = [6106, 38538];
 

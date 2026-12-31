@@ -2,6 +2,7 @@
 package en.bu;
 class LaserGlaiveBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [46795, 1428, 38538];
+
     @:s public var hitEntities: Array<Entity>;
     @:s public var bounceCount: Int = 0;
     @:s public var speed: Float;
@@ -107,5 +108,4 @@ class LaserGlaiveBullet extends en.Bullet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.LaserGlaiveBullet.__eclids;
     }
-
 }

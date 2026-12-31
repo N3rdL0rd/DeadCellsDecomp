@@ -18,6 +18,7 @@ import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import libs.Cooldown.__ClosureCtx_24240;
 import libs.Cooldown.__ClosureCtx_24242;
+
 class ReplaceItem extends Process {
     public static var tArrow: Float = 1.0;
 
@@ -51,8 +52,7 @@ class ReplaceItem extends Process {
         var var8: tool.InventItem;
         var var192: tool.InventItem;
         var var480: Int;
-        
-        
+
         this.showUIonDispose = true;
         super(Main.ME);
         this.source = source;
@@ -414,7 +414,7 @@ class ReplaceItem extends Process {
             item._itemData = dataItem4.byId.get(var45);
         }
         var var412: Rows.ItemRow2 = (cast item._itemData);
-        
+
         super.createControlLabel(cast ([(cast var100 : { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }), var108, { acts: [(var412.group != 4 && var412.group != 5 && var412.group != 6 ? 21 : 20)], label: Lang.t.get("Inverser", null), cond: (null : (Void -> Bool)) }, { acts: [14], label: Lang.t.get("Valider", null), cond: () -> this.curDesc != null }, { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
         this.curDesc = null;
         this.onResize();
@@ -426,20 +426,12 @@ class ReplaceItem extends Process {
         }
         fb2.y -= var480;
         this.fControlLabel.alpha = 0.0;
-        
-        
-        
 
         var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        
-        
-        
-        
-
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
     }
@@ -1326,6 +1318,4 @@ class ReplaceItem extends Process {
         arrowRight2.x = var79;
         arrowRight2.y = this.niDesc.y + (this.niDesc.hei >> 1);
     }
-
-
 }

@@ -3,6 +3,7 @@ package tool.weap;
 
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class MagicSalve extends tool.Cooldown.Weapon {
     public var recentAng: Float;
 

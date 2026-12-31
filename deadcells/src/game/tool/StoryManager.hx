@@ -5,12 +5,14 @@ import libs.Rand;
 
 class StoryManager implements hxbit.Serializable {
     public static var DEBUG_LORE: Bool = false;
+
     @:s public var counters: haxe.ds.StringMap<Int>;
     @:s public var npcProgresses: Map<NpcId, Int>;
     @:s public var loreRoomRunIds: Map<CdbKey, Int>;
     @:s public var visitedLoreRooms: Map<CdbKey, Bool>;
     @:s public var plannedLores: Array<Int>;
     @:s public var storyDataVersion: Int;
+
     public function new() {
         this.counters = new haxe.ds.StringMap<Int>();
         this.npcProgresses = new Map();
@@ -175,5 +177,4 @@ class StoryManager implements hxbit.Serializable {
             }
         }
     }
-
 }

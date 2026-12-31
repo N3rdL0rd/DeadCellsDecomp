@@ -2712,11 +2712,4 @@ class Cliff extends DynamicBiomeDisp {
             super.applyLayerConf(bmp, "MainFrontWalls");
         }
     }
-
-
-
-
-
-
-
 }

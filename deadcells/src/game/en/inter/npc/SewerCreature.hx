@@ -17,6 +17,7 @@ import shader.NormalMap;
 import tool.Cooldown.__ClosureCtx_11391;
 import tool.Cooldown.__ClosureCtx_11399;
 import tool.Cooldown.__ClosureCtx_11401;
+
 class SewerCreature extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [24790, 151, 47977, 38538];
 
@@ -717,56 +718,4 @@ class SewerCreature extends en.inter.Npc {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.SewerCreature.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -9,6 +9,7 @@ import libs.misc.Tweenie.Tween;
 import libs.Cooldown;
 import libs.Cooldown.__ClosureCtx_7351;
 import libs.Cooldown.CdInst;
+
 class RevealedCinem extends KeyframesCinematic {
     public var endMask: h2d.Graphics;
 
@@ -21,12 +22,7 @@ class RevealedCinem extends KeyframesCinematic {
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 1000.0);
         _tween.end(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.endMask.alpha; }, function(this_: Dynamic): Void { this.endMask.alpha = cast(this_, Float); }, cast 1, 0.0, 500.0);
         Audio.ME.playUIEvent(tool.MusicManager.get("cutscene_king_body", null), null);
@@ -34,7 +30,6 @@ class RevealedCinem extends KeyframesCinematic {
             onStarted();
         }
         this.next();
-    
         });
     }
 
@@ -245,5 +240,4 @@ class RevealedCinem extends KeyframesCinematic {
             p.onUpdate = this._rock;
         }
     }
-
 }

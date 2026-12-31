@@ -5,6 +5,7 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class ThunderShield extends tool.weap.BaseShield {
     public var hitArea: tool.Area;
     public var hitIdx: Int;

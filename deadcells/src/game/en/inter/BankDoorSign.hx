@@ -6,6 +6,7 @@ import libs.data.GetText;
 
 class BankDoorSign extends en.Interactive {
     public static var __eclids: Array<Int> = [35093, 47977, 38538];
+
     @:s public var droppedKey: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
@@ -72,7 +73,4 @@ class BankDoorSign extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.BankDoorSign.__eclids;
     }
-
-
-
 }

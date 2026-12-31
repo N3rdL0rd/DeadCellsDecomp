@@ -6,6 +6,7 @@ import libs.data.GetText;
 
 class CollectorDoorSign extends en.Interactive {
     public static var __eclids: Array<Int> = [55827, 47977, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
         this.activationPriority = 1.0;
@@ -60,8 +61,4 @@ class CollectorDoorSign extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.CollectorDoorSign.__eclids;
     }
-
-
-
-
 }

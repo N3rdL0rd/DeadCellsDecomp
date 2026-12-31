@@ -76,6 +76,7 @@ class Text extends h2d.HtmlText {
         }
         return (cast colors : haxe.ds.StringMap<Int>).get(key);
     }
+
     public static var REG_TAG: EReg = new EReg("\\{(.*?)@([A-Z]{2}|img)\\}", "g");
     public static var REG_IMG: EReg = new EReg("^[A-Za-z0-9_-]+$", "");
     public static var HTML: EReg = new EReg("[<>&]", "");
@@ -88,9 +89,11 @@ class Text extends h2d.HtmlText {
     public var customScale: Float;
     public var imageVerticalAlign: ImageVerticalAlign;
     public var customFont: { var chars: String; var font: String; };
+
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
+
     public var rawText: String;
     public var highResFont: Bool;
     public var background: HSprite;
@@ -155,7 +158,6 @@ class Text extends h2d.HtmlText {
         this.rawText = null;
         this.initBackground();
     }
-
 
     public function initBackground(): Void {
         if (Assets.ui == null) {

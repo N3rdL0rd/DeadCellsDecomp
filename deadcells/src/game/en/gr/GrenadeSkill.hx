@@ -2,6 +2,7 @@
 package en.gr;
 class GrenadeSkill extends en.Grenade {
     public static var __eclids: Array<Int> = [27854, 27931, 38538];
+
     @:s public var item: tool.InventItem;
 
     public function new(h: en.Hero, i: tool.InventItem) {
@@ -21,5 +22,4 @@ class GrenadeSkill extends en.Grenade {
     public override function getEntityCLIDS(): Array<Int> {
         return en.gr.GrenadeSkill.__eclids;
     }
-
 }

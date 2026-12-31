@@ -1321,6 +1321,4 @@ class Greenhouse extends DynamicBiomeDisp {
         super.postUpdate();
         super.updateAmbianceBlends();
     }
-
-
 }

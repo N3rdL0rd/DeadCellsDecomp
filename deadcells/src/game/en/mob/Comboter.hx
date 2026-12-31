@@ -16,6 +16,7 @@ enum __ClosureCtx_12071_Comboter {
 
 class Comboter extends en.Mob {
     public static var __eclids: Array<Int> = [42697, 32068, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "Comboter", dmgTier, lifeTier);
         this.hei = 72.0;
@@ -2108,6 +2109,4 @@ class Comboter extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Comboter.__eclids;
     }
-
-
 }

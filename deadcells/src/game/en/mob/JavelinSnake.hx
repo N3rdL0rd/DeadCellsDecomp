@@ -9,6 +9,7 @@ import level.Room;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
+
 class JavelinSnake extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.JavelinSnake {
         var e: en.mob.JavelinSnake = new en.mob.JavelinSnake(lvl, x, y, dmgTier, lifeTier);
@@ -17,6 +18,7 @@ class JavelinSnake extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [6131, 32068, 38538];
+
     public var stuckInGroundJavelin: en.bu.JavelinAmmo;
     public var currentJavelinBullet: en.bu.Javelin;
     public var angMax: Float = 3.14;
@@ -1864,5 +1866,4 @@ class JavelinSnake extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.JavelinSnake.__eclids;
     }
-
 }

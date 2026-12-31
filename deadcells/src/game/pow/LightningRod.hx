@@ -16,6 +16,7 @@ import tool.Cooldown.__ClosureCtx_20234;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class LightningRod extends Power {
     @:s public var rod: en.Rod;
     @:s public var prevPow: pow.LightningRod;
@@ -2349,5 +2350,4 @@ class LightningRod extends Power {
             this.owner._level.fx.lightningBoltWhip((rod4.cx + rod4.xr) * 24.0, (rod2.cy + rod2.yr) * 24.0 - rod2.hei * 0.5, (rod3.cx + rod3.xr) * 24.0 + Math.random() * 15.0 * (Std.random(2) * 2 - 1), groundY, Math.random() * 5.0, 8158428, 16770905, true);
         }
     }
-
 }

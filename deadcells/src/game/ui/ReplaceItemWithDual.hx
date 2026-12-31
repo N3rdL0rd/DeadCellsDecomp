@@ -18,6 +18,7 @@ import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import libs.Cooldown.__ClosureCtx_24242;
 import libs.Cooldown.__ClosureCtx_24252;
+
 class ReplaceItemWithDual extends Process {
     public static var tArrow: Float = 1.0;
 
@@ -53,8 +54,7 @@ class ReplaceItemWithDual extends Process {
         var var48: tool.InventItem;
         var var55: tool.InventItem;
         var var516: Int;
-        
-        
+
         this.showUIonDispose = true;
         super(Main.ME);
         this.source = source;
@@ -417,7 +417,7 @@ class ReplaceItemWithDual extends Process {
             item5._itemData = dataItem3.byId.get(var46);
         }
         var var444: Rows.ItemRow2 = (cast item5._itemData);
-        
+
         super.createControlLabel(cast ([(cast var115 : { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }), var121, var123, { acts: [(var444.group != 4 && var444.group != 5 && var444.group != 6 ? 21 : 20)], label: Lang.t.get("Inverser", null), cond: (null : (Void -> Bool)) }, { acts: [14], label: Lang.t.get("Valider", null), cond: () -> this.curDesc != null }, { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
         this.curDesc = null;
         this.onResize();
@@ -429,20 +429,12 @@ class ReplaceItemWithDual extends Process {
         }
         fb2.y -= var516;
         this.fControlLabel.alpha = 0.0;
-        
-        
-        
 
         var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        
-        
-        
-        
-
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
     }
@@ -454,9 +446,6 @@ class ReplaceItemWithDual extends Process {
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
         var var180: Rows.ItemRow2;
-
-
-
 
         var var223: Int;
         var cd2: Cooldown = this.cd;
@@ -584,14 +573,8 @@ class ReplaceItemWithDual extends Process {
         this.closing = true;
         var tw2: Tweenie = this.tw;
 
-
-
-
         tw2.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
         var tw3: Tweenie = this.tw;
-
-
-
 
         tw3.create_(function(): Dynamic { return this.fb.y; }, function(cd2: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
@@ -826,10 +809,6 @@ class ReplaceItemWithDual extends Process {
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            
-            
-            
-            
 
             var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.niDesc.x; }, function(_setV: Dynamic) {
         var arg0NiDesc: NewItemDesc = this.niDesc;
@@ -842,10 +821,6 @@ class ReplaceItemWithDual extends Process {
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            
-            
-            
-            
 
             _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.niBisDesc.x; }, function(_setV: Dynamic) {
         var arg0NiBisDesc: NewItemDesc = this.niBisDesc;
@@ -858,10 +833,6 @@ class ReplaceItemWithDual extends Process {
             if (v04 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            
-            
-            
-            
 
             _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.liDesc.alpha; }, function(_setV: Dynamic): Void { this.liDesc.alpha = cast(_setV, Float); }, null, var247, cast(v04, Float) * 1000.0);
             var tw5: Tweenie = this.tw;
@@ -871,10 +842,6 @@ class ReplaceItemWithDual extends Process {
             if (v05 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            
-            
-            
-            
 
             _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.riDesc.alpha; }, function(_setV: Dynamic): Void { this.riDesc.alpha = cast(_setV, Float); }, null, var271, cast(v05, Float) * 1000.0);
         }
@@ -1523,6 +1490,4 @@ class ReplaceItemWithDual extends Process {
         arrowRight2.x = var79;
         arrowRight2.y = this.niDesc.y + (this.niDesc.hei >> 1);
     }
-
-
 }

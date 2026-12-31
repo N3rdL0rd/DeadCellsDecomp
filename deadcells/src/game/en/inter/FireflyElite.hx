@@ -5,6 +5,7 @@ import tool.skill.OldSkill;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
+
 class FireflyElite extends en.Interactive {
     public static function getFromOwner(e: Entity): en.inter.FireflyElite {
         if (e.life <= 0 || e.destroyed) {
@@ -18,6 +19,7 @@ class FireflyElite extends en.Interactive {
         }
         return null;
     }
+
     public static var __eclids: Array<Int> = [776, 47977, 38538];
 
     @:s public var color: Int = 2415519;
@@ -251,5 +253,4 @@ class FireflyElite extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.FireflyElite.__eclids;
     }
-
 }

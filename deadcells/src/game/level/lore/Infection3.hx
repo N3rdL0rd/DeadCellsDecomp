@@ -3,6 +3,7 @@ package level.lore;
 
 import level.LoreManager;
 import level.Room;
+
 class Infection3 extends LoreManager {
     public var _pt: tool.CPoint;
 

@@ -11,6 +11,7 @@ class ComboCount extends h2d.Flow {
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
+
     public var value: Int;
     public var text: Text;
     public var multText: Text;

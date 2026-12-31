@@ -70,7 +70,6 @@ class AsyncHttp {
         this.idleTimeout = AsyncHttp.DEFAULT_IDLE_TIMEOUT;
     }
 
-
     public function setParameter(param: String, value: String): AsyncHttp {
         if (this.started != null) {
             throw "started";
@@ -828,5 +827,4 @@ class AsyncHttpWorker {
     });
         }
     }
-
 }

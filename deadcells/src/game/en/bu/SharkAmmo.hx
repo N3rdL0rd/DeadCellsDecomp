@@ -8,6 +8,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class SharkAmmo extends en.loot.Ammo {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, parent: Entity): en.bu.SharkAmmo {
         var e: en.bu.SharkAmmo = new en.bu.SharkAmmo(lvl, x, y, i, parent);

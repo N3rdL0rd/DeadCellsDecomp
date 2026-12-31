@@ -5,6 +5,7 @@ import libs.data.GetText;
 
 class BecomeBoss extends tool.Cooldown.TwitchVote {
     public static var ALL_COMMANDS: Array<String> = ["zombies", "flies", "bombs", "rain"];
+
     public var prevNumVoter: Int = 0;
 
     public function new() {
@@ -73,5 +74,4 @@ class BecomeBoss extends tool.Cooldown.TwitchVote {
             pr.Game.ME.data.twitchBossDisplayName = displayName;
         }
     }
-
 }

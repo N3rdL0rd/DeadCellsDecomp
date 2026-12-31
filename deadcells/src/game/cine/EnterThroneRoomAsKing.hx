@@ -7,7 +7,6 @@ import ui.HUD;
 import libs.data.GetText;
 import libs.heaps.slib.AnimManager;
 
-
 class EnterThroneRoomAsKing extends GameCinematic {
     public var boss: en.mob.boss.KingsHand;
     public var hero: en.Hero;
@@ -51,37 +50,25 @@ class EnterThroneRoomAsKing extends GameCinematic {
         HUD.ME.hide(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.boss, false);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Mon... Mon roi ??", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 250, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("idleStand", null, null).onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "anim");
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         this.boss.closeSay();
@@ -90,8 +77,6 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("knee", null, null).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 300, null);
         this.cm.__add(function(): Void {
         var audioTmp1 = pr.Game.ME.curLevel.lAudio;
@@ -99,30 +84,20 @@ class EnterThroneRoomAsKing extends GameCinematic {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/rtc_hotk_kneel.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 700, null);
         this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Comment est-ce possible ?", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("knee", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "anim");
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         this.boss.closeSay();
@@ -136,15 +111,11 @@ class EnterThroneRoomAsKing extends GameCinematic {
         audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "anim");
         this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "?!", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("lookBack", null, null).reverse().onEnd(() -> this.cm.signal("anim")).play("stand", 99999, true);
@@ -155,12 +126,8 @@ class EnterThroneRoomAsKing extends GameCinematic {
         audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "anim");
         this.cm.__add(function(): Void {
-
-
         }, 1500, null);
         this.cm.__add(function(): Void {
         this.boss.closeSay();
@@ -174,12 +141,8 @@ class EnterThroneRoomAsKing extends GameCinematic {
         audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "anim");
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "?!?", null), null, null, null);
@@ -193,12 +156,8 @@ class EnterThroneRoomAsKing extends GameCinematic {
         audioTmp5.playEvent((cast loaderTmp5.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "anim");
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         this.boss.closeSay();
@@ -212,12 +171,8 @@ class EnterThroneRoomAsKing extends GameCinematic {
         audioTmp6.playEvent((cast loaderTmp6.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "anim");
         this.cm.__add(function(): Void {
-
-
         }, 200, null);
         this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "?!?!", null), null, null, null);
@@ -231,12 +186,8 @@ class EnterThroneRoomAsKing extends GameCinematic {
         audioTmp7.playEvent((cast loaderTmp7.loadCache("sfx/cine/rtc_hotk_move.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "anim");
         this.cm.__add(function(): Void {
-
-
         }, 200, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("show", null, null);
@@ -253,8 +204,6 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.say(GetText.inlineL113(Lang.t, "Attendez... vous n'êtes pas le Roi !", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         this.boss.closeSay();
@@ -271,8 +220,6 @@ class EnterThroneRoomAsKing extends GameCinematic {
         this.boss.spr.get_anim().play("pasContent", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         this.boss.closeSay();
@@ -286,8 +233,6 @@ class EnterThroneRoomAsKing extends GameCinematic {
         audioTmp10.playEvent((cast loaderTmp10.loadCache("sfx/cine/rtc_hotk_point.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 300, null);
         this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "IMPOSTEUR !!", null), null, null, null);
@@ -298,8 +243,6 @@ class EnterThroneRoomAsKing extends GameCinematic {
         audioTmp11.playSpeechEvent((cast loaderTmp11.loadCache("sfx/cine/rtc_hotk_shout2.wav", hxd.res.Sound) : hxd.res.Sound), null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         this.boss.closeSay();
@@ -313,8 +256,6 @@ class EnterThroneRoomAsKing extends GameCinematic {
         arg0Cd._setCd(536870912, 0.7 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 700, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("runShield", null, null).loop(null);
@@ -330,7 +271,6 @@ class EnterThroneRoomAsKing extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var var49: CdInst;
         var cd2: Cooldown = this.cd;
         var var27: Float = timeToRun * this.cd.baseFps;
@@ -366,11 +306,8 @@ class EnterThroneRoomAsKing extends GameCinematic {
                 }
             }
         }
-
         }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "running");
         this.cm.__add(function(): Void {
         this.impactX = (this.hero.cx - 1.0) * 24.0;
@@ -432,8 +369,6 @@ class EnterThroneRoomAsKing extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.hero, false);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 400, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("land", null, null).loop(null);
@@ -444,15 +379,11 @@ class EnterThroneRoomAsKing extends GameCinematic {
         arg0Cd._setCd(549453824, 0.5 * this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("idle", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("runB", null, null).loop(null);
@@ -463,26 +394,18 @@ class EnterThroneRoomAsKing extends GameCinematic {
         arg0Cd._setCd(553648128, this.cd.baseFps, false, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 700, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("idle", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("no", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().stopWithStateAnims();
@@ -568,42 +491,4 @@ class EnterThroneRoomAsKing extends GameCinematic {
             }
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

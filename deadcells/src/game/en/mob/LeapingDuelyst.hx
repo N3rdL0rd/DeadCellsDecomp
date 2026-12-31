@@ -13,8 +13,10 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.__ClosureCtx_13367;
+
 class LeapingDuelyst extends en.Mob {
     public static var __eclids: Array<Int> = [15405, 32068, 38538];
+
     public var longJumpHitArea: tool.Area;
     public var curLongJumpPower: Dynamic;
     public var dodge: OldSkill;
@@ -1030,7 +1032,6 @@ class LeapingDuelyst extends en.Mob {
         }
     }
 
-
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.cd.fastCheck.exists(2105540608) && !this.cd._hasSetF(2109734912, 0.06 * this.cd.baseFps, false)) {
@@ -1349,5 +1350,4 @@ class LeapingDuelyst extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.LeapingDuelyst.__eclids;
     }
-
 }

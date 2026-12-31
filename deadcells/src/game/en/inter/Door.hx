@@ -14,8 +14,10 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import light.Visibility.Wall;
+
 class Door extends en.Interactive {
     public static var __eclids: Array<Int> = [30924, 47977, 38538];
+
     public var face: HSprite;
     public var side: HSprite;
     public var closedSideId: String;
@@ -717,10 +719,6 @@ class Door extends en.Interactive {
         this._level.viewport.bumpDir(this.dir, null);
         this.openFactor = 1.0;
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, 1.0, TType.TLinear, cast 200);
         _tween.delayMs(50.0);
@@ -770,11 +768,6 @@ class Door extends en.Interactive {
         this._level.viewport.bumpAng((this.dir == 1 ? 0.0 : 3.14), null);
         this.openFactor = 0.0;
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, cast 230);
         _tween.end(() -> {
@@ -2102,5 +2095,4 @@ class Door extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.Door.__eclids;
     }
-
 }

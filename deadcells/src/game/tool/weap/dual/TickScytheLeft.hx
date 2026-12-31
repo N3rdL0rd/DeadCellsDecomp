@@ -3,6 +3,7 @@ package tool.weap.dual;
 
 import level.LevelMap;
 import level.Platform;
+
 class TickScytheLeft extends tool.weap.dual.TickScythe {
     public var areaBis: Array<tool.Area>;
 

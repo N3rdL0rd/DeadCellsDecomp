@@ -6,6 +6,7 @@ import ui.hud.Skill;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class BouncingStone extends Power {
     public function new(o: Entity, i: tool.InventItem) {
         var var16;

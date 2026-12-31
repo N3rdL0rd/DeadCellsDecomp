@@ -7,8 +7,10 @@ import level.Platform;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import tool.Cooldown.__ClosureCtx_13511;
+
 class Morpher extends en.Mob {
     public static var __eclids: Array<Int> = [35982, 32068, 38538];
+
     @:s public var mobACount: Int = 0;
     @:s public var mobBCount: Int = 0;
     @:s public var shootCount: Int = 0;
@@ -453,5 +455,4 @@ class Morpher extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Morpher.__eclids;
     }
-
 }

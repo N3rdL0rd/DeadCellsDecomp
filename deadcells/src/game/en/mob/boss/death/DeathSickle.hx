@@ -9,6 +9,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class DeathSickle extends Entity {
     @:generated public static var __eclids: Array<Int> = [6565, 38538];
 

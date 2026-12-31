@@ -8,6 +8,7 @@ import ui.Process;
 import ui.Text;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class ScoreTip extends Process {
     public var f: h2d.Flow;
     public var hs: HSprite;

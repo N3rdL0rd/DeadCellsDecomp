@@ -17,6 +17,7 @@ import ui.Process;
 import tool.Cooldown.Weapon;
 import en.Active;
 import tool.Cooldown.__ClosureCtx_23782;
+
 class Console extends h2d.Console {
     public static var ME: ui.Console;
     public static var HIDE_UI: String = "hideUI";
@@ -697,18 +698,4 @@ class Console extends h2d.Console {
             ui.Console.ME = null;
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

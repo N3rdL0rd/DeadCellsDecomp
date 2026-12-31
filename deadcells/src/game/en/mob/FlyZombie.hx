@@ -6,6 +6,7 @@ import level.LevelMap;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
+
 class FlyZombie extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.FlyZombie {
         var e: en.mob.FlyZombie = new en.mob.FlyZombie(lvl, x, y, dmgTier, lifeTier);
@@ -14,6 +15,7 @@ class FlyZombie extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [10677, 32068, 38538];
+
     public var birdCageSkillInfo: Rows.MobSkillRow;
     public var rushSkillInfo: Rows.MobSkillRow;
     @:s public var children: Array<en.mob.S_ZombieFly>;
@@ -323,5 +325,4 @@ class FlyZombie extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.FlyZombie.__eclids;
     }
-
 }

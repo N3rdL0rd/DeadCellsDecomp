@@ -58,6 +58,7 @@ import ui.icon.Icon;
 
 class Hero extends Entity {
     public static var MAX_NEARBY_DIST: Int = 20;
+
     public static function create(game: pr.Game, kind: String): en.Hero {
         var createFunc: ((pr.Game) -> en.Hero);
         switch (kind) {
@@ -71,6 +72,7 @@ class Hero extends Entity {
         }
         return createFunc(game);
     }
+
     public var tutoTip: LightTip;
     public var runAnims: Array<String>;
     @:s public var runSpd: Float;
@@ -167,10 +169,12 @@ class Hero extends Entity {
     public var infectionSpeedMobLeftPercentages: Array<Float>;
     public var homonculusMainColor: Int;
     public var perfectKillsCount: Int;
+
     public dynamic function onSetPosCase(cx: Int, cy: Int): Void {
     }
 
     public var needReleaseActivate: Bool = false;
+
     public dynamic function onHeroDie(): Void {
     }
 
@@ -6578,8 +6582,6 @@ class Hero extends Entity {
 
             var var18: String = "P_Wishes";
             if (var17 == var18) {
-
-
                 if (itemToLeg._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                     var itemToLegKind: tool.InventItemKind = itemToLeg.kind;
@@ -8355,7 +8357,6 @@ class Hero extends Entity {
         this.heroHead.pushHeadMode(m, durationS, id);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(360710144, durationS * this.cd.baseFps, false);
-
     }
 
     public function setHeadDepth(layer: Int): Void {
@@ -8903,7 +8904,6 @@ class Hero extends Entity {
     public function blink(frames: Float): Void {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1514143744, frames, false);
-
     }
 
     public override function setAffectS(x: Int, sec: Float, val: Float = 0.0, ignoreResist: Null<Bool> = false): Void {
@@ -11083,7 +11083,6 @@ class Hero extends Entity {
         var cd2: tool.Cooldown = this.cd;
         var var19: Int = 239075328 | (item.permanentId & 2097151);
         cd2._setF(var19, s * this.cd.baseFps, false);
-
     }
 
     public function setPerkCooldownS(item: tool.InventItem, perkKind: String, s: Float): Void {
@@ -11782,7 +11781,6 @@ class Hero extends Entity {
             }
             var var23: Bool;
             if (var86) {
-
                 var var15: Float = this.cx - e1.cx;
                 var var18: pr.Level = this._level;
                 var viewport2: Viewport = var18.viewport;
@@ -11808,7 +11806,6 @@ class Hero extends Entity {
             }
             var var25: Bool;
             if (var23) {
-
                 var var111: Float = this.cy - e1.cy;
                 var var112: pr.Level = this._level;
                 var viewport3: Viewport = var112.viewport;
@@ -18942,6 +18939,4 @@ if (!(0.0 >= var793) && g._level != null) {
     public override function getEntityCLIDS(): Array<Int> {
         return en.Hero.__eclids;
     }
-
-
 }

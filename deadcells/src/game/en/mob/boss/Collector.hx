@@ -31,6 +31,7 @@ import tool.Cooldown.__ClosureCtx_14543;
 import tool.Cooldown.__ClosureCtx_14545;
 import tool.Cooldown.__ClosureCtx_14560;
 import tool.Cooldown.__ClosureCtx_14574;
+
 class Collector extends en.mob.Boss {
     @:generated public static var __eclids: Array<Int> = [24919, 44161, 32068, 38538];
 
@@ -1832,7 +1833,7 @@ class Collector extends en.mob.Boss {
         var28.curEB--;
         var collectorEnergyBall: en.mob.boss.collector.CollectorEnergyBall = new en.mob.boss.collector.CollectorEnergyBall(this, 0, 0);
         collectorEnergyBall.init();
-    
+
         eb = collectorEnergyBall;
         eb.sprScaleX = eb.sprScaleY = 0.0;
         return;
@@ -2749,22 +2750,12 @@ class Collector extends en.mob.Boss {
         this.ringPortal.set_visible(true);
         this._level.fx.collectorPortalStart(this.ringPortal.x, this.ringPortal.y, 8450041, 16301458);
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.ringPortal.scaleX; }, function(_setV: Dynamic) {
         var arg0RingPortal: HSprite = this.ringPortal;
         arg0RingPortal.scaleX = cast(_setV, Float);
     }, cast 0, 1.0, 200.0);
         var tw3: Tweenie = this.tw;
-        
-        
-        
-        
-        
 
         _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.ringPortal.scaleY; }, function(_setV: Dynamic) {
         var arg0RingPortal: HSprite = this.ringPortal;
@@ -4877,12 +4868,4 @@ class Collector extends en.mob.Boss {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.Collector.__eclids;
     }
-
-
-
-
-
-
-
-
 }

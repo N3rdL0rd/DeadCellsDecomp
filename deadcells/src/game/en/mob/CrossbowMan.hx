@@ -16,8 +16,10 @@ import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.__ClosureCtx_12740;
 import tool.Cooldown.__ClosureCtx_12757;
 import tool.Cooldown.__ClosureCtx_12759;
+
 class CrossbowMan extends en.Mob {
     public static var __eclids: Array<Int> = [27370, 32068, 38538];
+
     public var swap: OldSkill;
     public var dodge: OldSkill;
 
@@ -1818,7 +1820,4 @@ class CrossbowMan extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.CrossbowMan.__eclids;
     }
-
-
-
 }

@@ -9,6 +9,7 @@ import libs.data.GetText;
 
 class CollectorShanoa extends en.inter.npc.CollectorPanelNpc {
     public static var __eclids: Array<Int> = [9445, 19243, 151, 47977, 38538];
+
     public var isFocused: Bool = false;
     public var rseed: Rand;
 
@@ -85,5 +86,4 @@ class CollectorShanoa extends en.inter.npc.CollectorPanelNpc {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.CollectorShanoa.__eclids;
     }
-
 }

@@ -20,6 +20,7 @@ import ui.UIBox;
 import ui.icon.Icon;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class AspectSelect extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var source: Entity;
@@ -2762,12 +2763,6 @@ class AspectSelect extends Process {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
 
-
-
-
-
-
-
                 _tween = tw2.create_(function(): Dynamic { return this.aspectFlow.y; }, function(_setV: Dynamic) {
         var arg0AspectFlow: h2d.Flow = this.aspectFlow;
         arg0AspectFlow.y = cast(_setV, Float);
@@ -2787,10 +2782,6 @@ class AspectSelect extends Process {
                 var287 = cast 0;
             }
 
-
-
-
-
             _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.gt.alpha; }, function(_setV: Dynamic): Void { this.gt.alpha = cast(_setV, Float); }, null, (newY < 0.0 ? 1.0 : 0.0), cast(var287, Float) * 1000.0);
             var tw4: Tweenie = this.tw;
             var var307: Float = newY + this.aspectFlow.get_outerHeight();
@@ -2807,10 +2798,6 @@ class AspectSelect extends Process {
             } else {
                 var321 = cast 0;
             }
-
-
-
-
 
             _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.gb.alpha; }, function(_setV: Dynamic): Void { this.gb.alpha = cast(_setV, Float); }, null, var311, cast(var321, Float) * 1000.0);
         } else {
@@ -2832,12 +2819,6 @@ class AspectSelect extends Process {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
 
-
-
-
-
-
-
                 _tween = tw5.create_(function(): Dynamic { return this.aspectFlow.y; }, function(_setV: Dynamic) {
         var arg0AspectFlow: h2d.Flow = this.aspectFlow;
         arg0AspectFlow.y = cast(_setV, Float);
@@ -2856,12 +2837,6 @@ class AspectSelect extends Process {
                         throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                     }
 
-
-
-
-
-
-
                     _tween = tw6.create_(function(): Dynamic { return this.aspectFlow.y; }, function(_setV: Dynamic) {
         var arg0AspectFlow: h2d.Flow = this.aspectFlow;
         arg0AspectFlow.y = cast(_setV, Float);
@@ -2874,10 +2849,6 @@ class AspectSelect extends Process {
         var boxScroller2: UIBox = this.boxScroller;
         var hei2: Int = boxScroller2.hei;
         var var476: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
-
-
-
-
 
         _tween = Tweenie.inlineL357(tw7, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
@@ -3325,20 +3296,8 @@ class AspectSelect extends Process {
                     if (Std.is(this.source, en.inter.npc.AspectMaster)) {
                         (cast this.source : en.inter.npc.AspectMaster).selectedAspectId = this.selectedAspectId;
                     }
-                    
-
-                    
-                    
-
-                    
 
                     this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
-                    
-
-                    
-                    
-
-                    
 
                     this.tw.create_(function(): Dynamic { return this.fbMain.y; }, function(var1: Dynamic) {
         var arg0FbMain: FlowBox = this.fbMain;
@@ -3369,5 +3328,4 @@ class AspectSelect extends Process {
         var var19: Float = 0.2 * Math.cos(var15 * cast(v02, Float));
         this.selection.alpha = 0.8 + var19;
     }
-
 }

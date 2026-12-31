@@ -5,6 +5,7 @@ import libs.heaps.slib.assets.Atlas;
 
 class TrainingBossDoor extends en.inter.exit.BgDoor {
     public static var __eclids: Array<Int> = [57104, 20446, 52268, 47977, 38538];
+
     public var bossKind: String;
     public var bossName: String;
     public var doorName: String;
@@ -91,5 +92,4 @@ class TrainingBossDoor extends en.inter.exit.BgDoor {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.exit.TrainingBossDoor.__eclids;
     }
-
 }

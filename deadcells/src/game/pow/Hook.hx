@@ -598,7 +598,6 @@ class Hook extends Power {
         }
         this.chains = null;
     }
-
 }
 
 class HookSource extends Entity {

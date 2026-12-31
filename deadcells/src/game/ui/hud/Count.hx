@@ -12,6 +12,7 @@ class Count extends h2d.Flow {
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
+
     public var value: Int;
     public var icon: h2d.Bitmap;
     public var hideWhen0: Bool;

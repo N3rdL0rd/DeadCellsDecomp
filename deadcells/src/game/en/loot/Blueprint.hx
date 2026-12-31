@@ -21,6 +21,7 @@ class Blueprint extends en.Loot {
         e.init();
         return e;
     }
+
     public static var __eclids: Array<Int> = [60887, 35645, 38538];
 
     @:s public var itemId: String;
@@ -660,5 +661,4 @@ class Blueprint extends en.Loot {
     public override function getEntityCLIDS(): Array<Int> {
         return en.loot.Blueprint.__eclids;
     }
-
 }

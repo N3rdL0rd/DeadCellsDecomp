@@ -11,6 +11,7 @@ import libs.data.GetText;
 
 class SubTeleporter extends en.Interactive {
     public static var __eclids: Array<Int> = [46206, 47977, 38538];
+
     @:s public var targetRoomId: Int;
     @:s public var tpId: String;
 
@@ -304,6 +305,4 @@ class SubTeleporter extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.SubTeleporter.__eclids;
     }
-
-
 }

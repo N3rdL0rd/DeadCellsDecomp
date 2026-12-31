@@ -13,8 +13,10 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.__ClosureCtx_13472;
 import tool.Cooldown.__ClosureCtx_13483;
+
 class Mimic extends en.Mob {
     public static var __eclids: Array<Int> = [16616, 32068, 38538];
+
     @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     public var explode: tool.skill.OldMobSkill;
     public var hideSpr: HSprite;
@@ -981,6 +983,4 @@ class Mimic extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Mimic.__eclids;
     }
-
-
 }

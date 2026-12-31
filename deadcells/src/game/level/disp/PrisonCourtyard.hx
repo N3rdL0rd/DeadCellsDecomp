@@ -530,5 +530,4 @@ class PrisonCourtyard extends BiomeDisp {
             }
         }
     }
-
 }

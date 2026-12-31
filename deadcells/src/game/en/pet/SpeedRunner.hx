@@ -6,8 +6,10 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class SpeedRunner extends en.Pet {
     public static var __eclids: Array<Int> = [63942, 48197, 38538];
+
     @:s public var color: Int = 2415519;
     @:s public var tx: Float;
     @:s public var ty: Float;
@@ -1227,5 +1229,4 @@ class SpeedRunner extends en.Pet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.pet.SpeedRunner.__eclids;
     }
-
 }

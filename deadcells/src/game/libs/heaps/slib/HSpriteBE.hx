@@ -21,7 +21,6 @@ class HSpriteBE extends h2d.SpriteBatch.BatchElement implements SpriteInterface 
     public var onAnimManAlloc: ((AnimManager) -> Void);
     public var onFrameChange: (Void -> Void);
     public var allocated: Bool;
-
     @:extern public var animAllocated: Bool;
     public var anim(get, never): AnimManager;
 

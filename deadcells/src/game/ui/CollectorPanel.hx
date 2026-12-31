@@ -141,21 +141,13 @@ class CollectorPanel extends Process {
         mainFlow3.y -= var260;
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.mainFlow.y; }, function(_setV: Dynamic) {
         var arg0MainFlow: FlowBox = this.mainFlow;
         arg0MainFlow.y = cast(_setV, Float);
     }, null, this.mainFlow.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
@@ -1676,40 +1668,20 @@ class CollectorPanel extends Process {
             icon.y = from.y;
             var tw2: Tweenie = this.tw;
 
-
-
-
-
-
             var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return icon.scaleX; }, function(_setV: Dynamic) {
         icon.scaleX = cast(_setV, Float);
     }, null, icon.scaleX * 0.5, 100.0);
             var tw3: Tweenie = this.tw;
-
-
-
-
-
 
             _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return icon.scaleY; }, function(_setV: Dynamic) {
         icon.scaleY = cast(_setV, Float);
     }, null, icon.scaleY * 0.5, 100.0);
             var tw4: Tweenie = this.tw;
 
-
-
-
-
-
             _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return icon.x; }, function(_setV: Dynamic) {
         icon.x = cast(_setV, Float);
     }, null, tx, 100.0);
             var tw5: Tweenie = this.tw;
-
-
-
-
-
 
             _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return icon.y; }, function(_setV: Dynamic) {
         icon.y = cast(_setV, Float);
@@ -2393,10 +2365,6 @@ class CollectorPanel extends Process {
             var38.x = var56;
         }
     }
-
-
-
-
 }
 
 @:native("ui._CollectorPanel.MetaList")
@@ -2480,7 +2448,7 @@ class MetaList extends h2d.Flow {
         this.inter.propagateEvents = true;
         this.inter.onWheel = function(e: hxd.Event) {
         var var45: Bool;
-        
+
         var var32: ((Float) -> Void);
         if (CollectorPanel.ME.controller != null) {
             var controller2: tool.Controller.ControllerAccess = CollectorPanel.ME.controller;
@@ -2515,9 +2483,6 @@ class MetaList extends h2d.Flow {
                 var minY: Float = -this.listFlow.get_outerHeight() + this.listMask.height;
                 arg0ListFlow4.y = minY;
             }
-                        
-            
-            
 
             var _tween: Tween = Tweenie.inlineL357(CollectorPanel.ME.tw, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
@@ -2779,12 +2744,6 @@ class MetaList extends h2d.Flow {
                     throw "Castle - GUI : there is no float value for " + rtGui4510;
                 }
 
-
-
-
-
-
-
                 _tween = tw2.create_(function(): Dynamic { return this.listFlow.y; }, function(_setV: Dynamic) {
         var arg0ListFlow: h2d.Flow = this.listFlow;
         arg0ListFlow.y = cast(_setV, Float);
@@ -2817,12 +2776,6 @@ class MetaList extends h2d.Flow {
                     throw "Castle - GUI : there is no float value for " + rtGui6114;
                 }
 
-
-
-
-
-
-
                 _tween = tw3.create_(function(): Dynamic { return this.listFlow.y; }, function(_setV: Dynamic) {
         var arg0ListFlow: h2d.Flow = this.listFlow;
         arg0ListFlow.y = cast(_setV, Float);
@@ -2839,12 +2792,6 @@ class MetaList extends h2d.Flow {
                         throw "Castle - GUI : there is no float value for " + rtGui6984;
                     }
 
-
-
-
-
-
-
                     _tween = tw4.create_(function(): Dynamic { return this.listFlow.y; }, function(_setV: Dynamic) {
         var arg0ListFlow: h2d.Flow = this.listFlow;
         arg0ListFlow.y = cast(_setV, Float);
@@ -2857,10 +2804,6 @@ class MetaList extends h2d.Flow {
         var boxScroller2: UIBox = this.boxScroller;
         var hei2: Int = boxScroller2.hei;
         var var461: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
-
-
-
-
 
         _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
@@ -3162,7 +3105,6 @@ class MetaList extends h2d.Flow {
         var var89: Float = (var75 - this.selCursor.alpha) * 0.1;
         selCursor4.alpha = alpha2 + var89;
     }
-
 }
 
 @:native("ui._CollectorPanel.ListItem")

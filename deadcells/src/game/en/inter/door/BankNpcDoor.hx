@@ -3,6 +3,7 @@ package en.inter.door;
 
 import ui.LightTip;
 import libs.data.GetText;
+
 class BankNpcDoor extends en.inter.Door {
     @:generated public static var __eclids: Array<Int> = [28307, 30924, 47977, 38538];
 

@@ -9,19 +9,13 @@ class EnterRichterCastle extends GameCinematic {
         this.heroWalkUntil(hero, (hero.cx + 8) * 24, 1, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "walk");
         this.cm.__add(function(): Void {
-
-
         }, 100, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("richter_idleToRichterPose", null, null).play("richterMode_richterPose", 99999, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1000, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("richterMode_richterPoseToIdle", null, null);
@@ -30,7 +24,4 @@ class EnterRichterCastle extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
     }
-
-
-
 }

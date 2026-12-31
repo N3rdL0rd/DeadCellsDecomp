@@ -36,7 +36,6 @@ class MIChallengeRoom extends Entity {
         }
     }
 
-
     public function startChallenge(): Void {
         if (this.active) {
             return;
@@ -244,5 +243,4 @@ class MIChallengeRoom extends Entity {
     public override function getEntityCLIDS(): Array<Int> {
         return en.MIChallengeRoom.__eclids;
     }
-
 }

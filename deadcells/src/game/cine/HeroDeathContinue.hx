@@ -16,17 +16,11 @@ class HeroDeathContinue extends HeroDeathBase {
         this.cm.__beginNewQueue();
         if (lostBody) {
             this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, cast 2000);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 500, null);
             this.cm.__add(function(): Void {
         this.gameOverTitle();
@@ -36,11 +30,7 @@ class HeroDeathContinue extends HeroDeathBase {
     }, 0, null);
         } else {
             this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 0.6, null, 500.0);
     }, 0, null);
@@ -67,21 +57,13 @@ class HeroDeathContinue extends HeroDeathBase {
         this.cm.__addParallel(() -> this.gameOverTitle(), 1000, null);
     }, 0, null);
             this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, null, 1.0, null, 500.0);
     }, 0, null);
             if (this.attacker != null && !this.attacker.destroyed) {
                 this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.attacker.sprAlpha; }, function(_setV: Dynamic): Void { this.attacker.set_sprAlpha(cast(_setV, Float)); }, null, 0.0, null, cast 700);
     }, 0, null);
@@ -130,8 +112,6 @@ class HeroDeathContinue extends HeroDeathBase {
         Audio.ME.stopMusic(cast 4);
     }, 0, null);
         gc.cm.__add(function(): Void {
-
-    
         }, 2000, null);
         if (pr.Game.ME.serverStats != null) {
             gc.cm.__add(function(): Void {
@@ -167,6 +147,4 @@ class HeroDeathContinue extends HeroDeathBase {
     public override function onDispose(): Void {
         super.onDispose();
     }
-
-
 }

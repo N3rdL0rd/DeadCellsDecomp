@@ -10,9 +10,6 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-
-
-
 class HomunculusAnal extends GameCinematic {
     public var hom: en.Homunculus;
     public var body: en.UsableBody;
@@ -721,30 +718,4 @@ class HomunculusAnal extends GameCinematic {
     public override function update(): Void {
         super.update();
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

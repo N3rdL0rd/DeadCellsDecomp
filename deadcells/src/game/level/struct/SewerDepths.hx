@@ -4,6 +4,7 @@ package level.struct;
 import level.MerchantType;
 import level.RoomNode;
 import libs.Rand;
+
 class SewerDepths extends level.LevelStruct {
     public var branches: Array<String>;
 
@@ -165,5 +166,4 @@ class SewerDepths extends level.LevelStruct {
             i++;
         }
     }
-
 }

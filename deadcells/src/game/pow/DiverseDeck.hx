@@ -290,7 +290,6 @@ class DiverseDeckBase extends PassivePower {
         dh.score(function(element11) return (element11.affects[23].length <= 0 ? (element11.affects[8].length > 0 ? -2.0 : 0.0) : -2.0));
         return dh.getBest();
     }
-
 }
 
 class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
@@ -928,6 +927,7 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
 
 class DiverseDeckWatcher extends pow.DiverseDeck.DiverseDeckBase {
     public static var gameDataChargekeyName: String = "DiverseDeckWatcher_Charge";
+
     public var legCharge: Int;
     public var maxChargeNeeded: Int;
 

@@ -8,6 +8,7 @@ import libs.heaps.slib.AnimManager;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class SmokeBomb extends Power {
     public function new(o: Entity, i: tool.InventItem) {
         super(o, i);

@@ -3,8 +3,10 @@ package en.bu;
 
 import level.LevelAudio;
 import libs.heaps.slib.HSprite;
+
 class Card extends en.Bullet {
     public static var __eclids: Array<Int> = [23390, 1428, 38538];
+
     public var fromWeapon: tool.weap.ThrowingCards;
     public var isGoingBackToHero: Bool;
     public var rotationAng: Float;

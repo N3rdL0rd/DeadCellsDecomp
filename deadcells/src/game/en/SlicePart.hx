@@ -7,6 +7,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import shader.Outline;
+
 class SlicePart extends Entity {
     public static var SLICE_MASK_WID: Int = 50;
     public static var SLICE_MASK_HEI: Int = 50;

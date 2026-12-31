@@ -16,6 +16,7 @@ import libs.misc.Tweenie.Tween;
 import shader.DefLighted;
 import shader.NormalMap;
 import UserStats;
+
 class ChallengeZDoor extends en.inter.ZDoor {
     public static var DEF_TEXT_COLOR: Int = 11122127;
     @:generated public static var __eclids: Array<Int> = [62601, 3929, 47977, 38538];
@@ -387,11 +388,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
         arg0HsDoor.scaleX = cast(_setV, Float);
     }, null, 0.2 * (this.isArrival ? -1 : 1), TType.TEaseIn, 400.0);
         _tween.end(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.hsDoor.scaleX; }, function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;

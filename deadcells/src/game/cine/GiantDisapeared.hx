@@ -22,22 +22,16 @@ class GiantDisapeared extends GameCinematic {
         @:bypassAccessor arg0Hero.dir = -1;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 300, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo((this.hero.cx - 7) * 24, this.hero.cy * 24, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 800, null);
         this.cm.__add(function(): Void {
         this.hero.say(Lang.t.get("Mais où est-il passé?", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -52,7 +46,4 @@ class GiantDisapeared extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.hero, false);
         pr.Game.ME.user.story.counters.set("sawGiantDisapeared", 1);
     }
-
-
-
 }

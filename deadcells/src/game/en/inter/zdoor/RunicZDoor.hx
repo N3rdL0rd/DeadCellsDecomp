@@ -318,21 +318,13 @@ class RunicZDoor extends en.inter.ZDoor {
         this.isOpen = true;
         this.hsDarkDoor.set_visible(true);
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.hsDoor.scaleX; }, function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;
         arg0HsDoor.scaleX = cast(_setV, Float);
     }, null, 0.08 * (this.isArrival ? -1 : 1), TType.TLinear, 100.0);
         _tween.end(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.hsDoor.scaleX; }, function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;

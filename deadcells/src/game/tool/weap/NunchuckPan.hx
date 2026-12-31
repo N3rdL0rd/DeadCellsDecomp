@@ -909,12 +909,4 @@ class NunchuckPan extends tool.Cooldown.Weapon {
             super.set_cycle(_cycle + 1);
         }
     }
-
-
-
-
-
-
-
-
 }

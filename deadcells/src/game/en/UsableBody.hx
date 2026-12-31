@@ -15,6 +15,7 @@ class UsableBody extends en.Interactive {
         usableBody.yr = h.yr;
         return usableBody;
     }
+
     public static var __eclids: Array<Int> = [10111, 47977, 38538];
 
     @:s public var skinId: String;
@@ -77,5 +78,4 @@ class UsableBody extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.UsableBody.__eclids;
     }
-
 }

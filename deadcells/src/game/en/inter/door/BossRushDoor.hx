@@ -21,6 +21,7 @@ import ui.sel.BossSelector;
 
 class BossRushDoor extends en.Interactive {
     public static var __eclids: Array<Int> = [64105, 47977, 38538];
+
     public var glowSprite: HSprite;
     public var gadd: HSpriteBE;
     public var glowColor: Int;
@@ -419,5 +420,4 @@ class BossRushDoor extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.door.BossRushDoor.__eclids;
     }
-
 }

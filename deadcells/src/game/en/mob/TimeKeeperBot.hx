@@ -13,6 +13,7 @@ import ui.LifeBar;
 
 class TimeKeeperBot extends en.Mob {
     public static var __eclids: Array<Int> = [62306, 32068, 38538];
+
     public var prevSprX: Float = 0.0;
     public var dash: OldSkill;
     public var dashInf: Rows.MobSkillRow;
@@ -1213,6 +1214,4 @@ class TimeKeeperBot extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.TimeKeeperBot.__eclids;
     }
-
-
 }

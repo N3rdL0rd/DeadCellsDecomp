@@ -13,8 +13,10 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.__ClosureCtx_12687;
 import tool.Cooldown.__ClosureCtx_12692;
+
 class ClusterGrenader extends en.Mob {
     public static var __eclids: Array<Int> = [24300, 32068, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "ClusterGrenader", dmgTier, lifeTier);
         this.radius = 19.200000000000003;
@@ -977,7 +979,4 @@ class ClusterGrenader extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.ClusterGrenader.__eclids;
     }
-
-
-
 }

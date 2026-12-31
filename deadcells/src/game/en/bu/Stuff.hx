@@ -6,8 +6,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class Stuff extends en.Bullet {
     public static var __eclids: Array<Int> = [7617, 1428, 38538];
+
     public var rotationSpeed: Float = 0.0;
     public var color: Int;
     public var ang: Float = 0.0;

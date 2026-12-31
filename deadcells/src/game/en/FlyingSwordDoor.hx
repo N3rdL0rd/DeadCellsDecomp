@@ -6,6 +6,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class FlyingSwordDoor extends Entity {
     @:generated public static var __eclids: Array<Int> = [40955, 38538];
 

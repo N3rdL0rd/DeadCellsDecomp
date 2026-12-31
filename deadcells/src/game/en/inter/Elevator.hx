@@ -14,6 +14,7 @@ import libs.heaps.slib.SpritePivot;
 
 class Elevator extends en.Interactive {
     public static var __eclids: Array<Int> = [63654, 47977, 38538];
+
     public var cbmpFront: h2d.Mask;
     public var cbmpBack: h2d.Mask;
     public var mainChainsLeft: HSpriteBatch;
@@ -931,5 +932,4 @@ class Elevator extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.Elevator.__eclids;
     }
-
 }

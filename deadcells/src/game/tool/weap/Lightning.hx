@@ -8,6 +8,7 @@ import tool.Cooldown.__ClosureCtx_8229;
 import tool.Cooldown.Weapon;
 import en.Active;
 import UserStats;
+
 class Lightning extends tool.Cooldown.Weapon {
     public var ticks: Int;
     public var curveDir: Int;
@@ -398,14 +399,4 @@ class Lightning extends tool.Cooldown.Weapon {
             }
         }
     }
-
-
-
-
-
-
-
-
-
-
 }

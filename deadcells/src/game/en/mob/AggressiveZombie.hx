@@ -9,8 +9,10 @@ import libs.heaps.HParticle;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
+
 class AggressiveZombie extends en.Mob {
     public static var METAL_LEG_HIT_FRAME: Int = 24;
+
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.AggressiveZombie {
         var e: en.mob.AggressiveZombie = new en.mob.AggressiveZombie(lvl, x, y, dmgTier, lifeTier);
         e.init();
@@ -18,6 +20,7 @@ class AggressiveZombie extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [12368, 32068, 38538];
+
     public var jumpHit: tool.Area;
     public var swapSkill: OldSkill;
     @:s public var oldDir: Int;
@@ -2871,5 +2874,4 @@ class AggressiveZombie extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.AggressiveZombie.__eclids;
     }
-
 }

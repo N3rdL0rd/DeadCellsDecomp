@@ -5,6 +5,7 @@ import ui.HUD;
 import libs.data.GetText;
 import libs.misc.Color;
 import UserStats;
+
 class HealCaptainChicken extends tool.mainSkills.Heal {
     @:s public var healCalls: Int;
 
@@ -161,5 +162,4 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
         }
         this.hero._level.fx.flaskHeal(this.hero, 2337619);
     }
-
 }

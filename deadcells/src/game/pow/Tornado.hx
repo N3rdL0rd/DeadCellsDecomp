@@ -2203,5 +2203,4 @@ class Tornado extends Power {
         b.setPosPixel(this.curX + (-48.0 + Math.random() * 96.0), this.curY - (50.0 + Math.random() * 100.0));
         return b;
     }
-
 }

@@ -5,7 +5,6 @@ import libs.heaps.slib.AnimManager;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-
 class UseRunicZDoor extends GameCinematic {
     public function new(hero: en.Hero, door: en.inter.zdoor.RunicZDoor, onComplete: (Void -> Void)) {
         super();
@@ -15,15 +14,11 @@ class UseRunicZDoor extends GameCinematic {
         this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0 - 24.0, 1, (null : (Void -> Void)));
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 0, "");
             this.cm.__add(function(): Void {
         hero.spr.get_anim().play("kickChest", null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 625, null);
             this.cm.__add(function(): Void {
         hero._level.viewport.shakeS(0.75, 0.0, 0.5);
@@ -55,16 +50,12 @@ class UseRunicZDoor extends GameCinematic {
     }, 200, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 300, null);
         }
         this.cm.__add(function(): Void {
         this.heroWalkUntil(hero, (door.cx + door.xr) * 24.0, hero.dir, (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         hero.heroHead.cineHeadMode = tool.HeadMode.NormalNoEye;
@@ -76,30 +67,18 @@ class UseRunicZDoor extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 100, null);
         this.cm.__add(function(): Void {
-
-
         var tw2: Tweenie = this.tw;
 
-
-
-
         var _tween: Tween = tw2.create_(function(): Dynamic { return hero.sprAlpha; }, function(this_: Dynamic): Void { hero.set_sprAlpha(cast(this_, Float)); }, cast 1, 0.0, null, cast 250);
-
         }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 150, null);
         this.cm.__add(function(): Void {
         hero.heroHead.cineHeadMode = tool.HeadMode.None;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 150, null);
         this.cm.__add(function(): Void {
         onComplete();
@@ -108,14 +87,4 @@ class UseRunicZDoor extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
     }
-
-
-
-
-
-
-
-
-
-
 }

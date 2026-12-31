@@ -16,6 +16,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class EtheralDoor extends en.inter.Door {
     @:generated public static var __eclids: Array<Int> = [19859, 30924, 47977, 38538];
 
@@ -374,10 +375,7 @@ class EtheralDoor extends en.inter.Door {
         var item2: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        
-        
-        
-        
+
         this.broken = true;
         super.set_closed(false);
         this._level.viewport.bumpAng((this.dir == 1 ? 0.0 : 3.14), null);
@@ -522,9 +520,6 @@ class EtheralDoor extends en.inter.Door {
         }
         this.openFactor = 1.0;
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, 1.0, TType.TBurnIn, cast 150);
         _tween.end(() -> this._level.viewport.shakeS(0.7, 0.4, 1.5)).chainMs(0.7, TType.TEaseOut, cast 1500);
@@ -539,9 +534,6 @@ class EtheralDoor extends en.inter.Door {
         }
         @:bypassAccessor this.dir = var236;
         var tw3: Tweenie = this.tw;
-        
-        
-        
 
         _tween = tw3.create_(function(): Dynamic { return this.opacity; }, function(_setV: Dynamic): Void { this.opacity = cast(_setV, Float); }, null, 0.0, TType.TEase, 250.0);
         this.delayer.addS(null, this.destroy, 0.3);

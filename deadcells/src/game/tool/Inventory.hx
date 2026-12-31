@@ -5,6 +5,7 @@ class Inventory implements hxbit.Serializable {
     @:s public var items: Array<tool.InventItem>;
     public var nbWeapons: Int = 99999;
     public var nbActives: Int = 99999;
+
     public function new() {
         this.items = ([] : Array<tool.InventItem>);
     }
@@ -2260,5 +2261,4 @@ class Inventory implements hxbit.Serializable {
             i1.onReload();
         }
     }
-
 }

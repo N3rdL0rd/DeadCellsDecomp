@@ -3,8 +3,10 @@ package en.inter;
 
 import ui.LightTip;
 import libs.data.GetText;
+
 class WorkInProgress extends en.Interactive {
     public static var __eclids: Array<Int> = [28983, 47977, 38538];
+
     @:s public var text: String;
 
     public function new(lvl: pr.Level, x: Int, y: Int, text: String) {
@@ -37,5 +39,4 @@ class WorkInProgress extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.WorkInProgress.__eclids;
     }
-
 }

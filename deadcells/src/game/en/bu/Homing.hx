@@ -3,6 +3,7 @@ package en.bu;
 
 class Homing extends en.Bullet {
     public static var __eclids: Array<Int> = [19797, 1428, 38538];
+
     @:s public var target: Entity;
     @:s public var baseSpeed: Float = 0.045;
     @:s public var speed: Float;
@@ -61,5 +62,4 @@ class Homing extends en.Bullet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.Homing.__eclids;
     }
-
 }

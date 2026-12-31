@@ -53,6 +53,7 @@ class HookChainSurvival extends Process {
 
     public dynamic function onRetractComplete(): Void {
     }
+
     public var lastCheck: tool.FPoint;
 
     public function new(e: en.mob.AmazonSurvival, k: String, idProjectile: String, len: Float, targetGetter: (Void -> Array<Entity>), _hand: String) {
@@ -887,5 +888,4 @@ class HookChainSurvival extends Process {
             part.set_visible(this.visible);
         }
     }
-
 }

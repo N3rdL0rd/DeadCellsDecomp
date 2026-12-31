@@ -15,8 +15,10 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
 import tool.DecisionHelper.__ClosureCtx_13641;
 import tool.DecisionHelper.__ClosureCtx_13649;
+
 class Pitcher extends en.Mob {
     public static var __eclids: Array<Int> = [33887, 32068, 38538];
+
     public var ang: Float = 0.0;
     public var dis: Float = 0.0;
     public var tHardy: en.mob.ThrowableMushroom = null;
@@ -1049,6 +1051,4 @@ class Pitcher extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Pitcher.__eclids;
     }
-
-
 }

@@ -8,9 +8,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
 
-
-
-
 class EnterRoomGardenerBoss extends GameCinematic {
     public var boss: en.mob.Boss;
 
@@ -76,29 +73,18 @@ class EnterRoomGardenerBoss extends GameCinematic {
     }, 0, null);
             }
             this.cm.__add(function(): Void {
-
-
-
-
         }, 750, null);
             this.cm.__add(function() {
-
         var viewport2: Viewport = this.boss._level.viewport;
 
-
-
         viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         viewport2.set_zoom(cast(var1, Float));
-
     }, null, 1.3, null, 300.0).update(viewport2.updateSizes);
     }, 0, null);
             if (skipCine) {
                 for (e2 in bossDoors) {
                     this.cm.__add(function(): Void {
         e2.closeAndLock(function(): Void {
-
-
         });
     }, 0, null);
                 }
@@ -111,19 +97,15 @@ class EnterRoomGardenerBoss extends GameCinematic {
                 if (bossDoors.length > 0) {
                     for (e in bossDoors) {
                         this.cm.__add(function(): Void {
-
         e.closeAndLock(function() {
         if (e.isMain) {
             hero.lookAt(e);
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
         }
     });
-
         }, 0, null);
                     }
                     this.cm.__add(function(): Void {
-
-
         }, 750, null);
                 }
                 this.cm.__add(function(): Void {
@@ -133,14 +115,9 @@ class EnterRoomGardenerBoss extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.boss, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, 400.0);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1500, null);
                 this.cm.__add(function() {
         var arg0Boss: en.mob.Boss = this.boss;
@@ -150,16 +127,12 @@ class EnterRoomGardenerBoss extends GameCinematic {
     }, 0, null);
                 if (game.isScoring()) {
                     this.cm.__add(function(): Void {
-
-
         }, 500, null);
                     this.cm.__add(function(): Void {
         this.triggerEliteScoring();
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {
-
-
         }, 1000, null);
                 for (e in forceFields) {
                     this.cm.__add(function(): Void {
@@ -167,19 +140,14 @@ class EnterRoomGardenerBoss extends GameCinematic {
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
             }
             this.cm.__add(function(): Void {
         hero.lookAt(this.boss);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         var _tween: Tween = Tweenie.inlineL357(game.tw, function(): Dynamic { return nameBossTxt.alpha; }, function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); }, null, 0.0, 600.0);
         _tween.end(nameBossTxt.remove);
-
     }, 0, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, false);
@@ -191,15 +159,10 @@ class EnterRoomGardenerBoss extends GameCinematic {
         this.boss.setNemesisTarget(hero);
     }, 0, null);
             this.cm.__add(function() {
-
         var viewport2: Viewport = this.boss._level.viewport;
 
-
-
         viewport2.tw.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         viewport2.set_zoom(cast(var1, Float));
-
     }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
             this.cm.__add(function(): Void {
@@ -215,16 +178,4 @@ class EnterRoomGardenerBoss extends GameCinematic {
             }
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
 }

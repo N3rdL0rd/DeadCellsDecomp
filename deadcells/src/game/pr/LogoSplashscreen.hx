@@ -6,7 +6,6 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-
 class LogoSplashscreen extends Process {
     public static var BG: Int = 1184281;
 
@@ -100,14 +99,8 @@ class LogoSplashscreen extends Process {
         var _tween = this.tw.create_(function(): Dynamic return this.logoMT.alpha,
             function(value: Dynamic): Void { this.logoMT.alpha = cast(value, Float); }, cast 1, 0.0, TType.TEaseOut, 500.0);
         this.tween = _tween.end(function(): Void {
-
-        
-        
         this.onResize();
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.logoEvilEmpire.alpha; }, function(this_: Dynamic): Void { this.logoEvilEmpire.alpha = cast(this_, Float); }, cast 0, 1.0, TType.TEaseIn, 500.0);
         this.tween = _tween.end(function() {
@@ -120,7 +113,6 @@ class LogoSplashscreen extends Process {
         }
         }, this.delay + tweenDuration);
     });
-    
         });
     }
 
@@ -227,5 +219,4 @@ class LogoSplashscreen extends Process {
     }
 
     public var frame: Int;
-
 }

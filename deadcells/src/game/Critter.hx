@@ -8,6 +8,7 @@ import libs.heaps.slib.SpritePivot;
 import ui.Text;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class Critter {
     public var spr: HSpriteBE;
     public var label: Text;

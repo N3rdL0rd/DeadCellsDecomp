@@ -57,7 +57,6 @@ class SewerShort extends level.LevelStruct {
                 var23 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var23 = tool.DLC.installMask & 16 != 0;
-        
         }
         if (var23 && cast(story.getNpcProgress(NpcId.AlucardNpc), Int) >= 2) {
             super.createExit("T_DookuCastle", null, null, null).branchBetween("exitCross", "gDepths", null, null).addToList(cast this.exits, null);
@@ -92,7 +91,6 @@ class SewerShort extends level.LevelStruct {
                 var2 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var2 = tool.DLC.installMask & 16 != 0;
-        
         }
         if (var2 && this.user.story.getNpcProgress(NpcId.Fisherfish) == 1) {
             var rooms = (cast (cast (Data.loreRoom.all)) : Array<Rows.LoreRoomRow>);

@@ -10,10 +10,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.icon.Icon;
 
-
-
-
-
 class TierItemFound extends GameCinematic {
     public var icon: Icon;
 
@@ -491,31 +487,4 @@ class TierItemFound extends GameCinematic {
         this.icon = null;
         pr.Game.ME.hero.hasGravity = true;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -2,8 +2,10 @@
 package en.mob;
 
 import tool.Cooldown.__ClosureCtx_13065;
+
 class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
     public static var __eclids: Array<Int> = [5157, 12619, 7586, 32068, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "GoldenBatKamikaze", dmgTier, lifeTier);
         this.offAng = Math.random() * 6.28;
@@ -88,5 +90,4 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.GoldenBatKamikaze.__eclids;
     }
-
 }

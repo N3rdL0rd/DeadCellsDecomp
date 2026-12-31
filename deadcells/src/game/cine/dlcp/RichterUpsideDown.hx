@@ -8,7 +8,6 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
-
 class RichterUpsideDown extends GameCinematic {
     public var hero: en.Hero;
 
@@ -30,8 +29,6 @@ class RichterUpsideDown extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.lookAt(npc);
@@ -40,29 +37,21 @@ class RichterUpsideDown extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(npc, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 100, null);
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_1", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_2", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_RICHTER_UPSIDE_DOWN_CINE_3", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(() -> {
         var hero2: en.Hero = this.hero;
@@ -71,15 +60,11 @@ class RichterUpsideDown extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("kickChest", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 600, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.footKick(this.hero);
@@ -101,32 +86,22 @@ class RichterUpsideDown extends GameCinematic {
                 npcCage.set(null, "upsideDownCage", 1);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
-
         var play2: AnimManager = npc.spr.get_anim().play("npcRichterJump", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.3;
         }
         play2.onEnd(() -> this.cm.signal("jumped"));
-
         }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 200, null);
         this.cm.__add(function(): Void {
         npc.setDepth(Const.DP_ROOM_MAIN);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "jumped");
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, null);
@@ -148,16 +123,4 @@ class RichterUpsideDown extends GameCinematic {
             pr.Game.ME.curLevel.viewport.track(this.hero, false);
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
 }

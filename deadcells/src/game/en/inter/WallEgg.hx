@@ -15,6 +15,7 @@ import light.LightedLayers;
 class WallEgg extends en.Interactive {
     public static var HATCH_DURATION: Float = 0.7;
     public static var __eclids: Array<Int> = [35915, 47977, 38538];
+
     public var links: Array<HSprite>;
     public var gibs: Array<{ var e: HSprite; var sy: Float; }>;
     public var veins: Array<HSprite>;
@@ -1766,5 +1767,4 @@ class WallEgg extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.WallEgg.__eclids;
     }
-
 }

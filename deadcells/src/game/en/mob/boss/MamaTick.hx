@@ -708,7 +708,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }, 1600, null);
         }, 0, null);
         gc.cm.__add(function(): Void {
-
         }, 500, null);
         gc.cm.__add(function(): Void {
             this.kill();
@@ -1349,12 +1348,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.breathTween.endWithoutCallbacks();
                 var tw2: Tweenie;
                 tw2 = this.tw;
-                
-
-                
-                
-
-                
 
                 var _tween: Tween;
                 _tween = tw2.create_(function(): Dynamic { return this.breathRatio; }, function(_setV: Dynamic): Void { this.breathRatio = cast(_setV, Float); }, null, 1.0, TType.TEaseIn, 200.0);
@@ -2298,11 +2291,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 mouthSpr3.x = 100.80000000000001;
                 var mouthSpr4: HSprite = this.mouthSpr;
                 mouthSpr4.y = 200.0;
-        
-        
-        
-        
-        
+
                 this.tw.create_(function(): Dynamic { return this.mouthSpr.y; }, function(this_: Dynamic) {
                 var mouthSpr2: HSprite = this.mouthSpr;
                 mouthSpr2.y = cast(this_, Float);
@@ -2320,14 +2309,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 this.mouthSpr.setFrame(1);
                 this.delayer.addS(null, function() {
-        
-        
                 this.mouthSpr.setFrame(0);
                 var tw2: Tweenie = this.tw;
-        
-        
-        
-        
+
                 var _tween: Tween = tw2.create_(function(): Dynamic { return this.mouthSpr.y; }, function(__lam0: Dynamic) {
                 var mouthSpr2: HSprite = this.mouthSpr;
                 mouthSpr2.y = cast(__lam0, Float);
@@ -2533,20 +2517,4 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.MamaTick.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

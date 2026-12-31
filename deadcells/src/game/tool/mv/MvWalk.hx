@@ -3,8 +3,10 @@ package tool.mv;
 
 import level.LevelMap;
 import level.Platform;
+
 class MvWalk extends tool.AutoMove {
     public static var tmpPath: tool.Path;
+
     @:s public var path: tool.Path;
     @:s public var pathFinderWeights: Map<LinkType, Float>;
     @:s public var canFall(default, set): Bool;
@@ -12,6 +14,7 @@ class MvWalk extends tool.AutoMove {
 
     public dynamic function onEndJump(): Void {
     }
+
     public var t: tool.CPoint;
     public var next: tool.CPoint;
 
@@ -543,5 +546,4 @@ class MvWalk extends tool.AutoMove {
             parent2.dx = dx2 + parentDir * walkSpeed;
         }
     }
-
 }

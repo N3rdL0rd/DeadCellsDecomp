@@ -5,6 +5,7 @@ class TierDistribution implements hxbit.Serializable {
     @:s public var droppedDef: Int;
     @:s public var droppedWeapon: Int;
     @:s public var droppedActive: Int;
+
     public function new() {
         this.droppedDef = this.droppedWeapon = this.droppedActive = 0;
     }
@@ -25,5 +26,4 @@ class TierDistribution implements hxbit.Serializable {
             }
         }
     }
-
 }

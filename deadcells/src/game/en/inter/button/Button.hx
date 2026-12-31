@@ -11,6 +11,7 @@ import libs.heaps.slib.SpritePivot;
 
 class Button extends en.Interactive {
     public static var __eclids: Array<Int> = [62836, 47977, 38538];
+
     @:s public var activated: Bool;
     @:s public var spriteReady: String;
     @:s public var spriteActivated: String;
@@ -91,5 +92,4 @@ class Button extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.button.Button.__eclids;
     }
-
 }

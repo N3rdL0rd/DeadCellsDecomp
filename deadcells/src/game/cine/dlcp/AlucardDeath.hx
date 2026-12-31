@@ -7,8 +7,6 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-
-
 class AlucardDeath extends GameCinematic {
     public var hero: en.Hero;
 
@@ -34,8 +32,6 @@ class AlucardDeath extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.lookAt(npc);
@@ -63,71 +59,47 @@ class AlucardDeath extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-
-
-
 
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return npc.spr.x; }, function(basePosX_cap: Dynamic) {
         var spr2: HSprite = npc.spr;
         spr2.x = cast(basePosX_cap, Float);
     }, basePosX, (npc.cx + npc.xr) * 24.0, TType.TBurnIn, cast 2000);
-
         }, 0, null);
         this.cm.__add(function(): Void {
-
-
         var curLevelTw: Tweenie = pr.Game.ME.curLevel.tw;
-
-
-
 
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return npc.spr.y; }, function(basePosY_cap: Dynamic) {
         var spr2: HSprite = npc.spr;
         spr2.y = cast(basePosY_cap, Float);
     }, basePosY, (npc.cy + npc.yr) * 24.0, TType.TBurnIn, cast 2000);
-
         }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 2000, null);
         this.cm.__add(function(): Void {
-
         var reverse2: AnimManager = npc.spr.get_anim().play("alucardMorphBat", null, null).reverse();
         if (!reverse2.destroyed && reverse2.stack.length > 0) {
             reverse2.stack[reverse2.stack.length - 1].speed = 0.4;
         }
         reverse2.onEnd(() -> this.cm.signal("next"));
-
         }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "next");
         this.cm.__add(function(): Void {
-
         var play2: AnimManager = npc.spr.get_anim().play("alucardCoffinTPStart", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.4;
         }
         play2.onEnd(() -> this.cm.signal("next1"));
-
         }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "next1");
         this.cm.__add(function(): Void {
-
         var play2: AnimManager = npc.spr.get_anim().play("alucardCoffinTP", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.4;
         }
         play2.onEnd(() -> this.cm.signal("next2"));
-
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 0.1);
@@ -136,8 +108,6 @@ class AlucardDeath extends GameCinematic {
         pr.Game.ME.curLevel.fx.landHeavy((npc.cx + npc.xr) * 24.0, (npc.cy + npc.yr) * 24.0, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "next2");
         this.cm.__add(function(): Void {
         npc.spr.get_anim().stopWithStateAnims();
@@ -149,36 +119,26 @@ class AlucardDeath extends GameCinematic {
         npc.say(Lang.t.get("DLCP_ALUCARD_DEATH_CINE_1", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_DEATH_CINE_2", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_DEATH_CINE_3", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_DEATH_CINE_4", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         npc.say(Lang.t.get("DLCP_ALUCARD_DEATH_CINE_5", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "");
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, null);
@@ -200,21 +160,4 @@ class AlucardDeath extends GameCinematic {
             pr.Game.ME.curLevel.viewport.track(this.hero, false);
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

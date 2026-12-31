@@ -770,5 +770,4 @@ class StiltVillage extends BiomeDisp {
             }
         }
     }
-
 }

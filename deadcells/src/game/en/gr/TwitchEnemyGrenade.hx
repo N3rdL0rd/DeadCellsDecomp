@@ -6,8 +6,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class TwitchEnemyGrenade extends en.Grenade {
     public static var __eclids: Array<Int> = [24007, 27931, 38538];
+
     public var glow: HSprite;
 
     public function new(e: Entity) {

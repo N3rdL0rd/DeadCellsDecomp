@@ -6,6 +6,7 @@ import libs.misc.Tweenie.Tween;
 
 class DookuBFireBall extends en.Bullet {
     public static var __eclids: Array<Int> = [41283, 1428, 38538];
+
     @:s public var color: Int;
     @:s public var speed: Float;
     public var btween: Tween;

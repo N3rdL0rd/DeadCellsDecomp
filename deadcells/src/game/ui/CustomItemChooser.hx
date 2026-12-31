@@ -6606,5 +6606,4 @@ class CustomItemChooser extends Process {
         }
         this.selectionSG.alpha = var170;
     }
-
 }

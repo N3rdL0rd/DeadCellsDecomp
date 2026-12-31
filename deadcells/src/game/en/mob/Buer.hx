@@ -7,6 +7,7 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
+
 class Buer extends en.Mob {
     public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Buer {
         var e: en.mob.Buer = new en.mob.Buer(lvl, x, y, dmgTier, lifeTier);
@@ -15,6 +16,7 @@ class Buer extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [12297, 32068, 38538];
+
     public var backFx: HSprite;
     @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     public var teleJump: tool.skill.mobSkill.TeleJump;
@@ -598,5 +600,4 @@ class Buer extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Buer.__eclids;
     }
-
 }

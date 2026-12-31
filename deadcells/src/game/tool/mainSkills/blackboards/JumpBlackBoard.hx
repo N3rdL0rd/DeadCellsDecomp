@@ -10,5 +10,4 @@ class JumpBlackBoard extends tool.mainSkills.blackboards.MainSkillBlackBoard {
         this.airJumps = 0;
         this.isHoldJumpLock = false;
     }
-
 }

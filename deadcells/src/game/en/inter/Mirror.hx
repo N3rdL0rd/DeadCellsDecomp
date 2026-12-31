@@ -12,8 +12,10 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class Mirror extends en.Interactive {
     public static var __eclids: Array<Int> = [32675, 47977, 38538];
+
     public var root: h2d.Object;
     public var alphaMap: h3d.shader.AlphaMap;
     public var alphaMapSU: Float;
@@ -125,12 +127,6 @@ class Mirror extends en.Interactive {
             } else {
                 var tw2: Tweenie;
                 tw2 = this.tw;
-                
-
-                
-                
-
-                
 
                 var _tween: Tween;
                 _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.mobSprite.alpha; }, function(_setV: Dynamic): Void { this.mobSprite.alpha = cast(_setV, Float); }, cast 0, 1.0, cast 1000);
@@ -307,5 +303,4 @@ class Mirror extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.Mirror.__eclids;
     }
-
 }

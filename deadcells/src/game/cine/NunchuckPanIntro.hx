@@ -22,22 +22,16 @@ class NunchuckPanIntro extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "walk");
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.attackAnnounce(hero);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 800, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("headPopStart", null, null).play("headPopLoop", 99999, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1000, null);
         this.cm.__add(() -> {
         var var5: Int;
@@ -60,34 +54,24 @@ class NunchuckPanIntro extends GameCinematic {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.smallShroom);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 500, null);
         this.cm.__add(function(): Void {
         this.bigShroom.forceReveal();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 1000, null);
         this.cm.__add(function() {
         var arg0BigShroom: en.mob.NunchuckPitcher = this.bigShroom;
         this.walkUntil(this.smallShroom, (arg0BigShroom.cx + arg0BigShroom.xr) * 24.0 - this.bigShroom.dir * 1.5 * 24.0, this.bigShroom.dir, 0.5, false, 2.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 0, "walk");
         this.cm.__add(function(): Void {
-
-
         }, 300, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("headPopEnd", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-
         }, 800, null);
         this.cm.__add(function(): Void {
         this.bigShroom.unlockAi();
@@ -108,12 +92,4 @@ class NunchuckPanIntro extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
     }
-
-
-
-
-
-
-
-
 }

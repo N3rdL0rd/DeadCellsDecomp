@@ -6,8 +6,10 @@ import libs.heaps.slib.HSprite;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class FlipPF extends en.LevelTrap {
     public static var __eclids: Array<Int> = [62377, 41441, 38538];
+
     @:s public var xLeft: Int;
     @:s public var xRight: Int;
     @:s public var closed: Bool;
@@ -100,10 +102,6 @@ class FlipPF extends en.LevelTrap {
         this.closed = false;
         this.setCollisionState(false);
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.spr.rotation; }, function(_setV: Dynamic) {
         var arg0Spr: HSprite = this.spr;
@@ -164,5 +162,4 @@ class FlipPF extends en.LevelTrap {
     public override function getEntityCLIDS(): Array<Int> {
         return en.ltrap.FlipPF.__eclids;
     }
-
 }

@@ -9,6 +9,7 @@ import libs.heaps.slib.SpritePivot;
 
 class Javelin extends en.Bullet {
     public static var __eclids: Array<Int> = [40686, 1428, 38538];
+
     public var trailColor1: Int;
     public var trailColor2: Int;
     public var useFakePhysics: Bool;
@@ -233,5 +234,4 @@ class Javelin extends en.Bullet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.Javelin.__eclids;
     }
-
 }

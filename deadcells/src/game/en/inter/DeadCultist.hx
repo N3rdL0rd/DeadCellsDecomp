@@ -7,8 +7,10 @@ import ui.LightTip;
 import libs.data.GetText;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
+
 class DeadCultist extends en.Interactive {
     public static var __eclids: Array<Int> = [31951, 47977, 38538];
+
     @:s public var hasBlueprintToDrop: Bool = true;
     @:s public var hasBeenActivated: Bool = false;
     @:s public var deadCultistID: Int;
@@ -118,5 +120,4 @@ class DeadCultist extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.DeadCultist.__eclids;
     }
-
 }

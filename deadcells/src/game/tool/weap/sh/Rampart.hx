@@ -3,6 +3,7 @@ package tool.weap.sh;
 
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class Rampart extends tool.weap.BaseShield {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);

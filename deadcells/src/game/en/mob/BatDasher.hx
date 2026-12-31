@@ -3,6 +3,7 @@ package en.mob;
 
 import tool.skill.OldSkill;
 import level.LevelMap;
+
 class BatDasher extends en.mob.Bat {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.BatDasher {
         var e: en.mob.BatDasher = new en.mob.BatDasher(lvl, x, y, dmgTier, lifeTier);
@@ -186,7 +187,6 @@ class BatDasher extends en.mob.Bat {
         return;
     };
     }
-
 
     public function decideChargeAng(): Void {
         var var25: Bool;

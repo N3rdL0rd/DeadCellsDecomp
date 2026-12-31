@@ -40,8 +40,6 @@ class TailorDaughterCine extends GameCinematic {
         this.heroWalkUntil(this.hero, (daughter.cx - 3) * 24, cast((daughter == null ? hero2.dir : ((hero2.cx + hero2.xr) * 24.0 > (daughter.cx + daughter.xr) * 24.0 ? -1 : 1)), Int), (null : (Void -> Void)));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.lookAt(daughter);
@@ -50,15 +48,11 @@ class TailorDaughterCine extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(daughter, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         tailor.say(Lang.t.get("U34_TAILOR_CINE_1", null), null, -24, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         tailor.closeSay();
@@ -67,15 +61,11 @@ class TailorDaughterCine extends GameCinematic {
         daughter.say(Lang.t.get("U34_TAILORDAUGHTER_CINE_1", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         daughter.say(Lang.t.get("U34_TAILORDAUGHTER_CINE_2", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         daughter.closeSay();
@@ -84,8 +74,6 @@ class TailorDaughterCine extends GameCinematic {
         tailor.say(Lang.t.get("U34_TAILOR_CINE_2", null), null, -24, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         tailor.closeSay();
@@ -94,8 +82,6 @@ class TailorDaughterCine extends GameCinematic {
         daughter.say(Lang.t.get("U34_TAILORDAUGHTER_CINE_3", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         daughter.closeSay();
@@ -104,8 +90,6 @@ class TailorDaughterCine extends GameCinematic {
         tailor.say(Lang.t.get("U34_TAILOR_CINE_3", null), null, -24, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         tailor.closeSay();
@@ -114,8 +98,6 @@ class TailorDaughterCine extends GameCinematic {
         daughter.say(Lang.t.get("U34_TAILORDAUGHTER_CINE_4", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         daughter.closeSay();
@@ -124,8 +106,6 @@ class TailorDaughterCine extends GameCinematic {
         tailor.say(Lang.t.get("U34_TAILOR_CINE_4", null), null, -24, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, null);
@@ -147,14 +127,4 @@ class TailorDaughterCine extends GameCinematic {
             pr.Game.ME.curLevel.viewport.track(this.hero, false);
         }
     }
-
-
-
-
-
-
-
-
-
-
 }

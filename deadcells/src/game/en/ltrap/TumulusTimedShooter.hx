@@ -5,8 +5,10 @@ import level.LevelMap;
 import libs.heaps.slib.HSprite;
 import tool.skill.OldSkill;
 import level.LevelAudio.Event;
+
 class TumulusTimedShooter extends en.LevelTrap {
     public static var __eclids: Array<Int> = [1621, 41441, 38538];
+
     @:s public var ang: Float;
     @:s public var tickS: Float;
     @:s public var offsetF: Float;
@@ -196,5 +198,4 @@ class TumulusTimedShooter extends en.LevelTrap {
     public override function getEntityCLIDS(): Array<Int> {
         return TumulusTimedShooter.__eclids;
     }
-
 }

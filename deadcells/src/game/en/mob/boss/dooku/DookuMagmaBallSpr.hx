@@ -5,6 +5,7 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
     @:s public var ry: Float;
     @:s public var magmaBall: en.mob.boss.dooku.DookuMagmaBall;
     public var anim: spine.SpineAnimation;
+
     public function new(magmaBall: en.mob.boss.dooku.DookuMagmaBall, rx: Float, ry: Float) {
         this.magmaBall = magmaBall;
         this.rx = rx;
@@ -50,5 +51,4 @@ class DookuMagmaBallSpr implements hxbit.Serializable implements spine.Animation
 
     public function complete(entry: spine.AnimationState.TrackEntry): Void {
     }
-
 }

@@ -4,9 +4,11 @@ package pr;
 import level.LevelDisp;
 import level.disp.AncientTemple;
 import libs.Process;
+
 class AncientTempleManager extends Process implements hxbit.Serializable {
     @:s public var lvl: pr.Level;
     @:s public var isOpened: Bool;
+
     public function new(lvl: pr.Level) {
         super(lvl);
         this.lvl = lvl;
@@ -72,8 +74,6 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
             }
             this.lvl.cm.__beginNewQueue();
             this.lvl.cm.__add(function(): Void {
-
-    
         }, 1000, null);
             this.lvl.cm.__add(function(): Void {
         this.isOpened = true;
@@ -101,8 +101,6 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/temple_change.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
             this.lvl.cm.__add(function(): Void {
-
-    
         }, 5500, null);
             this.lvl.cm.__add(function(): Void {
         Audio.ME.playMusic(tool.MusicManager.get("templecutpart2", null), null);
@@ -137,6 +135,4 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
     public override function update(): Void {
         super.update();
     }
-
-
 }

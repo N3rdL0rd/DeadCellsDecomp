@@ -3,6 +3,7 @@ package en.mob;
 
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
+
 class NunchuckPitcher extends en.mob.Pitcher {
     @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.NunchuckPitcher {
         var e: en.mob.NunchuckPitcher = new en.mob.NunchuckPitcher(lvl, x, y, dmgTier, lifeTier);

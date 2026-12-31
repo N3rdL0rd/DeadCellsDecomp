@@ -17,6 +17,7 @@ import libs.misc.Tweenie.Tween;
 
 class Duelist extends en.Mob {
     public static var __eclids: Array<Int> = [41498, 32068, 38538];
+
     public var backDashX: Float;
     public var backDash: OldSkill;
     public var backDashInf: Rows.MobSkillRow;
@@ -124,7 +125,6 @@ class Duelist extends en.Mob {
         this.backDash = super.createOldSkill(this.backDashInf.id, null);
         this.backDash.setTimers(this.backDashInf.charge, this.backDashInf.coolDown, this.backDashInf.lockAiAfter);
         this.backDash.dynOnExecute = function(_arg: Float) {
-        
         var var32: ((Float) -> Void);
         this.stopEverything();
         this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.5, 2654423);
@@ -141,9 +141,6 @@ class Duelist extends en.Mob {
             }
             this.cancelVelocities();
             this.backDashX = (this.cx + this.xr) * 24.0;
-            
-            
-            
 
             this.tw.create_(function(): Dynamic { return this.backDashX; }, function(_setV: Dynamic): Void { this.backDashX = cast(_setV, Float); }, null, this.backDashX + dx, TType.TBurnIn, cast(this.backDashInf.props.duration, Float) * 1000.0);
             this.disableRepellingForS(cast(this.backDashInf.props.duration, Float), true);
@@ -537,7 +534,4 @@ class Duelist extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Duelist.__eclids;
     }
-
-
-
 }

@@ -223,7 +223,6 @@ class BootlegBowman extends en.mob.BootlegBase {
     };
     }
 
-
     public override function getMoveSpeedMul(): Float {
         var moveSpeedMul: Float = super.getMoveSpeedMul();
         var var9: Null<Float>;
@@ -790,5 +789,4 @@ class BootlegBowman extends en.mob.BootlegBase {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.BootlegBowman.__eclids;
     }
-
 }

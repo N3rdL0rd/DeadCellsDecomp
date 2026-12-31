@@ -6,6 +6,7 @@ import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class IceShards extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
@@ -310,7 +311,6 @@ class IceShards extends tool.Cooldown.Weapon {
                 var e1Cy3: Int = e1.cy;
                 var var200: Bool;
                 if (e1Cx3 >= 0 && e1Cx3 < map2.wid && e1Cy3 >= 0 && e1Cy3 < map2.hei) {
-
                     var200 = map2.collisions[e1Cx3 + e1Cy3 * map2.wid] & 1 != 0;
                 } else {
                     var200 = true;

@@ -24,6 +24,7 @@ import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import libs.Cooldown.__ClosureCtx_18936;
 import level.BiomeDisp;
+
 class TopClockTower extends BiomeDisp {
     public var speedMult: Float;
     public var oldSpeedMult: Float;
@@ -676,20 +677,12 @@ class TopClockTower extends BiomeDisp {
         var _tween: Tween;
         if (var106) {
             var tw2: Tweenie = this.tw;
-            
-            
-            
-            
 
             _tween = tw2.create_(function(): Dynamic { return this.minutePointer.rotation; }, function(_setV: Dynamic) {
         var arg0MinutePointer: HSprite = this.minutePointer;
         arg0MinutePointer.rotation = cast(_setV, Float);
     }, null, this.minutePointer.rotation + step / 60.0 * ratio, TType.TElasticEnd, 0.2 / absSpeedMult * 1000.0);
             var tw3: Tweenie = this.tw;
-            
-            
-            
-            
 
             _tween = tw3.create_(function(): Dynamic { return this.hourPointer.rotation; }, function(_setV: Dynamic) {
         var arg0HourPointer: HSprite = this.hourPointer;
@@ -869,12 +862,6 @@ class TopClockTower extends BiomeDisp {
             if (var479) {
                 var tw4: Tweenie;
                 tw4 = this.tw;
-                
-
-                
-                
-
-                
 
                 _tween = tw4.create_(function(): Dynamic { return g.hbe.rotation; }, function(_setV: Dynamic): Void { g.hbe.rotation = cast(_setV, Float); }, null, g.hbe.rotation + 0.10466666666666667 * ratio, TType.TElasticEnd, 200.0);
             }
@@ -905,5 +892,4 @@ class TopClockTower extends BiomeDisp {
         Assets.disposeAtlas(DynamicLoadAtlas.FxTimeKeeper);
         Assets.disposeAtlas(DynamicLoadAtlas.LevelCandle);
     }
-
 }

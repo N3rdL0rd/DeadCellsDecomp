@@ -11,6 +11,7 @@ import libs.heaps.slib.SpritePivot;
 
 class HomunculusFlush extends en.Deco {
     public static var __eclids: Array<Int> = [10492, 56110, 38538];
+
     public var emit: Emitter;
     public var front: HSprite;
 

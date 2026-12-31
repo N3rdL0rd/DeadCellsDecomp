@@ -2,6 +2,7 @@
 package en.inter;
 
 import level.LevelMap;
+
 class PulleyAttachPoint extends en.inter.PressurePlate {
     @:generated public static var __eclids: Array<Int> = [48567, 35861, 47977, 38538];
 

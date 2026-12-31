@@ -191,5 +191,4 @@ class CustomSocketConnection {
             this.disconnect();
         }
     }
-
 }

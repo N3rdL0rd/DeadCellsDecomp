@@ -814,7 +814,4 @@ class Cavern extends BiomeDisp {
         e.alpha = 0.5;
         e.blendMode = h2d.BlendMode.Add;
     }
-
-
-
 }

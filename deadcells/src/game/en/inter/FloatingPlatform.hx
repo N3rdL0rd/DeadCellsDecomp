@@ -9,6 +9,7 @@ import level.Platform;
 
 class FloatingPlatform extends en.Interactive {
     public static var __eclids: Array<Int> = [35390, 47977, 38538];
+
     public var accelStep: Float = 0.02;
     @:s public var enabled: Bool = true;
     @:s public var attractPoint: tool.CPoint;
@@ -482,5 +483,4 @@ class FloatingPlatform extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.FloatingPlatform.__eclids;
     }
-
 }

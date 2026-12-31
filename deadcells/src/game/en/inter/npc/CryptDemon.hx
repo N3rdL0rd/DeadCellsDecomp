@@ -12,6 +12,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
+
 class CryptDemon extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [28251, 151, 47977, 38538];
 
@@ -245,7 +246,6 @@ class CryptDemon extends en.inter.Npc {
         var cd4: tool.Cooldown = this.cd;
         cd4._setF(878706688, 99999.0 * this.cd.baseFps, false);
     }
-
 
     public function setHeadFlip(v: Bool): Void {
         this.headFlip = v;
@@ -746,28 +746,4 @@ class CryptDemon extends en.inter.Npc {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.CryptDemon.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

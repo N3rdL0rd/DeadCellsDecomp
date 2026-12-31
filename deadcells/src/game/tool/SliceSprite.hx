@@ -69,5 +69,4 @@ class SliceSprite {
         }
         return slicedPart;
     }
-
 }

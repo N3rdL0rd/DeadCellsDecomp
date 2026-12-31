@@ -755,15 +755,6 @@ class AnimInstance {
     }
 }
 
-
-
-
-
-
-
-
-
-
 @:native("libs.heaps.slib._AnimManager.StateAnim")
 class StateAnim {
     public var group: String;
@@ -1183,5 +1174,4 @@ class SpriteLib {
     public function __string(): hl.Bytes {
         return (@:privateAccess this.toString().bytes);
     }
-
 }

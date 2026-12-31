@@ -4,6 +4,7 @@ package tool.weap;
 import level.Platform;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class KingsSpear extends tool.Cooldown.Weapon {
     public var recentDeaths: Int;
 

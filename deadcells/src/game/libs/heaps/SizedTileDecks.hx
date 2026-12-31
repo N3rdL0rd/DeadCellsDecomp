@@ -42,6 +42,7 @@ abstract SizedTileDecks(Array<SizedTileDeck>) from Array<SizedTileDeck> to Array
         }
         return decks;
     }
+
     public function getBestFit(wid: Int, hei: Int): { var hei: Int; var tile: h2d.Tile; var wid: Int; } {
         var bestScore: Float = Math.POSITIVE_INFINITY;
         var bestDeck: SizedTileDeck = null;
@@ -60,7 +61,6 @@ abstract SizedTileDecks(Array<SizedTileDeck>) from Array<SizedTileDeck> to Array
         }
         return { tile: bestDeck.pop(), wid: bestDeck.wid, hei: bestDeck.hei };
     }
-
 }
 
 class SizedTileDeck extends RandDeck {

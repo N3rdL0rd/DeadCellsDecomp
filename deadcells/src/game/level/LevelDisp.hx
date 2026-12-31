@@ -720,7 +720,7 @@ class LevelDisp extends Process {
         var positionBounds: h2d.col.Bounds = (bounds != null ? bounds : this.lmap.bounds);
         p.x = (positionBounds.xMax - positionBounds.xMin) * inf.position.levelX + cast(inf.position.offsetX, Int);
         p.y = (positionBounds.yMax - positionBounds.yMin) * inf.position.levelY + cast(inf.position.offsetY, Int);
-        
+
         switch ((inf.blendMode : SwitchCases.BlendModeCase)) {
             case 0:
                 var28 = h2d.BlendMode.None;
@@ -3271,10 +3271,4 @@ class LevelDisp extends Process {
             this.groupBgFilterProps.setAlpha(Main.ME.options.backgroundDarkenerAlpha);
         }
     }
-
-
-
-
-
-
 }

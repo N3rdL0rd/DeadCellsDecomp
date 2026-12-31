@@ -15,7 +15,6 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-
 class KillKingCinem extends KeyframesCinematic {
     public var endMask: h2d.Graphics;
     public var music: hxd.snd.Channel;
@@ -30,12 +29,7 @@ class KillKingCinem extends KeyframesCinematic {
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.endMask.alpha; }, function(_setV: Dynamic): Void { this.endMask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 1000.0);
         _tween.end(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.endMask.alpha; }, function(this_: Dynamic): Void { this.endMask.alpha = cast(this_, Float); }, cast 1, 0.0, 500.0);
         var var16: Audio = Audio.ME;
@@ -45,7 +39,6 @@ class KillKingCinem extends KeyframesCinematic {
             onStarted();
         }
         this.next();
-    
         });
     }
 
@@ -619,5 +612,4 @@ class KillKingCinem extends KeyframesCinematic {
         rtParticleValue136.dy = (0.15 + Math.random() * 0.5499999999999999) * (0.3 + 0.7 * rtParticleValue99);
         rtParticleValue136.set_lifeS(1.0 + Math.random() * 2.0);
     }
-
 }

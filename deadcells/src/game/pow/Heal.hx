@@ -2,6 +2,7 @@
 package pow;
 
 import Power;
+
 class Heal extends Power {
     @:s public var remain: Int;
     @:s public var hps: Float;

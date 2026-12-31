@@ -7,6 +7,7 @@ import ui.sel.BiomeDifficultySelector;
 
 class TrainingDifficultyChooser extends en.Interactive {
     public static var __eclids: Array<Int> = [24121, 47977, 38538];
+
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
         this.hei = 31.200000000000003;

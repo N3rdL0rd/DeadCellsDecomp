@@ -174,6 +174,7 @@ class LevelAreaAffect implements hxbit.Serializable {
     @:s public var aDurationS: Float;
     @:s public var aValue: Float;
     @:s public var affixes: Array<String>;
+
     public function new(l: pr.Level) {
         this.level = l;
         this.cx = 0;
@@ -485,5 +486,4 @@ class LevelAreaAffect implements hxbit.Serializable {
             levelFastAoeAccess[this.cx + this.cy * this.level.map.wid] = null;
         }
     }
-
 }

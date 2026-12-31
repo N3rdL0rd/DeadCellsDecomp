@@ -22,6 +22,7 @@ import ui.UIBox;
 import ui.hud.Count;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class ForgeLegendary extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var fb: FlowBox;
@@ -135,27 +136,13 @@ class ForgeLegendary extends Process {
         var screenHei: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb3.y -= screenHei;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
-        
-        
-        
-        
 
         var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        
-        
-        
-        
-        
-        
-
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fCount.alpha; }, function(_setV: Dynamic): Void { this.fCount.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
-        
-        
-        
 
         _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
@@ -819,28 +806,10 @@ class ForgeLegendary extends Process {
             var var1250: Bool = controller4.isPressed(16);
             if (var1250) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), cast 1);
-                
-
-                
-                
-
-                
 
                 this.tw.create_(function(): Dynamic { return this.fCount.alpha; }, function(var1: Dynamic): Void { this.fCount.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
-                
-
-                
-                
-
-                
 
                 this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
-                
-
-                
-                
-
-                
 
                 this.tw.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
         var arg0Fb: FlowBox = this.fb;

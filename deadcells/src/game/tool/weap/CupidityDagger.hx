@@ -2,6 +2,7 @@
 package tool.weap;
 
 import level.Platform;
+
 class CupidityDagger extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);

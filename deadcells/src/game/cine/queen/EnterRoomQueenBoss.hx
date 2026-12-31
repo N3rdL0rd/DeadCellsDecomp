@@ -10,8 +10,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
 
-
-
 class EnterRoomQueenBoss extends GameCinematic {
     public static var textboxXOffset: Int = -75;
 
@@ -128,8 +126,6 @@ class EnterRoomQueenBoss extends GameCinematic {
         HUD.ME.hide(null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 500, null);
             if (!skipCine) {
                 this.cm.__add(function() {
@@ -146,17 +142,11 @@ class EnterRoomQueenBoss extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo(queenCineMarker.cx * 24, queenCineMarker.cy * 24, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1000, null);
                 this.cm.__add(function(): Void {
-
         this.queen.say(dialogIntro1, 16715828, EnterRoomQueenBoss.textboxXOffset, 10);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.queen.closeSay();
@@ -173,19 +163,13 @@ class EnterRoomQueenBoss extends GameCinematic {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_queen_cutscene1.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "anim");
                 this.cm.__add(function(): Void {
-
-
         }, 1500, null);
                 this.cm.__add(function(): Void {
         this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingDownLeft, 0.5);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 2000, null);
                 this.cm.__add(function(): Void {
         this.queen.spr.get_anim().play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true);
@@ -196,17 +180,11 @@ class EnterRoomQueenBoss extends GameCinematic {
         audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_queen_cutscene2.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "anim");
                 this.cm.__add(function(): Void {
-
         this.queen.say(dialogIntro2, 16715828, EnterRoomQueenBoss.textboxXOffset, 10);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.queen.closeSay();
@@ -235,15 +213,11 @@ class EnterRoomQueenBoss extends GameCinematic {
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {
-
-
         }, 2000, null);
                 this.cm.__add(function(): Void {
-
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.queen.setHeadPosition(en.mob.boss.HeadPosition.Normal, 0.5);
@@ -267,30 +241,20 @@ class EnterRoomQueenBoss extends GameCinematic {
         pr.Game.ME.curLevel.fx.khRaiseStones(this.queen, (arg0Queen.cx + arg0Queen.xr) * 24.0, (this.queen._level.map.getGroundY(this.queen.cx, this.queen.cy) + 1) * 24, 100.0, 10197186);
     }, 0, null);
                     this.cm.__add(function(): Void {
-
-
         }, 12, null);
                 }
                 this.cm.__add(function(): Void {
-
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 0.0, null, 600.0);
         _tween.end(nameBossTxt.remove);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "anim");
                 this.cm.__add(function(): Void {
-
-
         }, 200, null);
                 if (pr.Game.ME.isScoring()) {
                     this.cm.__add(function(): Void {
-
-
         }, 500, null);
                     this.cm.__add(function(): Void {
         this.triggerEliteScoring();
@@ -352,8 +316,6 @@ class EnterRoomQueenBoss extends GameCinematic {
         HUD.ME.hide(null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 500, null);
             this.cm.__add(function() {
         var arg0Queen: en.mob.boss.Queen = this.queen;
@@ -369,19 +331,13 @@ class EnterRoomQueenBoss extends GameCinematic {
         this.queen.spr.get_anim().play("introLoop0toLoop1", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop1", 99999, true);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 0, "anim");
             this.cm.__add(function(): Void {
-
-
         }, 500, null);
             this.cm.__add(function(): Void {
         this.queen.spr.get_anim().play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 0, "anim");
             var queen8: en.mob.boss.Queen = this.queen;
             if (queen8._infos == null) {
@@ -403,15 +359,11 @@ class EnterRoomQueenBoss extends GameCinematic {
     }, 0, null);
             }
             this.cm.__add(function(): Void {
-
-
         }, 500, null);
             this.cm.__add(function(): Void {
-
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
-
         }, 0, null);
             this.cm.__add(function(): Void {
         this.queen.spr.get_anim().play("introLoop2toIdle", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
@@ -427,25 +379,17 @@ class EnterRoomQueenBoss extends GameCinematic {
         pr.Game.ME.curLevel.fx.khRaiseStones(this.queen, (arg0Queen.cx + arg0Queen.xr) * 24.0, (this.queen._level.map.getGroundY(this.queen.cx, this.queen.cy) + 1) * 24, 100.0, 10197186);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 12, null);
             }
             this.cm.__add(function(): Void {
-
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 0.0, null, 600.0);
         _tween.end(nameBossTxt.remove);
-
         }, 0, null);
             this.cm.__add(function(): Void {
-
-
         }, 0, "anim");
             this.cm.__add(function(): Void {
-
-
         }, 200, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, false);
@@ -475,33 +419,4 @@ class EnterRoomQueenBoss extends GameCinematic {
             }
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -39,6 +39,7 @@ enum __ClosureCtx_6328 {
 
 class HiddenTrigger extends en.Interactive {
     public static var __eclids: Array<Int> = [60264, 47977, 38538];
+
     @:s public var used: Bool;
     @:s public var r: { var h: Float; var w: Float; var x: Float; var y: Float; };
     @:s public var genericEventId: String;
@@ -1759,8 +1760,4 @@ class HiddenTrigger extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.HiddenTrigger.__eclids;
     }
-
-
-
-
 }

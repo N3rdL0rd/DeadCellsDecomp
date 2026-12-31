@@ -25,6 +25,7 @@ import pr.TitleScreen;
 import libs.Cooldown.CdInst;
 import ui.Options;
 import ui.Confirmation;
+
 class RichterPause extends Pause {
     public var bg: BG;
     public var title: Text;
@@ -48,8 +49,10 @@ class RichterPause extends Pause {
     public var tw1: Tween;
     public var tw2: Tween;
     public var controller: tool.Controller.ControllerAccess;
+
     public dynamic function uponClosing(): Void {
     }
+
     public var showHUDonClose: Bool;
     public var shouldClose: Bool;
 
@@ -1055,9 +1058,4 @@ class RichterPause extends Pause {
         var var19: Float = 0.2 * Math.cos(var15 * cast(v02, Float));
         this.selection.alpha = 0.8 + var19;
     }
-
-
-
-
-
 }

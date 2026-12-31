@@ -4,6 +4,7 @@ package tool.weap.dual;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 import level.Platform;
+
 class CombinedTickScythe extends tool.Cooldown.Weapon {
     public var rightS: tool.weap.dual.TickScytheRight;
     public var leftS: tool.weap.dual.TickScytheLeft;
@@ -362,7 +363,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
         var var32: Null<Int>;
         var var722: Entity;
         var var35: Bool;
-        
+
             owner3 = this.owner;
             var721 = false;
             var32 = null;
@@ -377,7 +378,7 @@ class TickScythe extends tool.weap.dual.SharedComboWeapon {
             } else {
                 var35 = false;
             }
-        
+
         if (var35) {
             if (!owner3.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>))) {
                 return owner3.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));

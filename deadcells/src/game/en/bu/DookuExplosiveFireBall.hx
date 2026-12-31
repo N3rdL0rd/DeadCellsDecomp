@@ -6,8 +6,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class DookuExplosiveFireBall extends en.Bullet {
     public static var __eclids: Array<Int> = [57391, 1428, 38538];
+
     @:s public var color: Int;
     @:s public var scaleM: Float;
     @:s public var explosionRadius: Float;

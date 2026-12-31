@@ -303,7 +303,6 @@ class Chain {
             sprite2.scaleY *= ratio;
         }
     }
-
 }
 
 class ChainSegment {

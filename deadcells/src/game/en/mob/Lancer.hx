@@ -13,6 +13,7 @@ import libs.heaps.slib.HSprite;
 
 class Lancer extends en.Mob {
     public static var __eclids: Array<Int> = [11727, 32068, 38538];
+
     public var areaHor: tool.Area;
     public var areaVertUp: tool.Area;
     public var areaVertBot: tool.Area;
@@ -869,7 +870,6 @@ class Lancer extends en.Mob {
         var relativeTo28: Entity;
         var fx2: Fx;
 
-
         var areaHor7: tool.Area;
         atk2.playReleaseSfx(null, null);
         var var57: Float = this.dir * this.bumpCCHor;
@@ -1300,7 +1300,6 @@ class Lancer extends en.Mob {
         var relativeTo15: Entity;
         var relativeTo16: Entity;
 
-
         var var480: Float;
         var relativeTo17: Entity;
         var var510: Float;
@@ -1643,7 +1642,6 @@ class Lancer extends en.Mob {
         var var400: Float;
         var relativeTo15: Entity;
         var relativeTo16: Entity;
-
 
         var var480: Float;
         var relativeTo17: Entity;
@@ -4003,8 +4001,4 @@ class Lancer extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Lancer.__eclids;
     }
-
-
-
-
 }

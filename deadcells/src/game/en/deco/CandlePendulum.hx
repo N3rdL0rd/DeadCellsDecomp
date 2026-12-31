@@ -8,6 +8,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
 import shader.NormalMap;
+
 class CandlePendulum extends en.deco.Pendulum {
     public static var tingleSounds: Array<hxd.res.Sound>;
     @:generated public static var __eclids: Array<Int> = [31668, 23585, 56110, 38538];

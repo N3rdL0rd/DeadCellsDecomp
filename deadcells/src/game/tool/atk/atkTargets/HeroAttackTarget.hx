@@ -2,6 +2,7 @@
 package tool.atk.atkTargets;
 
 import libs.misc.Bresenham;
+
 class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
     public function new(parent: en.Hero) {
         super(parent);

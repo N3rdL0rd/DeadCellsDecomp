@@ -16,8 +16,10 @@ import libs.heaps.slib.HSpriteBE;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpritePivot;
 import ui.Tooltip;
+
 class Teleport extends en.Interactive {
     public static var __eclids: Array<Int> = [1386, 47977, 38538];
+
     @:s public var opened: Bool;
     @:s public var revealed: Bool;
     @:s public var broken: Bool;
@@ -1001,5 +1003,4 @@ class Teleport extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.Teleport.__eclids;
     }
-
 }

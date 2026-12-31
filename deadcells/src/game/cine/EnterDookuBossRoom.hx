@@ -24,6 +24,7 @@ import libs.data.GetText;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
+
 class EnterDookuBRCineBase extends GameCinematic {
     public function new(parent: cine.EnterDookuBossRoom) {
         super();
@@ -94,8 +95,6 @@ class EnterDookuBossRoom {
             if (bossDoors.length > 0) {
                 for (e in bossDoors) {
                     e.closeAndLock(function(): Void {
-
-    
         });
                 }
             }
@@ -226,5 +225,4 @@ class EnterDookuBossRoom {
         this.boss.setReady();
         cine_.destroyed = true;
     }
-
 }

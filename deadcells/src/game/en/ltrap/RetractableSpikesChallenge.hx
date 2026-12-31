@@ -2,8 +2,10 @@
 package en.ltrap;
 
 import shader.GlowKey;
+
 class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
     public static var __eclids: Array<Int> = [47022, 19444, 22462, 41441, 38538];
+
     public function new(l: pr.Level, x: Int, y: Int, ang: Float = 0.0, spikeDirection: Int, natural: Null<Bool> = false, variable: String, tIn: Float = -1.0, tOut: Float = -1.0) {
         super(l, x, y, ang, spikeDirection, natural, variable, tIn, tOut);
     }

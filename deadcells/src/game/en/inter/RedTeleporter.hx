@@ -12,8 +12,10 @@ import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 import shader.GlowKey;
 import ui.hud.MiniMap;
+
 class RedTeleporter extends en.Interactive {
     public static var __eclids: Array<Int> = [23651, 47977, 38538];
+
     @:s public var hasBeenUsed: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
@@ -513,5 +515,4 @@ class RedTeleporter extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.RedTeleporter.__eclids;
     }
-
 }

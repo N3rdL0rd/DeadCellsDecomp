@@ -9,6 +9,7 @@ class EtheralDoorSocle extends en.Active {
         e.init();
         return e;
     }
+
     public static var __eclids: Array<Int> = [58953, 30318, 38538];
 
     @:s public var door: en.inter.door.EtheralDoor;
@@ -86,5 +87,4 @@ class EtheralDoorSocle extends en.Active {
     public override function getEntityCLIDS(): Array<Int> {
         return en.active.EtheralDoorSocle.__eclids;
     }
-
 }

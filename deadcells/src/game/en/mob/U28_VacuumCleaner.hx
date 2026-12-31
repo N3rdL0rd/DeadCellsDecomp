@@ -16,6 +16,7 @@ import libs.misc.Bresenham;
 
 class U28_VacuumCleaner extends en.Mob {
     public static var __eclids: Array<Int> = [40139, 32068, 38538];
+
     @:s public var state: en.mob.VacuumState = en.mob.VacuumState.Small;
     @:s public var moneyValue: Int = 0;
     @:s public var upgradeMultiplier: Float = 1.0;
@@ -928,7 +929,6 @@ class U28_VacuumCleaner extends en.Mob {
         }
     }
 
-
     public function pickUp(value: Int = 1): Void {
         this.moneyValue += value;
         this.haveSeenHero = true;
@@ -1582,5 +1582,4 @@ class U28_VacuumCleaner extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.U28_VacuumCleaner.__eclids;
     }
-
 }

@@ -3,6 +3,7 @@ package en.inter.door;
 
 import level.LevelMap;
 import ui.HUD;
+
 class LockedDoor extends en.inter.Door {
     @:generated public static var __eclids: Array<Int> = [13827, 30924, 47977, 38538];
 

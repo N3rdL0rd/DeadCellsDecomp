@@ -13,6 +13,7 @@ import ui.hud.Skill;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class DamageAura extends Power {
     public var parts: Array<HSprite>;
     @:s public var ang: Float = 0.0;
@@ -1269,5 +1270,4 @@ class DamageAura extends Power {
             }
         }
     }
-
 }

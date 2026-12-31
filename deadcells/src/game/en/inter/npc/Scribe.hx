@@ -6,6 +6,7 @@ import level.Room;
 import ui.StatsPanel;
 import libs.RandDeck;
 import libs.data.GetText;
+
 class Scribe extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [36050, 151, 47977, 38538];
 

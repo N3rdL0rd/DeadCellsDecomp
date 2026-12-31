@@ -943,6 +943,4 @@ class AdeleScythe extends tool.Cooldown.Weapon {
             this.lastFx = this.owner._level.fx.playWeaponAnim(this.owner, cinf, super.get_curSkill().getCastSpeed(), null, null, null);
         }
     }
-
-
 }

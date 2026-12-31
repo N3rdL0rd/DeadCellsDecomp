@@ -15,8 +15,10 @@ import light.Visibility.Wall;
 import ui.LogManager;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class HiddenBlock extends en.Interactive {
     public static var __eclids: Array<Int> = [9440, 47977, 38538];
+
     @:s public var item: tool.InventItem;
     public var back: HSprite;
     public var rune: HSprite;
@@ -686,5 +688,4 @@ class HiddenBlock extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.HiddenBlock.__eclids;
     }
-
 }

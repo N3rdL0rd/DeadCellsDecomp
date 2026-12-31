@@ -9,6 +9,7 @@ import libs.heaps.slib.SpritePivot;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import Critter;
+
 class Crow extends Critter {
     public static var flySounds: Array<hxd.res.Sound>;
 

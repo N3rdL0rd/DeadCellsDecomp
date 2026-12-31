@@ -20,6 +20,7 @@ import ui.UIBox;
 import ui.hud.Count;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class SpeedrunScoreLine extends h2d.Flow {
     public function new(parent: h2d.Object, pop: Pkg_libs_Cooldown_SpeedrunPopUp, levelId: String, idx: Int, time: Float, lineHeight: Int) {
         super(parent);
@@ -462,10 +463,6 @@ class SpeedrunPopUp extends Process {
         var var595: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         fb3.y += var595;
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;

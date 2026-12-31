@@ -5,6 +5,7 @@ import libs.heaps.slib.AnimManager;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class DamageBuff extends Power {
     @:s public var color: Int = 8859647;
 
@@ -221,5 +222,4 @@ class DamageBuff extends Power {
             }
         }
     }
-
 }

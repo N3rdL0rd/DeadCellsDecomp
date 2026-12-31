@@ -207,7 +207,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-
     public override function initSpeechDeck(): Void {
         this.speechSfxDeck = new RandDeck(null);
         this.speechSfxDeck.push((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/npc/Dracula_text_001.wav", hxd.res.Sound); }) : hxd.res.Sound));
@@ -2099,25 +2098,6 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.Dooku.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 class Pattern {

@@ -18,6 +18,7 @@ import libs.Cooldown;
 import Viewport;
 import pr.TitleScreen;
 import libs.Cooldown.CdInst;
+
 class DoubleHero extends GameCinematic {
     public var previousSkin: String;
     public var hero: en.Hero;
@@ -98,11 +99,9 @@ class DoubleHero extends GameCinematic {
         pr.Game.ME.curLevel.viewport.stopTracking();
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.set_zoom(1.3);
         curLevelViewport.updateSizes();
-    
         }, 0, null);
         this.cm.__add(function() {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -116,7 +115,6 @@ class DoubleHero extends GameCinematic {
         curLevelViewport.oldRealY = curLevelViewport.realY;
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var var49: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var var6: Null<Float> = 0.25;
@@ -125,21 +123,16 @@ class DoubleHero extends GameCinematic {
         }
         curLevelViewport.customSlowSpeed = cast(var6, Float);
         curLevelViewport.cd._setCd(159383552, 99999.0 * curLevelViewport.cd.baseFps, false, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0 - 48.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 24.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 4500, null);
         this.cm.__add(function(): Void {
         this.king.say(GetText.inlineL113(Lang.t, "Y'a pas à dire...", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -151,25 +144,18 @@ class DoubleHero extends GameCinematic {
         this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_collector_potion_drink.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null); }, 500, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 4000, null);
         this.cm.__add(function(): Void {
         this.king.say(GetText.inlineL113(Lang.t, "On se fait quand même BIEN chier, maintenant...", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
-
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
@@ -182,10 +168,8 @@ class DoubleHero extends GameCinematic {
                 break;
             }
         }
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
         var var49: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var var6: Null<Float> = 0.5;
@@ -194,7 +178,6 @@ class DoubleHero extends GameCinematic {
         }
         curLevelViewport.customSlowSpeed = cast(var6, Float);
         curLevelViewport.cd._setCd(159383552, 2.0 * curLevelViewport.cd.baseFps, false, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x - 72.0, pr.Game.ME.curLevel.viewport.y, null);
@@ -206,19 +189,13 @@ class DoubleHero extends GameCinematic {
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.surprise(this.king, null), 500, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "walk");
         this.cm.__add(function(): Void {
-
-    
         }, 300, null);
         this.cm.__add(function(): Void {
         this.king.spr.get_anim().play("wineSpit", null, null).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 60, null);
         this.cm.__add(function() {
         var var2: Null<Int> = 1;
@@ -268,15 +245,11 @@ class DoubleHero extends GameCinematic {
         pr.Game.ME.curLevel.scroller.addChildAt(spit[0], Const.DP_ROOM_FRONT_HERO);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 800, null);
         this.cm.__add(function(): Void {
         this.king.say(GetText.inlineL113(Lang.t, "Qu'est ce que...", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -291,21 +264,17 @@ class DoubleHero extends GameCinematic {
         this.king.hasGravity = true;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.king.spr.get_anim().play("wineThrow", null, null).play("wineThrowIdle", 1, true);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-
         var levelFx = pr.Game.ME.curLevel.fx;
         var glassX: Float = (this).king.get_headX() + (this).king.dir * 7;
         var glassY: Float = (this).king.get_headY() - 7.0;
         var arg0King: en.KingSkin = (this).king;
         levelFx.throwWineGlass(glassX, glassY, (arg0King.cy + arg0King.yr) * 24.0, -(this).king.dir);
-    
         }, 100, null);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -318,8 +287,6 @@ class DoubleHero extends GameCinematic {
         play2.reverse();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("what", null, null);
@@ -334,8 +301,6 @@ class DoubleHero extends GameCinematic {
         pr.Game.ME.curLevel.fx.surprise(this.king, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("crouch", null, null).loop(null);
@@ -349,8 +314,6 @@ class DoubleHero extends GameCinematic {
         rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/hero/duck.wav", hxd.res.Sound), 0.5, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().stopWithStateAnims();
@@ -359,8 +322,6 @@ class DoubleHero extends GameCinematic {
         this.king.spr.get_anim().stopWithStateAnims();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         if (jumpSkill != null) {
             this.cm.__add(function(): Void {
@@ -372,8 +333,6 @@ class DoubleHero extends GameCinematic {
     }, 0, null);
         }
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("crouch", null, null);
@@ -387,8 +346,6 @@ class DoubleHero extends GameCinematic {
         rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/hero/duck.wav", hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("crouch", null, null);
@@ -402,8 +359,6 @@ class DoubleHero extends GameCinematic {
         rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/hero/duck.wav", hxd.res.Sound), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         if (jumpSkill != null) {
             this.cm.__add(function(): Void {
@@ -415,8 +370,6 @@ class DoubleHero extends GameCinematic {
     }, 0, null);
         }
         this.cm.__add(function(): Void {
-
-    
         }, 1500, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("fuckOff", null, null);
@@ -425,8 +378,6 @@ class DoubleHero extends GameCinematic {
         this.king.spr.get_anim().play("fuckOff", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
@@ -451,12 +402,9 @@ class DoubleHero extends GameCinematic {
         this.king.spr.get_anim().play("idleWineRetreat", null, null).onEnd(() -> this.cm.signal("next")).play("wineRetreat", 99999, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "next");
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-
         var arg0Hero2: en.Hero = (this).hero;
         (this).walkUntil((this).hero, (arg0Hero2.cx + arg0Hero2.xr) * 24.0 - 144.0, null, 0.1, true, function() {
         (this).hero.spr.get_anim().play("wineRetreatReady", null, null).stopOnLastFrame();
@@ -466,12 +414,10 @@ class DoubleHero extends GameCinematic {
         }
         @:bypassAccessor arg0Hero.dir = 1;
     });
-    
         }, 300, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-
         var arg0King2: en.KingSkin = (this).king;
         (this).walkUntil((this).king, (arg0King2.cx + arg0King2.xr) * 24.0 + 144.0, null, 0.1, true, function() {
         (this).king.spr.get_anim().play("wineRetreatReady", null, null).stopOnLastFrame();
@@ -481,7 +427,6 @@ class DoubleHero extends GameCinematic {
         }
         @:bypassAccessor arg0King.dir = -1;
     });
-    
         }, 300, null);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -495,8 +440,6 @@ class DoubleHero extends GameCinematic {
         Audio.ME.playMusic(tool.MusicManager.get("ending_king_throne_glitch", null), null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         previousVX = pr.Game.ME.curLevel.viewport.x;
@@ -505,32 +448,24 @@ class DoubleHero extends GameCinematic {
         previousVY = pr.Game.ME.curLevel.viewport.y;
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.set_zoom(2.0);
         curLevelViewport.updateSizes();
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.king, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
-
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.set_zoom(1.0);
         curLevelViewport.updateSizes();
-    
         }, 0, null);
         this.cm.__add(() -> {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -546,8 +481,6 @@ class DoubleHero extends GameCinematic {
         pr.Game.ME.curLevel.viewport.stopTracking();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         this.cd._setCd(830472192, 99999.0 * this.cd.baseFps, false, null);
@@ -565,8 +498,6 @@ class DoubleHero extends GameCinematic {
         this.king.bump(-2.0, 0.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 300, null);
         this.cm.__add(function(): Void {
         this.tw.create_(function(): Dynamic { return this.whiteFlash.alpha; }, function(_setV: Dynamic): Void { this.whiteFlash.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 40.0);
@@ -593,8 +524,6 @@ class DoubleHero extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 600, null);
         this.cm.__add(function(): Void {
         this.showLogo();
@@ -689,6 +618,7 @@ class DoubleHero extends GameCinematic {
             };
         }, 3.0);
     }
+
     public override function onResize(): Void {
         super.onResize();
         if (this.whiteFlash != null) {
@@ -830,41 +760,4 @@ class DoubleHero extends GameCinematic {
             }
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

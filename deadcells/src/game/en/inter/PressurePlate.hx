@@ -8,6 +8,7 @@ import libs.heaps.slib.SpritePivot;
 
 class PressurePlate extends en.Interactive {
     public static var __eclids: Array<Int> = [35861, 47977, 38538];
+
     @:s public var active: Bool;
     @:s public var multiUse: Bool;
     @:s public var lastTriggerer: Entity;
@@ -196,7 +197,6 @@ class PressurePlate extends en.Interactive {
             }
         }
     }
-
 
     public function executeOn(e: Entity, by: Entity, noLoop: Bool = false): Bool {
         if (e == null) {
@@ -1539,5 +1539,4 @@ class PressurePlate extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.PressurePlate.__eclids;
     }
-
 }

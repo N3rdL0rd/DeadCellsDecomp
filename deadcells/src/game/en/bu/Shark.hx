@@ -8,6 +8,7 @@ import libs.heaps.slib.HSprite;
 
 class Shark extends en.Bullet {
     public static var __eclids: Array<Int> = [12189, 1428, 38538];
+
     public var hasPierced: Bool;
     public var sharknadoed: Bool = false;
     public var forceRetrieveAmmo: Bool = false;

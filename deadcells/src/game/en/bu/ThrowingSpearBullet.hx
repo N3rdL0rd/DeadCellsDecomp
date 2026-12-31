@@ -10,8 +10,10 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
+
 class ThrowingSpearBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [46449, 1428, 38538];
+
     public var glowColIn: Int;
     public var glowColOut: Int;
     public var ownerHero: en.Hero;

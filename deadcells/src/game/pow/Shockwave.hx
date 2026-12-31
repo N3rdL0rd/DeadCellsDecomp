@@ -6,6 +6,7 @@ import level.LevelTypes.SpotFlags;
 import libs.misc.Bresenham;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.AnimInstance;
+
 class Shockwave extends Power {
     public function new(owner: Entity, i: tool.InventItem) {
         super(owner, i);

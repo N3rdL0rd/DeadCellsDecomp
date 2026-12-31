@@ -3,6 +3,7 @@ package en.inter;
 class MerchantPan extends en.Interactive {
     public static var k: String = "Pan";
     public static var __eclids: Array<Int> = [38126, 47977, 38538];
+
     @:s public var hasGiven: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
@@ -48,5 +49,4 @@ class MerchantPan extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.MerchantPan.__eclids;
     }
-
 }

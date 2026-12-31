@@ -5,6 +5,7 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.AnimInstance;
 import libs.heaps.slib.AnimManager.SpriteLib;
+
 class CultistStatue extends Entity {
     @:generated public static var __eclids: Array<Int> = [19478, 38538];
 

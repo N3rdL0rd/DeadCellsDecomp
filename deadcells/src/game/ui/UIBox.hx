@@ -8,6 +8,7 @@ class UIBox extends h2d.Layers {
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
+
     public var wid: Int;
     public var hei: Int;
     public var padH: Int;

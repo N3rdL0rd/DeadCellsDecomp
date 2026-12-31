@@ -14,6 +14,7 @@ import libs.misc.Tweenie.Tween;
 
 class PurpleElevator extends SimpleElevator {
     public static var __eclids: Array<Int> = [24519, 51935, 63654, 47977, 38538];
+
     @:s public var activated: Bool = true;
     public var cineRotation: Float;
 
@@ -135,5 +136,4 @@ class PurpleElevator extends SimpleElevator {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.elevator.PurpleElevator.__eclids;
     }
-
 }

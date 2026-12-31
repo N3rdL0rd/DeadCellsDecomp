@@ -900,5 +900,4 @@ class Cemetery extends BiomeDisp {
         Assets.disposeAtlas(DynamicLoadAtlas.LevelFire);
         Assets.disposeAtlas(DynamicLoadAtlas.LevelCandle);
     }
-
 }

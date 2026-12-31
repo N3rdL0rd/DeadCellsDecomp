@@ -12,7 +12,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.GameOver;
 
-
 class RichterDeath extends HeroDeathBase {
     public var wrapper: h2d.Object;
     public var titleMask: h2d.Bitmap;
@@ -36,39 +35,23 @@ class RichterDeath extends HeroDeathBase {
         this.cm.__beginNewQueue();
         if (lostBody) {
             this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 500.0);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 500, null);
             this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.wrapper.alpha; }, function(_setV: Dynamic): Void { this.wrapper.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 1300.0);
     }, 0, null);
             this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.titleMask.alpha; }, function(_setV: Dynamic): Void { this.titleMask.alpha = cast(_setV, Float); }, cast 0, 0.5, null, 1300.0);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 500, null);
             this.cm.__add(function(): Void {
         this.gameOverTitle();
@@ -94,33 +77,19 @@ class RichterDeath extends HeroDeathBase {
         pr.Game.ME.curLevel.fx.bleeding((arg0Corpse.cx + arg0Corpse.xr) * 24.0, (arg0Corpse2.cy + arg0Corpse2.yr) * 24.0 - arg0Corpse2.hei * 0.5, this.corpse.dir);
     }, 0, null);
             this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 500.0);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 500, null);
             this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.wrapper.alpha; }, function(_setV: Dynamic): Void { this.wrapper.alpha = cast(_setV, Float); }, cast 0, 1.0, null, 1300.0);
     }, 0, null);
             this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.titleMask.alpha; }, function(_setV: Dynamic): Void { this.titleMask.alpha = cast(_setV, Float); }, cast 0, 0.5, null, 1300.0);
     }, 0, null);
@@ -128,44 +97,32 @@ class RichterDeath extends HeroDeathBase {
         this.cm.__addParallel(() -> this.gameOverTitle(), 1000, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 0, "corpseStabilized");
             this.cm.__add(function(): Void {
         this.delayer.cancelById("inCaseOfLongFall");
     }, 0, null);
             if (this.attacker != null && !this.attacker.destroyed) {
                 this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.attacker.sprAlpha; }, function(_setV: Dynamic): Void { this.attacker.set_sprAlpha(cast(_setV, Float)); }, null, 0.0, null, cast 700);
     }, 0, null);
             }
             this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         }
         this.cm.__add(function(): Void {
-
-    
         }, 2500, null);
         this.cm.__add(function(): Void {
         Main.ME.launchGame(LaunchMode.LoadSave, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         Main.ME.mainSignals.userLoaded.add(function() {
         if (tpSwordFound) {
             Main.ME.user.story.counters.set("richterCastleTpSword", 1);
         }
         Main.ME.user.story.counters.set("richterDeath", 1);
     }, true, null, null);
-    
         }, 0, null);
         this.delayer.addS("inCaseOfLongFall", function() {
         if (this.corpse.hasGravity) {
@@ -350,11 +307,4 @@ class RichterDeath extends HeroDeathBase {
             this.titleScreenBg.updateTitleScreen();
         }
     }
-
-
-
-
-
-
-
 }

@@ -3,6 +3,7 @@ package en.inter;
 
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class DookuBreakableFloor extends en.inter.FloatingPlatform {
     @:generated public static var __eclids: Array<Int> = [24137, 35390, 47977, 38538];
 

@@ -53,6 +53,7 @@ class GameData implements hxbit.Serializable {
     @:s public var currentIncentivizedLevel: String;
     @:s public var currentCursedLevel: String;
     public var sUser: User;
+
     public function new(user: User, seed: Int, lvl: Rows.LevelRow2, isTwitch: Bool, isCustom: Bool) {
         this.gameSeed = seed;
         this.mainLevel = lvl.id;

@@ -9,6 +9,7 @@ import libs.heaps.slib.SpritePivot;
 
 class GodRay extends en.Deco {
     public static var __eclids: Array<Int> = [41179, 56110, 38538];
+
     public var godRays: HSpriteBE;
     @:s public var baseAlpha: Float;
     @:s public var offsetAlpha: Float;
@@ -81,5 +82,4 @@ class GodRay extends en.Deco {
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.GodRay.__eclids;
     }
-
 }

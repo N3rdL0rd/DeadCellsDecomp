@@ -41,5 +41,4 @@ class DoOrDont extends tool.Cooldown.TwitchVote {
         var w: { var c: Int; var t: String; } = this.words.get(v.cmdId);
         pr.Game.ME.log.twitchTaunt(m.displayName, w.t, w.c);
     }
-
 }

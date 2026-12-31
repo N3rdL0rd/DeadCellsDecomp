@@ -19,6 +19,7 @@ class HeartCounter extends h2d.Layers {
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
+
     public var bg: h2d.ScaleGrid;
     public var icon: h2d.Bitmap;
     public var cptTxt: Text;

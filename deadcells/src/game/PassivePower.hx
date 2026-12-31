@@ -92,7 +92,6 @@ class PassivePower extends Power {
         this.init();
     }
 
-
     public function init(): Void {
     }
 

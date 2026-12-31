@@ -14,6 +14,7 @@ class GenericCell extends en.Loot {
         e.init();
         return e;
     }
+
     public static var __eclids: Array<Int> = [58390, 35645, 38538];
 
     @:s public var stuckToHead: Bool = false;
@@ -272,5 +273,4 @@ class GenericCell extends en.Loot {
     public override function getEntityCLIDS(): Array<Int> {
         return en.loot.GenericCell.__eclids;
     }
-
 }

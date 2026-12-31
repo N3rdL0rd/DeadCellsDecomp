@@ -30,6 +30,7 @@ class EliteSideKick extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [58395, 32068, 38538];
+
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
@@ -153,5 +154,4 @@ class EliteSideKick extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.EliteSideKick.__eclids;
     }
-
 }

@@ -73,23 +73,13 @@ class AlucardCoffin extends Entity {
         this._level.scroller.addChildAt(this.glow_wireframe, Const.DP_ROOM_MAIN);
         var _tween: Tween = this.tw.create_(function(): Dynamic { return (this.cy + this.yr) * 24.0; }, function(_setV: Dynamic): Void { var y = cast(_setV, Float); this.setPosPixel((this.cx + this.xr) * 24.0, y); }, baseY, baseY - 40.0, TType.TEaseIn, 1200.0);
         _tween.onEnd = function() {
-
-
-
-
         var arg0Glow_wireframe: HSprite = this.glow_wireframe;
         var var19: Float = this.cy + this.yr;
         arg0Glow_wireframe.y = var19 * 24.0;
         var arg0Tw: Tweenie = this.tw;
 
-
-
-
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.glow_wireframe.alpha; }, function(_setV: Dynamic): Void { this.glow_wireframe.alpha = cast(_setV, Float); }, cast 0, 1.0, 1500.0);
         var arg0Tw2: Tweenie = this.tw;
-
-
-
 
         _tween = Tweenie.inlineL357(arg0Tw2, function(): Dynamic { return this.sprAlpha; }, function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); }, cast 1, 0.0, cast 1000);
         _tween.onEnd = function() {

@@ -9,8 +9,10 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class Stalactite extends en.Bullet {
     public static var __eclids: Array<Int> = [23388, 1428, 38538];
+
     @:s public var speed: Float;
     @:s public var groundY: Float;
 
@@ -46,11 +48,6 @@ class Stalactite extends en.Bullet {
         super.createLight(9237234, 1.2 * cast(var34, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         var tw2: Tweenie = this.tw;
 
-
-
-
-
-
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.sprAlpha; }, function(_setV: Dynamic): Void { this.set_sprAlpha(cast(_setV, Float)); }, cast 0, 1.0, 250.0);
     }
 
@@ -85,5 +82,4 @@ class Stalactite extends en.Bullet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.Stalactite.__eclids;
     }
-
 }

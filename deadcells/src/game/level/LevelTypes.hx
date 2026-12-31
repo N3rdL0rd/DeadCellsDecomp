@@ -51,6 +51,7 @@ class RoomLink implements hxbit.Serializable {
     @:s public var type: RoomLinkType;
     @:s public var dir: Direction;
     @:s public var peer: Room;
+
     public function new(cx: Int, cy: Int, type: RoomLinkType, peer: Room, dir: Direction) {
         this.cx = cx;
         this.cy = cy;
@@ -58,7 +59,6 @@ class RoomLink implements hxbit.Serializable {
         this.peer = peer;
         @:bypassAccessor this.dir = dir;
     }
-
 }
 
 class Mob implements hxbit.Serializable {
@@ -78,6 +78,7 @@ class Mob implements hxbit.Serializable {
     @:s public var outOfStoneInstantly: Bool;
     @:s public var carriedInfection: Int;
     @:s public var flawlessLoots: Array<LootType>;
+
     public function new(kind: String, cx: Int, cy: Int, dmgTier: Int, lifeTier: Int, elite: Null<Bool> = false) {
         this.kind = kind;
         this.cx = cx;
@@ -99,7 +100,6 @@ class Mob implements hxbit.Serializable {
     public function toString(): String {
         return '${this.kind}@${this.cx},${this.cy}(elite=${Std.string(this.elite)})';
     }
-
 }
 
 class Marker implements hxbit.Serializable {
@@ -125,6 +125,7 @@ class Marker implements hxbit.Serializable {
     @:s public var color2: String;
     @:s public var ignoreTwitch: Bool;
     @:s public var rotation: String;
+
     public function new(kind: String, cx: Int, cy: Int, width: Int, height: Int, xr: Float, yr: Float, dir: Int, customId: String, itemId: String, lightId: String, mobId: String, levelId: String, layerId: String, offset: String, playMode: String, playSpeed: String, blendMode: String, color: String, color2: String, ignoreTwitch: Bool, rotation: String) {
         this.kind = kind;
         this.cx = cx;
@@ -149,13 +150,13 @@ class Marker implements hxbit.Serializable {
         this.ignoreTwitch = ignoreTwitch;
         this.rotation = rotation;
     }
-
 }
 
 class MerchantData implements hxbit.Serializable {
     @:s public var type: MerchantType;
     @:s public var items: Array<{ @:optional var cat: String; var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>;
     @:s public var isMimic: Bool;
+
     public function new(type: MerchantType, items: Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>, isMimic: Null<Bool>) {
         this.type = type;
         this.items = items;
@@ -163,15 +164,14 @@ class MerchantData implements hxbit.Serializable {
             this.isMimic = cast(isMimic, Bool);
         }
     }
-
 }
 
 class SpotFlags implements hxbit.Serializable {
     @:s public var low: Int;
     @:s public var high: Int;
+
     public function new(h: Int = 0, l: Int = 0) {
         this.high = h;
         this.low = l;
     }
-
 }

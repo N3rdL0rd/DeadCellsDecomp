@@ -13,6 +13,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class HeroDeath extends HeroDeathBase {
     public var pool: ParticlePool;
     public var fxSb: HSpriteBatch;
@@ -40,28 +41,18 @@ class HeroDeath extends HeroDeathBase {
         this.cm.__beginNewQueue();
         if (lostBody) {
             this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, cast 2000);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 500, null);
             this.cm.__add(function(): Void {
         this.gameOverTitle();
     }, 0, null);
         } else {
             this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 0.6, null, 500.0);
     }, 0, null);
@@ -88,28 +79,18 @@ class HeroDeath extends HeroDeathBase {
         this.cm.__addParallel(() -> this.gameOverTitle(), 1000, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 0, "corpseStabilized");
             this.cm.__add(function(): Void {
         this.delayer.cancelById("inCaseOfLongFall");
     }, 0, null);
             this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, null, 1.0, null, 500.0);
     }, 0, null);
             if (this.attacker != null && !this.attacker.destroyed) {
                 this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.attacker.sprAlpha; }, function(_setV: Dynamic): Void { this.attacker.set_sprAlpha(cast(_setV, Float)); }, null, 0.0, null, cast 700);
     }, 0, null);
@@ -122,8 +103,6 @@ class HeroDeath extends HeroDeathBase {
     }, 0, null);
         }
         this.cm.__add(function(): Void {
-
-    
         }, 2500, null);
         if (pr.Game.ME.isScoring()) {
             this.cm.__add(function(): Void {
@@ -137,11 +116,9 @@ class HeroDeath extends HeroDeathBase {
         Main.ME.writeSave();
     }, 0, null);
             this.cm.__add(function(): Void {
-
         var var43: CdInst;
         var cd2: Cooldown = Main.ME.cd;
         cd2._setCd(243269632, 25.0 * Main.ME.cd.baseFps, false, null);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
         Main.ME.launchGame(LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode), true, 1.5);
@@ -328,8 +305,4 @@ class HeroDeath extends HeroDeathBase {
         super.postUpdate();
         this.pool.update(this.tmod * 0.5, null);
     }
-
-
-
-
 }

@@ -540,11 +540,7 @@ class DookuArena extends DynamicBiomeDisp {
             this.intensityTween = _tween;
         }
         this.intensityTween.onEnd = function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.level.scroller.lightningAmount; }, function(_setV: Dynamic): Void { this.level.scroller.lightningAmount = cast(_setV, Float); }, cast 1, 0.0, 600.0);
         this.intensityTween = _tween;
@@ -946,6 +942,4 @@ class DookuArena extends DynamicBiomeDisp {
             this.intensityTween.endWithoutCallbacks();
         }
     }
-
-
 }

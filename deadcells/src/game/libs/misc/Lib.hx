@@ -11,6 +11,7 @@ class Lib {
         c.log(var26, null);
     };
     }
+
     public static function shuffleArray<T>(arr: Array<T>, randFunc: ((Int) -> Int)): Void {
         var m: Int = arr.length;
         var i: Int;
@@ -61,5 +62,4 @@ class Lib {
         }
         return min + Std.random(max - min + 1);
     }
-
 }

@@ -10,6 +10,7 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import tool.Cooldown.__ClosureCtx_6897;
+
 class StaphyRoomCine extends GameCinematic {
     public var hero: en.Hero;
     public var lilStaphy: en.mob.S_LilStaphy;
@@ -42,15 +43,11 @@ class StaphyRoomCine extends GameCinematic {
         heartPivot2.isUndefined = false;
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         this.hero.lookAt(manager);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(manager, null);
@@ -59,19 +56,13 @@ class StaphyRoomCine extends GameCinematic {
         this.heroWalkUntil(this.hero, (manager.cx + manager.xr) * 24.0 - 120 * this.hero.dir, this.hero.dir, 4.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "walk");
         this.cm.__add(function(): Void {
-
-    
         }, 600, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(3.0, 3.0, 1.0);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
         this.hero.bump(-this.hero.dir * 0.4, -0.1, null);
@@ -88,8 +79,6 @@ class StaphyRoomCine extends GameCinematic {
         rtMotion19Target.playEventAt(rtMotion19Loader.loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound), x, y, cast 1, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 0.5);
@@ -103,8 +92,6 @@ class StaphyRoomCine extends GameCinematic {
         rtMotion19Target.playEventAt(rtMotion19Loader.loadCache("sfx/env/hit_blood.wav", hxd.res.Sound), x, y, cast 1, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 700, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(2.0, 2.0, 0.5);
@@ -118,8 +105,6 @@ class StaphyRoomCine extends GameCinematic {
         rtMotion19Target.playEventAt(rtMotion19Loader.loadCache("sfx/env/hit_flesh.wav", hxd.res.Sound), x, y, cast 1, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(5.0, 5.0, 1.5);
@@ -169,8 +154,6 @@ class StaphyRoomCine extends GameCinematic {
         this.hero.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1200, null);
         this.cm.__add(function() {
         var play2: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
@@ -191,8 +174,6 @@ class StaphyRoomCine extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function() {
         var play2: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
@@ -213,8 +194,6 @@ class StaphyRoomCine extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
         this.lilStaphy.lookAt(this.hero);
@@ -227,8 +206,6 @@ class StaphyRoomCine extends GameCinematic {
         lAudio.playEventAt(snd, (arg0LilStaphy.cx + arg0LilStaphy.xr) * 24.0, (arg0LilStaphy2.cy + arg0LilStaphy2.yr) * 24.0 - arg0LilStaphy2.hei * 0.5, null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function() {
         var play2: AnimManager = this.lilStaphy.spr.get_anim().play("staphy_1_idleB", null, null);
@@ -249,8 +226,6 @@ class StaphyRoomCine extends GameCinematic {
         }
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 250, null);
         this.cm.__add(function(): Void {
         var lAudio = pr.Game.ME.curLevel.lAudio;
@@ -274,37 +249,23 @@ class StaphyRoomCine extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleX; }, function(_setV: Dynamic): Void { heart.scaleX = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 100.0);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
         var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleY; }, function(_setV: Dynamic): Void { heart.scaleY = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 100.0);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
         var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.y; }, function(_setV: Dynamic): Void { heart.y = cast(_setV, Float); }, heart.y, heart.y - 20.0, TType.TEaseOut, 800.0);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 700, null);
         this.cm.__add(function(): Void {
-
         var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleX; }, function(_setV: Dynamic): Void { heart.scaleX = cast(_setV, Float); }, 1.0, 0.0, TType.TEaseIn, 100.0);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
         var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleY; }, function(_setV: Dynamic): Void { heart.scaleY = cast(_setV, Float); }, 1.0, 0.0, TType.TEaseIn, 100.0);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
         this.lilStaphy.removeAllAffects(15);
@@ -316,8 +277,6 @@ class StaphyRoomCine extends GameCinematic {
         this.hero.spr.get_anim().play("idle", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 700, null);
         this.cm.__add(function(): Void {
         this.disableBars();
@@ -329,15 +288,11 @@ class StaphyRoomCine extends GameCinematic {
         this.lilStaphy.destroy();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 400, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("what", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 700, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().stopWithStateAnims();
@@ -384,29 +339,4 @@ class StaphyRoomCine extends GameCinematic {
         var loaderTmp5 = hxd.Res.get_loader();
         audioTmp5.playEvent((cast loaderTmp5.loadCache("sfx/inter/pick_active.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

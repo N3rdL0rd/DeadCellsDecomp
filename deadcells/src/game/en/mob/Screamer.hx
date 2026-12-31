@@ -15,6 +15,7 @@ import ui.LogManager;
 
 class Screamer extends en.Mob {
     public static var __eclids: Array<Int> = [60101, 32068, 38538];
+
     @:s public var birds: Array<en.mob.Fly>;
     @:s public var tcx: Null<Int>;
     @:s public var tcy: Null<Int>;
@@ -719,7 +720,4 @@ class Screamer extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Screamer.__eclids;
     }
-
-
-
 }

@@ -5,8 +5,10 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSpriteBE;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpritePivot;
+
 class Pendulum extends en.Deco {
     public static var __eclids: Array<Int> = [23585, 56110, 38538];
+
     public var chains: Array<HSpriteBE>;
     public var cont: h2d.Layers;
     public var sbChain: HSpriteBatch;
@@ -239,5 +241,4 @@ class Pendulum extends en.Deco {
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.Pendulum.__eclids;
     }
-
 }

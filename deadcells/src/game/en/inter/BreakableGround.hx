@@ -9,8 +9,10 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 import light.Visibility.Wall;
 import shader.Outline;
+
 class BreakableGround extends en.Interactive {
     public static var __eclids: Array<Int> = [32866, 47977, 38538];
+
     @:s public var cwid: Int;
     @:s public var chei: Int;
     public var root: h2d.Object;
@@ -589,5 +591,4 @@ class BreakableGround extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.BreakableGround.__eclids;
     }
-
 }

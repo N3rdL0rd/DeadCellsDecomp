@@ -43,5 +43,4 @@ class ItemUtils {
         item.dx = 0.15 * game.hero.dir;
         return item;
     }
-
 }

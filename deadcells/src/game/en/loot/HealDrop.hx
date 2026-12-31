@@ -6,12 +6,14 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
+
 class HealDrop extends en.Loot {
     public static function create(lvl: pr.Level, x: Int, y: Int, healPct: Float): en.loot.HealDrop {
         var e: en.loot.HealDrop = new en.loot.HealDrop(lvl, x, y, healPct);
         e.init();
         return e;
     }
+
     public static var __eclids: Array<Int> = [53189, 35645, 38538];
 
     @:s public var dr: Float;
@@ -155,5 +157,4 @@ class HealDrop extends en.Loot {
     public override function getEntityCLIDS(): Array<Int> {
         return en.loot.HealDrop.__eclids;
     }
-
 }

@@ -2,6 +2,7 @@
 package cine;
 
 import tool.Cooldown.__ClosureCtx_6839;
+
 class RedTeleportation extends GameCinematic {
     public function new(hero: en.Hero, teleport: en.inter.RedTeleporter, t: tool.CPoint) {
         super();
@@ -103,11 +104,4 @@ class RedTeleportation extends GameCinematic {
             this.destroyed = true;
         }, 0, null);
     }
-
-
-
-
-
-
-
 }

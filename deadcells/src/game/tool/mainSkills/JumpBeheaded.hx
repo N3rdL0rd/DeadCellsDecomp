@@ -3,6 +3,7 @@ package tool.mainSkills;
 
 import level.LevelMap;
 import libs.heaps.GamePad;
+
 class JumpBeheaded extends tool.mainSkills.Jump {
     @:s public var jumpExtra: Int = 0;
 
@@ -238,5 +239,4 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             this.hero.cd._setF(1260388352, 0.3 * this.hero.cd.baseFps, false);
         }
     }
-
 }

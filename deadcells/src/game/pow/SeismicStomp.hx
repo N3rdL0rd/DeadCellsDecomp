@@ -6,6 +6,7 @@ import libs.heaps.HParticle;
 import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class SeismicStomp extends Power {
     @:s public var offsetCx: Int = 0;
     @:s public var stompStart: Float = -1.0;
@@ -1300,5 +1301,4 @@ class SeismicStomp extends Power {
         (cast this.owner : en.Hero).heroSignals.diveCanceledSignal.remove(this.destroy);
         (cast this.owner : en.Hero).heroSignals.diveAttackLandSignal.remove(this.onOwnerDiveAttackLand);
     }
-
 }

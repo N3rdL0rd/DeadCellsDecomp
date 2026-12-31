@@ -5,7 +5,6 @@ import ui.HUD;
 import libs.misc.Tweenie;
 import ui.CollectorPanel;
 
-
 class MeetCollectorShanoa extends GameCinematic {
     public var hero: en.Hero;
     public var shanoa: en.inter.npc.CollectorShanoa;
@@ -19,17 +18,11 @@ class MeetCollectorShanoa extends GameCinematic {
         this.disableShowHUD = true;
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-
         this.heroWalkUntil(hero, (shanoa.cx + shanoa.xr) * 24.0 - 72.0, 1, () -> this.cm.signal("walk"));
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "walk");
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         this.onResize();
@@ -38,22 +31,16 @@ class MeetCollectorShanoa extends GameCinematic {
         shanoa.say(Lang.t.get("DLCP_SHANOA_INTRO_1", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         shanoa.say(Lang.t.get("DLCP_SHANOA_INTRO_2", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         shanoa.say(Lang.t.get("DLCP_SHANOA_INTRO_3", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         this.onComplete();
@@ -76,10 +63,4 @@ class MeetCollectorShanoa extends GameCinematic {
         pr.Game.ME.user.story.incNpcProgress(NpcId.CollectorShanoa);
         new CollectorPanel(this.shanoa);
     }
-
-
-
-
-
-
 }

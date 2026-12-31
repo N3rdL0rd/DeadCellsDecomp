@@ -18,10 +18,10 @@ class ArrayStd {
         }
         return ar;
     }
+
     public static function getRandom<T>(ar: Array<T>, rnd: ((Int) -> Int)): Dynamic {
         var random: ((Int) -> Int) = (rnd != null ? rnd : Std.random);
         var id: Int = random(ar.length);
         return ar[id];
     }
-
 }

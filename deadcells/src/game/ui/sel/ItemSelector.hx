@@ -124,5 +124,4 @@ class ItemSelector extends GridSelector {
         }
         super.onValidate();
     }
-
 }

@@ -13,6 +13,7 @@ import ui.Text;
 import ui.UIBox;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class ModalPopUp extends Process {
     public static var ME: ModalPopUp;
 
@@ -95,22 +96,12 @@ class ModalPopUp extends Process {
 
     public function close(): Void {
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.y; }, function(_setV: Dynamic) {
         var arg0Root: h2d.Layers = this.root;
         arg0Root.y = cast(_setV, Float);
     }, null, this.root.y + 50.0, TType.TEaseIn, 300.0);
         var tw3: Tweenie = this.tw;
-        
-        
-        
-        
-        
 
         _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, null, 0.0, 300.0);
         _tween.end(function() {

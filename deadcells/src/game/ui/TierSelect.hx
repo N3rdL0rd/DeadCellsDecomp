@@ -21,6 +21,7 @@ import ui.TierSelect.TierInfo as Pkg_ui_TierSelect_TierInfo;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import libs.Cooldown.__ClosureCtx_24360;
+
 class TierInfo {
     public var hero: en.Hero;
     public var wrapper: h2d.Layers;
@@ -2421,12 +2422,10 @@ class TierInfo {
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
             }
-            
-            
+
             var _tween: Tween = tw.create_(function(): Dynamic { return cast this.wrapper.alpha; }, function(_setV: Dynamic) { this.wrapper.alpha = cast(_setV, Float); }, null, wrapperAlpha, null, cast(v02, Float) * 1000.0);
         }
     }
-
 }
 
 class TierSelect extends Process {
@@ -2460,8 +2459,7 @@ class TierSelect extends Process {
         var var75: Bool;
         var hasSu: Bool;
         var var357: Int;
-        
-        
+
         var var369: Int;
         this.hasPerkAffected = false;
         super(Main.ME);
@@ -2991,20 +2989,12 @@ class TierSelect extends Process {
         }
         fb3.y -= var357;
         this.fControlLabel.alpha = 0.0;
-        
-        
-        
 
         var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        
-        
-        
-        
-
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
     };
     }
@@ -3149,10 +3139,6 @@ class TierSelect extends Process {
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            
-            
-            
-            
 
             var _tween: Tween = tw2.create_(function(): Dynamic { return this.selection.x; }, function(_setV: Dynamic) {
         var arg0Selection: h2d.ScaleGrid = this.selection;
@@ -3165,10 +3151,6 @@ class TierSelect extends Process {
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            
-            
-            
-            
 
             _tween = tw3.create_(function(): Dynamic { return this.selection.y; }, function(_setV: Dynamic) {
         var arg0Selection: h2d.ScaleGrid = this.selection;
@@ -3184,10 +3166,6 @@ class TierSelect extends Process {
             if (v04 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            
-            
-            
-            
 
             _tween = tw4.create_(function(): Dynamic { return this.selection.width; }, function(_setV: Dynamic): Void { this.selection.set_width(cast(_setV, Int)); }, null, var189, TType.TEaseOut, cast(v04, Float) * 1000.0);
             var tw5: Tweenie = this.tw;
@@ -3200,10 +3178,6 @@ class TierSelect extends Process {
             if (v05 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            
-            
-            
-            
 
             _tween = tw5.create_(function(): Dynamic { return this.selection.height; }, function(_setV: Dynamic): Void { this.selection.set_height(cast(_setV, Int)); }, null, var226, TType.TEaseOut, cast(v05, Float) * 1000.0);
         }
@@ -3567,5 +3541,4 @@ class TierSelect extends Process {
             this.selection.alpha = 0.8 + var22;
         }
     }
-
 }

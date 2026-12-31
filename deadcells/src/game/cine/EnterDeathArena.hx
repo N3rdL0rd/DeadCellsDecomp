@@ -6,7 +6,6 @@ import libs.heaps.slib.HSprite;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-
 class EnterDeathArena extends GameCinematic {
     public function new(hero: en.Hero) {
         super();
@@ -44,15 +43,11 @@ class EnterDeathArena extends GameCinematic {
         hero.spr.get_anim().play("Choke", null, null).loop(null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
         diveSkill.prepare();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1100, null);
         this.cm.__add(function(): Void {
         deathChain.active = false;
@@ -67,19 +62,11 @@ class EnterDeathArena extends GameCinematic {
         hero.spr.get_anim().stopWithStateAnims();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-        
         var tw2: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return deathChain.dy; }, function(this_: Dynamic): Void { deathChain.dy = cast(this_, Float); }, 0.5, 0.5, null, 500.0);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 300, null);
         this.cm.__add(function(): Void {
         deathChain.destroy();
@@ -102,10 +89,4 @@ class EnterDeathArena extends GameCinematic {
         tool.log.LogUtils.logError("Dive Attack skill data not found", cast { fileName: "src/cine/EnterDeathArena.hx", lineNumber: 46, className: "cine.EnterDeathArena", methodName: "getDiveAttackData" });
         return null;
     }
-
-
-
-
-
-
 }

@@ -3,7 +3,6 @@ package cine;
 
 import ui.HUD;
 
-
 class ExitLevelWalk extends GameCinematic {
     public function new(game: pr.Game, hero: en.Hero, exit: Entity, to: String) {
         super();
@@ -26,13 +25,9 @@ class ExitLevelWalk extends GameCinematic {
         hero._level.viewport.track(exit, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         this.heroWalkUntil(hero, dest, exit.dir, cast 5, () -> this.cm.signal(null));
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         hero.collisionMode = CollisionMode.Normal;
@@ -46,6 +41,4 @@ class ExitLevelWalk extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
     }
-
-
 }

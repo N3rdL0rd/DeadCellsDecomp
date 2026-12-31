@@ -21,6 +21,7 @@ import ui.hud.Count;
 import ui.icon.Icon;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class PerkSelect extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var source: Entity;
@@ -3145,12 +3146,6 @@ class PerkSelect extends Process {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
 
-
-
-
-
-
-
                 _tween = tw2.create_(function(): Dynamic { return this.perkFlow.y; }, function(_setV: Dynamic) {
         var arg0PerkFlow: h2d.Flow = this.perkFlow;
         arg0PerkFlow.y = cast(_setV, Float);
@@ -3170,10 +3165,6 @@ class PerkSelect extends Process {
                 var302 = cast 0;
             }
 
-
-
-
-
             _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.gt.alpha; }, function(_setV: Dynamic): Void { this.gt.alpha = cast(_setV, Float); }, null, (newY < 0.0 ? 1.0 : 0.0), cast(var302, Float) * 1000.0);
             var tw4: Tweenie = this.tw;
             var var322: Float = newY + this.perkFlow.get_outerHeight();
@@ -3190,10 +3181,6 @@ class PerkSelect extends Process {
             } else {
                 var336 = cast 0;
             }
-
-
-
-
 
             _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.gb.alpha; }, function(_setV: Dynamic): Void { this.gb.alpha = cast(_setV, Float); }, null, var326, cast(var336, Float) * 1000.0);
         } else {
@@ -3215,12 +3202,6 @@ class PerkSelect extends Process {
                     throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                 }
 
-
-
-
-
-
-
                 _tween = tw5.create_(function(): Dynamic { return this.perkFlow.y; }, function(_setV: Dynamic) {
         var arg0PerkFlow: h2d.Flow = this.perkFlow;
         arg0PerkFlow.y = cast(_setV, Float);
@@ -3239,12 +3220,6 @@ class PerkSelect extends Process {
                         throw "Castle - GUI : there is no float value for " + rtGuits_speedCursor;
                     }
 
-
-
-
-
-
-
                     _tween = tw6.create_(function(): Dynamic { return this.perkFlow.y; }, function(_setV: Dynamic) {
         var arg0PerkFlow: h2d.Flow = this.perkFlow;
         arg0PerkFlow.y = cast(_setV, Float);
@@ -3257,10 +3232,6 @@ class PerkSelect extends Process {
         var boxScroller2: UIBox = this.boxScroller;
         var hei2: Int = boxScroller2.hei;
         var var491: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
-
-
-
-
 
         _tween = Tweenie.inlineL357(tw7, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
@@ -4605,28 +4576,10 @@ class PerkSelect extends Process {
                         var var1285: Bool = controller5.isPressed(16);
                         if (var1285) {
                             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-                            
-
-                            
-                            
-
-                            
 
                             this.tw.create_(function(): Dynamic { return this.fCount.alpha; }, function(var1: Dynamic): Void { this.fCount.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
-                            
-
-                            
-                            
-
-                            
 
                             this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
-                            
-
-                            
-                            
-
-                            
 
                             this.tw.create_(function(): Dynamic { return this.fbMain.y; }, function(var1: Dynamic) {
         var arg0FbMain: FlowBox = this.fbMain;
@@ -4664,7 +4617,4 @@ class PerkSelect extends Process {
         var var39: Float = 0.2 * Math.cos(var33 * cast(v02, Float));
         this.selection.alpha = 0.8 + var39;
     }
-
-
-
 }

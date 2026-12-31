@@ -1083,8 +1083,6 @@ class PurpleGarden extends BiomeDisp {
             }
         }
     }
-
-
 }
 
 class Grid {

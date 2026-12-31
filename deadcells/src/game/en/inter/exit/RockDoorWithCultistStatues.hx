@@ -2,8 +2,10 @@
 package en.inter.exit;
 
 import en.CultistStatue;
+
 class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
     public static var __eclids: Array<Int> = [29730, 11313, 52268, 47977, 38538];
+
     public var cultistStatues: Array<CultistStatue>;
     public var isFirstUpdate: Bool;
 
@@ -99,5 +101,4 @@ class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.exit.RockDoorWithCultistStatues.__eclids;
     }
-
 }

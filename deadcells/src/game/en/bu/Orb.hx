@@ -11,6 +11,7 @@ import libs.heaps.slib.SpritePivot;
 
 class Orb extends en.Bullet {
     public static var __eclids: Array<Int> = [37167, 1428, 38538];
+
     @:s public var item: tool.InventItem;
     public var startColor: Int;
     public var endColor: Int;
@@ -636,5 +637,4 @@ class Orb extends en.Bullet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.Orb.__eclids;
     }
-
 }

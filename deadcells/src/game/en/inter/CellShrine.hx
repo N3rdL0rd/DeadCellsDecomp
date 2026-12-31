@@ -13,8 +13,10 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import ui.Text;
+
 class CellShrine extends en.Interactive {
     public static var __eclids: Array<Int> = [27191, 47977, 38538];
+
     @:s public var floatCpt: Float;
     @:s public var landed: Bool = false;
     @:s public var dr: Float = 0.0;
@@ -883,5 +885,4 @@ class CellShrine extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.CellShrine.__eclids;
     }
-
 }

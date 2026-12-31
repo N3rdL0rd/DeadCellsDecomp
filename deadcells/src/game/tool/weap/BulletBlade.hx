@@ -216,11 +216,11 @@ class BulletBlade extends tool.Cooldown.Weapon {
                                 }
                             }
                         }
-                    
+
                 case TClass(String):
                             var38 = ((dmgPower == null ? null : Std.string(dmgPower))).substr(1, 999);
                             var193 = cast(Std.parseInt("0x" + var38), Int);
-                        
+
                 default:
                     var193 = 0.0;
             }

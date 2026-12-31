@@ -9,6 +9,7 @@ import ui.Text;
 import ui.UIBox;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class CollectorSaying extends Pkg_ui_Process {
     public var text: String;
     public var charId: Float;

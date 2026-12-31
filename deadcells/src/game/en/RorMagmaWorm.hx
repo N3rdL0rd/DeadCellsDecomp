@@ -6,6 +6,7 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
+
 class RorMagmaWorm extends Entity {
     @:generated public static var __eclids: Array<Int> = [27546, 38538];
 

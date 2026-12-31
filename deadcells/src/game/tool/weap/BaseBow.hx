@@ -6,6 +6,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class BaseBow extends tool.Cooldown.Weapon {
     public var chargeAnims: Array<String>;
     public var shootAnims: Array<String>;

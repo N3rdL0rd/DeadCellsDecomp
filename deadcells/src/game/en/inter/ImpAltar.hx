@@ -9,8 +9,10 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
+
 class ImpAltar extends en.Interactive {
     public static var __eclids: Array<Int> = [59559, 47977, 38538];
+
     @:s public var isActivated: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
@@ -133,5 +135,4 @@ class ImpAltar extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ImpAltar.__eclids;
     }
-
 }

@@ -14,8 +14,6 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import ui.Text;
 
-
-
 class StartCollectorFight extends GameCinematic {
     public var hero: en.Hero;
     public var boss: en.mob.boss.Collector;
@@ -56,8 +54,6 @@ class StartCollectorFight extends GameCinematic {
         arg0Cd._setCd(163577856, 5.0 * this.cd.baseFps, false, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1000, null);
                 this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("laugh", null, null);
@@ -66,22 +62,16 @@ class StartCollectorFight extends GameCinematic {
         this.boss.say(GetText.inlineL113(Lang.t, "Cette sensation... Incroyable.", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Je ne me suis pas senti aussi bien depuis une éternité !", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Sois gentil et ramènes en plus...  Je vais te montrer la sortie !", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -133,22 +123,16 @@ class StartCollectorFight extends GameCinematic {
         this.boss.spr.get_anim().play("teleport", null, null).loop(null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.attackAnnounce(hero), 200, null);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
-
         this.cm.__addParallel(function() { hero.spr.get_anim().play("travolta", null, null); }, 300, null);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-
         var cdInst: tool.Cooldown.ToolCdInst;
         var bossCd: tool.Cooldown = (this).boss.cd;
         bossCd._setF(526385152, 99999.0 * (this).boss.cd.baseFps, false);
-
         }, 600, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
@@ -157,8 +141,6 @@ class StartCollectorFight extends GameCinematic {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 2000, null);
                 this.cm.__add(function() {
         var arg0Cd: Cooldown = this.cd;
@@ -230,13 +212,10 @@ class StartCollectorFight extends GameCinematic {
         }
         arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
         arg0Boss._level.delayer.addS(null, function(): Void {
-
         (arg0Boss).set_sprAlpha(1.0);
         (arg0Boss)._level.game.hero.set_sprAlpha(1.0);
-
         }, 0.1);
         arg0Boss._level.delayer.addS(null, function(): Void {
-
         var arg0Phase: Int = (arg0Boss).phase;
         switch (arg0Phase) {
             case 1:
@@ -250,7 +229,6 @@ class StartCollectorFight extends GameCinematic {
             default:
                 throw "There is no phase " + (arg0Boss).phase + " during Collector Fight";
         }
-
         }, 0.25);
     }, 0, null);
                 this.cm.__add(function(): Void {
@@ -262,11 +240,8 @@ class StartCollectorFight extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 144.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1000, null);
                 this.cm.__add(function(): Void {
-
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = function(): Dynamic { return nameBossTxt.alpha; };
@@ -274,11 +249,8 @@ class StartCollectorFight extends GameCinematic {
         var var6: ((Dynamic) -> Void) = function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); };
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 2000, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, pr.Game.ME.curLevel.viewport.y, true);
@@ -294,15 +266,11 @@ class StartCollectorFight extends GameCinematic {
         _tween.end(nameBossTxt.remove);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 600, null);
                 this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "C’est l’heure de la piqûre !", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -317,7 +285,6 @@ class StartCollectorFight extends GameCinematic {
         this.boss.unlockAi();
     }, 0, null);
                 this.cm.__add(function(): Void {
-
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
@@ -326,7 +293,6 @@ class StartCollectorFight extends GameCinematic {
         var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); };
         var10 = var9;
         tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);
@@ -345,8 +311,6 @@ class StartCollectorFight extends GameCinematic {
         arg0Cd._setCd(163577856, 5.0 * this.cd.baseFps, false, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1000, null);
                 this.cm.__add(function(): Void {
         Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
@@ -395,22 +359,16 @@ class StartCollectorFight extends GameCinematic {
         this.boss.spr.get_anim().play("teleport", null, null).loop(null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.attackAnnounce(hero), 200, null);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
-
         this.cm.__addParallel(function() { hero.spr.get_anim().play("travolta", null, null); }, 300, null);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-
         var cdInst: tool.Cooldown.ToolCdInst;
         var bossCd: tool.Cooldown = (this).boss.cd;
         bossCd._setF(526385152, 99999.0 * (this).boss.cd.baseFps, false);
-
         }, 600, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
@@ -419,8 +377,6 @@ class StartCollectorFight extends GameCinematic {
         audioTmp3.playEvent((cast loaderTmp3.loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 2000, null);
                 this.cm.__add(function() {
         var arg0Cd: Cooldown = this.cd;
@@ -492,13 +448,10 @@ class StartCollectorFight extends GameCinematic {
         }
         arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
         arg0Boss._level.delayer.addS(null, function(): Void {
-
         (arg0Boss).set_sprAlpha(1.0);
         (arg0Boss)._level.game.hero.set_sprAlpha(1.0);
-
         }, 0.1);
         arg0Boss._level.delayer.addS(null, function(): Void {
-
         var arg0Phase: Int = (arg0Boss).phase;
         switch (arg0Phase) {
             case 1:
@@ -512,7 +465,6 @@ class StartCollectorFight extends GameCinematic {
             default:
                 throw "There is no phase " + (arg0Boss).phase + " during Collector Fight";
         }
-
         }, 0.25);
     }, 0, null);
                 this.cm.__add(function(): Void {
@@ -524,11 +476,8 @@ class StartCollectorFight extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 144.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1000, null);
                 this.cm.__add(function(): Void {
-
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = function(): Dynamic { return nameBossTxt.alpha; };
@@ -536,11 +485,8 @@ class StartCollectorFight extends GameCinematic {
         var var6: ((Dynamic) -> Void) = function(nameBossTxt_cap: Dynamic): Void { nameBossTxt.alpha = cast(nameBossTxt_cap, Float); };
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 2000, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, pr.Game.ME.curLevel.viewport.y, true);
@@ -556,8 +502,6 @@ class StartCollectorFight extends GameCinematic {
         _tween.end(nameBossTxt.remove);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 600, null);
                 this.cm.__add(function(): Void {
         HUD.ME.show(null);
@@ -569,7 +513,6 @@ class StartCollectorFight extends GameCinematic {
         this.boss.unlockAi();
     }, 0, null);
                 this.cm.__add(function(): Void {
-
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
@@ -578,7 +521,6 @@ class StartCollectorFight extends GameCinematic {
         var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); };
         var10 = var9;
         tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);
@@ -626,32 +568,4 @@ class StartCollectorFight extends GameCinematic {
             p.rotation = Math.random() * 6.28;
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

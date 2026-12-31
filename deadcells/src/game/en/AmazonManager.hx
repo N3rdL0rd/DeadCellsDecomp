@@ -13,6 +13,7 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import steam.Api;
 import tool.Cooldown.__ClosureCtx_7437;
+
 class AmazonManager extends Entity {
     @:generated public static var __eclids: Array<Int> = [26020, 38538];
 
@@ -73,6 +74,7 @@ class AmazonManager extends Entity {
     @:s public var openedDoors: Bool = false;
     public var afterImageAmazon: HSprite;
     public var fireAmbientChannel: hxd.snd.Channel;
+
     public dynamic function onBossFightCinematicStarted(): Void {
     }
 
@@ -1588,5 +1590,4 @@ class AmazonManager extends Entity {
     }
 
     @:s public var smogGradientInBossFightMode: Bool = false;
-
 }

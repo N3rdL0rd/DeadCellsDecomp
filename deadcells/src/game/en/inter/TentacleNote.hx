@@ -7,6 +7,7 @@ import libs.data.GetText;
 
 class TentacleNote extends en.Interactive {
     public static var __eclids: Array<Int> = [56485, 47977, 38538];
+
     @:s public var isActive: Bool = true;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
@@ -95,12 +96,4 @@ class TentacleNote extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.TentacleNote.__eclids;
     }
-
-
-
-
-
-
-
-
 }

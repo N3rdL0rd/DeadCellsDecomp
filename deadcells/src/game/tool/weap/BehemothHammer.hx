@@ -385,7 +385,4 @@ class BehemothHammer extends tool.Cooldown.Weapon {
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
     }
-
-
-
 }

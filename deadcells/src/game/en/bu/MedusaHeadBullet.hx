@@ -11,8 +11,10 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import level.LevelAudio.Event;
+
 class MedusaHeadBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [42607, 1428, 38538];
+
     public var weapon: tool.Cooldown.Weapon;
     public var weaponMedusaHead: tool.weap.MedusaHead;
     public var atkAoe: tool.atk.AttackData;
@@ -612,5 +614,4 @@ class MedusaHeadBullet extends en.Bullet {
     public override function getEntityCLIDS(): Array<Int> {
         return MedusaHeadBullet.__eclids;
     }
-
 }

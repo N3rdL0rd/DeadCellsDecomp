@@ -413,5 +413,4 @@ class Scissor extends tool.Cooldown.Weapon {
             this.delayer.cancelEverything();
         }
     }
-
 }

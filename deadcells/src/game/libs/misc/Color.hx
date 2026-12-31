@@ -114,6 +114,7 @@ class Color {
         }
         return var84 << 16 | var83 << 8 | var82;
     }
+
     public static function hue(c: { var b: Int; var g: Int; var r: Int; }, f: Float): { var b: Int; var g: Int; var r: Int; } {
         var var27: Float = c.r / 255.0;
         var var30: Float = c.g / 255.0;
@@ -348,5 +349,4 @@ class Color {
         var var10: Float = var31 + ((((to & 255) : UInt) : Float) - var31) * ratio;
         return Std.int((var6 > 0.0 ? var6 + 0.5 : (var6 < 0.0 ? var6 - 0.5 : 0.0))) << 16 | Std.int((var8 > 0.0 ? var8 + 0.5 : (var8 < 0.0 ? var8 - 0.5 : 0.0))) << 8 | Std.int((var10 > 0.0 ? var10 + 0.5 : (var10 < 0.0 ? var10 - 0.5 : 0.0)));
     }
-
 }

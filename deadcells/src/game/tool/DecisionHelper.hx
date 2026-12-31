@@ -192,15 +192,6 @@ class DecisionHelper<T> {
     }
 }
 
-
-
-
-
-
-
-
-
-
 enum __ClosureCtx_13641 {
     Ctx(arg0: en.mob.Pitcher, arg1: Array<Dynamic>, arg2: Array<Int>, arg3: Array<Int>);
 }
@@ -208,8 +199,6 @@ enum __ClosureCtx_13641 {
 enum __ClosureCtx_13649 {
     Ctx(arg0: en.mob.Pitcher, arg1: Rows.MobSkillRow, arg2: en.bu.ThrownRock);
 }
-
-
 
 @:native("tool._DecisionHelper.DecisionElement")
 class DecisionElement<T> {
@@ -223,7 +212,6 @@ class DecisionElement<T> {
         this.item = item;
     }
 }
-
 
 enum __ClosureCtx_18028 {
     Ctx(arg0: ((Rows.ItemRow2) -> Bool), arg1: Bool, arg2: level.LootGen);
@@ -256,7 +244,3 @@ enum __ClosureCtx_18103 {
 enum __ClosureCtx_18106 {
     Ctx(arg0: String, arg1: level.LootGen);
 }
-
-
-
-

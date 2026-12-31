@@ -5,6 +5,7 @@ import level.MerchantType;
 import level.RoomNode;
 import libs.Rand;
 import libs.misc.Lib;
+
 class Crypt extends level.LevelStruct {
     public var branches: Array<String>;
 

@@ -7,6 +7,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import tool.Cooldown.__ClosureCtx_5920;
 import tool.Cooldown.__ClosureCtx_5924;
+
 class BossCellFound extends GameCinematic {
     public function new(hero: en.Hero, c: en.loot.BossCell, onComplete: ((Bool) -> Void)) {
         super();
@@ -16,8 +17,6 @@ class BossCellFound extends GameCinematic {
         this.heroWalkUntilEntity(hero, c, cast 48, 2.0, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "walk");
         this.cm.__add(function(): Void {
         var audioTmp1 = Audio.ME;
@@ -32,21 +31,14 @@ class BossCellFound extends GameCinematic {
         play2.stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
         c.hasGravity = false;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-        
         var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.sprScaleX + c.sprScaleY) * 0.5; }, function(this_: Dynamic): Void { c.sprScaleX = c.sprScaleY = cast(this_, Float); }, null, 0.75, null, cast 3000);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-        
         var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cx + c.xr) * 24.0; }, function(x: Dynamic): Void {
         var v: Float = cast(x, Float);
         c.cx = Std.int(v / 24);
@@ -54,17 +46,13 @@ class BossCellFound extends GameCinematic {
     }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 35, null, 1200.0);
         var sig = this.cm.signal;
         _tween.end(function(): Void { sig(cast null); });
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-        
         var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cy + c.yr) * 24.0; }, function(x: Dynamic): Void {
         var v: Float = cast(x, Float);
         c.cy = Std.int(v / 24);
         c.yr = (v - c.cy * 24) / 24;
     }, null, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, null, 800.0);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         c.c.hasShineFx = false;
@@ -73,16 +61,10 @@ class BossCellFound extends GameCinematic {
         c.cd._setF(413138944, 99999.0 * c.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
-
-    
         }, 300, null);
         this.cm.__add(function(): Void {
-
-        
         var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cx + c.xr) * 24.0; }, function(x: Dynamic): Void {
         var v: Float = cast(x, Float);
         c.cx = Std.int(v / 24);
@@ -90,11 +72,8 @@ class BossCellFound extends GameCinematic {
     }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 200.0);
         var sig = this.cm.signal;
         _tween.end(function(): Void { sig(cast null); });
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         hero.spr.get_anim().unsuspend();
@@ -109,35 +88,25 @@ class BossCellFound extends GameCinematic {
         hero.spr.get_anim().play("carryItem", null, null).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-        
         var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cx + c.xr) * 24.0; }, function(x: Dynamic): Void {
         var v: Float = cast(x, Float);
         c.cx = Std.int(v / 24);
         c.xr = (v - c.cx * 24) / 24;
     }, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, (hero.cx + hero.xr) * 24.0, null, 300.0);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-        
         var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cy + c.yr) * 24.0; }, function(x: Dynamic): Void {
         var v: Float = cast(x, Float);
         c.cy = Std.int(v / 24);
         c.yr = (v - c.cy * 24) / 24;
     }, null, hero.get_headY() - 20.0, null, 450.0);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 600, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.majorItemShine((c.cx + c.xr) * 24.0, (c.cy + c.yr) * 24.0 - c.hei * 0.5, 16397829);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().play("secretPortal", null, null);
@@ -146,8 +115,6 @@ class BossCellFound extends GameCinematic {
         c.cd._setF(413138944, 99999.0 * c.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 750, null);
         this.cm.__add(function(): Void {
         hero.spr.get_anim().suspend();
@@ -156,12 +123,8 @@ class BossCellFound extends GameCinematic {
         pr.Game.ME.curLevel.fx.handClap((hero.cx + hero.xr) * 24.0 + hero.dir * 6, (hero.cy + hero.yr) * 24.0 - 50.0);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 100, null);
         this.cm.__add(function(): Void {
-
-        
         var var1: Null<Float> = 0.35;
         var var3: Null<Float> = 0.8;
         if (var3 == null) {
@@ -171,7 +134,6 @@ class BossCellFound extends GameCinematic {
             var1 = 0.35;
         }
         pr.Game.ME.curLevel.fx.customMask(16024595, cast(var1, Float), 0.04, cast(var3, Float), cast(var3, Float) * 1.5, null);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.majorItemPick((c.cx + c.xr) * 24.0, (c.cy + c.yr) * 24.0 - c.hei * 0.5, 15876629);
@@ -180,15 +142,11 @@ class BossCellFound extends GameCinematic {
         c.visible = false;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
         hero.setHeadMode(tool.HeadMode.Electric(16087306, 10814725), 1.2, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1400, null);
         this.cm.__add(function(): Void {
         hero.applyItemPickEffect(c, c.item);
@@ -205,39 +163,11 @@ class BossCellFound extends GameCinematic {
         hero.spr.get_anim().stopWithStateAnims();
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 400, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
     }, 0, null);
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

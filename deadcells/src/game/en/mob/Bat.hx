@@ -8,6 +8,7 @@ import libs.misc.Bresenham;
 
 class Bat extends en.Mob {
     public static var __eclids: Array<Int> = [7586, 32068, 38538];
+
     @:s public var awake: Bool = false;
     @:s public var attach: tool.CPoint;
     public var detectionRange: Float;
@@ -674,5 +675,4 @@ class Bat extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Bat.__eclids;
     }
-
 }

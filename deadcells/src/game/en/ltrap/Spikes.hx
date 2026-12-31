@@ -11,8 +11,10 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class Spikes extends en.LevelTrap {
     public static var __eclids: Array<Int> = [22462, 41441, 38538];
+
     @:s public var blood: Bool;
     @:s public var ang: Float;
     @:s public var inGround: Bool;
@@ -373,5 +375,4 @@ class Spikes extends en.LevelTrap {
     public override function getEntityCLIDS(): Array<Int> {
         return en.ltrap.Spikes.__eclids;
     }
-
 }

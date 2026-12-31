@@ -4,7 +4,6 @@ package tool.mod.script;
 import steam.Api;
 
 class Meta {
-
     public static inline function isItemUnlocked(_itemName: String): Bool {
         return Main.ME.user.itemMeta.hasUnlockedItem(_itemName);
     }
@@ -120,5 +119,4 @@ class Meta {
     public static inline function removeSaveKey(saveKey: String): Bool {
         return pr.Game.ME.keyModdedSave.remove(saveKey);
     }
-
 }

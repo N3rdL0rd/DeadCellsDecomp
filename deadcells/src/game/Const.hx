@@ -586,5 +586,4 @@ class Const {
             return Std.int((var40 > 0.0 ? var40 + 0.5 : (var40 < 0.0 ? var40 - 0.5 : 0.0))) * 100;
         }
     }
-
 }

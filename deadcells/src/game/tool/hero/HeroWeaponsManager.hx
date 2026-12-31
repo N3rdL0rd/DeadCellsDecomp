@@ -6,8 +6,10 @@ import ui.HUD;
 import libs.heaps.GamePad;
 import tool.Cooldown.Weapon;
 import en.Active;
+
 class HeroWeaponsManager extends tool.HeroManager {
     public static var defSword: tool.weap.StartSword = null;
+
     public var mainWeapons: Array<tool.Cooldown.Weapon>;
     public var backpackWeapons: Array<tool.Cooldown.Weapon>;
     public var weaponInputs: Array<Int>;
@@ -748,7 +750,7 @@ class HeroWeaponsManager extends tool.HeroManager {
             var var446: Float;
             if (!heroController6.manualLock && !heroController6.parent.isLocked && (heroController6.parent.exclusiveId == null || heroController6.parent.exclusiveId == heroController6.id) && !(Sys.time() < heroController6.parent.suspendTimer)) {
                 var parent6: tool.Controller = heroController6.parent;
-                
+
                 var var450: Int = parent6.get_bindings().primary[shared12];
                 var var459: Bool = (parent6.mode & tool.Controller.ENABLE_KEY == 0 || var450 < 0 ? false : hxd.Key.isDown(var450));
                 var var472: Bool;
@@ -777,7 +779,7 @@ class HeroWeaponsManager extends tool.HeroManager {
                     var446 = -1.0 * var430;
                 } else {
                     var parent2: tool.Controller = heroController6.parent;
-                    
+
                     var var515: Int = parent2.get_bindings().primary[shared10];
                     var var525: Bool = (parent2.mode & tool.Controller.ENABLE_KEY == 0 || var515 < 0 ? false : hxd.Key.isDown(var515));
                     var var60: Bool;
@@ -1102,5 +1104,4 @@ class HeroWeaponsManager extends tool.HeroManager {
             }
         }
     }
-
 }

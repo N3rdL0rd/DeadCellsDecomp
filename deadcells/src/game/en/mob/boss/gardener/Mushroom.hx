@@ -9,8 +9,10 @@ import libs.heaps.slib.HSprite;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class Mushroom extends en.Interactive {
     public static var __eclids: Array<Int> = [6950, 47977, 38538];
+
     @:s public var coll: en.mob.boss.GardenerBoss;
     public var gardenerBoss: en.mob.boss.GardenerBoss;
     public var inf: Rows.MobSkillRow;
@@ -364,23 +366,11 @@ class Mushroom extends en.Interactive {
                 this.sprScaleY = 1.3;
                 var tw2: Tweenie;
                 tw2 = this.tw;
-                
-
-                
-                
-
-                
 
                 var _tween: Tween;
                 _tween = tw2.create_(function(): Dynamic { return this.sprScaleX; }, function(_setV: Dynamic): Void { this.sprScaleX = cast(_setV, Float); }, null, 1.0 * this.sideOfTheRoom, TType.TElasticEnd, 400.0);
                 var tw3: Tweenie;
                 tw3 = this.tw;
-                
-
-                
-                
-
-                
 
                 _tween = tw3.create_(function(): Dynamic { return this.sprScaleY; }, function(_setV: Dynamic): Void { this.sprScaleY = cast(_setV, Float); }, null, 1.0, TType.TElasticEnd, 400.0);
             }
@@ -623,7 +613,6 @@ class Mushroom extends en.Interactive {
             this.destroy();
         }
     }
-
 
     public override function destroy(): Void {
         super.destroy();
@@ -881,5 +870,4 @@ class Mushroom extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.gardener.Mushroom.__eclids;
     }
-
 }

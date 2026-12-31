@@ -7,8 +7,10 @@ import libs.Delayer;
 import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import tool.Cooldown.__ClosureCtx_12071;
+
 class Minimoth extends en.Mob {
     public static var __eclids: Array<Int> = [12519, 32068, 38538];
+
     public var rollInfo: Rows.MobSkillRow;
     public var roll: tool.skill.OldMobSkill;
     public var wave: tool.skill.OldMobSkill;
@@ -519,6 +521,4 @@ class Minimoth extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Minimoth.__eclids;
     }
-
-
 }

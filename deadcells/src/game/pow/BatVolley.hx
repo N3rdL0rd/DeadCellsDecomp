@@ -812,5 +812,4 @@ class BatVolley extends Power {
             cd2._setF(-1954545664, cast(var68.props.castTime, Float) * cd3.baseFps, false);
         }
     }
-
 }

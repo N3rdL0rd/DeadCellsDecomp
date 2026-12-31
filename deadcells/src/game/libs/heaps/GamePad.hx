@@ -174,9 +174,9 @@ class GamePad {
 
     public dynamic function onEnable(pad: libs.heaps.GamePad): Void {
     }
+
     public dynamic function onDisable(pad: libs.heaps.GamePad): Void {
     }
-
 
     extern public inline function stickValue(stick: Int, limit: Null<Float>): Float {
         var requested: Float = limit == null ? -1.0 : libs.MLib.fclamp(cast(limit, Float), 0.0, 1.0);

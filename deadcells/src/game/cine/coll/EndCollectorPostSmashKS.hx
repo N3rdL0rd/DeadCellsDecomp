@@ -12,6 +12,7 @@ import libs.Cooldown;
 import Viewport;
 import libs.Cooldown.CdInst;
 import cine.DoubleHero;
+
 class EndCollectorPostSmashKS extends GameCinematic {
     public var hero: en.Hero;
     public var collectorCorpse: en.CollectorCorpse;
@@ -43,10 +44,8 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.onResize();
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {
-
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(_setV: Dynamic): Void { curLevelViewport.set_zoom(cast(_setV, Float)); }, null, 1.3, null, cast 1000).update(curLevelViewport.updateSizes);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, true);
@@ -55,8 +54,6 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.hero.spr.get_anim().playCustomSequence("kickChest", 19, 34, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
         this.cm.__add(function(): Void {
         this.hero.say(Lang.t.get("C'est enfin terminé... Quel gâchis !", null), null, null, null);
@@ -65,19 +62,13 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.hero.spr.get_anim().play("what", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.say(Lang.t.get("Le remède...", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -86,8 +77,6 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.hero.spr.get_anim().play("lookAtHimself", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 2500, null);
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -96,8 +85,6 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.hero.say(Lang.t.get("Malgrès le peu que j'en ai bu...On dirait qu'il fonctionne !", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         this.hero.say(Lang.t.get("Mon enveloppe semble enfin à nouveau lié à mon esprit...", null), null, null, null);
@@ -106,12 +93,8 @@ class EndCollectorPostSmashKS extends GameCinematic {
         this.hero.spr.get_anim().play("determined", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -145,22 +128,13 @@ class EndCollectorPostSmashKS extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-
-        
-        
-        
-        
-
         var _tween: Tween = ((this).tw).create_(function(): Dynamic { return (this).endMask.alpha; }, function(_setV: Dynamic): Void { (this).endMask.alpha = cast(_setV, Float); }, null, 1.0, null, cast 2000);
-    
         }, 500, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(() -> Audio.ME.stopMusic(2.4), 500, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 3000, null);
         this.cm.__add(function(): Void {
         this.destroyed = true;
@@ -233,17 +207,4 @@ class EndCollectorPostSmashKS extends GameCinematic {
     }, 0.66);
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

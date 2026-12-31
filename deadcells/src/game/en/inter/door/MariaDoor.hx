@@ -3,6 +3,7 @@ package en.inter.door;
 
 class MariaDoor extends en.inter.door.LockedDoor {
     public static var __eclids: Array<Int> = [65215, 13827, 30924, 47977, 38538];
+
     public function new(lvl: pr.Level, cx: Int, cy: Int, key: String, customId: String) {
         super(lvl, cx, cy, key, customId);
     }

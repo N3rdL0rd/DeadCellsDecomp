@@ -12,6 +12,7 @@ import libs.misc.Tweenie.Tween;
 
 class HLDAltar extends en.Deco {
     public static var __eclids: Array<Int> = [36249, 56110, 38538];
+
     @:s public var playSound: Bool;
     @:s public var transitionTime: Float;
     @:s public var offTime: Float;
@@ -114,5 +115,4 @@ class HLDAltar extends en.Deco {
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.HLDAltar.__eclids;
     }
-
 }

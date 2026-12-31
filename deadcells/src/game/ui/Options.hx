@@ -27,6 +27,7 @@ import libs.Cooldown.CdInst;
 import libs.Cooldown.__ClosureCtx_24168;
 import libs.Cooldown.__ClosureCtx_24180;
 import libs.Cooldown.__ClosureCtx_24182;
+
 class Options extends OptionsBase {
     public static var firstInitDone: Bool = false;
     public static var ME: Options;
@@ -2195,84 +2196,4 @@ class Options extends OptionsBase {
             this.selection.alpha = 0.0;
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

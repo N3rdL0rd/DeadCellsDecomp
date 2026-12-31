@@ -26,6 +26,7 @@ import tool.DecisionHelper.__ClosureCtx_18056;
 import tool.DecisionHelper.__ClosureCtx_18058;
 import tool.DecisionHelper.__ClosureCtx_18103;
 import tool.DecisionHelper.__ClosureCtx_18106;
+
 class LootGen {
     public static var LAST_LOG: Array<{ var c: Int; var icon: h2d.Tile; var str: String; }> = [];
     public static var trueFoodKinds: Array<FoodKind> = [FoodKind.Carnivorous, FoodKind.Vegetarian, FoodKind.Monstrous, FoodKind.Frugivore, FoodKind.Castlevanious, FoodKind.Baguette, FoodKind.HalfLife, FoodKind.Cheese];
@@ -7390,24 +7391,4 @@ class LootGen {
         room.merchant = merchantData;
         this.shops.push({ r: room, m: merchantData });
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

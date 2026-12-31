@@ -14,6 +14,7 @@ import libs.Cooldown.__ClosureCtx_6266;
 import libs.Cooldown.__ClosureCtx_6270;
 import libs.Cooldown.CdInst;
 import ui.HUD;
+
 class EnterDualBehemoth extends GameCinematic {
     public var boss: en.mob.boss.Behemoth;
     public var secondBoss: en.mob.boss.Behemoth;
@@ -77,8 +78,6 @@ class EnterDualBehemoth extends GameCinematic {
     }, 0, null);
             }
             this.cm.__add(function(): Void {
-
-
         }, 500, null);
             if (skipCine) {
                 for (e1 in forceFields) {
@@ -117,13 +116,11 @@ class EnterDualBehemoth extends GameCinematic {
     }, 0, null);
             } else {
                 this.cm.__add(function(): Void {
-
         var var44: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.customSlowSpeed = -1.0;
         var cd2: Cooldown = curLevelViewport.cd;
         cd2._setCd(159383552, 8.0 * curLevelViewport.cd.baseFps, false, null);
-
         }, 0, null);
                 this.cm.__add(() -> {
         var var4: Room;
@@ -143,25 +140,18 @@ class EnterDualBehemoth extends GameCinematic {
         return;
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "walk");
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.boss, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1500, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, false);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
@@ -170,7 +160,6 @@ class EnterDualBehemoth extends GameCinematic {
         var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); };
         var10 = var9;
         tw2.create_(var8, var10, null, 0.8, null, 300.0).update(curLevelViewport.updateSizes);
-
         }, 0, null);
                 this.cm.__add(function() {
         var var5: Room;
@@ -195,8 +184,6 @@ class EnterDualBehemoth extends GameCinematic {
         this.secondBoss.onLandCb = () -> this.cm.signal("bossLand");
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 0, "bossLand");
                 this.cm.__add(function(): Void {
         this.secondBoss.onLandCb = null;
@@ -219,11 +206,8 @@ class EnterDualBehemoth extends GameCinematic {
         pr.Game.ME.curLevel.fx.attackAnnounce(hero);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function(): Void {
-
         var var10: ((Float) -> Void);
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var tw2: Tweenie = curLevelViewport.tw;
@@ -232,24 +216,18 @@ class EnterDualBehemoth extends GameCinematic {
         var var9: ((Dynamic) -> Void) = function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); };
         var10 = var9;
         tw2.create_(var8, var10, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.secondBoss.spr.get_anim().play("behemothRise", null, null).play("behemothWalkIdleB", 1, true);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1000, null);
                 this.cm.__add(function(): Void {
         hero.spr.get_anim().play("travolta", null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 1000, null);
                 this.cm.__add(function(): Void {
-
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
         var var4: (Void -> Dynamic) = function(): Dynamic { return nameBossTxt.alpha; };
@@ -257,11 +235,8 @@ class EnterDualBehemoth extends GameCinematic {
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); };
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
-
         }, 0, null);
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
                 this.cm.__add(function() {
         var arg0Boss: en.mob.boss.Behemoth = this.boss;
@@ -277,16 +252,12 @@ class EnterDualBehemoth extends GameCinematic {
     }, 0, null);
                 if (game.isScoring()) {
                     this.cm.__add(function(): Void {
-
-
         }, 500, null);
                     this.cm.__add(function(): Void {
         this.triggerEliteScoring();
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {
-
-
         }, 2000, null);
                 var var286: Int;
                 var286 = 0;
@@ -299,15 +270,12 @@ class EnterDualBehemoth extends GameCinematic {
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {
-
-
         }, 500, null);
             }
             this.cm.__add(function(): Void {
         hero.lookAt(this.boss);
     }, 0, null);
             this.cm.__add(function(): Void {
-
         var var7: ((Float) -> Void);
         var tw2: Tweenie = game.tw;
         var var4: (Void -> Dynamic) = function(): Dynamic { return nameBossTxt.alpha; };
@@ -316,7 +284,6 @@ class EnterDualBehemoth extends GameCinematic {
         var7 = var6;
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
         _tween.end(nameBossTxt.remove);
-
         }, 0, null);
             this.cm.__add(function(): Void {
         HUD.ME.show(null);
@@ -343,23 +310,4 @@ class EnterDualBehemoth extends GameCinematic {
             }
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

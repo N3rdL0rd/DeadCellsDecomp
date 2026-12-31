@@ -12,6 +12,7 @@ import ui.icon.Icon;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 import libs.Cooldown.__ClosureCtx_24281;
+
 class SaveWindow extends h2d.Layers {
     public var si: { @:optional var dlcMask: Null<Int>; var exists: Bool; @:optional var header: { var buildDate: String; var flags: Int; var hsize: Int; var version: String; }; var index: Int; @:optional var lastChange: Date; var loadError: Bool; var usable: Bool; @:optional var user: User; @:optional var versionNumber: Null<Float>; };
     public var wid: Int;
@@ -566,5 +567,4 @@ class SaveWindow extends h2d.Layers {
         fMeta.x = var957;
         fMeta.y = var965;
     }
-
 }

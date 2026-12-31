@@ -9,6 +9,7 @@ import libs.heaps.slib.SpritePivot;
 
 class EnemyGrenadeHardy extends en.Grenade {
     public static var __eclids: Array<Int> = [18843, 27931, 38538];
+
     public var tHardy: en.mob.ThrowableMushroom;
     public var skillInf: Rows.MobSkillRow;
 

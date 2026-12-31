@@ -11,6 +11,7 @@ import ui.Text;
 import ui.UIBox;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class DLCWindow extends h2d.Layers {
     public var dlcId: tool.DLCId;
     public var wid: Int;
@@ -205,8 +206,4 @@ class DLCWindow extends h2d.Layers {
         tDesc.x = var246;
         tDesc.y = var251;
     }
-
-
-
-
 }

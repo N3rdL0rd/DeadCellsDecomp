@@ -17,6 +17,7 @@ import ui.HUD;
 import libs.Cooldown.__ClosureCtx_24652;
 import libs.Cooldown.__ClosureCtx_24654;
 import libs.Cooldown.__ClosureCtx_24660;
+
 class GridSelector extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var mainFlow: h2d.Flow;
@@ -395,10 +396,6 @@ class GridSelector extends Process {
         }
         var tweenTime: Float = (this.disableNextScrollTween ? 0.0 : this.scrollTweenTime);
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.wrapperItem.y; }, function(_setV: Dynamic) {
         var arg0WrapperItem: h2d.Object = this.wrapperItem;
@@ -414,10 +411,6 @@ class GridSelector extends Process {
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller3: UIBox = this.boxScroller;
         var var93: Float = (boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2) * scrollerRatio;
-        
-        
-        
-        
 
         _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
@@ -693,7 +686,4 @@ class GridSelector extends Process {
     public function setOnCloseCallback(callback: (Void -> Void)): Void {
         this.onClose = callback;
     }
-
-
-
 }

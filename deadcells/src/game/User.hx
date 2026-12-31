@@ -35,6 +35,7 @@ class User implements hxbit.Serializable {
                 }
         return this.heroSkin = var25;
     }
+
     @:s public var localAchievements: Array<EAchievement>;
     public var game: pr.Game;
     public var mainGame: pr.Game;
@@ -64,8 +65,10 @@ class User implements hxbit.Serializable {
                 }
         return this.heroHeadSkin = var389;
     }
+
     public var userSignals: tool.signals.UserSignals;
     @:s public var consecutiveCompletedRuns: Int;
+
     public function new() {
         this.userId = Std.random(99999);
         this.tutorial = new tool.Tutorial();
@@ -809,7 +812,6 @@ class User implements hxbit.Serializable {
             this.mainGameData.sUser.story.incNpcProgress(npcId);
         }
     }
-
 }
 
 class MetaProgress implements hxbit.Serializable {
@@ -821,6 +823,7 @@ class MetaProgress implements hxbit.Serializable {
     @:s public var n: Int;
     @:s public var done: Bool;
     @:s public var metaLevel: Int;
+
     public function new(i: String) {
         this.itemId = i;
         this.n = 0;
@@ -830,5 +833,4 @@ class MetaProgress implements hxbit.Serializable {
         this.unlocked = false;
         this.isNew = false;
     }
-
 }

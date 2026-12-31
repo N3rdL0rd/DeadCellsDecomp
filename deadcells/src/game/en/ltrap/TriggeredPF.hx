@@ -13,6 +13,7 @@ import libs.misc.Tweenie.Tween;
 
 class TriggeredPF extends en.LevelTrap {
     public static var __eclids: Array<Int> = [4391, 41441, 38538];
+
     @:s public var triggerTime: Float;
     @:s public var isOpen: Bool;
     @:s public var leftEdge: Bool;
@@ -258,5 +259,4 @@ class TriggeredPF extends en.LevelTrap {
     public override function getEntityCLIDS(): Array<Int> {
         return en.ltrap.TriggeredPF.__eclids;
     }
-
 }

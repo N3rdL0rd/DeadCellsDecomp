@@ -8,6 +8,7 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
     }
 
     public static var __eclids: Array<Int> = [16926, 32068, 38538];
+
     public var soulHead: en.SmallSoul;
 
     public function new(lvl: pr.Level, x: Int, y: Int, k: String, dmgTier: Int, lifeTier: Int, revealImmediatly: Bool) {

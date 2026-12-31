@@ -15,6 +15,7 @@ class OrbLauncher extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [7250, 32068, 38538];
+
     @:s public var flail: en.bu.Flail;
     public var launchAtk: tool.skill.OldMobSkill;
     public var color: Int = 16777215;
@@ -372,5 +373,4 @@ class OrbLauncher extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.OrbLauncher.__eclids;
     }
-
 }

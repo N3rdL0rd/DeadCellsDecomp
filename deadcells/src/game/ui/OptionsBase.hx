@@ -35,6 +35,7 @@ import libs.Cooldown.__ClosureCtx_23662;
 import libs.Cooldown.__ClosureCtx_23668;
 import libs.Cooldown.__ClosureCtx_23679;
 import libs.Cooldown.__ClosureCtx_23683;
+
 class OptionWidget extends h2d.Flow {
     public var options: Pkg_libs_Cooldown_OptionsBase;
     public var onValidate: (Void -> Void);
@@ -454,12 +455,6 @@ class OptionsBase extends Process {
                 }
                 var tw2: Tweenie;
                 tw2 = this.tw;
-                
-
-                
-                
-
-                
 
                 _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return f.y; }, function(_setV: Dynamic) {
         f.y = cast(_setV, Float);
@@ -476,12 +471,6 @@ class OptionsBase extends Process {
                     }
                     var tw3: Tweenie;
                     tw3 = this.tw;
-                    
-
-                    
-                    
-
-                    
 
                     _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return f.y; }, function(_setV: Dynamic) {
         f.y = cast(_setV, Float);
@@ -496,10 +485,6 @@ class OptionsBase extends Process {
             var boxScroller2: UIBox = this.boxScroller;
             var hei2: Int = boxScroller2.hei;
             var var186: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
-            
-            
-            
-            
 
             _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
@@ -695,7 +680,7 @@ class OptionsBase extends Process {
         var arg0ScrollerFlow4: h2d.Flow;
         var outerHeight2: Int;
         var cbmpScrollerHeight: Int;
-        
+
         var var19: ((Float) -> Void);
         var outerHeight: Int = this.scrollerFlow.get_outerHeight();
         if (this.cbmpScroller.height < outerHeight) {
@@ -727,9 +712,6 @@ class OptionsBase extends Process {
             var arg0BoxScroller: UIBox = this.boxScroller;
             var hei2: Int = arg0BoxScroller.hei;
             var var74: Float = arg0BoxScroller.padV * arg0BoxScroller.get_pixelScale();
-            
-            
-            
 
             var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
@@ -2103,7 +2085,6 @@ class OptionsBase extends Process {
                 arrowL.groupName = var241;
             }
             if (!arrowL.destroyed && arrowL.lib != null && arrowL.groupName != null) {
-
                 var lib3: libs.heaps.slib.AnimManager.SpriteLib = arrowL.lib;
                 var groupName2: String = arrowL.groupName;
                 var var54: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
@@ -2163,7 +2144,6 @@ class OptionsBase extends Process {
                 arrowR.groupName = var360;
             }
             if (!arrowR.destroyed && arrowR.lib != null && arrowR.groupName != null) {
-
                 var lib3: libs.heaps.slib.AnimManager.SpriteLib = arrowR.lib;
                 var groupName2: String = arrowR.groupName;
                 var var54: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
@@ -2448,18 +2428,4 @@ class OptionsBase extends Process {
             }
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

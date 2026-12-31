@@ -3,8 +3,10 @@ package en.mob;
 
 import libs.heaps.slib.AnimManager;
 import tool.Cooldown.__ClosureCtx_12498;
+
 class BonePillar extends en.Mob {
     public static var __eclids: Array<Int> = [27408, 32068, 38538];
+
     public var atkDir: Int;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
@@ -123,5 +125,4 @@ class BonePillar extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.BonePillar.__eclids;
     }
-
 }

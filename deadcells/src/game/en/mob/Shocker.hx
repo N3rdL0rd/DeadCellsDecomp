@@ -7,8 +7,10 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.misc.Bresenham;
 import tool.Cooldown.__ClosureCtx_14046;
+
 class Shocker extends en.Mob {
     public static var __eclids: Array<Int> = [15555, 32068, 38538];
+
     public var hitArea: tool.Area;
     public var pts: Array<tool.CPoint>;
     public var oldPos: tool.CPoint;
@@ -599,5 +601,4 @@ class Shocker extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Shocker.__eclids;
     }
-
 }

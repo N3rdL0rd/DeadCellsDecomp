@@ -6,6 +6,7 @@ import ui.AspectSelect;
 import ui.LightTip;
 import libs.RandDeck;
 import libs.data.GetText;
+
 class AspectMaster extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [51661, 151, 47977, 38538];
 
@@ -230,14 +231,4 @@ class AspectMaster extends en.inter.Npc {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.AspectMaster.__eclids;
     }
-
-
-
-
-
-
-
-
-
-
 }

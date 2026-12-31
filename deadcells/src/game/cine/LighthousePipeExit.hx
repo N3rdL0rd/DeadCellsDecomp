@@ -9,7 +9,6 @@ import cine.Credits;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
-
 class LighthousePipeExit extends GameCinematic {
     public var hom: en.Homunculus;
 
@@ -278,26 +277,4 @@ class LighthousePipeExit extends GameCinematic {
     };
         _tween.onEnd = () -> this.cm.signal("move");
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

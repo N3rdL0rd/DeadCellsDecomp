@@ -3,6 +3,7 @@ package tool;
 
 class HeroManager implements hxbit.Serializable {
     @:s public var hero: en.Hero;
+
     public function new(h: en.Hero) {
         this.hero = h;
     }
@@ -24,5 +25,4 @@ class HeroManager implements hxbit.Serializable {
 
     public function onOwnerCooldownEnd(k: String, subIndex: Int): Void {
     }
-
 }

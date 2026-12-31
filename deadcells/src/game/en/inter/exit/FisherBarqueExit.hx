@@ -11,6 +11,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
 import light.TopFx;
 import steam.Api;
+
 class FisherBarqueExit extends en.inter.Exit {
     @:generated public static var __eclids: Array<Int> = [60899, 52268, 47977, 38538];
 
@@ -667,11 +668,4 @@ class FisherBarqueExit extends en.inter.Exit {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.exit.FisherBarqueExit.__eclids;
     }
-
-
-
-
-
-
-
 }

@@ -9,6 +9,7 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Lib;
+
 class BodyPart extends Entity {
     public static function fromEntity(from: Entity, colors: Array<Int>, scale: Float, movePower: Null<Float> = 1.0, front: Null<Bool> = false, num: Null<Int> = -1, haveBlood: Null<Bool> = true, customBodyPart: String, customBloodBodyPart: String): Array<en.BodyPart> {
         var dir: Int = (from.lastAtkData == null ? -from.dir : from.lastAtkData.dirSourceToTarget());
@@ -88,7 +89,9 @@ class BodyPart extends Entity {
         }
         return bodyPartArray;
     }
+
     public static var cadaverExp: String = "cadaverExp";
+
     @:s public var dr: Float;
     @:s public var bounces: Int = 0;
     @:s public var maxBounces: Int;

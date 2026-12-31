@@ -48,33 +48,21 @@ class EnterRoomMedusa extends GameCinematic {
     }, 0, null);
         }
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function() {
-        
         var viewport2: Viewport = medusa._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        
-        
-        
 
         tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-    
         }, null, 1.3, null, 300.0).update(viewport2.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(medusa, false);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
         for (e1 in bossDoors) {
             this.cm.__add(function(): Void {
@@ -82,8 +70,6 @@ class EnterRoomMedusa extends GameCinematic {
     }, 0, null);
         }
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         hero.lookAt(medusa);
@@ -98,17 +84,11 @@ class EnterRoomMedusa extends GameCinematic {
         medusa.setNemesisTarget(hero);
     }, 0, null);
         this.cm.__add(function() {
-        
         var viewport2: Viewport = medusa._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        
-        
-        
 
         tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void {
-
         (viewport2).set_zoom(cast(var1, Float));
-    
         }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -124,10 +104,4 @@ class EnterRoomMedusa extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
     }
-
-
-
-
-
-
 }

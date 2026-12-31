@@ -391,5 +391,4 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
         }
         @:bypassAccessor item2.ammo = var95;
     }
-
 }

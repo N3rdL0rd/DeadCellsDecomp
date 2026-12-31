@@ -113,5 +113,4 @@ class ChooseTalismanAffix extends tool.Cooldown.TwitchVote {
         pr.Game.ME.log.twitch(talisman.getAffixDesc(a.id), GetText.inlineL113(Lang.t, "Votre talisman a été amélioré :", null), 11255493, Assets.getItem("TwitchTalisman"));
         pr.Game.ME.hero.onEquipedItemsChange(true);
     }
-
 }

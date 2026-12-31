@@ -15,6 +15,7 @@ import shader.GlowKey;
 
 class GardenerSickleBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [5472, 1428, 38538];
+
     @:s public var rotDir: Int;
     public var retinas: Array<HSprite>;
     public var itemInf: Rows.ItemRow2;
@@ -415,5 +416,4 @@ class GardenerSickleBullet extends en.Bullet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.GardenerSickleBullet.__eclids;
     }
-
 }

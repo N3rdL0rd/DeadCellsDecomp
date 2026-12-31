@@ -291,21 +291,4 @@ class Tween {
     public dynamic function interpolate(v: Float): Float {
         return v;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -15,6 +15,7 @@ import libs.misc.Tweenie.Tween;
 
 class Golem extends en.Mob {
     public static var __eclids: Array<Int> = [10527, 32068, 38538];
+
     @:s public var tcx: Null<Int>;
     public var punchArea: tool.Area;
     @:s public var isAngry: Bool;
@@ -198,17 +199,12 @@ class Golem extends en.Mob {
                 this.cd._setF(1170210816, 0.5 * this.cd.baseFps, false);
                 this.get_mvWalk().hJump(this.dir * cast(inf.props.distance, Float) * 1.5, 0.0, 3.0, false);
                 this.get_mvWalk().onEndJump = function() {
-
-
                 var var1: en.mob.Golem = this;
                 this.spr.get_anim().stopWithStateAnims();
                 var lockAfter: Float = this.getOldSkillInfos("megaPunch").lockAiAfter;
                 this.lockAiS(lockAfter);
                 this.cd._unsetK(1170210816);
                 var cdInst: tool.Cooldown.ToolCdInst;
-
-
-
 
                 this.tw.create_(function(): Dynamic { return var1.fxPunch.alpha; }, function(var1_in: Dynamic): Void {
                     var1.fxPunch.alpha = cast(var1_in, Float);
@@ -485,12 +481,6 @@ class Golem extends en.Mob {
                                     var lockAfter: Float = this.getOldSkillInfos("megaPunch").lockAiAfter;
                                     this.lockAiS(lockAfter);
                                     this.cd._unsetK(1170210816);
-
-
-
-
-
-
 
                                     this.tw.create_(function(): Dynamic { return var847.fxPunch.alpha; }, function(var1: Dynamic): Void { var847.fxPunch.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
                                 }
@@ -978,12 +968,6 @@ class Golem extends en.Mob {
                             cd3._unsetK(1170210816);
                             var tw2: Tweenie;
                             tw2 = this.tw;
-                            
-
-                            
-                            
-
-                            
 
                             tw2.create_(function(): Dynamic { return this.fxPunch.alpha; }, function(var1: Dynamic): Void { this.fxPunch.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
                         }
@@ -1148,6 +1132,4 @@ class Golem extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Golem.__eclids;
     }
-
-
 }

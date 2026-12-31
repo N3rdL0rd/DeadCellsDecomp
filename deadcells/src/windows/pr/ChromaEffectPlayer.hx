@@ -6,6 +6,7 @@ class ChromaEffectPlayer extends Process {
     public static function instance(): pr.ChromaEffectPlayer {
         return pr.ChromaEffectPlayer.instanceV;
     }
+
     public static var instanceV: pr.ChromaEffectPlayer;
 
     public var currentEffect: chroma.ChromaEffect;

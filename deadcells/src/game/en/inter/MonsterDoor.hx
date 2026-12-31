@@ -15,6 +15,7 @@ import shader.NormalMap;
 import steam.Api;
 import tool.Cooldown.__ClosureCtx_10273;
 import tool.Cooldown.__ClosureCtx_5315;
+
 class MonsterDoor extends en.inter.ZDoor {
     @:generated public static var __eclids: Array<Int> = [32100, 3929, 47977, 38538];
 
@@ -556,8 +557,4 @@ class MonsterDoor extends en.inter.ZDoor {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.MonsterDoor.__eclids;
     }
-
-
-
-
 }

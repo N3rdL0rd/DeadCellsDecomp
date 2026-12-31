@@ -12,8 +12,10 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class PurpleBridge extends en.Interactive {
     public static var __eclids: Array<Int> = [4310, 47977, 38538];
+
     @:s public var gapLength: Int;
     @:s public var isBridgeUp: Bool;
     public var bridgeSpr: HSprite;
@@ -378,13 +380,6 @@ class PurpleBridge extends en.Interactive {
             rotFactor = var13 * var39 * (this.isBridgeUp ? -1.0 : 1.0);
             var tw2: Tweenie;
             tw2 = this.tw;
-            
-
-            
-            
-            
-
-            
 
             var _tween: Tween;
             _tween = tw2.create_(function(): Dynamic { return spr.rotation; }, function(_setV: Dynamic) {
@@ -422,5 +417,4 @@ class PurpleBridge extends en.Interactive {
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.PurpleBridge.__eclids;
     }
-
 }

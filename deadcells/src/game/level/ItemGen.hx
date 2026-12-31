@@ -249,5 +249,4 @@ class ItemGen {
         i.addAffix(a.id);
         return true;
     }
-
 }

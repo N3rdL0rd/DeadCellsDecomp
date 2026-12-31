@@ -9,8 +9,10 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
+
 class BatVolleyBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [10715, 1428, 38538];
+
     @:s public var hasHit: Bool = false;
     public var itemInf: Rows.ItemRow2;
     public var theta: Float = 0.0;

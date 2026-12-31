@@ -5,6 +5,7 @@ import tool.skill.OldSkill;
 import level.LevelMap;
 import libs.RandDeck;
 import tool.Cooldown.__ClosureCtx_14185;
+
 class Hand extends en.mob.boss.giant.HandBase {
     public static var actionDeck1: RandDeck;
     public static var actionDeck2: RandDeck;
@@ -564,7 +565,4 @@ class Hand extends en.mob.boss.giant.HandBase {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.giant.Hand.__eclids;
     }
-
-
-
 }

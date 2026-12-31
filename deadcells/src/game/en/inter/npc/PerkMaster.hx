@@ -8,6 +8,7 @@ import libs.RandDeck;
 import libs.data.GetText;
 import ui.Position;
 import ui.Tooltip;
+
 class PerkMaster extends en.inter.Npc {
     @:generated public static var __eclids: Array<Int> = [4509, 151, 47977, 38538];
 

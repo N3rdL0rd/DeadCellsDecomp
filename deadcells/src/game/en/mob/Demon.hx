@@ -17,6 +17,7 @@ import libs.misc.Tweenie.Tween;
 
 class Demon extends en.Mob {
     public static var __eclids: Array<Int> = [47246, 32068, 38538];
+
     @:s public var isFlying: Bool;
     @:s public var flyTo: tool.CPoint;
     public var flySkill: OldSkill;
@@ -392,7 +393,6 @@ class Demon extends en.Mob {
         return;
     };
     }
-
 
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
@@ -1416,5 +1416,4 @@ class Demon extends en.Mob {
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Demon.__eclids;
     }
-
 }

@@ -18,10 +18,6 @@ import libs.misc.Tweenie.Tween;
 import ui.Text;
 import ui.UpgradeCell;
 
-
-
-
-
 class StartCollectorFightAlt extends GameCinematic {
     public var hero: en.Hero;
     public var boss: en.mob.boss.Collector;
@@ -96,8 +92,6 @@ class StartCollectorFightAlt extends GameCinematic {
         this.heroWalkUntilEntity(hero, this.boss, cast 240, 2.0, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 0, "walk");
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo((hero.cx + hero.xr) * 24.0 + 120.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - 50.0, null);
@@ -106,8 +100,6 @@ class StartCollectorFightAlt extends GameCinematic {
         this.boss.say(GetText.inlineL113(Lang.t, "Ah ah ah, te revoilà, comme je l'avais dit !", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -116,15 +108,11 @@ class StartCollectorFightAlt extends GameCinematic {
         hero.spr.get_anim().play("fuckOff", null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
                 this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Laisse moi te débarrasser de tes Cellules, mon bon ami...", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -133,17 +121,13 @@ class StartCollectorFightAlt extends GameCinematic {
         this.boss.spr.get_anim().play("idleAbsorb", null, null).play("absorb", 99999, true);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 200, null);
                 this.cm.__add(function(): Void {
-
         this.cm.__addParallel(function() {
         var playCustomSequence2: AnimManager = hero.spr.get_anim().playCustomSequence("fear", 0, 6, null);
         playCustomSequence2.playCustomSequence("fear", 4, 7, true);
         playCustomSequence2.loop(null);
     }, 75, null);
-    
         }, 0, null);
                 this.cm.__add(function(): Void {
         var langT: CdInst;
@@ -186,25 +170,18 @@ class StartCollectorFightAlt extends GameCinematic {
         rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/cine/rtc_collector_absorb.wav", hxd.res.Sound), null, null, null).holdWhile(() -> this.cd.fastCheck.exists(507510784), true, 0.25, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 500, null);
                 for (c in cells) {
                     this.cm.__add(function(): Void {
-
         var moved7056: Float = (hero.cx + hero.xr) * 24.0;
         var heroRadius: Float = hero.radius;
         var moved7127: Float = ((hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + Math.random() * heroRadius * (Std.random(2) * 2 - 1));
         c.x = moved7056;
         c.y = moved7127;
-    
         }, 0, null);
                     this.cm.__add(function(): Void {
-
         var _tween: Tween = this.tw.create_(function(): Dynamic { return c.cellScale; }, function(c_cap: Dynamic): Void { c.cellScale = cast(c_cap, Float); }, null, 1.0, null, 200.0);
         _tween.end(function(): Void {
-        
-        
         var rtMotion179Target = pr.Game.ME.curLevel.lAudio;
         var rtMotion179Loader = hxd.Res.get_loader();
         rtMotion179Target.playEventAt(rtMotion179Loader.loadCache("sfx/cine/upgrade_invest.wav", hxd.res.Sound), c.x, c.y, null, null, null);
@@ -213,16 +190,11 @@ class StartCollectorFightAlt extends GameCinematic {
         c.x = cast(c_cap, Float);
         }, null, (boss2.cx + boss2.xr) * 24.0 + 25 * this.boss.dir, null, (0.1 + Math.random() * 0.1) * 1000.0);
         var boss3: en.mob.boss.Collector = this.boss;
-        
-        
-        
 
         _tween = this.tw.create_(function(): Dynamic { return c.y; }, function(c_cap: Dynamic): Void {
         c.y = cast(c_cap, Float);
         }, null, (boss3.cy + boss3.yr) * 24.0 - boss3.hei * 0.5 - 25.0, null, (0.1 + Math.random() * 0.1) * 1000.0);
         _tween.end(function(): Void {
-
-    
         });
         _tween = this.tw.create_(function(): Dynamic { return c.cellScale; }, function(c_cap: Dynamic): Void { c.cellScale = cast(c_cap, Float); }, null, 0.0, null, 200.0);
         _tween.end(function() {
@@ -231,16 +203,11 @@ class StartCollectorFightAlt extends GameCinematic {
         }
         });
     });
-    
         }, 0, null);
                     this.cm.__add(function(): Void {
-
-    
         }, 20, null);
                 }
                 this.cm.__add(function(): Void {
-
-    
         }, 400, null);
                 this.cm.__add(function() {
         var arg0Cd: Cooldown = this.cd;
@@ -268,8 +235,6 @@ class StartCollectorFightAlt extends GameCinematic {
         this.cd._setCd(163577856, 99999.0 * this.cd.baseFps, false, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
                 this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("laugh", null, null);
@@ -278,22 +243,16 @@ class StartCollectorFightAlt extends GameCinematic {
         this.boss.say(GetText.inlineL113(Lang.t, "Cette sensation... Je ne m'en lasse pas.", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Je ne me suis pas senti aussi bien depuis une éternité !", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "Sois gentil et ramènes en plus...  Je vais te montrer la sortie !", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -343,21 +302,15 @@ class StartCollectorFightAlt extends GameCinematic {
         this.boss.spr.get_anim().play("teleport", null, null).loop(null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.attackAnnounce(hero), 200, null);
-    
         }, 0, null);
                 this.cm.__add(function(): Void {
-
         this.cm.__addParallel(function(): Void { hero.spr.get_anim().play("travolta", null, null); }, 300, null);
-    
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-
         var cdInst: tool.Cooldown.ToolCdInst;
         ((this).boss.cd)._setF(526385152, 99999.0 * (this).boss.cd.baseFps, false);
-    
         }, 600, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
@@ -366,8 +319,6 @@ class StartCollectorFightAlt extends GameCinematic {
         rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
                 this.cm.__add(function() {
         var arg0Cd: Cooldown = this.cd;
@@ -433,18 +384,14 @@ class StartCollectorFightAlt extends GameCinematic {
         gameHero.setPosCase((((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker2.cx), ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker2.cy, null, null);
         arg0Boss.setPosCase((((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker.cx), ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker.cy, null, null);
         for (var32 in (cast arg0Boss._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
-            
             var32.setPosCase(((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker2.cx, ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker2.cy, null, null);
         }
         arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
         arg0Boss._level.delayer.addS(null, function(): Void {
-
         bossSelf.set_sprAlpha(1.0);
         bossSelf._level.game.hero.set_sprAlpha(1.0);
-    
         }, 0.1);
         arg0Boss._level.delayer.addS(null, function(): Void {
-
         switch ((bossSelf.phase)) {
             case 1:
                 bossSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom1"));
@@ -457,7 +404,6 @@ class StartCollectorFightAlt extends GameCinematic {
             default:
                 throw "There is no phase " + bossSelf.phase + " during Collector Fight";
         }
-    
         }, 0.25);
     }, 0, null);
                 this.cm.__add(function(): Void {
@@ -469,17 +415,11 @@ class StartCollectorFightAlt extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 144.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
                 this.cm.__add(function(): Void {
-
         var _tween: Tween = this.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
-    
         }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, pr.Game.ME.curLevel.viewport.y, true);
@@ -488,15 +428,11 @@ class StartCollectorFightAlt extends GameCinematic {
         (pr.Game.ME.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); }, null, 0.0, null, 600.0)).end(nameBossTxt.remove);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 600, null);
                 this.cm.__add(function(): Void {
         this.boss.say(GetText.inlineL113(Lang.t, "C’est l’heure de la piqûre !", null), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -511,10 +447,8 @@ class StartCollectorFightAlt extends GameCinematic {
         this.boss.unlockAi();
     }, 0, null);
                 this.cm.__add(function(): Void {
-
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
-    
         }, 0, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);
@@ -535,8 +469,6 @@ class StartCollectorFightAlt extends GameCinematic {
         this.cd._setCd(163577856, 5.0 * this.cd.baseFps, false, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
                 this.cm.__add(function(): Void {
         Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
@@ -583,21 +515,15 @@ class StartCollectorFightAlt extends GameCinematic {
         this.boss.spr.get_anim().play("teleport", null, null).loop(null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
         this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.attackAnnounce(hero), 200, null);
-    
         }, 0, null);
                 this.cm.__add(function(): Void {
-
         this.cm.__addParallel(function(): Void { hero.spr.get_anim().play("travolta", null, null); }, 300, null);
-    
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-
         var cdInst: tool.Cooldown.ToolCdInst;
         ((this).boss.cd)._setF(526385152, 99999.0 * (this).boss.cd.baseFps, false);
-    
         }, 600, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
@@ -606,8 +532,6 @@ class StartCollectorFightAlt extends GameCinematic {
         rtMotion19Target.playEvent(rtMotion19Loader.loadCache("sfx/enm/enm_collector_tp.wav", hxd.res.Sound), null, null, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
                 this.cm.__add(function() {
         var arg0Cd: Cooldown = this.cd;
@@ -673,18 +597,14 @@ class StartCollectorFightAlt extends GameCinematic {
         gameHero.setPosCase((((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker2.cx), ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker2.cy, null, null);
         arg0Boss.setPosCase((((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker.cx), ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker.cy, null, null);
         for (var32 in (cast arg0Boss._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
-            
             var32.setPosCase(((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).x + marker2.cx, ((arg0Boss._level == null ? null : (arg0Boss._level == null ? null : arg0Boss._level.map).getRoomAt(arg0Boss.cx, arg0Boss.cy))).y + marker2.cy, null, null);
         }
         arg0Boss._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
         arg0Boss._level.delayer.addS(null, function(): Void {
-
         bossSelf.set_sprAlpha(1.0);
         bossSelf._level.game.hero.set_sprAlpha(1.0);
-    
         }, 0.1);
         arg0Boss._level.delayer.addS(null, function(): Void {
-
         switch ((bossSelf.phase)) {
             case 1:
                 bossSelf._level.lDisp.loadRenderConf(Data.biome.byId.get("ObsRoom1"));
@@ -697,7 +617,6 @@ class StartCollectorFightAlt extends GameCinematic {
             default:
                 throw "There is no phase " + bossSelf.phase + " during Collector Fight";
         }
-    
         }, 0.25);
     }, 0, null);
                 this.cm.__add(function(): Void {
@@ -709,17 +628,11 @@ class StartCollectorFightAlt extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo((arg0Boss.cx + arg0Boss.xr) * 24.0 - 144.0, (arg0Boss2.cy + arg0Boss2.yr) * 24.0 - arg0Boss2.hei * 0.5, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
                 this.cm.__add(function(): Void {
-
         var _tween: Tween = this.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
-    
         }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x, pr.Game.ME.curLevel.viewport.y, true);
@@ -728,8 +641,6 @@ class StartCollectorFightAlt extends GameCinematic {
         (pr.Game.ME.tw.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(_setV: Dynamic): Void { nameBossTxt.alpha = cast(_setV, Float); }, null, 0.0, null, 600.0)).end(nameBossTxt.remove);
     }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
         }, 600, null);
                 this.cm.__add(function(): Void {
         HUD.ME.show(null);
@@ -741,10 +652,8 @@ class StartCollectorFightAlt extends GameCinematic {
         this.boss.unlockAi();
     }, 0, null);
                 this.cm.__add(function(): Void {
-
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         curLevelViewport.tw.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(var1: Dynamic): Void { curLevelViewport.set_zoom(cast(var1, Float)); }, null, 1.0, null, 500.0).update(curLevelViewport.updateSizes);
-    
         }, 0, null);
                 this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(hero, null);
@@ -817,44 +726,4 @@ class StartCollectorFightAlt extends GameCinematic {
             p.rotation = Math.random() * 6.28;
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

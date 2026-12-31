@@ -10,16 +10,17 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
 import tool.Cooldown.Weapon;
+
 class DeltaCell implements hxbit.Serializable {
     @:s public var e: Entity;
     @:s public var dx: Int;
     @:s public var dy: Int;
+
     public function new(dx: Int, dy: Int, e: Entity) {
         this.e = e;
         this.dx = dx;
         this.dy = dy;
     }
-
 }
 
 class Active extends Entity {
@@ -121,6 +122,7 @@ class Active extends Entity {
         e.deploy();
         return e;
     }
+
     @:s public var item: tool.InventItem;
     @:s public var deployPoint: tool.CPoint;
     @:s public var activeCells: haxe.ds.IntMap<en.Active.DeltaCell>;

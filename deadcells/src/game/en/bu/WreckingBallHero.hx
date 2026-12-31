@@ -8,8 +8,10 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.__ClosureCtx_8858;
+
 class WreckingBallHero extends en.Bullet {
     public static var __eclids: Array<Int> = [54422, 1428, 38538];
+
     public var fromWeapon: tool.weap.WreckingBall;
     public var isGoingBackToHero: Bool;
     public var glowInnerColor: Int;
@@ -162,5 +164,4 @@ class WreckingBallHero extends en.Bullet {
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.WreckingBallHero.__eclids;
     }
-
 }

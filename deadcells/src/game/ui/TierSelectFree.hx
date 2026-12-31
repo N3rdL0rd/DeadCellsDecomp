@@ -18,6 +18,7 @@ import ui.TierSelectFree.TierInfoFree as Pkg_ui_TierSelectFree_TierInfoFree;
 import ui.icon.Icon;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class TierInfoFree extends TierInfo {
     public var tierSelectFree: Pkg_libs_Cooldown_TierSelectFree;
     public var statCountText: Text;
@@ -96,7 +97,6 @@ class TierInfoFree extends TierInfo {
         super.setSelected(tw, selected, instant);
         var arrowAlpha: Float = (selected ? 1.0 : 0.0);
     }
-
 }
 
 class TierSelectFree extends TierSelect {
@@ -317,10 +317,6 @@ class TierSelectFree extends TierSelect {
             if (v02 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            
-            
-            
-            
 
             var _tween: Tween = tw2.create_(function(): Dynamic { return this.arrowUp.x; }, function(_setV: Dynamic) {
         var arg0ArrowUp: HSprite = this.arrowUp;
@@ -333,10 +329,6 @@ class TierSelectFree extends TierSelect {
             if (v03 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            
-            
-            
-            
 
             _tween = tw3.create_(function(): Dynamic { return this.arrowDown.x; }, function(_setV: Dynamic) {
         var arg0ArrowDown: HSprite = this.arrowDown;
@@ -349,10 +341,6 @@ class TierSelectFree extends TierSelect {
             if (v04 == null) {
                 throw "Castle - GUI : there is no float value for " + layoutKey;
             }
-            
-            
-            
-            
 
             var var94: TType = TType.TEaseOut;
             _tween = tw4.create_(function(): Dynamic { return this.arrowDown.y; }, function(_setV: Dynamic) {
@@ -374,11 +362,6 @@ class TierSelectFree extends TierSelect {
         var selection2: h2d.ScaleGrid = this.selection;
         selection2.y += offset;
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-        
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.selection.y; }, function(_setV: Dynamic) {
         var arg0Selection: h2d.ScaleGrid = this.selection;
@@ -391,11 +374,6 @@ class TierSelectFree extends TierSelect {
         arrowToChange.alpha = 1.0;
         this.selectionAlphaOverride = cast 1;
         var tw3: Tweenie = this.tw;
-        
-        
-        
-        
-        
 
         _tween = tw3.create_(function(): Dynamic { return arrowToChange.alpha; }, function(_setV: Dynamic): Void { arrowToChange.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, movementTime * 1.5 * 1000.0);
         _tween.onEnd = function() {

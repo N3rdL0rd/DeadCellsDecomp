@@ -6,6 +6,7 @@ import level.Platform;
 import libs.RandDeck;
 import libs.heaps.slib.AnimManager;
 import tool.Cooldown.__ClosureCtx_23226;
+
 class Tombstone extends tool.Cooldown.Weapon {
     public var modelNum: Int;
     public var modelNumRandDeck: RandDeck;
@@ -331,5 +332,4 @@ class Tombstone extends tool.Cooldown.Weapon {
             this.checkMobStatus();
         }
     }
-
 }

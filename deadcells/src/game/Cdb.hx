@@ -137,7 +137,6 @@ class Cdb {
     }
 
     public static var BOSS_RUNE: String = "BossRune";
-
     public static var META_KEY: String = "MetaKey";
 
     public static function getMobTier(lid: String, diff: Int, useLifeTier: Bool = false): Int {
@@ -383,14 +382,4 @@ class Cdb {
         var hash: String = sys.ssl.Digest.make(b, cast "SHA256").toHex();
         return hash;
     }
-
-
-
-
-
-
-
-
-
-
 }

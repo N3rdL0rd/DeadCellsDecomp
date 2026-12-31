@@ -3,6 +3,7 @@ package en.mob.boss.giant;
 
 import tool.skill.OldSkill;
 import libs.RandDeck;
+
 class SecondaryHand extends en.mob.boss.giant.HandBase {
     @:generated public static function create(giant: en.mob.boss.Giant, right: Bool, damageTier: Int, lifeTier: Int): en.mob.boss.giant.SecondaryHand {
         var e: en.mob.boss.giant.SecondaryHand = new en.mob.boss.giant.SecondaryHand(giant, right, damageTier, lifeTier);

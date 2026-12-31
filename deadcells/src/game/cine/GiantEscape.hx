@@ -12,6 +12,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
+
 class GiantEscape extends GameCinematic {
     public var hero: en.Hero;
     public var diveZone: h2d.col.Bounds;
@@ -94,18 +95,12 @@ class GiantEscape extends GameCinematic {
         this.hero.say(Lang.t.get("La vache, il y est pas allé de main morte.", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "");
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(this.head.x, this.head.y, null);
     }, 0, null);
         this.cm.__add(function() {
-        
         var arg0Tw: Tweenie = this.tw;
-        
-        
-        
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.head.y; }, function(_setV: Dynamic) {
         var arg0Head: HSprite = this.head;
@@ -123,8 +118,6 @@ class GiantEscape extends GameCinematic {
         pr.Game.ME.curLevel.viewport.shakeS(3.0, 3.0, 3.0);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
         this.cm.__add(function(): Void {
         this.closeAllSays();
@@ -159,6 +152,4 @@ class GiantEscape extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.hero, false);
         pr.Game.ME.user.story.counters.set("sawGiantDisapeared", 1);
     }
-
-
 }
