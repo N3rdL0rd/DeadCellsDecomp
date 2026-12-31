@@ -900,23 +900,23 @@ class HandBase extends en.Mob {
     }
     if (this.curAction == en.mob.boss.giant.GHAction.GH_Swipe) {
         if (super.isChargingSkill("swipe")) {
-            if (!this.cd._hasSetS(-1610612736, 0.015, false)) {
+            if (!this.cd.hasSetS("swipingShake", 0.015, false)) {
                 var spr5: HSprite = this.spr;
                 var x2: Float = spr5.x;
                 var value2: Float = 2.0 + Math.random() * 2.0;
                 value2 *= Std.random(2) * 2 - 1;
                 spr5.x = x2 + value2;
             }
-            if (!this.cd._hasSetS(-1608515584, 0.03, false)) {
+            if (!this.cd.hasSetS("otGiant", 0.03, false)) {
                 tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
             }
         }
         if (this.cd.has("swiping")) {
-            if (!this.cd._hasSetS(-1606418432, 0.03, false)) {
+            if (!this.cd.hasSetS("swipingFx", 0.03, false)) {
                 this._level.fx.ghFrontShield(this, 52.800000000000004, 16737860);
                 this._level.fx.giantSparkTrail(this);
             }
-            if (!this.cd._hasSetS(-1608515584, 0.03, false)) {
+            if (!this.cd.hasSetS("otGiant", 0.03, false)) {
                 tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
             }
         }
@@ -933,7 +933,7 @@ class HandBase extends en.Mob {
             r = value3 < 0.0 ? 0.0 : (value3 > 1.0 ? 1.0 : value3);
         }
         this.setGlowAlpha(r, 1);
-        if (!this.cd._hasSetS(-1604321280, 0.03, false)) {
+        if (!this.cd.hasSetS("chargingSuperShake", 0.03, false)) {
             var spr6: HSprite = this.spr;
             var x3: Float = spr6.x + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
             spr6.x = x3;
@@ -977,7 +977,7 @@ class HandBase extends en.Mob {
     }
     this.glowFx.set_visible(curAnim == "leftHandClosed" || curAnim == "rightHandClosed");
     if ((this.curAction == en.mob.boss.giant.GHAction.GH_Stomp || this.curAction == en.mob.boss.giant.GHAction.GH_StompHell || this.curAction == en.mob.boss.giant.GHAction.GH_DoubleStomp) && (this.cd.has("stomping") || super.isChargingSkill("stomp") || this.cd.has("doubleStomping") || super.isChargingSkill("doubleStomp"))) {
-        if (!this.cd._hasSetS(-1608515584, 0.03, false)) {
+        if (!this.cd.hasSetS("otGiant", 0.03, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
         }
     }
@@ -994,7 +994,7 @@ class HandBase extends en.Mob {
             this.giant.fxChargeBulletGrid(this.__uid, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 128.0, r, 16737860);
         }
         if (super.isChargingSkill("shootGrid") || this.cd.has("shooting")) {
-            if (!this.cd._hasSetS(-1602224128, 0.03, false)) {
+            if (!this.cd.hasSetS("shootGridShake", 0.03, false)) {
                 var spr8: HSprite = this.spr;
                 var x4: Float = spr8.x + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
                 spr8.x = x4;

@@ -889,7 +889,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.weakenedTime += super.get_tmod() / 60.0;
         }
         if (this.cd.has("screaming")) {
-            if (!this.cd._hasSetF(-1625292800, 0.05 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("screamShake", 0.05 * this.cd.baseFps, false)) {
                 this.jawsOffsetX = (2.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
             }
             var rate: Float = this.cd._getRatio(this.cd.key("screaming"));
@@ -899,7 +899,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 if (rate < 0.75) {
                     this.jawsOffsetY = openHei;
-                    var hasSetF: Bool = this.cd._hasSetF(-1623195648, 0.1 * this.cd.baseFps, false);
+                    var hasSetF: Bool = this.cd.hasSetF("screemWave", 0.1 * this.cd.baseFps, false);
                     if (!hasSetF && this.screamFx) {
                         this._level.fx.giantScream((this.cx + this.xr) * 24.0 + this.curHeadOffsetX, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.curHeadOffsetY + 72.0);
                     }
@@ -918,11 +918,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 this.jawsOffsetX = 0.0;
                 this.jawsOffsetY = openRate * 8.0 + 2.0 * Math.sin(sayTime * 8.0 * Math.PI) * openRate;
-                this.cd._setF(-1621098496, 0.2 * this.cd.baseFps, false);
+                this.cd.setF("spoke", 0.2 * this.cd.baseFps, false);
             } else {
-                if (this.cd.fastCheck.exists(-1621098496)) {
+                if (this.cd.has("spoke")) {
                     this.jawsOffsetX = 0.0;
-                    this.jawsOffsetY = 8.0 * this.cd._getRatio(-1621098496);
+                    this.jawsOffsetY = 8.0 * this.cd._getRatio(this.cd.key("spoke"));
                 } else {
                     if (this.lastGroundedHand != null) {
                         var openRate: Float = this.weakenedTime / 0.2;
@@ -1033,9 +1033,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.stableHeroTime = 0.0;
             }
             if (this.lastGroundedHand != null) {
-                this.cd._setF(-1619001344, this.cd.baseFps, false);
+                this.cd.setF("eyePoppedOut", this.cd.baseFps, false);
             }
-            if (this.cd.fastCheck.exists(-1619001344) && this.lastGroundedHand != null) {
+            if (this.cd.has("eyePoppedOut") && this.lastGroundedHand != null) {
                 this.jaws.set_visible(true);
                 if (({ var hand: en.mob.boss.giant.Hand = this.lastGroundedHand; (hand.cx + hand.xr) * 24.0; }) < this.weakenedX) {
                                         this.spr.set(null, "leftHeadSide", destroyedLevel);
@@ -1093,7 +1093,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var rightEyePoint: h2d.col.Point = this.rightEyePoint;
         rightEyePoint.x = this.spr.x + 24.0;
         rightEyePoint.y = this.spr.y - 24.0;
-        if (((cast this._level.entitiesByClass.get(23388) : Array<Entity>).length) > 0 && this.cd.fastCheck.exists(-1633681408)) {
+        if (((cast this._level.entitiesByClass.get(23388) : Array<Entity>).length) > 0 && this.cd.has("stalactitePopped")) {
             this._level.fx.giantRumble(this._level.lDisp.biomeFxColor);
         }
         this.particlePool.update(super.get_tmod() * 0.5, null);
@@ -1162,7 +1162,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.delayer.addS(null, sequenceCallback, 3.0 + v * 2.0);
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-1633681408, 3.0 * this.cd.baseFps, false);
+        cd2.setF("stalactitePopped", 3.0 * this.cd.baseFps, false);
         var oldSkill: OldSkill = super.getOldSkill("laserVise");
         var secToFrames: Float = oldSkill.secToFrames(10.0);
         oldSkill.coolDownF = secToFrames;

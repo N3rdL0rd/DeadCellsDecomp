@@ -354,7 +354,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var cdInst: tool.Cooldown.ToolCdInst;
             var newPos: { var x: Int; var y: Int; };
             var cdInst2: tool.Cooldown.ToolCdInst;
-            if(!this.cd.fastCheck.exists(-1746927616)){
+            if(!this.cd.has("behindDoor")){
                 this.tpResistance(true);
                 this.hasGravity = true;
                 this.baseWeight = 1.0;
@@ -683,15 +683,15 @@ class AmazonTactic extends en.mob.AmazonBase {
                                     teleportTo4.cy--;
                                 }
                                 cd2 = this.cd;
-                                get2 = cd2.fastCheck.get(-1744830464);
+                                get2 = cd2.fastCheck.get(cd2.key("outOfBossRoomWait"));
                                 if (get2 != null) {
                                     cd2.cdList.remove(get2);
                                     get2.frames = 0.0;
                                     cd2.fastCheck.remove(get2.k);
                                 }
                                 cd3 = this.cd;
-                                cd3._unsetK(-1746927616);
-                                this.cd._setF(-1742733312,this.cd.baseFps,false);
+                                cd3.unset("behindDoor");
+                                this.cd.setF("justTpInsideBossRoom", this.cd.baseFps, false);
                                 this.hasGravity = false;
                                 this.gravity = 0.0;
                                 this.baseWeight = 0.0;
@@ -705,9 +705,9 @@ class AmazonTactic extends en.mob.AmazonBase {
                                 this.acrossBossRoomAirShootTargetSpot = this.manager.currentHeroRoom.getMarker("CustomSpot", (pickLeft ? "airShootRight" : "airShootLeft"));
                                 this.teleportTo.cx=this.manager.currentHeroRoom.x+this.acrossBossRoomAirShootStartSpot.cx;this.teleportTo.cy=this.manager.currentHeroRoom.y+this.acrossBossRoomAirShootStartSpot.cy;
                                 var cd5: tool.Cooldown = this.cd;
-                                cd5._unsetK(-1744830464);
+                                cd5.unset("outOfBossRoomWait");
                                 var cd6: tool.Cooldown = this.cd;
-                                cd6._unsetK(-1746927616);
+                                cd6.unset("behindDoor");
                             }
                         } else if (!this.tpAwayFromHeroBool) {    if (!this.inBossRoom() && this.manager.currentHeroRoom!=null && this.manager.currentHeroRoom.rType!="Boss"){newPos=this.getSpotPosition();       if(newPos==null)this.teleportCloseToHero();else{this.teleportTo.cx=newPos.x;this.teleportTo.cy=newPos.y;}    } else this.teleportCloseToHero();}
                     }
@@ -781,7 +781,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             if (r > 0.3) {
                 this.spr.get_anim().play(inf.execAnim, null, null);
             }
-            if (r >= 0.4 && !this.cd._hasSetF(-1740636160, this.cd.baseFps,false)) {
+            if (r >= 0.4 && !this.cd.hasSetF("ArrivalOnion", this.cd.baseFps, false)) {
                 var this10: en.mob.AmazonTactic = this;
                 var o: tool.OnionSkin = tool.OnionSkin.fromEntity(this10, null, 16776960, cast 1, inf.charge*0.8, false);
                 var x2: Float = (this.teleportTo.cx + 0.5) * 24.0;
@@ -825,7 +825,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 this.onDirChange(dir6);
             }
             @:bypassAccessor this.dir = dir6;
-            if (this.cd.fastCheck.exists(-1746927616)) {
+            if (this.cd.has("behindDoor")) {
                 this.spr.get_anim().play("weak", null, null).loop(null);
             } else {
                 this.spr.get_anim().play(inf.execAnim, null, null).onEnd(() -> this.spr.get_anim().stopWithStateAnims());
@@ -1182,7 +1182,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             atk2.playReleaseSfx(null, null);
             this.teleJump.interrupt();
-            this.cd._setF(-1738539008, (1.25) * this.cd.baseFps, false);
+            this.cd.setF("stompAttack", (1.25) * this.cd.baseFps, false);
             this.bump(0.0, cast(inf2.props.speed, Float), null);
             var cd3: tool.Cooldown = this.cd;
             cd3.setF("bumpDown", this.cd.baseFps, false);
@@ -1447,7 +1447,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var atkX: Float = (this.cx + this.xr) * 24.0 + cast(inf.props.x, Float) * 24.0 * this.dir;
         var atkY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + cast(inf.props.y, Float) * 24.0;
         var targetHero: en.Hero = this._level.game.hero;
-        if (targetHero.canBeHitBy(this) && !targetHero.cd.fastCheck.exists(-1736441856) && targetHero._team != this._team) {
+        if (targetHero.canBeHitBy(this) && !targetHero.cd.has("hitDiveServant") && targetHero._team != this._team) {
             if (targetHero.affects[3].length <= 0) {
                 var value: Float;
                 value = (targetHero.cx + targetHero.xr) * 24.0;
@@ -1524,7 +1524,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                         var frames: Float;
                         frames = Math.ffloor(cast(inf.props.triggerDelay, Float) * targetHero.cd.baseFps * 1000.0) / 1000.0;
                         var get2: tool.Cooldown.ToolCdInst;
-                        get2 = targetHeroCd.fastCheck.get(-1736441856);
+                        get2 = targetHeroCd.fastCheck.get(targetHeroCd.key("hitDiveServant"));
                         if (get2 == null || !(frames < get2.frames) || !false) {
                             if (frames <= 0.0 && get2 != null) {
                                 if (get2 != null) {
@@ -1538,7 +1538,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                                 } else {
                                     var cdInst: tool.Cooldown.ToolCdInst;
                                     cdInst = new tool.Cooldown.ToolCdInst(-1736441856, frames);
-                                    targetHeroCd.fastCheck.set(-1736441856, cdInst);
+                                    targetHeroCd.fastCheck.set(targetHeroCd.key("hitDiveServant"), cdInst);
                                     targetHeroCd.cdList.push(cdInst);
                                 }
                             }
@@ -1568,7 +1568,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         if (flag) {
             this.checkDiveAttackHit();
             this.dy = 0.0;
-            this.cd._unsetK(-1738539008);
+            this.cd.unset("stompAttack");
             this.cd.unset("bumpDown");
             this.cd.setF("avoidLookTowardHero", 0.5 * this.cd.baseFps, false);
             var dist: Int = Std.int(cast(super.getOldSkillInfos("topDownShoot").props.distance, Float));
@@ -1627,7 +1627,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var cd2: tool.Cooldown = e.cd;
             var flag: Bool;
             flag = (value - x) * (value - x) + (value2 - y) * (value2 - y) <= 2304.0;
-            if (flag && !cd._hasSetF(-1736441856, cast(super.getOldSkillInfos("topDownShoot").props.triggerDelay, Float) * cd2.baseFps, false)) {
+            if (flag && !cd.hasSetF("hitDiveServant", cast(super.getOldSkillInfos("topDownShoot").props.triggerDelay, Float) * cd2.baseFps, false)) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, super.getOldSkillInfos("topDownShoot").power, null);
                 a.addTag(7);
                 a.addTag(14);
@@ -2173,7 +2173,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         if (this.cd.has("forceTelejump") && !this.playingDeathAnim && !this.playingPotionAnim) {
             this.teleJump.updateJump();
         }
-        if (!this.cd.has("teleport") && !this.cd.fastCheck.exists(-1744830464) && !this.cd.fastCheck.exists(-1746927616) && !this._level.game.hasCinematic() && !this.playingDeathAnim && !this.playingPotionAnim) {
+        if (!this.cd.has("teleport") && !this.cd.has("outOfBossRoomWait") && !this.cd.has("behindDoor") && !this._level.game.hasCinematic() && !this.playingDeathAnim && !this.playingPotionAnim) {
             if (this.needResetFromPos) {
                 this.teleJump.jumpData.jumpFrom.x = (this.cx + this.xr) * 24.0;
                 this.teleJump.jumpData.jumpFrom.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
@@ -2213,7 +2213,7 @@ class AmazonTactic extends en.mob.AmazonBase {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(-1738539008) && !this.cd.hasSetF("onion", 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.has("stompAttack") && !this.cd.hasSetF("onion", 0.03 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
         }
         if (this.cd.has("bumpDown")) {
@@ -2237,7 +2237,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             value = Math.sqrt(value2);
         }
         var distToHero: Float = Math.abs(value);
-        if (distToHero > 40.0 && this.didIntroduce && this.manager.currentHeroRoom != null && this.manager.currentHeroRoom.rType != "Boss" && !this.forcedTp && !this.cd.has("teleport") && !this.manager.noChase && !this.cd.fastCheck.exists(-1744830464) && !this.cd.fastCheck.exists(-1746927616) && !this.cd.has("noChaseTpAway") && !this.cd.has("deactivated") && !this._level.game.hasCinematic()) {
+        if (distToHero > 40.0 && this.didIntroduce && this.manager.currentHeroRoom != null && this.manager.currentHeroRoom.rType != "Boss" && !this.forcedTp && !this.cd.has("teleport") && !this.manager.noChase && !this.cd.has("outOfBossRoomWait") && !this.cd.has("behindDoor") && !this.cd.has("noChaseTpAway") && !this.cd.has("deactivated") && !this._level.game.hasCinematic()) {
             this.forcedTp = true;
             this.teleJump.interrupt();
             var oldSkill: OldSkill = super.getOldSkill("teleport");
@@ -2717,11 +2717,11 @@ class AmazonTactic extends en.mob.AmazonBase {
     }
 
     public function behaviourAloneBossFight(): Void {
-        if (this.manager.currentHeroRoom != null && this.manager.currentHeroRoom.rType == "Boss" && !super.insideRoom() && !this.cd.has("tpInsideRoom") && !this.cd.fastCheck.exists(-1744830464)) {
+        if (this.manager.currentHeroRoom != null && this.manager.currentHeroRoom.rType == "Boss" && !super.insideRoom() && !this.cd.has("tpInsideRoom") && !this.cd.has("outOfBossRoomWait")) {
             super.tpInsideBossRoom(0.1);
             return;
         }
-        if (this.cd.fastCheck.exists(-1746927616) && !this.cd.fastCheck.exists(-1734344704)) {
+        if (this.cd.has("behindDoor") && !this.cd.has("drinkPotion")) {
             var anim: AnimManager = this.spr.get_anim();
             var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
             if (group != "stun") {
@@ -2746,18 +2746,18 @@ class AmazonTactic extends en.mob.AmazonBase {
         } else {
             flag = false;
         }
-        if (flag && !this.cd.fastCheck.exists(-1732247552) && (this.cd.fastCheck.exists(-1744830464) || this.cd.fastCheck.exists(-1746927616) || this.cd.has("noChaseTpAway"))) {
+        if (flag && !this.cd.has("noReset") && (this.cd.has("outOfBossRoomWait") || this.cd.has("behindDoor") || this.cd.has("noChaseTpAway"))) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(-1744830464);
+            cd2.unset("outOfBossRoomWait");
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(-1746927616);
+            cd3.unset("behindDoor");
             var cd4: tool.Cooldown = this.cd;
             cd4.unset("noChaseTpAway");
         }
         if (super.inBossRoom() && !super.insideRoom()) {
             return;
         }
-        if (this.didIntroduce == false || this.cd.has("deactivated") && !this.acrossBossRoomAirShootForced || this._level.game.hasCinematic() || this.cd.fastCheck.exists(-1746927616) || this.cd.fastCheck.exists(-1744830464) || this.cd.has("noChaseTpAway")) {
+        if (this.didIntroduce == false || this.cd.has("deactivated") && !this.acrossBossRoomAirShootForced || this._level.game.hasCinematic() || this.cd.has("behindDoor") || this.cd.has("outOfBossRoomWait") || this.cd.has("noChaseTpAway")) {
             return;
         }
         if (this.aTarget == null || this.nemesisTarget == null) {
@@ -2766,7 +2766,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var bossFightForcedTelejump: Bool = this.acrossBossRoomAirShootForced || this.bossRoomJumpAway;
         var flag2: Bool;
         if (super.inBossRoom() && !this.manager.noChase && !super.hasSkillCharging() && Math.abs((this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) - this.cy) > 1.0) {
-                if (!this.cd.fastCheck.exists(-1742733312)) {
+                if (!this.cd.has("justTpInsideBossRoom")) {
                     var flag3: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     flag2 = !flag3;
                 } else {
@@ -2777,7 +2777,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         if (flag2 && !bossFightForcedTelejump) {
             var cd5: tool.Cooldown = this.cd;
-            cd5._unsetK(-1742733312);
+            cd5.unset("justTpInsideBossRoom");
             this.curTarget = new tool.CPoint(this._level.game.hero.cx, this._level.game.hero.cy);
             var oldSkill: OldSkill = super.getOldSkill("topDownShoot");
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -2808,7 +2808,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             }
             var flag5: Bool;
-            if (value < cast(super.getOldSkillInfos("airShoot").props.range, Int) && this.isOnScreen && !this.cd.fastCheck.exists(-1742733312) && Math.abs(this.cy - this.aTarget.cy) <= 8.0) {
+            if (value < cast(super.getOldSkillInfos("airShoot").props.range, Int) && this.isOnScreen && !this.cd.has("justTpInsideBossRoom") && Math.abs(this.cy - this.aTarget.cy) <= 8.0) {
                 var aTarget3: Entity = this.aTarget;
                 var cy2: Float;
                 if (aTarget3 == null) {
@@ -2888,7 +2888,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             Std.downcast(oldSkill3, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
         }
         var flag9: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (flag9 && this.aTarget != null && !this.manager.noChase && !super.moveBlocked() && this.isOnScreen && super.canBeDetected() && !super.hasSkillCharging() && !this.cd.has("tpAway") && !this.cd.has("tpAwayFromHero") && !this.cd.fastCheck.exists(-1742733312) && !bossFightForcedTelejump) {
+        if (flag9 && this.aTarget != null && !this.manager.noChase && !super.moveBlocked() && this.isOnScreen && super.canBeDetected() && !super.hasSkillCharging() && !this.cd.has("tpAway") && !this.cd.has("tpAwayFromHero") && !this.cd.has("justTpInsideBossRoom") && !bossFightForcedTelejump) {
             this.curTarget = this.getShootingTarget();
             if (this.curTarget != null) {
                 var oldSkill4: OldSkill = super.getOldSkill("shoot");
@@ -3037,7 +3037,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             } else {
                 flag = false;
             }
-            if (flag && !this.manager.amazonSurvival.cd.fastCheck.exists(-1746927616)) {
+            if (flag && !this.manager.amazonSurvival.cd.has("behindDoor")) {
                 var gameHero: en.Hero = this._level.game.hero;
                 var roomAt: Room;
                 if (gameHero._level == null) {
@@ -3069,11 +3069,11 @@ class AmazonTactic extends en.mob.AmazonBase {
                 }
                 this.teleportTo.cy = markerBehindDoorCy + roomAt3.y;
                 var cd4: tool.Cooldown = this.cd;
-                cd4._setF(-1732247552, 3.0 * this.cd.baseFps, false);
+                cd4.setF("noReset", 3.0 * this.cd.baseFps, false);
                 var cd5: tool.Cooldown = this.cd;
-                cd5._setF(-1746927616, 99999.0 * this.cd.baseFps, false);
+                cd5.setF("behindDoor", 99999.0 * this.cd.baseFps, false);
                 var cd6: tool.Cooldown = this.cd;
-                cd6._setF(-1744830464, 99999.0 * this.cd.baseFps, false);
+                cd6.setF("outOfBossRoomWait", 99999.0 * this.cd.baseFps, false);
                 super.interruptSkills();
                 this.unlockAi();
                 var oldSkill2: OldSkill = super.getOldSkill("teleport");
@@ -3099,7 +3099,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         if (this.inSecondBossFight) {
             gc.cm.__add(function() {
         var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(-1744830464, 99999.0 * this.cd.baseFps, false);
+        arg0Cd.setF("outOfBossRoomWait", 99999.0 * this.cd.baseFps, false);
     }, 0, null);
             gc.cm.__add(function(): Void { this.tpAwayFromHeroBool = false; }, 0, null);
             if (this.manager.activeAmazon.length == 1) {
@@ -3119,7 +3119,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 gc.cm.__add(function(): Void { this.secondBossFightPotionTaken = true; }, 0, null);
             }
             if (this.manager.amazonSurvival != null && this.manager.amazonSurvival.cd != null) {
-                if (this.manager.amazonSurvival.cd.fastCheck.exists(-1746927616)) {
+                if (this.manager.amazonSurvival.cd.has("behindDoor")) {
                     gc.cm.__add(function(): Void { this.manager.amazonSurvival.drinkPotion(); }, 0, null);
                     if (this.inSecondBossFight) {
                         gc.cm.__add(function(): Void { this.manager.amazonSurvival.secondBossFightPotionTaken = true; }, 0, null);
@@ -3150,12 +3150,12 @@ class AmazonTactic extends en.mob.AmazonBase {
             if (this.inSecondBossFight) {
                 gc.cm.__add(function(): Void { this.endBossFight(0.1); }, 0, null);
                 gc.cm.__add(function(): Void { this.inFirstBossFight = false; }, 0, null);
-                if (this.manager.amazonSurvival != null && this.manager.amazonSurvival.cd != null && this.manager.amazonSurvival.cd.fastCheck.exists(-1746927616)) {
+                if (this.manager.amazonSurvival != null && this.manager.amazonSurvival.cd != null && this.manager.amazonSurvival.cd.has("behindDoor")) {
                     gc.cm.__add(function(): Void { this.manager.amazonSurvival.interruptSkills(); }, 0, null);
                     gc.cm.__add(function(): Void { this.manager.amazonSurvival.unlockAi(); }, 0, null);
                     gc.cm.__add(function() {
         var amazonSurvivalCd: tool.Cooldown = this.manager.amazonSurvival.cd;
-        amazonSurvivalCd._unsetK(-1746927616);
+        amazonSurvivalCd.unset("behindDoor");
     }, 0, null);
                     gc.cm.__add(function(): Void { this.manager.amazonSurvival.endBossFight(0.1); }, 0, null);
                 }
@@ -3165,7 +3165,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var cdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var managerCd: tool.Cooldown = this.manager.cd;
-        managerCd._setF(-1723858944, 3.0 * this.manager.cd.baseFps, false);
+        managerCd.setF("fireRestart", 3.0 * this.manager.cd.baseFps, false);
     }, 0, null);
             if (this.inSecondBossFight) {
                 gc.cm.__add(function(): Void { this.secondBossFightPotionTaken = true; }, 0, null);
@@ -3190,7 +3190,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             gc.cm.__add(function(): Void { this.gravity = 0.065; }, 0, null);
             gc.cm.__add(function() {
         var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._unsetK(-1738539008);
+        arg0Cd.unset("stompAttack");
     }, 0, null);
             gc.cm.__add(function() {
         var arg0Cd: tool.Cooldown = this.cd;

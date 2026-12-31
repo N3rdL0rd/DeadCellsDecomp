@@ -343,7 +343,7 @@ class Eye extends en.Mob {
         nerve.scaleY = d / nerve2.rawTile.height;
         nerve = this.nerve;
         nerve.scaleX = this.spr.scaleX;
-        if (this.poppedOut && !this.poppingIn && !this.cd._hasSetF(-1629487104, 0.03 * this.cd.baseFps, false)) {
+        if (this.poppedOut && !this.poppingIn && !this.cd.hasSetF("fxEye", 0.03 * this.cd.baseFps, false)) {
             this.giant.fxEyeSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 12847369);
         }
     }

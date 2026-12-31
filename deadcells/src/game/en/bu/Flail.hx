@@ -320,7 +320,7 @@ class Flail extends Entity {
             spr.scaleX = scaleX;
             spr.scaleY = scaleX;
         }
-        if (this.isLaunched && !this.cd._hasSetF(-1598029824, 0.01 * this.cd.baseFps, false)) {
+        if (this.isLaunched && !this.cd.hasSetF("spark", 0.01 * this.cd.baseFps, false)) {
             var ang: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
             this._level.fx.orbLauncherOrbSpark((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + Math.cos(ang) * this.radiusForHero, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + Math.sin(ang) * this.radiusForHero, this.dir, (this._team == this._level.teamHero ? 1145548 : 15481361));
         }

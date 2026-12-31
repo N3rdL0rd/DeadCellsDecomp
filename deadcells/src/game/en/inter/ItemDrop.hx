@@ -1788,10 +1788,10 @@ class ItemDrop extends en.Interactive {
             var cd2: tool.Cooldown = this.cd;
             var value: Float = 0.03 * this.cd.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(-1786773504)) {
+            if (cd2.has("infectFx")) {
                 flag2 = true;
             } else {
-                cd2._setF(-1786773504, value, false);
+                cd2.setF("infectFx", value, false);
                 flag2 = false;
             }
             flag = !flag2;
@@ -2359,7 +2359,7 @@ class ItemDrop extends en.Interactive {
             hasColl = false;
         }
         var pt: h2d.col.IPoint;
-        if (hasColl && !this.cd._hasSetF(-1784676352, 99999.0 * this.cd.baseFps, false)) {
+        if (hasColl && !this.cd.hasSetF("stuck", 99999.0 * this.cd.baseFps, false)) {
             var inBlock: Bool = false;
             for (e in (cast this._level.entitiesByClass.get(9440) : Array<en.inter.HiddenBlock>)) {
                 if (e.cx == this.cx && e.cy == this.cy) {

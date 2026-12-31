@@ -75,7 +75,7 @@ class Hook extends Power {
                 var item4: tool.InventItem = this.item;
                 item11 = (cast item4.getItemData());
             }
-            cd3._setF(-1977614336, cast(item11.props.castTime, Float) * cd4.baseFps, false);
+            cd3.setF("unlock", cast(item11.props.castTime, Float) * cd4.baseFps, false);
         } else {
             chain.cd.setF("maintaining", 0.1 * chain.cd.baseFps, true, null);
         }

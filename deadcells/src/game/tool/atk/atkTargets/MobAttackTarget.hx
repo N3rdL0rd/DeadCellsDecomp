@@ -248,10 +248,10 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
             var cd3: tool.Cooldown = this.parent.cd;
             var value: Float = cast((cast Data.item.byId.get("RootTrap") : Rows.ItemRow2).props.effectCD, Float) * cd3.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(-1914699776)) {
+            if (cd2.has("rootTrapBuffLimit")) {
                 flag2 = true;
             } else {
-                cd2._setF(-1914699776, value, false);
+                cd2.setF("rootTrapBuffLimit", value, false);
                 flag2 = false;
             }
             flag = !flag2;
@@ -270,10 +270,10 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
             var cd5: tool.Cooldown = this.parent.cd;
             var value2: Float = cast((cast Data.item.byId.get("MarkBow") : Rows.ItemRow2).props.effectCD, Float) * cd5.baseFps;
             var flag4: Bool;
-            if (cd4.fastCheck.exists(-1912602624)) {
+            if (cd4.has("bowMarkLimit")) {
                 flag4 = true;
             } else {
-                cd4._setF(-1912602624, value2, false);
+                cd4.setF("bowMarkLimit", value2, false);
                 flag4 = false;
             }
             flag3 = !flag4;
@@ -333,7 +333,7 @@ class MobAttackTarget extends tool.atk.AttackTargetImpl<en.Mob> {
                         var flag2: Bool;
                         if (e.life > 0 && e.cd != null) {
                             var eCd: tool.Cooldown = e.cd;
-                            var hasSetF: Bool = eCd._hasSetF(-1916796928, cast(inf.props.tick, Float) * e.cd.baseFps, false);
+                            var hasSetF: Bool = eCd.hasSetF("shareDmgFx", cast(inf.props.tick, Float) * e.cd.baseFps, false);
                             flag2 = !hasSetF;
                         } else {
                             flag2 = true;

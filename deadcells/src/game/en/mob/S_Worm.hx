@@ -220,7 +220,7 @@ class S_Worm extends en.Mob {
                 eCd = e.cd;
                 var rtSaved = e.cd;
                 frames = Math.ffloor(cast(inf3.props.stunTime, Float) * (0.8 + Math.random() * 0.3999999999999999) * rtSaved.baseFps * 1000.0) / 1000.0;
-                get2 = eCd.fastCheck.get(-2097152000);
+                get2 = eCd.fastCheck.get(eCd.key("blockTeleport"));
                 if (get2 != null && frames < get2.frames && false) {
                     continue;
                 }
@@ -235,7 +235,7 @@ class S_Worm extends en.Mob {
                         get2.frames = frames;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(-2097152000, frames);
-                        eCd.fastCheck.set(-2097152000, cdInst);
+                        eCd.fastCheck.set(eCd.key("blockTeleport"), cdInst);
                         eCd.cdList.push(cdInst);
                     }
                 }
@@ -407,14 +407,14 @@ class S_Worm extends en.Mob {
                     flag4 = false;
                 }
                 var flag5: Bool;
-                if (flag4 && super.getOldSkill("teleport").isReady() && !this.cd.fastCheck.exists(-2097152000)) {
+                if (flag4 && super.getOldSkill("teleport").isReady() && !this.cd.has("blockTeleport")) {
                     var cd2: tool.Cooldown = this.cd;
                     var rpFrames = 0.3 * this.cd.baseFps;
                     var flag6: Bool;
-                    if (cd2.fastCheck.exists(-2092957696)) {
+                    if (cd2.has("teleportCheck")) {
                         flag6 = true;
                     } else {
-                        cd2._setF(-2092957696, rpFrames, false);
+                        cd2.setF("teleportCheck", rpFrames, false);
                         flag6 = false;
                     }
                     flag5 = !flag6;
@@ -553,7 +553,7 @@ class S_Worm extends en.Mob {
                     } else {
                         flag14 = false;
                     }
-                    if (flag14 && !this.cd._hasSetF(-2076180480, this.cd.baseFps, false)) {
+                    if (flag14 && !this.cd.hasSetF("stepJump", this.cd.baseFps, false)) {
                         super.bump(this.dir * 0.3, -0.5, null);
                     } else {
                         var flag15: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
@@ -584,7 +584,7 @@ class S_Worm extends en.Mob {
                         } else {
                             hasColl2 = false;
                         }
-                        if (hasColl2 && !this.cd._hasSetF(-2076180480, this.cd.baseFps, false)) {
+                        if (hasColl2 && !this.cd.hasSetF("stepJump", this.cd.baseFps, false)) {
                             super.bump(this.dir * 0.3, -0.2, null);
                         } else {
                             var aTarget11: Entity = this.aTarget;

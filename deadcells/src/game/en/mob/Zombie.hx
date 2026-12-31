@@ -147,9 +147,9 @@ class Zombie extends en.Mob {
             var frames: Float = (get3 == null ? 0.0 : get3.frames);
             super.lockAiS(frames / this.cd.baseFps + 0.5);
         }
-        if (this.cd.fastCheck.exists(-2015363072)) {
+        if (this.cd.has("jumpingAttack")) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(-2015363072);
+            cd3.unset("jumpingAttack");
             var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
             var frames2: Float = (get5 == null ? 0.0 : get5.frames);
             super.lockAiS(frames2 / this.cd.baseFps + 0.5);

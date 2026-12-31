@@ -587,7 +587,7 @@ class Mage360 extends en.Mob {
                 this.spr.get_anim().stopWithStateAnims();
             }
         }
-        if (!this.cd._hasSetF(-2134900736, 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("orbFx", 0.1 * this.cd.baseFps, false)) {
             this._level.fx.shooterOrb(this.get_shootX(), this.get_shootY(), 7819992);
         }
         var lp: Array<Int> = (this.animationTracks.get(this.spr.groupName) : haxe.ds.StringMap<Dynamic>).get("miniOrbA");

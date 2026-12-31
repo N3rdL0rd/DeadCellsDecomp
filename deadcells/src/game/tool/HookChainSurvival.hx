@@ -523,7 +523,7 @@ class HookChainSurvival extends Process {
     public function collisionCheck(x: Float, y: Float): Void {
         for (e in this.targetGetter()) {
             var flag: Bool;
-            if (e.canBeHitBy(this.owner) && !e.cd.fastCheck.exists(-1690304512) && e._team != this.owner._team) {
+            if (e.canBeHitBy(this.owner) && !e.cd.has("hitBallServante") && e._team != this.owner._team) {
                 if (e.affects[3].length <= 0) {
                     var owner: en.mob.AmazonSurvival;
                     owner = this.owner;
@@ -565,7 +565,7 @@ class HookChainSurvival extends Process {
                 if (e.affects[6].length <= 0 && this.atkData.isSuccess()) {
                     var eCd: tool.Cooldown;
                     eCd = e.cd;
-                    eCd._setF(-1690304512, 0.5 * e.cd.baseFps, false);
+                    eCd.setF("hitBallServante", 0.5 * e.cd.baseFps, false);
                 } else {
                     this.owner._level.lAudio.playEventAt(hxd.Res.sfx.env.arrow_block, x, y, null, null, null);
                     var cd2: Pkg_libs_Cooldown;

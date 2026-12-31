@@ -1263,7 +1263,7 @@ class Bomber extends en.Mob {
             this.bump(0.0, cast(inf2.props.bump, Float), true);
             var cd2: tool.Cooldown = this.cd;
             var frames: Float = Math.ffloor(4.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(-1556086784);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("diving"));
             if (get2!=null && frames<get2.frames && false) {} else {
                 if (frames <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -1276,14 +1276,14 @@ class Bomber extends en.Mob {
                         get2.frames = frames;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(-1556086784, frames);
-                        cd2.fastCheck.set(-1556086784, cdInst);
+                        cd2.fastCheck.set(cd2.key("diving"), cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }
             }
             this.disableRepellingForS(3.0, true);
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(-2038431744);
+            cd3.unset("targetTracking");
             return;
         };
         atk2.dynOnInterrupt = function(_arg: Float) {
@@ -1327,7 +1327,7 @@ class Bomber extends en.Mob {
                 if (flag7) {
                     var eCd: tool.Cooldown = e.cd;
                     var frames2: Float = Math.ffloor(cast(inf3.props.lock, Float) * e.cd.baseFps * 1000.0) / 1000.0;
-                    get2 = eCd.fastCheck.get(-2036334592);
+                    get2 = eCd.fastCheck.get(eCd.key("alliesFlightLock"));
                     if (get2 != null && frames2 < get2.frames && false) {
                     }else {
                         if (frames2 <= 0.0 && get2 != null) {
@@ -1341,7 +1341,7 @@ class Bomber extends en.Mob {
                                 get2.frames = frames2;
                             } else {
                                 cdInst = new tool.Cooldown.ToolCdInst(-2036334592, frames2);
-                                eCd.fastCheck.set(-2036334592, cdInst);
+                                eCd.fastCheck.set(eCd.key("alliesFlightLock"), cdInst);
                                 eCd.cdList.push(cdInst);
                             }
                         }
@@ -1395,9 +1395,9 @@ class Bomber extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(-1553989632)) {
+        if (this.cd.has("landSquash")) {
             var spr2: HSprite = this.spr;
-            var scaled: Float = spr2.scaleY * (0.5 + 0.5 * (1.0 - this.cd._getRatio(-1553989632)));
+            var scaled: Float = spr2.scaleY * (0.5 + 0.5 * (1.0 - this.cd._getRatio(this.cd.key("landSquash"))));
             spr2.scaleY = scaled;
         }
         if (this.isFlying) {
@@ -1406,16 +1406,16 @@ class Bomber extends en.Mob {
             spr3.y = bobbed;
             this.flightTime += super.get_tmod();
         }
-        if (this.cd.fastCheck.exists(-1556086784) && !this.cd._hasSetF(-1551892480, 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.has("diving") && !this.cd.hasSetF("diveFx", 0.03 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16711680, false);
         }
         if (this.isFlying && !super.hasSkillCharging()) {
             this._level.fx.tailLine(this, 7812095, 0.6, 1.0, cast 1, cast 0, cast -8);
-            if (!this.cd._hasSetF(-1549795328, 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("jetpackFx", 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.bomberJetpack(this, (((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)) - this.dir * 13), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)) - this.hei * 0.5 - 10.0, 1.57 + this.dir * 0.3 + this.dx * 1.1, 14522675, 7812095);
             }
             var flag: Bool;
-            if (!this.cd._hasSetF(-1547698176, 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("jetpackSmoke", 0.03 * this.cd.baseFps, false)) {
                 var value: Float;
                 value = this.dx + this.bdx;
                 if (!((value < 0.0 ? -value : value) >= 0.04)) {
@@ -1449,7 +1449,7 @@ class Bomber extends en.Mob {
 
     public function stopFlight(safely: Bool): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(-1556086784);
+        cd2.unset("diving");
         this.isFlying = false;
         this.hasGravity = true;
         this.collisionMode = CollisionMode.Normal;
@@ -1526,18 +1526,18 @@ class Bomber extends en.Mob {
             this.onFront = false;
             super.setDepth(Const.DP_ROOM_MAIN);
         }
-        if (this.cd.fastCheck.exists(-1556086784)) {
+        if (this.cd.has("diving")) {
             var inf: Rows.MobSkillRow = this.diveSkillInfos;
             super.enableRepelling();
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(-1556086784);
+            cd2.unset("diving");
             this._level.fx.landHeavy((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1119270, 11406091);
             super.lockAiS(inf.lockAiAfter);
             super.getOldSkill("skyDive").playHitSfx(null, null);
             this.spr.get_anim().stopWithStateAnims();
             this.spr.get_anim().play("atkCIdle", null, null);
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(-1553989632, 0.22 * this.cd.baseFps, false);
+            cd3.setF("landSquash", 0.22 * this.cd.baseFps, false);
             var n: Int = cast(inf.props.range, Int) + 1;
             for (ox in -cast(inf.props.range, Int)...n) {
                 var levelMap: LevelMap;
@@ -1575,7 +1575,7 @@ class Bomber extends en.Mob {
 
     public override function behaviourAi(): Void {
         var owner = this;
-        if (this.cd.fastCheck.exists(-1556086784)) {
+        if (this.cd.has("diving")) {
             return;
         }
         var flag: Bool;
@@ -1586,10 +1586,10 @@ class Bomber extends en.Mob {
             flag = false;
         }
         if (flag && this.aTarget.cy - (this._level == null ? null : this._level.map).getCeilY(this.aTarget.cx, this.aTarget.cy, null, null) < this.diveHei) {
-            this.cd._setF(-1545601024, 0.3 * this.cd.baseFps, false);
+            this.cd.setF("maintainUndercover", 0.3 * this.cd.baseFps, false);
             this.targetUndercoverS += 0.03333333333333333;
         } else {
-            if (!this.cd.fastCheck.exists(-1545601024)) {
+            if (!this.cd.has("maintainUndercover")) {
                 this.targetUndercoverS = 0.0;
             }
         }
@@ -1610,7 +1610,7 @@ class Bomber extends en.Mob {
                 flag3 = true;
             }
             if (flag3 || !this.aTarget.canBeDetected()) {
-                if (!this.cd._hasSetF(-2030043136, 5.0 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("landTracking", 5.0 * this.cd.baseFps, false)) {
                     var all: Array<h2d.col.IPoint> = Bresenham.getDisc(this.cx, this.cy, 12);
                     var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper((cast all : Array<h2d.col.IPoint>));
                     for (i in 0...dh.elementsCount) {
@@ -1673,7 +1673,7 @@ class Bomber extends en.Mob {
                     this.stopFlight(true);
                 }
             } else {
-                if (!this.cd._hasSetF(-2038431744, cast(this.flyInfos.props.tick, Float) * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("targetTracking", cast(this.flyInfos.props.tick, Float) * this.cd.baseFps, false)) {
                     var tcy: Int = Std.int(this.aTarget.cy - this.diveHei);
                     var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                     var ceilY: Int = levelMap4.getCeilY(this.aTarget.cx, this.aTarget.cy, null, null);
@@ -1681,7 +1681,7 @@ class Bomber extends en.Mob {
                     var flyTo3: tool.CPoint = this.flyTo;
                     flyTo3.cx = this.aTarget.cx;
                     flyTo3.cy = tcy;
-                    this.cd._setF(-1543503872, (cast(this.flyInfos.props.tick, Float) + 0.2) * this.cd.baseFps, false);
+                    this.cd.setF("isTrackingForDive", (cast(this.flyInfos.props.tick, Float) + 0.2) * this.cd.baseFps, false);
                 }
                 var flag6: Bool;
                 if ((targetIsUndercover || !this.diveSkill.isReady()) && super.distToGroundCase() <= 3.0) {
@@ -1709,7 +1709,7 @@ class Bomber extends en.Mob {
             }
         } else {
             super.behaviourAi();
-            if (this.flySkill.isReady() && !this.cd.fastCheck.exists(-2036334592) && !this.cd.fastCheck.exists(-1541406720)) {
+            if (this.flySkill.isReady() && !this.cd.has("alliesFlightLock") && !this.cd.has("flightLock")) {
                 if (this.affects[15].length <= 0) {
                     var flag8: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     if (!flag8 && super.distToGroundCase() >= 4.0) {
@@ -1776,9 +1776,9 @@ class Bomber extends en.Mob {
             this.stopFlight(false);
         }
         if (super.isUnconscious()) {
-            this.cd._setS(-1541406720, 0.5, false);
+            this.cd.setS("flightLock", 0.5, false);
         }
-        if (this.cd.fastCheck.exists(-1556086784)) {
+        if (this.cd.has("diving")) {
             this.dy += cast(super.getOldSkillInfos("skyDive").props.speed, Float) * super.getMoveSpeedMul();
             var e: tool.Team.TeamIterator;
             if (this._team == null) {
@@ -2467,7 +2467,7 @@ class Bomber extends en.Mob {
                 } else {
                     flag = false;
                 }
-                if (flag && !e2.cd.fastCheck.exists(-1539309568 | (this.__uid & 2097151))) {
+                if (flag && !e2.cd.has("bomberDiveHit" + this.__uid)) {
                     var diveSkillInfos: Rows.MobSkillRow;
                     diveSkillInfos = this.diveSkillInfos;
                     var a: tool.atk.AttackData;
@@ -2545,7 +2545,7 @@ class Bomber extends en.Mob {
                         this.dy *= 0.7;
                     }
                 }
-                if (!this.cd._hasSetS(-2023751680, 0.2, false)) {
+                if (!this.cd.hasSetS("dirUpdate", 0.2, false)) {
                     var dir: Int;
                     if (this.aTarget == null) {
                         dir = ((this.cx + this.xr) * 24.0 < (this.flyTo.cx + 0.5) * 24.0 ? 1 : -1);

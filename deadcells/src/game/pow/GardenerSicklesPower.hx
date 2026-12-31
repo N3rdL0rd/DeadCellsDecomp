@@ -36,7 +36,7 @@ class GardenerSicklesPower extends Power {
         this.owner.setAffectS(4, cast(castTime, Float));
         (cast this.owner : en.Hero).lockControlsS(cast(castTime, Float));
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-2000683008, cast(castTime, Float) * this.cd.baseFps, false);
+        cd2.setF("cast", cast(castTime, Float) * this.cd.baseFps, false);
         super.setDurationS(99999.0);
         this.owner._level.lAudio.playEvent(hxd.Res.sfx.active.active_sickle_use, null, null, null);
         (cast this.owner : en.Hero).resetCooldownForItem(this.item);
@@ -94,7 +94,7 @@ class GardenerSicklesPower extends Power {
             var item6: tool.InventItem = this.item;
             itemData3 = (cast item6.getItemData());
         }
-        bCd._setF(-1998585856, cast(itemData3.props.lock, Float) * bCd2.baseFps, false);
+        bCd.setF("preventCatch", cast(itemData3.props.lock, Float) * bCd2.baseFps, false);
         return b;
     }
 
@@ -122,7 +122,7 @@ class GardenerSicklesPower extends Power {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd != null && this.cd.fastCheck.exists(-2000683008)) {
+        if (this.cd != null && this.cd.has("cast")) {
             return;
         }
         if ((this.leftSickle == null || this.leftSickle.destroyed) && (this.rightSickle == null || this.rightSickle.destroyed) && (this.leftSickle2 == null || this.leftSickle2.destroyed) && (this.rightSickle2 == null || this.rightSickle2.destroyed) && !this.destroyed) {

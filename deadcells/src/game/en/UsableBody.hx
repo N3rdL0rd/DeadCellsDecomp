@@ -67,7 +67,7 @@ class UsableBody extends en.Interactive {
 
     public override function onFocusHomunculus(by: en.Homunculus): Void {
         super.onFocusHomunculus(by);
-        if (this.cd.fastCheck.exists(-1503657984)) {
+        if (this.cd.has("tip")) {
             return;
         }
         var e: Tooltip = super.createLargeTip(null);

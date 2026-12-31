@@ -76,10 +76,10 @@ class Tornado extends Power {
             var cd2: tool.Cooldown = this.cd;
             var value3: Float = 0.03 * this.cd.baseFps;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(-1937768448)) {
+            if (cd2.has("fxTornado")) {
                 flag2 = true;
             } else {
-                cd2._setF(-1937768448, value3, false);
+                cd2.setF("fxTornado", value3, false);
                 flag2 = false;
             }
             if (!flag2) {
@@ -140,10 +140,10 @@ class Tornado extends Power {
             var cd3: tool.Cooldown = this.cd;
             var value7: Float = 0.06 * this.cd.baseFps;
             var flag3: Bool;
-            if (cd3.fastCheck.exists(-1935671296)) {
+            if (cd3.has("groundDirt")) {
                 flag3 = true;
             } else {
-                cd3._setF(-1935671296, value7, false);
+                cd3.setF("groundDirt", value7, false);
                 flag3 = false;
             }
             var flag4: Bool;
@@ -166,16 +166,16 @@ class Tornado extends Power {
                 }
             }
             var flag5: Bool;
-            if (this.sharknado && !this.cd.fastCheck.exists(-1933574144)) {
+            if (this.sharknado && !this.cd.has("waitForShark")) {
                 var cd4: tool.Cooldown;
                 cd4 = this.cd;
                 var value9: Float;
                 value9 = 0.7 * this.cd.baseFps;
                 var flag6: Bool;
-                if (cd4.fastCheck.exists(-1931476992)) {
+                if (cd4.has("sharknado")) {
                     flag6 = true;
                 } else {
-                    cd4._setF(-1931476992, value9, false);
+                    cd4.setF("sharknado", value9, false);
                     flag6 = false;
                 }
                 flag5 = !flag6;
@@ -653,7 +653,7 @@ class Tornado extends Power {
                 sharkW = hero.weaponsManager.findInMain(tool.weap.Shark);
                 if (sharkW != null) {
                     var cd2 = this.cd;
-                    cd2._setF(-1933574144, 0.8 * this.cd.baseFps, false);
+                    cd2.setF("waitForShark", 0.8 * this.cd.baseFps, false);
                     var i: Int;
                     i = 0;
                     var dataTruelle: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -1037,10 +1037,10 @@ class Tornado extends Power {
         var cd5: tool.Cooldown = this.cd;
         var value10: Float = this.tickRate * 2.0 * this.cd.baseFps;
         var flag7: Bool;
-        if (cd5.fastCheck.exists(-1929379840)) {
+        if (cd5.has("tickRepel")) {
             flag7 = true;
         } else {
-            cd5._setF(-1929379840, value10, false);
+            cd5.setF("tickRepel", value10, false);
             flag7 = false;
         }
         if (!flag7) {

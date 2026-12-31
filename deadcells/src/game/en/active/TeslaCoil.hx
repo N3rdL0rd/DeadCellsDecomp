@@ -509,7 +509,7 @@ class TeslaCoil extends en.active.Turret {
     public override function shoot(e: Entity): Void {
         super.shoot(e);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-1900019712, 0.6 * this.cd.baseFps, false);
+        cd2.setF("firing", 0.6 * this.cd.baseFps, false);
     }
 
     public override function fixedUpdate(): Void {
@@ -573,7 +573,7 @@ class TeslaCoil extends en.active.Turret {
         var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind9: tool.InventItemKind;
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(-1900019712)) {
+        if (this.cd.has("firing")) {
             if (this.affects[37].length <= 0) {
                 var n: Int;
                 n = Std.int(this.rangeCase + 1);
@@ -715,10 +715,10 @@ class TeslaCoil extends en.active.Turret {
                     eCd = e.cd;
                     value2 = 0.2 * e.cd.baseFps;
                     fastCheck = eCd.fastCheck;
-                    if (eCd.fastCheck.exists(-1897922560)) {
+                    if (eCd.has("teslaCoilHit")) {
                         flag = true;
                     } else {
-                        eCd._setF(-1897922560, value2, false);
+                        eCd.setF("teslaCoilHit", value2, false);
                         flag = false;
                     }
                     if (!flag) {
@@ -1019,7 +1019,7 @@ class TeslaCoil extends en.active.Turret {
         var currentGroup4: LibGroup;
         var frame2: FrameData;
         super.postUpdate();
-        if (this.cd.fastCheck.exists(-1900019712)) {
+        if (this.cd.has("firing")) {
             if (this.spr.groupName == "turretCoil") {
                 var spr2: HSprite = this.spr;
                 var rtVisualLibrary60:SpriteLib = null;
@@ -1105,7 +1105,7 @@ class TeslaCoil extends en.active.Turret {
             var spr3: HSprite = this.spr;
             var x: Float = spr3.x + Std.random(2) * (Std.random(2) * 2 - 1);
             spr3.x = x;
-            if (!this.cd._hasSetF(-1895825408, ({ var rate: tool.Cooldown = this.cd; Math.random() * 0.2 * rate.baseFps; }), false)) {
+            if (!this.cd.hasSetF("teslaCoilRandomBoltFX", ({ var rate: tool.Cooldown = this.cd; Math.random() * 0.2 * rate.baseFps; }), false)) {
                 var n: Int = this.rangeCase * 24;
                 var randomX: Float = (24.0 + Math.random() * (n - 24.0)) * (Std.random(2) * 2 - 1);
                 var n2: Int = this.rangeCase * 24;
@@ -1132,7 +1132,7 @@ class TeslaCoil extends en.active.Turret {
                     fx2.lightningBolt(headX, headY, value3 + randomX, value4 - randomY, 0.2, cast(propsColor2, Int), cast(itemData4.props.color, Int), null, false, false);
                 }
             }
-            if (!this.cd._hasSetF(-1893728256, 0.4 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("teslaCoilCircleBoltFX", 0.4 * this.cd.baseFps, false)) {
                 var fx3: Fx = this._level.fx;
                 var n3: Int = this.rangeCase * 24;
                 if (this.item == null) {

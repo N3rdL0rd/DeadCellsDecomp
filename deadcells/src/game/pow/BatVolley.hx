@@ -105,7 +105,7 @@ class BatVolley extends Power {
             var item8: tool.InventItem = this.item;
             itemData6 = (cast item8.getItemData());
         }
-        cd2._setF(-1954545664, cast(itemData6.props.castTime, Float) * cd3.baseFps, false);
+        cd2.setF("bat", cast(itemData6.props.castTime, Float) * cd3.baseFps, false);
     }
 
     public function throwBat(): Void {
@@ -212,7 +212,7 @@ class BatVolley extends Power {
                 item12 = this.item;
                 itemData9 = (cast item12.getItemData());
             }
-            cd2._setF(-1954545664, cast(itemData9.props.castTime, Float) * cd3.baseFps, false);
+            cd2.setF("bat", cast(itemData9.props.castTime, Float) * cd3.baseFps, false);
         }
     }
 }

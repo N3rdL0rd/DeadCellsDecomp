@@ -309,7 +309,7 @@ class FireWall extends Entity {
             } else {
                 flag = false;
             }
-            if (flag && !o.cd._hasSetF(-1591738368, cast(this.skillInfos.props.tick, Float) * o.cd.baseFps, false)) {
+            if (flag && !o.cd.hasSetF("fireWallTick", cast(this.skillInfos.props.tick, Float) * o.cd.baseFps, false)) {
                 var ad: tool.atk.AttackData = this.createTouchAttack();
                 tool.atk.AttackUtils.hit(ad, o);
                 if (this.destroyOnTouch && ad.isSuccess() && o == this._level.game.hero) {
@@ -348,7 +348,7 @@ class FireWall extends Entity {
     }
 
     public dynamic function playFx(): Void {
-        if (!this.cd._hasSetF(-1589641216, 0.05 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("fxFireWall", 0.05 * this.cd.baseFps, false)) {
             this._level.fx.fireWallRock(this, this.radius * 24.0 * 1.1, this.hei);
             this._level.fx.fireWall(this, this.radius * 24.0 * 1.1, this.hei);
         }

@@ -912,7 +912,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return false;
     }
 
-    public function onStun(): Void { this.eye.set(null, null, 0); if (this.dashAtk != null) { this.dashAtk.interrupt(); } if (this.speedDash != null) { this.endDash(true); } if (this.shootSpikesAtk != null) { this.shootSpikesAtk.interrupt(); } if (this.cd.fastCheck.exists(-1660944384)) { this.cd._unsetK(-1660944384); this.isAttacking = false; this.eye.set(null, null, 0); this.shootSpikesAtk.startCooldown(null); this.setGlobalCD(); } if (this.megaShootSpikesAtk != null) { this.megaShootSpikesAtk.interrupt(); } if (this.cd.fastCheck.exists(-1671430144)) { this.cd._unsetK(-1671430144); this.megaShootSpikesAtk.startCooldown(null); this.isAttacking = false; this.eye.set(null, null, 0); this.setGlobalCD(); this.setPlatformsState(false); this._level.viewport.track(this._level.game.hero, null); var viewport: Viewport = this._level.viewport; viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, this.defaultZoom, null, 500.0).update(viewport.updateSizes); } if (this.shockAtk != null) { this.shockAtk.interrupt(); } this.cd._unsetK(-1654652928); for (s in this.oldSkills) { if (s.isReady()) { s.startCooldown(null); } } this.setGlobalCD(); }
+    public function onStun(): Void { this.eye.set(null, null, 0); if (this.dashAtk != null) { this.dashAtk.interrupt(); } if (this.speedDash != null) { this.endDash(true); } if (this.shootSpikesAtk != null) { this.shootSpikesAtk.interrupt(); } if (this.cd.has("spikesShoot")) { this.cd.unset("spikesShoot"); this.isAttacking = false; this.eye.set(null, null, 0); this.shootSpikesAtk.startCooldown(null); this.setGlobalCD(); } if (this.megaShootSpikesAtk != null) { this.megaShootSpikesAtk.interrupt(); } if (this.cd.has("megaSpikesShoot")) { this.cd.unset("megaSpikesShoot"); this.megaShootSpikesAtk.startCooldown(null); this.isAttacking = false; this.eye.set(null, null, 0); this.setGlobalCD(); this.setPlatformsState(false); this._level.viewport.track(this._level.game.hero, null); var viewport: Viewport = this._level.viewport; viewport.tw.create_(function(): Dynamic { return viewport.zoom; }, function(obj: Dynamic): Void { viewport.set_zoom(cast(obj, Float)); }, null, this.defaultZoom, null, 500.0).update(viewport.updateSizes); } if (this.shockAtk != null) { this.shockAtk.interrupt(); } this.cd.unset("shock"); for (s in this.oldSkills) { if (s.isReady()) { s.startCooldown(null); } } this.setGlobalCD(); }
 
     public override function set_sprAlpha(v: Float): Float {
         if (this.cont != null) {
@@ -990,10 +990,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var ang: Float = Math.atan2(destY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), destX - (this.cx + this.xr) * 24.0);
             var cd2: tool.Cooldown = this.cd;
             var flag2: Bool;
-            if (cd2.fastCheck.exists(-1652555776)) {
+            if (cd2.has("dashAtkFx")) {
                 flag2 = true;
             } else {
-                cd2._setF(-1652555776, 1.0, false);
+                cd2.setF("dashAtkFx", 1.0, false);
                 flag2 = false;
             }
             if (!flag2) {
@@ -1026,7 +1026,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.shootSpikesAtk.playChargeSfx(null, null);
     };
         this.shootSpikesAtk.dynOnCharging = function(r: Float) {
-        if (!this.cd._hasSetF(-1650458624, 1.0, false)) {
+        if (!this.cd.hasSetF("shootSpikesAtkFx", 1.0, false)) {
             this._level.fx.chargeDashBeholder(this, r, this.radius * 2.0, 1826069);
         }
     };
@@ -1065,9 +1065,9 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.curNumShootSpikes = numTime;
             this.megaShootSpikesAtk.playChargeSfx(null, null);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-1671430144, 0.05 * this.cd.baseFps, false);
+            cd2.setF("megaSpikesShoot", 0.05 * this.cd.baseFps, false);
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(-1669332992, 3.5 * this.cd.baseFps, false);
+            cd3.setF("megaSpikesShootTtclWaitTime", 3.5 * this.cd.baseFps, false);
         };
         this.megaShootSpikesAtk.dynOnInterrupt = function(r): Void { this.setPlatformsState(false); };
         if (this.bossLevel < 3) {
@@ -1088,7 +1088,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
         this.shockAtk.dynOnExecute = function(r: Float): Void {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-1654652928, cast(inf.props.duration, Float) * this.cd.baseFps, false);
+            cd2.setF("shock", cast(inf.props.duration, Float) * this.cd.baseFps, false);
             this.shockAtk.playReleaseSfx(null, null);
         };
     }
@@ -1368,7 +1368,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.setGlobalCD();
         } else {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-1660944384, cast(inf.props.triggerDelay, Float) * this.cd.baseFps, false);
+            cd2.setF("spikesShoot", cast(inf.props.triggerDelay, Float) * this.cd.baseFps, false);
         }
     }
 
@@ -1413,7 +1413,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var destY: Int = spotDest.cy;
             this.dashTo(destX * 24, destY * 24, cast(inf.props.triggerDelay, Float), null);
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-1671430144, cast(inf.props.triggerDelay, Float) * this.cd.baseFps, false);
+            cd2.setF("megaSpikesShoot", cast(inf.props.triggerDelay, Float) * this.cd.baseFps, false);
         }
     }
 
@@ -1432,7 +1432,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.set(null, "bodyNaked");
         } else {
             this._level.viewport.shakeS(Math.abs(Math.cos(Math.atan2(this.dy + this.bdy, this.dx + this.bdx))), Math.abs(Math.sin(Math.atan2(this.dy + this.bdy, this.dx + this.bdx))), 1.0);
-            this.cd._setF(-1656750080, 0.1 * this.cd.baseFps, false);
+            this.cd.setF("spikesIn", 0.1 * this.cd.baseFps, false);
         }
         this.dx = this.dy = 0.0;
         this.speedDash = null;
@@ -1441,7 +1441,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function setGlobalCD(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-1665138688, (cast 1) * this.multGlobalCD * this.cd.baseFps, false);
+        cd2.setF("globalAttackCD", (cast 1) * this.multGlobalCD * this.cd.baseFps, false);
     }
 
     public override function initMove(): Void {
@@ -1459,16 +1459,16 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.move.stop();
         var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(-1663041536, (this.bossLevel == 1 ? 2.0 : (this.bossLevel == 2 || this.bossLevel == 3 ? 1.75 : (this.bossLevel == 4 || this.bossLevel == 5 ? 1.5 : (this.bossLevel == 6 || this.bossLevel == 7 ? 1.25 : 2.0)))) * this.cd.baseFps, false);
+        arg0Cd.setF("moveAI", (this.bossLevel == 1 ? 2.0 : (this.bossLevel == 2 || this.bossLevel == 3 ? 1.75 : (this.bossLevel == 4 || this.bossLevel == 5 ? 1.5 : (this.bossLevel == 6 || this.bossLevel == 7 ? 1.25 : 2.0)))) * this.cd.baseFps, false);
     };
     }
 
     public override function behaviourAi(): Void {
         super.setAttackTarget(this.nemesisTarget);
-        if (this.isDying || this.life <= 0 || this.speedDash != null || this.bHidden || super.hasSkillCharging() || this.hasSpikesOut || this.isAttacking || this.cd.fastCheck.exists(-1654652928)) {
+        if (this.isDying || this.life <= 0 || this.speedDash != null || this.bHidden || super.hasSkillCharging() || this.hasSpikesOut || this.isAttacking || this.cd.has("shock")) {
             return;
         }
-        if (!super.get_mvFly().hasTarget() && !this.cd.fastCheck.exists(-1663041536)) {
+        if (!super.get_mvFly().hasTarget() && !this.cd.has("moveAI")) {
             var cPoints: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
             for (availableSquare in this.availableSquares) {
                 var value: Float;
@@ -1536,10 +1536,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var moveSpeedMul: Float = super.getMoveSpeedMul();
             super.get_mvFly().speed = value9 * moveSpeedMul;
         }
-        if (this.bossRushModifiers.moreTentacles > 0 && !(this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6) && (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>).length < this.bossRushModifiers.moreTentacles && this.cd._hasSetF(-1648361472, this.bossRushModifiers.ttclCooldown * this.cd.baseFps, false)) {
+        if (this.bossRushModifiers.moreTentacles > 0 && !(this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6) && (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>).length < this.bossRushModifiers.moreTentacles && this.cd.hasSetF("ttclBRCooldown", this.bossRushModifiers.ttclCooldown * this.cd.baseFps, false)) {
             this.tentaclesAtk.prepare(null);
         }
-        if (!this.cd.fastCheck.exists(-1665138688)) {
+        if (!this.cd.has("globalAttackCD")) {
             if (this.affects[23].length > 0 || this.affects[8].length > 0) {
                 return;
             }
@@ -1937,7 +1937,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     value5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                     value = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5);
                 }
-                if ((e2.radius + this.radius * 0.75) * (e2.radius + this.radius * 0.75) >= value && !e2.cd._hasSetF(-1646264320, 0.25 * e2.cd.baseFps, false) && tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("dash").power, null, e2).isSuccess()) {
+                if ((e2.radius + this.radius * 0.75) * (e2.radius + this.radius * 0.75) >= value && !e2.cd.hasSetF("beholderDashHit", 0.25 * e2.cd.baseFps, false) && tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("dash").power, null, e2).isSuccess()) {
                     e2.bumpAwayFrom(this, null, null);
                     if (Std.is(e2, en.Hero)) {
                         Boot.ME.slowMo(0.35, 0.3, true, null);
@@ -1969,9 +1969,9 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.isDying = true;
         super.interruptSkills();
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(-1660944384);
+        cd2.unset("spikesShoot");
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(-1671430144);
+        cd3.unset("megaSpikesShoot");
         super.cleanDOT();
         this.setAffectS(5, 99999.0);
         super.get_mvFly().stop();
@@ -2040,7 +2040,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!this.ready) {
             return;
         }
-        if (this.cd.fastCheck.exists(-1654652928)) {
+        if (this.cd.has("shock")) {
             var inf: Rows.MobSkillRow = super.getOldSkillInfos("shock");
             var cd3: Cooldown = this._level.cd;
             var value3: Float = 0.2 * this._level.cd.baseFps;
@@ -2452,7 +2452,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var rseed4: Rand = this.rseed;
         var seed3: Float = (rseed4.seed * 16807.0) % 2147483647.0;
         rseed4.seed = seed3;
-        if (!cd4._hasSetF(-1644167168, (1.0 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0) * cd5.baseFps, false)) {
+        if (!cd4.hasSetF("slime", (1.0 + ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0) * cd5.baseFps, false)) {
             this._level.fx.slimeBeholder(this);
         }
         if (!super.isReady() || this.life <= 0 || this.isDying) {
@@ -2474,7 +2474,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this._level.game.hero.affects[48].length > 0 && (this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6)) {
                     var rpCd = this.cd;
                     var rpBase = this.cd;
-                        if (!rpCd._hasSetF(-1642070016, (0.3 + Math.random() / 4.0) * rpBase.baseFps, false)) {
+                        if (!rpCd.hasSetF("blindEyeSearch", (0.3 + Math.random() / 4.0) * rpBase.baseFps, false)) {
                             ang = Math.random() * (Math.PI * 0.2 - Math.PI * 0.8) + Math.PI * 0.8;
                             var eye3: HSprite = this.eye;
                             var x8: Float = Math.cos(ang) * this.radius * 0.2;

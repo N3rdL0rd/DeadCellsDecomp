@@ -15,10 +15,10 @@ class MobWalkBounce extends tool.mv.MobWalk {
         if ((value < 0.0 ? -value : value) < cast(this.inf.props.distance, Float)) {
             super.updateWalk();
         } else {
-            if (!this.parent.cd.has("stepIdle") && !this.parent.cd.fastCheck.exists(-1537212416)) {
+            if (!this.parent.cd.has("stepIdle") && !this.parent.cd.has("stepMoving")) {
                 var parentCd: tool.Cooldown;
                 parentCd = this.parent.cd;
-                parentCd._setF(-1537212416, (15 + Std.random(3)), false);
+                parentCd.setF("stepMoving", (15 + Std.random(3)), false);
                 super.onStep();
                 if (this.parent.cx < this.t.cx || this.t.cx < this.parent.cx) {
                     var value2: Float;

@@ -589,7 +589,7 @@ class Homunculus extends Entity {
         }
         this.ignoredItem = this.item;
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(-1501560832);
+        cd2.unset("itemChk");
         this.item.hasGravity = true;
         this.item.collisionMode = CollisionMode.Normal;
         if (autoPick) {
@@ -854,7 +854,7 @@ class Homunculus extends Entity {
                     this._level.fx.homunculusJump(this, this.color);
                     var cd6: tool.Cooldown = this.cd;
                     cd6.unset("wasOnGround");
-                    this.cd._setF(-1499463680,0.06*this.cd.baseFps,false);
+                    this.cd.setF("doubleJump", 0.06*this.cd.baseFps, false);
                     this.dy= -(0.4:Float);
                     this.jumpExtra = Std.int(cast 3);
                     this._level.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
@@ -872,7 +872,7 @@ class Homunculus extends Entity {
                     flag8 = false;
                 }
                 var flag10: Bool;
-                if (flag8 && !this.cd.fastCheck.exists(-1499463680) && this.isUsingAirJumpInputs()) {
+                if (flag8 && !this.cd.has("doubleJump") && this.isUsingAirJumpInputs()) {
                     var controller10: tool.Controller.ControllerAccess = this.controller;
                     var n9: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks7: Array<Int> = controller10.getMovementSticks(true);
@@ -882,7 +882,7 @@ class Homunculus extends Entity {
                     flag10 = false;
                 }
                 if (flag10 && (!Main.ME.options.holdToJump || !this.isHoldJumpLock)) {
-                    this.cd._setF(-1499463680,99999.*this.cd.baseFps,false);
+                    this.cd.setF("doubleJump", 99999.*this.cd.baseFps, false);
                     this.dy= -(0.8:Float);
                     this.fallStartY = (this.cy + this.yr) * 24.0;
                     this._level.lAudio.playEvent(hxd.Res.sfx.hero.jump, 0.5, null, null);
@@ -891,14 +891,14 @@ class Homunculus extends Entity {
             }
             var flag11: Bool;
             flag11 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            if (flag11 && this.cd.fastCheck.exists(-1499463680)) {
+            if (flag11 && this.cd.has("doubleJump")) {
                 var cd10: tool.Cooldown = this.cd;
-                cd10._unsetK(-1499463680);
+                cd10.unset("doubleJump");
             }
             var flag12: Bool;
             flag12 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             var flag13: Bool;
-            if (!flag12 && !this.cd.has("jumpLock") && !this.cd.fastCheck.exists(-1497366528)) {
+            if (!flag12 && !this.cd.has("jumpLock") && !this.cd.has("dive")) {
                 var controller11: tool.Controller.ControllerAccess = this.controller;
                 var n10: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks8: Array<Int> = controller11.getMovementSticks(true);
@@ -915,7 +915,7 @@ class Homunculus extends Entity {
                 isPressed2 = false;
             }
             if (isPressed2) {
-                this.cd._setF(-1497366528,99999.*this.cd.baseFps,false);
+                this.cd.setF("dive", 99999.*this.cd.baseFps, false);
                 super.bump(0.0, 0.8, null);
                 var viewport3: Viewport = this._level.viewport;
                 var cd12: Cooldown = viewport3.cd;
@@ -923,9 +923,9 @@ class Homunculus extends Entity {
             }
             var flag14: Bool;
             flag14 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-            if (flag14 && this.cd.fastCheck.exists(-1497366528)) {
+            if (flag14 && this.cd.has("dive")) {
                 var cd13: tool.Cooldown = this.cd;
-                cd13._unsetK(-1497366528);
+                cd13.unset("dive");
             }
             var flag15: Bool;
             if (!this.cd.has("comingBack")) {
@@ -2348,7 +2348,7 @@ class Homunculus extends Entity {
         this.item.hasGravity = false;
         this.item.collisionMode = CollisionMode.None;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-1501560832, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("itemChk", 99999.0 * this.cd.baseFps, false);
         return true;
     }
 
@@ -2716,7 +2716,7 @@ class Homunculus extends Entity {
                 var cd3: tool.Cooldown = this.cd;
                 cd3.setF("jumpLock", 0.1 * this.cd.baseFps, false);
             }
-            if (!this.cd.fastCheck.exists(-1495269376) && this.dy > 0.0) {
+            if (!this.cd.has("hopLock") && this.dy > 0.0) {
                 var controller6: tool.Controller.ControllerAccess = this.controller;
                 var n18: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 var movementSticks3: Array<Int> = controller6.getMovementSticks(null);
@@ -2739,7 +2739,7 @@ class Homunculus extends Entity {
                     this.dy = 0.0;
                     super.bump(0.05 * this.dir, -0.15, null);
                     var cd4: tool.Cooldown = this.cd;
-                    cd4._setF(-1495269376, 0.1 * this.cd.baseFps, false);
+                    cd4.setF("hopLock", 0.1 * this.cd.baseFps, false);
                 }
                 var controller7: tool.Controller.ControllerAccess = this.controller;
                 var n20: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -2763,7 +2763,7 @@ class Homunculus extends Entity {
                     this.dy = 0.0;
                     super.bump(0.05 * this.dir, -0.15, null);
                     var cd5: tool.Cooldown = this.cd;
-                    cd5._setF(-1495269376, 0.1 * this.cd.baseFps, false);
+                    cd5.setF("hopLock", 0.1 * this.cd.baseFps, false);
                 }
             }
             var flag23: Bool;
@@ -2832,7 +2832,7 @@ class Homunculus extends Entity {
             this.releaseItem(true);
             super.kill();
         }
-        if (this.attachedToHero && this.item == null && this.victim == null && !this.cd.has("comingBack") && !this.cd._hasSetF(-1501560832, 0.1 * this.cd.baseFps, false)) {
+        if (this.attachedToHero && this.item == null && this.victim == null && !this.cd.has("comingBack") && !this.cd.hasSetF("itemChk", 0.1 * this.cd.baseFps, false)) {
             for (e in (cast this._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
                 if (this.tryToGrabItem(e)) {
                     break;
@@ -2866,7 +2866,7 @@ class Homunculus extends Entity {
             this.comeBack();
         }
         var value19: Int;
-        if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd._hasSetF(-1493172224, 0.03 * this.cd.baseFps, false) && !this.cd.has("comingBack")) {
+        if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd.hasSetF("victimChk", 0.03 * this.cd.baseFps, false) && !this.cd.has("comingBack")) {
             var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper((cast this._level.entitiesByClass.get(32068) : Array<en.Mob>));
             for (i in 0...dh.elementsCount) {
                 var flag27: Bool;
@@ -3187,10 +3187,10 @@ class Homunculus extends Entity {
                 cd9.unset("dashing");
                 var stunDuration=0.15;            if (stunDuration > 0.) {
                     var cd10: tool.Cooldown = this.cd;
-                    cd10._setF(-1491075072, 0.15 * this.cd.baseFps, false);
+                    cd10.setF("maintainRoot", 0.15 * this.cd.baseFps, false);
                 }
                 var cd11: tool.Cooldown = this.cd;
-                cd11._setF(-1493172224, 99999.0 * this.cd.baseFps, false);
+                cd11.setF("victimChk", 99999.0 * this.cd.baseFps, false);
             }
         }
         var tryGrabStuff: ((Entity) -> Bool) = function(e: Entity): Bool {
@@ -3446,12 +3446,12 @@ class Homunculus extends Entity {
             var arg0Cd2: tool.Cooldown = this.cd;
             arg0Cd2.unset("dashing");
             var arg0Cd3=this.cd;
-            arg0Cd3._setF(-1488977920, 99999.0 * this.cd.baseFps, false);
+            arg0Cd3.setF("miscEntChk", 99999.0 * this.cd.baseFps, false);
             var arg0Cd4: tool.Cooldown = this.cd;
-            arg0Cd4._setF(-1493172224, 99999.0 * this.cd.baseFps, false);
+            arg0Cd4.setF("victimChk", 99999.0 * this.cd.baseFps, false);
             return true;
         };
-        if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd._hasSetF(-1488977920, 0.03 * this.cd.baseFps, false) && !this.cd.has("comingBack")) {
+        if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd.hasSetF("miscEntChk", 0.03 * this.cd.baseFps, false) && !this.cd.has("comingBack")) {
             for (e in (cast this._level.entitiesByClass.get(41031) : Array<en.active.Turret>)) {
                 if(!e.canBeGrabbedByHomunculus()||super.isOpponent(e))continue;if(tryGrabStuff(e)){
                     break;
@@ -3507,7 +3507,7 @@ class Homunculus extends Entity {
             var victim: en.Mob = this.victim;
             if(victim.life<=0||victim.destroyed||!this.victim.canBeGrabbedByHomunculus())this.comeBack();else{
                 super.cancelVelocities();
-                if (this.cd.fastCheck.exists(-1491075072)) {
+                if (this.cd.has("maintainRoot")) {
                     this.victim.setAffectS(15, 0.1);
                 }
                 var stunDuration=0.15;            if (stunDuration > 0. && (cast 0) != 0.0) {

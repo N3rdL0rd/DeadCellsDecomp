@@ -507,7 +507,7 @@ class FireTurret extends en.active.Turret {
 
     public function isFiring(): Bool {
         if (this.life > 0 && !this.destroyed) {
-            return this.cd.fastCheck.exists(-1900019712);
+            return this.cd.has("firing");
         }
         return false;
     }
@@ -520,12 +520,12 @@ class FireTurret extends en.active.Turret {
             e.holdWhile(this.isFiring, true, 0.2, null);
         }
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-1900019712, 0.6 * this.cd.baseFps, false);
+        cd2.setF("firing", 0.6 * this.cd.baseFps, false);
     }
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(-1900019712)) {
+        if (this.cd.has("firing")) {
             if (this.spr.groupName == "turretFlame") {
                 var spr2: HSprite;
                 spr2 = this.spr;
@@ -541,7 +541,7 @@ class FireTurret extends en.active.Turret {
                                 spr4.set(null, "turretFlame");
             }
         }
-        if (this.cd.fastCheck.exists(-1900019712) && !this.cd._hasSetF(-1885339648, 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.has("firing") && !this.cd.hasSetF("firingFx", 0.03 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
             var shootX: Float = this.get_shootX();
             var shootY2: Float = this.get_shootY();
@@ -609,7 +609,7 @@ class FireTurret extends en.active.Turret {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(-1900019712) && !this.cd.hasSetF("tick", 0.3 * this.cd.baseFps, false)) {
+        if (this.cd.has("firing") && !this.cd.hasSetF("tick", 0.3 * this.cd.baseFps, false)) {
             if (this.affects[37].length <= 0) {
                 for (d in 2...Std.int(this.rangeCase + 1)) {
                     var level2: pr.Level = this._level;
@@ -664,7 +664,7 @@ class FireTurret extends en.active.Turret {
                 }
             }
         }
-        if (!this.cd._hasSetS(-1883242496, 0.33, false)) {
+        if (!this.cd.hasSetS("bounds", 0.33, false)) {
             this.updateBounds();
         }
     }

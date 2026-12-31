@@ -1679,7 +1679,7 @@ class LoreManager implements hxbit.Serializable {
 
     public function fixedUpdate(): Void {
         var flag: Bool;
-        if (!this.cd.fastCheck.exists(-1749024768) && pr.Game.ME.hero != null) {
+        if (!this.cd.has("blinked") && pr.Game.ME.hero != null) {
             var hero2: en.Hero = pr.Game.ME.hero;
             flag = hero2.life > 0 && !hero2.destroyed;
         } else {
@@ -1736,7 +1736,7 @@ class LoreManager implements hxbit.Serializable {
                 if (flag2) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
-                    cd2._setF(-1749024768, 99999.0 * this.cd.baseFps, false);
+                    cd2.setF("blinked", 99999.0 * this.cd.baseFps, false);
                     this.get_fx().loreHint(pt.x, pt.y, 3117023, 1.0);
                     this.level.lAudio.playEventAt(hxd.Res.sfx.gpfeedback.lore_room_ping, pt.x, pt.y, null, null, null);
                     break;

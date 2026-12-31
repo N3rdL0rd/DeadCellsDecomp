@@ -140,7 +140,7 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public override function onTouchValidTarget(e: Entity): Void {
-        if (this.cd.has("ignore" + e.__uid) || this.cd.fastCheck.exists(-1996488704)) {
+        if (this.cd.has("ignore" + e.__uid) || this.cd.has("justSplitted")) {
             return;
         }
         var cd2: tool.Cooldown = this.cd;
@@ -199,7 +199,7 @@ class BouncingStoneBullet extends en.Bullet {
                     a = super.createAmmoDrop();
                     a.stickToEntity(this, e);
                 }
-                if (this.cd.fastCheck.exists(-1994391552)) {
+                if (this.cd.has("heroTouch")) {
                     this._level.viewport.shakeS(0.3, 0.3, 0.2);
                     FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16711680, 150.0, 0.33, 0.6, null);
                 }
@@ -295,7 +295,7 @@ class BouncingStoneBullet extends en.Bullet {
         b.splitCount = this.splitCount + 1;
         var bCd: tool.Cooldown = b.cd;
         var frames: Float = Math.ffloor(0.5 * b.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = bCd.fastCheck.get(-1996488704);
+        var get2: tool.Cooldown.ToolCdInst = bCd.fastCheck.get(bCd.key("justSplitted"));
         if (get2 == null || !(frames < get2.frames) || !false) {
             if (frames <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -309,14 +309,14 @@ class BouncingStoneBullet extends en.Bullet {
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(-1996488704, frames);
-                    bCd.fastCheck.set(-1996488704, cdInst);
+                    bCd.fastCheck.set(bCd.key("justSplitted"), cdInst);
                     bCd.cdList.push(cdInst);
                 }
             }
         }
         var bCd2: tool.Cooldown = b.cd;
         var frames2: Float = Math.ffloor(b.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.ToolCdInst = bCd2.fastCheck.get(-1998585856);
+        var get3: tool.Cooldown.ToolCdInst = bCd2.fastCheck.get(bCd2.key("preventCatch"));
         if (get3 == null || !(frames2 < get3.frames) || !false) {
             if (frames2 <= 0.0 && get3 != null) {
                 if (get3 != null) {
@@ -330,7 +330,7 @@ class BouncingStoneBullet extends en.Bullet {
                 } else {
                     var cdInst2: tool.Cooldown.ToolCdInst;
                     cdInst2 = new tool.Cooldown.ToolCdInst(-1998585856, frames2);
-                    bCd2.fastCheck.set(-1998585856, cdInst2);
+                    bCd2.fastCheck.set(bCd2.key("preventCatch"), cdInst2);
                     bCd2.cdList.push(cdInst2);
                 }
             }
@@ -352,7 +352,7 @@ class BouncingStoneBullet extends en.Bullet {
         var scaleX: Float = 1.0 / b.splitCount;
         bSpr.scaleX = scaleX;
         bSpr.scaleY = scaleX;
-        if (this.cd.fastCheck.exists(-1994391552)) {
+        if (this.cd.has("heroTouch")) {
             b.heroTouch();
         }
     }
@@ -367,13 +367,13 @@ class BouncingStoneBullet extends en.Bullet {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.1 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(-1992294400)) {
+        if (cd2.has("tWall")) {
             flag = true;
         } else {
-            cd2._setF(-1992294400, value, false);
+            cd2.setF("tWall", value, false);
             flag = false;
         }
-        if (flag || this.cd.fastCheck.exists(-1990197248)) {
+        if (flag || this.cd.has("tCeil")) {
             return;
         }
         this.dx *= -1.0;
@@ -392,7 +392,7 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public override function onTouchGround(): Void {
-        if (this.cd._hasSetF(-1988100096, 0.1 * this.cd.baseFps, false)) {
+        if (this.cd.hasSetF("tGround", 0.1 * this.cd.baseFps, false)) {
             return;
         }
         this.dy *= -1.0;
@@ -409,7 +409,7 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public function delayedTouchCeil(): Void {
-        if (this.cd._hasSetF(-1990197248, 0.1 * this.cd.baseFps, false)) {
+        if (this.cd.hasSetF("tCeil", 0.1 * this.cd.baseFps, false)) {
             return;
         }
         this.cy += 1;
@@ -437,7 +437,7 @@ class BouncingStoneBullet extends en.Bullet {
         if (this.colCount > cast(this.itemInf.props.count, Int)) {
             super.destroy();
         }
-        if (this.cd.fastCheck.exists(-1994391552)) {
+        if (this.cd.has("heroTouch")) {
             this._level.viewport.shakeS(0.12, 0.12, 0.15);
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16777215, 150.0, 0.2, 0.5, null);
         }
@@ -497,7 +497,7 @@ class BouncingStoneBullet extends en.Bullet {
         } else {
             flag = true;
         }
-        if (!flag && !this.cd.fastCheck.exists(-1998585856) && !this.cd.fastCheck.exists(-1994391552)) {
+        if (!flag && !this.cd.has("preventCatch") && !this.cd.has("heroTouch")) {
             if (this.parent.affects[3].length <= 0) {
                 var parent4: Entity;
                 parent4 = this.parent;
@@ -524,9 +524,9 @@ class BouncingStoneBullet extends en.Bullet {
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.mainColor, 96.0, this.hitLightIntensity, null, null);
         this.accelerate(3);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-1998585856, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("preventCatch", 99999.0 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(-1994391552, 99999.0 * this.cd.baseFps, false);
+        cd3.setF("heroTouch", 99999.0 * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, idx: Int): Void {

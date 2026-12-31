@@ -32,14 +32,14 @@ class EnemyGrenadeWorm extends en.Grenade {
         var e: en.mob.S_HeroWorm = null;
         for (e2 in (cast this._level.entitiesByClass.get(43454) : Array<en.mob.S_HeroWorm>)) {
             e = e2;
-            if (e.parent == hero && e.cd.fastCheck.exists(-2071986176) && e.life > 0 && !e.destroyed) {
+            if (e.parent == hero && e.cd.has("countered") && e.life > 0 && !e.destroyed) {
                 existings++;
             }
         }
         var limit: Int = (item.getKindId() == "ParryShield" ? 6 : 3);
         while (limit - 3 < existings) {
             for (e in (cast this._level.entitiesByClass.get(43454) : Array<en.mob.S_HeroWorm>)) {
-                if (e.parent == hero && e.cd.fastCheck.exists(-2071986176) && e.life > 0 && !e.destroyed) {
+                if (e.parent == hero && e.cd.has("countered") && e.life > 0 && !e.destroyed) {
                     e.depop();
                     existings--;
                     break;
@@ -50,7 +50,7 @@ class EnemyGrenadeWorm extends en.Grenade {
         var created: Array<Entity> = ([] : Array<Entity>);
         e = (cast en.Mob.createSideKick(hero, "S_HeroWorm", this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroWorm);
         var eCd: tool.Cooldown = e.cd;
-        eCd._setF(-2071986176, 99999.0 * e.cd.baseFps, false);
+        eCd.setF("countered", 99999.0 * e.cd.baseFps, false);
         e.xr = this.xr;
         e.yr = this.yr;
         e.initLife(hero.maxLife * 0.3, null);
@@ -62,7 +62,7 @@ class EnemyGrenadeWorm extends en.Grenade {
         created.push(e);
         e = (cast en.Mob.createSideKick(hero, "S_HeroWorm", this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroWorm);
         var eCd2: tool.Cooldown = e.cd;
-        eCd2._setF(-2071986176, 99999.0 * e.cd.baseFps, false);
+        eCd2.setF("countered", 99999.0 * e.cd.baseFps, false);
         e.xr = this.xr;
         e.yr = this.yr;
         e.initLife(hero.maxLife * 0.3, null);
@@ -74,7 +74,7 @@ class EnemyGrenadeWorm extends en.Grenade {
         created.push(e);
         e = (cast en.Mob.createSideKick(hero, "S_HeroWorm", this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroWorm);
         var eCd3: tool.Cooldown = e.cd;
-        eCd3._setF(-2071986176, 99999.0 * e.cd.baseFps, false);
+        eCd3.setF("countered", 99999.0 * e.cd.baseFps, false);
         e.xr = this.xr;
         e.yr = this.yr;
         e.initLife(hero.maxLife * 0.3, null);

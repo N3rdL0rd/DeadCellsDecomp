@@ -109,7 +109,7 @@ class Demon extends en.Mob {
         super.initSkills();
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        atk.canUse = () -> !this.cd.fastCheck.exists(-2042626048);
+        atk.canUse = () -> !this.cd.has("recentAtkLock");
         atk.addFrontRect(inf.radius, 3.0, 0.75, null, null);
         atk.dynOnChargeStart = () -> {
         var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
@@ -140,7 +140,7 @@ class Demon extends en.Mob {
             var row: Rows.MobRow = Data.mob.byId.get(this.type);
             this._infos = row;
         }
-        cd2._setF(-2042626048, cast(this._infos.props.delay, Float) * cd3.baseFps, false);
+        cd2.setF("recentAtkLock", cast(this._infos.props.delay, Float) * cd3.baseFps, false);
         return;
     };
         atk.dynOnChargeComplete = () -> {
@@ -228,7 +228,7 @@ class Demon extends en.Mob {
         a.setRelativePos(this, (cast 11) * 24.0 * 0.5 + 60.0, 48.0);
         var inf3: Rows.MobSkillRow = super.getOldSkillInfos("airShoot");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
-        atk3.canUse = () -> this.isFlying && !this.cd.fastCheck.exists(-2040528896) && this.remainingShots > 0;
+        atk3.canUse = () -> this.isFlying && !this.cd.has("airShootLock") && this.remainingShots > 0;
         atk3.areas.push(a);
         atk3.dynOnAttackAnim = () -> {
         atk3.playChargeSfx(null, null);
@@ -266,7 +266,7 @@ class Demon extends en.Mob {
             if (flag) {
                 e.remainingShots = 0;
                 var eCd: tool.Cooldown = e.cd;
-                eCd._setF(-2040528896, cast(inf3.props.lock, Float) * e.cd.baseFps, false);
+                eCd.setF("airShootLock", cast(inf3.props.lock, Float) * e.cd.baseFps, false);
             }
         }
         return;
@@ -275,7 +275,7 @@ class Demon extends en.Mob {
         var value6: Float;
         this.remainingShots--;
         if (this.remainingShots <= 0) {
-            this.cd._unsetK(-2038431744);
+            this.cd.unset("targetTracking");
         }
         atk3.playReleaseSfx(null, null);
         var aTarget: Entity = this.aTarget;
@@ -371,10 +371,10 @@ class Demon extends en.Mob {
             }
             if (flag) {
                 var eCd: tool.Cooldown = e.cd;
-                eCd._setF(-2036334592, cast(inf4.props.lock, Float) * e.cd.baseFps, false);
+                eCd.setF("alliesFlightLock", cast(inf4.props.lock, Float) * e.cd.baseFps, false);
             }
         }
-        this.cd._unsetK(-2038431744);
+        this.cd.unset("targetTracking");
         s.playChargeSfx(null, null);
         return;
     };
@@ -462,7 +462,7 @@ class Demon extends en.Mob {
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
-            if (!cd2._hasSetF(-2034237440, cast(this._infos.props.speed, Float) * 2.0 * cd3.baseFps, false)) {
+            if (!cd2.hasSetF("demonHoverTime", cast(this._infos.props.speed, Float) * 2.0 * cd3.baseFps, false)) {
                 var gameTw2: Tweenie;
                 gameTw2 = this._level.game.tw;
                 if (this._infos == null) {
@@ -485,7 +485,7 @@ class Demon extends en.Mob {
 
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
-        if (!this.elite && Std.is(e, en.Hero) && !this.cd._hasSetF(-2032140288, 1.2 * this.cd.baseFps, false) && this.isFlying) {
+        if (!this.elite && Std.is(e, en.Hero) && !this.cd.hasSetF("stunOnTouch", 1.2 * this.cd.baseFps, false) && this.isFlying) {
             var r: Float = super.getDiminishingFactor(59, 3, 6, null);
             super.setAffectS(8, r);
             if (r > 0.0) {
@@ -908,7 +908,7 @@ class Demon extends en.Mob {
             var dh: tool.DecisionHelper<h2d.col.IPoint>;
             var t: h2d.col.IPoint;
             if (flag) {
-                if (!this.cd._hasSetF(-2030043136, 5.0 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetF("landTracking", 5.0 * this.cd.baseFps, false)) {
                     ui.Console.ME.flags.exists("demon");
                     var all = Bresenham.getDisc(this.cx, this.cy, 12);
                     var dh = new tool.DecisionHelper((cast all : Array<h2d.col.IPoint>));
@@ -987,7 +987,7 @@ class Demon extends en.Mob {
             } else {
                 var flag6: Bool;
                 if (this.remainingShots > 0) {
-                    flag6 = !this.cd._hasSetF(-2027945984, 0.3 * this.cd.baseFps, false);
+                    flag6 = !this.cd.hasSetF("shootTracking", 0.3 * this.cd.baseFps, false);
                 } else {
                     flag6 = false;
                 }
@@ -1008,7 +1008,7 @@ class Demon extends en.Mob {
                 }
                 var flag8: Bool;
                 if (flag7) {
-                    flag8 = !this.cd._hasSetF(-2038431744, 1.5 * this.cd.baseFps, false);
+                    flag8 = !this.cd.hasSetF("targetTracking", 1.5 * this.cd.baseFps, false);
                 } else {
                     flag8 = false;
                 }
@@ -1253,7 +1253,7 @@ class Demon extends en.Mob {
             }
         } else {
             super.behaviourAi();
-            if (this.flySkill.isReady() && !this.cd.fastCheck.exists(-2036334592)) {
+            if (this.flySkill.isReady() && !this.cd.has("alliesFlightLock")) {
                 var flag23: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (!flag23 && super.distToGroundCase() >= 4.0) {
                     this.dy *= 0.7;
@@ -1314,10 +1314,10 @@ class Demon extends en.Mob {
                             if (value15 >= 12.0) {
                                 this.flySkill.prepare(1);
                             } else {
-                                if (!this.cd.fastCheck.exists(-2025848832) && !this.cd.fastCheck.exists(-2040528896)) {
+                                if (!this.cd.has("flyToShoot") && !this.cd.has("airShootLock")) {
                                     ui.Console.ME.flags.exists("demon");
                                     var rpCd = this.cd;
-                                    this.cd._setF(-2025848832, cast(super.getOldSkillInfos("airShoot").props.delay, Float) * rpCd.baseFps, false);
+                                    this.cd.setF("flyToShoot", cast(super.getOldSkillInfos("airShoot").props.delay, Float) * rpCd.baseFps, false);
                                     this.flySkill.prepare(-1);
                                     this.remainingShots = cast(super.getOldSkillInfos("airShoot").props.count, Int);
                                 }
@@ -1357,7 +1357,7 @@ class Demon extends en.Mob {
                 this.dx *= 0.8;
                 this.dy *= 0.8;
             }
-            if (!this.cd._hasSetF(-2023751680, 0.2 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("dirUpdate", 0.2 * this.cd.baseFps, false)) {
                 var dir: Int;
                 if (this.aTarget == null) {
                     dir = ((this.cx + this.xr) * 24.0 < (this.flyTo.cx + 0.5) * 24.0 ? 1 : -1);

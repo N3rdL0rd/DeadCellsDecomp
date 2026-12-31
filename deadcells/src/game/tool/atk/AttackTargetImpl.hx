@@ -835,12 +835,12 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 var parentCd2: tool.Cooldown = this.parent.cd;
                 var value: Float = cast((cast Data.affix.byId.get("PoisonOnHit") : Rows.AffixRow).props.coolDown, Float) * parentCd2.baseFps;
                 var flag2: Bool;
-                if (parentCd.fastCheck.exists(-1923088384)) {
+                if (parentCd.has("poisonAffixAdd")) {
                     flag2 = true;
                 } else {
                     var ffloor: Float = Math.ffloor(value * 1000.0);
                     ffloor /= 1000.0;
-                    var get2: tool.Cooldown.ToolCdInst = parentCd.fastCheck.get(-1923088384);
+                    var get2: tool.Cooldown.ToolCdInst = parentCd.fastCheck.get(parentCd.key("poisonAffixAdd"));
                     if (!(get2 != null && ffloor < get2.frames && false)) {
                         if (ffloor <= 0.0 && get2 != null) {
                             if (get2 != null) {
@@ -853,7 +853,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 get2.frames = ffloor;
                             } else {
                                 var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-1923088384, ffloor);
-                                parentCd.fastCheck.set(-1923088384, cdInst);
+                                parentCd.fastCheck.set(parentCd.key("poisonAffixAdd"), cdInst);
                                 parentCd.cdList.push(cdInst);
                             }
                         }
@@ -875,12 +875,12 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 var parentCd4: tool.Cooldown = this.parent.cd;
                 var value2: Float = cast((cast Data.affix.byId.get("BleedOnHit") : Rows.AffixRow).props.coolDown, Float) * parentCd4.baseFps;
                 var flag4: Bool;
-                if (parentCd3.fastCheck.exists(-1920991232)) {
+                if (parentCd3.has("bleedAffixAdd")) {
                     flag4 = true;
                 } else {
                     var ffloor2: Float = Math.ffloor(value2 * 1000.0);
                     ffloor2 /= 1000.0;
-                    var get3: tool.Cooldown.ToolCdInst = parentCd3.fastCheck.get(-1920991232);
+                    var get3: tool.Cooldown.ToolCdInst = parentCd3.fastCheck.get(parentCd3.key("bleedAffixAdd"));
                     if (!(get3 != null && ffloor2 < get3.frames && false)) {
                         if (ffloor2 <= 0.0 && get3 != null) {
                             if (get3 != null) {
@@ -893,7 +893,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 get3.frames = ffloor2;
                             } else {
                                 var cdInst2: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-1920991232, ffloor2);
-                                parentCd3.fastCheck.set(-1920991232, cdInst2);
+                                parentCd3.fastCheck.set(parentCd3.key("bleedAffixAdd"), cdInst2);
                                 parentCd3.cdList.push(cdInst2);
                             }
                         }
@@ -915,12 +915,12 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 var parentCd6: tool.Cooldown = this.parent.cd;
                 var value3: Float = cast((cast Data.affix.byId.get("FireOnHit") : Rows.AffixRow).props.coolDown, Float) * parentCd6.baseFps;
                 var flag6: Bool;
-                if (parentCd5.fastCheck.exists(-1918894080)) {
+                if (parentCd5.has("fireAffixAdd")) {
                     flag6 = true;
                 } else {
                     var ffloor3: Float = Math.ffloor(value3 * 1000.0);
                     ffloor3 /= 1000.0;
-                    var get4: tool.Cooldown.ToolCdInst = parentCd5.fastCheck.get(-1918894080);
+                    var get4: tool.Cooldown.ToolCdInst = parentCd5.fastCheck.get(parentCd5.key("fireAffixAdd"));
                     if (!(get4 != null && ffloor3 < get4.frames && false)) {
                         if (ffloor3 <= 0.0 && get4 != null) {
                             if (get4 != null) {
@@ -933,7 +933,7 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                                 get4.frames = ffloor3;
                             } else {
                                 var cdInst3: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-1918894080, ffloor3);
-                                parentCd5.fastCheck.set(-1918894080, cdInst3);
+                                parentCd5.fastCheck.set(parentCd5.key("fireAffixAdd"), cdInst3);
                                 parentCd5.cdList.push(cdInst3);
                             }
                         }
@@ -955,10 +955,10 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
                 var parentCd8: tool.Cooldown = this.parent.cd;
                 var value4: Float = cast((cast Data.affix.byId.get("SuperBleedOnCrit") : Rows.AffixRow).props.coolDown, Float) * parentCd8.baseFps;
                 var flag8: Bool;
-                if (parentCd7.fastCheck.exists(-1920991232)) {
+                if (parentCd7.has("bleedAffixAdd")) {
                     flag8 = true;
                 } else {
-                    parentCd7._setF(-1920991232, value4, false);
+                    parentCd7.setF("bleedAffixAdd", value4, false);
                     flag8 = false;
                 }
                 flag7 = !flag8;

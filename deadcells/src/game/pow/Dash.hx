@@ -46,11 +46,11 @@ class Dash extends Power {
             }
             @:bypassAccessor this.dir = o.dir;
         } else {
-            if (o.cd.fastCheck.exists(-1975517184 | (id & 2097151))) {
+            if (o.cd.has("dashedRight" + id)) {
                 var oCd3: tool.Cooldown;
                 oCd3 = o.cd;
                 var get4: tool.Cooldown.ToolCdInst;
-                get4 = oCd3.fastCheck.get(-1975517184 | (id & 2097151));
+                get4 = oCd3.fastCheck.get(oCd3.key("dashedRight" + id));
                 if (get4 != null) {
                     oCd3.cdList.remove(get4);
                     get4.frames = 0.0;
@@ -58,11 +58,11 @@ class Dash extends Power {
                 }
                 @:bypassAccessor this.dir = -1;
             } else {
-                if (o.cd.fastCheck.exists(-1973420032 | (id & 2097151))) {
+                if (o.cd.has("dashedLeft" + id)) {
                     var oCd4: tool.Cooldown;
                     oCd4 = o.cd;
                     var get5: tool.Cooldown.ToolCdInst;
-                    get5 = oCd4.fastCheck.get(-1973420032 | (id & 2097151));
+                    get5 = oCd4.fastCheck.get(oCd4.key("dashedLeft" + id));
                     if (get5 != null) {
                         oCd4.cdList.remove(get5);
                         get5.frames = 0.0;
@@ -298,7 +298,7 @@ class Dash extends Power {
                 item5 = this.item;
                 itemData3 = (cast item5.getItemData());
             }
-            cd2._setF(-1946157056, cast(itemData3.commonProps.autoTransformAfter, Float) * cd3.baseFps, false);
+            cd2.setF("enableGravityBack", cast(itemData3.commonProps.autoTransformAfter, Float) * cd3.baseFps, false);
         }
     }
 
@@ -1015,7 +1015,7 @@ class Dash extends Power {
             } else {
                 flag = false;
             }
-            if (flag && (!this.isBack && !e2.cd.fastCheck.exists(-1944059904 | (this.item.permanentId & 2097151)) || this.isBack && !e2.cd.fastCheck.exists(-1941962752 | (this.item.permanentId & 2097151)))) {
+            if (flag && (!this.isBack && !e2.cd.has("dashedThrough" + this.item.permanentId) || this.isBack && !e2.cd.has("backDashedThrough" + this.item.permanentId))) {
                 if (this.isBack) {
                     var e1Cd2: tool.Cooldown;
                     e1Cd2 = e2.cd;
@@ -1316,12 +1316,12 @@ class Dash extends Power {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.01 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(-1939865600)) {
+        if (cd2.has("fxOnionSkin")) {
             flag = true;
         } else {
             var ffloor: Float = Math.ffloor(value * 1000.0);
             ffloor /= 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(-1939865600);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("fxOnionSkin"));
             if (get2 != null && ffloor < get2.frames && false) {
             } else {
                 if (ffloor <= 0.0 && get2 != null) {
@@ -1336,7 +1336,7 @@ class Dash extends Power {
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(-1939865600, ffloor);
-                        cd2.fastCheck.set(-1939865600, cdInst);
+                        cd2.fastCheck.set(cd2.key("fxOnionSkin"), cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }

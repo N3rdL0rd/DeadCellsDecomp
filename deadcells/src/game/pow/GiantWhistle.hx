@@ -29,7 +29,7 @@ class GiantWhistle extends Power {
             var item4: tool.InventItem = this.item;
             itemData2 = (cast item4.getItemData());
         }
-        cd2._setF(-1971322880, cast(itemData2.props.duration, Float) * 0.5 * cd3.baseFps, false);
+        cd2.setF("calling", cast(itemData2.props.duration, Float) * 0.5 * cd3.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -91,7 +91,7 @@ class GiantWhistle extends Power {
                                 item4 = this.item;
                                 itemData2 = (cast item4.getItemData());
                             }
-                            cd2._setF(-1948254208, cast(itemData2.props.duration, Float) / 8.0 * cd3.baseFps, false);
+                            cd2.setF("answerEcho", cast(itemData2.props.duration, Float) / 8.0 * cd3.baseFps, false);
                             this.target = e;
                         } else {
                             if (!this.destroyed) {
@@ -174,7 +174,7 @@ class GiantWhistle extends Power {
                         item6 = this.item;
                         itemData4 = (cast item6.getItemData());
                     }
-                    cd4._setF(-1950351360, cast(itemData4.props.duration, Float) / 8.0 * cd5.baseFps, false);
+                    cd4.setF("answer", cast(itemData4.props.duration, Float) / 8.0 * cd5.baseFps, false);
                     this.target = e;
                 } else {
                     this.fail();

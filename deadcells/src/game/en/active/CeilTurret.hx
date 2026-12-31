@@ -515,7 +515,7 @@ class CeilTurret extends en.active.Turret {
             var item: tool.InventItem = this.item;
             itemData = (cast item.getItemData());
         }
-        cd3._setF(-1881145344, cast(itemData.props.duration, Float) * cd4.baseFps, false);
+        cd3.setF("floatLimit", cast(itemData.props.duration, Float) * cd4.baseFps, false);
         for (e in this.balloons) {
             if (e != null && e.parent != null) {
                 e.parent.removeChild(e);
@@ -895,7 +895,7 @@ class CeilTurret extends en.active.Turret {
                 }
             }
         }
-        if (this.floating && !this.cd.fastCheck.exists(-1881145344)) {
+        if (this.floating && !this.cd.has("floatLimit")) {
             this.explode();
         }
         var flag2: Bool;

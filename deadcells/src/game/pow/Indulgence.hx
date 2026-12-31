@@ -73,7 +73,7 @@ class Indulgence extends Power {
             var item7: tool.InventItem = this.item;
             itemData5 = (cast item7.getItemData());
         }
-        cd2._setF(-2017460224, cast(itemData5.props.duration2, Float) * cd3.baseFps, false);
+        cd2.setF("prepare", cast(itemData5.props.duration2, Float) * cd3.baseFps, false);
         (cast this.owner : en.Hero).spr.get_anim().play("AtkIndulgence", null, null);
         this.owner._level.fx.playWeaponFx(this.owner, "fxIndulgence", 1.0, null, null, null);
         var targetMob: en.Mob = (cast this.target : en.Mob);
@@ -228,7 +228,7 @@ class Indulgence extends Power {
         a.setTag(2, !(owner2.affects[32].length > 0 || owner2.hasWeaponEquipped("EvilSword") || owner2.hasWeaponEquippedInBackpack("EvilSword")));
         tool.atk.AttackUtils.hit(a, this.target);
         var targetCd: tool.Cooldown = this.target.cd;
-        targetCd._setF(-1962934272, this.target.cd.baseFps, false);
+        targetCd.setF("ingulgenceHit", this.target.cd.baseFps, false);
         this.nbExecute--;
         var targetMob: en.Mob = (cast this.target : en.Mob);
         if (a.isSuccess() && this.target.life <= 0 && !targetMob.isTrashMob()) {
@@ -374,7 +374,7 @@ class Indulgence extends Power {
                 }
                 itemData4 = (cast item7._itemData);
             }
-            cd2._setF(-1956642816, cast(itemData4.props.duration3, Float) * cd3.baseFps, false);
+            cd2.setF("hitAgain", cast(itemData4.props.duration3, Float) * cd3.baseFps, false);
         } else {
             if (!this.destroyed) {
                 this.destroyed = true;
@@ -843,7 +843,7 @@ class Indulgence extends Power {
             } else {
                 flag2 = true;
             }
-            return flag2 || !item.canBeHitBy(this.owner) || item.cd.fastCheck.exists(-1962934272);
+            return flag2 || !item.canBeHitBy(this.owner) || item.cd.has("ingulgenceHit");
         });
         dh.score(function(element1) {
             var trSelf = this.owner;

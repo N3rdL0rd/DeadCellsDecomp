@@ -93,7 +93,7 @@ class EtheralDoor extends en.inter.Door {
             var fastCheck: haxe.ds.IntMap<Dynamic>;
             fastCheck = cd2.fastCheck;
             var get2: tool.Cooldown.ToolCdInst;
-            get2 = cd2.fastCheck.get(-1983905792);
+            get2 = cd2.fastCheck.get(cd2.key("destructionByQueen"));
             if (get2 != null && frames < get2.frames && false) {
                 continue;
             }
@@ -109,7 +109,7 @@ class EtheralDoor extends en.inter.Door {
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(-1983905792, frames);
-                    cd2.fastCheck.set(-1983905792, cdInst);
+                    cd2.fastCheck.set(cd2.key("destructionByQueen"), cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
@@ -142,7 +142,7 @@ class EtheralDoor extends en.inter.Door {
             }
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            cd2._setF(-1983905792, (1.0 + Math.random()) * cd3.baseFps, false);
+            cd2.setF("destructionByQueen", (1.0 + Math.random()) * cd3.baseFps, false);
         }
     }
 
@@ -317,7 +317,7 @@ class EtheralDoor extends en.inter.Door {
             this.lastHitDir = dir;
             this.onDie();
         } else {
-            if (this._closed && !this.cd._hasSetF(-1535115264, 1.0, false)) {
+            if (this._closed && !this.cd.hasSetF("mobHit", 1.0, false)) {
                 if (this.item.hasAffix("ArmoredDoor")) {
                     var cd3: tool.Cooldown = this.cd;
                     var cd4: tool.Cooldown = this.cd;

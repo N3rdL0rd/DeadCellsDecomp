@@ -33,7 +33,7 @@ class Shocker extends en.Mob {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/shocker.atlas");
         super.initSprite(get2, "idle", 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.shocker_n));
-        this.spr.get_anim().registerStateAnim("atkLoad", 1, null, () -> this.cd.fastCheck.exists(-2116026368));
+        this.spr.get_anim().registerStateAnim("atkLoad", 1, null, () -> this.cd.has("shocking"));
         this.spr.get_anim().registerStateAnim("idle", 0, null, null);
     }
 
@@ -85,7 +85,7 @@ class Shocker extends en.Mob {
         atk.dynOnChargeStart = () -> {
         atk.playChargeSfx(null, this.isAlive, false, 0.2, null);
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
-        this.cd._setF(-2113929216, 99999.0 * this.cd.baseFps, false);
+        this.cd.setF("glowChanged", 99999.0 * this.cd.baseFps, false);
         return;
     };
         atk.dynOnCharging = (r) -> {
@@ -120,7 +120,7 @@ class Shocker extends en.Mob {
         atk.dynOnExecute = function(value7: Float): Void {
             this.spr.get_anim().stopWithStateAnims();
             atk.playReleaseSfx(null, null);
-            this.cd._setF(-2116026368, cast(inf.props.duration, Float) * this.cd.baseFps, false);
+            this.cd.setF("shocking", cast(inf.props.duration, Float) * this.cd.baseFps, false);
         };
         this.hitArea = new tool.Area(cast(inf.props.distance, Float) * 24.0, null);
         this.hitArea.setRelativePos(this, 0.0, 0.0);
@@ -139,12 +139,12 @@ class Shocker extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(-2116026368) && !this.cd._hasSetS(-2111832064, 0.1 + Math.random() * 0.1, false)) {
+        if (this.cd.has("shocking") && !this.cd.hasSetS("sflash", 0.1 + Math.random() * 0.1, false)) {
             FlashLight.create(this._level, (this.cx + this.xr) * 24.0 + Math.random() * 20.0 * (Std.random(2) * 2 - 1), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1), 11742535, 24.0 * (8.0 + Math.random() * 3.0), 1.0 + Math.random(), 0.1 + Math.random() * 0.19999999999999998, null);
         }
-        if (!this.cd.fastCheck.exists(-2116026368) && !super.hasSkillCharging() && this.cd.fastCheck.exists(-2113929216)) {
+        if (!this.cd.has("shocking") && !super.hasSkillCharging() && this.cd.has("glowChanged")) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(-2113929216);
+            cd3.unset("glowChanged");
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
             }
@@ -166,9 +166,9 @@ class Shocker extends en.Mob {
             this.oldPos = new tool.CPoint(this.cx, this.cy);
             this.pts = null;
         }
-        if (this.cd.fastCheck.exists(-2116026368)) {
+        if (this.cd.has("shocking")) {
             var inf: Rows.MobSkillRow = super.getOldSkillInfos("shock");
-            if (!this.cd._hasSetF(-2109734912, 0.25 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("shockDmg", 0.25 * this.cd.baseFps, false)) {
                 if (ui.Console.ME.flags.exists("area")) {
                     this._level.fx.debugArea(this.hitArea, null);
                 }
@@ -442,12 +442,12 @@ class Shocker extends en.Mob {
                     }
                 }
             }
-            if (!this.cd._hasSetF(-2107637760, 0.2 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("fxShock", 0.2 * this.cd.baseFps, false)) {
                 this._level.fx.shocker((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.distance, Float) * 24.0, 15536702, 6770608);
             }
-            if (!this.cd.fastCheck.exists(-2105540608)) {
+            if (!this.cd.has("ark")) {
                 var cd4: tool.Cooldown = this.cd;
-                cd4._setS(-2105540608, (0.08 + Math.random() * 0.039999999999999994), false);
+                cd4.setS("ark", (0.08 + Math.random() * 0.039999999999999994), false);
                 if (this.pts == null) {
                     var propsDistance: Float = cast(inf.props.distance, Float);
                     var iPoints: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);

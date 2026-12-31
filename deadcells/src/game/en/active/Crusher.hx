@@ -487,7 +487,7 @@ class Crusher extends en.Active {
                     var item3: tool.InventItem = this.item;
                     itemData5 = (cast item3.getItemData());
                 }
-                flag2 = !e1Cd2._hasSetF(-1891631104, cast(itemData5.props.duration, Float) * e1Cd.baseFps, false);
+                flag2 = !e1Cd2.hasSetF("CrusherThawTick", cast(itemData5.props.duration, Float) * e1Cd.baseFps, false);
             } else {
                 flag2 = false;
             }

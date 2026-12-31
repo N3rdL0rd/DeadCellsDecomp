@@ -491,14 +491,14 @@ class Richter extends en.Hero {
         var isRunning: Bool = super.isPlayingRunAnim();
         if (!isRunning) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._unsetK(-1793064960);
+            cd2.unset("runStart");
         } else {
             if (!this.wasRunning) {
-                this.cd._setS(-1793064960, 1.5, false);
+                this.cd.setS("runStart", 1.5, false);
             }
         }
-        if (this.cd.fastCheck.exists(-1793064960) && !this.cd.hasSetS("speedOnion", 0.06, false)) {
-            var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(-1793064960);
+        if (this.cd.has("runStart") && !this.cd.hasSetS("speedOnion", 0.06, false)) {
+            var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("runStart"));
             var frames: Float = (get5 == null ? 0.0 : get5.frames);
             var timeLeft: Float = frames / this.cd.baseFps;
             this.createRichterOnionSkin(0.3, (timeLeft * 0.7 < 0.3 ? timeLeft * 0.7 : 0.3));

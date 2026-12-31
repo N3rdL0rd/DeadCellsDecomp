@@ -53,7 +53,7 @@ class Rod extends Entity {
         }
         if (flag && isLastRod) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-1965031424, 0.1 * this.cd.baseFps, false);
+            cd2.setF("detonate", 0.1 * this.cd.baseFps, false);
         }
     }
 
@@ -71,7 +71,7 @@ class Rod extends Entity {
         this._level.fx.dirtExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 72.0, 6507316, 6451334);
         if (this.isLastRod) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-1965031424, 0.1 * this.cd.baseFps, false);
+            cd2.setF("detonate", 0.1 * this.cd.baseFps, false);
         }
     }
 

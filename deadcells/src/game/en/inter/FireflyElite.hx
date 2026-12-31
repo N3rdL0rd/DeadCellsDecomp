@@ -140,7 +140,7 @@ class FireflyElite extends en.Interactive {
         if (!ownerAtRange) {
             this.shootCount = 0;
         }
-        if (this.shootCount > 0 && !this.cd._hasSetF(-2044723200, cast(this.skillInf.props.tick, Float) * this.cd.baseFps, false)) {
+        if (this.shootCount > 0 && !this.cd.hasSetF("shootTick", cast(this.skillInf.props.tick, Float) * this.cd.baseFps, false)) {
             this._level.fx.shootFromAir(this.get_shootX(), this.get_shootY(), 15418388);
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, this.skillInf.power, null);
             var b: en.bu.MagicMissile = new en.bu.MagicMissile(this, atk, this.shootAng, 0.7, 15418388, true);

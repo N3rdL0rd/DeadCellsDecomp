@@ -59,7 +59,7 @@ class ShieldPylon extends en.Interactive {
         super.onDamage(a);
         super.colorBlink(16777215, cast 1, 0.25);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-2055208960, 0.1 * this.cd.baseFps, false);
+        cd2.setF("recentPylonHit", 0.1 * this.cd.baseFps, false);
     }
 
     public override function onDie(): Void {
@@ -79,17 +79,17 @@ class ShieldPylon extends en.Interactive {
         var spr3: HSprite = this.spr;
         var y1: Float = spr3.y + Math.sin(pr.Game.ME.ftime * 0.041) * 4.0;
         spr3.y = y1;
-        if (this.cd.fastCheck.exists(-2055208960)) {
+        if (this.cd.has("recentPylonHit")) {
             var spr4: HSprite = this.spr;
-            var x2: Float = spr4.x + (2.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(-2055208960);
+            var x2: Float = spr4.x + (2.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(this.cd.key("recentPylonHit"));
             spr4.x = x2;
             var spr5: HSprite = this.spr;
-            var y2: Float = spr5.y + (2.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(-2055208960);
+            var y2: Float = spr5.y + (2.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(this.cd.key("recentPylonHit"));
             spr5.y = y2;
         }
         if (!this.cd.hasSetF("shieldFx", 0.03 * this.cd.baseFps, false)) {
-            this._level.fx.groundLightBeam((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, (this.cd.fastCheck.exists(-2055208960) ? 16711680 : this.color));
-            this._level.fx.subTeleporter((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), (this.cd.fastCheck.exists(-2055208960) ? 16711680 : this.color));
+            this._level.fx.groundLightBeam((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, (this.cd.has("recentPylonHit") ? 16711680 : this.color));
+            this._level.fx.subTeleporter((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), (this.cd.has("recentPylonHit") ? 16711680 : this.color));
         }
     }
 

@@ -30,7 +30,7 @@ class SmokeBomb extends Power {
         this.owner.setAffectS(5, cast(castTime, Float));
         (cast this.owner : en.Hero).lockControlsS(cast(castTime, Float));
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-2000683008, cast(castTime, Float) * this.cd.baseFps, false);
+        cd2.setF("cast", cast(castTime, Float) * this.cd.baseFps, false);
         var itemData2: Rows.ItemRow2;
         if (this.item == null) {
             itemData2 = null;
@@ -1903,14 +1903,14 @@ class SmokeBomb extends Power {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
                 var value: Float;
-                cd2._setF(-2000683008, 0.1 * this.cd.baseFps, false);
+                cd2.setF("cast", 0.1 * this.cd.baseFps, false);
             }
         }
     }
 
     public override function fixedUpdate(): Void {
         var owner: Entity = this.owner;
-        if (owner.life > 0 && !owner.destroyed && !this.cd.fastCheck.exists(-2000683008)) {
+        if (owner.life > 0 && !owner.destroyed && !this.cd.has("cast")) {
             if (this.owner.affects[48].length <= 0 && !this.destroyed) {
                 this.destroyed = true;
                 if (!this.owner.destroyed && this.owner._level != null) {

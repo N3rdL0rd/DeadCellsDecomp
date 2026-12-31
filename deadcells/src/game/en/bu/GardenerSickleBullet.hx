@@ -379,7 +379,7 @@ class GardenerSickleBullet extends en.Bullet {
         } else {
             flag = true;
         }
-        if (!flag && !this.cd.fastCheck.exists(-1998585856)) {
+        if (!flag && !this.cd.has("preventCatch")) {
             if (this.parent.affects[3].length > 0) {
                 return;
             }

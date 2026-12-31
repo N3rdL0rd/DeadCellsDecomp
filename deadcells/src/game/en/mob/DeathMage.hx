@@ -43,7 +43,7 @@ class DeathMage extends en.Mob {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/deathMage.atlas");
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap(hxd.Res.atlas.deathMage0_n));
-        this.spr.get_anim().registerStateAnim("dodge", 12, null, () -> this.cd.fastCheck.exists(-2143289344));
+        this.spr.get_anim().registerStateAnim("dodge", 12, null, () -> this.cd.has("blinking"));
         this.spr.get_anim().registerStateAnim("stun", 11, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
         var get2: LevelMap;
@@ -292,7 +292,7 @@ class DeathMage extends en.Mob {
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         this.atk = atk;
-        atk.canUse = () -> !this.cd.fastCheck.exists(-2143289344);
+        atk.canUse = () -> !this.cd.has("blinking");
         atk.addSurroundingCircle((cast 11) * 1.5);
         atk.canUseOn = (e) -> {
         var dir: Float = this.cx - e.cx;
@@ -308,7 +308,7 @@ class DeathMage extends en.Mob {
         }
         var cd2: tool.Cooldown = this.cd;
         var frames: Float = Math.ffloor(inf.charge * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(-2141192192);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("bookShaking"));
         if (get2 == null || !(frames < get2.frames) || !false) {
             if (frames <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -321,7 +321,7 @@ class DeathMage extends en.Mob {
                     get2.frames = frames;
                 } else {
                     cdInst = new tool.Cooldown.ToolCdInst(-2141192192, frames);
-                    cd2.fastCheck.set(-2141192192, cdInst);
+                    cd2.fastCheck.set(cd2.key("bookShaking"), cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
@@ -374,7 +374,7 @@ class DeathMage extends en.Mob {
         this.createSkull(this.dir);
         this.createSkull(-this.dir);
         this._level.fx.deathMageInvoke(this.book.x, this.book.y - 24.0, 3629000);
-        this.cd._setF(-2136997888, 0.7 * this.cd.baseFps, false);
+        this.cd.setF("bookLocked", 0.7 * this.cd.baseFps, false);
         return;
     };
         var inf3: Rows.MobSkillRow = super.getOldSkillInfos("blink");
@@ -485,7 +485,7 @@ class DeathMage extends en.Mob {
         s.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 3569090); };
         s.dynOnExecute = function(_arg: Float) {
         var cdInst: tool.Cooldown.ToolCdInst;
-        this.cd._setS(-2143289344, 3.0, false);
+        this.cd.setS("blinking", 3.0, false);
         var dir3: Int = ((this.cx < this.blinkTcx ? -1 : 1) >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != dir3) {
             this.onDirChange(dir3);
@@ -569,7 +569,7 @@ class DeathMage extends en.Mob {
 
     public override function canBeHitBy(by: Entity): Bool {
         if (super.canBeHitBy(by)) {
-            return !this.cd.fastCheck.exists(-2143289344);
+            return !this.cd.has("blinking");
         }
         return false;
     }
@@ -618,16 +618,16 @@ class DeathMage extends en.Mob {
                 this.spr.get_anim().stopWithStateAnims();
             }
         }
-        if (!this.cd._hasSetF(-2134900736, 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("orbFx", 0.1 * this.cd.baseFps, false)) {
             this._level.fx.shooterOrb(this.get_shootX(), this.get_shootY(), 7819992);
         }
-        if (this.cd.fastCheck.exists(-2143289344)) {
+        if (this.cd.has("blinking")) {
             this.spr.alpha = 0.5;
-            if (!this.cd._hasSetF(-2132803584, 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("blinkOnion", 0.03 * this.cd.baseFps, false)) {
                 tool.OnionSkin.fromEntity(this, null, 817080);
             }
         } else {
-            if (super.isWalking() && !this.cd._hasSetF(-2130706432, 0.06 * this.cd.baseFps, false)) {
+            if (super.isWalking() && !this.cd.hasSetF("mainOnion", 0.06 * this.cd.baseFps, false)) {
                 tool.OnionSkin.fromEntity(this, null, 16348672);
             }
         }
@@ -641,13 +641,13 @@ class DeathMage extends en.Mob {
         }
         var book3: HSprite = this.book;
         var x2: Float = book3.x;
-        var targetX: Float = this.cd.fastCheck.exists(-2136997888) ? this.book.x : (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + this.dir * 25 + Math.cos(pr.Game.ME.ftime * 0.11) * 7.0;
+        var targetX: Float = this.cd.has("bookLocked") ? this.book.x : (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + this.dir * 25 + Math.cos(pr.Game.ME.ftime * 0.11) * 7.0;
         book3.x = x2 + (targetX - this.book.x) * 0.07;
         var book4: HSprite = this.book;
         var y2: Float = book4.y;
-        var targetY: Float = this.cd.fastCheck.exists(-2136997888) ? this.book.y : (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + Math.sin(pr.Game.ME.ftime * 0.17 + this.__uid) * 4.0;
+        var targetY: Float = this.cd.has("bookLocked") ? this.book.y : (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + Math.sin(pr.Game.ME.ftime * 0.17 + this.__uid) * 4.0;
         book4.y = y2 + (targetY - this.book.y) * 0.07;
-        if (this.cd.fastCheck.exists(-2141192192)) {
+        if (this.cd.has("bookShaking")) {
             var book5: HSprite = this.book;
             var nx: Float = book5.x + Math.random() * (Std.random(2) * 2 - 1);
             book5.x = nx;
@@ -1173,7 +1173,7 @@ class DeathMage extends en.Mob {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(-2143289344)) {
+        if (this.cd.has("blinking")) {
             super.disableRepellingForS(0.1, true);
             super.cancelVelocities();
             this.dx = (this.cx < this.blinkTcx ? 1 : -1) * cast(this.blinkInfos.props.speed, Float);
@@ -1186,7 +1186,7 @@ class DeathMage extends en.Mob {
                 super.lockAiS(this.blinkInfos.lockAiAfter);
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._unsetK(-2143289344);
+                cd2.unset("blinking");
                 this.spr.get_anim().stopWithStateAnims();
             }
         }

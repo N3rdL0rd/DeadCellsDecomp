@@ -44,7 +44,7 @@ class Orb extends en.Bullet {
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var item5: tool.InventItem = this.item;
-        cd2._setF(-1979711488, cast(item5.getItemData().props.duration, Float) * cd3.baseFps, false);
+        cd2.setF("orbAlive", cast(item5.getItemData().props.duration, Float) * cd3.baseFps, false);
         this._level.lAudio.playEvent(hxd.Res.sfx.active.active_orb, null, null, null);
         var e: Event = this._level.lAudio.playEventOn(hxd.Res.sfx.active.spell_thunder, this, 0.5, null, null);
         e.holdWhile(this.isAlive, true, 0.2, null);
@@ -73,9 +73,9 @@ class Orb extends en.Bullet {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (!this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false)) {
-            var startColor: Int = (this.cd.fastCheck.exists(-1927282688) ? 16745984 : this.startColor);
+            var startColor: Int = (this.cd.has("pause") ? 16745984 : this.startColor);
             var endColor: Int = this.endColor;
-            var value: Float = 1.0 - this.cd._getRatio(-1979711488);
+            var value: Float = 1.0 - this.cd._getRatio(this.cd.key("orbAlive"));
             var value2: Float = ((startColor >>> 16 : UInt));
             var value3: Float = value2 + ((((endColor >>> 16 : UInt))) - value2) * value;
             var value4: Float = ((startColor >>> 8 & 255 : UInt));
@@ -171,7 +171,7 @@ class Orb extends en.Bullet {
         var cy3: Int;
         var hasColl: Bool;
         super.fixedUpdate();
-        if (this.cd.fastCheck.exists(-1927282688)) {
+        if (this.cd.has("pause")) {
             this.dx = this.dir * this.speed * 0.02;
         } else {
             this.dx = this.dir * this.speed;
@@ -359,8 +359,8 @@ class Orb extends en.Bullet {
                     if (a.isSuccess()) {
                         this.curDmg += a.finalDmg;
                         cd3 = this.cd;
-                        cd3._setF(-1927282688, this.tickrate * 0.75 * this.cd.baseFps, false);
-                        if (!e2.cd._hasSetF(-1925185536, 15.0 * e2.cd.baseFps, false)) {
+                        cd3.setF("pause", this.tickrate * 0.75 * this.cd.baseFps, false);
+                        if (!e2.cd.hasSetF("orbStun", 15.0 * e2.cd.baseFps, false)) {
                             e2.setAffectS(8, 0.5);
                         }
                     }
@@ -454,7 +454,7 @@ class Orb extends en.Bullet {
         if (hasColl) {
             this.explode();
         }
-        if (!this.cd.fastCheck.exists(-1979711488)) {
+        if (!this.cd.has("orbAlive")) {
             this.explode();
         }
     }

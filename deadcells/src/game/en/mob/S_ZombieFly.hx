@@ -247,7 +247,7 @@ class S_ZombieFly extends en.Mob {
                 this.onDirChange(dir);
             }
             @:bypassAccessor this.dir = dir;
-            if (!this.cd.fastCheck.exists(-2069889024)) {
+            if (!this.cd.has("warmUp")) {
                 this.angle -= 3.14 * this.angSpeedFctr;
             }
         }
@@ -314,7 +314,7 @@ class S_ZombieFly extends en.Mob {
         } else {
             flag3 = false;
         }
-        if (!flag3 || this.cd.fastCheck.exists(-2069889024)) {
+        if (!flag3 || this.cd.has("warmUp")) {
             return;
         }
         var parent6: Entity = this.parent;
@@ -840,7 +840,7 @@ class S_ZombieFly extends en.Mob {
         } else {
             flag2 = false;
         }
-        if (flag2 && !this.cd.fastCheck.exists(-2069889024)) {
+        if (flag2 && !this.cd.has("warmUp")) {
             var linked4: en.mob.S_ZombieFly = this.linked;
             var linked2: en.mob.S_ZombieFly = this.linked;
             this._level.fx.lightningWall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (linked4.cx + linked4.xr) * 24.0, (linked2.cy + linked2.yr) * 24.0 - linked2.hei * 0.5, 0.0, 0.0, 7569860, 4478114, null, null);

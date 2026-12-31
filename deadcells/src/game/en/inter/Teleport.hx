@@ -365,7 +365,7 @@ class Teleport extends en.Interactive {
         level2.nbTeleportOpened++;
         this.opened = true;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-1635778560, 200.0 / (1000.0 / this.cd.baseFps), false);
+        cd2.setF("opening", 200.0 / (1000.0 / this.cd.baseFps), false);
         this.initOpenedGfx(true);
         this.minimapTracking();
         this._level.fx.teleporterOpen(this, 16749312);

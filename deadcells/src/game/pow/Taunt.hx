@@ -152,7 +152,7 @@ class Taunt extends Power {
             itemData3 = (cast item5.getItemData());
         }
         var frames: Float = Math.ffloor(cast(itemData3.props.duration, Float) * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(-2017460224);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("prepare"));
         if (get2 == null || !(frames < get2.frames)) {
             if (frames <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -166,7 +166,7 @@ class Taunt extends Power {
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst;
                     cdInst = new tool.Cooldown.ToolCdInst(-2017460224, frames);
-                    cd2.fastCheck.set(-2017460224, cdInst);
+                    cd2.fastCheck.set(cd2.key("prepare"), cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }

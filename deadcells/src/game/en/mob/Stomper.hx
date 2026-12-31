@@ -162,13 +162,13 @@ class Stomper extends en.Mob {
     });
     this.spr.get_anim().registerStateAnim("walk", 3, null, this.isWalking);
     this.spr.get_anim().registerStateAnim("idleB", 2, 1.5, function(): Bool {
-        if (this.cd.fastCheck.exists(-2067791872)) {
+        if (this.cd.has("idling")) {
             return !this.useIdleA;
         }
         return false;
     });
     this.spr.get_anim().registerStateAnim("idleA", 1, 1.5, function(): Bool {
-        if (this.cd.fastCheck.exists(-2067791872)) {
+        if (this.cd.has("idling")) {
             return this.useIdleA;
         }
         return false;
@@ -197,7 +197,7 @@ class Stomper extends en.Mob {
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-2065694720, 0.1 * this.cd.baseFps, false);
+            cd2.setF("recentShieldHit", 0.1 * this.cd.baseFps, false);
         }
     }
 
@@ -382,7 +382,7 @@ class Stomper extends en.Mob {
             super.getOldSkill("jump").playHitSfx(null, null);
             var t: Float = this.jumpInf.lockAiAfter;
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(-2063597568, t * this.cd.baseFps, false);
+            cd3.setF("landed", t * this.cd.baseFps, false);
             super.lockAiS(t);
         }
     }
@@ -412,11 +412,11 @@ class Stomper extends en.Mob {
 
     public override function onTouch(e: Entity): Void {
         super.onTouch(e);
-        if (e.canBeHitBy(this) && super.isOpponent(e) && this.cd.has("jumping") && !e.cd.fastCheck.exists(-2061500416)) {
+        if (e.canBeHitBy(this) && super.isOpponent(e) && this.cd.has("jumping") && !e.cd.has("heavyJumpHit")) {
             if (e.affects[3].length <= 0 && !Std.is(e, en.Interactive)) {
                 var eCd: tool.Cooldown;
                 eCd = e.cd;
-                eCd._setF(-2061500416, cast(this.jumpInf.props.effectCD, Float) * e.cd.baseFps, false);
+                eCd.setF("heavyJumpHit", cast(this.jumpInf.props.effectCD, Float) * e.cd.baseFps, false);
                 e.setAffectS(8, cast(this.jumpInf.props.stunTime, Float));
                 e.bump(this.dir * cast(this.jumpInf.props.bump, Float), -0.1, null);
             }
@@ -889,7 +889,7 @@ class Stomper extends en.Mob {
     }
 
     public override function behaviour_platformPatrol(): Void {
-        if (!this.cd.fastCheck.exists(-2067791872)) {
+        if (!this.cd.has("idling")) {
             super.behaviour_platformPatrol();
         }
     }
@@ -939,22 +939,22 @@ class Stomper extends en.Mob {
         } else {
             flag = false;
         }
-        if (flag && this.life > 0 && !this.destroyed && !this.cd.fastCheck.exists(-2059403264)) {
+        if (flag && this.life > 0 && !this.destroyed && !this.cd.has("randIdleLock")) {
             {
                 var stompCd: tool.Cooldown = this.cd;
                 var stompTimer = this.cd;
-                stompCd._setF(-2067791872, (2.0 + Math.random()) * stompTimer.baseFps, false);
+                stompCd.setF("idling", (2.0 + Math.random()) * stompTimer.baseFps, false);
             }
             var cd4: tool.Cooldown = this.cd;
             var cd5: tool.Cooldown = this.cd;
-            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(-2067791872);
+            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("idling"));
             var frames: Float;
             if (get4 == null) {
                 frames = 0.0;
             } else {
                 frames = get4.frames;
             }
-            cd4._setF(-2059403264, (frames / this.cd.baseFps + (4.0 + Math.random() * 4.0)) * cd5.baseFps, false);
+            cd4.setF("randIdleLock", (frames / this.cd.baseFps + (4.0 + Math.random() * 4.0)) * cd5.baseFps, false);
             this.move.stop();
             this.useIdleA = Std.random(2) == 0;
         }
@@ -990,13 +990,13 @@ class Stomper extends en.Mob {
                     } else {
                         flag2 = false;
                     }
-                    if (flag2 && e2.cy == this.stomp.cy && !e2.cd.fastCheck.exists(-2057306112)) {
+                    if (flag2 && e2.cy == this.stomp.cy && !e2.cd.has("heavyStompHit")) {
                         a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                         a.addTag(7);
                         tool.atk.AttackUtils.hit(a, e2);
                         var e1Cd: tool.Cooldown = e2.cd;
                         var effectCooldown: tool.Cooldown = e2.cd;
-                        e1Cd._setF(-2057306112, cast(inf.props.effectCD, Float) * (1.0 / atk.getCastSpeed()) * effectCooldown.baseFps, false);
+                        e1Cd.setF("heavyStompHit", cast(inf.props.effectCD, Float) * (1.0 / atk.getCastSpeed()) * effectCooldown.baseFps, false);
                     }
                 }
                 var stomp: tool.CPoint;

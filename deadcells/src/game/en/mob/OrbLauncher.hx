@@ -134,7 +134,7 @@ class OrbLauncher extends en.Mob {
     }
 
     public override function getMoveSpeedMul(): Float {
-        return super.getMoveSpeedMul() * (this.cd.fastCheck.exists(-1637875712) ? 3 : 1);
+        return super.getMoveSpeedMul() * (this.cd.has("hasTarget") ? 3 : 1);
     }
 
     public override function initSkills(): Void {
@@ -297,11 +297,11 @@ class OrbLauncher extends en.Mob {
             } else {
                 flag2 = true;
             }
-            if (flag2 || !this.cd.fastCheck.exists(-1637875712)) {
+            if (flag2 || !this.cd.has("hasTarget")) {
                 this.move.stop();
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._setF(-1637875712, 99999.0 * this.cd.baseFps, false);
+                cd2.setF("hasTarget", 99999.0 * this.cd.baseFps, false);
             }
             if (!this.move.hasTarget()) {
                 var aTarget6: Entity;
@@ -364,7 +364,7 @@ class OrbLauncher extends en.Mob {
             }
         } else {
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(-1637875712);
+            cd3.unset("hasTarget");
             super.behaviourAi();
         }
     }

@@ -124,7 +124,7 @@ class MobThrowingAxe extends en.Bullet {
     }
 
     public override function onHitWall(): Void {
-        if (this.comingBack && !this.cd.fastCheck.exists(-2078277632)) {
+        if (this.comingBack && !this.cd.has("wallKill")) {
             super.block(false);
             return;
         }
@@ -159,7 +159,7 @@ class MobThrowingAxe extends en.Bullet {
         }
         @:bypassAccessor mob.dir = dir;
         var cd2: tool.Cooldown = mob.cd;
-        cd2._setF(-2078277632, 0.25 * mob.cd.baseFps, false);
+        cd2.setF("wallKill", 0.25 * mob.cd.baseFps, false);
         this.comingBack = true;
     }
 

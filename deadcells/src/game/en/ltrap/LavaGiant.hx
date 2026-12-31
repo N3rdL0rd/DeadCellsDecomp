@@ -291,7 +291,7 @@ class LavaGiant extends en.LevelTrap {
                     var overflowHei: Float;
                     overflowHei = this.overflowTarget * this.overflowCoeff;
                     if (e.cx >= this.cx && e.cx < this.cx + this.cwid && (e.cy + e.yr) * 24.0 >= (this.cy - overflowHei) * 24.0 && (e.cy + e.yr) * 24.0 < (this.cy + this.chei + overflowHei) * 24.0) {
-                        if (!e.cd._hasSetF(-1627389952, 0.8 * e.cd.baseFps, false)) {
+                        if (!e.cd.hasSetF("giantLava", 0.8 * e.cd.baseFps, false)) {
                             var a: tool.atk.AttackData;
                             a = tool.atk.AttackUtils.createFromMob(this, 8, null);
                             a.dmgType = DamageType.Fire;

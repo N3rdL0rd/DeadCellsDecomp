@@ -136,7 +136,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
             }
             if (flag) {
                 var dashDir: Int;
-                dashDir = (this.hero.cd.fastCheck.exists(-1975517184 | (item.permanentId & 2097151)) ? -1 : 1);
+                dashDir = (this.hero.cd.has("dashedRight" + item.permanentId) ? -1 : 1);
                 var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.hero.cd.fastCheck.get(this.hero.cd.key("autoTransformItem" + item.permanentId));
                 var frames: Float;

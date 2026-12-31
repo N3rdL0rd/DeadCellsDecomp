@@ -452,10 +452,10 @@ class ChallengeZDoor extends en.inter.ZDoor {
             case Timed(_):
                 var cd2: tool.Cooldown = this.cd;
                 var value: Float = 0.33 * this.cd.baseFps;
-                if (cd2.fastCheck.exists(-1484783616)) {
+                if (cd2.has("timerUp")) {
                     flag = true;
                 } else {
-                    cd2._setF(-1484783616, value, false);
+                    cd2.setF("timerUp", value, false);
                     flag = false;
                 }
                 if (!flag && this.state == 0) {

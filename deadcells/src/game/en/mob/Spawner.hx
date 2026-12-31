@@ -496,7 +496,7 @@ class Spawner extends en.Mob {
                         if (flag3) {
                             closest = e;
                         }
-                        this.cd._setF(-2082471936, 5.0 * this.cd.baseFps, false);
+                        this.cd.setF("sawHero", 5.0 * this.cd.baseFps, false);
                         (cast this.dh : tool.DecisionHelper<tool.CPoint>).remove(function(element) {
                             var value17: Float = element.cx - e.cx;
                             return (value17 < 0.0 ? -value17 : value17) <= 2.0;
@@ -509,18 +509,18 @@ class Spawner extends en.Mob {
                         break;
                     }
                 }
-                if (children >= (this.cd.fastCheck.exists(-2082471936) ? 3 : 1)) {
+                if (children >= (this.cd.has("sawHero") ? 3 : 1)) {
                     var cdA = this.cd;
                             var cdAFps = this.cd;
-                    cdA._setF(-2080374784, (1.0 + Math.random() * 0.5) * cdAFps.baseFps, false);
+                    cdA.setF("pop", (1.0 + Math.random() * 0.5) * cdAFps.baseFps, false);
                 } else {
-                    if (!this.cd.fastCheck.exists(-2080374784)) {
+                    if (!this.cd.has("pop")) {
                         var pt: tool.CPoint = (cast this.dh : tool.DecisionHelper<tool.CPoint>).getBest();
                         if (pt != null) {
                             this.cd.setF("recent" + pt.cx, 5.0 * this.cd.baseFps, false);
                             var cdB = this.cd;
                             var cdBFps = this.cd;
-                            cdB._setF(-2080374784, (0.4 + Math.random() * 0.4) * cdBFps.baseFps, false);
+                            cdB.setF("pop", (0.4 + Math.random() * 0.4) * cdBFps.baseFps, false);
                             var tx: Float = (pt.cx + 0.5) * 24.0;
                             var ty: Int = (pt.cy + 1) * 24;
                             this._level.fx.liquidLine((this.cx + this.xr) * 24.0 + 33 * (tx < (this.cx + this.xr) * 24.0 ? -1 : 1), (this.cy + this.yr) * 24.0 - 51.0, tx, ty, 16088594, 10634812);

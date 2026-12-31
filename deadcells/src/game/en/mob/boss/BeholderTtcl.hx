@@ -215,13 +215,13 @@ class BeholderTtcl extends en.Mob {
         }
         if ((x == 23 || x == 8 || x == 15) && this.isStrokeAttk) {
             if (isActive) {
-                var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(-1675624448);
+                var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("offGround"));
                 this.timeLeftOffGround = (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps;
-                this.cd._unsetK(-1675624448);
+                this.cd.unset("offGround");
                 this.fxSweep.get_anim().genSpeed = 0.0;
             } else {
                 this.fxSweep.get_anim().genSpeed = 0.5;
-                this.cd._setS(-1675624448, this.timeLeftOffGround, false);
+                this.cd.setS("offGround", this.timeLeftOffGround, false);
             }
         }
         if (x == 24) {
@@ -294,7 +294,7 @@ class BeholderTtcl extends en.Mob {
         super.initLife(Const.scaleMobLifeToTier(life3, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0) + (this.bLevel - 1)), null);
         this.life = Const.getIdealMobTier(Std.int(this.maxLife * oldRatio));
         super.cleanDOT();
-        this.cd._setF(-1673527296, tLock * this.cd.baseFps, false);
+        this.cd.setF("levelUp", tLock * this.cd.baseFps, false);
         this.move.stop();
         if (this.isSweepingAttk) {
             if (this.isSweepingAttk) {
@@ -500,7 +500,7 @@ class BeholderTtcl extends en.Mob {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
             var lockAiAfter3: Float = inf.lockAiAfter;
-            cd2._setF(-1675624448, lockAiAfter3 * (switch (this.bLevel) { case 1: 1.0; case 2: 0.75; case 3: 0.5; default: throw "this bLevel " + this.bLevel + " is not handled"; }) * cd3.baseFps, false);
+            cd2.setF("offGround", lockAiAfter3 * (switch (this.bLevel) { case 1: 1.0; case 2: 0.75; case 3: 0.5; default: throw "this bLevel " + this.bLevel + " is not handled"; }) * cd3.baseFps, false);
             this._level.lAudio.playEventOn(hxd.Res.sfx.enm.enm_beholder_tentaclepop, this, null, null, null);
         };
         this.strokeAtk.dynOnTouchEntity = function(e): Void {
@@ -551,8 +551,8 @@ class BeholderTtcl extends en.Mob {
         }
     };
         this.strokeAtk.canUse = function(): Bool {
-        if (!this.isSweepingAttk && !this.cd.fastCheck.exists(-1673527296) && !this.bldr.cd.fastCheck.exists(-1671430144)) {
-            return !this.bldr.cd.fastCheck.exists(-1669332992);
+        if (!this.isSweepingAttk && !this.cd.has("levelUp") && !this.bldr.cd.has("megaSpikesShoot")) {
+            return !this.bldr.cd.has("megaSpikesShootTtclWaitTime");
         }
         return false;
     };
@@ -606,7 +606,7 @@ class BeholderTtcl extends en.Mob {
                 return false;
             }
         }
-        return !this.cd.fastCheck.exists(-1673527296);
+        return !this.cd.has("levelUp");
     };
         }
     }
@@ -616,7 +616,7 @@ class BeholderTtcl extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
-        if (this.life <= 0 || this.destroyed || super.aiLocked() || this.isSweepingAttk || this.isStrokeAttk || this.cd.fastCheck.exists(-1673527296)) {
+        if (this.life <= 0 || this.destroyed || super.aiLocked() || this.isSweepingAttk || this.isStrokeAttk || this.cd.has("levelUp")) {
             return;
         }
         if (!super.hasSkillCharging() && !this.isSweepingAttk) {
@@ -1106,7 +1106,7 @@ class BeholderTtcl extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.bldr != null && this.bldr.life > 0 && this.cd.fastCheck.exists(-1673527296) && !this.cd.hasSetF("tickLightning", 0.2 * this.cd.baseFps, false)) {
+        if (this.bldr != null && this.bldr.life > 0 && this.cd.has("levelUp") && !this.cd.hasSetF("tickLightning", 0.2 * this.cd.baseFps, false)) {
             var bldr3: en.mob.boss.Beholder = this.bldr;
             var bldr2: en.mob.boss.Beholder = this.bldr;
             this._level.fx.lightningBolt((bldr3.cx + bldr3.xr) * 24.0, (bldr2.cy + bldr2.yr) * 24.0 - bldr2.hei * 0.5, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.0, 2739096, 12536545, null, true, null);
@@ -1119,7 +1119,7 @@ class BeholderTtcl extends en.Mob {
                 line.visible = lifeBar.visible;
             }
         }
-        if (this._isInGround && !this.cd._hasSetF(-1667235840, 0.0025 * this.cd.baseFps, false)) {
+        if (this._isInGround && !this.cd.hasSetF("tickDirtSpout", 0.0025 * this.cd.baseFps, false)) {
             this._level.fx.dirtSpout((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, (this.dx != 0.0 ? 20.0 : 10.0));
         }
         var fxSweep2: HSprite = this.fxSweep;

@@ -989,7 +989,7 @@ class HeroWeaponsManager extends tool.HeroManager {
             if (this.hero.affects[3].length <= 0) {
                 var manuallyAttacking: Bool;
                 manuallyAttacking = this.hero.controller.isAnyActionDown();
-                if (this.hero.cd.fastCheck.exists(-1853882368) && manuallyAttacking) {
+                if (this.hero.cd.has("autoHit") && manuallyAttacking) {
                     if (weapon != null) {
                         weapon.anticipateNext = false;
                         if (weapon.isCharging()) {
@@ -998,12 +998,12 @@ class HeroWeaponsManager extends tool.HeroManager {
                     }
                     var heroCd: tool.Cooldown;
                     heroCd = this.hero.cd;
-                    heroCd._setF(-1853882368, 2.0, false);
+                    heroCd.setF("autoHit", 2.0, false);
                 } else {
-                    if (!this.hero.cd.fastCheck.exists(-1853882368) && !manuallyAttacking && weapon != null && weapon.autoAimSpecialModeAuto(null) != -1) {
+                    if (!this.hero.cd.has("autoHit") && !manuallyAttacking && weapon != null && weapon.autoAimSpecialModeAuto(null) != -1) {
                         var heroCd2: tool.Cooldown;
                         heroCd2 = this.hero.cd;
-                        heroCd2._setF(-1853882368, 2.0, false);
+                        heroCd2.setF("autoHit", 2.0, false);
                         return true;
                     }
                 }

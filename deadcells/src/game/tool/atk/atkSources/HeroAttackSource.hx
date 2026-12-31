@@ -354,7 +354,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 var dmg: Float = Const.scaleHeroValueToTier(propsPower2, this.parent.getRelevantPerkTier(inf.id));
                 this.parent.setAffectS(108, cast(inf.props.duration, Float), dmg, null);
                 var cd2: tool.Cooldown = this.parent.cd;
-                cd2._setF(-1778384896, 1.0, false);
+                cd2.setF("ignoreShieldBuff", 1.0, false);
             }
             inf = Data.item.byId.get("P_HealOnParry");
             var flag: Bool = !(!atk.hasTag(18) && (atk.source == null || atk.carrier != null || atk.hasTag(14) || atk.hasTag(29)) || (cast target : en.Mob).isTrashMob() || !this.parent.inventory.hasItem("P_HealOnParry")) && !({
@@ -458,10 +458,10 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             }
             this.parent.onPerfectParry(atk);
         }
-        if (this.parent.inventory.hasItem("P_CDR_Crit") && atk.hitResult == HitResult.Critical && targetIsMob && !this.parent.cd.fastCheck.exists(-1774190592)) {
+        if (this.parent.inventory.hasItem("P_CDR_Crit") && atk.hitResult == HitResult.Critical && targetIsMob && !this.parent.cd.has("cdrCritLimit")) {
             inf = Data.item.byId.get("P_CDR_Crit");
             var cd4: tool.Cooldown = this.parent.cd;
-            cd4._setF(-1774190592, cast(inf.props.effectCD, Float) * this.parent.cd.baseFps, false);
+            cd4.setF("cdrCritLimit", cast(inf.props.effectCD, Float) * this.parent.cd.baseFps, false);
             var parent4: en.Hero = this.parent;
             var relevantPerkTier2: Int = this.parent.getRelevantPerkTier(inf.id);
             var scaledValueCap2: Float;
@@ -478,7 +478,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 flag3 = false;
             }
             var a: Rows.AffixRow;
-            if (flag3 && !this.parent.cd.fastCheck.exists(-1772093440) && atk.hitResult != HitResult.Block) {
+            if (flag3 && !this.parent.cd.has("leechAffix") && atk.hitResult != HitResult.Block) {
                 a = Data.affix.byId.get("Leech");
                 var parent6: en.Hero = this.parent;
                 var value11: Float = cast(a.props.prct, Float) * this.parent.maxLife;
@@ -496,7 +496,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 }
                 parent6.heal(n5);
                 var cd5: tool.Cooldown = this.parent.cd;
-                cd5._setF(-1772093440, cast(a.props.coolDown, Float) * this.parent.cd.baseFps, false);
+                cd5.setF("leechAffix", cast(a.props.coolDown, Float) * this.parent.cd.baseFps, false);
             }
             var flag4: Bool;
             if (this.parent.affects[78].length > 0 && (atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && targetIsMob) {
@@ -505,7 +505,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             } else {
                 flag4 = false;
             }
-            if (flag4 && !this.parent.cd.fastCheck.exists(-1769996288) && atk.hitResult != HitResult.Block) {
+            if (flag4 && !this.parent.cd.has("leechBuffCd") && atk.hitResult != HitResult.Block) {
                 var itemStat: Rows.ItemRow2;
                 itemStat = Data.item.byId.get("LeechBuff");
                 a = Data.affix.byId.get("Leech");
@@ -550,7 +550,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 }
                 var cd6: tool.Cooldown;
                 cd6 = this.parent.cd;
-                cd6._setF(-1769996288, cast(a.props.coolDown, Float) * this.parent.cd.baseFps, false);
+                cd6.setF("leechBuffCd", cast(a.props.coolDown, Float) * this.parent.cd.baseFps, false);
             }
             var flag5: Bool;
             if (atk.hasAffix("HealMidLife") && (atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && targetIsMob) {
@@ -560,7 +560,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             } else {
                 flag5 = false;
             }
-            if (flag5 && !this.parent.cd.fastCheck.exists(-1772093440) && atk.hitResult != HitResult.Block) {
+            if (flag5 && !this.parent.cd.has("leechAffix") && atk.hitResult != HitResult.Block) {
                 a = Data.affix.byId.get("HealMidLife");
                 var value14: Float;
                 value14 = this.parent.maxLife * cast(a.props.prct2, Float);
@@ -598,7 +598,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 this.parent.heal(heal);
                 var cd7: tool.Cooldown;
                 cd7 = this.parent.cd;
-                cd7._setF(-1772093440, cast(a.props.coolDown, Float) * this.parent.cd.baseFps, false);
+                cd7.setF("leechAffix", cast(a.props.coolDown, Float) * this.parent.cd.baseFps, false);
             }
         }
         if (atk.isSuccess() && (atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29))) {
@@ -634,7 +634,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         }
         var targetIsLocked: Bool;
         targetIsLocked = !(target.affects[15].length <= 0) || !(target.affects[8].length <= 0) || target.affects[23].length > 0 || target.affects[133].length > 0;
-        if (this.parent.inventory.hasItem("P_CDR_locked") && !this.parent.cd.fastCheck.exists(-1767899136) && targetIsMob && targetIsLocked && isCloseRange && atk.hasTag(17) && !atk.hasTag(13)) {
+        if (this.parent.inventory.hasItem("P_CDR_locked") && !this.parent.cd.has("P_CDR_Locked_CD") && targetIsMob && targetIsLocked && isCloseRange && atk.hasTag(17) && !atk.hasTag(13)) {
             inf = Data.item.byId.get("P_CDR_locked");
             var parent12: en.Hero = this.parent;
             var relevantPerkTier3: Int = this.parent.getRelevantPerkTier(inf.id);
@@ -643,7 +643,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
             var value22: Float = cast(inf.commonProps.actcdr, Float) + (relevantPerkTier3 - 1) * cast(inf.commonProps.actcdrIncPerTier, Float);
             parent12.reduceAllActiveCooldowns((value22 < scaledValueCap3 ? value22 : scaledValueCap3));
             var cd9: tool.Cooldown = this.parent.cd;
-            cd9._setF(-1767899136, cast(inf.props.cooldown, Float) * this.parent.cd.baseFps, false);
+            cd9.setF("P_CDR_Locked_CD", cast(inf.props.cooldown, Float) * this.parent.cd.baseFps, false);
         }
         if (atk.hasTag(1) && atk.finalDmg > 0 && targetIsMob) {
             var heroProps: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = this.parent.get_infos().props;
@@ -707,7 +707,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         var targetCd2: tool.Cooldown;
         var targetIsMob: Bool = Std.is(target, en.Mob);
         if (atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) {
-            if (this.parent.inventory.hasItem("P_Bleed") && !target.cd.fastCheck.exists(-1765801984)) {
+            if (this.parent.inventory.hasItem("P_Bleed") && !target.cd.has("bleedPerkLimit")) {
                 inf = Data.item.byId.get("P_Bleed");
                 f = target.getDiminishingFactor(36, Std.int(cast(inf.props.count, Int) * 0.66), cast(inf.props.count, Int), null);
                 value = cast(inf.props.duration, Float) * (0.2 + 0.8 * f);
@@ -715,7 +715,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 scaleHeroValueToTier *= atk.dmgMultiplier;
                 target.setAffectS(89, value, scaleHeroValueToTier, null);
                 targetCd = target.cd;
-                targetCd._setF(-1765801984, cast(inf.props.effectCD, Float) * target.cd.baseFps, false);
+                targetCd.setF("bleedPerkLimit", cast(inf.props.effectCD, Float) * target.cd.baseFps, false);
             }
             if (!atk.hasTag(13)) {
                 if (this.parent.affects[121].length > 0 && targetIsMob && !atk.hasTag(12)) {
@@ -727,7 +727,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                     }
                 }
             }
-            if (!atk.hasTag(13) && this.parent.inventory.countItemKind("P_DmgFirstHit") > 0 && !atk.hasTag(12) && targetIsMob && !target.cd.fastCheck.exists(-1763704832)) {
+            if (!atk.hasTag(13) && this.parent.inventory.countItemKind("P_DmgFirstHit") > 0 && !atk.hasTag(12) && targetIsMob && !target.cd.has("firstHitDealtAlready")) {
                 inf = Data.item.byId.get("P_DmgFirstHit");
                 propsPower = inf.props.power;
                 if (propsPower == null) {
@@ -799,10 +799,10 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 a.dmgType = DamageType.ExtraDamage;
                 tool.atk.AttackUtils.hit(a, target);
                 targetCd2 = target.cd;
-                targetCd2._setF(-1763704832, 99999.0 * target.cd.baseFps, false);
+                targetCd2.setF("firstHitDealtAlready", 99999.0 * target.cd.baseFps, false);
             }
         }
-        if (this.parent.affects[108].length > 0 && !this.parent.cd.fastCheck.exists(-1778384896)) {
+        if (this.parent.affects[108].length > 0 && !this.parent.cd.has("ignoreShieldBuff")) {
             a = tool.atk.AttackUtils.createFromHero(null, this.parent.getHighestAffectValue(108), 1);
             a.dmgType = DamageType.ExtraDamage;
             tool.atk.AttackUtils.hit(a, target);

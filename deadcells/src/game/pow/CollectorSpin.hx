@@ -26,7 +26,7 @@ class CollectorSpin extends Power {
             return ret;
         }
         for (i in 1...cast((cast Data.item.byId.get("CollectorSpin") : Rows.ItemRow2).props.uses, Int) + 1) {
-            if (pr.Game.ME.hero.cd.fastCheck.exists(-2002780160 | (i & 2097151))) {
+            if (pr.Game.ME.hero.cd.has("collectorSpinning" + i)) {
                 ret = i;
             }
         }
@@ -49,9 +49,9 @@ class CollectorSpin extends Power {
             heroCd = me.hero.cd;
             var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
             fastCheck = heroCd.fastCheck;
-            if (heroCd.fastCheck.exists(-2002780160 | (i & 2097151))) {
+            if (heroCd.has("collectorSpinning" + i)) {
                 var get2: tool.Cooldown.ToolCdInst;
-                get2 = pr.Game.ME.hero.cd.fastCheck.get(-2002780160 | (i & 2097151));
+                get2 = pr.Game.ME.hero.cd.fastCheck.get(pr.Game.ME.hero.cd.key("collectorSpinning" + i));
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
                 ret = frames / pr.Game.ME.hero.cd.baseFps;
             }
@@ -125,7 +125,7 @@ class CollectorSpin extends Power {
                 item6 = this.item;
                 itemData4 = (cast item6.getItemData());
             }
-            ownerCd._setF(-2002780159, (cast(propsCastTime, Float) + cast(itemData4.props.duration, Float)) * ownerCd2.baseFps, false);
+            ownerCd.setF("collectorSpinning" + 1, (cast(propsCastTime, Float) + cast(itemData4.props.duration, Float)) * ownerCd2.baseFps, false);
             var owner3: en.Hero = (cast this.owner : en.Hero);
             var itemData5: Rows.ItemRow2;
             if (this.item == null) {
@@ -205,11 +205,11 @@ class CollectorSpin extends Power {
                 item14 = this.item;
                 itemData12 = (cast item14.getItemData());
             }
-            cd4._setF(-1967128576, cast(itemData12.props.castTime, Float) * cd5.baseFps, false);
+            cd4.setF("chargingCollectorSpin", cast(itemData12.props.castTime, Float) * cd5.baseFps, false);
             (cast this.owner : en.Hero).spr.get_anim().play("atkSpinStart", null, null).onEnd(function() {
-        if (this.cd.fastCheck.exists(-1967128576)) {
+        if (this.cd.has("chargingCollectorSpin")) {
             var arg0Cd: tool.Cooldown = this.cd;
-            arg0Cd._unsetK(-1967128576);
+            arg0Cd.unset("chargingCollectorSpin");
             var lAudio: LevelAudio = this.owner._level.lAudio;
             var loadCache: hxd.res.Sound = hxd.Res.sfx.enm.enm_collector_spin_release2;
             var bind: (Void -> Bool) = this.owner.hasAffect.bind(62);
@@ -219,7 +219,7 @@ class CollectorSpin extends Power {
         } else {
             (cast this.owner : en.Hero).substractCells(pow.CollectorSpin.getCellsNeeded(), true);
             var ownerCd3: tool.Cooldown = this.owner.cd;
-            var get6: tool.Cooldown.ToolCdInst = ownerCd3.fastCheck.get(-2002780160 | (tierDamage & 2097151));
+            var get6: tool.Cooldown.ToolCdInst = ownerCd3.fastCheck.get(ownerCd3.key("collectorSpinning" + tierDamage));
             if (get6 != null) {
                 ownerCd3.cdList.remove(get6);
                 get6.frames = 0.0;
@@ -431,7 +431,7 @@ class CollectorSpin extends Power {
             var fastCheck: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
             fastCheck = ownerCd2.fastCheck;
             var get4: tool.Cooldown.ToolCdInst;
-            get4 = ownerCd2.fastCheck.get(-2002780160 | (i & 2097151));
+            get4 = ownerCd2.fastCheck.get(ownerCd2.key("collectorSpinning" + i));
             if (get4 != null) {
                 ownerCd2.cdList.remove(get4);
                 get4.frames = 0.0;
@@ -453,7 +453,7 @@ class CollectorSpin extends Power {
         super.fixedUpdate();
         var tierDamage: Int = pow.CollectorSpin.getTierDamage();
         var timeLeft: Float = pow.CollectorSpin.getTimeLeft();
-        if (!this.cd.fastCheck.exists(-1967128576) && timeLeft > 0.0) {
+        if (!this.cd.has("chargingCollectorSpin") && timeLeft > 0.0) {
             var itemData: Rows.ItemRow2;
             var enumParam: String;
             if (this.item == null) {
@@ -1189,7 +1189,7 @@ class CollectorSpin extends Power {
                     value73 = propsTick * e1Cd.baseFps;
                     var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                     fastCheck2 = e1Cd2.fastCheck;
-                    if (e1Cd2.fastCheck.exists(-1790967808)) {
+                    if (e1Cd2.has("spinnedThrough")) {
                         flag11 = true;
                     } else {
                         var ffloor: Float;
@@ -1199,7 +1199,7 @@ class CollectorSpin extends Power {
                         var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                         fastCheck3 = e1Cd2.fastCheck;
                         var get2: Dynamic;
-                        get2 = e1Cd2.fastCheck.get(-1790967808);
+                        get2 = e1Cd2.fastCheck.get(e1Cd2.key("spinnedThrough"));
                         var get3: tool.Cooldown.ToolCdInst;
                         get3 = get2;
                         if (get3 != null && frames < get3.frames && false) {
@@ -1220,7 +1220,7 @@ class CollectorSpin extends Power {
                                     cdInst = new tool.Cooldown.ToolCdInst(-1790967808, frames);
                                     var fastCheck4: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                                     fastCheck4 = e1Cd2.fastCheck;
-                                    e1Cd2.fastCheck.set(-1790967808, cdInst);
+                                    e1Cd2.fastCheck.set(e1Cd2.key("spinnedThrough"), cdInst);
                                     e1Cd2.cdList.push(cdInst);
                                 }
                             }
@@ -2860,7 +2860,7 @@ class CollectorSpin extends Power {
                 }
             }
         }
-        if (!this.cd.fastCheck.exists(-1967128576) && timeLeft <= 0.0 && !this.destroyed) {
+        if (!this.cd.has("chargingCollectorSpin") && timeLeft <= 0.0 && !this.destroyed) {
             this.destroyed = true;
             if (!this.owner.destroyed && this.owner._level != null) {
                 this.onEnd();
@@ -2889,10 +2889,10 @@ class CollectorSpin extends Power {
             var cd2: tool.Cooldown = this.cd;
             var value: Float = (timeLeft <= 1.0 ? 0.2 : 0.4) * this.cd.baseFps;
             var flag: Bool;
-            if (cd2.fastCheck.exists(-1788870656)) {
+            if (cd2.has("endBlink")) {
                 flag = true;
             } else {
-                cd2._setF(-1788870656, value, false);
+                cd2.setF("endBlink", value, false);
                 flag = false;
             }
             if (!flag) {
@@ -2904,7 +2904,7 @@ class CollectorSpin extends Power {
             }
         }
         var cdFx: Bool = this.owner.cd.has("spinFx");
-        var charging: Bool = this.cd.fastCheck.exists(-1967128576);
+        var charging: Bool = this.cd.has("chargingCollectorSpin");
         var ownerCd: tool.Cooldown = this.owner.cd;
         var value3: Float = tick * this.owner.cd.baseFps;
         var flag2: Bool;
@@ -2914,7 +2914,7 @@ class CollectorSpin extends Power {
             ownerCd.setF("spinFx", value3, false);
             flag2 = false;
         }
-        if (!flag2 && !this.cd.fastCheck.exists(-1967128576)) {
+        if (!flag2 && !this.cd.has("chargingCollectorSpin")) {
             var n: Int = this.fxTick + (tierDamage - 1);
             this.fxTick = this.fxTick + (tierDamage - 1);
             var itemData2: Rows.ItemRow2;

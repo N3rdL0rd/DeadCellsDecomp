@@ -298,7 +298,7 @@ class CastleKnight extends en.Mob {
         var pickLimit: Null<Int> = null;
         super.fixedUpdate();
         if (this.isSpinning() && !super.isUnconscious() && !this._level.game.hasCinematic()) {
-            if (this.affects[23].length <= 0 && !this.cd.fastCheck.exists(-2086666240)) {
+            if (this.affects[23].length <= 0 && !this.cd.has("atkTick")) {
                 var inf: Rows.MobSkillRow;
                 inf = super.getOldSkillInfos("spin");
                 if (ui.Console.ME.flags.exists("area")) {
@@ -1785,13 +1785,13 @@ class CastleKnight extends en.Mob {
                         var cd4: tool.Cooldown;
                         cd4 = e1_2.cd;
                         var exists: Bool;
-                        exists = e1_2.cd.fastCheck.exists(-1830813696);
+                        exists = e1_2.cd.has("wallMaintain");
                         var flag31: Bool;
                         if (exists) {
                             var cd5: tool.Cooldown;
                             cd5 = e1_2.cd;
                             var get2: Dynamic;
-                            get2 = e1_2.cd.fastCheck.get(-1830813696);
+                            get2 = e1_2.cd.fastCheck.get(e1_2.cd.key("wallMaintain"));
                             var get7: tool.Cooldown.ToolCdInst;
                             get7 = get2;
                             var frames: Float = (get7 == null ? 0.0 : get7.frames);
@@ -1809,7 +1809,7 @@ class CastleKnight extends en.Mob {
                             var cd3: tool.Cooldown;
                             cd3 = e1_2.cd;
                             var get3: Dynamic;
-                            get3 = e1_2.cd.fastCheck.get(-1830813696);
+                            get3 = e1_2.cd.fastCheck.get(e1_2.cd.key("wallMaintain"));
                             var get8: tool.Cooldown.ToolCdInst;
                             get8 = get3;
                             var frames2: Float = (get8 == null ? 0.0 : get8.frames);
@@ -1826,7 +1826,7 @@ class CastleKnight extends en.Mob {
                             var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                             fastCheck2 = cd7.fastCheck;
                             var get4: Dynamic;
-                            get4 = cd7.fastCheck.get(-1830813696);
+                            get4 = cd7.fastCheck.get(cd7.key("wallMaintain"));
                             var get6: tool.Cooldown.ToolCdInst;
                             get6 = get4;
                             if (get6 == null || !(frames3 < get6.frames) || !false) {
@@ -1846,7 +1846,7 @@ class CastleKnight extends en.Mob {
                                         cdInst = new tool.Cooldown.ToolCdInst(-1830813696, frames3);
                                         var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                                         fastCheck3 = cd7.fastCheck;
-                                        cd7.fastCheck.set(-1830813696, cdInst);
+                                        cd7.fastCheck.set(cd7.key("wallMaintain"), cdInst);
                                         cd7.cdList.push(cdInst);
                                     }
                                 }
@@ -2541,7 +2541,7 @@ class CastleKnight extends en.Mob {
                         var fastCheck4: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                         fastCheck4 = cd9.fastCheck;
                         var get5: Dynamic;
-                        get5 = cd9.fastCheck.get(-2086666240);
+                        get5 = cd9.fastCheck.get(cd9.key("atkTick"));
                         var get9: tool.Cooldown.ToolCdInst;
                         get9 = get5;
                         if (get9 == null || !(frames4 < get9.frames) || !false) {
@@ -2561,7 +2561,7 @@ class CastleKnight extends en.Mob {
                                     cdInst2 = new tool.Cooldown.ToolCdInst(-2086666240, frames4);
                                     var fastCheck5: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                                     fastCheck5 = cd9.fastCheck;
-                                    cd9.fastCheck.set(-2086666240, cdInst2);
+                                    cd9.fastCheck.set(cd9.key("atkTick"), cdInst2);
                                     cd9.cdList.push(cdInst2);
                                 }
                             }
@@ -2593,7 +2593,7 @@ class CastleKnight extends en.Mob {
             var spr: HSprite = this.spr;
             spr.scaleX = -1.0;
             this.spin += super.get_tmod();
-            if (!this.cd._hasSetF(-1937768448, 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("fxTornado", 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.tornadoCK(this, super.getOldSkillInfos("spin").radius * 24.0, this.hitArea.heiPx / 24.0 * 24.0, 0.0, 13224393, 15465860);
             }
         } else {

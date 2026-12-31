@@ -335,7 +335,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             var isPressed: Bool = heroController.isPressed(as.key);
             if (isPressed && this.canUseActiveSkill(slot)) {
                 var flag: Bool;
-                if (!this.hero.cd.fastCheck.exists(-1851785216) && as.skill.isReady()) {
+                if (!this.hero.cd.has("activeSkill") && as.skill.isReady()) {
                     if (this.hero.controlsLocked() && !this.hero.weaponsManager.tryToCancelCharge(false)) {
                         var activeOn: tool.InventItem;
                         activeOn = this.hero.inventory.getActiveOn(slot);
@@ -347,16 +347,16 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                     flag = false;
                 }
                 if (flag) {
-                    this.hero.cd._setF(-1849688064 | (slot & 2097151), this.hero.cd.baseFps, false);
+                    this.hero.cd.setF("skillWarn" + slot, this.hero.cd.baseFps, false);
                     as.skill.prepare(null);
                     var hero: en.Hero;
                     hero = this.hero;
                     if (hero.collisionMode == CollisionMode.Ladder || hero.collisionMode == CollisionMode.WallGrab) {
                         this.hero.stopClimbing();
                     }
-                    this.hero.cd._setF(-1847590912 | (slot & 2097151), this.hero.cd.baseFps, false);
+                    this.hero.cd.setF("manualRemoval" + slot, this.hero.cd.baseFps, false);
                 } else {
-                    if (!this.hero.cd._hasSetF(-1849688064 | (slot & 2097151), 0.3 * this.hero.cd.baseFps, false)) {
+                    if (!this.hero.cd.hasSetF("skillWarn" + slot, 0.3 * this.hero.cd.baseFps, false)) {
                         this.hudGetSkillPower(slot).highlight(16711680, 0.3);
                         Audio.ME.playUIEvent(as.uiSnd, null);
                     }

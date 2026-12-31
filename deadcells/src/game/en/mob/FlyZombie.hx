@@ -297,7 +297,7 @@ class FlyZombie extends en.Mob {
         var startFly: en.mob.S_ZombieFly = this.children[0];
         startFly.linked = this.children[this.children.length - 1];
         var startFlyCd: tool.Cooldown = startFly.cd;
-        startFlyCd._setF(-2069889024, 0.8 * startFly.cd.baseFps, false);
+        startFlyCd.setF("warmUp", 0.8 * startFly.cd.baseFps, false);
         if (this.children.length == 2) {
             this.children[1].linked = null;
             return;
@@ -314,7 +314,7 @@ class FlyZombie extends en.Mob {
             fly.angle = startAngle - i * 6.283185307179586 / this.children.length;
             var flyCd: tool.Cooldown;
             flyCd = fly.cd;
-            flyCd._setF(-2069889024, 0.8 * fly.cd.baseFps, false);
+            flyCd.setF("warmUp", 0.8 * fly.cd.baseFps, false);
             fly.linked = this.children[i - 1];
         }
     }

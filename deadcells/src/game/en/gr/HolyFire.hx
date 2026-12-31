@@ -44,7 +44,7 @@ class HolyFire extends Entity {
         super.set_sprAlpha(0.5);
         var endDuration: Float = (this.spr.lib.groups.get("fxHolyWaterFireEnd") : LibGroup).anim.length / 30.0;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-1872756736, (cast(itemInf.props.duration, Float) - endDuration) * this.cd.baseFps, false);
+        cd2.setF("endAnim", (cast(itemInf.props.duration, Float) - endDuration) * this.cd.baseFps, false);
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -87,10 +87,10 @@ class HolyFire extends Entity {
             eCd = e.cd;
             value = cast(itemInf.props.duration2, Float) * e.cd.baseFps;
             fastCheck = eCd.fastCheck;
-            if (eCd.fastCheck.exists(-1870659584)) {
+            if (eCd.has("holyDot")) {
                 flag = true;
             } else {
-                eCd._setF(-1870659584, value, false);
+                eCd.setF("holyDot", value, false);
                 flag = false;
             }
             if (!flag) {
@@ -102,7 +102,7 @@ class HolyFire extends Entity {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.cd._hasSetF(-1868562432, this.tickRate * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("fxHolyFire", this.tickRate * this.cd.baseFps, false)) {
             this._level.fx.holyFire((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.hei);
         }
     }

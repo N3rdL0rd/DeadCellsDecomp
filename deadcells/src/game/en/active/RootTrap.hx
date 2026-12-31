@@ -57,14 +57,14 @@ class RootTrap extends en.Active {
             if (frames / this.cd.baseFps <= 2.0 && !this.cd.hasSetS("blink", 0.2, false)) {
                 super.colorBlink(16711680, 0.5, 0.1);
             }
-            if (!this.cd._hasSetS(-1889533952, Math.random() * 0.2, false)) {
+            if (!this.cd.hasSetS("shakeX", Math.random() * 0.2, false)) {
                 var spr2: HSprite;
                 spr2 = this.spr;
                 var x: Float;
                 x = spr2.x + Math.random() * (Std.random(2) * 2 - 1);
                 spr2.x = x;
             }
-            if (!this.cd._hasSetS(-1887436800, Math.random() * 0.2, false)) {
+            if (!this.cd.hasSetS("shakeY", Math.random() * 0.2, false)) {
                 var spr3: HSprite;
                 spr3 = this.spr;
                 var y: Float;

@@ -607,7 +607,7 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                 cd2 = this.parent.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.parent.cd;
-                flag2 = !cd2._hasSetF(-1761607680, cast(this.parent.getInfectionTickLimitS(), Float) * cd3.baseFps, false);
+                flag2 = !cd2.hasSetF("infectIncLimit", cast(this.parent.getInfectionTickLimitS(), Float) * cd3.baseFps, false);
             } else {
                 flag2 = false;
             }

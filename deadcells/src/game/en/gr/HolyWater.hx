@@ -132,10 +132,10 @@ class HolyRain extends Entity {
             eCd = e.cd;
             value = cast(itemInf.props.duration2, Float) * e.cd.baseFps;
             fastCheck = eCd.fastCheck;
-            if (eCd.fastCheck.exists(-1870659584)) {
+            if (eCd.has("holyDot")) {
                 flag = true;
             } else {
-                eCd._setF(-1870659584, value, false);
+                eCd.setF("holyDot", value, false);
                 flag = false;
             }
             if (!flag) {
@@ -174,7 +174,7 @@ class HolyWater extends en.gr.GrenadeSkill {
             }
             var cd2: tool.Cooldown = this.cd;
             var frames: Float = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(-2017460224);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("prepare"));
             if (get2 == null || !(frames < get2.frames)) {
                 if (frames <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -188,7 +188,7 @@ class HolyWater extends en.gr.GrenadeSkill {
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst;
                         cdInst = new tool.Cooldown.ToolCdInst(-2017460224, frames);
-                        cd2.fastCheck.set(-2017460224, cdInst);
+                        cd2.fastCheck.set(cd2.key("prepare"), cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }

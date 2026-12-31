@@ -249,7 +249,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             var activeAmazonLength: Int = this.manager.activeAmazon.length;
             if (activeAmazonLength == 1) {
                 var cd3: tool.Cooldown = this.cd;
-                cd3._setF(-1721761792, cast(inf.props.stunTime, Float) * this.cd.baseFps, false);
+                cd3.setF("nextSkill", cast(inf.props.stunTime, Float) * this.cd.baseFps, false);
             }
             this.move.stop();
         };
@@ -412,10 +412,10 @@ class AmazonBrutal extends en.mob.AmazonBase {
             var arg0Cd: tool.Cooldown = this.cd;
             var cdBaseFps: Float = this.cd.baseFps;
             var flag2: Bool;
-            if (arg0Cd.fastCheck.exists(-1740636160)) {
+            if (arg0Cd.has("ArrivalOnion")) {
                 flag2 = true;
             } else {
-                    arg0Cd._setF(-1740636160, cdBaseFps, false);
+                    arg0Cd.setF("ArrivalOnion", cdBaseFps, false);
                 flag2 = false;
             }
             flag = !flag2;
@@ -439,9 +439,9 @@ class AmazonBrutal extends en.mob.AmazonBase {
         this.cd.setF("teleport", (this.infTeleport.charge + this.infTeleport.coolDown) * this.cd.baseFps, false);
         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_tp_charge, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         var cd3: tool.Cooldown = this.cd;
-        cd3._unsetK(-1719664640);
+        cd3.unset("wantCcAttack");
         var cd4: tool.Cooldown = this.cd;
-        cd4._unsetK(-1717567488);
+        cd4.unset("nextIsDashFromHeroAir");
         if (this.onWall) {
             this.spr.get_anim().play("wallJump", null, null);
         } else {
@@ -671,7 +671,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
     }
 
     public function startClimbing(): Void {
-        if (!this.cd.fastCheck.exists(-1715470336)) {
+        if (!this.cd.has("wallLandCd")) {
             super.cancelVelocities();
             this.ignoreGround = null;
             super.disableRepellingForS(99999.0, true);
@@ -698,7 +698,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             if (!this.cd.has("nextIsDash")) {
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._setF(-1715470336, 0.2 * this.cd.baseFps, false);
+                cd2.setF("wallLandCd", 0.2 * this.cd.baseFps, false);
             }
         }
     }
@@ -722,7 +722,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 this.findSpotInBossRoom();
                 this.startDashPhase({ cx: this.spotInBossRoom.cx, cy: this.spotInBossRoom.cy, h: 1 }, true);
                 var cd2: tool.Cooldown = this.cd;
-                cd2._unsetK(-1719664640);
+                cd2.unset("wantCcAttack");
             case "nextSkill":
                 var cd4: tool.Cooldown = this.cd;
                 cd4.unset("wait");
@@ -754,7 +754,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     if (this._infos == null) {
                         this._infos = Data.mob.byId.get(this.type);
                     }
-                    cd5._setF(-1721761792, cast(this._infos.props.duration, Float) * cd3.baseFps, false);
+                    cd5.setF("nextSkill", cast(this._infos.props.duration, Float) * cd3.baseFps, false);
                     var cd6: tool.Cooldown;
                     cd6 = this.cd;
                     var cd7: tool.Cooldown;
@@ -769,7 +769,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 this.findSpotInBossRoom();
                 this.startDashPhase({ cx: this.spotInBossRoom.cx, cy: this.spotInBossRoom.cy, h: 1 }, true);
                 var cd8: tool.Cooldown = this.cd;
-                cd8._unsetK(-1717567488);
+                cd8.unset("nextIsDashFromHeroAir");
         }
     }
 
@@ -992,15 +992,15 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     var startedTeleport: Bool;
                     startedTeleport = this.forceTeleport();
                     if (!startedTeleport) {
-                        if (!this.cd.fastCheck.exists(-1717567488)) {
+                        if (!this.cd.has("nextIsDashFromHeroAir")) {
                             var cd2: tool.Cooldown;
                             cd2 = this.cd;
-                            cd2._setF(-1717567488, this.cd.baseFps, false);
+                            cd2.setF("nextIsDashFromHeroAir", this.cd.baseFps, false);
                         }
                     } else {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        cd3._unsetK(-1717567488);
+                        cd3.unset("nextIsDashFromHeroAir");
                     }
                 } else {
                     this.meleeAtk();
@@ -1008,7 +1008,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 }
                 return;
             }
-            if (this.skillsPattern[this.currentSkill] == "dashAtk" && (!this.dashPhase || this.onWall && !this.earlyDashPhase) && !this.cd.has("nextIsDash") && !this.cd.fastCheck.exists(-1715470336)) {
+            if (this.skillsPattern[this.currentSkill] == "dashAtk" && (!this.dashPhase || this.onWall && !this.earlyDashPhase) && !this.cd.has("nextIsDash") && !this.cd.has("wallLandCd")) {
                 this.findSpotInBossRoom();
                 this.startDashPhase({ cx: this.spotInBossRoom.cx, cy: this.spotInBossRoom.cy, h: 1 });
                 return;
@@ -1025,7 +1025,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 this.forceMeleePhase();
                 return;
             }
-            if (!this.walking && !this.forcedTp && this.onWall && this.dashPhase && !this.cd.has("nextIsDash") && !this.cd.fastCheck.exists(-1715470336)) {
+            if (!this.walking && !this.forcedTp && this.onWall && this.dashPhase && !this.cd.has("nextIsDash") && !this.cd.has("wallLandCd")) {
                 this.stopDashPhase();
                 this.forceMeleePhase();
                 return;
@@ -1068,7 +1068,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 super.setNemesisTarget(pr.Game.ME.hero);
             }
         }
-        if (this.skillsPattern[this.currentSkill] == "dashAtk" && (!this.dashPhase || this.onWall && !this.earlyDashPhase) && !this.cd.has("nextIsDash") && !this.cd.fastCheck.exists(-1715470336) && super.insideRoom()) {
+        if (this.skillsPattern[this.currentSkill] == "dashAtk" && (!this.dashPhase || this.onWall && !this.earlyDashPhase) && !this.cd.has("nextIsDash") && !this.cd.has("wallLandCd") && super.insideRoom()) {
             this.findSpotInBossRoom();
             this.startDashPhase({ cx: this.spotInBossRoom.cx, cy: this.spotInBossRoom.cy, h: 1 });
             return;
@@ -1090,7 +1090,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                         }
                     }
                 } else {
-                    if (this.aTarget != null && super.canTeleportNow() && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf() && super.getOldSkill("teleport").isReady() && !this.cd.fastCheck.exists(-2097152000) && !this.cd._hasSetF(-2092957696, 0.3 * this.cd.baseFps, false) && !super.moveBlocked()) {
+                    if (this.aTarget != null && super.canTeleportNow() && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf() && super.getOldSkill("teleport").isReady() && !this.cd.has("blockTeleport") && !this.cd.hasSetF("teleportCheck", 0.3 * this.cd.baseFps, false) && !super.moveBlocked()) {
                         this.forceTeleport();
                     }
                 }
@@ -1164,7 +1164,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 }
             }
         }
-        if (this.dashPhase && !this.onWall && !super.insideRoom() && !this.cd.has("nextIsDash") && !this.cd.fastCheck.exists(-1715470336)) {
+        if (this.dashPhase && !this.onWall && !super.insideRoom() && !this.cd.has("nextIsDash") && !this.cd.has("wallLandCd")) {
             this.stopDashPhase();
         }
     }
@@ -1208,7 +1208,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 if (flag) {
                     this.nextSkill();
                     this.walking = false;
-                    if (this.skillsPattern[this.currentSkill] == "dashAtk" && (!this.dashPhase || this.onWall && !this.earlyDashPhase) && !this.cd.has("nextIsDash") && !this.cd.fastCheck.exists(-1715470336)) {
+                    if (this.skillsPattern[this.currentSkill] == "dashAtk" && (!this.dashPhase || this.onWall && !this.earlyDashPhase) && !this.cd.has("nextIsDash") && !this.cd.has("wallLandCd")) {
                         this.findSpotInBossRoom();
                         this.startDashPhase({ cx: this.spotInBossRoom.cx, cy: this.spotInBossRoom.cy, h: 1 }, true);
                     }
@@ -1216,10 +1216,10 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 }
             }
             if (super.insideRoom() && this.queuedOldSkill == null) {
-                if (!this.cd.fastCheck.exists(-1719664640)) {
+                if (!this.cd.has("wantCcAttack")) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
-                    cd2._setF(-1719664640, 2.5 * this.cd.baseFps, false);
+                    cd2.setF("wantCcAttack", 2.5 * this.cd.baseFps, false);
                 }
                 if (this.aTarget.get_pf() == super.get_pf() && Math.abs(this.aTarget.cx - this.cx) < 5.0 && !super.hasSkillCharging()) {
                     var oldSkill: OldSkill;
@@ -1230,10 +1230,10 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
-                    cd3._unsetK(-1717567488);
+                    cd3.unset("nextIsDashFromHeroAir");
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
-                    cd4._unsetK(-1719664640);
+                    cd4.unset("wantCcAttack");
                 } else {
                     if (Math.abs(this.aTarget.cx - this.cx) < 5.0) {
                         var anim: AnimManager;
@@ -1247,10 +1247,10 @@ class AmazonBrutal extends en.mob.AmazonBase {
                         if (group == "run") {
                             this.spr.get_anim().stopWithStateAnims();
                         }
-                        if (!this.cd.fastCheck.exists(-1717567488)) {
+                        if (!this.cd.has("nextIsDashFromHeroAir")) {
                             var cd5: tool.Cooldown;
                             cd5 = this.cd;
-                            cd5._setF(-1717567488, this.cd.baseFps, false);
+                            cd5.setF("nextIsDashFromHeroAir", this.cd.baseFps, false);
                         }
                         return;
                     }
@@ -1263,10 +1263,10 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     if (this.frict >= 0.99) {
                         super.enableAllPhysics();
                     }
-                    if (this.cd.fastCheck.exists(-1717567488)) {
+                    if (this.cd.has("nextIsDashFromHeroAir")) {
                         var cd6: tool.Cooldown;
                         cd6 = this.cd;
-                        cd6._unsetK(-1717567488);
+                        cd6.unset("nextIsDashFromHeroAir");
                     }
                     var anim2: AnimManager;
                     anim2 = this.spr.get_anim();
@@ -1500,8 +1500,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
         var gc: GameCinematic = new GameCinematic();
         gc.cm.create({
             this.startDeathAnim();
-            this.cd._unsetK(-1719664640);
-            this.cd._unsetK(-1717567488);
+            this.cd.unset("wantCcAttack");
+            this.cd.unset("nextIsDashFromHeroAir");
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_amazon_defeat, null, null, null);
             if (this.manager.activeAmazon.length == 1) {
                 this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();

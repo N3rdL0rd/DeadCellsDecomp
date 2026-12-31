@@ -88,7 +88,7 @@ class Chicken extends en.Pet {
         }
         return !flag;
     });
-        this.spr.get_anim().registerStateAnim("chickenPick", 2, null, () -> this.cd.fastCheck.exists(-1902116864));
+        this.spr.get_anim().registerStateAnim("chickenPick", 2, null, () -> this.cd.has("picking"));
         this.spr.get_anim().registerStateAnim("chickenIdleFront", 1, null, () -> this.delayedDirVal != 0);
         this.spr.get_anim().registerStateAnim("chickenIdleSide", 0, null, null);
         this.sprScaleX = this.sprScaleY = 1.5;

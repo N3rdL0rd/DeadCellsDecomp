@@ -21249,9 +21249,9 @@ class Fx extends Process {
             p.alphaFlicker = 0.5;
             p.set_lifeS(0.6 + Math.random() * 0.30000000000000004);
         }
-        if (!owner.cd.fastCheck.exists(-2139095040)) {
+        if (!owner.cd.has("fxBookRune")) {
             var owner1856 = owner.cd;
-            owner1856._setF(-2139095040, (0.1 + Math.random() * 0.1) * owner1856.baseFps, false);
+            owner1856.setF("fxBookRune", (0.1 + Math.random() * 0.1) * owner1856.baseFps, false);
             n = 2;
             i = 0;
             while (i < n) {

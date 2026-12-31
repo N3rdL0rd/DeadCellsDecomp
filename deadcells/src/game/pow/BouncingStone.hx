@@ -77,7 +77,7 @@ class BouncingStone extends Power {
         b.ignoreWalls = false;
         b.maxDist = 2399976.0;
         var bCd: tool.Cooldown = b.cd;
-        bCd._setF(-1998585856, 0.4 * b.cd.baseFps, false);
+        bCd.setF("preventCatch", 0.4 * b.cd.baseFps, false);
         var bCd2: tool.Cooldown = b.cd;
         var bCd3: tool.Cooldown = b.cd;
         var itemData3: Rows.ItemRow2;

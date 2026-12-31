@@ -131,7 +131,7 @@ class Arbiter extends en.Mob {
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("shoot0");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(cast 11);
-        atk.canUse = () -> !this.cd.fastCheck.exists(-2128609280);
+        atk.canUse = () -> !this.cd.has("shootLock");
         atk.dynOnChargeStart = () -> {
         var value: Float;
         var distAngMax: Null<Float>;
@@ -227,7 +227,7 @@ class Arbiter extends en.Mob {
             if (flag2) {
                 eCd = e.cd;
                 frames = Math.ffloor(cast(inf.props.lock, Float) * e.cd.baseFps * 1000.0) / 1000.0;
-                get2 = eCd.fastCheck.get(-2128609280);
+                get2 = eCd.fastCheck.get(eCd.key("shootLock"));
                 if (!(get2 != null && frames < get2.frames && false)) {
                     if (frames <= 0.0 && get2 != null) {
                         if (get2 != null) {
@@ -240,7 +240,7 @@ class Arbiter extends en.Mob {
                             get2.frames = frames;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(-2128609280, frames);
-                            eCd.fastCheck.set(-2128609280, cdInst);
+                            eCd.fastCheck.set(eCd.key("shootLock"), cdInst);
                             eCd.cdList.push(cdInst);
                         }
                     }
@@ -548,7 +548,7 @@ class Arbiter extends en.Mob {
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         var b: en.bu.MagicBall = new en.bu.MagicBall(this, atk, ang, cast(inf.props.speed, Float), c);
         b.init();
-        if (!this.cd._hasSetF(-2126512128, 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("shootStart", 0.03 * this.cd.baseFps, false)) {
             this._level.fx.sonicShootStart(this.get_shootX(), this.get_shootY(), baseAng, c);
         }
         this._level.fx.sonicShoot(this.get_shootX(), this.get_shootY(), ang, c);
@@ -604,11 +604,11 @@ class Arbiter extends en.Mob {
         if (t >= value3) {
             var cd2: tool.Cooldown = g.cd;
             var value4: Float = 99999.0 * g.cd.baseFps;
-            if (cd2.fastCheck.exists(-2124414976)) {
+            if (cd2.has("grenadeWarn")) {
                 flag = true;
             } else {
                 this2 = Math.ffloor(value4 * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(-2124414976);
+                get3 = cd2.fastCheck.get(cd2.key("grenadeWarn"));
                 if (get3 == null || !(this2 < get3.frames) || !false) {
                     if (this2 <= 0.0 && get3 != null) {
                         if (get3 != null) {
@@ -621,7 +621,7 @@ class Arbiter extends en.Mob {
                             get3.frames = this2;
                         } else {
                             cdInst = new tool.Cooldown.ToolCdInst(-2124414976, this2);
-                            cd2.fastCheck.set(-2124414976, cdInst);
+                            cd2.fastCheck.set(cd2.key("grenadeWarn"), cdInst);
                             cd2.cdList.push(cdInst);
                         }
                     }
@@ -683,10 +683,10 @@ class Arbiter extends en.Mob {
             props = inf3.props;
             b = new en.bu.MagicBall(grenade7, a, ang, cast(inf3.props.speed, Float), c);
             b.init();
-            b.canHit = (e) -> !e.cd.fastCheck.exists(-2122317824);
+            b.canHit = (e) -> !e.cd.has("deathGiftHit");
             b.onBulletHit = function(e: Entity, a: tool.atk.AttackData): Void {
                 var eCd: tool.Cooldown = e.cd;
-                eCd._setF(-2122317824, 0.4 * e.cd.baseFps, false);
+                eCd.setF("deathGiftHit", 0.4 * e.cd.baseFps, false);
             };
             b.maxDist = (cast 11) * 24.0;
             b.tail = en.BulletTail.Line(c, 1.0, null);
@@ -788,7 +788,7 @@ class Arbiter extends en.Mob {
                 this.spr.get_anim().stopWithStateAnims();
             }
         }
-        if (!this.cd._hasSetF(-2134900736, 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("orbFx", 0.1 * this.cd.baseFps, false)) {
             this._level.fx.shooterOrb(this.get_shootX(), this.get_shootY(), 7819992);
         }
     }

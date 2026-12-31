@@ -306,7 +306,7 @@ class StandardTurret extends en.active.Turret {
         this._level.fx.shoot(this.get_shootX(), this.get_shootY(), (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - this.get_shootY(), (e.cx + e.xr) * 24.0 - this.get_shootX())), b.getTailColor());
         this._level.lAudio.playEventAt(hxd.Res.sfx.active.active_turret_shot, super.get_headX(), super.get_headY(), 0.5, null, null);
         var cd3: tool.Cooldown = this.cd;
-        cd3._setF(-1879048192, this.cd.baseFps, false);
+        cd3.setF("recentShoot", this.cd.baseFps, false);
         this.ammo--;
         if (this.ammo <= 0) {
             if (this.item == null) {
@@ -329,7 +329,7 @@ class StandardTurret extends en.active.Turret {
             var cd7: tool.Cooldown = this.cd;
             var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("shoot"));
             frames = (get5 == null ? 0.0 : get5.frames);
-            cd6._setF(-1876951040, frames / this.cd.baseFps * 0.7 * cd7.baseFps, false);
+            cd6.setF("depleted", frames / this.cd.baseFps * 0.7 * cd7.baseFps, false);
         }
     }
 
@@ -351,7 +351,7 @@ class StandardTurret extends en.active.Turret {
             var value: Float;
             value = Math.cos(me.ftime * 0.4 + i * 3);
             saw.y = shootY + 0.5 * value;
-            if (!this.cd.fastCheck.exists(-1876951040) && this.ammo - 1 >= i) {
+            if (!this.cd.has("depleted") && this.ammo - 1 >= i) {
                 var saw2: HSprite;
                 saw2 = this.saws[i];
                 saw2.x = (this.cx + this.xr) * 24.0 + this.dir * (-1.0 - 8 * i / (this.saws.length - 1));
@@ -391,7 +391,7 @@ class StandardTurret extends en.active.Turret {
         var item: tool.InventItem;
         var flag: Bool;
         super.fixedUpdate();
-        if (!this.cd.fastCheck.exists(-1879048192)) {
+        if (!this.cd.has("recentShoot")) {
             var ammo: Int = this.ammo;
             if (this.item == null) {
                 itemData = null;
@@ -406,7 +406,7 @@ class StandardTurret extends en.active.Turret {
         if (flag) {
             this.ammo++;
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-1879048192, this.cd.baseFps, false);
+            cd2.setF("recentShoot", this.cd.baseFps, false);
         }
     }
 

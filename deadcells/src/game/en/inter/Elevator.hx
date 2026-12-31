@@ -554,7 +554,7 @@ class Elevator extends en.Interactive {
         }
         var entities: Array<Entity> = cast this._level.entities;
         for (e in entities) {
-            if (e != this && !e.destroyed && (Std.is(e, en.Mob) || Std.is(e, en.Hero) || Std.is(e, en.Active)) && !e.cd.fastCheck.exists(-1593835520)) {
+            if (e != this && !e.destroyed && (Std.is(e, en.Mob) || Std.is(e, en.Hero) || Std.is(e, en.Active)) && !e.cd.has("elevatorHit")) {
                 var flag2: Bool;
                 if (!((e.cy + e.yr) * 24.0 < (this.cy + this.yr) * 24.0 + 10.0) && !((this.cy + this.yr) * 24.0 + 48.0 < (e.cy + e.yr) * 24.0)) {
                     var value2: Float;
@@ -578,7 +578,7 @@ class Elevator extends en.Interactive {
                 }
                 var eCd: tool.Cooldown;
                 eCd = e.cd;
-                eCd._setF(-1593835520, 2.0 * e.cd.baseFps, false);
+                eCd.setF("elevatorHit", 2.0 * e.cd.baseFps, false);
                 var a: tool.atk.AttackData;
                 if (Std.is(e, en.Hero)) {
                     var obj: Dynamic;

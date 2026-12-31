@@ -590,7 +590,7 @@ class Golem extends en.Mob {
         var levelMap: LevelMap;
         var n: Int;
         var n2: Int;
-        hasSetF = this.cd._hasSetF(-2053111808, 0.1 * this.cd.baseFps, false);
+        hasSetF = this.cd.hasSetF("lighTick", 0.1 * this.cd.baseFps, false);
         if (!hasSetF) {
             var nemesisTarget2: Entity = this.nemesisTarget;
             var nemesisTarget3: Entity = this.nemesisTarget;
@@ -1087,7 +1087,7 @@ class Golem extends en.Mob {
         fxPunch2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var fxPunch3: HSprite = this.fxPunch;
         fxPunch3.scaleX = this.spr.scaleX;
-        if (this.cd.has("dashing") && !this.cd._hasSetF(-2051014656, 0.05 * this.cd.baseFps, false)) {
+        if (this.cd.has("dashing") && !this.cd.hasSetF("otDashing", 0.05 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737792);
         }
         for (e in this.orgues) {

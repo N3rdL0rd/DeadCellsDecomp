@@ -533,12 +533,12 @@ class MvWalk extends tool.AutoMove {
     }
 
     public function updateWalk(): Void {
-        if (!this.parent.cd.has("stepIdle") && !this.parent.cd.fastCheck.exists(-1537212416)) {
+        if (!this.parent.cd.has("stepIdle") && !this.parent.cd.has("stepMoving")) {
             var parentCd: tool.Cooldown = this.parent.cd;
-            parentCd._setF(-1537212416, (15 + Std.random(3)), false);
+            parentCd.setF("stepMoving", (15 + Std.random(3)), false);
             this.onStep();
         }
-        if (this.parent.cd.fastCheck.exists(-1537212416) && (this.parent.cx < this.t.cx || this.t.cx < this.parent.cx)) {
+        if (this.parent.cd.has("stepMoving") && (this.parent.cx < this.t.cx || this.t.cx < this.parent.cx)) {
             var parent: Entity = this.parent;
             var dx2: Float = parent.dx;
             var parentDir: Int = this.parent.dir;

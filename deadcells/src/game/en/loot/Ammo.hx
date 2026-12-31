@@ -387,7 +387,7 @@ class Ammo extends en.Loot {
         var spr2: HSprite = this.spr;
         var sprScaleX: Float = this.spr.scaleX;
         spr2.scaleX = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
-        if (!this.cd._hasSetF(-1688207360, 0.06 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("customFx", 0.06 * this.cd.baseFps, false)) {
             this.doCustomFx();
         }
         if (this.magneting) {

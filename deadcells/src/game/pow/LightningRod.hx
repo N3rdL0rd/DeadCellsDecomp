@@ -292,7 +292,7 @@ class LightningRod extends Power {
         }
         var range: Null<Float> = itemData2.props.range;
         th.filterUntargetables();
-        th.filterOutIf((e) -> e.cd.fastCheck.exists(-1952448512 | (this.item.permanentId & 2097151)));
+        th.filterOutIf((e) -> e.cd.has("lightningRod" + this.item.permanentId));
         th.filterOutIf(function(e: Entity): Bool {
             var rod2: en.Rod = this.rod;
             var value3: Float;

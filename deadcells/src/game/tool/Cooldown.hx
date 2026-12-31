@@ -1046,7 +1046,7 @@ class TwitchVote implements hxbit.Serializable {
     }
 
     public function postUpdate(): Void {
-        if (!this.cd._hasSetS(-1782579200, 99999.0, false)) {
+        if (!this.cd.hasSetS("renderOnce", 99999.0, false)) {
             this.onResize();
         } else {
             var oldTime: Float = this.oldTime;

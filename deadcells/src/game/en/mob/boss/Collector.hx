@@ -723,11 +723,11 @@ class Collector extends en.mob.Boss {
         }
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.06 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(-1581252608)) {
+        if (cd2.has("bigStompSkillChargeFx")) {
             speed = true;
         } else {
             var left: Float = Math.ffloor(value * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(-1581252608);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("bigStompSkillChargeFx"));
             if (!(get2 != null && left < get2.frames && false)) {
                 if (left <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -740,7 +740,7 @@ class Collector extends en.mob.Boss {
                         get2.frames = left;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(-1581252608, left);
-                        cd2.fastCheck.set(-1581252608, cdInst);
+                        cd2.fastCheck.set(cd2.key("bigStompSkillChargeFx"), cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }
@@ -1106,9 +1106,9 @@ class Collector extends en.mob.Boss {
         }
         this.get_mvWalk().cancelJump();
         this.cancelVelocities();
-        if (this.cd.fastCheck.exists(-1579155456)) {
+        if (this.cd.has("firstDash")) {
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(-1579155456);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("firstDash"));
             if (get2 != null) {
                 cd2.cdList.remove(get2);
                 get2.frames = 0.0;
@@ -1176,7 +1176,7 @@ class Collector extends en.mob.Boss {
             frames3 = get3.frames;
         }
         var frames5: Float = Math.ffloor(frames3 / this.cd.baseFps * arg0Cd3.baseFps * 1000.0) / 1000.0;
-        var get4: tool.Cooldown.ToolCdInst = arg0Cd2.fastCheck.get(-1577058304);
+        var get4: tool.Cooldown.ToolCdInst = arg0Cd2.fastCheck.get(arg0Cd2.key("smallDashAttack"));
         if (!(get4 != null && frames5 < get4.frames && false)) {
             if (frames5 <= 0.0 && get4 != null) {
                 if (get4 != null) {
@@ -1189,7 +1189,7 @@ class Collector extends en.mob.Boss {
                     get4.frames = frames5;
                 } else {
                     cdInst2 = new tool.Cooldown.ToolCdInst(-1577058304, frames5);
-                    arg0Cd2.fastCheck.set(-1577058304, cdInst2);
+                    arg0Cd2.fastCheck.set(arg0Cd2.key("smallDashAttack"), cdInst2);
                     arg0Cd2.cdList.push(cdInst2);
                 }
             }
@@ -1339,11 +1339,11 @@ class Collector extends en.mob.Boss {
         }
         var cd2: tool.Cooldown = this.cd;
         var value14: Float = 0.01 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(-1572864000)) {
+        if (cd2.has("collectorChargeLaserBeam")) {
             speed = true;
         } else {
             var frames6: Float = Math.ffloor(value14 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(-1572864000);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("collectorChargeLaserBeam"));
             if (!(get2 != null && frames6 < get2.frames && false)) {
                 if (frames6 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -1356,7 +1356,7 @@ class Collector extends en.mob.Boss {
                         get2.frames = frames6;
                     } else {
                         cdInst = new tool.Cooldown.ToolCdInst(-1572864000, frames6);
-                        cd2.fastCheck.set(-1572864000, cdInst);
+                        cd2.fastCheck.set(cd2.key("collectorChargeLaserBeam"), cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }
@@ -1851,12 +1851,12 @@ class Collector extends en.mob.Boss {
         var cdInst: tool.Cooldown.ToolCdInst;
         var cdInst2: tool.Cooldown.ToolCdInst;
         var rtClock = this.cd;
-        rtClock._setF(-1568669696, 0.6 * this.cd.baseFps, false);
+        rtClock.setF("waitBeforeGoUp", 0.6 * this.cd.baseFps, false);
         this.spr.get_anim().stopWithStateAnims();
         this.spr.get_anim().play("teleport", null, null).loop(null);
         this.setAffectS(28, 99999.0);
         var rtClock = this.cd;
-        rtClock._setF(-1566572544, (inf5.charge + 1.0) * this.cd.baseFps, false);
+        rtClock.setF("fxSwitchPhase", (inf5.charge + 1.0) * this.cd.baseFps, false);
         this._level.lAudio.playEvent(hxd.Res.sfx.enm.enm_collector_tp, null, null, null);
         return;
     };
@@ -2200,7 +2200,7 @@ class Collector extends en.mob.Boss {
     public function initDashPhase(): Void {
         this.mode = en.mob.boss.BCMode.Dash;
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-1579155456, 99999.0 * this.cd.baseFps, false);
+        cd2.setF("firstDash", 99999.0 * this.cd.baseFps, false);
         this.curSmallDash = cast(super.getOldSkillInfos("smallDash").props.count, Int) + Std.random(3);
         this.smallDashSkill.prepare(null);
     }
@@ -2219,7 +2219,7 @@ class Collector extends en.mob.Boss {
                 continue;
             }
             var flag: Bool;
-            if (this.cd.fastCheck.exists(-1577058304)) {
+            if (this.cd.has("smallDashAttack")) {
                 var smallDashArea2: tool.Area = this.smallDashArea;
                 if (o.life > 0 && !o.destroyed) {
                     if (o.useRectHitbox) {
@@ -2447,7 +2447,7 @@ class Collector extends en.mob.Boss {
             } else {
                 flag = false;
             }
-            if (flag && !o.cd._hasSetF(-1574961152, 0.5 * o.cd.baseFps, false)) {
+            if (flag && !o.cd.hasSetF("collectorSmallDashHit", 0.5 * o.cd.baseFps, false)) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromCollector(this, super.getOldSkillInfos("smallDash").power, null);
                 tool.atk.AttackUtils.hit(atk, o);
                 if (atk.hitResult != HitResult.Miss) {
@@ -2464,7 +2464,7 @@ class Collector extends en.mob.Boss {
                 if (atk.hitResult == HitResult.Block) {
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
-                    cd3._unsetK(-1577058304);
+                    cd3.unset("smallDashAttack");
                     super.cancelVelocities();
                     super.bump(-this.dir, -0.2, true);
                 }
@@ -2528,7 +2528,7 @@ class Collector extends en.mob.Boss {
             super.bump(-this.dir, -0.2, true);
             this._level.viewport.shakeS(1.0, 0.0, 0.5);
             var cd4: tool.Cooldown = this.cd;
-            cd4._unsetK(-1577058304);
+            cd4.unset("smallDashAttack");
             this._level.lAudio.playEvent(hxd.Res.sfx.enm.stomp_char1, null, null, null);
             var flag10: Bool;
             if (this._level.game.hero != null) {
@@ -2643,7 +2643,7 @@ class Collector extends en.mob.Boss {
             }
         }
         this.spr.get_anim().stopWithStateAnims();
-        this.cd._unsetK(-1579155456);
+        this.cd.unset("firstDash");
     }
 
     public function canSpin(): Bool {
@@ -2749,7 +2749,7 @@ class Collector extends en.mob.Boss {
         arg0RingPortal.scaleY = cast(_setV, Float);
     },cast 0,1.0, null,200.0);
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-1587544064, 0.2 * this.cd.baseFps, false);
+        cd2.setF("popSpikeBall", 0.2 * this.cd.baseFps, false);
     }
 
     public function popSpikeBall(): Void {
@@ -2775,10 +2775,10 @@ class Collector extends en.mob.Boss {
         var numSB: Int = (cast this._level.entitiesByClass.get(40219) : Array<en.mob.boss.collector.CollectorSpikeBall>).length;
         if (numSB != 3 && numSB != this.stepPhase1 - 1) {
             var cd3: tool.Cooldown = this.cd;
-            cd3._setF(-1587544064, 0.5 * this.cd.baseFps, false);
+            cd3.setF("popSpikeBall", 0.5 * this.cd.baseFps, false);
         } else {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-1585446912, 0.2 * this.cd.baseFps, false);
+            cd2.setF("endPopSpikeBall", 0.2 * this.cd.baseFps, false);
         }
     }
 
@@ -2791,7 +2791,7 @@ class Collector extends en.mob.Boss {
 
     public function initLaserBeamPhase(): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(-1568669696, 0.6 * this.cd.baseFps, false);
+        cd2.setF("waitBeforeGoUp", 0.6 * this.cd.baseFps, false);
         this.mode = en.mob.boss.BCMode.LaserBeam;
         super.disableAllPhysics(true);
         this.curLaser = cast(super.getOldSkillInfos("laserBeam").props.count, Int);
@@ -2914,7 +2914,7 @@ class Collector extends en.mob.Boss {
         this.mode = en.mob.boss.BCMode.Idle;
         super.removeAllAffects(43);
         super.lockAiS(0.3);
-        this.cd._setF(-1570766848, 0.3 * this.cd.baseFps, false);
+        this.cd.setF("lockAnim", 0.3 * this.cd.baseFps, false);
         if (this.phase == 4) {
             var cd3: tool.Cooldown = this.cd;
             cd3.setF("globalCD", this.cd.baseFps, false);
@@ -3309,7 +3309,7 @@ class Collector extends en.mob.Boss {
                                                             super.lockAiS(1.0);
                                                             var cd2: tool.Cooldown;
                                                             cd2 = this.cd;
-                                                            cd2._setF(-1562378240, this.cd.baseFps, false);
+                                                            cd2.setF("backToFight", this.cd.baseFps, false);
                                                         } else {
                                                             if (this.throwBombSkill.isReady()) {
                                                                 ar.push(en.mob.boss.BCMode.ThrowBomb);
@@ -3323,7 +3323,7 @@ class Collector extends en.mob.Boss {
                                                     if (this.laserBeamSkill.isReady() && !super.moveBlocked()) {
                                                         ar.push(en.mob.boss.BCMode.LaserBeam);
                                                     }
-                                                    if (!this.cd.fastCheck.exists(-1564475392) && this.energyBallSkill.isReady()) {
+                                                    if (!this.cd.has("cdEnergyBall") && this.energyBallSkill.isReady()) {
                                                         ar.push(en.mob.boss.BCMode.EnergyBall);
                                                     }
                                                 case 4:
@@ -3342,7 +3342,7 @@ class Collector extends en.mob.Boss {
                                                     if (this.laserBeamSkill.isReady() && !super.moveBlocked()) {
                                                         ar.push(en.mob.boss.BCMode.LaserBeam);
                                                     }
-                                                    if (!this.cd.fastCheck.exists(-1564475392) && this.energyBallSkill.isReady()) {
+                                                    if (!this.cd.has("cdEnergyBall") && this.energyBallSkill.isReady()) {
                                                         ar.push(en.mob.boss.BCMode.EnergyBall);
                                                     }
                                             }
@@ -3844,7 +3844,7 @@ class Collector extends en.mob.Boss {
         if (this.phaseTimer <= 0.0) {
             this.phaseTimer = 0.0;
         }
-        if ((0.0 < this.switchRoomSkill.chargeF || this.cd.has("flyTeleport")) && !this.cd.fastCheck.exists(-1568669696)) {
+        if ((0.0 < this.switchRoomSkill.chargeF || this.cd.has("flyTeleport")) && !this.cd.has("waitBeforeGoUp")) {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             this.dy = ((levelMap.getGroundY(this.cx, this.cy) + 1 - 5) * 24 + this.hei * 0.5 - (this.cy + this.yr) * 24.0) / 50.0;
         }
@@ -3852,7 +3852,7 @@ class Collector extends en.mob.Boss {
             return;
         }
         if (this.mode == en.mob.boss.BCMode.LaserBeam && this.nemesisTarget != null && !super.moveBlocked()) {
-            if (!this.cd.has("laserBeam") && !this.cd.fastCheck.exists(-1568669696)) {
+            if (!this.cd.has("laserBeam") && !this.cd.has("waitBeforeGoUp")) {
                 super.lookAt(this.nemesisTarget);
                 var nemesisTarget: Entity;
                 nemesisTarget = this.nemesisTarget;
@@ -3902,14 +3902,14 @@ class Collector extends en.mob.Boss {
                 super.cancelVelocities();
             }
         }
-        if (this.cd.has("spinning") && !this.cd.fastCheck.exists(-1560281088)) {
+        if (this.cd.has("spinning") && !this.cd.has("spinTick")) {
             if (!super.isUnconscious()) {
                 if (this.affects[23].length <= 0) {
                     var inf: Rows.MobSkillRow;
                     inf = super.getOldSkillInfos("spin");
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
-                    cd2._setF(-1560281088, cast(inf.props.tick, Float) * this.cd.baseFps, false);
+                    cd2.setF("spinTick", cast(inf.props.tick, Float) * this.cd.baseFps, false);
                     var dir2: Int;
                     dir2 = this.dir;
                     var value5: Float;
@@ -4682,7 +4682,7 @@ class Collector extends en.mob.Boss {
             }
         }
         if (this.phase == 2 && this.stepPhase2 > 1) {
-            if (!this.cd.has("spawnMob") && !this.cd._hasSetF(-1558183936, (this.stepPhase2 == 2 ? 4.0 : (this.stepPhase2 == 3 ? 3.0 : 2.0)) * this.cd.baseFps, false)) {
+            if (!this.cd.has("spawnMob") && !this.cd.hasSetF("spawnBomb", (this.stepPhase2 == 2 ? 4.0 : (this.stepPhase2 == 3 ? 3.0 : 2.0)) * this.cd.baseFps, false)) {
                 this.spawnBomb();
             }
         }
@@ -4690,11 +4690,11 @@ class Collector extends en.mob.Boss {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(-1566572544)) {
+        if (this.cd.has("fxSwitchPhase")) {
             this._level.fx.beamMeUpCollector(this);
             this._level.fx.beamMeUpCollector(this._level.game.hero);
         }
-        if (this.cd.has("smallDash") && !this.cd._hasSetF(-2051014656, 0.05 * this.cd.baseFps, false)) {
+        if (this.cd.has("smallDash") && !this.cd.hasSetF("otDashing", 0.05 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 39423);
         }
         for (e in this.orgues) {

@@ -553,7 +553,7 @@ class S_Fly extends en.Mob {
         if (this.cd.has("tail")) {
             this._level.fx.tailLine(this, 5075891, 1.0, 2.0, null);
         }
-        if (this.aTarget != null && !super.hasSkillCharging() && !this.cd._hasSetF(-2074083328, 0.05 * this.cd.baseFps, false)) {
+        if (this.aTarget != null && !super.hasSkillCharging() && !this.cd.hasSetF("fxTailLine", 0.05 * this.cd.baseFps, false)) {
             if (this.cd.has("fleeing")) {
                 this._level.fx.tailLine(this, 5075891, 0.5, 1.0, null);
             } else {

@@ -462,10 +462,10 @@ class ClusterGrenader extends en.Mob {
             if (dy3 == 0.0) {
                 cd2 = g.cd;
                 value12 = (cast(inf.props.triggerDelay, Float) + 1.0) * g.cd.baseFps;
-                if (cd2.fastCheck.exists(-2090860544)) {
+                if (cd2.has("wasTriggered")) {
                     flag2 = true;
                 } else {
-                    cd2._setF(-2090860544, value12, false);
+                    cd2.setF("wasTriggered", value12, false);
                     flag2 = false;
                 }
                 flag3 = !flag2;

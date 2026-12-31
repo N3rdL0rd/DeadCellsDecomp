@@ -213,11 +213,11 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
             if (!this.hero.inventory.hasWeaponInBackpack()) {
                 super.disposeBackpackWeapon(0);
             } else {
-                if (this.hero.cd.fastCheck.exists(-2013265920)) {
+                if (this.hero.cd.has("backpackHoldedRangedExecute")) {
                     backpackWeapon.interrupt();
                     var heroCd: tool.Cooldown;
                     heroCd = this.hero.cd;
-                    heroCd._unsetK(-2013265920);
+                    heroCd.unset("backpackHoldedRangedExecute");
                 }
             }
         }
@@ -244,9 +244,9 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
 
     public override function onWeaponExecute(weapon: tool.Cooldown.Weapon): Void {
         super.onWeaponExecute(weapon);
-        if (this.hero.cd.fastCheck.exists(-2009071616) && weapon.item.isGroup(5) && this.hero.inventory.hasItem("P_Backpack_Ranged") && this.hero.inventory.hasWeaponInBackpack() && this.hero.inventory.getBackpackWeapon().isGroup(5)) {
+        if (this.hero.cd.has("recentBackpackRoll") && weapon.item.isGroup(5) && this.hero.inventory.hasItem("P_Backpack_Ranged") && this.hero.inventory.hasWeaponInBackpack() && this.hero.inventory.getBackpackWeapon().isGroup(5)) {
             var heroCd: tool.Cooldown = this.hero.cd;
-            heroCd._unsetK(-2009071616);
+            heroCd.unset("recentBackpackRoll");
             this.fireBackpackWeapon();
         }
     }
@@ -279,7 +279,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                         this.backpackDoAreaEffect(this.backpackRollAttackArea);
                         var heroCd: tool.Cooldown;
                         heroCd = this.hero.cd;
-                        heroCd._setF(-2006974464, duration * this.hero.cd.baseFps, false);
+                        heroCd.setF("BackPack_Melee_Active", duration * this.hero.cd.baseFps, false);
                     }
                 case 5:
                     if (this.hero.inventory.hasItem("P_Backpack_Ranged") && !this.hero.hasPerkCooldownFor(null, "P_Backpack_Ranged")) {
@@ -287,7 +287,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
                         this.hero._level.fx.heroHeadPopFinal(this.hero, 9432831, false, true);
                         var heroCd2: tool.Cooldown;
                         heroCd2 = this.hero.cd;
-                        heroCd2._setF(-2009071616, cast(inf.props.duration, Float) * this.hero.cd.baseFps, false);
+                        heroCd2.setF("recentBackpackRoll", cast(inf.props.duration, Float) * this.hero.cd.baseFps, false);
                     }
                 case 6:
                     if (this.hero.inventory.hasItem("P_Backpack_Shield") && !this.hero.hasPerkCooldownFor(null, "P_Backpack_Shield")) {
@@ -315,7 +315,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
             var group2: Int = cast(group, Int);
             switch (group2) {
                 case 4:
-                    if (this.hero.inventory.hasItem("P_Backpack_Melee") && this.hero.cd.fastCheck.exists(-2006974464) && !this.hero.cd._hasSetF(-2004877312, 0.06 * this.hero.cd.baseFps, false)) {
+                    if (this.hero.inventory.hasItem("P_Backpack_Melee") && this.hero.cd.has("BackPack_Melee_Active") && !this.hero.cd.hasSetF("backpackRollMeleeHitCheck", 0.06 * this.hero.cd.baseFps, false)) {
                         this.applyBackpackMeleeEffect();
                     }
                 case 6:
@@ -348,7 +348,7 @@ class BeheadedWeaponsManager extends tool.hero.HeroWeaponsManager {
             if (dynamicCharge == 1) {
                 var heroCd: tool.Cooldown;
                 heroCd = this.hero.cd;
-                heroCd._setF(-2013265920, cast(inf.props.duration2, Float) * this.hero.cd.baseFps, false);
+                heroCd.setF("backpackHoldedRangedExecute", cast(inf.props.duration2, Float) * this.hero.cd.baseFps, false);
                 backpackWeapon.get_curSkill().canMoveDuringCharge = true;
                 this.heldChargeBackpackWeapon = backpackWeapon;
                 this.heldChargeBackpackWeapon.prepare(1.0);

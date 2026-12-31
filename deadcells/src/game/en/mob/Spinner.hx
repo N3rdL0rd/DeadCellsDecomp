@@ -259,11 +259,11 @@ class Spinner extends en.Mob {
         return;
     };
         atk.dynOnExecute = function(value: Float): Void {
-            this.cd._setF(-2088763392, (cast(inf.props.duration, Float) + 0.01) * this.cd.baseFps, false);
-            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(-2088763392);
+            this.cd.setF("attacking", (cast(inf.props.duration, Float) + 0.01) * this.cd.baseFps, false);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("attacking"));
             this.setAffectS(6, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps);
             this.spr.get_anim().play("atk", null, null).loop(null);
-            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(-2088763392);
+            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("attacking"));
             this.lockAiS((get3 == null ? 0.0 : get3.frames) / this.cd.baseFps + 0.2);
             this.spinning = true;
             atk.playReleaseSfx(1.0, this.isSpinning, false, 0.5, null);
@@ -274,7 +274,7 @@ class Spinner extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.fastCheck.exists(-2088763392)) {
+        if (this.cd.has("attacking")) {
             var spr: HSprite = this.spr;
             var scaleX: Float = Math.sin(this.spin * 0.6) * this.sprScaleX;
             spr.scaleX = scaleX;
@@ -297,7 +297,7 @@ class Spinner extends en.Mob {
     public function stopSpin(): Void {
         this.spinning = false;
         var cd2: tool.Cooldown = this.cd;
-        cd2._unsetK(-2088763392);
+        cd2.unset("attacking");
         super.setAffectS(8, cast(super.getOldSkillInfos("spin").props.stunTime, Float));
         this._level.fx.spinnerEnd(this);
         super.removeAllAffects(6);
@@ -307,7 +307,7 @@ class Spinner extends en.Mob {
 
     public function isSpinning(): Bool {
         if (this.life > 0 && !this.destroyed) {
-            return this.cd.fastCheck.exists(-2088763392);
+            return this.cd.has("attacking");
         }
         return false;
     }
@@ -319,13 +319,13 @@ class Spinner extends en.Mob {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var self: en.mob.Spinner = this;
-        if (this.cd.fastCheck.exists(-2088763392) && !this.cd.fastCheck.exists(-2086666240) && !super.isUnconscious()) {
+        if (this.cd.has("attacking") && !this.cd.has("atkTick") && !super.isUnconscious()) {
             if (this.affects[23].length <= 0) {
                 var inf: Rows.MobSkillRow;
                 inf = super.getOldSkillInfos("spin");
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._setF(-2086666240, cast(inf.props.tick, Float) * this.cd.baseFps, false);
+                cd2.setF("atkTick", cast(inf.props.tick, Float) * this.cd.baseFps, false);
                 var dir: Int;
                 dir = this.dir;
                 var value: Float;
@@ -640,7 +640,7 @@ class Spinner extends en.Mob {
         if (!super.aiLocked() && !super.hasSkillCharging() && this.spr.groupName == "atkLoad") {
             this.spr.get_anim().stopWithStateAnims();
         }
-        if (this.cd.fastCheck.exists(-2088763392)) {
+        if (this.cd.has("attacking")) {
             if (super.isUnconscious() || this.affects[23].length > 0) {
                 this.stopSpin();
             }

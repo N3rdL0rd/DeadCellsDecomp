@@ -1296,7 +1296,7 @@ class Pulley extends en.LevelTrap {
         }
         if (this.end) {
             this.ball.detached = true;
-            if (this.cd.fastCheck.exists(-1595932672) && this.aAcceleration > 0.1 && !this.cd.hasSetF("fx", 0.03 * this.cd.baseFps, false)) {
+            if (this.cd.has("playUpFx") && this.aAcceleration > 0.1 && !this.cd.hasSetF("fx", 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.pulley(pr.Game.ME.hero, this);
             }
         } else {
@@ -1593,11 +1593,11 @@ class Pulley extends en.LevelTrap {
                 cd2.setF("turbo", 1.5 * viewport.cd.baseFps, true, null);
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                cd3._setF(-1595932672, 0.2 * this.cd.baseFps, false);
+                cd3.setF("playUpFx", 0.2 * this.cd.baseFps, false);
                 if (pr.Game.ME.hero.cd != null) {
                     var heroCd: tool.Cooldown;
                     heroCd = pr.Game.ME.hero.cd;
-                    heroCd._setF(-1845493760, 0.2 * pr.Game.ME.hero.cd.baseFps, false);
+                    heroCd.setF("ladderLock", 0.2 * pr.Game.ME.hero.cd.baseFps, false);
                     var heroCd2: tool.Cooldown;
                     heroCd2 = pr.Game.ME.hero.cd;
                     heroCd2.setF("dirLocked", 0.2 * pr.Game.ME.hero.cd.baseFps, false);

@@ -148,7 +148,7 @@ class Ninja extends en.Mob {
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
         var a: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         a.addFrontCircle(inf.radius, null, null);
-        a.canUse = () -> !this.cd.fastCheck.exists(-2103443456);
+        a.canUse = () -> !this.cd.has("opportunity");
         a.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoadA", null, null).loop(null);
         a.playChargeSfx(null, null);
@@ -173,7 +173,7 @@ class Ninja extends en.Mob {
         var area: tool.Area = new tool.Area(w, h);
         area.setRelativePos(this, w * 0.5, this.hei / 2.0 - h / 2.0);
         a2.areas.push(area);
-        a2.canUse = () -> this.cd.fastCheck.exists(-2103443456);
+        a2.canUse = () -> this.cd.has("opportunity");
         a2.dynOnChargeStart = () -> {
         this.cancelVelocities();
         this.spr.get_anim().play("atkLoadB", null, null).loop(null);
@@ -191,7 +191,7 @@ class Ninja extends en.Mob {
     };
         a2.dynOnExecute = function(_arg: Float) {
         var arg0Cd: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(-2103443456);
+        var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("opportunity"));
         if (get2 != null) {
             arg0Cd.cdList.remove(get2);
             get2.frames = 0.0;
@@ -212,7 +212,7 @@ class Ninja extends en.Mob {
             var eCd: tool.Cooldown = e.cd;
             var frames: Float = Math.ffloor(1.2 * e.cd.baseFps * 1000.0) / 1000.0;
             var fastCheck: haxe.ds.IntMap<Dynamic> = eCd.fastCheck;
-            var get2: tool.Cooldown.ToolCdInst = eCd.fastCheck.get(-2101346304);
+            var get2: tool.Cooldown.ToolCdInst = eCd.fastCheck.get(eCd.key("crawlLock"));
             if (get2 != null && frames < get2.frames && false) {
                 continue;
             }
@@ -227,7 +227,7 @@ class Ninja extends en.Mob {
                     get2.frames = frames;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-2101346304, frames);
-                    eCd.fastCheck.set(-2101346304, cdInst);
+                    eCd.fastCheck.set(eCd.key("crawlLock"), cdInst);
                     eCd.cdList.push(cdInst);
                 }
             }
@@ -259,7 +259,7 @@ class Ninja extends en.Mob {
             this.crawlX = tcx;
             var arg0Cd: tool.Cooldown = this.cd;
             var frames2: Float = Math.ffloor(1.33 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(-2103443456);
+            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(arg0Cd.key("opportunity"));
             if (get2 == null || !(frames2 < get2.frames) || !false) {
                 if (frames2 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -272,7 +272,7 @@ class Ninja extends en.Mob {
                         get2.frames = frames2;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-2103443456, frames2);
-                        arg0Cd.fastCheck.set(-2103443456, cdInst);
+                        arg0Cd.fastCheck.set(arg0Cd.key("opportunity"), cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
                 }
@@ -288,7 +288,7 @@ class Ninja extends en.Mob {
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         var frames3: Float = Math.ffloor((0.8 + Math.random() * 0.5999999999999999) * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(-2099249152);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("avoiding"));
         if (get2 == null || !(frames3 < get2.frames) || !false) {
             if (frames3 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -301,7 +301,7 @@ class Ninja extends en.Mob {
                     get2.frames = frames3;
                 } else {
                     var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-2099249152, frames3);
-                    cd2.fastCheck.set(-2099249152, cdInst);
+                    cd2.fastCheck.set(cd2.key("avoiding"), cdInst);
                     cd2.cdList.push(cdInst);
                 }
             }
@@ -370,7 +370,7 @@ class Ninja extends en.Mob {
             if (flag) {
                 var eCd: tool.Cooldown = e.cd;
                 var eCd2: tool.Cooldown = e.cd;
-                eCd._setF(-2097152000, cast(inf4.props.stunTime, Float) * (0.8 + Math.random() * 0.3999999999999999) * eCd2.baseFps, false);
+                eCd.setF("blockTeleport", cast(inf4.props.stunTime, Float) * (0.8 + Math.random() * 0.3999999999999999) * eCd2.baseFps, false);
             }
         }
         return;
@@ -447,7 +447,7 @@ class Ninja extends en.Mob {
         }
         if (flag3) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-2095054848, 2.0 * this.cd.baseFps, false);
+            cd2.setF("wantToFlee", 2.0 * this.cd.baseFps, false);
         }
     }
 
@@ -485,7 +485,7 @@ class Ninja extends en.Mob {
             } else {
                 flag2 = false;
             }
-            if (flag2 && super.getOldSkill("teleport").isReady() && !this.cd.fastCheck.exists(-2097152000) && !this.cd._hasSetS(-2092957696, 0.3, false) && !super.moveBlocked()) {
+            if (flag2 && super.getOldSkill("teleport").isReady() && !this.cd.has("blockTeleport") && !this.cd.hasSetS("teleportCheck", 0.3, false) && !super.moveBlocked()) {
                 var pfCells: Array<Int>;
                 pfCells = ([] : Array<Int>);
                 var pf: Platform;
@@ -524,7 +524,7 @@ class Ninja extends en.Mob {
                 }
             }
             if (this.aTarget.get_pf() == super.get_pf()) {
-                if (!this.cd.fastCheck.exists(-2101346304) && !super.hasSkillCharging() && super.getOldSkill("crawl").isReady()) {
+                if (!this.cd.has("crawlLock") && !super.hasSkillCharging() && super.getOldSkill("crawl").isReady()) {
                     var aTarget6: Entity;
                     aTarget6 = this.aTarget;
                     var value5: Float;
@@ -582,7 +582,7 @@ class Ninja extends en.Mob {
                         flag4 = false;
                     }
                     if (flag4) {
-                        if (this.cd.fastCheck.exists(-2095054848)) {
+                        if (this.cd.has("wantToFlee")) {
                             super.getOldSkill("crawl").prepare(null);
                         } else {
                             for (e in (cast this._level.entitiesByClass.get(11511) : Array<en.mob.Ninja>)) {
@@ -759,7 +759,7 @@ class Ninja extends en.Mob {
                     }
                 }
                 var flag11: Bool;
-                if (!this.cd.fastCheck.exists(-2099249152)) {
+                if (!this.cd.has("avoiding")) {
                     var aTarget13: Entity;
                     aTarget13 = this.aTarget;
                     var value27: Float;

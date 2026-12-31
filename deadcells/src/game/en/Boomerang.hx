@@ -229,7 +229,7 @@ class Boomerang extends Entity {
         var spr: HSprite = this.spr;
         var rotation: Float = spr.rotation + 0.25 * this.dir * super.get_tmod();
         spr.rotation = rotation;
-        if (!this.cd._hasSetF(-1679818752, 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("bTail", 0.03 * this.cd.baseFps, false)) {
             this._level.fx.tailBoomerang(this, this.isPowerful, (this.isPowerful ? 16755712 : 8166321));
         }
     }
@@ -322,7 +322,7 @@ this.ang += ({
         } else {
             flag2 = false;
         }
-        if ((flag2 && (this.dir == -1 && this.xr <= 0.6 || this.dir == 1 && this.xr >= 0.4)) && !this.cd._hasSetF(-1677721600, 99999.0 * this.cd.baseFps, false)) {
+        if ((flag2 && (this.dir == -1 && this.xr <= 0.6 || this.dir == 1 && this.xr >= 0.4)) && !this.cd.hasSetF("hitWall", 99999.0 * this.cd.baseFps, false)) {
             this.comeBack(true);
         }
         var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
@@ -335,7 +335,7 @@ this.ang += ({
         } else {
             flag3 = false;
         }
-        if (flag3 && !this.cd._hasSetF(-1677721600, 99999.0 * this.cd.baseFps, false)) {
+        if (flag3 && !this.cd.hasSetF("hitWall", 99999.0 * this.cd.baseFps, false)) {
             this.comeBack(true);
         }
         this.dx += Math.cos(this.ang) * cast(this.inf.props.speed, Float) * (this.cd.has("slow") ? 0.5 : 1.0);

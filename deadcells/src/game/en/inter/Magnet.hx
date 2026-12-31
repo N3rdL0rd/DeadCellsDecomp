@@ -41,12 +41,12 @@ class Magnet extends en.Interactive {
         var cd2: tool.Cooldown = this.cd;
         var value: Float = 0.06 * this.cd.baseFps;
         var flag: Bool;
-        if (cd2.fastCheck.exists(-1866465280)) {
+        if (cd2.has("ballFx")) {
             flag = true;
         } else {
             var ffloor: Float = Math.ffloor(value * 1000.0);
             ffloor /= 1000.0;
-            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(-1866465280);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(cd2.key("ballFx"));
             if (get2 == null || !(ffloor < get2.frames) || !false) {
                 if (ffloor <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -59,7 +59,7 @@ class Magnet extends en.Interactive {
                         get2.frames = ffloor;
                     } else {
                         var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(-1866465280, ffloor);
-                        cd2.fastCheck.set(-1866465280, cdInst);
+                        cd2.fastCheck.set(cd2.key("ballFx"), cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }
@@ -104,7 +104,7 @@ class Magnet extends en.Interactive {
                 this._level.fx.electricGround((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 6245072);
             }
         }
-        if (!this.cd._hasSetS(-1864368128, 0.06, false)) {
+        if (!this.cd.hasSetS("magnetFx", 0.06, false)) {
             this._level.fx.magnetArea((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, 5329407);
         }
     }

@@ -219,7 +219,7 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.state == 2 && !this.cd._hasSetF(-1486880768, 0.06 * this.cd.baseFps, false)) {
+        if (this.state == 2 && !this.cd.hasSetF("chainFx", 0.06 * this.cd.baseFps, false)) {
             this._level.fx.lockChain((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 4.0, 108.0, 0.9, 8394966, null);
             this._level.fx.lockChain((this.cx + this.xr) * 24.0 + 5.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 5.0, 120.0, -1.2, 8394966, 0.7);
             this._level.fx.lockChain((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 20.0, 72.0, -0.4, 8394966, 0.5);

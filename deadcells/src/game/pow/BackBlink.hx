@@ -770,11 +770,11 @@ class BackBlink extends Power {
             var oCd: tool.Cooldown = o.cd;
             var cdBaseFps: Float = o.cd.baseFps;
             var flag3: Bool;
-            if (oCd.fastCheck.exists(-1981808640)) {
+            if (oCd.has("failedBlink")) {
                 flag3 = true;
             } else {
                 var value24: Float;
-                oCd._setF(-1981808640, cdBaseFps, false);
+                oCd.setF("failedBlink", cdBaseFps, false);
                 flag3 = false;
             }
             if (!flag3) {

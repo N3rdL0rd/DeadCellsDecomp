@@ -1320,7 +1320,7 @@ class Owl extends en.Pet {
             spr4.y = rpY2;
         }
         if (this.cd != null && this.cd.has("buffed")) {
-            if (!this.cd._hasSetF(-1910505472, 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetF("mainFx", 0.03 * this.cd.baseFps, false)) {
                 this._level.fx.buffedOwl(this, 44799);
             }
             if (!this.cd.hasSetF("onion", 0.06 * this.cd.baseFps, false)) {
@@ -1855,7 +1855,7 @@ class Owl extends en.Pet {
                 flag3 = false;
             }
             if (flag3) {
-                if (e.cd.fastCheck.exists(-1908408320) && !e.cd.fastCheck.exists(-1906311168 | (this.__uid & 2097151))) {
+                if (e.cd.has("owlTarget") && !e.cd.has("owlTargetId" + this.__uid)) {
                     secondChoice = e;
                 } else {
                     this.target = e;
@@ -1863,10 +1863,10 @@ class Owl extends en.Pet {
                     e1Cd2 = e.cd;
                     value = 0.8 * e.cd.baseFps;
                     fastCheck = e1Cd4.fastCheck;
-                    if (e1Cd4.fastCheck.exists(-1908408320)) {
+                    if (e1Cd4.has("owlTarget")) {
                         flag21 = true;
                     } else {
-                        e1Cd4._setF(-1908408320, value, false);
+                        e1Cd4.setF("owlTarget", value, false);
                         flag21 = false;
                     }
                     if (!flag21) {
@@ -2354,7 +2354,7 @@ class Owl extends en.Pet {
         if (flag39) {
             this.target = null;
         }
-        if (this.target != null && this.target.cd.fastCheck.exists(-1908408320) && !this.target.cd.fastCheck.exists(-1906311168 | (this.__uid & 2097151)) && !this.cd._hasSetF(-1904214016, 0.3 * this.cd.baseFps, false)) {
+        if (this.target != null && this.target.cd.has("owlTarget") && !this.target.cd.has("owlTargetId" + this.__uid) && !this.cd.hasSetF("avoidSameTarget", 0.3 * this.cd.baseFps, false)) {
             this.initTarget();
         }
         if (!super.aiLocked()) {

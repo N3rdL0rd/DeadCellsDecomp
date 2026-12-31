@@ -138,16 +138,16 @@ class HeavyTurret extends en.active.Turret {
     }
 
     public function get_leftBow(): Bool {
-        return this.cd.fastCheck.exists(-1958739968);
+        return this.cd.has("leftBow");
     }
 
     public function set_leftBow(v: Bool): Bool {
         if (v) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-1958739968, 2.0 * this.cd.baseFps, false);
+            cd2.setF("leftBow", 2.0 * this.cd.baseFps, false);
         } else {
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(-1958739968);
+            cd3.unset("leftBow");
         }
         if (this.get_leftBow() && this.get_rightBow()) {
             this.set_rightBow(false);
@@ -156,16 +156,16 @@ class HeavyTurret extends en.active.Turret {
     }
 
     public function get_rightBow(): Bool {
-        return this.cd.fastCheck.exists(-1960837120);
+        return this.cd.has("rightBow");
     }
 
     public function set_rightBow(v: Bool): Bool {
         if (v) {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(-1960837120, 2.0 * this.cd.baseFps, false);
+            cd2.setF("rightBow", 2.0 * this.cd.baseFps, false);
         } else {
             var cd3: tool.Cooldown = this.cd;
-            cd3._unsetK(-1960837120);
+            cd3.unset("rightBow");
         }
         if (this.get_leftBow() && this.get_rightBow()) {
             this.set_leftBow(false);

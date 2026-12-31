@@ -73,7 +73,7 @@ class FakeHeroDeath extends GameCinematic {
         }
         this.hero.visible = false;
         var heroCd2: tool.Cooldown = this.hero.cd;
-        heroCd2._setF(-1807745024, 99999.0 * this.hero.cd.baseFps, false);
+        heroCd2.setF("bloodDrop", 99999.0 * this.hero.cd.baseFps, false);
         var heroCd3: tool.Cooldown = this.hero.cd;
         heroCd3.setF("ignoreFatalFalls", 99999.0 * this.hero.cd.baseFps, false);
         var heroCd4: tool.Cooldown = this.hero.cd;
@@ -436,7 +436,7 @@ class FakeHeroDeath extends GameCinematic {
         }, 500, null);
         this.cm.__add(function() {
         var heroCd: tool.Cooldown = this.hero.cd;
-        heroCd._unsetK(-1807745024);
+        heroCd.unset("bloodDrop");
     }, 0, null);
         this.cm.__add(function() {
         var heroCd: tool.Cooldown = this.hero.cd;
@@ -481,7 +481,7 @@ class FakeHeroDeath extends GameCinematic {
         var cdInst: tool.Cooldown.ToolCdInst;
         var cdInst: tool.Cooldown.ToolCdInst;
         var queenCd: tool.Cooldown = this.queen.cd;
-        queenCd._setF(-1755316224, 3.0 * this.queen.cd.baseFps, false);
+        queenCd.setF("noThrowDmgOnce", 3.0 * this.queen.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, null);

@@ -52,7 +52,7 @@ class IceArmor extends Power {
                 (cast this.owner : en.Hero).lockControlsS(cast(castTime, Float));
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                cd2._setF(-1969225728, cast(castTime, Float) * this.cd.baseFps, false);
+                cd2.setF("setArmor", cast(castTime, Float) * this.cd.baseFps, false);
                 var lAudio: LevelAudio;
                 lAudio = this.owner._level.lAudio;
                 var loadCache: hxd.res.Sound;

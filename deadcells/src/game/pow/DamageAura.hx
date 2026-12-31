@@ -259,7 +259,7 @@ class DamageAura extends Power {
                 flag = false;
             }
             var tr0_var361_2: Bool;
-            if (flag && !e2.cd.fastCheck.exists(-1986002944)) {
+            if (flag && !e2.cd.has("dmgAura")) {
                 var owner7: Entity = this.owner;
                 var tr0_var9: level.LevelMap;
                 var tr0_var129: level.LevelMap;
@@ -768,7 +768,7 @@ class DamageAura extends Power {
                 var ffloor: Float = Math.ffloor(propsTick * e1Cd.baseFps * 1000.0);
                 var frames: Float = ffloor / 1000.0;
                 var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = e1Cd2.fastCheck;
-                var get2: Dynamic = e1Cd2.fastCheck.get(-1986002944);
+                var get2: Dynamic = e1Cd2.fastCheck.get(e1Cd2.key("dmgAura"));
                 var get3: tool.Cooldown.ToolCdInst = get2;
                 if (get3 != null && frames < get3.frames && false) {
                     continue;
@@ -789,7 +789,7 @@ class DamageAura extends Power {
                         cdInst = new tool.Cooldown.ToolCdInst(-1986002944, frames);
                         var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                         fastCheck3 = e1Cd2.fastCheck;
-                        e1Cd2.fastCheck.set(-1986002944, cdInst);
+                        e1Cd2.fastCheck.set(e1Cd2.key("dmgAura"), cdInst);
                         e1Cd2.cdList.push(cdInst);
                     }
                 }

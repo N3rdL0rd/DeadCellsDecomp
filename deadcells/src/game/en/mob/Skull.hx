@@ -113,7 +113,7 @@ class Skull extends en.Mob {
         if (!flag && !ui.Console.ME.flags.exists("test")) {
             this._level.fx.skullTail(this, (this.sprScaleX + this.sprScaleY) * 0.5);
         }
-        if (!this.cd._hasSetF(-2147483648, 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetF("fxLightning", 0.03 * this.cd.baseFps, false)) {
             var c1: Int = (this.cd.has("recentHit") ? 782331 : 16757504);
             var c2: Int = (this.cd.has("recentHit") ? 1597137 : 14956121);
             if (this.groundY >= 0.0) {
@@ -153,7 +153,7 @@ class Skull extends en.Mob {
     }
 
     public function wallHit(e: Entity): Void {
-        if (!e.cd._hasSetF(-2145386496, this.wallSkill.coolDown * e.cd.baseFps, false)) {
+        if (!e.cd.hasSetF("skullWallHit", this.wallSkill.coolDown * e.cd.baseFps, false)) {
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, this.wallSkill.power, null);
             a.addTag(9);
             tool.atk.AttackUtils.hit(a, e);
